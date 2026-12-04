@@ -1,21 +1,43 @@
+import { Suspense } from "react";
 import { Sidebar, MobileNav } from "@/components/shell/Sidebar";
 import { CommandPalette } from "@/components/shell/CommandPalette";
+import { ShellColumns } from "@/components/shell/ShellColumns";
 import { RightRail } from "@/components/rail/RightRail";
+import { RightRailSkeleton } from "@/components/ui/Skeleton";
 import { getDailyMissions, getJourney } from "@/lib/data";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const [journey, missions] = await Promise.all([getJourney(), getDailyMissions()]);
-  const missionsReady = missions.some((m) => !m.claimed && m.progress >= m.target);
+// The shell renders immediately; each data-backed piece streams in behind its own
+// Suspense boundary so loading.tsx skeletons show instead of a blank page.
 
+async function SidebarWithData() {
+  const missions = await getDailyMissions();
+  return <Sidebar missionsReady={missions.some((m) => !m.claimed && m.progress >= m.target)} />;
+}
+
+async function CommandPaletteWithData() {
+  const journey = await getJourney();
+  return <CommandPalette lessons={journey?.allLessons ?? []} />;
+}
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
-      <Sidebar missionsReady={missionsReady} />
-      <div className="flex min-w-0 flex-1 justify-center gap-8 px-4 pb-24 pt-8 sm:px-8 lg:pb-10">
-        <main className="w-full min-w-0 max-w-[640px] lg:max-w-[480px]">{children}</main>
-        <RightRail />
-      </div>
+      <Suspense fallback={<Sidebar missionsReady={false} />}>
+        <SidebarWithData />
+      </Suspense>
+      <ShellColumns
+        rail={
+          <Suspense fallback={<RightRailSkeleton />}>
+            <RightRail />
+          </Suspense>
+        }
+      >
+        {children}
+      </ShellColumns>
       <MobileNav />
-      <CommandPalette lessons={journey?.allLessons ?? []} />
+      <Suspense fallback={null}>
+        <CommandPaletteWithData />
+      </Suspense>
     </div>
   );
 }

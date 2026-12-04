@@ -6,10 +6,8 @@ import { Mascot } from "@/components/brand/Mascot";
 const FEATURES: Record<string, { title: string; icon: string; blurb: string }> = {
   practice: { title: "Practice", icon: "🏋️", blurb: "Endless bite-sized challenges to sharpen what you've learned." },
   projects: { title: "Projects", icon: "🎨", blurb: "Guided multi-step projects you can add to your portfolio." },
-  history: { title: "History", icon: "⏳", blurb: "Review every lesson you've completed and replay quizzes for bonus XP." },
   interview: { title: "Interview", icon: "💼", blurb: "Mock coding interviews with timed problems and feedback." },
   squads: { title: "Squads", icon: "👥", blurb: "Team up with friends, share streaks and compete as a squad." },
-  store: { title: "Store", icon: "🏪", blurb: "Spend your gems on streak freezes, boosts and avatar flair." },
 };
 
 export async function generateMetadata({ params }: PageProps<"/[feature]">): Promise<Metadata> {

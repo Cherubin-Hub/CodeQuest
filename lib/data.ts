@@ -161,3 +161,19 @@ export async function getCompletedLessons(limit = 10) {
     lessons: { slug: string; title: string; kind: LessonKind } | null;
   }[];
 }
+
+/**
+ * Days (YYYY-MM-DD, learner's time zone) on which the learner completed at least
+ * one new lesson — the same activity that keeps a streak alive. Sorted ascending.
+ */
+export const getActiveDays = cache(async (): Promise<string[]> => {
+  const profile = await getProfile();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("lesson_progress")
+    .select("completed_at")
+    .eq("user_id", profile.id)
+    .order("completed_at", { ascending: true });
+  const days = new Set((data ?? []).map((r) => todayIn(profile.timezone, new Date(r.completed_at as string))));
+  return [...days].sort();
+});

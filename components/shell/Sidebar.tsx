@@ -14,7 +14,6 @@ const SECTIONS: { title: string; items: Item[] }[] = [
       { href: "/", label: "Journey", icon: "🗺️" },
       { href: "/practice", label: "Practice", icon: "🏋️" },
       { href: "/projects", label: "Projects", icon: "🎨" },
-      { href: "/history", label: "History", icon: "⏳" },
     ],
   },
   { title: "Career", items: [{ href: "/interview", label: "Interview", icon: "💼" }] },
@@ -24,10 +23,15 @@ const SECTIONS: { title: string; items: Item[] }[] = [
       { href: "/missions", label: "Missions", icon: "🚩" },
       { href: "/leaderboard", label: "Leaderboard", icon: "🏆" },
       { href: "/squads", label: "Squads", icon: "👥" },
-      { href: "/store", label: "Store", icon: "🏪" },
     ],
   },
 ];
+
+/** "/" (Journey) also stays highlighted while browsing journeys. */
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/" || pathname.startsWith("/journeys");
+  return pathname.startsWith(href);
+}
 
 function NavLink({ item, active }: { item: Item; active: boolean }) {
   return (
@@ -48,7 +52,7 @@ function NavLink({ item, active }: { item: Item; active: boolean }) {
 
 export function Sidebar({ missionsReady }: { missionsReady: boolean }) {
   const pathname = usePathname();
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => isActivePath(pathname, href);
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[200px] shrink-0 flex-col border-r border-line bg-panel px-2 py-5 lg:flex">
@@ -99,7 +103,7 @@ export function MobileNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-panel lg:hidden">
       {items.map((i) => {
-        const active = i.href === "/" ? pathname === "/" : pathname.startsWith(i.href);
+        const active = isActivePath(pathname, i.href);
         return (
           <Link
             key={i.href}

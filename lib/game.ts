@@ -77,3 +77,24 @@ export const AVATAR_COLORS: Record<string, string> = {
   purple: "#a855f7",
   gold: "#f5b301",
 };
+
+// ---- Calendar helpers (dates are "YYYY-MM-DD" strings in the learner's time zone) ----
+
+/** Shift a YYYY-MM-DD date by whole days. */
+export function addDays(date: string, days: number) {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 0 = Sunday … 6 = Saturday. */
+export function weekdayOf(date: string) {
+  return new Date(`${date}T00:00:00Z`).getUTCDay();
+}
+
+/** Streak milestones the learner works towards. */
+export const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365];
+
+export function nextStreakMilestone(streak: number) {
+  return STREAK_MILESTONES.find((m) => m > streak) ?? Math.ceil((streak + 1) / 100) * 100;
+}
