@@ -1,0 +1,58 @@
+{
+  "path": {
+    "slug": "software-engineer",
+    "title": "Software Engineer",
+    "description": "Go from zero to job-ready software engineer, one quest at a time."
+  },
+  "courses": [
+    {
+      "step": 1,
+      "slug": "javascript-fundamentals",
+      "title": "JavaScript Fundamentals",
+      "description": "Learn the building blocks of programming with JavaScript.",
+      "chapters": [
+        {
+          "slug": "introduction",
+          "title": "Introduction",
+          "lessons": ["hello-world", "comments", "printing-values"]
+        },
+        {
+          "slug": "variables",
+          "title": "Variables",
+          "lessons": ["let-variables", "const-variables", "strings", "numbers", "booleans", "mastery-profile-card"]
+        },
+        {
+          "slug": "operators-part-1",
+          "title": "Operators Part 1",
+          "lessons": ["arithmetic-operators", "mastery-pizza-split", "modulo-operator", "mastery-even-odd", "arithmetic-shortcuts"]
+        },
+        {
+          "slug": "conditionals",
+          "title": "Conditionals",
+          "lessons": ["comparison-operators", "if-else", "else-if", "logical-operators", "mastery-grade-calculator"]
+        },
+        {
+          "slug": "loops",
+          "title": "Loops",
+          "lessons": ["for-loops", "while-loops", "break-continue", "accumulators", "mastery-fizzbuzz"]
+        },
+        {
+          "slug": "functions",
+          "title": "Functions",
+          "lessons": ["declaring-functions", "parameters-return", "arrow-functions", "default-parameters", "mastery-temperature-converter"]
+        }
+      ]
+    },
+    { "step": 2, "slug": "arrays-objects", "title": "Arrays & Objects", "description": "Store and organise collections of data.", "chapters": [] },
+    { "step": 3, "slug": "browser-dom", "title": "The Browser & DOM", "description": "Make web pages interactive.", "chapters": [] },
+    { "step": 4, "slug": "async-javascript", "title": "Async JavaScript", "description": "Promises, async/await and fetching data.", "chapters": [] },
+    { "step": 5, "slug": "data-structures", "title": "Data Structures", "description": "Stacks, queues, maps, trees and more.", "chapters": [] },
+    { "step": 6, "slug": "algorithms", "title": "Algorithms", "description": "Searching, sorting and problem solving.", "chapters": [] },
+    { "step": 7, "slug": "capstone-projects", "title": "Capstone Projects", "description": "Build real projects for your portfolio.", "chapters": [] }
+  ],
+  "missions": [
+    { "code": "complete_lessons", "title": "Complete 3 lessons", "target": 3, "xp_reward": 15, "gem_reward": 5 },
+    { "code": "earn_xp", "title": "Earn 50 XP", "target": 50, "xp_reward": 10, "gem_reward": 5 },
+    { "code": "mastery", "title": "Beat a Mastery Challenge", "target": 1, "xp_reward": 20, "gem_reward": 10 }
+  ]
+}

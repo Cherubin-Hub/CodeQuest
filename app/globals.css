@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #1d1e20;
+  --color-panel: #202123;
+  --color-card: #26272a;
+  --color-card-2: #2c2d31;
+  --color-sunken: #1a1b1d;
+  --color-line: #36373b;
+  --color-line-2: #45474c;
+  --color-ink: #ececec;
+  --color-muted: #9ea3a9;
+  --color-faint: #6b7076;
+
+  --color-primary: #2aa7dd;
+  --color-primary-strong: #1f8fc2;
+  --color-primary-soft: #1f3a4a;
+  --color-success: #22c55e;
+  --color-success-soft: #173528;
+  --color-streak: #f97316;
+  --color-gem: #f5b301;
+  --color-amber: #a9681f;
+  --color-amber-strong: #8c5418;
+  --color-danger: #ef4444;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Subtle scrollbars that match the dark theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+
+/* Scrollable but without a visible scrollbar (sidebar nav on short screens) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chunky "3D" buttons */
+.btn-3d {
+  box-shadow: 0 3px 0 0 rgb(0 0 0 / 0.35);
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.btn-3d:hover {
+  filter: brightness(1.08);
+}
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgb(0 0 0 / 0.35);
+}
+
+/* Lesson / cheat sheet markdown */
+.prose-cq {
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+.prose-cq h1,
+.prose-cq h2,
+.prose-cq h3 {
+  font-weight: 800;
+  margin: 1.1em 0 0.5em;
+}
+.prose-cq h2 {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+.prose-cq p {
+  margin: 0.6em 0;
+}
+.prose-cq ul,
+.prose-cq ol {
+  margin: 0.6em 0;
+  padding-left: 1.3em;
+}
+.prose-cq ul {
+  list-style: disc;
+}
+.prose-cq ol {
+  list-style: decimal;
+}
+.prose-cq li {
+  margin: 0.25em 0;
+}
+.prose-cq strong {
+  color: #fff;
+}
+.prose-cq code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-card-2);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  color: #7dd3fc;
+}
+.prose-cq pre {
+  background: var(--color-sunken);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.prose-cq pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+}
+.prose-cq table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.88rem;
+}
+.prose-cq th,
+.prose-cq td {
+  border: 1px solid var(--color-line);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.prose-cq th {
+  background: var(--color-card-2);
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 180ms ease-out;
+}

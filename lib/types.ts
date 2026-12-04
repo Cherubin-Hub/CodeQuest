@@ -1,0 +1,103 @@
+import type { LessonTest } from "./runner/harness";
+
+export type Profile = {
+  id: string;
+  username: string;
+  display_name: string | null;
+  avatar_seed: string;
+  timezone: string;
+  xp: number;
+  level: number;
+  gems: number;
+  energy: number;
+  streak_current: number;
+  streak_best: number;
+  last_active_date: string | null;
+  daily_goal: number;
+};
+
+export type LessonKind = "theory_practice" | "mastery";
+export type LessonStatus = "completed" | "current" | "locked";
+
+export type LessonSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  kind: LessonKind;
+  position: number;
+  chapter_id: string;
+  status: LessonStatus;
+};
+
+export type ChapterView = {
+  id: string;
+  slug: string;
+  title: string;
+  position: number;
+  cheat_sheet_md: string | null;
+  lessons: LessonSummary[];
+  completed: number;
+};
+
+export type CourseView = {
+  id: string;
+  slug: string;
+  step: number;
+  title: string;
+  description: string | null;
+  chapters: ChapterView[];
+  totalLessons: number;
+  completedLessons: number;
+};
+
+export type LessonFull = {
+  id: string;
+  slug: string;
+  title: string;
+  kind: LessonKind;
+  position: number;
+  theory_md: string;
+  task_md: string;
+  hint: string | null;
+  starter_code: string;
+  tests: LessonTest[];
+  xp_reward: number;
+  gem_reward: number;
+  chapter_id: string;
+};
+
+export type DailyMission = {
+  id: string;
+  code: string;
+  title: string;
+  target: number;
+  xp_reward: number;
+  gem_reward: number;
+  progress: number;
+  claimed: boolean;
+};
+
+export type LeaderboardRow = {
+  user_id: string;
+  username: string;
+  display_name: string | null;
+  avatar_seed: string;
+  level: number;
+  weekly_xp: number;
+  rank: number;
+  is_me: boolean;
+};
+
+export type CompleteLessonResult =
+  | { already_completed: true }
+  | {
+      already_completed: false;
+      xp_earned: number;
+      gems_earned: number;
+      boosted: boolean;
+      xp: number;
+      level: number;
+      leveled_up: boolean;
+      gems: number;
+      streak: number;
+    };

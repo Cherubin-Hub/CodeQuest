@@ -1,0 +1,163 @@
+import "server-only";
+import { cache } from "react";
+import { redirect } from "next/navigation";
+import { createClient } from "./supabase/server";
+import { isSupabaseConfigured } from "./supabase/env";
+import { todayIn } from "./game";
+import type {
+  ChapterView,
+  CourseView,
+  DailyMission,
+  LeaderboardRow,
+  LessonFull,
+  LessonKind,
+  LessonSummary,
+  Profile,
+} from "./types";
+
+/** Signed-in user's profile, or redirect to /login. Deduped per request. */
+export const getProfile = cache(async (): Promise<Profile> => {
+  if (!isSupabaseConfigured) redirect("/login");
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) redirect("/login");
+
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
+  if (error || !data) redirect("/login?error=profile");
+  return data as Profile;
+});
+
+type RawLesson = { id: string; slug: string; title: string; kind: LessonKind; position: number; chapter_id: string };
+type RawChapter = {
+  id: string;
+  slug: string;
+  title: string;
+  position: number;
+  cheat_sheet_md: string | null;
+  lessons: RawLesson[];
+};
+type RawCourse = { id: string; slug: string; step: number; title: string; description: string | null; chapters: RawChapter[] };
+
+export type Journey = {
+  path: { id: string; slug: string; title: string; totalSteps: number };
+  courses: CourseView[];
+  current: { course: CourseView; chapter: ChapterView; lesson: LessonSummary } | null;
+  allLessons: (LessonSummary & { chapterTitle: string; courseTitle: string })[];
+  completedToday: number;
+};
+
+/** The learning path with every lesson's status (completed / current / locked). */
+export const getJourney = cache(async (): Promise<Journey | null> => {
+  const profile = await getProfile();
+  const supabase = await createClient();
+
+  const [{ data: path }, { data: progress }] = await Promise.all([
+    supabase
+      .from("paths")
+      .select(
+        "id, slug, title, courses(id, slug, step, title, description, chapters(id, slug, title, position, cheat_sheet_md, lessons(id, slug, title, kind, position, chapter_id)))",
+      )
+      .order("slug")
+      .limit(1)
+      .maybeSingle(),
+    supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", profile.id),
+  ]);
+  if (!path) return null;
+
+  const done = new Set((progress ?? []).map((p) => p.lesson_id as string));
+  const today = todayIn(profile.timezone);
+  const completedToday = (progress ?? []).filter(
+    (p) => todayIn(profile.timezone, new Date(p.completed_at as string)) === today,
+  ).length;
+
+  const rawCourses = ((path.courses ?? []) as RawCourse[]).sort((a, b) => a.step - b.step);
+  let current: Journey["current"] = null;
+  const allLessons: Journey["allLessons"] = [];
+
+  const courses: CourseView[] = rawCourses.map((c) => {
+    // Within a course, lessons unlock one by one; the first unfinished one is "current".
+    let foundCurrent = false;
+    const chapters: ChapterView[] = c.chapters
+      .sort((a, b) => a.position - b.position)
+      .map((ch) => {
+        const lessons: LessonSummary[] = ch.lessons
+          .sort((a, b) => a.position - b.position)
+          .map((l) => {
+            let status: LessonSummary["status"] = "locked";
+            if (done.has(l.id)) status = "completed";
+            else if (!foundCurrent) {
+              status = "current";
+              foundCurrent = true;
+            }
+            return { ...l, status };
+          });
+        return {
+          id: ch.id,
+          slug: ch.slug,
+          title: ch.title,
+          position: ch.position,
+          cheat_sheet_md: ch.cheat_sheet_md,
+          lessons,
+          completed: lessons.filter((l) => l.status === "completed").length,
+        };
+      });
+    const totalLessons = chapters.reduce((n, ch) => n + ch.lessons.length, 0);
+    const completedLessons = chapters.reduce((n, ch) => n + ch.completed, 0);
+    const course: CourseView = { ...c, chapters, totalLessons, completedLessons };
+
+    for (const ch of chapters) {
+      for (const l of ch.lessons) {
+        allLessons.push({ ...l, chapterTitle: ch.title, courseTitle: c.title });
+        if (!current && l.status === "current") current = { course, chapter: ch, lesson: l };
+      }
+    }
+    return course;
+  });
+
+  return {
+    path: { id: path.id, slug: path.slug, title: path.title, totalSteps: courses.length },
+    courses,
+    current,
+    allLessons,
+    completedToday,
+  };
+});
+
+export const getDailyMissions = cache(async (): Promise<DailyMission[]> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("get_daily_missions");
+  return (data ?? []) as DailyMission[];
+});
+
+export const getLeaderboard = cache(async (): Promise<LeaderboardRow[]> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("weekly_leaderboard", { p_limit: 50 });
+  return ((data ?? []) as LeaderboardRow[]).map((r) => ({ ...r, weekly_xp: Number(r.weekly_xp), rank: Number(r.rank) }));
+});
+
+export async function getLesson(slug: string): Promise<LessonFull | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("lessons")
+    .select("id, slug, title, kind, position, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward, chapter_id")
+    .eq("slug", slug)
+    .maybeSingle();
+  return (data as LessonFull) ?? null;
+}
+
+export async function getCompletedLessons(limit = 10) {
+  const profile = await getProfile();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("lesson_progress")
+    .select("completed_at, xp_earned, lessons(slug, title, kind)")
+    .eq("user_id", profile.id)
+    .order("completed_at", { ascending: false })
+    .limit(limit);
+  return (data ?? []) as unknown as {
+    completed_at: string;
+    xp_earned: number;
+    lessons: { slug: string; title: string; kind: LessonKind } | null;
+  }[];
+}
