@@ -2,32 +2,27 @@
 
 import Link from "next/link";
 import { Terminal } from "lucide-react";
+import { setJourney } from "@/app/actions";
+import type { JourneySummary } from "@/lib/data";
+import { JOURNEY_ICONS } from "@/lib/catalog";
 import { StatPopover } from "./StatPopover";
 
-export type StartedCourse = { slug: string; title: string; step: number; completed: number; total: number };
-
-/** Path icon in the top bar: the learner's journeys and their progress. */
-export function JourneyButton({
-  pathTitle,
-  step,
-  totalSteps,
-  courseTitle,
-  percent,
-  started,
-}: {
-  pathTitle: string;
-  step: number;
-  totalSteps: number;
-  courseTitle: string;
-  percent: number;
-  started: StartedCourse[];
-}) {
+/** Path icon in the top bar: the current journey, other started journeys, and a link to browse. */
+export function JourneyButton({ current, others }: { current: JourneySummary; others: JourneySummary[] }) {
   return (
     <StatPopover
       label="My journeys"
       triggerClassName="text-primary"
       panelClassName="w-[310px] p-4"
-      trigger={<Terminal size={20} />}
+      trigger={
+        current.slug !== "software-engineer" && JOURNEY_ICONS[current.slug] ? (
+          <span className="text-lg leading-none" aria-hidden>
+            {JOURNEY_ICONS[current.slug]}
+          </span>
+        ) : (
+          <Terminal size={20} />
+        )
+      }
     >
       {(close) => (
         <>
@@ -39,41 +34,39 @@ export function JourneyButton({
             className="mt-3 flex items-center gap-3 rounded-xl border border-line-2 bg-card-2 p-3 transition-colors hover:border-primary/60"
           >
             <span className="text-3xl leading-none" aria-hidden>
-              💻
+              {JOURNEY_ICONS[current.slug] ?? "📘"}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-extrabold">{pathTitle}</span>
+              <span className="block font-extrabold">{current.title}</span>
               <span className="block truncate text-xs text-muted">
-                Step {step} of {totalSteps}: {courseTitle}
+                Step {current.step} of {current.totalSteps}: {current.courseTitle}
               </span>
               <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-line">
-                <span className="block h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
+                <span className="block h-full rounded-full bg-primary" style={{ width: `${current.coursePercent}%` }} />
               </span>
             </span>
           </Link>
 
-          {started.length > 0 && (
+          {others.length > 0 && (
             <ul className="mt-3 space-y-1">
-              {started.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href="/"
-                    onClick={close}
-                    className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-card-2"
-                  >
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f7df1e] text-xs font-black text-[#1d1e20]"
-                      aria-hidden
+              {others.map((j) => (
+                <li key={j.slug}>
+                  <form action={setJourney.bind(null, j.slug)}>
+                    <button
+                      type="submit"
+                      className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-card-2"
                     >
-                      JS
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-extrabold">{c.title}</span>
-                      <span className="block text-xs text-muted">
-                        Step {c.step} · {c.completed}/{c.total} lessons
+                      <span className="text-2xl leading-none" aria-hidden>
+                        {JOURNEY_ICONS[j.slug] ?? "📘"}
                       </span>
-                    </span>
-                  </Link>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-extrabold">{j.title}</span>
+                        <span className="block text-xs text-muted">
+                          Step {j.step} of {j.totalSteps} · {j.completedLessons}/{j.totalLessons} lessons
+                        </span>
+                      </span>
+                    </button>
+                  </form>
                 </li>
               ))}
             </ul>

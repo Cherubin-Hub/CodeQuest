@@ -6,7 +6,11 @@ export type LessonTest =
   | { type: "includes"; name: string; value: string } // console output contains value
   | { type: "expr"; name: string; value: string } // JS expression, evaluated after user code, must be truthy
   | { type: "code"; name: string; value: string } // /regex/flags must match the source
-  | { type: "nocode"; name: string; value: string }; // /regex/flags must NOT match the source
+  | { type: "nocode"; name: string; value: string } // /regex/flags must NOT match the source
+  // SQL only (lib/runner/sqlHarness.ts):
+  | { type: "result"; name: string; value: string } // last result table equals the reference script's (ordered)
+  | { type: "rows"; name: string; value: string } // same, any row order
+  | { type: "columns"; name: string; value: string }; // last result's column names, comma separated
 
 export type TestResult = { name: string; passed: boolean; message?: string };
 

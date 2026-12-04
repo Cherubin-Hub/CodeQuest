@@ -14,7 +14,10 @@ export type Profile = {
   streak_best: number;
   last_active_date: string | null;
   daily_goal: number;
+  current_path: string;
 };
+
+export type Language = "javascript" | "python" | "sql";
 
 export type LessonKind = "theory_practice" | "mastery";
 export type LessonStatus = "completed" | "current" | "locked";
@@ -45,6 +48,7 @@ export type CourseView = {
   step: number;
   title: string;
   description: string | null;
+  language: Language;
   chapters: ChapterView[];
   totalLessons: number;
   completedLessons: number;
@@ -60,10 +64,14 @@ export type LessonFull = {
   task_md: string;
   hint: string | null;
   starter_code: string;
+  /** SQL lessons: script that builds the starting database. Empty otherwise. */
+  setup_code: string;
   tests: LessonTest[];
   xp_reward: number;
   gem_reward: number;
   chapter_id: string;
+  language: Language;
+  path_slug: string;
 };
 
 export type DailyMission = {

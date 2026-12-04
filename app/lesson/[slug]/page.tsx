@@ -11,8 +11,11 @@ export async function generateMetadata({ params }: PageProps<"/lesson/[slug]">):
 
 export default async function LessonPage({ params }: PageProps<"/lesson/[slug]">) {
   const { slug } = await params;
-  const [lesson, journey, profile] = await Promise.all([getLesson(slug), getJourney(), getProfile()]);
-  if (!lesson || !journey) notFound();
+  const [lesson, profile] = await Promise.all([getLesson(slug), getProfile()]);
+  if (!lesson) notFound();
+  // Lessons belong to a journey; use that journey even if it isn't the current one.
+  const journey = await getJourney(lesson.path_slug);
+  if (!journey) notFound();
 
   const index = journey.allLessons.findIndex((l) => l.id === lesson.id);
   const summary = journey.allLessons[index];

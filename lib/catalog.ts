@@ -9,6 +9,8 @@
 
 export type CatalogPath = {
   slug: string;
+  /** Journey (paths.slug in the database) this card opens, when available. */
+  journey?: string;
   title: string;
   icon: string; // emoji
   blurb: string;
@@ -24,14 +26,18 @@ export type CatalogTopic = {
   ink?: string; // tile text colour (defaults to white)
   note?: string; // e.g. "Part of JavaScript"
   available?: boolean;
+  /** Journey (paths.slug in the database) this topic opens, when available. */
+  journey?: string;
 };
 
 export type CatalogSection = { title: string; blurb: string; topics: CatalogTopic[] };
 
-/** The path every learner is on today (matches content/course.json). */
-export const ACTIVE_PATH_SLUG = "software-engineer";
-/** Topic that maps onto the active path's first course. */
-export const ACTIVE_TOPIC_SLUG = "javascript";
+/** Emoji shown for each journey (paths.slug) in the switcher and cards. */
+export const JOURNEY_ICONS: Record<string, string> = {
+  "software-engineer": "💻",
+  python: "🐍",
+  sql: "🗃️",
+};
 
 export const PATHS: CatalogPath[] = [
   {
@@ -40,6 +46,7 @@ export const PATHS: CatalogPath[] = [
     icon: "💻",
     blurb: "Start with JavaScript, then data structures, Git, SQL and writing code others can read.",
     available: true,
+    journey: "software-engineer",
   },
   { slug: "frontend-developer", title: "Frontend Developer", icon: "🖥️", blurb: "HTML, CSS, JavaScript and TypeScript, then React and Next.js projects." },
   { slug: "backend-developer", title: "Backend Developer", icon: "🗄️", blurb: "Servers, APIs and databases with Python, SQL, Linux and Docker." },
@@ -65,7 +72,7 @@ export const SECTIONS: CatalogSection[] = [
     topics: [
       { slug: "html", title: "HTML", badge: "<>", color: "#e34f26" },
       { slug: "css", title: "CSS", badge: "{}", color: "#2965f1" },
-      { slug: "javascript", title: "JavaScript", badge: "JS", color: "#f7df1e", ink: "#1d1e20", available: true },
+      { slug: "javascript", title: "JavaScript", badge: "JS", color: "#f7df1e", ink: "#1d1e20", available: true, journey: "software-engineer" },
       { slug: "typescript", title: "TypeScript", badge: "TS", color: "#3178c6" },
       { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb" },
       { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000" },
@@ -82,7 +89,7 @@ export const SECTIONS: CatalogSection[] = [
     title: "Programming languages",
     blurb: "General-purpose languages for apps, scripts and backends.",
     topics: [
-      { slug: "python", title: "Python", badge: "Py", color: "#306998", ink: "#ffd43b" },
+      { slug: "python", title: "Python", badge: "Py", color: "#306998", ink: "#ffd43b", available: true, journey: "python" },
       { slug: "java", title: "Java", badge: "J", color: "#e76f00" },
       { slug: "csharp", title: "C#", badge: "C#", color: "#68217a" },
       { slug: "go", title: "Go", badge: "Go", color: "#00add8" },
@@ -132,7 +139,7 @@ export const SECTIONS: CatalogSection[] = [
     title: "Data & AI",
     blurb: "Query, analyze and chart data, and put AI to work.",
     topics: [
-      { slug: "sqlite", title: "SQLite", badge: "SQL", color: "#0f80cc" },
+      { slug: "sql", title: "SQL", badge: "SQL", color: "#0f80cc", available: true, journey: "sql" },
       { slug: "postgresql", title: "PostgreSQL", badge: "PG", color: "#336791" },
       { slug: "r", title: "R", badge: "R", color: "#276dc3" },
       { slug: "excel", title: "Excel", badge: "X", color: "#217346" },

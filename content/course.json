@@ -14,45 +14,234 @@
         {
           "slug": "introduction",
           "title": "Introduction",
-          "lessons": ["hello-world", "comments", "printing-values"]
+          "lessons": [
+            "hello-world",
+            "comments",
+            "printing-values",
+            "code-structure"
+          ]
         },
         {
           "slug": "variables",
           "title": "Variables",
-          "lessons": ["let-variables", "const-variables", "strings", "numbers", "booleans", "mastery-profile-card"]
+          "lessons": [
+            "let-variables",
+            "const-variables",
+            "strings",
+            "numbers",
+            "booleans",
+            "naming-conventions",
+            "empty-values",
+            "mastery-profile-card"
+          ]
         },
         {
           "slug": "operators-part-1",
           "title": "Operators Part 1",
-          "lessons": ["arithmetic-operators", "mastery-pizza-split", "modulo-operator", "mastery-even-odd", "arithmetic-shortcuts"]
+          "lessons": [
+            "arithmetic-operators",
+            "mastery-pizza-split",
+            "modulo-operator",
+            "mastery-even-odd",
+            "arithmetic-shortcuts",
+            "comparison-operators",
+            "strict-vs-loose-equality",
+            "recap-simple-math"
+          ]
+        },
+        {
+          "slug": "operators-part-2",
+          "title": "Operators Part 2",
+          "lessons": [
+            "logical-operators",
+            "truthy-falsy",
+            "short-circuit-defaults",
+            "type-coercion",
+            "recap-simple-logic"
+          ]
         },
         {
           "slug": "conditionals",
-          "title": "Conditionals",
-          "lessons": ["comparison-operators", "if-else", "else-if", "logical-operators", "mastery-grade-calculator"]
+          "title": "Decision Making",
+          "lessons": [
+            "if-else",
+            "else-if",
+            "nested-if",
+            "switch-statement",
+            "mastery-grade-calculator",
+            "recap-simple-calculator"
+          ]
+        },
+        {
+          "slug": "output-types",
+          "title": "Output & Types",
+          "lessons": [
+            "formatting-output",
+            "typeof-operator",
+            "converting-to-numbers",
+            "converting-to-strings",
+            "recap-receipt-line",
+            "recap-true-or-false"
+          ]
+        },
+        {
+          "slug": "project-trip-splitter",
+          "title": "Project: Trip Cost Splitter",
+          "lessons": [
+            "trip-welcome",
+            "trip-total",
+            "trip-split",
+            "trip-summary"
+          ]
         },
         {
           "slug": "loops",
           "title": "Loops",
-          "lessons": ["for-loops", "while-loops", "break-continue", "accumulators", "mastery-fizzbuzz"]
+          "lessons": [
+            "for-loops",
+            "while-loops",
+            "break-continue",
+            "accumulators",
+            "do-while",
+            "nested-loops",
+            "mastery-fizzbuzz",
+            "recap-factorial"
+          ]
         },
         {
           "slug": "functions",
           "title": "Functions",
-          "lessons": ["declaring-functions", "parameters-return", "arrow-functions", "default-parameters", "mastery-temperature-converter"]
+          "lessons": [
+            "declaring-functions",
+            "parameters-return",
+            "function-expressions",
+            "arrow-functions",
+            "default-parameters",
+            "variable-scope",
+            "mastery-temperature-converter",
+            "recap-validation"
+          ]
+        },
+        {
+          "slug": "project-shipping",
+          "title": "Project: Shipping Calculator",
+          "lessons": [
+            "shipping-base-rate",
+            "shipping-express",
+            "shipping-discount",
+            "shipping-report"
+          ]
+        },
+        {
+          "slug": "arrays-part-1",
+          "title": "Arrays Part 1",
+          "lessons": [
+            "creating-arrays",
+            "accessing-elements",
+            "changing-arrays",
+            "adding-removing-items",
+            "finding-items",
+            "recap-playlist"
+          ]
+        },
+        {
+          "slug": "arrays-part-2",
+          "title": "Arrays Part 2",
+          "lessons": [
+            "looping-arrays",
+            "for-each",
+            "for-of",
+            "recap-high-scores",
+            "slicing-arrays",
+            "splice",
+            "sorting-arrays"
+          ]
+        },
+        {
+          "slug": "project-todo-list",
+          "title": "Project: To-Do List",
+          "lessons": [
+            "todo-setup",
+            "todo-add",
+            "todo-complete",
+            "todo-print"
+          ]
+        },
+        {
+          "slug": "final-challenges",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-staircase",
+            "final-array-stats",
+            "final-budget-check"
+          ]
         }
       ]
     },
-    { "step": 2, "slug": "arrays-objects", "title": "Arrays & Objects", "description": "Store and organise collections of data.", "chapters": [] },
-    { "step": 3, "slug": "browser-dom", "title": "The Browser & DOM", "description": "Make web pages interactive.", "chapters": [] },
-    { "step": 4, "slug": "async-javascript", "title": "Async JavaScript", "description": "Promises, async/await and fetching data.", "chapters": [] },
-    { "step": 5, "slug": "data-structures", "title": "Data Structures", "description": "Stacks, queues, maps, trees and more.", "chapters": [] },
-    { "step": 6, "slug": "algorithms", "title": "Algorithms", "description": "Searching, sorting and problem solving.", "chapters": [] },
-    { "step": 7, "slug": "capstone-projects", "title": "Capstone Projects", "description": "Build real projects for your portfolio.", "chapters": [] }
+    {
+      "step": 2,
+      "slug": "arrays-objects",
+      "title": "Arrays & Objects",
+      "description": "Store and organise collections of data.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "browser-dom",
+      "title": "The Browser & DOM",
+      "description": "Make web pages interactive.",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "async-javascript",
+      "title": "Async JavaScript",
+      "description": "Promises, async/await and fetching data.",
+      "chapters": []
+    },
+    {
+      "step": 5,
+      "slug": "data-structures",
+      "title": "Data Structures",
+      "description": "Stacks, queues, maps, trees and more.",
+      "chapters": []
+    },
+    {
+      "step": 6,
+      "slug": "algorithms",
+      "title": "Algorithms",
+      "description": "Searching, sorting and problem solving.",
+      "chapters": []
+    },
+    {
+      "step": 7,
+      "slug": "capstone-projects",
+      "title": "Capstone Projects",
+      "description": "Build real projects for your portfolio.",
+      "chapters": []
+    }
   ],
   "missions": [
-    { "code": "complete_lessons", "title": "Complete 3 lessons", "target": 3, "xp_reward": 15, "gem_reward": 5 },
-    { "code": "earn_xp", "title": "Earn 50 XP", "target": 50, "xp_reward": 10, "gem_reward": 5 },
-    { "code": "mastery", "title": "Beat a Mastery Challenge", "target": 1, "xp_reward": 20, "gem_reward": 10 }
+    {
+      "code": "complete_lessons",
+      "title": "Complete 3 lessons",
+      "target": 3,
+      "xp_reward": 15,
+      "gem_reward": 5
+    },
+    {
+      "code": "earn_xp",
+      "title": "Earn 50 XP",
+      "target": 50,
+      "xp_reward": 10,
+      "gem_reward": 5
+    },
+    {
+      "code": "mastery",
+      "title": "Beat a Mastery Challenge",
+      "target": 1,
+      "xp_reward": 20,
+      "gem_reward": 10
+    }
   ]
 }

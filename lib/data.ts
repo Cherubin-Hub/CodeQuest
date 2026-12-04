@@ -9,6 +9,7 @@ import type {
   CourseView,
   DailyMission,
   LeaderboardRow,
+  Language,
   LessonFull,
   LessonKind,
   LessonSummary,
@@ -37,7 +38,15 @@ type RawChapter = {
   cheat_sheet_md: string | null;
   lessons: RawLesson[];
 };
-type RawCourse = { id: string; slug: string; step: number; title: string; description: string | null; chapters: RawChapter[] };
+type RawCourse = {
+  id: string;
+  slug: string;
+  step: number;
+  title: string;
+  description: string | null;
+  language: Language;
+  chapters: RawChapter[];
+};
 
 export type Journey = {
   path: { id: string; slug: string; title: string; totalSteps: number };
@@ -47,22 +56,29 @@ export type Journey = {
   completedToday: number;
 };
 
-/** The learning path with every lesson's status (completed / current / locked). */
-export const getJourney = cache(async (): Promise<Journey | null> => {
+export const DEFAULT_PATH = "software-engineer";
+
+const JOURNEY_SELECT =
+  "id, slug, title, courses(id, slug, step, title, description, language, chapters(id, slug, title, position, cheat_sheet_md, lessons(id, slug, title, kind, position, chapter_id)))";
+
+/**
+ * A learning path with every lesson's status (completed / current / locked).
+ * Defaults to the learner's current journey; falls back to the default path.
+ */
+export const getJourney = cache(async (pathSlug?: string): Promise<Journey | null> => {
   const profile = await getProfile();
   const supabase = await createClient();
+  const wanted = pathSlug ?? profile.current_path ?? DEFAULT_PATH;
 
-  const [{ data: path }, { data: progress }] = await Promise.all([
-    supabase
-      .from("paths")
-      .select(
-        "id, slug, title, courses(id, slug, step, title, description, chapters(id, slug, title, position, cheat_sheet_md, lessons(id, slug, title, kind, position, chapter_id)))",
-      )
-      .order("slug")
-      .limit(1)
-      .maybeSingle(),
+  const [{ data: found }, { data: progress }] = await Promise.all([
+    supabase.from("paths").select(JOURNEY_SELECT).eq("slug", wanted).maybeSingle(),
     supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", profile.id),
   ]);
+  const path =
+    found ??
+    (wanted !== DEFAULT_PATH
+      ? (await supabase.from("paths").select(JOURNEY_SELECT).eq("slug", DEFAULT_PATH).maybeSingle()).data
+      : null);
   if (!path) return null;
 
   const done = new Set((progress ?? []).map((p) => p.lesson_id as string));
@@ -140,11 +156,71 @@ export async function getLesson(slug: string): Promise<LessonFull | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("lessons")
-    .select("id, slug, title, kind, position, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward, chapter_id")
+    .select(
+      "id, slug, title, kind, position, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward, chapter_id, chapters(courses(language, paths(slug)))",
+    )
     .eq("slug", slug)
     .maybeSingle();
-  return (data as LessonFull) ?? null;
+  if (!data) return null;
+  const { chapters, ...lesson } = data as unknown as Omit<LessonFull, "language" | "path_slug"> & {
+    chapters: { courses: { language: Language; paths: { slug: string } | null } | null } | null;
+  };
+  return {
+    ...lesson,
+    language: chapters?.courses?.language ?? "javascript",
+    path_slug: chapters?.courses?.paths?.slug ?? DEFAULT_PATH,
+  };
 }
+
+export type JourneySummary = {
+  slug: string;
+  title: string;
+  language: Language;
+  totalSteps: number;
+  totalLessons: number;
+  completedLessons: number;
+  /** First course with lessons left (or the last one), for "Step N of M: title". */
+  step: number;
+  courseTitle: string;
+  coursePercent: number;
+};
+
+/** Every journey with the learner's progress — for the journey switcher and catalog. */
+export const getJourneySummaries = cache(async (): Promise<JourneySummary[]> => {
+  const profile = await getProfile();
+  const supabase = await createClient();
+  const [{ data: paths }, { data: progress }] = await Promise.all([
+    supabase.from("paths").select("slug, title, courses(step, title, language, chapters(lessons(id)))"),
+    supabase.from("lesson_progress").select("lesson_id").eq("user_id", profile.id),
+  ]);
+  const done = new Set((progress ?? []).map((p) => p.lesson_id as string));
+  type RawPath = {
+    slug: string;
+    title: string;
+    courses: { step: number; title: string; language: Language; chapters: { lessons: { id: string }[] }[] }[];
+  };
+  return ((paths ?? []) as RawPath[]).map((p) => {
+    const courses = [...p.courses]
+      .sort((a, b) => a.step - b.step)
+      .map((c) => {
+        const ids = c.chapters.flatMap((ch) => ch.lessons.map((l) => l.id));
+        return { ...c, total: ids.length, completed: ids.filter((id) => done.has(id)).length };
+      });
+    const current =
+      courses.find((c) => c.total > 0 && c.completed < c.total) ?? courses.findLast((c) => c.total > 0) ?? courses[0];
+    return {
+      slug: p.slug,
+      title: p.title,
+      language: courses[0]?.language ?? "javascript",
+      totalSteps: courses.length,
+      totalLessons: courses.reduce((n, c) => n + c.total, 0),
+      completedLessons: courses.reduce((n, c) => n + c.completed, 0),
+      step: current?.step ?? 1,
+      courseTitle: current?.title ?? "",
+      coursePercent: current?.total ? Math.round((current.completed / current.total) * 100) : 0,
+    };
+  });
+});
 
 export async function getCompletedLessons(limit = 10) {
   const profile = await getProfile();

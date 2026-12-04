@@ -1,0 +1,194 @@
+{
+  "path": {
+    "slug": "sql",
+    "title": "SQL",
+    "description": "Ask questions of real data with SQL, from your first SELECT to joins and reports."
+  },
+  "language": "sql",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "sql-fundamentals",
+      "title": "SQL Fundamentals",
+      "description": "Query, filter, sort, summarize and change data, then combine tables with joins.",
+      "chapters": [
+        {
+          "slug": "sql-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "sql-hello",
+            "sql-first-query",
+            "sql-comments"
+          ]
+        },
+        {
+          "slug": "sql-selecting",
+          "title": "Selecting Data",
+          "lessons": [
+            "sql-select-columns",
+            "sql-aliases",
+            "sql-calculated-columns",
+            "sql-distinct",
+            "sql-limit",
+            "mastery-sql-select"
+          ]
+        },
+        {
+          "slug": "sql-filtering",
+          "title": "Filtering Rows",
+          "lessons": [
+            "sql-where",
+            "sql-comparison",
+            "sql-and-or-not",
+            "sql-between",
+            "sql-in",
+            "recap-sql-filtering"
+          ]
+        },
+        {
+          "slug": "sql-patterns-null",
+          "title": "Patterns & NULL",
+          "lessons": [
+            "sql-like",
+            "sql-like-underscore",
+            "sql-null",
+            "sql-coalesce",
+            "recap-sql-patterns"
+          ]
+        },
+        {
+          "slug": "sql-sorting",
+          "title": "Sorting Results",
+          "lessons": [
+            "sql-order-by",
+            "sql-order-desc",
+            "sql-order-multiple",
+            "recap-sql-top-n"
+          ]
+        },
+        {
+          "slug": "sql-project-library",
+          "title": "Project: Library Catalog",
+          "lessons": [
+            "sql-library-1",
+            "sql-library-2",
+            "sql-library-3",
+            "sql-library-4"
+          ]
+        },
+        {
+          "slug": "sql-functions",
+          "title": "Functions",
+          "lessons": [
+            "sql-text-functions",
+            "sql-concat",
+            "sql-substr-replace",
+            "sql-number-functions",
+            "sql-case",
+            "recap-sql-functions"
+          ]
+        },
+        {
+          "slug": "sql-aggregates",
+          "title": "Aggregates",
+          "lessons": [
+            "sql-count",
+            "sql-sum-avg",
+            "sql-min-max",
+            "sql-group-by",
+            "sql-having",
+            "recap-sql-aggregates"
+          ]
+        },
+        {
+          "slug": "sql-creating-tables",
+          "title": "Creating Tables",
+          "lessons": [
+            "sql-create-table",
+            "sql-data-types",
+            "sql-constraints",
+            "sql-alter-drop",
+            "recap-sql-tables"
+          ]
+        },
+        {
+          "slug": "sql-changing-data",
+          "title": "Changing Data",
+          "lessons": [
+            "sql-insert",
+            "sql-insert-many",
+            "sql-update",
+            "sql-delete",
+            "recap-sql-changes"
+          ]
+        },
+        {
+          "slug": "sql-project-store",
+          "title": "Project: Game Store Inventory",
+          "lessons": [
+            "sql-store-1",
+            "sql-store-2",
+            "sql-store-3",
+            "sql-store-4"
+          ]
+        },
+        {
+          "slug": "sql-joins",
+          "title": "Joins",
+          "lessons": [
+            "sql-relationships",
+            "sql-inner-join",
+            "sql-table-aliases",
+            "sql-left-join",
+            "sql-join-three",
+            "recap-sql-joins"
+          ]
+        },
+        {
+          "slug": "sql-subqueries",
+          "title": "Subqueries",
+          "lessons": [
+            "sql-subquery-where",
+            "sql-subquery-in",
+            "sql-subquery-select",
+            "recap-sql-subqueries"
+          ]
+        },
+        {
+          "slug": "sql-project-gradebook",
+          "title": "Project: School Gradebook",
+          "lessons": [
+            "sql-gradebook-1",
+            "sql-gradebook-2",
+            "sql-gradebook-3",
+            "sql-gradebook-4",
+            "sql-gradebook-5"
+          ]
+        },
+        {
+          "slug": "sql-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-sql-top-players",
+            "final-sql-monthly-report",
+            "final-sql-cleanup"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "sql-analysis",
+      "title": "SQL for Data Analysis",
+      "description": "Common table expressions, window functions, dates and reporting queries.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "sql-database-design",
+      "title": "Database Design",
+      "description": "Modelling data, keys, normalization, indexes and transactions.",
+      "chapters": []
+    }
+  ]
+}

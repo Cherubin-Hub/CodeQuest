@@ -23,3 +23,19 @@ break;     // exit the loop
 let total = 0;
 for (let i = 1; i <= 10; i++) total += i;
 ```
+
+## do...while
+```js
+do {
+  shield += 25;      // runs at least once
+} while (shield < 100);
+```
+
+## Nested loops
+```js
+for (let row = 1; row <= 3; row++) {
+  let line = "";
+  for (let col = 1; col <= 3; col++) line += `${row * col} `;
+  console.log(line);
+}
+```

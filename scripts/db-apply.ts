@@ -1,4 +1,5 @@
-// Applies the schema migration (once) and the generated seed (always, it's idempotent).
+// Applies new schema migrations (each exactly once, tracked in public._cq_migrations)
+// and the generated seed (always; it's idempotent).
 // Run: npm run db:apply   (reads SUPABASE_DB_URL from .env.local)
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -65,18 +66,28 @@ for (const [i, password] of passwords.entries()) {
 }
 
 try {
-  const { rows } = await client.query("select to_regclass('public.profiles') is not null as exists");
+  // Track applied migrations so each file runs exactly once.
   const migrationsDir = join(root, "supabase", "migrations");
-  if (rows[0].exists) {
-    console.log("• Schema already present — skipping migration");
-  } else {
-    for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith(".sql")).sort()) {
-      console.log(`• Applying ${file}`);
-      await client.query("begin");
-      await client.query(readFileSync(join(migrationsDir, file), "utf8"));
-      await client.query("commit");
-    }
+  const files = readdirSync(migrationsDir).filter((f) => f.endsWith(".sql")).sort();
+  await client.query("create table if not exists public._cq_migrations (name text primary key, applied_at timestamptz not null default now())");
+  await client.query("revoke all on public._cq_migrations from anon, authenticated");
+  const { rows: existing } = await client.query("select to_regclass('public.profiles') is not null as exists");
+  const { rows: applied } = await client.query("select name from public._cq_migrations");
+  const done = new Set(applied.map((r: { name: string }) => r.name));
+  // Databases created before migration tracking already have the first migration.
+  if (existing[0].exists && done.size === 0 && files[0]) {
+    await client.query("insert into public._cq_migrations (name) values ($1)", [files[0]]);
+    done.add(files[0]);
   }
+  for (const file of files) {
+    if (done.has(file)) continue;
+    console.log(`• Applying ${file}`);
+    await client.query("begin");
+    await client.query(readFileSync(join(migrationsDir, file), "utf8"));
+    await client.query("insert into public._cq_migrations (name) values ($1)", [file]);
+    await client.query("commit");
+  }
+  if (files.every((f) => done.has(f))) console.log("• Schema up to date");
 
   console.log("• Applying seed.sql");
   await client.query(readFileSync(join(root, "supabase", "seed.sql"), "utf8"));

@@ -18,3 +18,22 @@ const greet = (name) => {
 ```js
 function greet(name = "stranger") { ... }
 ```
+
+## Function expressions
+```js
+const xpForLevel = function (level) {
+  return level * 10;
+};
+// Not hoisted: define it before you call it
+```
+
+## Scope
+```js
+let coins = 10;            // global: visible everywhere
+function shop() {
+  const left = coins - 3;  // function scope
+}
+if (coins > 0) {
+  let note = "hi";         // block scope: only inside { }
+}
+```

@@ -18,3 +18,14 @@ Number("42");         // 42
 "code".length;        // 4
 `Hi, ${name}!`;       // template literal
 ```
+
+## Naming
+- camelCase: `playerName`, `isGameOver`
+- No leading digit, no spaces/dashes, no keywords
+- Case sensitive: `score` ≠ `Score`
+
+## Empty values
+```js
+let quest;          // undefined (not set yet)
+let pet = null;     // null (empty on purpose)
+```

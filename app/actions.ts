@@ -101,3 +101,20 @@ export async function updateProfile(_: FormState, formData: FormData): Promise<F
   revalidatePath("/", "layout");
   return { message: "Profile saved." };
 }
+
+/** Switch the learner's current journey (learning path), then open its Journey page. */
+export async function setJourney(pathSlug: string) {
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) redirect("/login");
+
+  const { data: path } = await supabase.from("paths").select("slug").eq("slug", pathSlug).maybeSingle();
+  if (!path) redirect("/journeys");
+
+  const { error } = await supabase.from("profiles").update({ current_path: path.slug }).eq("id", userId);
+  if (error) redirect("/journeys?error=switch");
+
+  revalidatePath("/", "layout");
+  redirect("/");
+}

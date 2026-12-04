@@ -14,3 +14,23 @@ if (score >= 90) {
   grade = "C";
 }
 ```
+
+## Nested if
+```js
+if (hasKey) {
+  if (level >= 20) {
+    open();
+  }
+}
+```
+
+## switch
+```js
+switch (drink) {
+  case "latte":
+    price = 4;
+    break;      // stop here!
+  default:
+    price = 3;  // no case matched
+}
+```

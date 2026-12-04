@@ -3,11 +3,13 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Check, CircleX, Lightbulb, Loader2, Play, RotateCcw, Send, X, Zap } from "lucide-react";
+import { Check, CircleX, Lightbulb, Loader2, Play, RotateCcw, Send, Table2, X, Zap } from "lucide-react";
 import { completeLesson } from "@/app/actions";
 import { Markdown } from "@/components/ui/Markdown";
 import { runCode } from "@/lib/runner/runCode";
-import type { RunResult } from "@/lib/runner/harness";
+import { runPython, warmUpPython } from "@/lib/runner/runPython";
+import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
+import type { LessonTest, RunResult } from "@/lib/runner/harness";
 import type { CompleteLessonResult, LessonFull, LessonStatus } from "@/lib/types";
 import { RewardModal } from "./RewardModal";
 
@@ -41,12 +43,39 @@ function loadDraft(slug: string, fallback: string) {
 export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, nextSlug, energy }: Props) {
   const [code, setCode] = useState(() => loadDraft(lesson.slug, lesson.starter_code));
   const [result, setResult] = useState<RunResult | null>(null);
-  const [tab, setTab] = useState<"console" | "tests">("console");
+  const isPython = lesson.language === "python";
+  const isSql = lesson.language === "sql";
+  const hasTables = isSql && lesson.setup_code.trim() !== "";
+  const [tab, setTab] = useState<"tables" | "console" | "tests">(hasTables ? "tables" : "console");
+  const [tables, setTables] = useState<TablePreview[] | { error: string } | null>(null);
   const [busy, setBusy] = useState<null | "run" | "submit">(null);
   const [failedSubmits, setFailedSubmits] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [reward, setReward] = useState<CompleteLessonResult | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const execute = useCallback(
+    (src: string, tests: LessonTest[]) =>
+      isPython ? runPython(src, tests) : isSql ? runSql(src, lesson.setup_code, tests) : runCode(src, tests),
+    [isPython, isSql, lesson.setup_code],
+  );
+
+  // Python (Pyodide) and SQL (sql.js) load from a CDN: start as soon as the lesson opens.
+  useEffect(() => {
+    if (isPython) warmUpPython();
+    if (isSql) warmUpSql();
+  }, [isPython, isSql]);
+
+  // SQL lessons: show the starting tables so learners know what they can query.
+  useEffect(() => {
+    if (!hasTables) return;
+    let live = true;
+    void previewTables(lesson.setup_code).then((t) => {
+      if (live) setTables(t);
+    });
+    return () => {
+      live = false;
+    };
+  }, [hasTables, lesson.setup_code]);
 
   // Persist the learner's code per lesson (best effort).
   useEffect(() => {
@@ -59,16 +88,16 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
   const run = useCallback(async () => {
     setBusy("run");
-    const r = await runCode(code, lesson.tests);
+    const r = await execute(code, lesson.tests);
     setResult(r);
     setTab("console");
     setBusy(null);
-  }, [code, lesson.tests]);
+  }, [code, execute, lesson.tests]);
 
   const submit = useCallback(async () => {
     setBusy("submit");
     setServerError(null);
-    const r = await runCode(code, lesson.tests);
+    const r = await execute(code, lesson.tests);
     setResult(r);
     setTab("tests");
     const passed = !r.error && r.results.length > 0 && r.results.every((t) => t.passed);
@@ -86,7 +115,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     } finally {
       setBusy(null);
     }
-  }, [code, lesson.id, lesson.tests]);
+  }, [code, execute, lesson.id, lesson.tests]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -180,7 +209,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">main.js</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -194,12 +223,12 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           </div>
 
           <div className="min-h-[240px] flex-1 overflow-hidden">
-            <CodeEditor value={code} onChange={setCode} />
+            <CodeEditor value={code} onChange={setCode} language={lesson.language} />
           </div>
 
           <div className="flex h-[38%] min-h-[190px] flex-col border-t border-line bg-panel">
             <div className="flex items-center gap-1 border-b border-line px-2">
-              {(["console", "tests"] as const).map((t) => (
+              {(hasTables ? (["tables", "console", "tests"] as const) : (["console", "tests"] as const)).map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -208,7 +237,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     tab === t ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
-                  {t === "console" ? "Console" : `Tests${result ? ` ${passedCount}/${result.results.length}` : ""}`}
+                  {t === "tables" ? "Tables" : t === "console" ? "Console" : `Tests${result ? ` ${passedCount}/${result.results.length}` : ""}`}
                 </button>
               ))}
               <div className="ml-auto flex gap-2 py-1.5">
@@ -235,7 +264,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
             <div className="min-h-0 flex-1 overflow-y-auto p-3 font-mono text-[13px]">
               {serverError && <p className="mb-2 text-red-300">Couldn&apos;t save your progress: {serverError}</p>}
-              {tab === "console" ? (
+              {tab === "tables" ? (
+                <TablesView tables={tables} />
+              ) : tab === "console" ? (
                 result ? (
                   <>
                     {result.logs.map((l, i) => (
@@ -247,7 +278,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {result.error && <pre className="mt-1 whitespace-pre-wrap text-red-300">{result.error}</pre>}
                   </>
                 ) : (
-                  <p className="text-faint">Press Run to see your output. Submit checks your solution.</p>
+                  <p className="text-faint">
+                    Press Run to see your output. Submit checks your solution.
+                    {isPython && " Python loads the first time you run code, which takes a few seconds."}
+                    {hasTables && " The Tables tab shows the data your query starts with."}
+                  </p>
                 )
               ) : result ? (
                 <ul className="space-y-1.5 font-sans text-sm">
@@ -284,6 +319,56 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
       </div>
 
       {reward && <RewardModal reward={reward} nextSlug={nextSlug} onClose={() => setReward(null)} />}
+    </div>
+  );
+}
+
+function TablesView({ tables }: { tables: TablePreview[] | { error: string } | null }) {
+  if (!tables) {
+    return (
+      <p className="flex items-center gap-2 text-faint">
+        <Loader2 size={14} className="animate-spin" /> Loading tables…
+      </p>
+    );
+  }
+  if ("error" in tables) return <p className="text-red-300">{tables.error}</p>;
+  if (tables.length === 0) return <p className="text-faint">This lesson starts with an empty database.</p>;
+  return (
+    <div className="space-y-4">
+      {tables.map((t) => (
+        <div key={t.name}>
+          <p className="mb-1 flex items-center gap-1.5 font-sans text-xs font-extrabold uppercase tracking-wide text-muted">
+            <Table2 size={14} /> {t.name}
+            <span className="font-bold normal-case tracking-normal text-faint">
+              · {t.values.length} {t.values.length === 1 ? "row" : "rows"}
+            </span>
+          </p>
+          <div className="overflow-x-auto rounded-lg border border-line">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-card-2 text-muted">
+                <tr>
+                  {t.columns.map((c) => (
+                    <th key={c} className="whitespace-nowrap px-2.5 py-1.5 font-bold">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.values.map((row, i) => (
+                  <tr key={i} className="border-t border-line">
+                    {row.map((v, j) => (
+                      <td key={j} className={`whitespace-nowrap px-2.5 py-1 ${v === "NULL" ? "italic text-faint" : "text-ink"}`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

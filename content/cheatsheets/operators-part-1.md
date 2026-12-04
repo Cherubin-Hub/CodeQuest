@@ -19,3 +19,11 @@ x++;     x--;
 Math.floor(7 / 2);   // 3
 n % 2 === 0;         // is n even?
 ```
+
+## === vs ==
+```js
+7 === "7";   // false (type must match)
+7 == "7";    // true  (converts first)
+7 !== "7";   // true
+```
+Always prefer `===` and `!==`.

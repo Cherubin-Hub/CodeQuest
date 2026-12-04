@@ -1,10 +1,19 @@
-// Loads course content from /content (course.json + lessons/*.md + cheatsheets/*.md).
+// Loads course content. Each journey (learning path) lives in its own folder:
+//   content/            → Software Engineer (JavaScript)  — also holds the missions
+//   content/python/     → Python
+//   content/sql/        → SQL (SQLite)
+// with course.json + lessons/*.md + cheatsheets/*.md inside.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { LessonTest } from "../lib/runner/harness.ts";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
+const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
+
+/** Journey folders, relative to /content. Add a folder here to ship a new journey. */
+export const JOURNEY_DIRS = ["", "python", "sql"];
+
+export type Language = "javascript" | "python" | "sql";
 
 export type Lesson = {
   slug: string;
@@ -18,11 +27,13 @@ export type Lesson = {
   hint: string;
   starter: string;
   solution: string;
+  /** SQL lessons: script that builds the starting database before each run. */
+  setup: string;
   tests: LessonTest[];
 };
 
 export type Chapter = { slug: string; title: string; position: number; cheatSheet: string; lessons: Lesson[] };
-export type Course = { step: number; slug: string; title: string; description: string; chapters: Chapter[] };
+export type Course = { step: number; slug: string; title: string; description: string; language: Language; chapters: Chapter[] };
 export type Mission = { code: string; title: string; target: number; xp_reward: number; gem_reward: number };
 export type Content = {
   path: { slug: string; title: string; description: string };
@@ -30,10 +41,10 @@ export type Content = {
   missions: Mission[];
 };
 
-const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode"]);
+const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode", "result", "rows", "columns"]);
 
-function parseLesson(slug: string, position: number): Lesson {
-  const file = join(root, "lessons", `${slug}.md`);
+export function parseLesson(slug: string, position: number, dir = ""): Lesson {
+  const file = join(contentRoot, dir, "lessons", `${slug}.md`);
   const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(raw);
   if (!fm) throw new Error(`${slug}: missing front matter`);
@@ -79,17 +90,22 @@ function parseLesson(slug: string, position: number): Lesson {
     hint: sections.hint ?? "",
     starter: sections.starter,
     solution: sections.solution,
+    setup: sections.setup ?? "",
     tests,
   };
 }
 
-export function loadContent(): Content {
+type RawCourse = { step: number; slug: string; title: string; description: string; language?: Language; chapters: { slug: string; title: string; lessons: string[] }[] };
+
+export function loadContent(dir = ""): Content {
+  const root = join(contentRoot, dir);
   const course = JSON.parse(readFileSync(join(root, "course.json"), "utf8"));
   return {
     path: course.path,
-    missions: course.missions,
-    courses: course.courses.map((c: { step: number; slug: string; title: string; description: string; chapters: { slug: string; title: string; lessons: string[] }[] }) => ({
+    missions: course.missions ?? [],
+    courses: course.courses.map((c: RawCourse) => ({
       ...c,
+      language: c.language ?? course.language ?? "javascript",
       chapters: c.chapters.map((ch, ci) => {
         const sheet = join(root, "cheatsheets", `${ch.slug}.md`);
         return {
@@ -97,9 +113,14 @@ export function loadContent(): Content {
           title: ch.title,
           position: ci + 1,
           cheatSheet: existsSync(sheet) ? readFileSync(sheet, "utf8").replace(/\r\n/g, "\n").trim() : "",
-          lessons: ch.lessons.map((slug, li) => parseLesson(slug, li + 1)),
+          lessons: ch.lessons.map((slug, li) => parseLesson(slug, li + 1, dir)),
         };
       }),
     })),
   };
+}
+
+/** Every journey's content, in JOURNEY_DIRS order. */
+export function loadAllContent(): (Content & { dir: string })[] {
+  return JOURNEY_DIRS.map((dir) => ({ ...loadContent(dir), dir }));
 }

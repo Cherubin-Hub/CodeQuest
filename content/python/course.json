@@ -1,0 +1,201 @@
+{
+  "path": {
+    "slug": "python",
+    "title": "Python",
+    "description": "Learn Python from your first print() to real projects, one quest at a time."
+  },
+  "language": "python",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "python-fundamentals",
+      "title": "Python Fundamentals",
+      "description": "Build a strong foundation: variables, operators, decisions, loops, functions and lists.",
+      "chapters": [
+        {
+          "slug": "py-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "hello-python",
+            "py-comments",
+            "py-printing-values"
+          ]
+        },
+        {
+          "slug": "py-variables",
+          "title": "Variables",
+          "lessons": [
+            "py-variables",
+            "py-strings",
+            "py-numbers",
+            "py-booleans",
+            "py-naming",
+            "py-none",
+            "mastery-py-profile"
+          ]
+        },
+        {
+          "slug": "py-operators-1",
+          "title": "Operators Part 1",
+          "lessons": [
+            "py-arithmetic",
+            "py-floor-division-modulo",
+            "py-power-shortcuts",
+            "py-comparison",
+            "recap-py-simple-math"
+          ]
+        },
+        {
+          "slug": "py-operators-2",
+          "title": "Operators Part 2",
+          "lessons": [
+            "py-logical",
+            "py-truthy-falsy",
+            "py-chained-comparisons",
+            "py-membership",
+            "recap-py-simple-logic"
+          ]
+        },
+        {
+          "slug": "py-decisions",
+          "title": "Decision Making",
+          "lessons": [
+            "py-if-else",
+            "py-elif",
+            "py-nested-if",
+            "py-match",
+            "recap-py-calculator"
+          ]
+        },
+        {
+          "slug": "py-basic-io",
+          "title": "Output & Types",
+          "lessons": [
+            "py-f-strings",
+            "py-print-sep-end",
+            "py-type",
+            "py-int-float",
+            "py-str-round",
+            "recap-py-receipt"
+          ]
+        },
+        {
+          "slug": "py-project-pizza",
+          "title": "Project: Pizza Party Planner",
+          "lessons": [
+            "pizza-guests",
+            "pizza-slices",
+            "pizza-cost",
+            "pizza-split",
+            "pizza-summary"
+          ]
+        },
+        {
+          "slug": "py-loops",
+          "title": "Loops",
+          "lessons": [
+            "py-for-range",
+            "py-while",
+            "py-break",
+            "py-continue",
+            "py-accumulators",
+            "py-nested-loops",
+            "py-loop-strings",
+            "mastery-py-fizzbuzz",
+            "recap-py-factorial"
+          ]
+        },
+        {
+          "slug": "py-functions",
+          "title": "Functions",
+          "lessons": [
+            "py-def",
+            "py-params-return",
+            "py-default-args",
+            "py-keyword-args",
+            "py-scope",
+            "py-return-early",
+            "recap-py-validation"
+          ]
+        },
+        {
+          "slug": "py-project-grades",
+          "title": "Project: Grade Report",
+          "lessons": [
+            "grades-letter",
+            "grades-average",
+            "grades-report",
+            "grades-honors"
+          ]
+        },
+        {
+          "slug": "py-lists-basics",
+          "title": "Lists Basics",
+          "lessons": [
+            "py-lists",
+            "py-list-index",
+            "py-list-change",
+            "py-list-append-insert",
+            "py-list-remove-pop",
+            "py-list-len-in",
+            "recap-py-backpack"
+          ]
+        },
+        {
+          "slug": "py-iterating",
+          "title": "Iterating Over Sequences",
+          "lessons": [
+            "py-for-list",
+            "py-enumerate",
+            "py-range-len",
+            "recap-py-scores"
+          ]
+        },
+        {
+          "slug": "py-lists-advanced",
+          "title": "Lists Advanced",
+          "lessons": [
+            "py-slicing",
+            "py-sort-sorted",
+            "py-min-max-sum",
+            "recap-py-leaderboard"
+          ]
+        },
+        {
+          "slug": "py-project-habits",
+          "title": "Project: Habit Tracker",
+          "lessons": [
+            "habits-setup",
+            "habits-add",
+            "habits-check",
+            "habits-streak",
+            "habits-report"
+          ]
+        },
+        {
+          "slug": "py-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-py-staircase",
+            "final-py-stats",
+            "final-py-budget"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "python-logic-flow",
+      "title": "Python Logic & Flow",
+      "description": "Dictionaries, sets, comprehensions, error handling and higher-order functions.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "python-oop",
+      "title": "Object-Oriented Python",
+      "description": "Classes, inheritance, special methods and design patterns.",
+      "chapters": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Terminal } from "lucide-react";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { getActiveDays, getDailyMissions, getJourney, getLeaderboard, getProfile, type Journey } from "@/lib/data";
+import { getActiveDays, getDailyMissions, getJourneySummaries, getLeaderboard, getProfile } from "@/lib/data";
 import {
   addDays,
   leagueForLevel,
@@ -22,23 +22,9 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
   return <section className={`rounded-xl border border-line bg-card p-4 ${className}`}>{children}</section>;
 }
 
-function journeySummary(journey: Journey) {
-  const course =
-    journey.current?.course ?? journey.courses.findLast((c) => c.totalLessons > 0) ?? journey.courses[0];
-  return {
-    pathTitle: journey.path.title,
-    step: course?.step ?? 1,
-    totalSteps: journey.path.totalSteps,
-    courseTitle: course?.title ?? "",
-    percent: course?.totalLessons ? Math.round((course.completedLessons / course.totalLessons) * 100) : 0,
-    started: journey.courses
-      .filter((c) => c.completedLessons > 0)
-      .map((c) => ({ slug: c.slug, title: c.title, step: c.step, completed: c.completedLessons, total: c.totalLessons })),
-  };
-}
-
 export async function StatsBar({ profile: p }: { profile: Profile }) {
-  const [days, journey] = await Promise.all([getActiveDays(), getJourney()]);
+  const [days, journeys] = await Promise.all([getActiveDays(), getJourneySummaries()]);
+  const currentJourney = journeys.find((j) => j.slug === p.current_path) ?? journeys[0];
   const activeDays = new Set(days);
   const streak = liveStreak(p.streak_current, p.last_active_date, p.timezone);
   const today = todayIn(p.timezone);
@@ -50,8 +36,11 @@ export async function StatsBar({ profile: p }: { profile: Profile }) {
 
   return (
     <div className="flex items-center justify-between px-2 py-1 text-[0.95rem] font-extrabold">
-      {journey ? (
-        <JourneyButton {...journeySummary(journey)} />
+      {currentJourney ? (
+        <JourneyButton
+          current={currentJourney}
+          others={journeys.filter((j) => j.slug !== currentJourney.slug && j.completedLessons > 0)}
+        />
       ) : (
         <span className="px-2 text-primary">
           <Terminal size={20} />

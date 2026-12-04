@@ -2,12 +2,17 @@
 -- Safe to re-run: rows are upserted by slug/code.
 begin;
 
+-- Park existing positions out of the way so chapters/lessons can be reordered
+-- without tripping the unique (parent, position) constraints mid-upsert.
+update public.chapters set position = position + 100000 where position < 100000;
+update public.lessons set position = position + 100000 where position < 100000;
+
 insert into public.paths (slug, title, description) values ($cq$software-engineer$cq$, $cq$Software Engineer$cq$, $cq$Go from zero to job-ready software engineer, one quest at a time.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 1, $cq$javascript-fundamentals$cq$, $cq$JavaScript Fundamentals$cq$, $cq$Learn the building blocks of programming with JavaScript.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$javascript-fundamentals$cq$, $cq$JavaScript Fundamentals$cq$, $cq$Learn the building blocks of programming with JavaScript.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$introduction$cq$, $cq$Introduction$cq$, $cq$## Printing
@@ -24,7 +29,7 @@ console.log("Level", 6);        // several values → "Level 6"
 ```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 1, $cq$hello-world$cq$, $cq$theory_practice$cq$, $cq$Hello, World!$cq$, $cq$Every coding journey starts with the same two words: **Hello, World!**
 
 In JavaScript we print text with `console.log()`. Whatever you put between the parentheses is shown in the console:
@@ -35,13 +40,13 @@ console.log("Hi there!");
 
 Text in JavaScript is called a **string** and is wrapped in quotes. Both `"double"` and `'single'` quotes work.
 
-The semicolon `;` at the end marks the end of a statement. It's optional in most cases, but good practice.$cq$, $cq$Print exactly `Hello, World!` to the console.$cq$, $cq$Use `console.log("...")` and copy the text exactly — capital H, capital W and the exclamation mark.$cq$, $cq$// Write your code below$cq$, $cq$[{"type":"output","name":"Prints \"Hello, World!\"","value":"Hello, World!"}]$cq$::jsonb, 10, 2
+The semicolon `;` at the end marks the end of a statement. It's optional in most cases, but good practice.$cq$, $cq$Print exactly `Hello, World!` to the console.$cq$, $cq$Use `console.log("...")` and copy the text exactly — capital H, capital W and the exclamation mark.$cq$, $cq$// Write your code below$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints \"Hello, World!\"","value":"Hello, World!"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$introduction$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 2, $cq$comments$cq$, $cq$theory_practice$cq$, $cq$Comments$cq$, $cq$**Comments** are notes for humans. JavaScript ignores them completely.
 
 ```js
@@ -58,13 +63,13 @@ console.log("Comments don't run"); // a comment can follow code too
 Use comments to explain *why* your code does something, or to temporarily switch a line off ("commenting it out").$cq$, $cq$The starter code prints two lines, but we only want the second one.
 
 Turn the first `console.log` into a comment so only `I will be printed` is shown.$cq$, $cq$Put `//` at the start of the first line.$cq$, $cq$console.log("I should not be printed");
-console.log("I will be printed");$cq$, $cq$[{"type":"output","name":"Only the second line is printed","value":"I will be printed"},{"type":"code","name":"Uses a // comment","value":"/\\/\\//"}]$cq$::jsonb, 10, 2
+console.log("I will be printed");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Only the second line is printed","value":"I will be printed"},{"type":"code","name":"Uses a // comment","value":"/\\/\\//"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$introduction$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 3, $cq$printing-values$cq$, $cq$theory_practice$cq$, $cq$Printing Multiple Values$cq$, $cq$`console.log` can print more than one value at a time. Separate them with commas and they're printed with a space in between:
 
 ```js
@@ -82,10 +87,42 @@ console.log("Second");
 ```
 Lessons completed: 3
 Streak days: 7
-```$cq$, $cq$`console.log("Lessons completed:", 3);`$cq$, $cq$// Print two lines$cq$, $cq$[{"type":"output","name":"Prints both lines","value":"Lessons completed: 3\\nStreak days: 7"},{"type":"code","name":"Passes a number as a separate value","value":"/,\\s*3\\s*\\)/"}]$cq$::jsonb, 10, 2
+```$cq$, $cq$`console.log("Lessons completed:", 3);`$cq$, $cq$// Print two lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both lines","value":"Lessons completed: 3\\nStreak days: 7"},{"type":"code","name":"Passes a number as a separate value","value":"/,\\s*3\\s*\\)/"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$introduction$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$code-structure$cq$, $cq$theory_practice$cq$, $cq$Code Structure$cq$, $cq$A JavaScript program is a list of **statements**: small instructions that run one after another, top to bottom. Each statement usually ends with a **semicolon** `;`, like a full stop at the end of a sentence.
+
+```js
+console.log("Loading quest...");
+console.log("Quest ready!");
+```
+
+Good habits:
+
+- Put **one statement per line**, so your code is easy to read.
+- End each statement with `;`. JavaScript can sometimes guess where a statement ends, but being explicit avoids surprises.
+
+JavaScript is also **case sensitive**: `console.log` and `console.Log` are two different things. Only the lowercase version exists, so this line crashes:
+
+```js
+console.Log("Hi!"); // TypeError: console.Log is not a function
+```$cq$, $cq$The starter code has a few problems: two statements are squeezed onto one line, and one uses the wrong capitalisation.
+
+Fix it so that each statement sits on its own line, ends with a semicolon, and uses `console.log` (all lowercase). The program must print exactly:
+
+```
+Level 1
+Player: Nova
+Coins: 50
+```$cq$, $cq$Split the first line in two, and change `console.Log` to `console.log`.$cq$, $cq$console.log("Level 1"); console.log("Player: Nova");
+console.Log("Coins: 50");$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"No capitalised console.Log","value":"/console\\.Log/"},{"type":"nocode","name":"One statement per line","value":"/;[ \\t]*console/"},{"type":"code","name":"Every statement ends with a semicolon","value":"/^(\\s*console\\.log\\([^\\n]*\\);\\s*)+$/"},{"type":"output","name":"Prints the three lines","value":"Level 1\\nPlayer: Nova\\nCoins: 50"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
@@ -108,10 +145,21 @@ typeof 42;            // "number"
 Number("42");         // 42
 "code".length;        // 4
 `Hi, ${name}!`;       // template literal
+```
+
+## Naming
+- camelCase: `playerName`, `isGameOver`
+- No leading digit, no spaces/dashes, no keywords
+- Case sensitive: `score` ≠ `Score`
+
+## Empty values
+```js
+let quest;          // undefined (not set yet)
+let pet = null;     // null (empty on purpose)
 ```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 1, $cq$let-variables$cq$, $cq$theory_practice$cq$, $cq$Declaring Variables with let$cq$, $cq$A **variable** is a labelled box that stores a value so you can use it later.
 
 Create one with `let`, give it a name, and assign a value with `=`:
@@ -127,13 +175,13 @@ console.log(score); // 15
 Variable names usually use **camelCase**: `playerName`, `totalScore`.$cq$, $cq$1. Declare a variable `level` with the value `1`.
 2. Print it.
 3. Change `level` to `2`.
-4. Print it again.$cq$, $cq$Only use `let` the first time. After that just write `level = 2;`.$cq$, $cq$// Declare your variable here$cq$, $cq$[{"type":"code","name":"Declares level with let","value":"/let\\s+level\\s*=/"},{"type":"output","name":"Prints 1 then 2","value":"1\\n2"},{"type":"expr","name":"level ends up as 2","value":"level === 2"}]$cq$::jsonb, 10, 2
+4. Print it again.$cq$, $cq$Only use `let` the first time. After that just write `level = 2;`.$cq$, $cq$// Declare your variable here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Declares level with let","value":"/let\\s+level\\s*=/"},{"type":"output","name":"Prints 1 then 2","value":"1\\n2"},{"type":"expr","name":"level ends up as 2","value":"level === 2"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 2, $cq$const-variables$cq$, $cq$theory_practice$cq$, $cq$Constants with const$cq$, $cq$Some values should never change. Declare those with `const`:
 
 ```js
@@ -147,13 +195,13 @@ Print them in one `console.log` so the output is:
 
 ```
 CodeQuest 50
-```$cq$, $cq$`console.log(GAME_NAME, MAX_LEVEL);`$cq$, $cq$// Declare two constants$cq$, $cq$[{"type":"code","name":"Uses const for GAME_NAME","value":"/const\\s+GAME_NAME\\s*=/"},{"type":"code","name":"Uses const for MAX_LEVEL","value":"/const\\s+MAX_LEVEL\\s*=/"},{"type":"output","name":"Prints \"CodeQuest 50\"","value":"CodeQuest 50"}]$cq$::jsonb, 10, 2
+```$cq$, $cq$`console.log(GAME_NAME, MAX_LEVEL);`$cq$, $cq$// Declare two constants$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses const for GAME_NAME","value":"/const\\s+GAME_NAME\\s*=/"},{"type":"code","name":"Uses const for MAX_LEVEL","value":"/const\\s+MAX_LEVEL\\s*=/"},{"type":"output","name":"Prints \"CodeQuest 50\"","value":"CodeQuest 50"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 3, $cq$strings$cq$, $cq$theory_practice$cq$, $cq$Strings$cq$, $cq$A **string** is a piece of text. You can join strings together with `+` (this is called *concatenation*):
 
 ```js
@@ -179,13 +227,13 @@ Welcome, Nova! Your name has 4 letters.
 ```
 
 Use `hero` and `hero.length` — don't type `Nova` or `4` yourself.$cq$, $cq$Start with a backtick, then `Welcome, ${hero}! Your name has ${hero.length} letters.` and close with a backtick.$cq$, $cq$const hero = "Nova";
-// Print the welcome message$cq$, $cq$[{"type":"output","name":"Prints the welcome message","value":"Welcome, Nova! Your name has 4 letters."},{"type":"code","name":"Uses a template literal with hero","value":"/`[^`]*\\$\\{\\s*hero/"},{"type":"code","name":"Uses hero.length","value":"/hero\\.length/"}]$cq$::jsonb, 10, 2
+// Print the welcome message$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the welcome message","value":"Welcome, Nova! Your name has 4 letters."},{"type":"code","name":"Uses a template literal with hero","value":"/`[^`]*\\$\\{\\s*hero/"},{"type":"code","name":"Uses hero.length","value":"/hero\\.length/"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 4, $cq$numbers$cq$, $cq$theory_practice$cq$, $cq$Numbers$cq$, $cq$JavaScript has a single **number** type for both whole numbers and decimals:
 
 ```js
@@ -208,13 +256,13 @@ console.log(Number("5") + 5); // 10
 ```$cq$, $cq$The variable `input` holds the text `"42"`.
 
 Create a variable `answer` that holds `input` converted to a **number**, then print `answer + 8` (it should print `50`).$cq$, $cq$`const answer = Number(input);`$cq$, $cq$const input = "42";
-// Convert input and print answer + 8$cq$, $cq$[{"type":"expr","name":"answer is the number 42","value":"answer === 42"},{"type":"output","name":"Prints 50","value":"50"}]$cq$::jsonb, 10, 2
+// Convert input and print answer + 8$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"answer is the number 42","value":"answer === 42"},{"type":"output","name":"Prints 50","value":"50"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 5, $cq$booleans$cq$, $cq$theory_practice$cq$, $cq$Booleans$cq$, $cq$A **boolean** has only two possible values: `true` or `false`. They answer yes/no questions:
 
 ```js
@@ -232,14 +280,80 @@ console.log(typeof "hello"); // string
 
 Booleans will become very important when we start making decisions with `if`.$cq$, $cq$Create a variable `isLearning` set to `true` and `isBored` set to `false`.
 
-Then print the **type** of `isLearning` using `typeof`.$cq$, $cq$`console.log(typeof isLearning);`$cq$, $cq$// Your code here$cq$, $cq$[{"type":"expr","name":"isLearning is true","value":"isLearning === true"},{"type":"expr","name":"isBored is false","value":"isBored === false"},{"type":"output","name":"Prints boolean","value":"boolean"}]$cq$::jsonb, 10, 2
+Then print the **type** of `isLearning` using `typeof`.$cq$, $cq$`console.log(typeof isLearning);`$cq$, $cq$// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"isLearning is true","value":"isLearning === true"},{"type":"expr","name":"isBored is false","value":"isBored === false"},{"type":"output","name":"Prints boolean","value":"boolean"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 6, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put everything from this chapter together! 🏆
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$naming-conventions$cq$, $cq$theory_practice$cq$, $cq$Naming Conventions$cq$, $cq$Good variable names make your code read like a story. JavaScript developers use **camelCase**: start lowercase, then capitalise the first letter of each new word.
+
+```js
+let playerName = "Kai";
+let coffeeCupsToday = 3;
+let isGameOver = false;
+```
+
+Some rules are enforced by JavaScript itself:
+
+| Rule | ❌ Not allowed | ✅ Allowed |
+|------|---------------|-----------|
+| Can't start with a digit | `2ndPlayer` | `player2` |
+| No spaces or dashes | `high score`, `high-score` | `highScore` |
+| Not a reserved keyword | `let`, `const`, `if` | `letter`, `ifReady` |
+
+Letters, digits, `_` and `$` are fine. Names are case sensitive too: `score` and `Score` are different variables.
+
+Beyond the rules, pick **descriptive** names. `x` tells you nothing, but `bossHealth` tells you exactly what's stored.$cq$, $cq$Create three variables with descriptive camelCase names:
+
+- `playerLevel` set to `7`
+- `favoriteSnack` set to `"popcorn"`
+- `hasShield` set to `true`
+
+Then print them on one line with a single `console.log`. Expected output: `7 popcorn true`$cq$, $cq$`const playerLevel = 7;` and then `console.log(playerLevel, favoriteSnack, hasShield);`$cq$, $cq$// Create playerLevel, favoriteSnack and hasShield
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"playerLevel is 7","value":"playerLevel === 7"},{"type":"expr","name":"favoriteSnack is \"popcorn\"","value":"favoriteSnack === 'popcorn'"},{"type":"expr","name":"hasShield is true","value":"hasShield === true"},{"type":"output","name":"Prints 7 popcorn true","value":"7 popcorn true"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$empty-values$cq$, $cq$theory_practice$cq$, $cq$undefined and null$cq$, $cq$Sometimes a variable has no real value yet. JavaScript has two special values for "nothing":
+
+| Value | Meaning | Who sets it? |
+|-------|---------|--------------|
+| `undefined` | "no value was given yet" | JavaScript, automatically |
+| `null` | "intentionally empty" | You, on purpose |
+
+```js
+let nextQuest;               // declared, but never assigned
+console.log(nextQuest);      // undefined
+
+let equippedWeapon = null;   // we chose: nothing equipped
+console.log(equippedWeapon); // null
+
+equippedWeapon = "Sword";    // later we pick one up
+console.log(equippedWeapon); // Sword
+```
+
+An easy way to remember it: `undefined` means *"not set yet"*, while `null` means *"I checked, and there's nothing here"*.$cq$, $cq$1. Declare a variable `secretLevel` with `let` but **don't** give it a value.
+2. Create a variable `currentPet` with `let` and set it to `null` on purpose (the player has no pet yet).
+3. Print both on one line.
+4. Then set `currentPet` to `"Dragon"` and print it on a new line.
+
+Expected output:
+```
+undefined null
+Dragon
+```$cq$, $cq$`let secretLevel;` creates a variable whose value is `undefined`.$cq$, $cq$// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"secretLevel is undefined","value":"secretLevel === undefined"},{"type":"code","name":"currentPet starts as null","value":"/currentPet\\s*=\\s*null/"},{"type":"expr","name":"currentPet ends as \"Dragon\"","value":"currentPet === 'Dragon'"},{"type":"output","name":"Prints undefined null, then Dragon","value":"undefined null\\nDragon"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put everything from this chapter together! 🏆
 
 You'll combine `const`, `let`, strings, numbers, booleans and template literals to build a small **player profile card**.
 
@@ -257,10 +371,10 @@ XP: 150
 Pro member: false
 ```
 
-Use template literals for all three lines.$cq$, $cq$`xp` must be declared with `let` because it changes: `xp = xp + 30;`$cq$, $cq$// Build the profile card$cq$, $cq$[{"type":"code","name":"username is a const","value":"/const\\s+username\\s*=/"},{"type":"code","name":"xp is declared with let","value":"/let\\s+xp\\s*=\\s*120/"},{"type":"expr","name":"xp ends at 150","value":"xp === 150"},{"type":"expr","name":"isPro is false","value":"isPro === false"},{"type":"output","name":"Prints the profile card","value":"Player: pixel_dev\\nXP: 150\\nPro member: false"}]$cq$::jsonb, 25, 5
+Use template literals for all three lines.$cq$, $cq$`xp` must be declared with `let` because it changes: `xp = xp + 30;`$cq$, $cq$// Build the profile card$cq$, $cq$$cq$, $cq$[{"type":"code","name":"username is a const","value":"/const\\s+username\\s*=/"},{"type":"code","name":"xp is declared with let","value":"/let\\s+xp\\s*=\\s*120/"},{"type":"expr","name":"xp ends at 150","value":"xp === 150"},{"type":"expr","name":"isPro is false","value":"isPro === false"},{"type":"output","name":"Prints the profile card","value":"Player: pixel_dev\\nXP: 150\\nPro member: false"}]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
@@ -284,10 +398,18 @@ x++;     x--;
 ```js
 Math.floor(7 / 2);   // 3
 n % 2 === 0;         // is n even?
-```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+```
+
+## === vs ==
+```js
+7 === "7";   // false (type must match)
+7 == "7";    // true  (converts first)
+7 !== "7";   // true
+```
+Always prefer `===` and `!==`.$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 1, $cq$arithmetic-operators$cq$, $cq$theory_practice$cq$, $cq$Arithmetic Operators$cq$, $cq$JavaScript can do maths just like a calculator:
 
 | Operator | Meaning        | Example  | Result |
@@ -312,13 +434,13 @@ console.log((2 + 3) * 4); // 20
 
 Then print all four in one `console.log`, separated by commas (output: `16 8 48 3`).$cq$, $cq$`const sum = a + b;` — and so on for the others.$cq$, $cq$const a = 12;
 const b = 4;
-// Your code here$cq$, $cq$[{"type":"expr","name":"sum is 16","value":"sum === 16"},{"type":"expr","name":"difference is 8","value":"difference === 8"},{"type":"expr","name":"product is 48","value":"product === 48"},{"type":"expr","name":"quotient is 3","value":"quotient === 3"},{"type":"code","name":"Uses operators on a and b","value":"/a\\s*\\*\\s*b/"},{"type":"output","name":"Prints 16 8 48 3","value":"16 8 48 3"}]$cq$::jsonb, 10, 2
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"sum is 16","value":"sum === 16"},{"type":"expr","name":"difference is 8","value":"difference === 8"},{"type":"expr","name":"product is 48","value":"product === 48"},{"type":"expr","name":"quotient is 3","value":"quotient === 3"},{"type":"code","name":"Uses operators on a and b","value":"/a\\s*\\*\\s*b/"},{"type":"output","name":"Prints 16 8 48 3","value":"16 8 48 3"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 2, $cq$mastery-pizza-split$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🍕 **Pizza night!** Your team ordered pizzas and needs to split the bill fairly.
 
 Use what you know about arithmetic operators and parentheses to solve it.$cq$, $cq$Given:
@@ -344,13 +466,13 @@ Each pays: 10.5
 const pricePerPizza = 12;
 const deliveryFee = 6;
 const people = 4;
-// Your code here$cq$, $cq$[{"type":"expr","name":"total is 42","value":"total === 42"},{"type":"expr","name":"perPerson is 10.5","value":"perPerson === 10.5"},{"type":"code","name":"Calculates with the variables","value":"/pizzas\\s*\\*\\s*pricePerPizza|pricePerPizza\\s*\\*\\s*pizzas/"},{"type":"output","name":"Prints the bill","value":"Total: 42\\nEach pays: 10.5"}]$cq$::jsonb, 25, 5
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total is 42","value":"total === 42"},{"type":"expr","name":"perPerson is 10.5","value":"perPerson === 10.5"},{"type":"code","name":"Calculates with the variables","value":"/pizzas\\s*\\*\\s*pricePerPizza|pricePerPizza\\s*\\*\\s*pizzas/"},{"type":"output","name":"Prints the bill","value":"Total: 42\\nEach pays: 10.5"}]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 3, $cq$modulo-operator$cq$, $cq$theory_practice$cq$, $cq$Modulo Operator$cq$, $cq$The **modulo** operator `%` gives you the **remainder** after division:
 
 ```js
@@ -371,13 +493,13 @@ Create:
 - `minutes` → the leftover minutes, using `%`
 
 Print `2h 15m` using a template literal.$cq$, $cq$`const minutes = totalMinutes % 60;`$cq$, $cq$const totalMinutes = 135;
-// Your code here$cq$, $cq$[{"type":"expr","name":"hours is 2","value":"hours === 2"},{"type":"expr","name":"minutes is 15","value":"minutes === 15"},{"type":"code","name":"Uses the % operator","value":"/%\\s*60/"},{"type":"output","name":"Prints 2h 15m","value":"2h 15m"}]$cq$::jsonb, 10, 2
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"hours is 2","value":"hours === 2"},{"type":"expr","name":"minutes is 15","value":"minutes === 15"},{"type":"code","name":"Uses the % operator","value":"/%\\s*60/"},{"type":"output","name":"Prints 2h 15m","value":"2h 15m"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 4, $cq$mastery-even-odd$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🎲 **Dice game.** In this game a player rolls two dice. The total decides what happens next.
 
 You'll need the modulo operator and a comparison (`===` checks whether two values are equal and gives a boolean).$cq$, $cq$Given `die1 = 4` and `die2 = 5`:
@@ -394,13 +516,13 @@ Even: false
 Remainder: 1
 ```$cq$, $cq$`const isEven = total % 2 === 0;`$cq$, $cq$const die1 = 4;
 const die2 = 5;
-// Your code here$cq$, $cq$[{"type":"expr","name":"total is 9","value":"total === 9"},{"type":"expr","name":"isEven is the boolean false","value":"isEven === false"},{"type":"expr","name":"remainder is 1","value":"remainder === 1"},{"type":"code","name":"Checks evenness with % 2","value":"/%\\s*2/"},{"type":"output","name":"Prints all three lines","value":"Total: 9\\nEven: false\\nRemainder: 1"}]$cq$::jsonb, 25, 5
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total is 9","value":"total === 9"},{"type":"expr","name":"isEven is the boolean false","value":"isEven === false"},{"type":"expr","name":"remainder is 1","value":"remainder === 1"},{"type":"code","name":"Checks evenness with % 2","value":"/%\\s*2/"},{"type":"output","name":"Prints all three lines","value":"Total: 9\\nEven: false\\nRemainder: 1"}]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 5, $cq$arithmetic-shortcuts$cq$, $cq$theory_practice$cq$, $cq$Arithmetic Shortcuts$cq$, $cq$Updating a variable using its own value is so common that JavaScript has shortcuts:
 
 | Long form    | Shortcut  |
@@ -424,33 +546,14 @@ gems++;     // 16
 4. increase it by one with `++`
 
 Print `xp` (it should be `276`).$cq$, $cq$`xp += 50; xp *= 2; xp -= 25; xp++;`$cq$, $cq$let xp = 100;
-// Use shortcut operators$cq$, $cq$[{"type":"code","name":"Uses +=","value":"/\\+=/"},{"type":"code","name":"Uses *=","value":"/\\*=/"},{"type":"code","name":"Uses -=","value":"/-=/"},{"type":"code","name":"Uses ++","value":"/\\+\\+/"},{"type":"nocode","name":"Doesn't write xp = xp ...","value":"/xp\\s*=\\s*xp/"},{"type":"expr","name":"xp is 276","value":"xp === 276"},{"type":"output","name":"Prints 276","value":"276"}]$cq$::jsonb, 10, 2
+// Use shortcut operators$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses +=","value":"/\\+=/"},{"type":"code","name":"Uses *=","value":"/\\*=/"},{"type":"code","name":"Uses -=","value":"/-=/"},{"type":"code","name":"Uses ++","value":"/\\+\\+/"},{"type":"nocode","name":"Doesn't write xp = xp ...","value":"/xp\\s*=\\s*xp/"},{"type":"expr","name":"xp is 276","value":"xp === 276"},{"type":"output","name":"Prints 276","value":"276"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 4, $cq$conditionals$cq$, $cq$Conditionals$cq$, $cq$## Comparison
-`===` `!==` `>` `<` `>=` `<=` → always return a boolean.
-
-## Logical
-`&&` (and) · `||` (or) · `!` (not)
-
-## if / else if / else
-```js
-if (score >= 90) {
-  grade = "A";
-} else if (score >= 80) {
-  grade = "B";
-} else {
-  grade = "C";
-}
-```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
-on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
-
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 1, $cq$comparison-operators$cq$, $cq$theory_practice$cq$, $cq$Comparison Operators$cq$, $cq$Comparison operators compare two values and always give back a **boolean**:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$comparison-operators$cq$, $cq$theory_practice$cq$, $cq$Comparison Operators$cq$, $cq$Comparison operators compare two values and always give back a **boolean**:
 
 | Operator | Meaning                  | Example     | Result  |
 |----------|--------------------------|-------------|---------|
@@ -468,66 +571,106 @@ Always prefer `===` over `==`. The double version tries to convert types first, 
 
 Print both on one line (output: `true false`).$cq$, $cq$`const passed = score >= passMark;`$cq$, $cq$const score = 85;
 const passMark = 70;
-// Your code here$cq$, $cq$[{"type":"expr","name":"passed is true","value":"passed === true"},{"type":"expr","name":"perfect is false","value":"perfect === false"},{"type":"code","name":"Uses >=","value":"/>=/"},{"type":"code","name":"Uses ===","value":"/===/"},{"type":"output","name":"Prints true false","value":"true false"}]$cq$::jsonb, 10, 2
-from public.chapters where slug = $cq$conditionals$cq$
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"passed is true","value":"passed === true"},{"type":"expr","name":"perfect is false","value":"perfect === false"},{"type":"code","name":"Uses >=","value":"/>=/"},{"type":"code","name":"Uses ===","value":"/===/"},{"type":"output","name":"Prints true false","value":"true false"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 2, $cq$if-else$cq$, $cq$theory_practice$cq$, $cq$if / else$cq$, $cq$`if` runs a block of code **only when a condition is true**. `else` runs when it's false:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$strict-vs-loose-equality$cq$, $cq$theory_practice$cq$, $cq$Strict vs Loose Equality$cq$, $cq$JavaScript has two ways to check equality:
+
+| Operator | Name | Compares types? |
+|----------|------|-----------------|
+| `===` / `!==` | strict | yes: value **and** type must match |
+| `==` / `!=` | loose | no: converts types first, then compares |
 
 ```js
-const hearts = 0;
+console.log(7 === "7");  // false (number vs string)
+console.log(7 == "7");   // true  ("7" quietly becomes 7)
 
-if (hearts > 0) {
-  console.log("Keep playing!");
-} else {
-  console.log("Game over");
-}
+console.log(0 == "");    // true  😱
+console.log(0 === "");   // false
+console.log(7 !== "7");  // true
 ```
 
-The condition goes in parentheses `( )`, and the code to run goes in curly braces `{ }`.$cq$, $cq$Given `energy = 3`:
+Loose equality tries to be helpful by converting values behind your back, and that leads to surprises like `0 == ""` being `true`. Those hidden conversions are a classic source of bugs.
 
-- if `energy` is greater than `0`, print `Ready to code!`
-- otherwise print `Time for a break`
+**Rule of thumb:** always use `===` and `!==`. Your comparisons will mean exactly what they say.$cq$, $cq$A player typed their level into a form, so it arrived as the string `"10"`, while `requiredLevel` is the number `10`.
 
-Your code must use `if` and `else`.$cq$, $cq$`if (energy > 0) { ... } else { ... }`$cq$, $cq$const energy = 3;
-// Your code here$cq$, $cq$[{"type":"code","name":"Uses if","value":"/if\\s*\\(/"},{"type":"code","name":"Uses else","value":"/else/"},{"type":"output","name":"Prints Ready to code!","value":"Ready to code!"}]$cq$::jsonb, 10, 2
-from public.chapters where slug = $cq$conditionals$cq$
+Create:
+
+- `looseMatch` → compare `typedLevel` and `requiredLevel` with `==`
+- `strictMatch` → compare them with `===`
+- `isDifferent` → compare them with `!==`
+
+Print all three on one line. Expected output: `true false true`$cq$, $cq$`const strictMatch = typedLevel === requiredLevel;`$cq$, $cq$const typedLevel = "10";
+const requiredLevel = 10;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ===","value":"/===/"},{"type":"code","name":"Uses !==","value":"/!==/"},{"type":"expr","name":"looseMatch is true","value":"looseMatch === true"},{"type":"expr","name":"strictMatch is false","value":"strictMatch === false"},{"type":"expr","name":"isDifferent is true","value":"isDifferent === true"},{"type":"output","name":"Prints true false true","value":"true false true"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 3, $cq$else-if$cq$, $cq$theory_practice$cq$, $cq$else if$cq$, $cq$When there are more than two possibilities, chain conditions with `else if`. JavaScript checks them **top to bottom** and runs only the first one that's true:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$recap-simple-math$cq$, $cq$mastery$cq$, $cq$Recap: Simple Math$cq$, $cq$You can now crunch numbers like a pro: `+ - * / **` for arithmetic, `%` for remainders, `Math.floor` to drop decimals, shortcuts like `+=` and `++`, and comparisons such as `>=` and `===` that give you a boolean. Remember to prefer `===` over `==` so types never sneak past you. Time to put it all together in one loot calculation!$cq$, $cq$A party of heroes finds a pile of gold plus a bonus chest.
 
+1. Add the bonus: increase `gold` by `bonus` using `+=`.
+2. Create `share` → each hero's equal share, rounded **down** with `Math.floor`.
+3. Create `leftover` → the coins that can't be split evenly, using `%`.
+4. Create `canBuyPotion` → `true` if `share` is at least `potionPrice`.
+5. Create `isExact` → whether `leftover` is strictly equal (`===`) to `0`.
+
+Print exactly:
+```
+Each hero gets 69 coins
+Leftover: 1
+Can buy potion: true
+Exact split: false
+```$cq$, $cq$`gold += bonus;` makes it 277. Then `Math.floor(gold / heroes)` and `gold % heroes`.$cq$, $cq$const heroes = 4;
+let gold = 250;
+const bonus = 27;
+const potionPrice = 65;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses +=","value":"/gold\\s*\\+=/"},{"type":"code","name":"Uses Math.floor and %","value":"/Math\\.floor[\\s\\S]*%|%[\\s\\S]*Math\\.floor/"},{"type":"expr","name":"gold is 277","value":"gold === 277"},{"type":"expr","name":"share and leftover are correct","value":"share === 69 && leftover === 1"},{"type":"expr","name":"Booleans are correct","value":"canBuyPotion === true && isExact === false"},{"type":"output","name":"Prints the loot report","value":"Each hero gets 69 coins\\nLeftover: 1\\nCan buy potion: true\\nExact split: false"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$operators-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$operators-part-2$cq$, $cq$Operators Part 2$cq$, $cq$## Logical
+| Op | Name | True when… |
+|----|------|------------|
+| `&&` | AND | both sides are true |
+| `\|\|` | OR | at least one side is true |
+| `!` | NOT | flips true ↔ false |
+
+## Truthy & falsy
+Falsy: `false` `0` `""` `null` `undefined` `NaN`. Everything else is truthy.
 ```js
-const hour = 14;
+!!"0";    // true
+!!0;      // false
+```
 
-if (hour < 12) {
-  console.log("Good morning");
-} else if (hour < 18) {
-  console.log("Good afternoon");
-} else {
-  console.log("Good evening");
-}
-// Good afternoon
-```$cq$, $cq$Given `streak = 12`, create a variable `badge` using `if` / `else if` / `else`:
+## Defaults
+```js
+name || "Guest";   // replaces ANY falsy value (0, "" too)
+volume ?? 50;      // replaces only null / undefined
+0 || 50;           // 50
+0 ?? 50;           // 0
+```
 
-- `streak` of 30 or more → `"Gold"`
-- `streak` of 7 or more → `"Silver"`
-- anything else → `"Bronze"`
+## Type coercion
+```js
+"5" + 1;        // "51" (+ joins strings)
+"5" - 1;        // 4    (- * / % convert to numbers)
+true + 1;       // 2
+Number("5") + 1; // 6  (convert explicitly!)
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-Then print `badge`.$cq$, $cq$Declare `let badge;` first, then assign it inside each branch. Check the biggest number first!$cq$, $cq$const streak = 12;
-// Your code here$cq$, $cq$[{"type":"code","name":"Uses else if","value":"/else\\s+if/"},{"type":"expr","name":"badge is Silver","value":"badge === 'Silver'"},{"type":"output","name":"Prints Silver","value":"Silver"}]$cq$::jsonb, 10, 2
-from public.chapters where slug = $cq$conditionals$cq$
-on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
-  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
-
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 4, $cq$logical-operators$cq$, $cq$theory_practice$cq$, $cq$Logical Operators$cq$, $cq$Combine conditions with **logical operators**:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$logical-operators$cq$, $cq$theory_practice$cq$, $cq$Logical Operators$cq$, $cq$Combine conditions with **logical operators**:
 
 | Operator | Name | True when…                  |
 |----------|------|-----------------------------|
@@ -552,13 +695,319 @@ Print all three on one line (output: `true true false`).$cq$, $cq$`const canEnte
 const level = 6;
 const isWeekend = false;
 const streak = 9;
-// Your code here$cq$, $cq$[{"type":"code","name":"Uses AND (&&)","value":"/&&/"},{"type":"code","name":"Uses OR (two pipes)","value":"/\\|\\|/"},{"type":"code","name":"Uses NOT (!)","value":"/!\\s*hasKey/"},{"type":"expr","name":"canEnter is true","value":"canEnter === true"},{"type":"expr","name":"getsBonus is true","value":"getsBonus === true"},{"type":"expr","name":"isBeginner is false","value":"isBeginner === false"},{"type":"output","name":"Prints true true false","value":"true true false"}]$cq$::jsonb, 10, 2
-from public.chapters where slug = $cq$conditionals$cq$
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses AND (&&)","value":"/&&/"},{"type":"code","name":"Uses OR (two pipes)","value":"/\\|\\|/"},{"type":"code","name":"Uses NOT (!)","value":"/!\\s*hasKey/"},{"type":"expr","name":"canEnter is true","value":"canEnter === true"},{"type":"expr","name":"getsBonus is true","value":"getsBonus === true"},{"type":"expr","name":"isBeginner is false","value":"isBeginner === false"},{"type":"output","name":"Prints true true false","value":"true true false"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-2$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$truthy-falsy$cq$, $cq$theory_practice$cq$, $cq$Truthy and Falsy$cq$, $cq$When JavaScript needs a boolean but gets some other value, it decides whether that value counts as **truthy** (acts like `true`) or **falsy** (acts like `false`).
+
+There are only a handful of **falsy** values. Memorise this list:
+
+| Falsy value | What it is |
+|-------------|------------|
+| `false` | the boolean itself |
+| `0` | the number zero |
+| `""` | an empty string |
+| `null` | intentionally empty |
+| `undefined` | not set yet |
+| `NaN` | "not a number" |
+
+**Everything else is truthy**, including `"0"`, `"false"`, `" "` (a space) and negative numbers.
+
+A double NOT `!!` turns any value into its true/false meaning:
+
+```js
+console.log(!!"Kai");    // true  (non-empty string)
+console.log(!!0);        // false
+console.log(!!"0");      // true  (it's a non-empty string!)
+console.log(!!null);     // false
+```$cq$, $cq$Use `!!` to find out how JavaScript sees each inventory value. Create:
+
+- `hasCoins` → `!!coins`
+- `hasName` → `!!nickname`
+- `hasPotion` → `!!potion`
+- `hasMotto` → `!!motto`
+
+Print all four on one line. Expected output: `false true false true`$cq$, $cq$`const hasCoins = !!coins;`. Remember: `0` and `null` are falsy, but `"0"` is a non-empty string.$cq$, $cq$const coins = 0;
+const nickname = "Pixel";
+const potion = null;
+const motto = "0";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses double NOT (!!)","value":"/!!/"},{"type":"expr","name":"hasCoins is false","value":"hasCoins === false"},{"type":"expr","name":"hasName and hasMotto are true","value":"hasName === true && hasMotto === true"},{"type":"expr","name":"hasPotion is false","value":"hasPotion === false"},{"type":"output","name":"Prints false true false true","value":"false true false true"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$short-circuit-defaults$cq$, $cq$theory_practice$cq$, $cq$Default Values with || and ??$cq$, $cq$`||` doesn't just return `true` or `false`. It returns the **first truthy value** it finds (or the last value if none are truthy). That makes it a handy way to set a fallback:
+
+```js
+const savedName = "";
+const displayName = savedName || "Guest";
+console.log(displayName); // Guest
+```
+
+But there's a catch: `||` treats **every** falsy value as missing, including `0` and `""`, which are often perfectly valid!
+
+The **nullish coalescing** operator `??` only falls back when the left side is `null` or `undefined`:
+
+| Expression | Result |
+|------------|--------|
+| `0 \|\| 10` | `10` (0 is falsy) |
+| `0 ?? 10` | `0` (0 is not null/undefined) |
+| `"" ?? "Guest"` | `""` |
+| `null ?? 10` | `10` |
+| `undefined \|\| 10` | `10` |
+
+Use `??` when `0` or `""` are real answers, and `||` when any falsy value should be replaced.$cq$, $cq$A player's settings were loaded. Some values are missing and some are zero on purpose.
+
+Create:
+
+- `volume` → `savedVolume` with a default of `50`, but keep a real `0` (use `??`)
+- `theme` → `savedTheme` with a default of `"dark"` (use `??`)
+- `title` → `savedTitle` with a default of `"Rookie"`, replacing an empty string too (use `||`)
+
+Print them on one line. Expected output: `0 dark Rookie`$cq$, $cq$`const volume = savedVolume ?? 50;` keeps the `0`, while `savedVolume || 50` would give `50`.$cq$, $cq$const savedVolume = 0;
+const savedTheme = undefined;
+const savedTitle = "";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ??","value":"/\\?\\?/"},{"type":"code","name":"Uses two pipes for title","value":"/savedTitle\\s*\\|\\|/"},{"type":"expr","name":"volume keeps 0","value":"volume === 0"},{"type":"expr","name":"theme is \"dark\"","value":"theme === 'dark'"},{"type":"expr","name":"title is \"Rookie\"","value":"title === 'Rookie'"},{"type":"output","name":"Prints 0 dark Rookie","value":"0 dark Rookie"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$type-coercion$cq$, $cq$theory_practice$cq$, $cq$Type Coercion$cq$, $cq$When an operator gets two different types, JavaScript quietly converts one of them. This is called **type coercion**, and it can be sneaky:
+
+```js
+console.log("5" + 1);   // 51  (+ with a string glues text together)
+console.log("5" - 1);   // 4   (- only works on numbers, so "5" becomes 5)
+console.log("3" * "4"); // 12
+console.log(true + 1);  // 2   (true becomes 1, false becomes 0)
+```
+
+The rule to remember: **`+` prefers strings**. If either side is a string, it joins them. The other math operators (`- * / %`) always convert to numbers.
+
+To avoid surprises, convert **explicitly** with `Number()` before doing math:
+
+```js
+const typed = "5";
+console.log(Number(typed) + 1); // 6
+```
+
+Explicit conversion makes your intent clear to anyone reading the code, including future you.$cq$, $cq$A shop form gave you numbers as strings.
+
+1. Create `glued` → `itemPrice + shipping` (watch it glue!).
+2. Create `total` → the real sum, converting both with `Number()`.
+3. Create `discounted` → `itemPrice - 5` (implicit conversion does the work).
+4. Create `vipBonus` → `isVip + 1`.
+
+Print all four on one line. Expected output: `204 24 15 2`$cq$, $cq$`const total = Number(itemPrice) + Number(shipping);`$cq$, $cq$const itemPrice = "20";
+const shipping = "4";
+const isVip = true;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses Number()","value":"/Number\\(/"},{"type":"expr","name":"glued is the string \"204\"","value":"glued === '204'"},{"type":"expr","name":"total is the number 24","value":"total === 24"},{"type":"expr","name":"discounted is 15 and vipBonus is 2","value":"discounted === 15 && vipBonus === 2"},{"type":"output","name":"Prints 204 24 15 2","value":"204 24 15 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-simple-logic$cq$, $cq$mastery$cq$, $cq$Recap: Simple Logic$cq$, $cq$You've unlocked the logic toolkit: `&&`, `||` and `!` to combine conditions, the six falsy values (`false`, `0`, `""`, `null`, `undefined`, `NaN`), `||` and `??` for fallbacks, and type coercion, where `+` glues strings but `-` converts to numbers. When in doubt, convert explicitly with `Number()`. Let's combine it all to decide whether a player may join a raid.$cq$, $cq$Build a raid check from the player data in the starter code:
+
+1. `playerName` → `rawName` with a fallback of `"Anonymous"` (an empty string should be replaced).
+2. `level` → convert `rawLevel` to a number with `Number()`.
+3. `potions` → `rawPotions` with a fallback of `3`, but keep a real `0` (use `??`).
+4. `canJoin` → `true` when `level` is at least `10` **and** the player is **not** `isBanned`.
+5. `needsSupplies` → `true` when `potions` is `0` **or** `gold` is less than `100`.
+
+Print exactly:
+```
+Anonymous (level 12)
+Can join raid: true
+Needs supplies: true
+```$cq$, $cq$`const potions = rawPotions ?? 3;` keeps the `0`. For `canJoin`, combine `level >= 10` with `!isBanned`.$cq$, $cq$const rawName = "";
+const rawLevel = "12";
+const rawPotions = 0;
+const isBanned = false;
+const gold = 250;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ?? for potions","value":"/\\?\\?/"},{"type":"expr","name":"playerName and level are correct","value":"playerName === 'Anonymous' && level === 12"},{"type":"expr","name":"potions keeps 0","value":"potions === 0"},{"type":"expr","name":"canJoin and needsSupplies are true","value":"canJoin === true && needsSupplies === true"},{"type":"output","name":"Prints the raid report","value":"Anonymous (level 12)\\nCan join raid: true\\nNeeds supplies: true"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$operators-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$conditionals$cq$, $cq$Decision Making$cq$, $cq$## Comparison
+`===` `!==` `>` `<` `>=` `<=` → always return a boolean.
+
+## Logical
+`&&` (and) · `||` (or) · `!` (not)
+
+## if / else if / else
+```js
+if (score >= 90) {
+  grade = "A";
+} else if (score >= 80) {
+  grade = "B";
+} else {
+  grade = "C";
+}
+```
+
+## Nested if
+```js
+if (hasKey) {
+  if (level >= 20) {
+    open();
+  }
+}
+```
+
+## switch
+```js
+switch (drink) {
+  case "latte":
+    price = 4;
+    break;      // stop here!
+  default:
+    price = 3;  // no case matched
+}
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$if-else$cq$, $cq$theory_practice$cq$, $cq$if / else$cq$, $cq$`if` runs a block of code **only when a condition is true**. `else` runs when it's false:
+
+```js
+const hearts = 0;
+
+if (hearts > 0) {
+  console.log("Keep playing!");
+} else {
+  console.log("Game over");
+}
+```
+
+The condition goes in parentheses `( )`, and the code to run goes in curly braces `{ }`.$cq$, $cq$Given `energy = 3`:
+
+- if `energy` is greater than `0`, print `Ready to code!`
+- otherwise print `Time for a break`
+
+Your code must use `if` and `else`.$cq$, $cq$`if (energy > 0) { ... } else { ... }`$cq$, $cq$const energy = 3;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses if","value":"/if\\s*\\(/"},{"type":"code","name":"Uses else","value":"/else/"},{"type":"output","name":"Prints Ready to code!","value":"Ready to code!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$conditionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$else-if$cq$, $cq$theory_practice$cq$, $cq$else if$cq$, $cq$When there are more than two possibilities, chain conditions with `else if`. JavaScript checks them **top to bottom** and runs only the first one that's true:
+
+```js
+const hour = 14;
+
+if (hour < 12) {
+  console.log("Good morning");
+} else if (hour < 18) {
+  console.log("Good afternoon");
+} else {
+  console.log("Good evening");
+}
+// Good afternoon
+```$cq$, $cq$Given `streak = 12`, create a variable `badge` using `if` / `else if` / `else`:
+
+- `streak` of 30 or more → `"Gold"`
+- `streak` of 7 or more → `"Silver"`
+- anything else → `"Bronze"`
+
+Then print `badge`.$cq$, $cq$Declare `let badge;` first, then assign it inside each branch. Check the biggest number first!$cq$, $cq$const streak = 12;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses else if","value":"/else\\s+if/"},{"type":"expr","name":"badge is Silver","value":"badge === 'Silver'"},{"type":"output","name":"Prints Silver","value":"Silver"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$conditionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nested-if$cq$, $cq$theory_practice$cq$, $cq$Nested if$cq$, $cq$You can put an `if` **inside** another `if`. The inner check only runs when the outer condition is true, which is perfect for decisions that come in stages.
+
+```js
+const hasTicket = true;
+const age = 15;
+
+if (hasTicket) {
+  if (age >= 16) {
+    console.log("Enjoy the late-night show!");
+  } else {
+    console.log("Enjoy the matinee!");
+  }
+} else {
+  console.log("Please buy a ticket first.");
+}
+// Enjoy the matinee!
+```
+
+Think of it as a series of doors: you only reach the second door after getting through the first one.
+
+Tip: indent each level so you can see which `else` belongs to which `if`. If the nesting gets more than two or three levels deep, try combining conditions with `&&` instead.$cq$, $cq$A player wants to open the treasure vault.
+
+- If `hasKey` is `true`:
+  - if `level` is at least `20`, set `message` to `"Vault opened!"`
+  - otherwise set `message` to `"Key accepted, but you need level 20."`
+- If `hasKey` is `false`, set `message` to `"You need a key."`
+
+Use a **nested** `if` and print `message`. With the starter values the output is:
+`Key accepted, but you need level 20.`$cq$, $cq$Declare `let message;` first. Put `if (level >= 20) { ... } else { ... }` inside `if (hasKey) { ... }`.$cq$, $cq$const hasKey = true;
+const level = 14;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a nested if","value":"/if\\s*\\([^)]*\\)\\s*\\{[^}]*if\\s*\\(/"},{"type":"expr","name":"message is correct","value":"message === 'Key accepted, but you need level 20.'"},{"type":"output","name":"Prints the vault message","value":"Key accepted, but you need level 20."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$conditionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$switch-statement$cq$, $cq$theory_practice$cq$, $cq$switch Statement$cq$, $cq$When you compare **one value** against many exact options, a `switch` can be tidier than a long `else if` chain:
+
+```js
+const drink = "latte";
+let price;
+
+switch (drink) {
+  case "espresso":
+    price = 2;
+    break;
+  case "latte":
+    price = 4;
+    break;
+  default:
+    price = 3;
+}
+console.log(price); // 4
+```
+
+How it works:
+
+- The value in `switch (...)` is compared with each `case` using strict equality (`===`).
+- When a case matches, its code runs until a `break`.
+- **Forget `break`** and the code "falls through" into the next case too, a classic bug!
+- `default` runs when no case matches, like a final `else`.$cq$, $cq$Given `difficulty`, use a `switch` to set `enemyCount`:
+
+- `"easy"` → `3`
+- `"normal"` → `5`
+- `"hard"` → `8`
+- anything else → `0` (use `default`)
+
+Then print `Enemies: ` followed by the count. With the starter value the output is `Enemies: 8`.$cq$, $cq$Every `case` needs a `break;` at the end, otherwise it falls through to the next one.$cq$, $cq$const difficulty = "hard";
+let enemyCount;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses switch","value":"/switch\\s*\\(/"},{"type":"code","name":"Uses break","value":"/break\\s*;/"},{"type":"code","name":"Has a default case","value":"/default\\s*:/"},{"type":"expr","name":"enemyCount is 8","value":"enemyCount === 8"},{"type":"output","name":"Prints Enemies: 8","value":"Enemies: 8"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$conditionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 5, $cq$mastery-grade-calculator$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$📝 **Grade calculator.** Teachers need a quick way to turn exam scores into letter grades and feedback.
 
 Combine `if` / `else if` / `else` with logical operators.$cq$, $cq$Given `score = 78` and `submittedOnTime = true`:
@@ -576,14 +1025,499 @@ Grade: C
 Honor roll: false
 ```$cq$, $cq$Check from the top: `if (score >= 90) ... else if (score >= 80) ...`$cq$, $cq$const score = 78;
 const submittedOnTime = true;
-// Your code here$cq$, $cq$[{"type":"code","name":"Uses else if","value":"/else\\s+if/"},{"type":"code","name":"Uses &&","value":"/&&/"},{"type":"expr","name":"grade is C","value":"grade === 'C'"},{"type":"expr","name":"honorRoll is false","value":"honorRoll === false"},{"type":"output","name":"Prints grade and honor roll","value":"Grade: C\\nHonor roll: false"}]$cq$::jsonb, 25, 5
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses else if","value":"/else\\s+if/"},{"type":"code","name":"Uses &&","value":"/&&/"},{"type":"expr","name":"grade is C","value":"grade === 'C'"},{"type":"expr","name":"honorRoll is false","value":"honorRoll === false"},{"type":"output","name":"Prints grade and honor roll","value":"Grade: C\\nHonor roll: false"}]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$conditionals$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-simple-calculator$cq$, $cq$mastery$cq$, $cq$Recap: Simple Calculator$cq$, $cq$You can now make your programs choose: `if` / `else` for two paths, `else if` for many, nested `if` for decisions in stages, and `switch` for matching one value against exact options (don't forget `break` and `default`!). Let's build the brain of a tiny calculator that also guards against dividing by zero.$cq$, $cq$Given two numbers `a` and `b` and an `operator` string, use a `switch` (or `if` / `else if`) to create a variable `result`:
+
+- `"+"` → the sum
+- `"-"` → the difference `a - b`
+- `"*"` → the product
+- `"/"` → `a / b`, **but** if `b` is `0`, set `result` to the string `"Cannot divide by zero"`
+- any other operator → the string `"Unknown operator"`
+
+Finally print `result`.
+
+With the starter values (`a = 18`, `b = 4`, `operator = "/"`) the output is `4.5`.$cq$, $cq$Inside `case "/":` add a nested check: `if (b === 0) { ... } else { ... }`, then `break;`.$cq$, $cq$const a = 18;
+const b = 4;
+const operator = "/";
+let result;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Handles + - and *","value":"/[\"']\\+[\"'][\\s\\S]*[\"']-[\"'][\\s\\S]*[\"']\\*[\"']/"},{"type":"code","name":"Checks for division by zero","value":"/b\\s*===?\\s*0|0\\s*===?\\s*b|b\\s*!==?\\s*0/"},{"type":"code","name":"Has both error messages","value":"/Cannot divide by zero[\\s\\S]*Unknown operator|Unknown operator[\\s\\S]*Cannot divide by zero/"},{"type":"expr","name":"result is 4.5","value":"result === 4.5"},{"type":"output","name":"Prints 4.5","value":"4.5"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$conditionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 5, $cq$loops$cq$, $cq$Loops$cq$, $cq$## for
+select id, 6, $cq$output-types$cq$, $cq$Output & Types$cq$, $cq$## Template literals
+```js
+const xp = 340;
+console.log(`XP: ${xp + 60}`);   // any expression inside ${}
+const card = `Line one
+Line two`;                        // multi-line (don't indent!)
+console.log("A\nB");              // \n = new line
+console.log(`Price: $${4.5}`);    // $ before ${} prints a dollar sign
+```
+
+## typeof
+| Value        | `typeof`      |
+|--------------|---------------|
+| `42`, `NaN`  | `"number"`    |
+| `"hi"`       | `"string"`    |
+| `true`       | `"boolean"`   |
+| no value     | `"undefined"` |
+| `null`       | `"object"`    |
+
+## To numbers
+```js
+Number("120");        // 120
+Number("12px");       // NaN (strict)
+parseInt("12th");     // 12  (stops at first non-digit, no decimals)
+parseFloat("7.5 km"); // 7.5
+Number.isNaN(Number("lots")); // true (NaN === NaN is false!)
+```
+
+## To strings & booleans
+```js
+String(42);           // "42"
+(4.5).toFixed(2);     // "4.50" (a string, rounds)
+Boolean(0);           // false (falsy: 0, "", null, undefined, NaN, false)
+Boolean("0");         // true
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$formatting-output$cq$, $cq$theory_practice$cq$, $cq$Formatting Output$cq$, $cq$You've been using **template literals** (strings in backticks) for a while. Time to unlock their full power!
+
+**1. Any expression fits inside `${}`**: math, comparisons, combined variables:
+
+```js
+const coins = 40;
+const bonus = 15;
+console.log(`Wallet: ${coins + bonus} coins`); // Wallet: 55 coins
+console.log(`Rich? ${coins + bonus >= 50}`);   // Rich? true
+```
+
+**2. Template literals can span several lines.** Press Enter inside the backticks and the line break becomes part of the string:
+
+```js
+const card = `Quest: Slime Hunt
+Reward: 20 XP`;
+console.log(card);
+```
+
+**3. Regular strings use the `\n` escape** to mean "new line": `"Line one\nLine two"` prints two lines.
+
+Watch out: spaces at the start of a line inside backticks are kept, so don't indent the extra lines unless you want those spaces in the output.$cq$, $cq$Using **one single** `console.log` with a template literal, print exactly these three lines:
+
+```
+Hero: Nova
+Level 7 -> 8
+XP: 400
+```
+
+Rules:
+
+- The next level must be calculated with `${level + 1}`
+- The XP must be calculated with `${xp + bonus}`
+- Use a multi-line template literal or `\n` for the line breaks$cq$, $cq$Press Enter right inside the backticks after `Hero: ${hero}` and write the next line with no indentation.$cq$, $cq$const hero = "Nova";
+const level = 7;
+const xp = 340;
+const bonus = 60;
+// Your code here: one console.log, three lines$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Calculates the next level inside ${}","value":"/\\$\\{\\s*level\\s*\\+\\s*1\\s*\\}/"},{"type":"code","name":"Calculates the XP inside ${}","value":"/\\$\\{\\s*xp\\s*\\+\\s*bonus\\s*\\}/"},{"type":"nocode","name":"Uses only one console.log","value":"/console\\.log[\\s\\S]*console\\.log/"},{"type":"output","name":"Prints the three-line hero card","value":"Hero: Nova\\nLevel 7 -> 8\\nXP: 400"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$typeof-operator$cq$, $cq$theory_practice$cq$, $cq$The typeof Operator$cq$, $cq$Sometimes you need to know **what kind of value** you're holding. Is `"99"` a number or text? The `typeof` operator tells you. It always returns a **string** with the type's name:
+
+```js
+console.log(typeof 99);      // number
+console.log(typeof "99");    // string
+console.log(typeof false);   // boolean
+let loot;
+console.log(typeof loot);    // undefined
+console.log(typeof null);    // object  (a famous old JS quirk!)
+```
+
+| Value         | `typeof` result |
+|---------------|-----------------|
+| `42`, `3.5`   | `"number"`      |
+| `"hi"`, `""`  | `"string"`      |
+| `true`        | `"boolean"`     |
+| no value yet  | `"undefined"`   |
+| `null`        | `"object"`      |
+
+Because the result is a string, you can compare it: `typeof score === "number"` is a handy safety check before doing math. You can also compare two types: `typeof a === typeof b`.$cq$, $cq$Four values are already declared. Print the `typeof` of each one on its own line, in this order: `score`, `tag`, `isOnline`, `nickname`.
+
+Then create a variable `sameType` that is `true` if `score` and `tag` have the same type (compare their `typeof` results with `===`), and print it.
+
+Expected output:
+
+```
+number
+string
+boolean
+undefined
+false
+```$cq$, $cq$`const sameType = typeof score === typeof tag;`$cq$, $cq$const score = 99;
+const tag = "99";
+const isOnline = true;
+let nickname;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses typeof","value":"/typeof/"},{"type":"expr","name":"sameType is false","value":"sameType === false"},{"type":"code","name":"sameType compares two typeof results","value":"/sameType\\s*=\\s*typeof[\\s\\S]*===\\s*typeof/"},{"type":"output","name":"Prints the four types and false","value":"number\\nstring\\nboolean\\nundefined\\nfalse"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$converting-to-numbers$cq$, $cq$theory_practice$cq$, $cq$Converting to Numbers$cq$, $cq$Values often arrive as **text**, like a score typed into a form. `"120" + 30` gives `"12030"`, not `150`! Convert first:
+
+| Tool            | Example                  | Result |
+|-----------------|--------------------------|--------|
+| `Number(x)`     | `Number("120")`          | `120`  |
+| `Number(x)`     | `Number("12px")`         | `NaN`  |
+| `parseInt(x)`   | `parseInt("12px")`       | `12`   |
+| `parseFloat(x)` | `parseFloat("2.5 cups")` | `2.5`  |
+
+`Number()` is strict: the whole string must be a number. `parseInt` and `parseFloat` read from the start and stop at the first character that doesn't fit (`parseInt` also drops the decimals).
+
+When a conversion fails you get **`NaN`** ("Not a Number"). Weirdly, `typeof NaN` is `"number"`, and `NaN === NaN` is `false`! To spot it, use `Number.isNaN()`:
+
+```js
+const lives = Number("many");
+console.log(lives);               // NaN
+console.log(Number.isNaN(lives)); // true
+```$cq$, $cq$Convert the text values into numbers:
+
+- `coins` → `coinsText` converted with `Number()`
+- `speed` → `speedText` converted with `parseFloat()`
+- `level` → `levelText` converted with `parseInt()`
+- `junkNumber` → `junkText` converted with `Number()`
+
+Then print, each on its own line: `coins + 30`, `speed`, `level + 1`, and whether `junkNumber` is NaN (use `Number.isNaN`).
+
+Expected output:
+
+```
+150
+7.5
+13
+true
+```$cq$, $cq$`const speed = parseFloat(speedText);` and `console.log(Number.isNaN(junkNumber));`$cq$, $cq$const coinsText = "120";
+const speedText = "7.5 km/h";
+const levelText = "12th";
+const junkText = "lots";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"coins is the number 120","value":"coins === 120"},{"type":"expr","name":"speed is the number 7.5","value":"speed === 7.5"},{"type":"expr","name":"level is the number 12","value":"level === 12"},{"type":"expr","name":"junkNumber is NaN","value":"Number.isNaN(junkNumber)"},{"type":"code","name":"Uses Number.isNaN","value":"/Number\\.isNaN\\s*\\(/"},{"type":"output","name":"Prints 150, 7.5, 13 and true","value":"150\\n7.5\\n13\\ntrue"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$converting-to-strings$cq$, $cq$theory_practice$cq$, $cq$Converting to Strings & Booleans$cq$, $cq$Converting works in the other direction too!
+
+**`String(x)`** turns any value into text: `String(42)` is `"42"`, `String(true)` is `"true"`.
+
+**`toFixed(digits)`** formats a number with an exact number of decimals and gives back a **string**. Perfect for money:
+
+```js
+const price = 4.5;
+console.log(price.toFixed(2));   // 4.50
+const ratio = 2 / 3;
+console.log(ratio.toFixed(1));   // 0.7  (it rounds!)
+```
+
+**`Boolean(x)`** turns a value into `true` or `false` using the truthy/falsy rules you already know:
+
+```js
+Boolean(0);        // false
+Boolean("");       // false
+Boolean("Nova");   // true
+Boolean(17);       // true
+```
+
+Remember: `toFixed` returns text, so `typeof price.toFixed(2)` is `"string"`. If you still need to do math, do it **before** formatting.$cq$, $cq$Create three new variables:
+
+- `goldText` → `gold` formatted with **2 decimals** using `toFixed`
+- `potionsText` → `potions` converted with `String()`
+- `hasName` → `playerName` converted with `Boolean()`
+
+Then print exactly:
+
+```
+Gold: 7.50
+Potions: 3 (string)
+Has name: false
+```
+
+The word `string` must come from `typeof potionsText`.$cq$, $cq$Put `${typeof potionsText}` inside the parentheses of the second line's template literal.$cq$, $cq$const gold = 7.5;
+const potions = 3;
+const playerName = "";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"goldText is \"7.50\"","value":"goldText === \"7.50\""},{"type":"expr","name":"potionsText is the string \"3\"","value":"potionsText === \"3\""},{"type":"expr","name":"hasName is false","value":"hasName === false"},{"type":"code","name":"Uses typeof potionsText","value":"/typeof\\s+potionsText/"},{"type":"output","name":"Prints the three lines","value":"Gold: 7.50\\nPotions: 3 (string)\\nHas name: false"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-receipt-line$cq$, $cq$mastery$cq$, $cq$Recap: Receipt Line$cq$, $cq$Quick recap of this chapter: template literals can hold any expression in `${}`. `Number()`, `parseInt()` and `parseFloat()` turn text into numbers, and `Number.isNaN()` spots failed conversions. `toFixed(2)` formats a number with two decimals (as a string), and `typeof` tells you what type a value has. Let's combine them into a café receipt!$cq$, $cq$The café order arrived as **text**. Build a receipt line:
+
+1. Create `qty` by converting `qtyText` with `Number()`.
+2. Create `price` by converting `priceText` with `parseFloat()`.
+3. Create `lineTotal` = `qty * price`.
+4. Print the receipt line, with both money values formatted using `toFixed(2)`:
+   `3 x Mega Coffee @ $4.50 = $13.50`
+5. Print `Total type: ` followed by `typeof lineTotal`.
+6. If `lineTotal` is greater than `10`, print `Free cookie unlocked!`, otherwise print `Add more for a free cookie`.
+
+Expected output:
+
+```
+3 x Mega Coffee @ $4.50 = $13.50
+Total type: number
+Free cookie unlocked!
+```$cq$, $cq$A `$` right before `${...}` prints a literal dollar sign: `$${price.toFixed(2)}` shows `$4.50`.$cq$, $cq$const item = "Mega Coffee";
+const qtyText = "3";
+const priceText = "4.5";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"qty is the number 3","value":"qty === 3"},{"type":"expr","name":"price is the number 4.5","value":"price === 4.5"},{"type":"expr","name":"lineTotal is 13.5","value":"lineTotal === 13.5"},{"type":"code","name":"Uses toFixed(2)","value":"/toFixed\\(\\s*2\\s*\\)/"},{"type":"code","name":"Uses if/else","value":"/if\\s*\\([\\s\\S]*else/"},{"type":"output","name":"Prints the full receipt","value":"3 x Mega Coffee @ $4.50 = $13.50\\nTotal type: number\\nFree cookie unlocked!"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-true-or-false$cq$, $cq$mastery$cq$, $cq$Recap: True or False?$cq$, $cq$Time to play detective! You know how to inspect a value with `typeof`, turn anything into `true`/`false` with `Boolean()`, and convert text to numbers with `Number()`. Remember the falsy crew: `0`, `""`, `null`, `undefined`, `NaN` and `false`. Everything else is truthy, even the strings `"0"` and `"false"`!$cq$, $cq$For each of the five given values, print a line in the format `name: type, boolean`, where `type` comes from `typeof` and `boolean` comes from `Boolean()`.
+
+Then convert `coinsText` with `Number()` into a variable `coins` and print the same kind of line for it, followed by `coins + 5`.
+
+Expected output:
+
+```
+lives: number, false
+emptyName: string, false
+zeroText: string, true
+falseText: string, true
+noItem: object, false
+coins: number, true
+30
+```$cq$, $cq$Inside a template literal write `lives: ${typeof lives}, ${Boolean(lives)}`, then repeat the pattern for each value.$cq$, $cq$const lives = 0;
+const emptyName = "";
+const zeroText = "0";
+const falseText = "false";
+const noItem = null;
+const coinsText = "25";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"coins is the number 25","value":"coins === 25"},{"type":"code","name":"Uses typeof","value":"/typeof/"},{"type":"code","name":"Uses Boolean()","value":"/Boolean\\s*\\(/"},{"type":"output","name":"Prints all types and booleans","value":"lives: number, false\\nemptyName: string, false\\nzeroText: string, true\\nfalseText: string, true\\nnoItem: object, false\\ncoins: number, true\\n30"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$output-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$project-trip-splitter$cq$, $cq$Project: Trip Cost Splitter$cq$, $cq$## What you used in this project
+| Step | Skill                          | Example                                  |
+|------|--------------------------------|------------------------------------------|
+| 1    | `const` + template literal     | `` `Welcome to ${tripName}!` ``          |
+| 2    | Arithmetic & percentages       | `subtotal * feePercent / 100`            |
+| 3    | `toFixed(2)` + `if/else`       | `share.toFixed(2)`, `if (friends === 1)` |
+| 4    | Multi-line template literal    | one string, many lines                   |
+
+## Money pattern
+```js
+const share = total / friends;     // do the math first
+const shareText = share.toFixed(2); // then format: "146.67"
+console.log(`Each pays $${shareText}`);
+```
+
+## Summary card
+```js
+const summary = `== Trip ==
+Total: $${total.toFixed(2)}
+Each pays: $${shareText}`;
+console.log(summary);
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$trip-welcome$cq$, $cq$theory_practice$cq$, $cq$Step 1: Welcome Aboard$cq$, $cq$Welcome to your first **project**! Over four steps you'll build a **Trip Cost Splitter**: a little program that adds up the costs of a group trip and tells every friend how much they owe. No more awkward "who paid for the snacks?" chats!
+
+Every program starts with its **data**. Our trip needs a name and the number of friends going. Since these won't change while the program runs, `const` is a great fit:
+
+```js
+const partyName = "Dungeon Crawlers";
+const members = 5;
+console.log(`${partyName} has ${members} members.`);
+```
+
+In this step you'll store the trip's basic info and greet the travellers with a template literal.$cq$, $cq$1. Create a constant `tripName` with the value `"Pixel Beach Weekend"`.
+2. Create a constant `friends` with the value `3`.
+3. Print a welcome line using a template literal with both variables:
+
+```
+Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.
+```$cq$, $cq$Inside backticks, put `${tripName}` and `${friends}` exactly where the values should appear.$cq$, $cq$// Step 1: create tripName and friends, then print the welcome line$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"tripName is \"Pixel Beach Weekend\"","value":"tripName === \"Pixel Beach Weekend\""},{"type":"expr","name":"friends is 3","value":"friends === 3"},{"type":"code","name":"Uses ${friends} in a template literal","value":"/\\$\\{\\s*friends\\s*\\}/"},{"type":"output","name":"Prints the welcome line","value":"Welcome to Pixel Beach Weekend! Splitting costs for 3 friends."}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-trip-splitter$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$trip-total$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add Up the Costs$cq$, $cq$Now let's count the damage! A trip has several costs: fuel for the car, food (and plenty of snacks), and a place to sleep. On top of that, the booking app charges a **service fee** as a percentage.
+
+To turn a percentage into an amount, multiply and divide by 100:
+
+```js
+const lootValue = 200;
+const taxPercent = 5;
+const tax = lootValue * taxPercent / 100; // 10
+console.log(lootValue + tax);             // 210
+```
+
+The plan for this step:
+
+1. Add the costs together into a `subtotal`.
+2. Work out the `fee` from the percentage.
+3. Add them up into the `total`.
+
+Keep each part in its own variable, it makes the next steps much easier.$cq$, $cq$Below the welcome line:
+
+1. Create `fuel = 55`, `food = 85`, `lodging = 260` and `feePercent = 10`.
+2. Create `subtotal` = the sum of the three costs.
+3. Create `fee` = `subtotal * feePercent / 100`.
+4. Create `total` = `subtotal + fee`.
+5. Print two lines:
+
+```
+Subtotal: $400
+Total with 10% fee: $440
+```
+
+The full output should be:
+
+```
+Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.
+Subtotal: $400
+Total with 10% fee: $440
+```$cq$, $cq$To print a dollar sign before a value, write `$${subtotal}` inside the template literal.$cq$, $cq$const tripName = "Pixel Beach Weekend";
+const friends = 3;
+console.log(`Welcome to ${tripName}! Splitting costs for ${friends} friends.`);
+// Step 2: add the costs, the fee and the total$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"subtotal is 400","value":"subtotal === 400"},{"type":"expr","name":"fee is 40","value":"fee === 40"},{"type":"expr","name":"total is 440","value":"total === 440"},{"type":"code","name":"Calculates the fee from feePercent","value":"/feePercent\\s*\\/\\s*100/"},{"type":"output","name":"Prints the welcome, subtotal and total","value":"Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.\\nSubtotal: $400\\nTotal with 10% fee: $440"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-trip-splitter$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$trip-split$cq$, $cq$theory_practice$cq$, $cq$Step 3: Split the Bill$cq$, $cq$Time for the main event: **who pays what?** Each friend's share is simply the total divided by the number of friends. But `440 / 3` is `146.66666666666666`, and nobody pays a fraction of a cent! `toFixed(2)` rounds it to money format:
+
+```js
+const pot = 100;
+const share = pot / 3;
+console.log(share.toFixed(2)); // 33.33
+```
+
+There's also a special case: if only **one** person goes, "splitting" sounds silly. An `if/else` lets us print a different message for a solo trip:
+
+```js
+if (players === 1) {
+  console.log("Solo run!");
+} else {
+  console.log("Party mode!");
+}
+```$cq$, $cq$Below the existing code:
+
+1. Create `share` = `total / friends`.
+2. Create `shareText` = `share` formatted with `toFixed(2)`.
+3. Use `if/else`:
+   - if `friends === 1`, print `Solo trip! You pay $` followed by `total.toFixed(2)`
+   - otherwise print `Each friend pays $` followed by `shareText`
+
+The full output should be:
+
+```
+Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.
+Subtotal: $400
+Total with 10% fee: $440
+Each friend pays $146.67
+```$cq$, $cq$`const shareText = share.toFixed(2);` then check `if (friends === 1) { ... } else { ... }`.$cq$, $cq$const tripName = "Pixel Beach Weekend";
+const friends = 3;
+console.log(`Welcome to ${tripName}! Splitting costs for ${friends} friends.`);
+const fuel = 55;
+const food = 85;
+const lodging = 260;
+const feePercent = 10;
+const subtotal = fuel + food + lodging;
+const fee = subtotal * feePercent / 100;
+const total = subtotal + fee;
+console.log(`Subtotal: $${subtotal}`);
+console.log(`Total with ${feePercent}% fee: $${total}`);
+// Step 3: work out each person's share$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"share is total divided by friends","value":"share === total / friends"},{"type":"expr","name":"shareText is \"146.67\"","value":"shareText === \"146.67\""},{"type":"code","name":"Checks for a solo trip","value":"/if\\s*\\(\\s*friends\\s*===\\s*1\\s*\\)/"},{"type":"code","name":"Has an else branch","value":"/else/"},{"type":"output","name":"Prints each friend's share","value":"Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.\\nSubtotal: $400\\nTotal with 10% fee: $440\\nEach friend pays $146.67"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-trip-splitter$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$trip-summary$cq$, $cq$theory_practice$cq$, $cq$Step 4: Trip Summary$cq$, $cq$Final step! Let's finish with a neat **summary card** that friends could screenshot and drop into the group chat.
+
+A multi-line template literal is perfect for this: every line break inside the backticks shows up in the output, and every `${}` can hold a value or a calculation:
+
+```js
+const quest = "Dragon Cave";
+const reward = 120.5;
+const report = `== Quest Report ==
+Quest: ${quest}
+Reward: ${reward.toFixed(2)} gold`;
+console.log(report);
+```
+
+Remember: don't indent the lines inside the backticks, or the spaces will be printed too. Build the whole card in one variable, then print it once.$cq$, $cq$Below the existing code, create a variable `summary` that holds this multi-line text (built with **one** template literal and your variables), then print it:
+
+```
+===== Trip Summary =====
+Trip: Pixel Beach Weekend
+Friends: 3
+Costs: fuel $55, food $85, lodging $260
+Fee: $40.00
+Total: $440.00
+Each pays: $146.67
+```
+
+Use `toFixed(2)` for the fee and the total, and `shareText` for the last line.
+
+The full output is the four lines from earlier steps followed by the summary.$cq$, $cq$Open the backtick right after `const summary =`, write the header line, press Enter and continue with `Trip: ${tripName}` on the next line (no indentation).$cq$, $cq$const tripName = "Pixel Beach Weekend";
+const friends = 3;
+console.log(`Welcome to ${tripName}! Splitting costs for ${friends} friends.`);
+const fuel = 55;
+const food = 85;
+const lodging = 260;
+const feePercent = 10;
+const subtotal = fuel + food + lodging;
+const fee = subtotal * feePercent / 100;
+const total = subtotal + fee;
+console.log(`Subtotal: $${subtotal}`);
+console.log(`Total with ${feePercent}% fee: $${total}`);
+const share = total / friends;
+const shareText = share.toFixed(2);
+if (friends === 1) {
+  console.log(`Solo trip! You pay $${total.toFixed(2)}`);
+} else {
+  console.log(`Each friend pays $${shareText}`);
+}
+// Step 4: build a multi-line summary and print it$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"summary holds the trip details","value":"typeof summary === \"string\" && summary.includes(\"Trip: Pixel Beach Weekend\") && summary.includes(\"Total: $440.00\")"},{"type":"expr","name":"summary includes the share","value":"summary.includes(\"Each pays: $146.67\")"},{"type":"code","name":"Uses ${tripName} in the summary","value":"/summary\\s*=\\s*`[\\s\\S]*\\$\\{\\s*tripName\\s*\\}/"},{"type":"output","name":"Prints the full trip report","value":"Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.\\nSubtotal: $400\\nTotal with 10% fee: $440\\nEach friend pays $146.67\\n===== Trip Summary =====\\nTrip: Pixel Beach Weekend\\nFriends: 3\\nCosts: fuel $55, food $85, lodging $260\\nFee: $40.00\\nTotal: $440.00\\nEach pays: $146.67"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-trip-splitter$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$loops$cq$, $cq$Loops$cq$, $cq$## for
 ```js
 for (let i = 1; i <= 5; i++) {
   console.log(i);
@@ -607,10 +1541,26 @@ break;     // exit the loop
 ```js
 let total = 0;
 for (let i = 1; i <= 10; i++) total += i;
+```
+
+## do...while
+```js
+do {
+  shield += 25;      // runs at least once
+} while (shield < 100);
+```
+
+## Nested loops
+```js
+for (let row = 1; row <= 3; row++) {
+  let line = "";
+  for (let col = 1; col <= 3; col++) line += `${row * col} `;
+  console.log(line);
+}
 ```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 1, $cq$for-loops$cq$, $cq$theory_practice$cq$, $cq$for Loops$cq$, $cq$Loops repeat code so you don't have to copy and paste. The `for` loop has three parts:
 
 ```js
@@ -624,13 +1574,13 @@ for (let i = 1; i <= 3; i++) {
 
 1. **start** — `let i = 1` runs once at the beginning
 2. **condition** — `i <= 3` is checked before every round; the loop stops when it's false
-3. **step** — `i++` runs after every round$cq$, $cq$Use a `for` loop to print a countdown from `5` down to `1`, then print `Liftoff! 🚀` after the loop.$cq$, $cq$Start at 5, keep going while `i >= 1`, and use `i--` as the step.$cq$, $cq$// Countdown with a for loop$cq$, $cq$[{"type":"code","name":"Uses a for loop","value":"/for\\s*\\(/"},{"type":"output","name":"Counts down and lifts off","value":"5\\n4\\n3\\n2\\n1\\nLiftoff! 🚀"}]$cq$::jsonb, 10, 2
+3. **step** — `i++` runs after every round$cq$, $cq$Use a `for` loop to print a countdown from `5` down to `1`, then print `Liftoff! 🚀` after the loop.$cq$, $cq$Start at 5, keep going while `i >= 1`, and use `i--` as the step.$cq$, $cq$// Countdown with a for loop$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a for loop","value":"/for\\s*\\(/"},{"type":"output","name":"Counts down and lifts off","value":"5\\n4\\n3\\n2\\n1\\nLiftoff! 🚀"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$loops$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 2, $cq$while-loops$cq$, $cq$theory_practice$cq$, $cq$while Loops$cq$, $cq$A `while` loop keeps running **as long as its condition is true**. Use it when you don't know in advance how many rounds you need:
 
 ```js
@@ -652,13 +1602,13 @@ Use a `while` loop to count how many `weeks` it takes until `savings` reaches **
 Weeks needed: 7
 ```$cq$, $cq$Loop while `savings < 100`. Inside: `savings += 15; weeks++;`$cq$, $cq$let savings = 0;
 let weeks = 0;
-// Your while loop here$cq$, $cq$[{"type":"code","name":"Uses a while loop","value":"/while\\s*\\(/"},{"type":"expr","name":"weeks is 7","value":"weeks === 7"},{"type":"expr","name":"savings is 105","value":"savings === 105"},{"type":"output","name":"Prints weeks needed","value":"Weeks needed: 7"}]$cq$::jsonb, 10, 2
+// Your while loop here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a while loop","value":"/while\\s*\\(/"},{"type":"expr","name":"weeks is 7","value":"weeks === 7"},{"type":"expr","name":"savings is 105","value":"savings === 105"},{"type":"output","name":"Prints weeks needed","value":"Weeks needed: 7"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$loops$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 3, $cq$break-continue$cq$, $cq$theory_practice$cq$, $cq$break and continue$cq$, $cq$Two keywords give you extra control inside loops:
 
 - `continue` **skips** the rest of the current round and jumps to the next one
@@ -679,13 +1629,13 @@ for (let i = 1; i <= 10; i++) {
 
 Expected output: `1 2 4 5 7 8 10`, each on its own line.$cq$, $cq$Put the `break` check first: `if (i > 10) break;` then `if (i % 3 === 0) continue;`$cq$, $cq$for (let i = 1; i <= 20; i++) {
   // Your code here
-}$cq$, $cq$[{"type":"code","name":"Uses continue","value":"/continue/"},{"type":"code","name":"Uses break","value":"/break/"},{"type":"output","name":"Prints the right numbers","value":"1\\n2\\n4\\n5\\n7\\n8\\n10"}]$cq$::jsonb, 10, 2
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses continue","value":"/continue/"},{"type":"code","name":"Uses break","value":"/break/"},{"type":"output","name":"Prints the right numbers","value":"1\\n2\\n4\\n5\\n7\\n8\\n10"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$loops$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 4, $cq$accumulators$cq$, $cq$theory_practice$cq$, $cq$Accumulating Values$cq$, $cq$A very common loop pattern is the **accumulator**: start with an empty value and add to it each round.
 
 ```js
@@ -709,25 +1659,135 @@ console.log(stars); // ***
 
 Print `sum`, then `bar`, on separate lines.$cq$, $cq$`let sum = 0; for (let i = 1; i <= 50; i++) { sum += i; }`$cq$, $cq$let sum = 0;
 let bar = "";
-// Your loops here$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|while\\s*\\(/"},{"type":"expr","name":"sum is 1275","value":"sum === 1275"},{"type":"expr","name":"bar is #####","value":"bar === '#####'"},{"type":"output","name":"Prints sum and bar","value":"1275\\n#####"}]$cq$::jsonb, 10, 2
+// Your loops here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|while\\s*\\(/"},{"type":"expr","name":"sum is 1275","value":"sum === 1275"},{"type":"expr","name":"bar is #####","value":"bar === '#####'"},{"type":"output","name":"Prints sum and bar","value":"1275\\n#####"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$loops$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 5, $cq$mastery-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🐝 **FizzBuzz** is one of the most famous coding interview warm-ups. It combines loops, conditionals and the modulo operator — everything you've learned so far!$cq$, $cq$Print the numbers from `1` to `15`, but:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$do-while$cq$, $cq$theory_practice$cq$, $cq$do...while Loops$cq$, $cq$A `while` loop checks its condition **before** each round, so it might never run at all. A **do...while** loop flips that around: it runs the body **first** and checks the condition **after**. That means the body always runs **at least once**.
+
+```js
+let lives = 0;
+
+do {
+  console.log("Game over screen shown!");
+} while (lives > 0);
+// Prints once, even though lives is 0
+```
+
+| Loop | Condition checked | Minimum runs |
+| --- | --- | --- |
+| `while` | before each round | 0 |
+| `do...while` | after each round | 1 |
+
+Don't forget the semicolon after `while (...)` at the end!
+
+Use `do...while` when something must happen once before you decide whether to repeat it, like showing a menu or charging up a power meter.$cq$, $cq$Your hero's shield starts at `0`. Use a **do...while** loop to charge it:
+
+- inside the loop, add `25` to `shield`
+- then print `Shield: <shield>%`
+- keep looping while `shield` is less than `100`
+
+Expected output:
+
+```
+Shield: 25%
+Shield: 50%
+Shield: 75%
+Shield: 100%
+```$cq$, $cq$`do { shield += 25; console.log(...); } while (shield < 100);`$cq$, $cq$let shield = 0;
+
+// Your code here: charge the shield with a do...while loop$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a do...while loop","value":"/do\\s*\\{[\\s\\S]*\\}\\s*while\\s*\\(/"},{"type":"expr","name":"Shield ends at 100","value":"shield === 100"},{"type":"output","name":"Prints the charging steps","value":"Shield: 25%\\nShield: 50%\\nShield: 75%\\nShield: 100%"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$nested-loops$cq$, $cq$theory_practice$cq$, $cq$Nested Loops$cq$, $cq$You can put a loop **inside** another loop. For every single round of the **outer** loop, the **inner** loop runs all of its rounds.
+
+```js
+for (let floor = 1; floor <= 2; floor++) {
+  for (let room = 1; room <= 3; room++) {
+    console.log(`Floor ${floor}, room ${room}`);
+  }
+}
+// 2 floors x 3 rooms = 6 lines
+```
+
+A handy pattern is building a **row** as a string with the inner loop, then printing it when the row is finished:
+
+```js
+for (let row = 1; row <= 2; row++) {
+  let line = "";
+  for (let col = 1; col <= 4; col++) {
+    line += "* ";
+  }
+  console.log(line); // * * * *
+}
+```
+
+Use different counter names (`row`, `col`, or `i`, `j`) so the loops don't get mixed up.$cq$, $cq$Print a small **multiplication table** for the numbers `1` to `4`.
+
+- The outer loop counts `row` from `1` to `4`.
+- For each row, build a string `line` with an inner loop over `col` from `1` to `4`, adding `row * col` followed by a space.
+- Print `line` after the inner loop.
+
+Expected output:
+
+```
+1 2 3 4
+2 4 6 8
+3 6 9 12
+4 8 12 16
+```$cq$, $cq$Start each row with `let line = "";` then inside the inner loop: `` line += `${row * col} `; ``$cq$, $cq$// Your code here: outer loop for rows
+  // inner loop for columns$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses two for loops","value":"/for\\s*\\([\\s\\S]*for\\s*\\(/"},{"type":"code","name":"Multiplies row by col","value":"/\\*/"},{"type":"nocode","name":"Doesn't hard-code a row","value":"/3 6 9 12/"},{"type":"output","name":"Prints the 4x4 table","value":"1 2 3 4\\n2 4 6 8\\n3 6 9 12\\n4 8 12 16"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$mastery-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🐝 **FizzBuzz** is one of the most famous coding interview warm-ups. It combines loops, conditionals and the modulo operator — everything you've learned so far!$cq$, $cq$Print the numbers from `1` to `15`, but:
 
 - for multiples of **3** print `Fizz` instead of the number
 - for multiples of **5** print `Buzz`
-- for multiples of **both 3 and 5** print `FizzBuzz`$cq$, $cq$Check the "both" case **first**: `if (i % 3 === 0 && i % 5 === 0)` (or `i % 15 === 0`).$cq$, $cq$// FizzBuzz from 1 to 15$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|while\\s*\\(/"},{"type":"code","name":"Uses the % operator","value":"/%/"},{"type":"output","name":"Prints FizzBuzz 1–15","value":"1\\n2\\nFizz\\n4\\nBuzz\\nFizz\\n7\\n8\\nFizz\\nBuzz\\n11\\nFizz\\n13\\n14\\nFizzBuzz"}]$cq$::jsonb, 30, 5
+- for multiples of **both 3 and 5** print `FizzBuzz`$cq$, $cq$Check the "both" case **first**: `if (i % 3 === 0 && i % 5 === 0)` (or `i % 15 === 0`).$cq$, $cq$// FizzBuzz from 1 to 15$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|while\\s*\\(/"},{"type":"code","name":"Uses the % operator","value":"/%/"},{"type":"output","name":"Prints FizzBuzz 1–15","value":"1\\n2\\nFizz\\n4\\nBuzz\\nFizz\\n7\\n8\\nFizz\\nBuzz\\n11\\nFizz\\n13\\n14\\nFizzBuzz"}]$cq$::jsonb, 30, 5
 from public.chapters where slug = $cq$loops$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$recap-factorial$cq$, $cq$mastery$cq$, $cq$Recap: Factorial$cq$, $cq$Loops repeat code: `for` when you know the count, `while` when you repeat until something changes, and `do...while` when the body must run at least once. `break` and `continue` steer a loop, nested loops handle grids, and an **accumulator** collects a result round by round.
+
+The **factorial** of `n` (written `n!`) multiplies every whole number from `1` to `n`: `4! = 1 * 2 * 3 * 4 = 24`.$cq$, $cq$Given `n = 5`, use a loop to calculate the factorial step by step.
+
+- Create an accumulator `factorial` that starts at `1`.
+- Loop `i` from `1` to `n`, multiply `factorial` by `i` each round, and print `<i>! = <factorial>`.
+
+Expected output:
+
+```
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+```
+
+After the loop, `factorial` must hold `120`.$cq$, $cq$`factorial *= i;` inside the loop, then `` console.log(`${i}! = ${factorial}`); ``$cq$, $cq$const n = 5;
+
+// Your code here: create the accumulator and loop from 1 to n$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|while\\s*\\(/"},{"type":"nocode","name":"Doesn't hard-code the answer","value":"/120/"},{"type":"expr","name":"factorial ends at 120","value":"factorial === 120"},{"type":"output","name":"Prints every step","value":"1! = 1\\n2! = 2\\n3! = 6\\n4! = 24\\n5! = 120"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 6, $cq$functions$cq$, $cq$Functions$cq$, $cq$## Declaration
+select id, 9, $cq$functions$cq$, $cq$Functions$cq$, $cq$## Declaration
 ```js
 function add(a, b) {
   return a + b;
@@ -746,10 +1806,29 @@ const greet = (name) => {
 ## Default parameters
 ```js
 function greet(name = "stranger") { ... }
+```
+
+## Function expressions
+```js
+const xpForLevel = function (level) {
+  return level * 10;
+};
+// Not hoisted: define it before you call it
+```
+
+## Scope
+```js
+let coins = 10;            // global: visible everywhere
+function shop() {
+  const left = coins - 3;  // function scope
+}
+if (coins > 0) {
+  let note = "hi";         // block scope: only inside { }
+}
 ```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 1, $cq$declaring-functions$cq$, $cq$theory_practice$cq$, $cq$Declaring Functions$cq$, $cq$A **function** is a reusable block of code with a name. Declare it once, then **call** it as many times as you like:
 
 ```js
@@ -771,13 +1850,13 @@ Declaring a function doesn't run it — the code inside only runs when you call 
 
 Then call it **once**.$cq$, $cq$`function showMenu() { ... }` and then `showMenu();`$cq$, $cq$// Declare showMenu here
 
-// Call it here$cq$, $cq$[{"type":"expr","name":"showMenu is a function","value":"typeof showMenu === 'function'"},{"type":"code","name":"Calls showMenu()","value":"/showMenu\\(\\s*\\)\\s*;?\\s*$/m"},{"type":"output","name":"Prints the menu once","value":"1. Start quest\\n2. View profile\\n3. Quit"}]$cq$::jsonb, 10, 2
+// Call it here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"showMenu is a function","value":"typeof showMenu === 'function'"},{"type":"code","name":"Calls showMenu()","value":"/showMenu\\(\\s*\\)\\s*;?\\s*$/m"},{"type":"output","name":"Prints the menu once","value":"1. Start quest\\n2. View profile\\n3. Quit"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$functions$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
 select id, 2, $cq$parameters-return$cq$, $cq$theory_practice$cq$, $cq$Parameters & return$cq$, $cq$**Parameters** let you pass information into a function. `return` sends a result back out:
 
 ```js
@@ -793,14 +1872,52 @@ console.log(result); // 5
 
 There's a big difference between printing and returning: `console.log` shows a value to a human, while `return` hands it back to the code that called the function so it can be used again.$cq$, $cq$Write a function `xpForLessons(lessons, xpPerLesson)` that **returns** the total XP (lessons times XP per lesson).
 
-Then print the result of `xpForLessons(4, 15)`.$cq$, $cq$`return lessons * xpPerLesson;`$cq$, $cq$// Write xpForLessons here$cq$, $cq$[{"type":"expr","name":"xpForLessons(4, 15) returns 60","value":"xpForLessons(4, 15) === 60"},{"type":"expr","name":"xpForLessons(10, 25) returns 250","value":"xpForLessons(10, 25) === 250"},{"type":"expr","name":"xpForLessons(0, 10) returns 0","value":"xpForLessons(0, 10) === 0"},{"type":"code","name":"Uses return","value":"/return/"},{"type":"output","name":"Prints 60","value":"60"}]$cq$::jsonb, 10, 2
+Then print the result of `xpForLessons(4, 15)`.$cq$, $cq$`return lessons * xpPerLesson;`$cq$, $cq$// Write xpForLessons here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"xpForLessons(4, 15) returns 60","value":"xpForLessons(4, 15) === 60"},{"type":"expr","name":"xpForLessons(10, 25) returns 250","value":"xpForLessons(10, 25) === 250"},{"type":"expr","name":"xpForLessons(0, 10) returns 0","value":"xpForLessons(0, 10) === 0"},{"type":"code","name":"Uses return","value":"/return/"},{"type":"output","name":"Prints 60","value":"60"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$functions$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 3, $cq$arrow-functions$cq$, $cq$theory_practice$cq$, $cq$Arrow Functions$cq$, $cq$**Arrow functions** are a shorter way to write functions, stored in a variable:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$function-expressions$cq$, $cq$theory_practice$cq$, $cq$Function Expressions$cq$, $cq$So far you've **declared** functions with `function name() {}`. You can also create a function and store it in a variable. That's a **function expression**:
+
+```js
+const brewCoffee = function (cups) {
+  return `Brewing ${cups} cup(s) of coffee...`;
+};
+
+console.log(brewCoffee(2)); // Brewing 2 cup(s) of coffee...
+```
+
+You call it the same way, using the variable name. Note the `;` at the end, because it's an assignment.
+
+The big beginner difference is **hoisting**: JavaScript reads function *declarations* before running your code, so you can call them even above the line where they're written. A function *expression* only exists once that line has run:
+
+```js
+sayHi();           // works: declarations are hoisted
+function sayHi() { console.log("Hi!"); }
+
+sayBye();          // error! sayBye isn't ready yet
+const sayBye = function () { console.log("Bye!"); };
+```
+
+Tip: define function expressions **before** you use them.$cq$, $cq$Create a **function expression** stored in `const xpForLevel`. It takes a `level` and **returns** `level * level * 10` (the XP needed to reach that level).
+
+Then print `xpForLevel(3)` and `xpForLevel(5)` on separate lines.
+
+Expected output:
+
+```
+90
+250
+```$cq$, $cq$`const xpForLevel = function (level) { return level * level * 10; };`$cq$, $cq$// Your code here: const xpForLevel = function ...$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a function expression","value":"/const\\s+xpForLevel\\s*=\\s*function/"},{"type":"expr","name":"xpForLevel(3) returns 90","value":"xpForLevel(3) === 90"},{"type":"expr","name":"Works for other levels","value":"xpForLevel(1) === 10 && xpForLevel(10) === 1000"},{"type":"output","name":"Prints both results","value":"90\\n250"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$arrow-functions$cq$, $cq$theory_practice$cq$, $cq$Arrow Functions$cq$, $cq$**Arrow functions** are a shorter way to write functions, stored in a variable:
 
 ```js
 const double = (n) => {
@@ -821,14 +1938,14 @@ console.log(greet("Sam")); // Hi, Sam!
 - `square` → returns a number multiplied by itself
 - `isAdult` → returns `true` if an `age` is 18 or more
 
-Print `square(7)` and `isAdult(16)` on one line (output: `49 false`).$cq$, $cq$`const square = (n) => n * n;`$cq$, $cq$// Your arrow functions here$cq$, $cq$[{"type":"code","name":"Uses arrow functions","value":"/=>/"},{"type":"nocode","name":"Doesn't use the function keyword","value":"/\\bfunction\\b/"},{"type":"expr","name":"square(7) returns 49","value":"square(7) === 49"},{"type":"expr","name":"square(-3) returns 9","value":"square(-3) === 9"},{"type":"expr","name":"isAdult(18) returns true","value":"isAdult(18) === true"},{"type":"expr","name":"isAdult(16) returns false","value":"isAdult(16) === false"},{"type":"output","name":"Prints 49 false","value":"49 false"}]$cq$::jsonb, 10, 2
+Print `square(7)` and `isAdult(16)` on one line (output: `49 false`).$cq$, $cq$`const square = (n) => n * n;`$cq$, $cq$// Your arrow functions here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses arrow functions","value":"/=>/"},{"type":"nocode","name":"Doesn't use the function keyword","value":"/\\bfunction\\b/"},{"type":"expr","name":"square(7) returns 49","value":"square(7) === 49"},{"type":"expr","name":"square(-3) returns 9","value":"square(-3) === 9"},{"type":"expr","name":"isAdult(18) returns true","value":"isAdult(18) === true"},{"type":"expr","name":"isAdult(16) returns false","value":"isAdult(16) === false"},{"type":"output","name":"Prints 49 false","value":"49 false"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$functions$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 4, $cq$default-parameters$cq$, $cq$theory_practice$cq$, $cq$Default Parameters$cq$, $cq$A parameter can have a **default value** that's used when the caller leaves it out:
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$default-parameters$cq$, $cq$theory_practice$cq$, $cq$Default Parameters$cq$, $cq$A parameter can have a **default value** that's used when the caller leaves it out:
 
 ```js
 function greet(name = "stranger") {
@@ -845,14 +1962,69 @@ Without a default, a missing argument is `undefined`.$cq$, $cq$Write a function 
 <name> reached level <level>!
 ```
 
-Then print `levelUpMessage("Kai")` and `levelUpMessage("Mia", 5)` on separate lines.$cq$, $cq$`` return `${name} reached level ${level}!`; ``$cq$, $cq$// Write levelUpMessage here$cq$, $cq$[{"type":"code","name":"Uses a default parameter","value":"/level\\s*=\\s*2/"},{"type":"expr","name":"Default level is 2","value":"levelUpMessage('Kai') === 'Kai reached level 2!'"},{"type":"expr","name":"Custom level works","value":"levelUpMessage('Mia', 5) === 'Mia reached level 5!'"},{"type":"output","name":"Prints both messages","value":"Kai reached level 2!\\nMia reached level 5!"}]$cq$::jsonb, 10, 2
+Then print `levelUpMessage("Kai")` and `levelUpMessage("Mia", 5)` on separate lines.$cq$, $cq$`` return `${name} reached level ${level}!`; ``$cq$, $cq$// Write levelUpMessage here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a default parameter","value":"/level\\s*=\\s*2/"},{"type":"expr","name":"Default level is 2","value":"levelUpMessage('Kai') === 'Kai reached level 2!'"},{"type":"expr","name":"Custom level works","value":"levelUpMessage('Mia', 5) === 'Mia reached level 5!'"},{"type":"output","name":"Prints both messages","value":"Kai reached level 2!\\nMia reached level 5!"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$functions$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, tests, xp_reward, gem_reward)
-select id, 5, $cq$mastery-temperature-converter$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🌡️ **Weather app.** You're building the conversion logic for a weather widget used around the world.
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$variable-scope$cq$, $cq$theory_practice$cq$, $cq$Variable Scope$cq$, $cq$**Scope** decides where a variable can be seen and used.
+
+| Scope | Where it's declared | Visible... |
+| --- | --- | --- |
+| Global | outside any function or block | everywhere |
+| Function | inside a function | only inside that function |
+| Block | with `let`/`const` inside `{ }` (if, for...) | only inside those braces |
+
+```js
+let playerName = "Nova";       // global
+
+function showBadge() {
+  const badge = "Gold";        // function scope
+  console.log(playerName, badge); // Nova Gold
+}
+
+if (true) {
+  let snack = "cookie";        // block scope
+  console.log(snack);          // cookie
+}
+
+showBadge();
+// console.log(badge); // error: badge is not defined
+// console.log(snack); // error: snack is not defined
+```
+
+Inner code can read outer variables, but outer code can't peek inside. Keeping variables in the smallest scope you need avoids accidental clashes.$cq$, $cq$The global variable `coins` is given.
+
+1. Write a function `spendCoins(price)` that creates a **local** variable `left` set to `coins - price` and **returns** it. Don't change `coins`.
+2. Inside the given `if` block, create `const note = "Snack time!"` and print it **inside the block**.
+3. After the `if` block, print `spendCoins(4)`, then print `coins`.
+
+Expected output:
+
+```
+Snack time!
+6
+10
+```
+
+`left` and `note` must not exist outside their function/block.$cq$, $cq$`function spendCoins(price) { const left = coins - price; return left; }`$cq$, $cq$let coins = 10; // global scope
+
+// Your code here: function spendCoins(price)
+
+if (coins > 0) {
+  // Your code here: block-scoped note, printed here
+}
+
+// Your code here: print spendCoins(4), then coins$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"spendCoins returns the coins left","value":"spendCoins(3) === 7 && spendCoins(10) === 0"},{"type":"expr","name":"Global coins is unchanged","value":"coins === 10"},{"type":"expr","name":"left stays inside the function","value":"typeof left === 'undefined'"},{"type":"expr","name":"note stays inside the block","value":"typeof note === 'undefined'"},{"type":"output","name":"Prints the note, 6 and 10","value":"Snack time!\\n6\\n10"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$mastery-temperature-converter$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🌡️ **Weather app.** You're building the conversion logic for a weather widget used around the world.
 
 This challenge combines functions, return values, conditionals and template literals.$cq$, $cq$Write three functions:
 
@@ -863,35 +2035,8240 @@ This challenge combines functions, return values, conditionals and template lite
    - `"cold"` otherwise
 3. `report(celsius)` → returns a string like `25°C / 77°F is warm` (use the two functions above)
 
-Finally, print `report(25)`.$cq$, $cq$Inside `report`: `` return `${celsius}°C / ${toFahrenheit(celsius)}°F is ${describe(celsius)}`; ``$cq$, $cq$// Write your three functions here$cq$, $cq$[{"type":"expr","name":"toFahrenheit(0) is 32","value":"toFahrenheit(0) === 32"},{"type":"expr","name":"toFahrenheit(100) is 212","value":"toFahrenheit(100) === 212"},{"type":"expr","name":"describe(35) is hot","value":"describe(35) === 'hot'"},{"type":"expr","name":"describe(20) is warm","value":"describe(20) === 'warm'"},{"type":"expr","name":"describe(5) is cold","value":"describe(5) === 'cold'"},{"type":"expr","name":"report(30) works","value":"report(30) === '30°C / 86°F is hot'"},{"type":"output","name":"Prints report(25)","value":"25°C / 77°F is warm"}]$cq$::jsonb, 30, 5
+Finally, print `report(25)`.$cq$, $cq$Inside `report`: `` return `${celsius}°C / ${toFahrenheit(celsius)}°F is ${describe(celsius)}`; ``$cq$, $cq$// Write your three functions here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"toFahrenheit(0) is 32","value":"toFahrenheit(0) === 32"},{"type":"expr","name":"toFahrenheit(100) is 212","value":"toFahrenheit(100) === 212"},{"type":"expr","name":"describe(35) is hot","value":"describe(35) === 'hot'"},{"type":"expr","name":"describe(20) is warm","value":"describe(20) === 'warm'"},{"type":"expr","name":"describe(5) is cold","value":"describe(5) === 'cold'"},{"type":"expr","name":"report(30) works","value":"report(30) === '30°C / 86°F is hot'"},{"type":"output","name":"Prints report(25)","value":"25°C / 77°F is warm"}]$cq$::jsonb, 30, 5
 from public.chapters where slug = $cq$functions$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 2, $cq$arrays-objects$cq$, $cq$Arrays & Objects$cq$, $cq$Store and organise collections of data.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$recap-validation$cq$, $cq$mastery$cq$, $cq$Recap: Username Validation$cq$, $cq$Functions package code you can reuse. Declare them with `function name() {}` or store them in a variable as a function expression or arrow function. **Parameters** bring values in, `return` sends a result out, and **default parameters** fill gaps. Variables declared inside a function or block stay in that **scope**.
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 3, $cq$browser-dom$cq$, $cq$The Browser & DOM$cq$, $cq$Make web pages interactive.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+A function that returns `true` or `false` is perfect for checking rules!$cq$, $cq$Write a function `isValidUsername(name)` that returns `true` only if **all** these rules pass, otherwise `false`:
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await and fetching data.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+- the name is at least `3` characters long
+- the name is at most `12` characters long
+- the name is not `admin` in any capitalization (use `toLowerCase()`)
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Stacks, queues, maps, trees and more.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+Then print the result for each test name in this format: `<name>: <result>`
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 6, $cq$algorithms$cq$, $cq$Algorithms$cq$, $cq$Searching, sorting and problem solving.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+```
+Zo: false
+PixelKnight: true
+ADMIN: false
+CaptainCodeQuester: false
+Mia: true
+```$cq$, $cq$Check each rule with `if` and `return false;` early, then `return true;` at the end. `name.toLowerCase() === "admin"` catches every capitalization.$cq$, $cq$// Your code here: function isValidUsername(name)
 
-insert into public.courses (path_id, step, slug, title, description)
-select id, 7, $cq$capstone-projects$cq$, $cq$Capstone Projects$cq$, $cq$Build real projects for your portfolio.$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set step = excluded.step, title = excluded.title, description = excluded.description;
+// Print the results for: "Zo", "PixelKnight", "ADMIN", "CaptainCodeQuester", "Mia"$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts valid names","value":"isValidUsername('Kai') === true && isValidUsername('TwelveLetter') === true"},{"type":"expr","name":"Rejects names that are too short","value":"isValidUsername('Q') === false && isValidUsername('Al') === false"},{"type":"expr","name":"Rejects names that are too long","value":"isValidUsername('ThirteenChars') === false"},{"type":"expr","name":"Rejects admin in any case","value":"isValidUsername('admin') === false && isValidUsername('AdMiN') === false"},{"type":"output","name":"Prints all five results","value":"Zo: false\\nPixelKnight: true\\nADMIN: false\\nCaptainCodeQuester: false\\nMia: true"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$project-shipping$cq$, $cq$Project: Shipping Calculator$cq$, $cq$## Tiered pricing
+```js
+function baseRate(weightKg) {
+  if (weightKg <= 2) return 6;
+  else if (weightKg <= 5) return 10;
+  else return 22;
+}
+```
+
+## Optional flags with defaults
+```js
+function shippingCost(weightKg, express = false) {
+  let cost = baseRate(weightKg);
+  if (express) cost += 6;
+  return cost;
+}
+```
+
+## Percentage discount
+```js
+if (isMember || cost >= 20) cost = cost * 0.9; // 10% off
+```
+
+## Money formatting in a loop
+```js
+for (let w = 2; w <= 10; w += 2) {
+  console.log(`${w} kg: ${finalCost(w).toFixed(2)}`);
+}
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$shipping-base-rate$cq$, $cq$theory_practice$cq$, $cq$Step 1: Base Rate$cq$, $cq$📦 Welcome to **QuestPost**, the delivery service for adventurers! Over the next four steps you'll build a shipping calculator using functions, conditionals and loops.
+
+Every parcel starts with a **base rate** that depends on its weight. Heavier parcels jump into a higher price tier:
+
+| Weight | Base rate |
+| --- | --- |
+| up to 2 kg | 6 |
+| up to 5 kg | 10 |
+| up to 8 kg | 15 |
+| more than 8 kg | 22 |
+
+A chain of `if` / `else if` checks the tiers from lightest to heaviest. The first one that matches wins:
+
+```js
+if (weightKg <= 2) {
+  return 6;
+} else if (weightKg <= 5) {
+  // ...
+}
+```$cq$, $cq$Write a function `baseRate(weightKg)` that **returns** the base rate from the table above.
+
+Then print the base rate for a 4 kg parcel like this:
+
+```
+Base rate for 4 kg: 10
+```$cq$, $cq$Use `console.log("Base rate for 4 kg:", baseRate(4));` (two values are joined with a space).$cq$, $cq$// Step 1: write baseRate(weightKg) using if / else if / else$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Light parcels cost 6","value":"baseRate(1) === 6 && baseRate(2) === 6"},{"type":"expr","name":"Medium parcels cost 10","value":"baseRate(3) === 10 && baseRate(5) === 10"},{"type":"expr","name":"Large parcels cost 15","value":"baseRate(6) === 15 && baseRate(8) === 15"},{"type":"expr","name":"Heavy parcels cost 22","value":"baseRate(9) === 22 && baseRate(30) === 22"},{"type":"output","name":"Prints the 4 kg base rate","value":"Base rate for 4 kg: 10"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-shipping$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$shipping-express$cq$, $cq$theory_practice$cq$, $cq$Step 2: Express Delivery$cq$, $cq$Some heroes can't wait! **Express delivery** adds a surcharge of `6` on top of the base rate.
+
+Most customers choose standard shipping, so `express` should be optional. A **default parameter** handles that:
+
+```js
+function shippingCost(weightKg, express = false) {
+  // express is false unless the caller passes true
+}
+```
+
+Inside, you can **reuse** `baseRate` instead of copying its tiers. Functions calling other functions is how bigger programs stay tidy.$cq$, $cq$Below the Step 2 comment, write `shippingCost(weightKg, express = false)` that:
+
+- starts with `baseRate(weightKg)`
+- adds `6` if `express` is `true`
+- **returns** the cost
+
+Then print the express cost for 4 kg. The full output should be:
+
+```
+Base rate for 4 kg: 10
+Express 4 kg: 16
+```$cq$, $cq$`let cost = baseRate(weightKg); if (express) { cost += 6; } return cost;`$cq$, $cq$function baseRate(weightKg) {
+  if (weightKg <= 2) {
+    return 6;
+  } else if (weightKg <= 5) {
+    return 10;
+  } else if (weightKg <= 8) {
+    return 15;
+  } else {
+    return 22;
+  }
+}
+
+console.log("Base rate for 4 kg:", baseRate(4));
+
+// Step 2: write shippingCost(weightKg, express = false) and print the express cost for 4 kg$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a default parameter","value":"/express\\s*=\\s*false/"},{"type":"expr","name":"Standard is the base rate","value":"shippingCost(1) === 6 && shippingCost(7) === 15"},{"type":"expr","name":"Express adds 6","value":"shippingCost(1, true) === 12 && shippingCost(9, true) === 28"},{"type":"expr","name":"express: false means standard","value":"shippingCost(4, false) === 10"},{"type":"output","name":"Prints both lines","value":"Base rate for 4 kg: 10\\nExpress 4 kg: 16"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-shipping$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$shipping-discount$cq$, $cq$theory_practice$cq$, $cq$Step 3: Discounts$cq$, $cq$Time to reward loyal customers! QuestPost gives **10% off** when:
+
+- the customer is a **member**, **or**
+- the shipping cost is **20 or more** (a big order)
+
+Taking 10% off is the same as paying 90%: `cost * 0.9`. The `||` operator lets one `if` cover both cases:
+
+```js
+if (isMember || cost >= 20) {
+  cost = cost * 0.9;
+}
+```
+
+Multiplying by `0.9` can create long decimals, so print money with `toFixed(2)` to get exactly two decimal places.$cq$, $cq$Below the Step 3 comment, write `finalCost(weightKg, express = false, isMember = false)` that:
+
+- starts with `shippingCost(weightKg, express)`
+- applies the 10% discount if `isMember` is `true` **or** the cost is `20` or more
+- **returns** the cost
+
+Then print these two lines using `toFixed(2)`. The full output should be:
+
+```
+Base rate for 4 kg: 10
+Express 4 kg: 16
+Member, express 4 kg: 14.40
+Big parcel, 10 kg: 19.80
+```$cq$, $cq$`console.log("Member, express 4 kg:", finalCost(4, true, true).toFixed(2));`$cq$, $cq$function baseRate(weightKg) {
+  if (weightKg <= 2) {
+    return 6;
+  } else if (weightKg <= 5) {
+    return 10;
+  } else if (weightKg <= 8) {
+    return 15;
+  } else {
+    return 22;
+  }
+}
+
+console.log("Base rate for 4 kg:", baseRate(4));
+
+function shippingCost(weightKg, express = false) {
+  let cost = baseRate(weightKg);
+  if (express) {
+    cost += 6;
+  }
+  return cost;
+}
+
+console.log("Express 4 kg:", shippingCost(4, true));
+
+// Step 3: write finalCost(weightKg, express = false, isMember = false) and print two discounted costs$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No discount for small non-member orders","value":"finalCost(1) === 6 && finalCost(4, true) === 16"},{"type":"expr","name":"Members get 10% off","value":"Math.abs(finalCost(1, false, true) - 5.4) < 0.001"},{"type":"expr","name":"Orders of 20 or more get 10% off","value":"Math.abs(finalCost(9) - 19.8) < 0.001 && Math.abs(finalCost(6, true) - 18.9) < 0.001"},{"type":"output","name":"Prints all four lines","value":"Base rate for 4 kg: 10\\nExpress 4 kg: 16\\nMember, express 4 kg: 14.40\\nBig parcel, 10 kg: 19.80"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-shipping$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$shipping-report$cq$, $cq$theory_practice$cq$, $cq$Step 4: Price Table$cq$, $cq$Final step! Customers want to compare prices at a glance, so let's print a **price table**. A `for` loop can count weights in steps of 2 with `weight += 2`:
+
+```js
+for (let weight = 2; weight <= 10; weight += 2) {
+  // 2, 4, 6, 8, 10
+}
+```
+
+Inside the loop, call `finalCost` twice (standard and express), format both with `toFixed(2)` and print one row per weight. Your three functions now work together to build the whole report. 🎉$cq$, $cq$Below the Step 4 comment, print the heading `Shipping table:`, then use a `for` loop over weights `2, 4, 6, 8, 10` to print one row each (no member discount):
+
+```
+<weight> kg: standard <standard cost>, express <express cost>
+```
+
+The full output should be:
+
+```
+Base rate for 4 kg: 10
+Express 4 kg: 16
+Member, express 4 kg: 14.40
+Big parcel, 10 kg: 19.80
+Shipping table:
+2 kg: standard 6.00, express 12.00
+4 kg: standard 10.00, express 16.00
+6 kg: standard 15.00, express 18.90
+8 kg: standard 15.00, express 18.90
+10 kg: standard 19.80, express 25.20
+```$cq$, $cq$Inside the loop: `const standard = finalCost(weight).toFixed(2);` and `const fast = finalCost(weight, true).toFixed(2);`$cq$, $cq$function baseRate(weightKg) {
+  if (weightKg <= 2) {
+    return 6;
+  } else if (weightKg <= 5) {
+    return 10;
+  } else if (weightKg <= 8) {
+    return 15;
+  } else {
+    return 22;
+  }
+}
+
+console.log("Base rate for 4 kg:", baseRate(4));
+
+function shippingCost(weightKg, express = false) {
+  let cost = baseRate(weightKg);
+  if (express) {
+    cost += 6;
+  }
+  return cost;
+}
+
+console.log("Express 4 kg:", shippingCost(4, true));
+
+function finalCost(weightKg, express = false, isMember = false) {
+  let cost = shippingCost(weightKg, express);
+  if (isMember || cost >= 20) {
+    cost = cost * 0.9;
+  }
+  return cost;
+}
+
+console.log("Member, express 4 kg:", finalCost(4, true, true).toFixed(2));
+console.log("Big parcel, 10 kg:", finalCost(10).toFixed(2));
+
+// Step 4: print a price table for weights 2, 4, 6, 8 and 10$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a for loop","value":"/for\\s*\\(/"},{"type":"code","name":"Formats with toFixed(2)","value":"/toFixed\\(2\\)/"},{"type":"nocode","name":"Doesn't hard-code a row","value":"/express 18\\.90/"},{"type":"includes","name":"Prints the heading","value":"Shipping table:"},{"type":"output","name":"Prints the full report","value":"Base rate for 4 kg: 10\\nExpress 4 kg: 16\\nMember, express 4 kg: 14.40\\nBig parcel, 10 kg: 19.80\\nShipping table:\\n2 kg: standard 6.00, express 12.00\\n4 kg: standard 10.00, express 16.00\\n6 kg: standard 15.00, express 18.90\\n8 kg: standard 15.00, express 18.90\\n10 kg: standard 19.80, express 25.20"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-shipping$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$arrays-part-1$cq$, $cq$Arrays Part 1$cq$, $cq$## Creating arrays
+```js
+const loot = ["coin", "gem", "map"];
+const mixed = ["Kai", 7, true];
+const empty = [];
+loot.length; // 3
+```
+
+## Reading items
+```js
+loot[0];               // "coin" (indexes start at 0)
+loot[loot.length - 1]; // "map"  (last item)
+loot[9];               // undefined
+```
+
+## Changing items
+```js
+loot[1] = "ruby"; // ✅ works even with const
+loot = [];        // ❌ TypeError with const
+```
+
+## Adding & removing
+| Method | Does | Returns |
+|---|---|---|
+| `push(x)` | add to end | new length |
+| `pop()` | remove last | removed item |
+| `unshift(x)` | add to start | new length |
+| `shift()` | remove first | removed item |
+
+## Finding
+```js
+loot.indexOf("gem");  // 1  (-1 if missing)
+loot.includes("gem"); // true
+loot.join(" | ");     // "coin | gem | map"
+loot.join();          // "coin,gem,map"
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$creating-arrays$cq$, $cq$theory_practice$cq$, $cq$Creating Arrays$cq$, $cq$So far each variable held **one** value. An **array** holds a whole list of values in order, written between square brackets and separated by commas:
+
+```js
+const loot = ["gold coin", "ruby", "old map"];
+const mixed = ["Kai", 7, true, null]; // any types can share an array
+const emptyChest = [];                // no items yet
+
+console.log(loot);              // [ 'gold coin', 'ruby', 'old map' ]
+console.log(loot.length);       // 3
+console.log(emptyChest.length); // 0
+```
+
+The `.length` property tells you how many items an array holds. An empty array `[]` has a length of `0`.
+
+Arrays are perfect for anything that comes as a list: inventory items, high scores, quest names, songs in a playlist...$cq$, $cq$1. Create a `const` named `inventory` holding the three strings `"sword"`, `"shield"` and `"potion"` (in that order).
+2. Create a `const` named `emptyBag` that is an empty array.
+3. Print `inventory`, then `inventory.length`, then `emptyBag.length`, each on its own line.
+
+Expected output:
+
+```
+[ 'sword', 'shield', 'potion' ]
+3
+0
+```$cq$, $cq$`const inventory = ["sword", "shield", "potion"];` and `const emptyBag = [];`$cq$, $cq$// Create inventory and emptyBag here
+
+// Print inventory, its length, and the length of emptyBag$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"inventory has the three items","value":"Array.isArray(inventory) && inventory.join(',') === 'sword,shield,potion'"},{"type":"expr","name":"emptyBag is an empty array","value":"Array.isArray(emptyBag) && emptyBag.length === 0"},{"type":"code","name":"Uses .length","value":"/\\.length/"},{"type":"output","name":"Prints the array and both lengths","value":"[ 'sword', 'shield', 'potion' ]\\n3\\n0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$accessing-elements$cq$, $cq$theory_practice$cq$, $cq$Accessing Elements$cq$, $cq$Every item in an array has a numbered position called an **index**. Counting starts at **0**, not 1:
+
+```js
+const quests = ["Find the key", "Open the gate", "Beat the boss"];
+
+console.log(quests[0]);                 // Find the key
+console.log(quests[2]);                 // Beat the boss
+console.log(quests[quests.length - 1]); // Beat the boss
+console.log(quests[5]);                 // undefined
+```
+
+| Index | 0 | 1 | 2 |
+|---|---|---|---|
+| Item | Find the key | Open the gate | Beat the boss |
+
+Because the first index is `0`, the **last** index is always `length - 1`. Writing `arr[arr.length - 1]` grabs the last item no matter how long the array grows.
+
+Asking for an index that doesn't exist doesn't crash: you just get `undefined`.$cq$, $cq$You're given a `levels` array. Print, each on its own line:
+
+1. the first level
+2. the third level
+3. the last level — first store it in a `const` named `lastLevel` using `levels[levels.length - 1]`, then print it
+4. `levels[10]` (which doesn't exist)
+
+Expected output:
+
+```
+Forest
+Castle
+Volcano
+undefined
+```$cq$, $cq$The third item is at index `2`. `const lastLevel = levels[levels.length - 1];`$cq$, $cq$const levels = ["Forest", "Cave", "Castle", "Volcano"];
+
+// Print the first and third levels
+
+// Store the last level in lastLevel and print it
+
+// Print levels[10]$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses length - 1 for the last item","value":"/levels\\[\\s*levels\\.length\\s*-\\s*1\\s*\\]/"},{"type":"expr","name":"lastLevel is Volcano","value":"lastLevel === 'Volcano'"},{"type":"output","name":"Prints the four values","value":"Forest\\nCastle\\nVolcano\\nundefined"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$changing-arrays$cq$, $cq$theory_practice$cq$, $cq$Changing Arrays$cq$, $cq$You can **replace** an item by assigning to its index, just like a variable:
+
+```js
+const party = ["Knight", "Mage", "Thief"];
+party[2] = "Archer";
+console.log(party); // [ 'Knight', 'Mage', 'Archer' ]
+```
+
+Wait — `party` is a `const`! How can it change? `const` only means the variable can't point to a **different** array. The items **inside** the array are still free to change:
+
+```js
+party[0] = "Paladin";   // ✅ fine: changing an item
+party = ["Bard"];       // ❌ TypeError: Assignment to constant variable.
+```
+
+Combine this with the last-index trick to update the final item: `party[party.length - 1] = "Ranger";`$cq$, $cq$You're given a `const` array called `snacks`.
+
+1. Replace the second item with `"brownie"`.
+2. Replace the **last** item with `"pear"` using `snacks.length - 1`.
+3. Print `snacks`.
+
+Don't reassign `snacks` itself — only change its items.
+
+Expected output:
+
+```
+[ 'chips', 'brownie', 'pear' ]
+```$cq$, $cq$The second item has index `1`: `snacks[1] = "brownie";`$cq$, $cq$const snacks = ["chips", "cookie", "apple"];
+
+// Change the second item
+
+// Change the last item using snacks.length - 1
+
+console.log(snacks);$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Second item is brownie","value":"snacks[1] === 'brownie'"},{"type":"expr","name":"Last item is pear","value":"snacks.length === 3 && snacks[2] === 'pear'"},{"type":"code","name":"Uses snacks.length - 1","value":"/snacks\\[\\s*snacks\\.length\\s*-\\s*1\\s*\\]/"},{"type":"nocode","name":"Doesn't reassign the whole array","value":"/^\\s*snacks\\s*=[^=]/m"},{"type":"output","name":"Prints the updated array","value":"[ 'chips', 'brownie', 'pear' ]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$adding-removing-items$cq$, $cq$theory_practice$cq$, $cq$Adding & Removing Items$cq$, $cq$Four built-in methods add or remove items at the **ends** of an array:
+
+| Method | What it does | Returns |
+|---|---|---|
+| `push(x)` | adds `x` to the end | the new length |
+| `pop()` | removes the last item | the removed item |
+| `unshift(x)` | adds `x` to the start | the new length |
+| `shift()` | removes the first item | the removed item |
+
+```js
+const stack = ["pancake", "waffle"];
+const size = stack.push("crepe"); // pancake, waffle, crepe
+console.log(size);                // 3
+const eaten = stack.pop();        // removes "crepe"
+console.log(eaten);               // crepe
+stack.unshift("toast");           // toast, pancake, waffle
+const first = stack.shift();      // removes "toast"
+console.log(first, stack.length); // toast 2
+```
+
+Saving the return value is handy when you need to know *what* was removed.$cq$, $cq$Starting from the `party` array, do these steps **in order**:
+
+1. Remove the last member with `pop()` and store it in `leftEnd`.
+2. Add `"Archer"` to the end with `push()` and store the returned value in `newLength`.
+3. Remove the first member with `shift()` and store it in `leftStart`.
+4. Add `"Healer"` to the start with `unshift()`.
+
+Then print `` `${leftEnd} and ${leftStart} left` ``, then `newLength`, then `party`.
+
+Expected output:
+
+```
+Bard and Knight left
+3
+[ 'Healer', 'Mage', 'Archer' ]
+```$cq$, $cq$`const leftEnd = party.pop();` and `const newLength = party.push("Archer");`$cq$, $cq$const party = ["Knight", "Mage", "Bard"];
+
+// 1. pop into leftEnd
+
+// 2. push "Archer", store the result in newLength
+
+// 3. shift into leftStart
+
+// 4. unshift "Healer"
+
+// Print the results$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses push, pop, shift and unshift","value":"/^(?=[\\s\\S]*\\.push\\()(?=[\\s\\S]*\\.pop\\()(?=[\\s\\S]*\\.shift\\()(?=[\\s\\S]*\\.unshift\\()/"},{"type":"expr","name":"Stores the removed members","value":"leftEnd === 'Bard' && leftStart === 'Knight'"},{"type":"expr","name":"newLength holds push's return value","value":"newLength === 3"},{"type":"expr","name":"party ends as Healer, Mage, Archer","value":"party.join(',') === 'Healer,Mage,Archer'"},{"type":"output","name":"Prints all three lines","value":"Bard and Knight left\\n3\\n[ 'Healer', 'Mage', 'Archer' ]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$finding-items$cq$, $cq$theory_practice$cq$, $cq$Finding Items$cq$, $cq$Need to know if something is in an array, or where? Arrays have methods for that:
+
+```js
+const tools = ["hammer", "wrench", "laser"];
+
+console.log(tools.indexOf("wrench")); // 1  (its index)
+console.log(tools.indexOf("spoon"));  // -1 (not found)
+console.log(tools.includes("laser")); // true
+console.log(tools.includes("spoon")); // false
+console.log(tools.join(" + "));       // hammer + wrench + laser
+console.log(tools.join());            // hammer,wrench,laser
+```
+
+- `indexOf(x)` gives the index of the first match, or `-1` if there is none.
+- `includes(x)` simply answers yes or no with a boolean — great inside an `if`.
+- `join(sep)` glues all items into **one string**, with `sep` between them. Without an argument it uses a comma.$cq$, $cq$You're given a `badges` array.
+
+1. Print the index of `"Speedrunner"`.
+2. Print the index of `"Ninja"`.
+3. Print whether the array includes `"Night Owl"`.
+4. Print all badges joined with `" / "`.
+5. Write a function `hasBadge(name)` that **returns** `true` if `badges` contains `name`, otherwise `false`.
+
+Expected output:
+
+```
+2
+-1
+true
+Bug Hunter / Night Owl / Speedrunner / Helper
+```$cq$, $cq$`badges.join(" / ")` — and inside your function: `return badges.includes(name);`$cq$, $cq$const badges = ["Bug Hunter", "Night Owl", "Speedrunner", "Helper"];
+
+// Print the four values
+
+// Write hasBadge(name)$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses indexOf","value":"/\\.indexOf\\(/"},{"type":"code","name":"Uses join","value":"/\\.join\\(/"},{"type":"expr","name":"hasBadge works","value":"typeof hasBadge === 'function' && hasBadge('Helper') === true && hasBadge('Bug Hunter') === true && hasBadge('Ninja') === false"},{"type":"output","name":"Prints the four results","value":"2\\n-1\\ntrue\\nBug Hunter / Night Owl / Speedrunner / Helper"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-playlist$cq$, $cq$mastery$cq$, $cq$Recap: Playlist$cq$, $cq$🎧 Quick recap: arrays are written with `[ ]`, indexes start at `0`, and `arr[arr.length - 1]` is the last item. Assign to an index to change an item (even in a `const` array). `push`/`pop` work on the end, `unshift`/`shift` on the start. `indexOf` finds a position, `includes` checks membership, and `join` turns the list into a string.$cq$, $cq$Build a game-night playlist. Starting from `playlist`, do these steps in order:
+
+1. Add `"Victory Fanfare"` to the end.
+2. Add `"Intro Jingle"` to the start.
+3. Find the index of `"Boss Theme"` with `indexOf` and replace that item with `"Final Boss Theme"`.
+4. If the playlist does **not** include `"Credits Roll"` (check with `includes`), add it to the end.
+
+Then print:
+
+```
+Now playing: Intro Jingle
+Last song: Credits Roll
+5 songs
+Intro Jingle -> Lo-fi Beats -> Final Boss Theme -> Victory Fanfare -> Credits Roll
+```
+
+Build each line from the array (index `0`, `length - 1`, `.length`, `join(" -> ")`) — don't type the song names into your `console.log` calls.$cq$, $cq$`const bossIndex = playlist.indexOf("Boss Theme");` then `playlist[bossIndex] = "Final Boss Theme";`. For step 4: `if (!playlist.includes("Credits Roll")) { ... }`$cq$, $cq$const playlist = ["Lo-fi Beats", "Boss Theme"];
+
+// 1. Add "Victory Fanfare" to the end
+
+// 2. Add "Intro Jingle" to the start
+
+// 3. Replace "Boss Theme" with "Final Boss Theme" using indexOf
+
+// 4. Add "Credits Roll" if it's missing
+
+// Print the four lines$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses indexOf and includes","value":"/^(?=[\\s\\S]*\\.indexOf\\()(?=[\\s\\S]*\\.includes\\()/"},{"type":"code","name":"Uses join","value":"/\\.join\\(/"},{"type":"expr","name":"Playlist has the right songs in order","value":"playlist.join(',') === 'Intro Jingle,Lo-fi Beats,Final Boss Theme,Victory Fanfare,Credits Roll'"},{"type":"nocode","name":"Doesn't hard-code the joined line","value":"/console\\.log\\(\\s*[\"'`]Intro Jingle ->/"},{"type":"output","name":"Prints the playlist summary","value":"Now playing: Intro Jingle\\nLast song: Credits Roll\\n5 songs\\nIntro Jingle -> Lo-fi Beats -> Final Boss Theme -> Victory Fanfare -> Credits Roll"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$arrays-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$arrays-part-2$cq$, $cq$Arrays Part 2$cq$, $cq$## Looping
+```js
+for (let i = 0; i < arr.length; i++) {
+  console.log(i, arr[i]);       // index + item
+}
+
+arr.forEach((item, index) => {
+  console.log(index, item);
+});
+
+for (const item of arr) {
+  console.log(item);            // just the values
+}
+```
+
+## slice (copy, original unchanged)
+```js
+arr.slice(1, 3); // items at index 1 and 2
+arr.slice(2);    // from index 2 to the end
+arr.slice(-2);   // last two items
+arr.slice();     // full copy
+```
+
+## splice (changes the original)
+```js
+arr.splice(2, 1);         // remove 1 item at index 2
+arr.splice(1, 0, "new");  // insert at index 1
+arr.splice(3, 1, "swap"); // replace item at index 3
+// returns an array of the removed items
+```
+
+## sort & reverse (both change the original)
+```js
+words.sort();               // alphabetical
+nums.sort((a, b) => a - b); // smallest first
+nums.sort((a, b) => b - a); // largest first
+arr.reverse();              // flip the order
+```
+Without a compare function, numbers sort as text: `[100, 25, 9]`.$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$looping-arrays$cq$, $cq$theory_practice$cq$, $cq$Looping Through Arrays$cq$, $cq$A `for` loop and an array are a perfect team: the loop counter can be used as the **index**.
+
+```js
+const quests = ["Gather herbs", "Slay slime", "Return to town"];
+
+for (let i = 0; i < quests.length; i++) {
+  console.log(`Quest ${i}: ${quests[i]}`);
+}
+// Quest 0: Gather herbs
+// Quest 1: Slay slime
+// Quest 2: Return to town
+```
+
+Notice the pattern:
+
+- start at `i = 0` (the first index)
+- keep going while `i < quests.length` (the last index is `length - 1`)
+- `quests[i]` is the current item
+
+Using `.length` instead of a fixed number means the loop still works when items are added or removed. Since `i` is the index, `i + 1` gives you a human-friendly position (1, 2, 3...).$cq$, $cq$Use a classic `for` loop over `orders` to print a numbered list, starting at 1. Your loop must stop at `orders.length` so it works for any number of orders.
+
+Expected output:
+
+```
+1. latte
+2. mocha
+3. espresso
+```$cq$, $cq$Inside `for (let i = 0; i < orders.length; i++) { ... }` print `` `${i + 1}. ${orders[i]}` ``$cq$, $cq$const orders = ["latte", "mocha", "espresso"];
+
+// Loop over orders and print a numbered list$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a for loop with a counter","value":"/for\\s*\\(\\s*let\\s+\\w+\\s*=\\s*0/"},{"type":"code","name":"Loops up to orders.length","value":"/<\\s*orders\\.length/"},{"type":"code","name":"Reads items by index","value":"/orders\\[\\s*\\w+\\s*\\]/"},{"type":"output","name":"Prints the numbered list","value":"1. latte\\n2. mocha\\n3. espresso"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$for-each$cq$, $cq$theory_practice$cq$, $cq$forEach$cq$, $cq$Arrays have a built-in method called `forEach` that runs a function **once for every item**. No counter to manage, no `.length` to check:
+
+```js
+const pets = ["Mochi", "Rex", "Bean"];
+
+pets.forEach((pet) => {
+  console.log(`${pet} wants a treat!`);
+});
+```
+
+The arrow function receives the current item. It can also take a **second** parameter: the item's index.
+
+```js
+pets.forEach((pet, index) => {
+  console.log(`${index}: ${pet}`);
+});
+// 0: Mochi
+// 1: Rex
+// 2: Bean
+```
+
+You can still update outside variables from inside the function, which makes `forEach` handy for totals and counts too.$cq$, $cq$Use `forEach` with an arrow function (taking `hero` and `index`) to:
+
+1. print `Slot <index>: <hero>` for every hero
+2. add each hero's name length (`hero.length`) to a `let` variable named `totalLetters` (start it at `0`)
+
+After the loop, print `Total letters: <totalLetters>`. Don't use a `for` loop here.
+
+Expected output:
+
+```
+Slot 0: Zara
+Slot 1: Milo
+Slot 2: Pip
+Total letters: 11
+```$cq$, $cq$`heroes.forEach((hero, index) => { ... });` and inside: `totalLetters += hero.length;`$cq$, $cq$const heroes = ["Zara", "Milo", "Pip"];
+let totalLetters = 0;
+
+// Use heroes.forEach here
+
+// Print the total$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses forEach","value":"/\\.forEach\\(/"},{"type":"code","name":"Uses an arrow function with an index parameter","value":"/\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*=>/"},{"type":"nocode","name":"Doesn't use a for loop","value":"/\\bfor\\s*\\(/"},{"type":"expr","name":"totalLetters is 11","value":"totalLetters === 11"},{"type":"output","name":"Prints every slot and the total","value":"Slot 0: Zara\\nSlot 1: Milo\\nSlot 2: Pip\\nTotal letters: 11"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$for-of$cq$, $cq$theory_practice$cq$, $cq$for...of$cq$, $cq$When you only need the **values** of an array (not their indexes), `for...of` is the cleanest loop of all:
+
+```js
+const coins = [5, 10, 25];
+let wallet = 0;
+
+for (const coin of coins) {
+  wallet += coin;
+  console.log(`Picked up ${coin}`);
+}
+
+console.log(wallet); // 40
+```
+
+Read it as "for each `coin` of `coins`". On every round, `coin` holds the next item. Because each round gets a fresh variable, you can declare it with `const`.
+
+| Loop | Gives you | Use it when |
+|---|---|---|
+| `for (let i = 0; ...)` | the index | you need positions |
+| `forEach((item, i) => ...)` | item + index | you like functions |
+| `for (const item of arr)` | the item | you just need values |$cq$, $cq$Use a `for...of` loop over `xpGains` to:
+
+1. print `+<amount> XP` for each gain
+2. add each gain to a `let` variable named `totalXp` (start it at `0`)
+
+After the loop, print `Total: <totalXp> XP`.
+
+Expected output:
+
+```
++120 XP
++45 XP
++300 XP
++15 XP
+Total: 480 XP
+```$cq$, $cq$Inside `for (const xp of xpGains) { ... }` print `` `+${xp} XP` `` and do `totalXp += xp;`$cq$, $cq$const xpGains = [120, 45, 300, 15];
+let totalXp = 0;
+
+// Loop with for...of here
+
+// Print the total$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses for...of over xpGains","value":"/for\\s*\\(\\s*(const|let)\\s+\\w+\\s+of\\s+xpGains\\s*\\)/"},{"type":"expr","name":"totalXp is 480","value":"totalXp === 480"},{"type":"output","name":"Prints each gain and the total","value":"+120 XP\\n+45 XP\\n+300 XP\\n+15 XP\\nTotal: 480 XP"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-high-scores$cq$, $cq$mastery$cq$, $cq$Recap: High Scores$cq$, $cq$🏆 Recap time! You can walk through an array three ways: a classic `for` loop with an index (`arr[i]`), `arr.forEach((item, index) => ...)`, or `for (const item of arr)`. Pair any of them with an `if` and an accumulator variable to count or add up only the items you care about.$cq$, $cq$Write two functions that take an array of scores and a `limit`:
+
+- `countAbove(list, limit)` **returns** how many scores are **greater than** `limit` (equal doesn't count)
+- `sumAbove(list, limit)` **returns** the sum of those scores
+
+Use a loop of your choice inside each function. Then use them on `scores` with a limit of `1000` and print:
+
+```
+3 scores above 1000
+Their total: 4850
+```$cq$, $cq$Inside the function: `let count = 0; for (const score of list) { if (score > limit) { count++; } } return count;`$cq$, $cq$const scores = [820, 1450, 990, 2100, 1300, 760];
+
+// Write countAbove(list, limit)
+
+// Write sumAbove(list, limit)
+
+// Print the two lines$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/\\bfor\\s*\\(|\\.forEach\\(/"},{"type":"expr","name":"countAbove works on scores","value":"typeof countAbove === 'function' && countAbove(scores, 1000) === 3"},{"type":"expr","name":"countAbove works on other inputs","value":"countAbove([5, 10, 15], 9) === 2 && countAbove([1000, 1001], 1000) === 1 && countAbove([], 0) === 0"},{"type":"expr","name":"sumAbove works","value":"typeof sumAbove === 'function' && sumAbove(scores, 1000) === 4850 && sumAbove([5, 10, 15], 9) === 25 && sumAbove([1, 2], 5) === 0"},{"type":"output","name":"Prints both lines","value":"3 scores above 1000\\nTheir total: 4850"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$slicing-arrays$cq$, $cq$theory_practice$cq$, $cq$Slicing Arrays$cq$, $cq$`slice(start, end)` copies a **piece** of an array into a brand-new array. It includes `start` but stops **before** `end`, and it never changes the original:
+
+```js
+const menu = ["soup", "salad", "pasta", "cake", "tea"];
+
+console.log(menu.slice(1, 3)); // [ 'salad', 'pasta' ]
+console.log(menu.slice(2));    // [ 'pasta', 'cake', 'tea' ]
+console.log(menu.slice(-2));   // [ 'cake', 'tea' ]
+console.log(menu.length);      // 5 (unchanged)
+```
+
+- Leave out `end` to go all the way to the end.
+- **Negative** indexes count from the back: `-1` is the last item, `-2` the second-to-last.
+- `slice()` with no arguments makes a full **copy**. Changing the copy won't affect the original:
+
+```js
+const backup = menu.slice();
+backup[0] = "bread";
+console.log(menu[0]); // soup
+```$cq$, $cq$Using `slice` on the `levels` array, create:
+
+1. `firstThree` — the first three levels
+2. `lastTwo` — the last two levels, using a **negative** index
+3. `copy` — a full copy of `levels`
+
+Then print `firstThree`, `lastTwo`, and `levels.length` (to prove the original is untouched).
+
+Expected output:
+
+```
+[ 'Tutorial', 'Forest', 'Cave' ]
+[ 'Volcano', 'Sky' ]
+6
+```$cq$, $cq$`levels.slice(0, 3)`, `levels.slice(-2)` and `levels.slice()`$cq$, $cq$const levels = ["Tutorial", "Forest", "Cave", "Castle", "Volcano", "Sky"];
+
+// Create firstThree, lastTwo and copy with slice
+
+// Print firstThree, lastTwo and levels.length$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"firstThree is correct","value":"Array.isArray(firstThree) && firstThree.join(',') === 'Tutorial,Forest,Cave'"},{"type":"code","name":"Uses a negative index for lastTwo","value":"/slice\\(\\s*-2\\s*\\)/"},{"type":"expr","name":"copy is a separate copy of levels","value":"Array.isArray(copy) && copy !== levels && copy.join(',') === levels.join(',')"},{"type":"expr","name":"levels is unchanged","value":"levels.length === 6"},{"type":"output","name":"Prints the slices and the length","value":"[ 'Tutorial', 'Forest', 'Cave' ]\\n[ 'Volcano', 'Sky' ]\\n6"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$splice$cq$, $cq$theory_practice$cq$, $cq$splice$cq$, $cq$`splice` is the Swiss Army knife of arrays. Unlike `slice`, it **changes the original array**. It can remove, insert, or replace items anywhere:
+
+```js
+arr.splice(start, deleteCount, item1, item2, ...)
+```
+
+```js
+const deck = ["ace", "king", "joker", "queen"];
+
+const removed = deck.splice(2, 1);   // remove 1 item at index 2
+console.log(removed);                // [ 'joker' ]
+console.log(deck);                   // [ 'ace', 'king', 'queen' ]
+
+deck.splice(1, 0, "jack");           // insert at index 1, remove nothing
+console.log(deck);                   // [ 'ace', 'jack', 'king', 'queen' ]
+
+deck.splice(3, 1, "ten");            // replace the item at index 3
+console.log(deck);                   // [ 'ace', 'jack', 'king', 'ten' ]
+```
+
+`splice` always **returns an array** of the removed items (empty if nothing was removed).
+
+Tip: `slice` = take a copy, `splice` = perform surgery.$cq$, $cq$Update the `shop` array using **only** `splice`, in this order:
+
+1. Remove `"bomb"` and store the returned array in `sold`.
+2. Insert `"torch"` at index `1` without removing anything.
+3. Replace `"map"` with `"compass"`.
+
+Then print `sold` and `shop`.
+
+Expected output:
+
+```
+[ 'bomb' ]
+[ 'potion', 'torch', 'ether', 'compass', 'rope' ]
+```$cq$, $cq$Step 1: `shop.splice(2, 1)`. After step 2, `"map"` sits at index `3`, so step 3 is `shop.splice(3, 1, "compass")`.$cq$, $cq$const shop = ["potion", "ether", "bomb", "map", "rope"];
+
+// 1. Remove "bomb" and store the result in sold
+
+// 2. Insert "torch" at index 1
+
+// 3. Replace "map" with "compass"
+
+// Print sold and shop$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses splice","value":"/\\.splice\\(/"},{"type":"nocode","name":"Doesn't assign by index","value":"/shop\\s*\\[[^\\]]*\\]\\s*=[^=]/"},{"type":"expr","name":"sold holds the removed bomb","value":"Array.isArray(sold) && sold.length === 1 && sold[0] === 'bomb'"},{"type":"expr","name":"shop is updated correctly","value":"shop.join(',') === 'potion,torch,ether,compass,rope'"},{"type":"output","name":"Prints sold and shop","value":"[ 'bomb' ]\\n[ 'potion', 'torch', 'ether', 'compass', 'rope' ]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$sorting-arrays$cq$, $cq$theory_practice$cq$, $cq$Sorting Arrays$cq$, $cq$`sort()` puts an array in order — and it **changes the original array** (it sorts "in place"). For lowercase strings it works just as you'd expect:
+
+```js
+const crew = ["zed", "ivy", "max"];
+crew.sort();
+console.log(crew); // [ 'ivy', 'max', 'zed' ]
+```
+
+Numbers are a trap! By default `sort` compares items **as text**, so `"100"` comes before `"9"` (just like "apple" before "b"):
+
+```js
+const nums = [9, 100, 25];
+nums.sort();                // [ 100, 25, 9 ]  😬
+nums.sort((a, b) => a - b); // [ 9, 25, 100 ] ✅
+```
+
+The **compare function** `(a, b) => a - b` returns a negative number when `a` should come first, a positive one when `b` should, and `0` when they're equal. Use `b - a` for largest-first.
+
+`reverse()` flips the order of an array — also in place.$cq$, $cq$1. Sort `names` alphabetically and print it.
+2. Sort `times` from smallest to largest using a compare function, and print it.
+3. Reverse `times` (slowest first) and print it.
+
+Expected output:
+
+```
+[ 'byte', 'echo', 'nova', 'pixel' ]
+[ 7, 19, 42, 105 ]
+[ 105, 42, 19, 7 ]
+```$cq$, $cq$`times.sort((a, b) => a - b);` then `times.reverse();`$cq$, $cq$const names = ["pixel", "byte", "nova", "echo"];
+const times = [42, 7, 105, 19];
+
+// 1. Sort names and print them
+
+// 2. Sort times numerically and print them
+
+// 3. Reverse times and print them$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a numeric compare function","value":"/sort\\(\\s*\\(?\\s*(\\w+)\\s*,\\s*(\\w+)\\s*\\)?\\s*=>\\s*\\{?\\s*(return\\s+)?\\1\\s*-\\s*\\2/"},{"type":"code","name":"Uses reverse","value":"/\\.reverse\\(\\)/"},{"type":"expr","name":"names is sorted","value":"names.join(',') === 'byte,echo,nova,pixel'"},{"type":"expr","name":"times ends slowest first","value":"times.join(',') === '105,42,19,7'"},{"type":"output","name":"Prints all three arrays","value":"[ 'byte', 'echo', 'nova', 'pixel' ]\\n[ 7, 19, 42, 105 ]\\n[ 105, 42, 19, 7 ]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$arrays-part-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$project-todo-list$cq$, $cq$Project: To-Do List$cq$, $cq$## Store data in an array
+```js
+const tasks = ["Buy milk", "Walk the dog"];
+tasks.length; // 2
+```
+
+## Add only if missing
+```js
+function addTask(task) {
+  if (tasks.includes(task)) {
+    return false;
+  }
+  tasks.push(task);
+  return true;
+}
+```
+
+## Find and remove one item
+```js
+const index = tasks.indexOf(task); // -1 if missing
+if (index !== -1) {
+  tasks.splice(index, 1); // remove 1 item at index
+}
+```
+
+## Numbered list (humans count from 1)
+```js
+for (let i = 0; i < tasks.length; i++) {
+  console.log(`${i + 1}. ${tasks[i]}`);
+}
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$todo-setup$cq$, $cq$theory_practice$cq$, $cq$Step 1: Set Up the List$cq$, $cq$Welcome to your next project: a **To-Do List** manager! 📝 Over four steps you'll build a mini app that adds tasks, completes them and prints a tidy summary, using only arrays and functions.
+
+Every app needs a place to keep its data. Ours is a single array of task strings:
+
+```js
+const quests = ["Defeat the slime", "Find the key"];
+
+function countQuests() {
+  return quests.length;
+}
+
+console.log(countQuests()); // 2
+```
+
+Even though the array is `const`, we can still add and remove items later. `const` only stops us from replacing the whole array. A small helper like `countQuests()` keeps the rest of the code easy to read.$cq$, $cq$1. Create a `const` array called `tasks` containing exactly `"Buy milk"` and `"Walk the dog"` (in that order).
+2. Write a function `countTasks()` that **returns** how many tasks are in the array.
+3. Print the count like this:
+
+```
+Tasks: 2
+```$cq$, $cq$`return tasks.length;` then `` console.log(`Tasks: ${countTasks()}`); ``$cq$, $cq$// Step 1: create the tasks array
+
+// Step 1: write countTasks() and print the count$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"tasks holds the two starting tasks","value":"Array.isArray(tasks) && tasks.length === 2 && tasks[0] === 'Buy milk' && tasks[1] === 'Walk the dog'"},{"type":"expr","name":"countTasks is a function","value":"typeof countTasks === 'function'"},{"type":"expr","name":"countTasks follows the array length","value":"(tasks.push('Extra task'), countTasks() === 3)"},{"type":"output","name":"Prints the count","value":"Tasks: 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-todo-list$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$todo-add$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add Tasks$cq$, $cq$A to-do list that lets you add "Buy milk" five times isn't very helpful. Our `addTask` function will **refuse duplicates** and tell the caller whether it worked by returning `true` or `false`:
+
+```js
+const inventory = ["sword"];
+
+function pickUp(item) {
+  if (inventory.includes(item)) {
+    return false; // already have it
+  }
+  inventory.push(item);
+  return true;
+}
+
+console.log(pickUp("shield")); // true
+console.log(pickUp("sword"));  // false
+```
+
+Returning a boolean is a handy pattern: the function does its job *and* reports back, so the rest of the program can react.$cq$, $cq$Below the `// Step 2` comment:
+
+1. Write a function `addTask(task)`:
+   - if `task` is already in `tasks`, return `false` and change nothing
+   - otherwise push it onto `tasks` and return `true`
+2. Then add these lines:
+
+```js
+console.log(addTask("Water plants"));
+console.log(addTask("Buy milk"));
+console.log(`Tasks: ${countTasks()}`);
+```
+
+The full output should be:
+
+```
+Tasks: 2
+true
+false
+Tasks: 3
+```$cq$, $cq$Start with `if (tasks.includes(task)) { return false; }`, then `tasks.push(task);` and `return true;`.$cq$, $cq$const tasks = ["Buy milk", "Walk the dog"];
+
+function countTasks() {
+  return tasks.length;
+}
+
+console.log(`Tasks: ${countTasks()}`);
+
+// Step 2: write addTask(task), then try it out$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses includes","value":"/\\.includes\\s*\\(/"},{"type":"expr","name":"Refuses a duplicate","value":"typeof addTask === 'function' && addTask('Walk the dog') === false && tasks.length === 3"},{"type":"expr","name":"Adds a new task to the end","value":"addTask('Bake cookies') === true && tasks[tasks.length - 1] === 'Bake cookies'"},{"type":"output","name":"Prints the expected output","value":"Tasks: 2\\ntrue\\nfalse\\nTasks: 3"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-todo-list$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$todo-complete$cq$, $cq$theory_practice$cq$, $cq$Step 3: Complete Tasks$cq$, $cq$Finishing a task feels great, so let's make the code celebrate too! When a task is completed we **remove** it from `tasks` and **move** it into a new `done` array.
+
+To remove one item, find its position with `indexOf`, then cut it out with `splice`:
+
+```js
+const playlist = ["Intro", "Boss Theme", "Credits"];
+const played = [];
+
+const pos = playlist.indexOf("Boss Theme"); // 1
+if (pos !== -1) {
+  playlist.splice(pos, 1); // remove 1 item at index 1
+  played.push("Boss Theme");
+}
+
+console.log(playlist); // [ 'Intro', 'Credits' ]
+console.log(played);   // [ 'Boss Theme' ]
+```
+
+Remember: `indexOf` returns `-1` when the item isn't there, so always check before splicing!$cq$, $cq$Below the `// Step 3` comment:
+
+1. Create an empty `const` array called `done`.
+2. Write a function `completeTask(task)`:
+   - find the task's index in `tasks`
+   - if it's not found (`-1`), return `false`
+   - otherwise remove it from `tasks` with `splice`, push it onto `done` and return `true`
+3. Then add these lines:
+
+```js
+console.log(completeTask("Buy milk"));
+console.log(completeTask("Fly to Mars"));
+console.log(done);
+```
+
+The full output should be:
+
+```
+Tasks: 2
+true
+false
+Tasks: 3
+true
+false
+[ 'Buy milk' ]
+```$cq$, $cq$`const index = tasks.indexOf(task);` then `if (index === -1) { return false; }` and `tasks.splice(index, 1);`$cq$, $cq$const tasks = ["Buy milk", "Walk the dog"];
+
+function countTasks() {
+  return tasks.length;
+}
+
+console.log(`Tasks: ${countTasks()}`);
+
+function addTask(task) {
+  if (tasks.includes(task)) {
+    return false;
+  }
+  tasks.push(task);
+  return true;
+}
+
+console.log(addTask("Water plants"));
+console.log(addTask("Buy milk"));
+console.log(`Tasks: ${countTasks()}`);
+
+// Step 3: create the done array, write completeTask(task), then try it out$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses indexOf and splice","value":"/\\.indexOf\\s*\\([\\s\\S]*\\.splice\\s*\\(/"},{"type":"expr","name":"Moves a task from tasks to done","value":"typeof completeTask === 'function' && completeTask('Water plants') === true && !tasks.includes('Water plants') && done[done.length - 1] === 'Water plants'"},{"type":"expr","name":"Returns false for a missing task","value":"completeTask('Take a nap') === false && !done.includes('Take a nap')"},{"type":"output","name":"Prints the expected output","value":"Tasks: 2\\ntrue\\nfalse\\nTasks: 3\\ntrue\\nfalse\\n[ 'Buy milk' ]"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-todo-list$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$todo-print$cq$, $cq$theory_practice$cq$, $cq$Step 4: Print the List$cq$, $cq$Time for the finishing touch: a neat, **numbered** printout. Array indexes start at `0`, but humans count from `1`, so we print `i + 1`:
+
+```js
+const party = ["Knight", "Mage", "Healer"];
+
+for (let i = 0; i < party.length; i++) {
+  console.log(`${i + 1}. ${party[i]}`);
+}
+// 1. Knight
+// 2. Mage
+// 3. Healer
+```
+
+After the list, a one-line summary built from the `length` of both arrays shows how you're doing. 🎉 With this step your to-do app is complete!$cq$, $cq$Below the `// Step 4` comment:
+
+1. Write a function `printTasks()` that:
+   - prints every task in `tasks` as a numbered line, e.g. `1. Water plants`
+   - then prints a summary line: `Done: <done count>, Left: <tasks count>`
+2. Then add these lines:
+
+```js
+addTask("Read a book");
+completeTask("Walk the dog");
+printTasks();
+```
+
+The full output should be:
+
+```
+Tasks: 2
+true
+false
+Tasks: 3
+true
+false
+[ 'Buy milk' ]
+1. Water plants
+2. Read a book
+Done: 2, Left: 2
+```$cq$, $cq$Loop with `for (let i = 0; i < tasks.length; i++)` and print `` `${i + 1}. ${tasks[i]}` ``, then `` `Done: ${done.length}, Left: ${tasks.length}` ``.$cq$, $cq$const tasks = ["Buy milk", "Walk the dog"];
+
+function countTasks() {
+  return tasks.length;
+}
+
+console.log(`Tasks: ${countTasks()}`);
+
+function addTask(task) {
+  if (tasks.includes(task)) {
+    return false;
+  }
+  tasks.push(task);
+  return true;
+}
+
+console.log(addTask("Water plants"));
+console.log(addTask("Buy milk"));
+console.log(`Tasks: ${countTasks()}`);
+
+const done = [];
+
+function completeTask(task) {
+  const index = tasks.indexOf(task);
+  if (index === -1) {
+    return false;
+  }
+  tasks.splice(index, 1);
+  done.push(task);
+  return true;
+}
+
+console.log(completeTask("Buy milk"));
+console.log(completeTask("Fly to Mars"));
+console.log(done);
+
+// Step 4: write printTasks(), then try it out$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"printTasks is a function","value":"typeof printTasks === 'function'"},{"type":"code","name":"Uses a loop","value":"/for\\s*\\(|forEach\\s*\\(|while\\s*\\(/"},{"type":"includes","name":"Prints a numbered list","value":"1. Water plants\\n2. Read a book"},{"type":"includes","name":"Prints the summary line","value":"Done: 2, Left: 2"},{"type":"output","name":"Prints the expected output","value":"Tasks: 2\\ntrue\\nfalse\\nTasks: 3\\ntrue\\nfalse\\n[ 'Buy milk' ]\\n1. Water plants\\n2. Read a book\\nDone: 2, Left: 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$project-todo-list$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$final-challenges$cq$, $cq$Final Challenges$cq$, $cq$## Nested loops (rows and columns)
+```js
+for (let row = 1; row <= n; row++) {
+  for (let col = 1; col <= row; col++) {
+    // runs row times
+  }
+}
+```
+
+## Build a string step by step
+```js
+let line = "";
+line += 1;
+line += " ";   // "1 "
+```
+
+## Min, max and sum in one loop
+```js
+let min = nums[0];
+let max = nums[0];
+let sum = 0;
+for (const n of nums) {
+  if (n < min) { min = n; }
+  if (n > max) { max = n; }
+  sum += n;
+}
+const avg = (sum / nums.length).toFixed(1); // "22.4"
+```
+
+## Compare and report
+```js
+if (total > budget) {
+  // over by total - budget
+} else if (total < budget) {
+  // under by budget - total
+} else {
+  // exactly on budget
+}
+```$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-staircase$cq$, $cq$mastery$cq$, $cq$Final: Number Staircase$cq$, $cq$🪜 Time to climb! This challenge mixes functions, nested loops and string building to draw a staircase made of numbers.$cq$, $cq$Write a function `staircase(n)` that **returns** a string with `n` rows:
+
+- row 1 is `1`
+- row 2 is `1 2`
+- row 3 is `1 2 3`, and so on
+- numbers in a row are separated by a single space (no space at the end of a row)
+- rows are separated by a newline (`"\n"`), with no newline after the last row
+
+Then print `staircase(4)`. Expected output:
+
+```
+1
+1 2
+1 2 3
+1 2 3 4
+```$cq$, $cq$Use an outer loop for the rows and an inner loop for the numbers. Add `" "` only between numbers (`if (j < i)`) and `"\n"` only between rows (`if (i < n)`).$cq$, $cq$function staircase(n) {
+  let result = "";
+  // Your code here: build each row with nested loops
+
+  return result;
+}
+
+console.log(staircase(4));$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses nested loops","value":"/for\\s*\\([\\s\\S]*for\\s*\\(/"},{"type":"expr","name":"staircase(1) is a single step","value":"staircase(1) === '1'"},{"type":"expr","name":"staircase(3) has three rows","value":"staircase(3) === '1\\n1 2\\n1 2 3'"},{"type":"expr","name":"Works for bigger staircases","value":"staircase(6).split('\\n').length === 6 && staircase(6).endsWith('1 2 3 4 5 6')"},{"type":"output","name":"Prints a 4-row staircase","value":"1\\n1 2\\n1 2 3\\n1 2 3 4"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$final-challenges$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-array-stats$cq$, $cq$mastery$cq$, $cq$Final: Score Stats$cq$, $cq$📊 Every game has a leaderboard. Let's crunch a list of scores and find the lowest, the highest and the average, all with a single loop.$cq$, $cq$Write a function `stats(nums)` that takes an array of numbers and **returns** a string in this exact format:
+
+```
+Min: <smallest>, Max: <largest>, Avg: <average>
+```
+
+- Find the min and max **with a loop** (don't use `Math.min` or `Math.max`).
+- The average must have exactly one decimal place (use `toFixed(1)`).
+
+Then print `stats(scores)` for the given array. Expected output:
+
+```
+Min: 7, Max: 45, Avg: 22.4
+```$cq$, $cq$Start with `let min = nums[0];` and `let max = nums[0];`, then compare every number and add it to a `sum`. Average: `(sum / nums.length).toFixed(1)`.$cq$, $cq$const scores = [12, 45, 7, 30, 18];
+
+function stats(nums) {
+  // Your code here
+}
+
+console.log(stats(scores));$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Doesn't use Math.min or Math.max","value":"/Math\\.(min|max)/"},{"type":"expr","name":"Works with one number","value":"stats([5]) === 'Min: 5, Max: 5, Avg: 5.0'"},{"type":"expr","name":"Works with negative numbers","value":"stats([-2, 10, 3]) === 'Min: -2, Max: 10, Avg: 3.7'"},{"type":"expr","name":"Works with all-large numbers","value":"stats([100, 250, 175]) === 'Min: 100, Max: 250, Avg: 175.0'"},{"type":"output","name":"Prints the score stats","value":"Min: 7, Max: 45, Avg: 22.4"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$final-challenges$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-budget-check$cq$, $cq$mastery$cq$, $cq$Final: Budget Check$cq$, $cq$💸 Snacks, coffee, a new game... it adds up fast! Build a tiny budget checker that totals your spending and tells you whether you stayed on track.$cq$, $cq$Write three functions:
+
+1. `totalSpent(expenses)` returns the sum of all expenses.
+2. `largestExpense(expenses)` returns the biggest expense (use a loop, not `Math.max`).
+3. `budgetCheck(expenses, budget)` returns one of these messages:
+   - `Over budget by <amount>` when the total is more than the budget
+   - `Under budget by <amount>` when the total is less than the budget
+   - `Right on budget` when they are equal
+
+Then print three lines for the given `expenses` and `budget`. Expected output:
+
+```
+Total: 85
+Largest: 30
+Over budget by 15
+```$cq$, $cq$Reuse `totalSpent` inside `budgetCheck`. The amount is `total - budget` when over and `budget - total` when under.$cq$, $cq$const expenses = [12, 30, 8, 25, 10];
+const budget = 70;
+
+// Your code here: write totalSpent, largestExpense and budgetCheck
+
+// Print Total, Largest and the budget message$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Doesn't use Math.max","value":"/Math\\.max/"},{"type":"expr","name":"totalSpent and largestExpense work","value":"totalSpent([1, 2, 3]) === 6 && largestExpense([4, 9, 2]) === 9"},{"type":"expr","name":"Reports being under budget","value":"budgetCheck([10, 20], 50) === 'Under budget by 20'"},{"type":"expr","name":"Reports being right on budget","value":"budgetCheck([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"Reports being over budget","value":"budgetCheck([40, 40, 5], 60) === 'Over budget by 25'"},{"type":"output","name":"Prints the budget report","value":"Total: 85\\nLargest: 30\\nOver budget by 15"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$final-challenges$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$arrays-objects$cq$, $cq$Arrays & Objects$cq$, $cq$Store and organise collections of data.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$browser-dom$cq$, $cq$The Browser & DOM$cq$, $cq$Make web pages interactive.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await and fetching data.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Stacks, queues, maps, trees and more.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 6, $cq$algorithms$cq$, $cq$Algorithms$cq$, $cq$Searching, sorting and problem solving.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 7, $cq$capstone-projects$cq$, $cq$Capstone Projects$cq$, $cq$Build real projects for your portfolio.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$python$cq$, $cq$Python$cq$, $cq$Learn Python from your first print() to real projects, one quest at a time.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$python-fundamentals$cq$, $cq$Python Fundamentals$cq$, $cq$Build a strong foundation: variables, operators, decisions, loops, functions and lists.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$py-introduction$cq$, $cq$Introduction$cq$, $cq$## Printing
+```python
+print("Quest started!")   # text in quotes
+print(42)                 # numbers without quotes
+print()                   # empty line
+```
+
+## Several values
+```python
+print("Level", 7)         # Level 7
+print("HP:", 80, "/", 100) # HP: 80 / 100
+```
+Commas add one space between values.
+
+## Comments
+```python
+# A note for humans - Python ignores it
+print("Hi")  # comment at the end of a line
+# print("off")  <- commented-out code
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hello-python$cq$, $cq$theory_practice$cq$, $cq$Hello, Python!$cq$, $cq$Every Python adventure starts with `print()`. Whatever you put inside the parentheses is shown on the screen:
+
+```python
+print("Quest started!")
+print(42)
+```
+
+Text goes inside quotes (`"..."` or `'...'`). Numbers don't need quotes. Each `print()` writes a new line.$cq$, $cq$Print exactly:
+
+```
+Hello, Python!
+```$cq$, $cq$`print("Hello, Python!")`$cq$, $cq$# Print your greeting below$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses print()","value":"/print\\s*\\(/"},{"type":"output","name":"Prints Hello, Python!","value":"Hello, Python!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-comments$cq$, $cq$theory_practice$cq$, $cq$Comments$cq$, $cq$A **comment** is a note for humans. Python ignores everything after a `#` on that line, so comments never change what your program does.
+
+```python
+# Daily quest log
+print("Collect 3 mushrooms")  # the first task
+# print("Fight the dragon")    <- switched off for now
+```
+
+Comments are great for two things:
+
+- **Explaining** why your code does something, so future-you (or a teammate) understands it.
+- **Switching off** a line while testing, without deleting it. This is called "commenting out" code.
+
+A comment can sit on its own line or at the end of a line of code. Python has no special multi-line comment symbol, so for longer notes just start each line with `#`.$cq$, $cq$The starter prints three lines, but the boss battle isn't ready yet.
+
+1. Comment out the line that prints `Boss battle!` (put `#` in front of it).
+2. Add your own comment on a new line, anywhere in the file.
+
+The output should be exactly:
+
+```
+Enter the cave
+Find the treasure
+```$cq$, $cq$Put `#` at the very start of the `print("Boss battle!")` line.$cq$, $cq$print("Enter the cave")
+print("Boss battle!")
+print("Find the treasure")
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints only the two ready steps","value":"Enter the cave\\nFind the treasure"},{"type":"code","name":"Boss battle line is commented out","value":"/#\\s*print\\s*\\(\\s*[\"']Boss battle![\"']\\s*\\)/"},{"type":"code","name":"Has at least two comments","value":"/#[\\s\\S]*#/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-printing-values$cq$, $cq$theory_practice$cq$, $cq$Printing Several Values$cq$, $cq$`print()` can show more than one value at once. Separate the values with **commas**, and Python puts a single space between them:
+
+```python
+print("Level", 7)
+print("Coins:", 120, "Gems:", 4)
+```
+
+Output:
+
+```
+Level 7
+Coins: 120 Gems: 4
+```
+
+You can mix text and numbers freely. Notice that you don't add the spaces yourself: the comma takes care of that. If you write `print("Level ", 7)` with an extra space inside the quotes, you'll get two spaces in the output.
+
+Calling `print()` with nothing inside prints an empty line, which is handy for spacing out your output.$cq$, $cq$Use **one** `print()` call with comma-separated values to print exactly:
+
+```
+Player Mia has 3 lives
+```
+
+Give `3` as a number (no quotes) in your call.$cq$, $cq$`print("Player", "Mia", "has", 3, "lives")` - or group the words however you like.$cq$, $cq$# Print the player status with one print() call
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the status line","value":"Player Mia has 3 lives"},{"type":"code","name":"Uses commas inside print()","value":"/print\\s*\\([^)]*,[^)]*\\)/"},{"type":"code","name":"Passes 3 as a number","value":"/,\\s*3\\s*[,)]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$py-variables$cq$, $cq$Variables$cq$, $cq$## Assigning
+```python
+hero = "Luna"     # create
+coins = 50
+coins = 75        # replace the value
+```
+
+## Types
+| Type | Example |
+|------|---------|
+| `str` | `"hi"`, `'hi'` |
+| `int` | `7`, `-3` |
+| `float` | `2.5`, `10.0` |
+| `bool` | `True`, `False` |
+| `NoneType` | `None` |
+
+## Strings
+```python
+full = "Kai" + " " + "Storm"   # join with +
+len(full)                      # 9
+```
+
+## Numbers
+```python
+10 / 2      # 5.0  (/ always gives a float)
+3 + 1.5     # 4.5
+```
+
+## Naming
+- snake_case: `high_score`, `player_name`
+- Letters, digits, `_`; no leading digit; no keywords
+- Case sensitive: `score` != `Score`
+- Constants in UPPER_CASE: `MAX_LEVEL = 50`
+
+## None
+```python
+winner = None     # no value yet
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-variables$cq$, $cq$theory_practice$cq$, $cq$Variables$cq$, $cq$A **variable** is a named box that stores a value. You create one with `=`:
+
+```python
+hero = "Luna"
+coins = 50
+print(hero, "has", coins, "coins")
+```
+
+The name goes on the left, the value on the right. After that, using the name gives you the value back.
+
+Variables can change. Just assign a new value, and the old one is replaced:
+
+```python
+coins = 50
+coins = 75
+print(coins)   # 75
+```
+
+In Python you don't need a special keyword to create a variable: the first assignment creates it. The `=` sign means "store", not "is equal to" in the maths sense. Python runs top to bottom, so a variable must be assigned *before* you use it.$cq$, $cq$1. Create a variable `pet_name` with the value `"Biscuit"`.
+2. Create a variable `pet_age` with the value `2`.
+3. Then change `pet_age` to `3` (it had a birthday!).
+4. Print them with one `print()` call so the output is exactly:
+
+```
+Biscuit is 3 years old
+```$cq$, $cq$`print(pet_name, "is", pet_age, "years old")`$cq$, $cq$# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"pet_name is \"Biscuit\"","value":"pet_name == \"Biscuit\""},{"type":"expr","name":"pet_age is 3","value":"pet_age == 3"},{"type":"code","name":"pet_age is reassigned","value":"/pet_age\\s*=\\s*2[\\s\\S]*pet_age\\s*=\\s*3/"},{"type":"output","name":"Prints the sentence","value":"Biscuit is 3 years old"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-strings$cq$, $cq$theory_practice$cq$, $cq$Strings$cq$, $cq$A **string** is text. Wrap it in single or double quotes; both work the same:
+
+```python
+snack = "popcorn"
+drink = 'lemonade'
+```
+
+Pick the kind that lets you use the other inside: `"It's snack time"` works, because the apostrophe isn't the closing quote.
+
+Join strings with `+` (this is called **concatenation**). Python won't add spaces for you:
+
+```python
+combo = snack + " and " + drink
+print(combo)        # popcorn and lemonade
+print(len(combo))   # 20
+```
+
+`len()` tells you how many characters a string has, counting spaces and punctuation.
+
+Careful: `+` only joins strings with strings. `"Level " + 5` causes an error. For now, mix text and numbers with commas in `print()`.$cq$, $cq$Using the given variables:
+
+1. Create `full_name` by joining `first` and `last` with a space between them (use `+`).
+2. Create `name_length` holding the length of `full_name` (use `len()`).
+3. Print `full_name`, then print `name_length`.
+
+Expected output:
+
+```
+Kai Storm
+9
+```$cq$, $cq$`full_name = first + " " + last`$cq$, $cq$first = "Kai"
+last = "Storm"
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"full_name is \"Kai Storm\"","value":"full_name == \"Kai Storm\""},{"type":"expr","name":"name_length is 9","value":"name_length == 9"},{"type":"code","name":"Uses + to join","value":"/first\\s*\\+/"},{"type":"code","name":"Uses len()","value":"/len\\s*\\(/"},{"type":"output","name":"Prints name and length","value":"Kai Storm\\n9"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-numbers$cq$, $cq$theory_practice$cq$, $cq$Numbers$cq$, $cq$Python has two everyday number types:
+
+| Type | Meaning | Examples |
+|------|---------|----------|
+| `int` | whole number | `7`, `0`, `-3` |
+| `float` | number with a decimal point | `2.5`, `0.75`, `10.0` |
+
+```python
+lives = 3        # int
+speed = 1.5      # float
+print(lives + 2)     # 5
+print(speed * 2)     # 3.0
+```
+
+Mix an int with a float and the result is a float. And here's a Python surprise: **division with `/` always gives a float**, even when it divides evenly:
+
+```python
+print(10 / 2)    # 5.0
+print(7 / 2)     # 3.5
+```
+
+Numbers never use quotes. `"42"` is a string that just looks like a number, while `42` is a real number you can do maths with.$cq$, $cq$A pizza with `slices = 12` is shared by `friends = 4`.
+
+1. Create `per_friend` as `slices / friends`.
+2. Create `price` with the float value `8.5`.
+3. Print `per_friend`, then print `price`.
+
+Expected output:
+
+```
+3.0
+8.5
+```$cq$, $cq$`/` gives `3.0`, not `3`. That's expected!$cq$, $cq$slices = 12
+friends = 4
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"per_friend is the float 3.0","value":"isinstance(per_friend, float) and per_friend == 3.0"},{"type":"expr","name":"price is the float 8.5","value":"isinstance(price, float) and price == 8.5"},{"type":"code","name":"Divides with /","value":"/slices\\s*/\\s*friends/"},{"type":"output","name":"Prints both values","value":"3.0\\n8.5"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-booleans$cq$, $cq$theory_practice$cq$, $cq$Booleans$cq$, $cq$A **boolean** has only two possible values: `True` or `False`. Think of it as a yes/no switch.
+
+```python
+door_open = True
+has_key = False
+print(door_open, has_key)   # True False
+```
+
+Two rules to remember:
+
+- They start with a **capital letter**. `true` (lowercase) is not a boolean, Python will think it's an unknown variable name.
+- **No quotes.** `"True"` is a string that happens to spell the word, while `True` is the real boolean.
+
+Booleans are perfect for tracking state in a game: is the level complete? Is the shield active? Is music muted? Soon you'll use them to make decisions, and comparisons like `5 > 3` will produce booleans for you.$cq$, $cq$Your character is sneaking through a castle.
+
+1. Create `is_invisible` set to `True`.
+2. Create `has_map` set to `False`.
+3. Print both on one line with one `print()` call.
+
+Expected output:
+
+```
+True False
+```$cq$, $cq$Capital T, capital F, no quotes: `is_invisible = True`$cq$, $cq$# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"is_invisible is True","value":"is_invisible is True"},{"type":"expr","name":"has_map is False","value":"has_map is False"},{"type":"nocode","name":"Booleans are not in quotes","value":"/[\"'](True|False)[\"']/"},{"type":"output","name":"Prints both booleans","value":"True False"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$py-naming$cq$, $cq$theory_practice$cq$, $cq$Naming Variables$cq$, $cq$Good names make code easy to read. Python's style is **snake_case**: all lowercase, words joined by underscores.
+
+```python
+high_score = 980
+player_name = "Rex"
+MAX_LEVEL = 50      # a constant
+```
+
+**The rules** (break them and Python shows an error):
+
+- Use letters, digits and `_` only. No spaces or dashes.
+- Don't start with a digit: `2nd_place` is invalid, `place_2` is fine.
+- Don't use Python keywords like `True`, `if` or `for`.
+
+**Case matters:** `score` and `Score` are two different variables.
+
+**Constants:** a value that should never change, like a maximum, is written in `UPPER_CASE`. Python doesn't stop you changing it; it's a promise to other programmers.
+
+Choose names that describe the value: `coffee_cups` beats `c` or `x`.$cq$, $cq$The starter has badly named variables. Create properly named versions:
+
+1. `coffee_cups` with the value `2`.
+2. `favorite_drink` with the value `"latte"`.
+3. A constant `MAX_CUPS` with the value `4`.
+4. Print them with one `print()` call so the output is exactly:
+
+```
+2 latte 4
+```$cq$, $cq$snake_case for normal variables, UPPER_CASE for the constant.$cq$, $cq$c = 2
+FavoriteDrink = "latte"
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"coffee_cups is 2","value":"coffee_cups == 2"},{"type":"expr","name":"favorite_drink is \"latte\"","value":"favorite_drink == \"latte\""},{"type":"expr","name":"MAX_CUPS constant is 4","value":"MAX_CUPS == 4"},{"type":"output","name":"Prints the three values","value":"2 latte 4"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$py-none$cq$, $cq$theory_practice$cq$, $cq$None$cq$, $cq$Sometimes a variable has **no value yet**. Python has a special value for that: `None`.
+
+```python
+winner = None          # the race hasn't finished
+print(winner)          # None
+winner = "Zara"
+print(winner)          # Zara
+```
+
+`None` means "nothing here (on purpose)". It's not `0`, not an empty string `""`, and not `False`: it's its own thing.
+
+Like `True` and `False`, it starts with a **capital letter** and has **no quotes**. `"None"` would just be a four-letter string.
+
+You'll often use `None` as a placeholder: create the variable early, then fill in the real value later once you know it.$cq$, $cq$1. Create `boss_defeated_by` set to `None` and print it.
+2. Then set `boss_defeated_by` to `"Ollie"` and print it again.
+
+Expected output:
+
+```
+None
+Ollie
+```$cq$, $cq$`boss_defeated_by = None` (capital N, no quotes).$cq$, $cq$# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Starts as None","value":"/boss_defeated_by\\s*=\\s*None\\b/"},{"type":"nocode","name":"None is not in quotes","value":"/[\"']None[\"']/"},{"type":"expr","name":"Ends as \"Ollie\"","value":"boss_defeated_by == \"Ollie\""},{"type":"output","name":"Prints None then Ollie","value":"None\\nOllie"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$mastery-py-profile$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put every variable type to work! Strings, ints, floats, booleans and `None` all live side by side in real programs. Let's build a player profile card.$cq$, $cq$Create these variables:
+
+| Variable | Value |
+|----------|-------|
+| `username` | `"pixel_fox"` |
+| `level` | `12` |
+| `win_rate` | `0.75` |
+| `is_online` | `True` |
+| `guild` | `None` |
+
+Also create `tag` by joining `"@"` and `username` with `+`, and `tag_length` holding `len(tag)`.
+
+Then print exactly these lines (use commas in `print()` to mix text and values):
+
+```
+Profile: @pixel_fox
+Tag length: 10
+Level: 12
+Win rate: 0.75
+Online: True
+Guild: None
+```$cq$, $cq$`print("Tag length:", tag_length)` - the comma adds the space after the colon.$cq$, $cq$# Build the profile variables here
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Variables have the right types","value":"isinstance(level, int) and isinstance(win_rate, float) and is_online is True and guild is None"},{"type":"expr","name":"tag is built from username","value":"tag == \"@pixel_fox\" and tag_length == 10"},{"type":"code","name":"Uses len()","value":"/len\\s*\\(\\s*tag\\s*\\)/"},{"type":"output","name":"Prints the full profile","value":"Profile: @pixel_fox\\nTag length: 10\\nLevel: 12\\nWin rate: 0.75\\nOnline: True\\nGuild: None"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$py-operators-1$cq$, $cq$Operators Part 1$cq$, $cq$## Arithmetic
+| Op | Example | Result |
+|----|---------|--------|
+| `+` `-` `*` | `8 * 2` | `16` |
+| `/` | `7 / 2` | `3.5` |
+| `//` | `17 // 5` | `3` |
+| `%` | `17 % 5` | `2` |
+| `**` | `2 ** 3` | `8` |
+
+`*` `/` before `+` `-`; use `( )` to change the order.
+
+## Shortcuts
+```python
+xp += 50     # xp = xp + 50
+hp -= 10
+coins *= 2
+price /= 2   # becomes a float
+```
+
+## Comparison
+```python
+score == 100   # equal
+score != 0     # not equal
+score >= 80    # also > < <=
+```
+Results are `True` or `False`. `=` stores, `==` compares.
+
+## f-strings
+```python
+print(f"Score: {score}")
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-arithmetic$cq$, $cq$theory_practice$cq$, $cq$Arithmetic Operators$cq$, $cq$Python is a great calculator. The basic operators are:
+
+| Operator | Meaning | Example | Result |
+|----------|---------|---------|--------|
+| `+` | add | `8 + 2` | `10` |
+| `-` | subtract | `8 - 2` | `6` |
+| `*` | multiply | `8 * 2` | `16` |
+| `/` | divide | `8 / 2` | `4.0` |
+
+Python follows the usual maths order: `*` and `/` happen before `+` and `-`. Use parentheses to change the order:
+
+```python
+print(2 + 3 * 4)     # 14
+print((2 + 3) * 4)   # 20
+```
+
+You can calculate with variables and store the result in a new one:
+
+```python
+apples = 6
+apple_price = 2
+total = apples * apple_price
+print(f"Total: {total}")   # Total: 12
+```
+
+That `f"..."` is an **f-string**: anything inside `{}` is replaced by its value. Handy for printing results!$cq$, $cq$A snack shop sells `chips` at 3 coins each and `sodas` at 2 coins each.
+
+1. Create `total_cost` = (chips times 3) + (sodas times 2).
+2. Create `change` = `wallet` minus `total_cost`.
+3. Print exactly:
+
+```
+Cost: 13
+Change: 7
+```$cq$, $cq$`total_cost = chips * 3 + sodas * 2`$cq$, $cq$chips = 3
+sodas = 2
+wallet = 20
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total_cost is 13","value":"total_cost == 13"},{"type":"expr","name":"change is 7","value":"change == 7"},{"type":"code","name":"Calculates with the variables","value":"/chips\\s*\\*\\s*3/"},{"type":"output","name":"Prints cost and change","value":"Cost: 13\\nChange: 7"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-floor-division-modulo$cq$, $cq$theory_practice$cq$, $cq$Floor Division and Modulo$cq$, $cq$Sometimes you want whole groups and a leftover, not a decimal. Python has two operators for that:
+
+- `//` **floor division**: how many *whole* times does it fit?
+- `%` **modulo**: what's *left over*?
+
+```python
+cookies = 17
+print(cookies // 5)   # 3  (three full boxes of 5)
+print(cookies % 5)    # 2  (two cookies left over)
+```
+
+Compare with `/`, which gives `3.4`.
+
+Modulo is surprisingly useful:
+
+- `n % 2` is `0` for even numbers and `1` for odd ones.
+- Converting units: `135 // 60` is `2` hours and `135 % 60` is `15` minutes.$cq$, $cq$A movie lasts `minutes = 135`.
+
+1. Create `hours` using `//` and `leftover` using `%` (divide by 60).
+2. Print exactly:
+
+```
+2 hours 15 minutes
+```
+
+Your code must work for other values of `minutes` too, so calculate with the variable.$cq$, $cq$`hours = minutes // 60`$cq$, $cq$minutes = 135
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"hours is 2","value":"hours == 2"},{"type":"expr","name":"leftover is 15","value":"leftover == 15"},{"type":"code","name":"Uses // and % on minutes","value":"/minutes\\s*\\/\\/\\s*60[\\s\\S]*minutes\\s*%\\s*60|minutes\\s*%\\s*60[\\s\\S]*minutes\\s*\\/\\/\\s*60/"},{"type":"output","name":"Prints the duration","value":"2 hours 15 minutes"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-power-shortcuts$cq$, $cq$theory_practice$cq$, $cq$Powers and Shortcuts$cq$, $cq$`**` raises a number to a power:
+
+```python
+print(2 ** 3)    # 8   (2 * 2 * 2)
+print(5 ** 2)    # 25
+```
+
+Games constantly update a value based on itself: add XP, lose health, double coins. Instead of writing `xp = xp + 50`, use a **shortcut operator**:
+
+| Shortcut | Same as |
+|----------|---------|
+| `x += 5` | `x = x + 5` |
+| `x -= 5` | `x = x - 5` |
+| `x *= 5` | `x = x * 5` |
+| `x /= 5` | `x = x / 5` |
+
+```python
+health = 100
+health -= 30
+health += 10
+print(health)    # 80
+```
+
+Remember: `/=` uses `/`, so the result becomes a float.$cq$, $cq$Update the hero's stats using shortcut operators and `**`:
+
+1. Add `40` to `xp` with `+=`.
+2. Subtract `25` from `health` with `-=`.
+3. Double `coins` with `*=`.
+4. Create `area` = `side` to the power of 2 (use `**`).
+5. Print exactly:
+
+```
+140 75 60 9
+```$cq$, $cq$`xp += 40`, then `print(xp, health, coins, area)`$cq$, $cq$xp = 100
+health = 100
+coins = 30
+side = 3
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stats updated correctly","value":"xp == 140 and health == 75 and coins == 60"},{"type":"expr","name":"area is 9","value":"area == 9"},{"type":"code","name":"Uses += -= and *=","value":"/^(?=[\\s\\S]*\\+=)(?=[\\s\\S]*-=)(?=[\\s\\S]*\\*=)/"},{"type":"code","name":"Uses ** for the power","value":"/side\\s*\\*\\*\\s*2/"},{"type":"output","name":"Prints the updated stats","value":"140 75 60 9"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-comparison$cq$, $cq$theory_practice$cq$, $cq$Comparison Operators$cq$, $cq$Comparisons ask a yes/no question, and the answer is a boolean: `True` or `False`.
+
+| Operator | Question |
+|----------|----------|
+| `==` | equal to? |
+| `!=` | not equal to? |
+| `>` / `<` | greater / less than? |
+| `>=` / `<=` | greater or equal / less or equal? |
+
+```python
+score = 85
+print(score >= 80)      # True
+print(score == 100)     # False
+can_enter = score > 50
+print(can_enter)        # True
+```
+
+Don't mix up `=` and `==`! A single `=` **stores** a value; a double `==` **compares** two values.
+
+Strings can be compared too: `"cat" == "cat"` is `True`, but `"Cat" == "cat"` is `False` because capital letters count.$cq$, $cq$A theme park ride has a height limit.
+
+1. Create `can_ride`: is `height` greater than or equal to `min_height`?
+2. Create `is_vip`: is `ticket` equal to `"gold"`?
+3. Print both on one line.
+
+Expected output:
+
+```
+True False
+```$cq$, $cq$`can_ride = height >= min_height`$cq$, $cq$height = 132
+min_height = 120
+ticket = "silver"
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"can_ride is True","value":"can_ride is True"},{"type":"expr","name":"is_vip is False","value":"is_vip is False"},{"type":"code","name":"Uses >= and ==","value":"/>=[\\s\\S]*==|==[\\s\\S]*>=/"},{"type":"nocode","name":"Doesn't hard-code booleans","value":"/(can_ride|is_vip)\\s*=\\s*(True|False)\\b/"},{"type":"output","name":"Prints both results","value":"True False"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-py-simple-math$cq$, $cq$mastery$cq$, $cq$Recap: Simple Math$cq$, $cq$Quick recap of your maths toolkit:
+
+- `+ - * /` for basic maths (`/` always gives a float).
+- `//` for whole groups, `%` for the leftover.
+- `**` for powers, and `+=`, `-=`, `*=`, `/=` to update a variable.
+- `== != > < >= <=` compare values and give `True` or `False`.
+
+Let's combine them in one quest!$cq$, $cq$You collected `gems = 47` and want to pack them into bags of `bag_size = 10`.
+
+1. Create `full_bags` (how many full bags) and `loose` (gems left over).
+2. You find 3 more gems: add `3` to `loose` with `+=`.
+3. Create `bonus` = `2 ** full_bags`.
+4. Create `enough`: is `bonus` greater than `10`?
+5. Print exactly:
+
+```
+Bags: 4
+Loose: 10
+Bonus: 16
+Enough: True
+```$cq$, $cq$`full_bags = gems // bag_size` and `loose = gems % bag_size`.$cq$, $cq$gems = 47
+bag_size = 10
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"full_bags and loose are right","value":"full_bags == 4 and loose == 10"},{"type":"expr","name":"bonus and enough are right","value":"bonus == 16 and enough is True"},{"type":"code","name":"Uses //, %, += and **","value":"/\\/\\/[\\s\\S]*%[\\s\\S]*\\+=[\\s\\S]*\\*\\*/"},{"type":"output","name":"Prints the summary","value":"Bags: 4\\nLoose: 10\\nBonus: 16\\nEnough: True"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-operators-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$py-operators-2$cq$, $cq$Operators Part 2$cq$, $cq$## Logical
+```python
+a and b    # True if both are True
+a or b     # True if at least one is True
+not a      # flips True/False
+```
+Order: `not`, then `and`, then `or`.
+
+## Truthy & falsy
+```python
+bool(0)      # False
+bool("")     # False
+bool(None)   # False
+bool(-1)     # True
+bool(" ")    # True
+```
+Falsy: `False`, `0`, `0.0`, `""`, `None`. Everything else is truthy.
+
+## Chained comparisons
+```python
+18 <= temp <= 26   # same as temp >= 18 and temp <= 26
+```
+
+## Membership
+```python
+"fire" in "fireball"         # True
+"ice" not in "fireball"      # True
+"rare" in item.lower()       # ignore case
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-logical$cq$, $cq$theory_practice$cq$, $cq$Logical Operators$cq$, $cq$Logical operators combine booleans into one answer. Python uses plain English words:
+
+| Operator | `True` when... |
+|----------|----------------|
+| `a and b` | **both** sides are `True` |
+| `a or b` | **at least one** side is `True` |
+| `not a` | `a` is `False` (it flips the value) |
+
+```python
+has_ticket = True
+has_popcorn = False
+print(has_ticket and has_popcorn)   # False
+print(has_ticket or has_popcorn)    # True
+print(not has_popcorn)              # True
+```
+
+You can combine them with comparisons:
+
+```python
+level = 8
+coins = 40
+can_buy_sword = level >= 5 and coins >= 30   # True
+```
+
+`not` is applied first, then `and`, then `or`. When in doubt, add parentheses to make your meaning clear.$cq$, $cq$A player may enter the secret dungeon if they have the key **and** are at least level 10. They get a warning if they are **not** at full health.
+
+1. Create `can_enter` using `and` with `has_key` and a comparison on `level`.
+2. Create `needs_potion` using `not` with `full_health`.
+3. Create `can_party` that is `True` if `has_friend` **or** `has_pet`.
+4. Print all three on one line.
+
+Expected output:
+
+```
+True True True
+```$cq$, $cq$`can_enter = has_key and level >= 10`$cq$, $cq$has_key = True
+level = 12
+full_health = False
+has_friend = False
+has_pet = True
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses and, or and not","value":"/^(?=[\\s\\S]*\\band\\b)(?=[\\s\\S]*\\bor\\b)(?=[\\s\\S]*\\bnot\\b)/"},{"type":"code","name":"can_enter checks level","value":"/can_enter\\s*=.*level\\s*>=\\s*10/"},{"type":"expr","name":"All three are True","value":"can_enter is True and needs_potion is True and can_party is True"},{"type":"nocode","name":"Doesn't hard-code booleans","value":"/(can_enter|needs_potion|can_party)\\s*=\\s*(True|False)\\b/"},{"type":"output","name":"Prints the results","value":"True True True"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-truthy-falsy$cq$, $cq$theory_practice$cq$, $cq$Truthy and Falsy$cq$, $cq$In Python, *every* value can act like a boolean. `bool()` shows which way a value leans:
+
+```python
+print(bool(0))         # False
+print(bool(""))        # False
+print(bool(None))      # False
+print(bool(25))        # True
+print(bool("snacks"))  # True
+```
+
+Values that act like `False` are called **falsy**. The main ones are:
+
+| Falsy value | Meaning |
+|-------------|---------|
+| `False` | the boolean itself |
+| `0` and `0.0` | zero |
+| `""` | an empty string |
+| `None` | no value |
+
+Everything else is **truthy**: any non-zero number (even `-1`), and any non-empty string (even `" "` or `"False"`!).
+
+This lets you ask short questions like `bool(nickname)` - "did the player type a nickname at all?" You'll use this a lot with `if` soon.$cq$, $cq$Use `bool()` to check each given value:
+
+1. `has_nickname` = `bool(nickname)`
+2. `has_coins` = `bool(coins)`
+3. `has_pet` = `bool(pet)`
+4. `has_message` = `bool(message)`
+5. Print all four on one line.
+
+Expected output:
+
+```
+False True False True
+```$cq$, $cq$`message` contains a single space, so it isn't empty!$cq$, $cq$nickname = ""
+coins = -5
+pet = None
+message = " "
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses bool()","value":"/bool\\s*\\(/"},{"type":"expr","name":"Falsy values give False","value":"has_nickname is False and has_pet is False"},{"type":"expr","name":"Truthy values give True","value":"has_coins is True and has_message is True"},{"type":"nocode","name":"Doesn't hard-code booleans","value":"/has_\\w+\\s*=\\s*(True|False)\\b/"},{"type":"output","name":"Prints the four results","value":"False True False True"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-chained-comparisons$cq$, $cq$theory_practice$cq$, $cq$Chained Comparisons$cq$, $cq$Want to know if a value is *between* two others? In many languages you'd write two comparisons joined with `and`:
+
+```python
+temp = 22
+print(temp >= 18 and temp <= 26)   # True
+```
+
+Python lets you **chain** them, just like in maths:
+
+```python
+print(18 <= temp <= 26)            # True
+```
+
+Both lines mean the same thing: `temp` must be at least 18 **and** at most 26. The chained version is shorter and reads naturally: "18 is less than or equal to temp, which is less than or equal to 26".
+
+You can chain any comparison operators, e.g. `1 < level < 10` or `a == b == c`. Each pair is checked, and the result is `True` only if every pair is `True`.$cq$, $cq$A coffee is perfect when its temperature is from 60 to 70 degrees (inclusive).
+
+1. Create `perfect_coffee` with a **chained** comparison checking `60 <= coffee_temp <= 70`.
+2. Create `is_teen` with a chained comparison: `age` is from 13 to 19 (inclusive).
+3. Print both on one line.
+
+Expected output:
+
+```
+True False
+```$cq$, $cq$`perfect_coffee = 60 <= coffee_temp <= 70`$cq$, $cq$coffee_temp = 65
+age = 21
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Chains the coffee check","value":"/60\\s*<=\\s*coffee_temp\\s*<=\\s*70/"},{"type":"code","name":"Chains the age check","value":"/13\\s*<=\\s*age\\s*<=\\s*19/"},{"type":"expr","name":"perfect_coffee is True","value":"perfect_coffee is True"},{"type":"expr","name":"is_teen is False","value":"is_teen is False"},{"type":"output","name":"Prints both results","value":"True False"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-membership$cq$, $cq$theory_practice$cq$, $cq$Membership with in$cq$, $cq$The `in` operator checks whether one string appears **inside** another. The answer is a boolean:
+
+```python
+spell = "fireball"
+print("fire" in spell)      # True
+print("ice" in spell)       # False
+print("ice" not in spell)   # True
+```
+
+`not in` is the opposite: `True` when the text is **missing**.
+
+The check is case-sensitive, so `"Fire" in spell` is `False`. You can fix that by lowering the string first:
+
+```python
+title = "Dragon Slayer"
+print("dragon" in title.lower())   # True
+```
+
+`.lower()` gives a lowercase copy of a string (and `.upper()` gives an uppercase one). Membership is great for spotting keywords, checking for a letter, or filtering out banned words.$cq$, $cq$Check the given strings:
+
+1. `has_berry`: is `"berry"` in `smoothie`?
+2. `no_nuts`: is `"nut"` **not in** `smoothie`?
+3. `is_rare`: is `"rare"` in `item` (ignoring case, use `.lower()`)?
+4. Print all three on one line.
+
+Expected output:
+
+```
+True True True
+```$cq$, $cq$`is_rare = "rare" in item.lower()`$cq$, $cq$smoothie = "strawberry banana"
+item = "RARE Golden Egg"
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses not in","value":"/\\bnot\\s+in\\b/"},{"type":"code","name":"Uses .lower()","value":"/\\.lower\\s*\\(\\s*\\)/"},{"type":"expr","name":"All three are True","value":"has_berry is True and no_nuts is True and is_rare is True"},{"type":"nocode","name":"Doesn't hard-code booleans","value":"/(has_berry|no_nuts|is_rare)\\s*=\\s*(True|False)\\b/"},{"type":"output","name":"Prints the results","value":"True True True"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-operators-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-py-simple-logic$cq$, $cq$mastery$cq$, $cq$Recap: Simple Logic$cq$, $cq$Logic recap:
+
+- `and` needs both sides `True`, `or` needs one, `not` flips.
+- Falsy values: `False`, `0`, `""`, `None`. Everything else is truthy; check with `bool()`.
+- Chain comparisons: `1 <= x <= 5`.
+- `in` / `not in` look for text inside a string.
+
+Let's use them all to guard a guild hall!$cq$, $cq$A visitor may join the guild if **all** of these hold:
+
+- their `level` is from 5 to 50 (use a chained comparison),
+- their `name` is not empty (use `bool()`),
+- `"bot"` is **not in** their name (ignore case with `.lower()`).
+
+1. Create `level_ok`, `name_ok` and `not_bot` for the three checks.
+2. Create `can_join` combining them with `and`.
+3. Create `gets_badge` that is `True` if `can_join` **or** `is_founder`.
+4. Print exactly:
+
+```
+Level OK: True
+Name OK: True
+Not a bot: True
+Can join: True
+Badge: True
+```$cq$, $cq$`not_bot = "bot" not in name.lower()`$cq$, $cq$level = 23
+name = "Captain Nova"
+is_founder = False
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a chained comparison","value":"/5\\s*<=\\s*level\\s*<=\\s*50/"},{"type":"code","name":"Uses bool(), not in and .lower()","value":"/^(?=[\\s\\S]*bool\\s*\\()(?=[\\s\\S]*not\\s+in)(?=[\\s\\S]*\\.lower\\s*\\()/"},{"type":"expr","name":"Checks are correct","value":"level_ok is True and name_ok is True and not_bot is True"},{"type":"expr","name":"can_join and gets_badge are True","value":"can_join is True and gets_badge is True"},{"type":"nocode","name":"Doesn't hard-code booleans","value":"/(level_ok|name_ok|not_bot|can_join|gets_badge)\\s*=\\s*(True|False)\\b/"},{"type":"output","name":"Prints the summary","value":"Level OK: True\\nName OK: True\\nNot a bot: True\\nCan join: True\\nBadge: True"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-operators-2$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$py-decisions$cq$, $cq$Decision Making$cq$, $cq$## if / else
+```python
+if hp > 0:
+    print("Still standing!")
+else:
+    print("Game over")
+```
+Colon `:` at the end of the line, branch code indented 4 spaces.
+
+## elif
+```python
+if xp >= 2000:
+    rank = "Gold"
+elif xp >= 1000:
+    rank = "Silver"
+else:
+    rank = "Rookie"
+```
+Checked top to bottom: only the first `True` branch runs. Strictest check first.
+
+## Nested if
+```python
+if has_key:
+    if level >= 5:
+        print("Door opens")
+    else:
+        print("Too weak")
+```
+
+## match / case
+```python
+match choice:
+    case "tea" | "coffee":   # | means "or"
+        print("Hot drink")
+    case "juice":
+        print("Cold drink")
+    case _:                  # catch-all, put it last
+        print("Unknown")
+```
+
+## Common mistakes
+- Missing `:` after `if`, `elif`, `else`, `case` → `SyntaxError`
+- Wrong or missing indentation → `IndentationError`
+- `=` assigns, `==` compares$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-if-else$cq$, $cq$theory_practice$cq$, $cq$if and else$cq$, $cq$Programs get interesting when they can make choices. An `if` statement runs a block of code only when its condition is `True`. Add `else` for what should happen otherwise:
+
+```python
+coins = 120
+if coins >= 100:
+    print("You can buy the shield!")
+else:
+    print("Keep collecting coins.")
+```
+
+Two details matter a lot in Python:
+
+- The `if` and `else` lines end with a colon `:`.
+- The code that belongs to each branch is **indented** (4 spaces is the standard). Indentation is not decoration in Python: it is how Python knows which lines are inside the branch.
+
+```python
+if coins >= 100:
+    print("Inside the if")
+print("Always runs")  # back at the left edge = outside the if
+```
+
+Forgetting the indent (or mixing up the levels) gives an `IndentationError`.$cq$, $cq$The variable `energy` is `35`. Write an `if`/`else`:
+
+- if `energy` is `50` or more, print `Ready for battle!`
+- otherwise, print `Time to rest and recharge.`
+
+Expected output:
+
+```
+Time to rest and recharge.
+```$cq$, $cq$Start with `if energy >= 50:` and indent the `print()` lines under each branch.$cq$, $cq$energy = 35
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses an if statement","value":"/\\bif\\b[^\\n]*:/"},{"type":"code","name":"Uses an else branch","value":"/\\belse\\s*:/"},{"type":"code","name":"Indents the branch code","value":"/:\\s*\\n[ \\t]+print/"},{"type":"output","name":"Prints the rest message","value":"Time to rest and recharge."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-decisions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-elif$cq$, $cq$theory_practice$cq$, $cq$elif for More Choices$cq$, $cq$What if there are more than two possibilities? Use `elif` (short for "else if") to check another condition. Python tests the conditions from top to bottom and runs **only the first** branch that is `True`. The `else` at the end catches everything that is left.
+
+```python
+temperature = 68
+
+if temperature >= 85:
+    drink = "iced lemonade"
+elif temperature >= 60:
+    drink = "cold brew"
+else:
+    drink = "hot cocoa"
+
+print(f"Today's drink: {drink}")  # Today's drink: cold brew
+```
+
+`68` is not `>= 85`, so Python moves on. It *is* `>= 60`, so `drink` becomes `"cold brew"` and the rest is skipped.
+
+Order matters: put the strictest check first. If `>= 60` came first, a scorching 95 degrees would also get cold brew!$cq$, $cq$The variable `xp` is `1350`. Create a variable `rank` using `if`/`elif`/`else`:
+
+| xp | rank |
+|---|---|
+| 2000 or more | `Gold` |
+| 1000 or more | `Silver` |
+| 500 or more | `Bronze` |
+| anything else | `Rookie` |
+
+Then print `Rank: ` followed by the rank. Expected output:
+
+```
+Rank: Silver
+```$cq$, $cq$Check `xp >= 2000` first, then `elif xp >= 1000:`, and so on. Print with `f"Rank: {rank}"`.$cq$, $cq$xp = 1350
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses elif","value":"/\\belif\\b/"},{"type":"code","name":"Has an else branch","value":"/\\belse\\s*:/"},{"type":"expr","name":"rank is Silver","value":"rank == \"Silver\""},{"type":"output","name":"Prints the rank","value":"Rank: Silver"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-decisions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-nested-if$cq$, $cq$theory_practice$cq$, $cq$Nested if$cq$, $cq$You can put an `if` **inside** another `if`. The inner check only happens when the outer one is `True`. Each level gets one more step of indentation:
+
+```python
+has_map = True
+steps = 900
+
+if has_map:
+    if steps >= 1000:
+        print("Treasure found!")
+    else:
+        print("Keep walking...")
+else:
+    print("You need a map first.")
+```
+
+Read it like a conversation: "Do you have a map? Yes. Then, have you walked far enough? Not yet." Here the output is `Keep walking...`.
+
+Nesting is handy when the second question only makes sense after the first one is answered. Try not to go too deep though: two or three levels is usually plenty, otherwise the code gets hard to follow.$cq$, $cq$At the theme park, `has_ticket` is `True` and `age` is `11`. Use a **nested** `if`:
+
+- If the visitor has a ticket:
+  - if `age` is `12` or more, print `Enjoy the big coaster!`
+  - otherwise, print `Try the junior coaster!`
+- Without a ticket, print `Please buy a ticket first.`
+
+Expected output:
+
+```
+Try the junior coaster!
+```$cq$, $cq$Put `if age >= 12:` (with its own `else:`) indented inside `if has_ticket:`.$cq$, $cq$has_ticket = True
+age = 11
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Checks has_ticket","value":"/if\\s+has_ticket/"},{"type":"code","name":"Has an indented (nested) if","value":"/\\n[ \\t]+if\\b/"},{"type":"code","name":"Handles the no-ticket case","value":"/Please buy a ticket first\\./"},{"type":"output","name":"Prints the junior coaster message","value":"Try the junior coaster!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-decisions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-match$cq$, $cq$theory_practice$cq$, $cq$match and case$cq$, $cq$When you compare one value against several exact options, a long `if`/`elif` chain gets repetitive. Python's `match` statement is a tidy alternative:
+
+```python
+emote = "wave"
+
+match emote:
+    case "wave":
+        print("Your hero waves hello.")
+    case "dance" | "spin":
+        print("Your hero busts a move!")
+    case _:
+        print("Your hero shrugs.")
+```
+
+- `match` names the value to check, and each `case` is one possible option.
+- Only the first matching case runs, then Python leaves the `match`.
+- `|` means "or": `case "dance" | "spin":` matches either word.
+- `case _:` is the catch-all. The underscore matches anything, so put it last, just like `else`.$cq$, $cq$The variable `command` is `"up"`. Use `match` to print:
+
+| command | output |
+|---|---|
+| `"north"` or `"up"` | `Heading north!` |
+| `"south"` or `"down"` | `Heading south!` |
+| `"quit"` | `Goodbye, adventurer!` |
+| anything else | `Unknown command.` |
+
+Use `|` for the two-word cases and `case _:` for the default. Expected output:
+
+```
+Heading north!
+```$cq$, $cq$`case "north" | "up":` handles both words in one case.$cq$, $cq$command = "up"
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses match","value":"/\\bmatch\\s+command\\s*:/"},{"type":"code","name":"Combines options with the or-bar","value":"/case[^\\n]*\\|/"},{"type":"code","name":"Has a case _: default","value":"/case\\s+_\\s*:/"},{"type":"output","name":"Prints Heading north!","value":"Heading north!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-decisions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-py-calculator$cq$, $cq$mastery$cq$, $cq$Recap: Pocket Calculator$cq$, $cq$Time to put decision making to work! You now know how to:
+
+- branch with `if` / `elif` / `else` (colon + indentation),
+- nest one check inside another,
+- compare a value against exact options with `match` / `case`, `|` and `case _:`.
+
+A calculator is a perfect fit: the operator decides which math to run, and dividing needs one extra safety check.$cq$, $cq$You are given two numbers `a` and `b` and an operator string `op` (`"+"`, `"-"`, `"*"` or `"/"`).
+
+1. Work out the answer with `match` or `if`/`elif` and store it in a variable called `result`.
+2. Print it as `a op b = result`, for example `18 / 4 = 4.5`.
+3. If `op` is `"/"` and `b` is `0`, print `Cannot divide by zero!` instead.
+4. For any other operator, print `Unknown operator!`
+
+With the given values the expected output is:
+
+```
+18 / 4 = 4.5
+```
+
+Your code should still work if the values change (for example `b = 0` or `op = "*"`).$cq$, $cq$Inside the `"/"` branch, nest `if b == 0:` before dividing. Print with `f"{a} {op} {b} = {result}"`.$cq$, $cq$a = 18
+b = 4
+op = "/"
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Chooses the math with match or if","value":"/\\bmatch\\b|\\bif\\b/"},{"type":"code","name":"Checks for division by zero","value":"/\\bb\\s*[!=]=\\s*0\\b/"},{"type":"code","name":"Handles unknown operators","value":"/Unknown operator!/"},{"type":"nocode","name":"Does not hard-code 4.5","value":"/4\\.5/"},{"type":"expr","name":"result is 4.5","value":"result == 4.5"},{"type":"output","name":"Prints the calculation","value":"18 / 4 = 4.5"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-decisions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$py-basic-io$cq$, $cq$Output & Types$cq$, $cq$## f-strings
+```python
+f"Lives: {lives - 1}"     # any expression inside {}
+f"Price: {cost:.2f}"      # 2 decimals → 9.50
+f"{n:.0f}"                # rounded, no decimals
+f"[{name:>8}]"            # right-align in 8 spaces
+```
+
+## print() sep and end
+```python
+print("a", "b", "c", sep="-")   # a-b-c
+print("Loading", end="...")     # no newline
+print("done")                   # Loading...done
+```
+
+## type()
+| Value | `type()` shows |
+|---|---|
+| `7` | `<class 'int'>` |
+| `2.5` | `<class 'float'>` |
+| `"hi"` | `<class 'str'>` |
+| `True` | `<class 'bool'>` |
+| `None` | `<class 'NoneType'>` |
+
+## Converting
+```python
+int("42")      # 42
+float("1.5")   # 1.5
+int(3.9)       # 3  (cuts off, no rounding)
+float(8)       # 8.0
+str(12)        # "12"
+int("3.5")     # ValueError! use float()
+```
+
+## round()
+```python
+round(2 / 3, 2)   # 0.67
+round(7.8)        # 8
+```
+`round()` gives a new number; `:.2f` only changes how it is shown.$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-f-strings$cq$, $cq$theory_practice$cq$, $cq$f-strings in Depth$cq$, $cq$You have already used f-strings like `f"Score: {score}"`. Time to unlock their full power!
+
+**Any expression works inside `{}`**, not just a variable name. Python works it out and drops the result into the text:
+
+```python
+lives = 3
+print(f"Lives left after the trap: {lives - 1}")  # Lives left after the trap: 2
+```
+
+**Format specs** go after a colon. The most useful one is `.2f`: show a number with exactly 2 decimals, which is perfect for money:
+
+```python
+latte = 4.5
+print(f"Two lattes: {latte * 2:.2f}")  # Two lattes: 9.00
+print(f"Pi-ish: {22 / 7:.3f}")         # Pi-ish: 3.143
+```
+
+| Spec | Meaning | `{7.5:...}` gives |
+|---|---|---|
+| `.2f` | 2 decimals | `7.50` |
+| `.0f` | rounded, no decimals | `8` |
+| `>6` | right-align in 6 spaces (optional extra) | `   7.5` |$cq$, $cq$A shop sells `qty` potions of `item` at `price` coins each. Using **one f-string**, print the order with the total (`price * qty` calculated inside the braces) shown with 2 decimals.
+
+Expected output:
+
+```
+4 x Health Potion = 14.00 coins
+```$cq$, $cq$`print(f"{qty} x {item} = {price * qty:.2f} coins")`$cq$, $cq$item = "Health Potion"
+price = 3.5
+qty = 4
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses an f-string","value":"/\\bf[\"']/"},{"type":"code","name":"Formats with .2f","value":"/:\\.2f\\}/"},{"type":"nocode","name":"Does not hard-code the total","value":"/14\\.00?/"},{"type":"output","name":"Prints the order line","value":"4 x Health Potion = 14.00 coins"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-print-sep-end$cq$, $cq$theory_practice$cq$, $cq$print() with sep and end$cq$, $cq$`print()` has two handy settings you can change with keyword arguments.
+
+**`sep`** is what goes *between* the values. By default it is a single space:
+
+```python
+print("HP", "MP", "XP")              # HP MP XP
+print("HP", "MP", "XP", sep=" / ")   # HP / MP / XP
+print("snake", "case", sep="_")      # snake_case
+```
+
+**`end`** is what goes *after* everything. By default it is a newline (`"\n"`), which is why each `print()` starts a new line. Change it and the next print continues on the same line:
+
+```python
+print("Brewing", end="")
+print("...", end=" ")
+print("coffee ready!")
+# Brewing... coffee ready!
+```
+
+Use `sep` to glue several values together, and `end` to build one line out of several prints.$cq$, $cq$Using `sep` and `end`:
+
+1. Print `day`, `month` and `year` separated by `/` (pass the three variables to one `print()`).
+2. Print `Saving` with `end="... "`, then print `saved!` with a second `print()`.
+
+Expected output:
+
+```
+14/3/2026
+Saving... saved!
+```$cq$, $cq$`print(day, month, year, sep="/")` then `print("Saving", end="... ")` and `print("saved!")`.$cq$, $cq$day = 14
+month = 3
+year = 2026
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses sep=","value":"/sep\\s*=/"},{"type":"code","name":"Uses end=","value":"/end\\s*=/"},{"type":"code","name":"Prints the date variables","value":"/print\\(\\s*day\\s*,\\s*month\\s*,\\s*year/"},{"type":"output","name":"Prints the date and save message","value":"14/3/2026\\nSaving... saved!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-type$cq$, $cq$theory_practice$cq$, $cq$Checking Types with type()$cq$, $cq$Every value in Python has a **type**, and the type decides what you can do with it (you can add numbers, but you can't add a number to text). The built-in `type()` tells you what you are holding:
+
+```python
+print(type(99))        # <class 'int'>
+print(type("99"))      # <class 'str'>
+```
+
+Notice that `99` and `"99"` look alike but are completely different types! Here are the five you know so far:
+
+| Value | Type | Printed as |
+|---|---|---|
+| `12` | whole number | `<class 'int'>` |
+| `0.75` | decimal number | `<class 'float'>` |
+| `"pizza"` | text | `<class 'str'>` |
+| `False` | boolean | `<class 'bool'>` |
+| `None` | "no value" | `<class 'NoneType'>` |
+
+`type()` is a great debugging tool: when something behaves strangely, check what type it really is.$cq$, $cq$Print the type of each of the five variables, one per line, in this order: `level`, `speed`, `name`, `alive`, `pet`.
+
+Expected output:
+
+```
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+<class 'NoneType'>
+```$cq$, $cq$`print(type(level))` and repeat for the others.$cq$, $cq$level = 7
+speed = 2.5
+name = "Pixel"
+alive = True
+pet = None
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses type()","value":"/type\\s*\\(/"},{"type":"nocode","name":"Does not print the class names as text","value":"/[\"']<class/"},{"type":"expr","name":"Variables keep their values","value":"level == 7 and speed == 2.5 and name == \"Pixel\" and alive is True and pet is None"},{"type":"output","name":"Prints all five types","value":"<class 'int'>\\n<class 'float'>\\n<class 'str'>\\n<class 'bool'>\\n<class 'NoneType'>"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-int-float$cq$, $cq$theory_practice$cq$, $cq$Converting with int() and float()$cq$, $cq$Data often arrives as text, like `"25"` read from a form or a save file. You can't do math with text, so convert it first:
+
+```python
+gems_text = "25"
+gems = int(gems_text)        # 25 (an int)
+print(gems + 5)              # 30
+
+speed = float("1.75")        # 1.75 (a float)
+print(speed * 2)             # 3.5
+```
+
+A few rules to remember:
+
+- `int()` on a float **cuts off** the decimals, it does not round: `int(4.99)` is `4`.
+- `float()` on a whole number adds `.0`: `float(8)` is `8.0`.
+- `int("3.5")` does **not** work. The text must look like a whole number, so Python stops with a `ValueError`. Use `float("3.5")` instead.
+- Text that isn't a number at all, like `int("ten")`, also raises a `ValueError`.$cq$, $cq$Convert the given values:
+
+1. `coins` = `coins_text` as an int
+2. `bonus` = `bonus_text` as a float
+3. `floors` = `height` as an int (decimals cut off)
+
+Then print `coins + 30`, `bonus * 2` and `floors`, each on its own line. Expected output:
+
+```
+150
+5.0
+3
+```$cq$, $cq$`coins = int(coins_text)`, `bonus = float(bonus_text)`, `floors = int(height)`.$cq$, $cq$coins_text = "120"
+bonus_text = "2.5"
+height = 3.9
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"coins is the int 120","value":"coins == 120 and type(coins) is int"},{"type":"expr","name":"bonus is the float 2.5","value":"bonus == 2.5 and type(bonus) is float"},{"type":"expr","name":"floors is the int 3","value":"floors == 3 and type(floors) is int"},{"type":"code","name":"Converts with int() and float()","value":"/int\\s*\\(\\s*coins_text/"},{"type":"output","name":"Prints 150, 5.0 and 3","value":"150\\n5.0\\n3"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$py-str-round$cq$, $cq$theory_practice$cq$, $cq$str() and round()$cq$, $cq$The `+` operator can join two strings, but it refuses to join a string and a number: `"Wave " + 3` is a `TypeError`. Turn the number into text first with `str()`:
+
+```python
+wave = 3
+banner = "Wave " + str(wave)
+print(banner)   # Wave 3
+```
+
+(f-strings do this conversion for you, but `str()` is useful whenever you need the text itself.)
+
+Floats can get long and messy. `round(number, digits)` gives back the number rounded to that many decimals:
+
+```python
+ratio = 2 / 3
+print(ratio)            # 0.6666666666666666
+print(round(ratio, 2))  # 0.67
+print(round(7.8))       # 8 (no digits = whole number)
+```
+
+Unlike `f"{x:.2f}"`, which only changes how the number is *shown*, `round()` gives you a new number you can keep calculating with.$cq$, $cq$1. Create `label` by joining `"Level "` and `level` with `+` and `str()`.
+2. Create `acc` as `accuracy * 100` rounded to **1** decimal.
+3. Print one line built with `+` and `str()`:
+
+```
+Level 12 | Accuracy: 87.7%
+```$cq$, $cq$`acc = round(accuracy * 100, 1)`, then `print(label + " | Accuracy: " + str(acc) + "%")`.$cq$, $cq$level = 12
+accuracy = 0.87654
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"label is Level 12","value":"label == \"Level 12\""},{"type":"expr","name":"acc is 87.7","value":"acc == 87.7"},{"type":"code","name":"Uses str()","value":"/str\\s*\\(/"},{"type":"code","name":"Uses round()","value":"/round\\s*\\(/"},{"type":"output","name":"Prints the stats line","value":"Level 12 | Accuracy: 87.7%"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-py-receipt$cq$, $cq$mastery$cq$, $cq$Recap: Cafe Receipt$cq$, $cq$Quick recap of your output and type tools:
+
+- `int()` / `float()` turn text into numbers you can calculate with.
+- f-strings show any expression, and `{x:.2f}` gives money-style decimals.
+- `print()` can use `sep=` and `end=`.
+- `str()` and `round()` help when you need text or a tidy number.
+
+The cafe's till sends everything as text. Let's turn it into a proper receipt!$cq$, $cq$The quantities and prices arrive as **text**. Convert them to numbers (`qty1`, `qty2` as ints, `price1`, `price2` as floats), work out each line total and the overall `total`, then print:
+
+```
+Coffee x3 @ 2.75 = 8.25
+Bagel x2 @ 1.60 = 3.20
+Total: 11.45
+```
+
+All money values are shown with 2 decimals.$cq$, $cq$`qty1 = int(qty1_text)`, `price1 = float(price1_text)`, then e.g. `f"{item1} x{qty1} @ {price1:.2f} = {line1:.2f}"`.$cq$, $cq$item1 = "Coffee"
+qty1_text = "3"
+price1_text = "2.75"
+
+item2 = "Bagel"
+qty2_text = "2"
+price2_text = "1.6"
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Quantities are ints","value":"qty1 == 3 and qty2 == 2 and type(qty1) is int and type(qty2) is int"},{"type":"expr","name":"Prices are floats","value":"price1 == 2.75 and price2 == 1.6 and type(price1) is float and type(price2) is float"},{"type":"expr","name":"total is 11.45","value":"abs(total - 11.45) < 1e-9"},{"type":"code","name":"Formats money with .2f","value":"/:\\.2f\\}/"},{"type":"output","name":"Prints the receipt","value":"Coffee x3 @ 2.75 = 8.25\\nBagel x2 @ 1.60 = 3.20\\nTotal: 11.45"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-basic-io$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$py-project-pizza$cq$, $cq$Project: Pizza Party Planner$cq$, $cq$## Rounding up with // and %
+```python
+boxes = items // PER_BOX
+if items % PER_BOX > 0:   # leftovers?
+    boxes += 1
+```
+
+## Constants
+```python
+SLICES_PER_PIZZA = 8   # UPPER_CASE = never changes
+```
+
+## Totals with a fixed fee
+```python
+total = count * price + fee   # * before +
+```
+
+## Splitting a bill
+```python
+share = total / people
+print(f"Each pays ${share:.2f}")
+```
+
+## Special case with if
+```python
+if people == 1:
+    print("Solo feast!")
+else:
+    print(f"Each pays ${share:.2f}")
+```
+
+## One-line summaries
+```python
+print(f"A: {a}", f"B: {b}", sep=" | ")   # A: 1 | B: 2
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$pizza-guests$cq$, $cq$theory_practice$cq$, $cq$Step 1: Guest List$cq$, $cq$Welcome to your first Python project: the **Pizza Party Planner**! Over five steps you will build a small program that works out how many pizzas to order, what it costs and how to split the bill.
+
+Every good plan starts with the facts. We store them in variables with clear snake_case names so the rest of the program can use them:
+
+```python
+guests = 5
+print(f"Party time! {guests} friends are coming.")
+```
+
+Later steps will build on these variables, so pick the names exactly as the task says.$cq$, $cq$1. Create a variable `guests` with the value `7`.
+2. Create a variable `slices_per_person` with the value `3`.
+3. Print a welcome message using an f-string:
+
+```
+Welcome to the pizza party! Guests: 7
+```$cq$, $cq$`print(f"Welcome to the pizza party! Guests: {guests}")`$cq$, $cq$# Pizza Party Planner
+# Step 1: create guests and slices_per_person, then print the welcome$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"guests is 7","value":"guests == 7"},{"type":"expr","name":"slices_per_person is 3","value":"slices_per_person == 3"},{"type":"code","name":"Uses an f-string with guests","value":"/\\bf[\"'][^\"'\\n]*\\{guests\\}/"},{"type":"output","name":"Prints the welcome","value":"Welcome to the pizza party! Guests: 7"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-pizza$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$pizza-slices$cq$, $cq$theory_practice$cq$, $cq$Step 2: Counting Pizzas$cq$, $cq$Each pizza has 8 slices. To find how many pizzas to order, divide the total slices by 8. But you can't order 2.6 pizzas!
+
+Floor division `//` gives the whole pizzas, and `%` gives the leftover slices. If anything is left over, we need one extra pizza, so nobody goes hungry:
+
+```python
+needed = 19
+boxes = needed // 6       # 3 full boxes
+if needed % 6 > 0:        # 1 left over...
+    boxes += 1            # ...so grab one more box
+print(boxes)              # 4
+```
+
+A value that never changes, like slices per pizza, is written in UPPER_CASE by convention.$cq$, $cq$Below the `# Step 2` comment:
+
+1. Create `SLICES_PER_PIZZA = 8`.
+2. Create `total_slices` as `guests * slices_per_person`.
+3. Create `pizzas` with `//`, then use an `if` with `%` to add one pizza when there are leftover slices.
+4. Print `Total slices: ` and `Pizzas to order: ` lines.
+
+Expected output:
+
+```
+Welcome to the pizza party! Guests: 7
+Total slices: 21
+Pizzas to order: 3
+```$cq$, $cq$`pizzas = total_slices // SLICES_PER_PIZZA`, then `if total_slices % SLICES_PER_PIZZA > 0:` and `pizzas += 1`.$cq$, $cq$# Pizza Party Planner
+guests = 7
+slices_per_person = 3
+
+print(f"Welcome to the pizza party! Guests: {guests}")
+
+# Step 2: work out total_slices and pizzas (round up!)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total_slices is 21","value":"total_slices == 21"},{"type":"expr","name":"pizzas rounds up to 3","value":"pizzas == 3"},{"type":"code","name":"Uses // and %","value":"/\\/\\/[\\s\\S]*%|%[\\s\\S]*\\/\\//"},{"type":"code","name":"Rounds up with an if","value":"/\\bif\\b[^\\n]*%/"},{"type":"output","name":"Prints the full plan so far","value":"Welcome to the pizza party! Guests: 7\\nTotal slices: 21\\nPizzas to order: 3"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-pizza$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$pizza-cost$cq$, $cq$theory_practice$cq$, $cq$Step 3: The Bill$cq$, $cq$Now that we know how many pizzas to order, let's see what the party costs. The bill is the pizzas times their price, plus a one-time delivery fee:
+
+```python
+tacos = 4
+taco_price = 2.25
+service = 1.5
+bill = tacos * taco_price + service
+print(f"Bill: ${bill:.2f}")   # Bill: $10.50
+```
+
+Remember: `*` happens before `+`, so the fee is added only once. And `:.2f` keeps money looking like money.$cq$, $cq$Below the `# Step 3` comment:
+
+1. Create `price_per_pizza = 12.5` and `delivery_fee = 4.0`.
+2. Create `total_cost` as the pizzas times their price, plus the delivery fee.
+3. Print the cost with 2 decimals and a `$` sign.
+
+Expected output:
+
+```
+Welcome to the pizza party! Guests: 7
+Total slices: 21
+Pizzas to order: 3
+Total cost: $41.50
+```$cq$, $cq$`total_cost = pizzas * price_per_pizza + delivery_fee`, then `print(f"Total cost: ${total_cost:.2f}")`.$cq$, $cq$# Pizza Party Planner
+guests = 7
+slices_per_person = 3
+
+print(f"Welcome to the pizza party! Guests: {guests}")
+
+SLICES_PER_PIZZA = 8
+total_slices = guests * slices_per_person
+pizzas = total_slices // SLICES_PER_PIZZA
+if total_slices % SLICES_PER_PIZZA > 0:
+    pizzas += 1
+
+print(f"Total slices: {total_slices}")
+print(f"Pizzas to order: {pizzas}")
+
+# Step 3: add the prices and work out total_cost$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Prices are set","value":"price_per_pizza == 12.5 and delivery_fee == 4.0"},{"type":"expr","name":"total_cost is 41.5","value":"total_cost == 41.5"},{"type":"code","name":"Calculates from pizzas","value":"/pizzas\\s*\\*\\s*price_per_pizza|price_per_pizza\\s*\\*\\s*pizzas/"},{"type":"output","name":"Prints the full plan so far","value":"Welcome to the pizza party! Guests: 7\\nTotal slices: 21\\nPizzas to order: 3\\nTotal cost: $41.50"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-pizza$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$pizza-split$cq$, $cq$theory_practice$cq$, $cq$Step 4: Splitting the Bill$cq$, $cq$Fair is fair: everyone chips in the same amount. Dividing the bill by the number of guests usually gives a long float, so format it with `:.2f`:
+
+```python
+bill = 25.0
+friends = 3
+share = bill / friends          # 8.333333333333334
+print(f"Each pays ${share:.2f}")  # Each pays $8.33
+```
+
+But a "split" with one guest is a bit lonely. A quick `if`/`else` lets the planner say something special in that case.$cq$, $cq$Below the `# Step 4` comment:
+
+1. Create `cost_per_guest` as `total_cost` divided by `guests`.
+2. If `guests` is `1`, print `Party of one? More pizza for you!`
+3. Otherwise, print `Each guest pays: $` followed by the cost per guest with 2 decimals.
+
+Expected output:
+
+```
+Welcome to the pizza party! Guests: 7
+Total slices: 21
+Pizzas to order: 3
+Total cost: $41.50
+Each guest pays: $5.93
+```$cq$, $cq$`if guests == 1:` ... `else:` `print(f"Each guest pays: ${cost_per_guest:.2f}")`$cq$, $cq$# Pizza Party Planner
+guests = 7
+slices_per_person = 3
+
+print(f"Welcome to the pizza party! Guests: {guests}")
+
+SLICES_PER_PIZZA = 8
+total_slices = guests * slices_per_person
+pizzas = total_slices // SLICES_PER_PIZZA
+if total_slices % SLICES_PER_PIZZA > 0:
+    pizzas += 1
+
+print(f"Total slices: {total_slices}")
+print(f"Pizzas to order: {pizzas}")
+
+price_per_pizza = 12.5
+delivery_fee = 4.0
+total_cost = pizzas * price_per_pizza + delivery_fee
+
+print(f"Total cost: ${total_cost:.2f}")
+
+# Step 4: split the bill between the guests$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"cost_per_guest is the bill divided by guests","value":"abs(cost_per_guest - 41.5 / 7) < 1e-9"},{"type":"code","name":"Checks for a single guest","value":"/if\\s+guests\\s*(==\\s*1|<\\s*2|<=\\s*1)\\b/"},{"type":"code","name":"Has the special message","value":"/Party of one\\? More pizza for you!/"},{"type":"code","name":"Formats with .2f","value":"/cost_per_guest:\\.2f/"},{"type":"output","name":"Prints the full plan so far","value":"Welcome to the pizza party! Guests: 7\\nTotal slices: 21\\nPizzas to order: 3\\nTotal cost: $41.50\\nEach guest pays: $5.93"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-pizza$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$pizza-summary$cq$, $cq$theory_practice$cq$, $cq$Step 5: Party Summary$cq$, $cq$Last step: a neat summary card to send to your friends! `print()` with `sep=` is great for putting several labelled values on one line:
+
+```python
+print(f"Snacks: {5}", f"Drinks: {9}", sep=" | ")
+# Snacks: 5 | Drinks: 9
+```
+
+Each f-string is one value, and `sep` glues them together. Your planner is now a complete little program: data in, decisions made, a tidy report out. Nice work!$cq$, $cq$Below the `# Step 5` comment, print this summary. Build the two middle lines with **one `print()` each**, passing several f-strings and `sep=" | "`:
+
+```
+--- Pizza Party Summary ---
+Guests: 7 | Slices: 21 | Pizzas: 3
+Total: $41.50 | Per guest: $5.93
+Enjoy the party!
+```
+
+The complete program output should be:
+
+```
+Welcome to the pizza party! Guests: 7
+Total slices: 21
+Pizzas to order: 3
+Total cost: $41.50
+Each guest pays: $5.93
+--- Pizza Party Summary ---
+Guests: 7 | Slices: 21 | Pizzas: 3
+Total: $41.50 | Per guest: $5.93
+Enjoy the party!
+```$cq$, $cq$`print(f"Guests: {guests}", f"Slices: {total_slices}", f"Pizzas: {pizzas}", sep=" | ")`$cq$, $cq$# Pizza Party Planner
+guests = 7
+slices_per_person = 3
+
+print(f"Welcome to the pizza party! Guests: {guests}")
+
+SLICES_PER_PIZZA = 8
+total_slices = guests * slices_per_person
+pizzas = total_slices // SLICES_PER_PIZZA
+if total_slices % SLICES_PER_PIZZA > 0:
+    pizzas += 1
+
+print(f"Total slices: {total_slices}")
+print(f"Pizzas to order: {pizzas}")
+
+price_per_pizza = 12.5
+delivery_fee = 4.0
+total_cost = pizzas * price_per_pizza + delivery_fee
+
+print(f"Total cost: ${total_cost:.2f}")
+
+cost_per_guest = total_cost / guests
+if guests == 1:
+    print("Party of one? More pizza for you!")
+else:
+    print(f"Each guest pays: ${cost_per_guest:.2f}")
+
+# Step 5: print the party summary$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses sep=","value":"/sep\\s*=/"},{"type":"nocode","name":"Does not hard-code the numbers","value":"/Slices: 21|Total: \\$41/"},{"type":"includes","name":"Prints the summary heading","value":"--- Pizza Party Summary ---"},{"type":"includes","name":"Prints the counts line","value":"Guests: 7 | Slices: 21 | Pizzas: 3"},{"type":"output","name":"Prints the complete plan","value":"Welcome to the pizza party! Guests: 7\\nTotal slices: 21\\nPizzas to order: 3\\nTotal cost: $41.50\\nEach guest pays: $5.93\\n--- Pizza Party Summary ---\\nGuests: 7 | Slices: 21 | Pizzas: 3\\nTotal: $41.50 | Per guest: $5.93\\nEnjoy the party!"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-pizza$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$py-loops$cq$, $cq$Loops$cq$, $cq$## for with range()
+```python
+for i in range(3):          # 0 1 2
+    print(i)
+for i in range(2, 6):       # 2 3 4 5
+    print(i)
+for i in range(10, 0, -2):  # 10 8 6 4 2
+    print(i)
+```
+
+## while
+```python
+fuel = 3
+while fuel > 0:
+    fuel -= 1               # change the condition!
+```
+
+## break and continue
+```python
+for n in range(1, 10):
+    if n == 2:
+        continue            # skip this round
+    if n == 5:
+        break               # leave the loop
+```
+
+## Accumulators
+```python
+total = 0                   # 1 for products
+count = 0
+for n in range(1, 11):
+    total += n
+    if n % 2 == 0:
+        count += 1
+```
+
+## Nested loops
+```python
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end=" ")
+    print()
+```
+
+## Looping over a string
+```python
+for ch in "hello":
+    if ch in "aeiou":
+        print(ch)
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-for-range$cq$, $cq$theory_practice$cq$, $cq$Counting with for and range()$cq$, $cq$A `for` loop repeats an indented block once for every value it is given. `range()` hands out whole numbers:
+
+| Call | Numbers produced |
+|---|---|
+| `range(4)` | 0, 1, 2, 3 |
+| `range(2, 6)` | 2, 3, 4, 5 |
+| `range(10, 0, -3)` | 10, 7, 4, 1 |
+
+With one argument it starts at 0. With two you choose the start. The third argument is the step, and it can be negative to count down. The stop value itself is **never** included.
+
+```python
+for lap in range(1, 4):
+    print(f"Lap {lap} complete!")
+```
+
+The variable (`lap`) takes each value in turn, and everything indented under the `for` line runs once per value.$cq$, $cq$A rocket launch needs a countdown. Use a `for` loop with `range()` (three arguments) to print the even numbers from `10` down to `2`, one per line, then print `Liftoff!`.
+
+Expected output:
+
+```
+10
+8
+6
+4
+2
+Liftoff!
+```$cq$, $cq$`range(10, 0, -2)` counts down by 2 and stops before 0. Print `Liftoff!` after the loop, not indented.$cq$, $cq$# Count down from 10 to 2 in steps of 2, then print Liftoff!
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a for loop","value":"/\\bfor\\s+\\w+\\s+in\\s+range\\s*\\(/"},{"type":"code","name":"Uses range() with three arguments","value":"/range\\s*\\([^,)]+,[^,)]+,[^,)]+\\)/"},{"type":"output","name":"Prints the countdown and Liftoff!","value":"10\\n8\\n6\\n4\\n2\\nLiftoff!"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-while$cq$, $cq$theory_practice$cq$, $cq$The while Loop$cq$, $cq$A `while` loop keeps running **as long as its condition is True**. It is perfect when you don't know in advance how many rounds you need.
+
+```python
+energy = 3
+while energy > 0:
+    print(f"Running... energy {energy}")
+    energy -= 1
+print("Time for a snack!")
+```
+
+Each round Python checks `energy > 0`. When it becomes `False`, the loop ends and the code after it runs.
+
+Watch out: something inside the loop must change the condition. If `energy` never goes down, the loop runs forever (an *infinite loop*).
+
+| Use `for` when... | Use `while` when... |
+|---|---|
+| you know the count | you wait for a condition |$cq$, $cq$A piggy bank starts with `savings = 0`. Each week you add `15` coins. Use a `while` loop that keeps adding while `savings` is less than `100`, printing `Week N: X coins` each week. Keep a `weeks` counter.
+
+Expected output:
+
+```
+Week 1: 15 coins
+Week 2: 30 coins
+Week 3: 45 coins
+Week 4: 60 coins
+Week 5: 75 coins
+Week 6: 90 coins
+Week 7: 105 coins
+```
+
+After the loop, `savings` should be `105` and `weeks` should be `7`.$cq$, $cq$Inside the loop: `weeks += 1`, `savings += 15`, then print with an f-string.$cq$, $cq$savings = 0
+weeks = 0
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a while loop","value":"/\\bwhile\\b/"},{"type":"nocode","name":"No for loop needed","value":"/\\bfor\\b/"},{"type":"expr","name":"savings ends at 105","value":"savings == 105"},{"type":"expr","name":"weeks ends at 7","value":"weeks == 7"},{"type":"output","name":"Prints every week","value":"Week 1: 15 coins\\nWeek 2: 30 coins\\nWeek 3: 45 coins\\nWeek 4: 60 coins\\nWeek 5: 75 coins\\nWeek 6: 90 coins\\nWeek 7: 105 coins"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-break$cq$, $cq$theory_practice$cq$, $cq$Stopping Early with break$cq$, $cq$`break` jumps out of a loop immediately, even if the loop still had rounds left. It is handy when you are searching for something and can stop once you find it.
+
+```python
+for door in range(1, 10):
+    print(f"Checking door {door}")
+    if door == 3:
+        print("Treasure found!")
+        break
+print("Search over")
+```
+
+This checks doors 1, 2 and 3, then stops — doors 4 to 9 are never checked.
+
+`break` also lets you write `while True:` loops that would otherwise run forever:
+
+```python
+hp = 50
+while True:
+    hp -= 20
+    if hp <= 0:
+        break
+```
+
+`break` only exits the loop it is directly inside.$cq$, $cq$Find the **first** number from 1 to 50 that is divisible by both `6` and `7`. Loop with `for n in range(1, 51)`, and when you find it, store it in `found`, print `Found: N` and `break`.
+
+Expected output:
+
+```
+Found: 42
+```$cq$, $cq$Check `n % 6 == 0 and n % 7 == 0`. Set `found = n`, print, then `break`.$cq$, $cq$found = None
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses break","value":"/\\bbreak\\b/"},{"type":"code","name":"Uses a for loop","value":"/\\bfor\\b/"},{"type":"expr","name":"found is 42","value":"found == 42"},{"type":"output","name":"Prints only the first match","value":"Found: 42"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-continue$cq$, $cq$theory_practice$cq$, $cq$Skipping with continue$cq$, $cq$`continue` skips the **rest of the current round** and jumps straight to the next one. The loop itself keeps going.
+
+```python
+for level in range(1, 6):
+    if level == 3:
+        continue        # level 3 is locked
+    print(f"Playing level {level}")
+```
+
+Output: levels 1, 2, 4 and 5. When `level` is 3, the `print()` is skipped.
+
+| Keyword | What happens |
+|---|---|
+| `break` | leave the loop completely |
+| `continue` | skip to the next round |
+
+`continue` is a neat way to filter out values you don't care about without nesting the rest of your code inside an `if`.$cq$, $cq$Print the numbers from `1` to `15` that are **not** multiples of `4`, all on one line separated by spaces. Use `continue` to skip the multiples of 4, and `print(n, end=" ")` to stay on one line.
+
+Expected output:
+
+```
+1 2 3 5 6 7 9 10 11 13 14 15
+```$cq$, $cq$`if n % 4 == 0: continue` at the top of the loop body, then `print(n, end=" ")`.$cq$, $cq$for n in range(1, 16):
+    # Your code here
+    pass$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses continue","value":"/\\bcontinue\\b/"},{"type":"code","name":"Uses end= in print","value":"/end\\s*=/"},{"type":"output","name":"Prints numbers without multiples of 4","value":"1 2 3 5 6 7 9 10 11 13 14 15"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$py-accumulators$cq$, $cq$theory_practice$cq$, $cq$Running Totals and Counters$cq$, $cq$An **accumulator** is a variable that collects a result while a loop runs. Create it *before* the loop, update it *inside*, and use it *after*.
+
+```python
+total_xp = 0
+for quest in range(1, 4):
+    total_xp += quest * 10
+print(total_xp)   # 10 + 20 + 30 = 60
+```
+
+A **counter** is an accumulator that adds 1 whenever something happens:
+
+```python
+lucky = 0
+for n in range(1, 31):
+    if n % 7 == 0:
+        lucky += 1
+print(lucky)      # 4 (7, 14, 21, 28)
+```
+
+Common starting values: `0` for sums and counts, `1` for products.$cq$, $cq$A coffee shop sells cups priced from `1` to `12` coins (one cup of each price). Loop over `range(1, 13)` and:
+
+- add every price to `total`
+- count how many prices are **odd** in `odd_count`
+
+Then print:
+
+```
+Total: 78
+Odd prices: 6
+```$cq$, $cq$Start both at 0 before the loop. Inside: `total += price`, and `if price % 2 == 1: odd_count += 1`.$cq$, $cq$total = 0
+odd_count = 0
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a for loop","value":"/\\bfor\\b/"},{"type":"code","name":"Uses += to accumulate","value":"/\\+=/"},{"type":"expr","name":"total is 78","value":"total == 78"},{"type":"expr","name":"odd_count is 6","value":"odd_count == 6"},{"type":"output","name":"Prints both results","value":"Total: 78\\nOdd prices: 6"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$py-nested-loops$cq$, $cq$theory_practice$cq$, $cq$Loops Inside Loops$cq$, $cq$You can put a loop inside another loop. The **inner** loop runs completely for **every single round** of the outer loop.
+
+```python
+for row in range(1, 3):
+    for seat in range(1, 4):
+        print(f"Row {row}, seat {seat}")
+```
+
+That prints 2 × 3 = 6 lines: all three seats of row 1, then all three seats of row 2.
+
+Nested loops are great for grids, boards and tables. To build one line of a grid, print items with `end=" "` and then call an empty `print()` after the inner loop to move to the next line:
+
+```python
+for row in range(3):
+    for col in range(4):
+        print("#", end=" ")
+    print()
+```
+
+Indentation tells Python which loop each line belongs to.$cq$, $cq$Print a 4 × 4 multiplication grid for the numbers 1 to 4. Each row shows `row * col` for `col` from 1 to 4, separated by spaces, with one row per line.
+
+Expected output:
+
+```
+1 2 3 4
+2 4 6 8
+3 6 9 12
+4 8 12 16
+```$cq$, $cq$Outer loop `for row in range(1, 5)`, inner loop `for col in range(1, 5)` printing `row * col` with `end=" "`, then `print()` after the inner loop.$cq$, $cq$# Build the 4 x 4 multiplication grid
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses two for loops","value":"/for[\\s\\S]*for/"},{"type":"code","name":"Multiplies row by col","value":"/\\*/"},{"type":"output","name":"Prints the grid","value":"1 2 3 4\\n2 4 6 8\\n3 6 9 12\\n4 8 12 16"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$py-loop-strings$cq$, $cq$theory_practice$cq$, $cq$Looping Over Text$cq$, $cq$A `for` loop can walk through a string **one character at a time**:
+
+```python
+for ch in "mew":
+    print(ch)
+```
+
+This prints `m`, `e` and `w` on separate lines. Spaces and punctuation count as characters too.
+
+Combine this with `in` and a counter to analyse text:
+
+```python
+spell = "abracadabra"
+a_count = 0
+for ch in spell:
+    if ch == "a":
+        a_count += 1
+print(a_count)   # 5
+```
+
+To check for several letters at once, test whether the character is `in` a string of options, like `ch in "xyz"`. Use `.lower()` first if capitals should count too.$cq$, $cq$Count the vowels (`a`, `e`, `i`, `o`, `u`, upper or lower case) in `pet_name`. Store the result in `vowels`, then print:
+
+```
+Vowels in Captain Whiskers: 5
+```$cq$, $cq$Loop with `for ch in pet_name.lower():` and check `if ch in "aeiou":`.$cq$, $cq$pet_name = "Captain Whiskers"
+vowels = 0
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Loops over the string","value":"/for\\s+\\w+\\s+in\\s+pet_name/"},{"type":"expr","name":"vowels is 5","value":"vowels == 5"},{"type":"output","name":"Prints the count","value":"Vowels in Captain Whiskers: 5"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$mastery-py-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put loops, `%` and `if`/`elif` together! You are a dungeon guard counting monsters as they march past the gate — but some numbers are special. Order matters: always check the **most specific** rule first.$cq$, $cq$Loop through the numbers `1` to `20` and print one line per number:
+
+- If the number is divisible by both `4` and `5`, print `Dragon`
+- Otherwise, if it is divisible by `4`, print `Goblin`
+- Otherwise, if it is divisible by `5`, print `Troll`
+- Otherwise, print the number itself
+
+Also count how many times `Goblin` is printed in a variable `goblins`.
+
+Expected output:
+
+```
+1
+2
+3
+Goblin
+Troll
+6
+7
+Goblin
+9
+Troll
+11
+Goblin
+13
+14
+Troll
+Goblin
+17
+18
+19
+Dragon
+```$cq$, $cq$Check `n % 4 == 0 and n % 5 == 0` first, then `n % 4 == 0`, then `n % 5 == 0`, then `else`. Add 1 to `goblins` in the Goblin branch.$cq$, $cq$goblins = 0
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/\\b(for|while)\\b/"},{"type":"code","name":"Uses the % operator","value":"/%/"},{"type":"expr","name":"Counts 4 goblins","value":"goblins == 4"},{"type":"includes","name":"20 becomes Dragon","value":"Dragon"},{"type":"output","name":"Prints all 20 lines","value":"1\\n2\\n3\\nGoblin\\nTroll\\n6\\n7\\nGoblin\\n9\\nTroll\\n11\\nGoblin\\n13\\n14\\nTroll\\nGoblin\\n17\\n18\\n19\\nDragon"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 9, $cq$recap-py-factorial$cq$, $cq$mastery$cq$, $cq$Recap: Factorial$cq$, $cq$Quick recap: `for` with `range()` repeats a block for each number, and an accumulator collects a result across rounds. For a running **product**, start the accumulator at `1` (starting at 0 would make everything 0) and use `*=`. Printing inside the loop lets you watch the value grow step by step.$cq$, $cq$The factorial of `n` (written `n!`) is `1 × 2 × 3 × ... × n`. Given `n = 6`, compute the factorial in a variable `result` using a loop, printing each step as `i! = value`, then print the final line.
+
+Expected output:
+
+```
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+Factorial of 6 is 720
+```$cq$, $cq$Start `result = 1`. Loop `for i in range(1, n + 1):`, do `result *= i`, then print `f"{i}! = {result}"`.$cq$, $cq$n = 6
+result = 1
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a loop","value":"/\\b(for|while)\\b/"},{"type":"code","name":"Multiplies into the accumulator","value":"/\\*=|=\\s*result\\s*\\*/"},{"type":"expr","name":"result is 720","value":"result == 720"},{"type":"output","name":"Prints every step","value":"1! = 1\\n2! = 2\\n3! = 6\\n4! = 24\\n5! = 120\\n6! = 720\\nFactorial of 6 is 720"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-loops$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$py-functions$cq$, $cq$Functions$cq$, $cq$## Define and call
+```python
+def greet():
+    print("Hi!")
+
+greet()
+```
+
+## Parameters and return
+```python
+def add(a, b):
+    return a + b
+
+result = add(2, 3)          # 5
+```
+
+## Default arguments
+```python
+def brew(drink, cups=1):    # defaults go last
+    return f"{cups} x {drink}"
+
+brew("tea")                 # 1 x tea
+```
+
+## Keyword arguments
+```python
+brew(cups=2, drink="cocoa") # order doesn't matter
+```
+
+## Scope
+```python
+bonus = 5                   # global: readable inside functions
+def score(p):
+    total = p + bonus       # local: only inside score()
+    return total
+# Prefer returning values over the global keyword
+```
+
+## Early return
+```python
+def check(age):
+    if age < 0:
+        return "invalid"    # stops here
+    return "ok"
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-def$cq$, $cq$theory_practice$cq$, $cq$Defining Functions$cq$, $cq$A **function** is a named block of code you can run whenever you like. Define it once with `def`, then *call* it by writing its name followed by parentheses.
+
+```python
+def cheer():
+    print("Level up!")
+    print("+50 XP")
+
+cheer()
+cheer()
+```
+
+The two `print()` lines run each time `cheer()` is called, so this prints four lines.
+
+Rules to remember:
+
+- `def`, then the name (snake_case), then `()` and a colon `:`
+- the body is **indented**
+- defining a function does **not** run it — only calling it does
+
+Functions keep your code tidy: write a task once, reuse it everywhere.$cq$, $cq$Define a function called `show_banner` that prints these two lines:
+
+```
+*** Snack Shop ***
+Open 24/7
+```
+
+Then call it **twice**, so the full output is:
+
+```
+*** Snack Shop ***
+Open 24/7
+*** Snack Shop ***
+Open 24/7
+```$cq$, $cq$`def show_banner():` with two indented `print()` lines, then `show_banner()` twice (not indented).$cq$, $cq$# Define show_banner here
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Defines show_banner with def","value":"/def\\s+show_banner\\s*\\(\\s*\\)\\s*:/"},{"type":"expr","name":"show_banner is a function","value":"callable(show_banner)"},{"type":"output","name":"Banner printed twice","value":"*** Snack Shop ***\\nOpen 24/7\\n*** Snack Shop ***\\nOpen 24/7"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-params-return$cq$, $cq$theory_practice$cq$, $cq$Parameters and return$cq$, $cq$**Parameters** are names in the parentheses that receive values when the function is called. The values you pass in are called **arguments**.
+
+`return` sends a value back to whoever called the function, so you can store it or use it in an expression:
+
+```python
+def double_xp(xp):
+    return xp * 2
+
+bonus = double_xp(40)
+print(bonus)              # 80
+print(double_xp(5) + 1)   # 11
+```
+
+A function can take several parameters, separated by commas:
+
+```python
+def area(width, height):
+    return width * height
+```
+
+`print()` only *shows* a value; `return` *gives it back* for more work. A function with no `return` gives back `None`. As soon as `return` runs, the function stops.$cq$, $cq$Write a function `smoothie_price(fruits, size)` that returns the price of a smoothie: each fruit costs `2` coins, and the size adds a fixed amount — so the price is `fruits * 2 + size`.
+
+Then store `smoothie_price(3, 4)` in `order` and print:
+
+```
+Smoothie costs 10 coins
+```$cq$, $cq$`return fruits * 2 + size` inside the function. Call it outside: `order = smoothie_price(3, 4)`.$cq$, $cq$def smoothie_price(fruits, size):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses return","value":"/\\breturn\\b/"},{"type":"expr","name":"smoothie_price(3, 4) returns 10","value":"smoothie_price(3, 4) == 10"},{"type":"expr","name":"Works for other orders","value":"smoothie_price(0, 5) == 5 and smoothie_price(6, 1) == 13"},{"type":"expr","name":"order is 10","value":"order == 10"},{"type":"output","name":"Prints the price","value":"Smoothie costs 10 coins"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-default-args$cq$, $cq$theory_practice$cq$, $cq$Default Arguments$cq$, $cq$A parameter can have a **default value**, used whenever the caller leaves that argument out:
+
+```python
+def brew(drink, cups=1):
+    return f"{cups} x {drink}"
+
+print(brew("latte"))       # 1 x latte
+print(brew("mocha", 3))    # 3 x mocha
+```
+
+Write the default with `=` in the `def` line. If an argument is given, it replaces the default.
+
+One rule: parameters **with** defaults must come **after** the ones without. `def brew(cups=1, drink):` is a syntax error.
+
+Defaults make functions friendlier: the common case stays short, while special cases are still possible.$cq$, $cq$Write `heal(hp, potion=20)` that returns `hp + potion`, but never more than `100` (the max health). If the total is above 100, return `100`.
+
+Then print the results of these calls, one per line:
+
+```python
+heal(50)
+heal(50, 35)
+heal(90)
+```
+
+Expected output:
+
+```
+70
+85
+100
+```$cq$, $cq$Compute `total = hp + potion`, then `if total > 100: return 100`, otherwise `return total`.$cq$, $cq$def heal(hp, potion):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Gives potion a default of 20","value":"/potion\\s*=\\s*20/"},{"type":"expr","name":"heal(50) uses the default","value":"heal(50) == 70 and heal(10) == 30"},{"type":"expr","name":"heal(50, 35) uses the given value","value":"heal(50, 35) == 85 and heal(0, 5) == 5"},{"type":"expr","name":"Caps at 100","value":"heal(90) == 100 and heal(70, 60) == 100"},{"type":"output","name":"Prints the three results","value":"70\\n85\\n100"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-keyword-args$cq$, $cq$theory_practice$cq$, $cq$Keyword Arguments$cq$, $cq$Normally arguments are matched by **position**: first to first, second to second. With **keyword arguments** you name the parameter when calling, so the order no longer matters:
+
+```python
+def make_pet(name, species, age):
+    return f"{name} the {species}, age {age}"
+
+print(make_pet("Biscuit", "hamster", 2))
+print(make_pet(age=2, name="Biscuit", species="hamster"))
+```
+
+Both lines print the same thing. Keyword arguments make calls easier to read, especially with many parameters or when skipping defaults:
+
+```python
+def order(item, size="medium", sugar=1):
+    print(item, size, sugar)
+
+order("tea", sugar=0)   # keep the default size
+```
+
+You can mix both styles, but positional arguments must come **first**. You have already used one: `print(..., end=" ")`!$cq$, $cq$The function `greet_player(name, level=1, title="Rookie")` is given. Call it **using keyword arguments** to print exactly:
+
+```
+Rookie Mira reached level 1
+Champion Leo reached level 1
+Wizard Sam reached level 12
+```
+
+For the second line, set only `name` and `title` (keep the default level). For the third, pass all three as keywords in the order `title`, `level`, `name`.$cq$, $cq$`greet_player(name="Leo", title="Champion")` keeps `level` at 1.$cq$, $cq$def greet_player(name, level=1, title="Rookie"):
+    print(f"{title} {name} reached level {level}")
+
+
+greet_player("Mira")
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Passes title as a keyword","value":"/title\\s*=\\s*[\"']Champion[\"']/"},{"type":"code","name":"Uses keywords in the order title, level, name","value":"/title\\s*=\\s*[\"']Wizard[\"']\\s*,\\s*level\\s*=\\s*12\\s*,\\s*name\\s*=\\s*[\"']Sam[\"']/"},{"type":"output","name":"Prints all three lines","value":"Rookie Mira reached level 1\\nChampion Leo reached level 1\\nWizard Sam reached level 12"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$py-scope$cq$, $cq$theory_practice$cq$, $cq$Local and Global Scope$cq$, $cq$Where a variable is created decides where it can be used — its **scope**.
+
+- A variable made **inside** a function is **local**: it exists only while that function runs.
+- A variable made at the top level of your file is **global**: functions can *read* it.
+
+```python
+bonus = 5                 # global
+
+def score(points):
+    total = points + bonus  # total is local
+    return total
+
+print(score(10))   # 15
+# print(total)     # NameError: total only lives inside score()
+```
+
+Assigning to a name inside a function creates a *new local variable*, even if a global has the same name. Python does have a `global` keyword to change a global from inside a function, but it makes code hard to follow. The better habit: **pass values in as parameters and return the result**.$cq$, $cq$`coins` is a global variable. Write a function `add_coins(current, amount)` that **returns** `current + amount` (don't use `global`). Then update the global by assigning the result back:
+
+```python
+coins = add_coins(coins, 25)
+```
+
+Finally print:
+
+```
+Coins: 125
+```$cq$, $cq$The function just returns `current + amount`. Outside, do `coins = add_coins(coins, 25)` and print with an f-string.$cq$, $cq$coins = 100
+
+
+def add_coins(current, amount):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Does not use the global keyword","value":"/\\bglobal\\b/"},{"type":"expr","name":"add_coins returns the sum","value":"add_coins(1, 2) == 3 and add_coins(40, 0) == 40"},{"type":"expr","name":"coins is now 125","value":"coins == 125"},{"type":"output","name":"Prints the new total","value":"Coins: 125"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$py-return-early$cq$, $cq$theory_practice$cq$, $cq$Returning Early$cq$, $cq$`return` ends a function **immediately**. You can use that to handle special cases first and get them out of the way — this is called an **early return** (or a *guard clause*).
+
+```python
+def ticket_price(age):
+    if age < 0:
+        return "invalid age"
+    if age < 5:
+        return 0
+    return 12
+
+print(ticket_price(3))    # 0
+print(ticket_price(30))   # 12
+```
+
+When `age` is 3, the function returns `0` and never reaches the lines below. Only ages that pass every check reach the final `return`.
+
+Early returns keep code flat and readable: no deep stacks of nested `if`/`else`, just "deal with the odd cases, then do the normal thing."$cq$, $cq$Write `can_enter(level, has_key)` for a dungeon door using early returns:
+
+- if `level` is less than `5`, return `"Too weak"`
+- if `has_key` is `False`, return `"Need a key"`
+- otherwise return `"Door opens"`
+
+Then print the result of `can_enter(3, True)`, `can_enter(8, False)` and `can_enter(8, True)`:
+
+```
+Too weak
+Need a key
+Door opens
+```$cq$, $cq$Two `if` checks, each with its own `return`, then a final `return "Door opens"` with no `else` needed.$cq$, $cq$def can_enter(level, has_key):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses return at least three times","value":"/return[\\s\\S]*return[\\s\\S]*return/"},{"type":"expr","name":"Low level is rejected first","value":"can_enter(4, True) == \"Too weak\" and can_enter(1, False) == \"Too weak\""},{"type":"expr","name":"Missing key is rejected","value":"can_enter(5, False) == \"Need a key\""},{"type":"expr","name":"Strong player with key gets in","value":"can_enter(5, True) == \"Door opens\" and can_enter(20, True) == \"Door opens\""},{"type":"output","name":"Prints the three results","value":"Too weak\\nNeed a key\\nDoor opens"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$recap-py-validation$cq$, $cq$mastery$cq$, $cq$Recap: Validation$cq$, $cq$Recap time! You can define functions with `def`, take parameters, `return` results and return early when a check fails. Combine that with `len()`, `in`, and a `for` loop over characters, and you can check whether a value follows a set of rules — exactly what sign-up forms do.$cq$, $cq$Write `valid_username(name)` that returns `True` only if **all** these rules hold, otherwise `False`:
+
+1. It is between `4` and `12` characters long (inclusive).
+2. It contains no spaces.
+3. It contains at least one digit (`0`–`9`).
+
+Use early returns for the failing rules and a `for` loop over the characters to look for a digit.
+
+Then print the result for each of these names, one per line: `"pix3l"`, `"bob"`, `"night owl7"`, `"starlight"`.
+
+Expected output:
+
+```
+True
+False
+False
+False
+```$cq$, $cq$`if not 4 <= len(name) <= 12: return False`, then `if " " in name: return False`. Loop `for ch in name:` and `return True` as soon as `ch in "0123456789"`. After the loop, `return False`.$cq$, $cq$def valid_username(name):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Loops over the characters","value":"/for\\s+\\w+\\s+in\\s+name/"},{"type":"expr","name":"Accepts good names","value":"valid_username(\"pix3l\") is True and valid_username(\"ab12\") is True and valid_username(\"player123456\") is True"},{"type":"expr","name":"Rejects bad lengths","value":"valid_username(\"a1\") is False and valid_username(\"abcdefghijk12\") is False"},{"type":"expr","name":"Rejects spaces","value":"valid_username(\"ace 99\") is False"},{"type":"expr","name":"Requires a digit","value":"valid_username(\"starlight\") is False and valid_username(\"Robin\") is False"},{"type":"output","name":"Prints the four results","value":"True\\nFalse\\nFalse\\nFalse"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$py-project-grades$cq$, $cq$Project: Grade Report$cq$, $cq$## if / elif ladder in a function
+```python
+def letter_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    else:
+        return "F"   # first true branch wins
+```
+
+## Average with rounding
+```python
+def average(a, b, c):
+    return round((a + b + c) / 3, 1)   # brackets around the sum!
+```
+
+## Functions calling functions
+```python
+def report(name, a, b, c):
+    avg = average(a, b, c)
+    print(f"{name}: average {avg}, grade {letter_grade(avg)}")
+```
+
+## Optional extra (if without else)
+```python
+if avg >= 90:
+    print(f"{name} made the honor roll!")
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$grades-letter$cq$, $cq$theory_practice$cq$, $cq$Step 1: Letter Grades$cq$, $cq$Welcome to your next project: a **Grade Report** for a coding class! Over four steps you'll turn three test scores per student into a tidy report line.
+
+First, every report needs a letter grade. An `if`/`elif` chain inside a function is perfect for this. Python checks each condition from top to bottom and stops at the first one that is `True`, so the order matters:
+
+```python
+def rank(xp):
+    if xp >= 1000:
+        return "Legend"
+    elif xp >= 500:
+        return "Hero"
+    else:
+        return "Rookie"
+
+print(rank(650))  # Hero
+```
+
+Because `650 >= 1000` is false, Python moves on, finds `650 >= 500` is true, and returns right away.$cq$, $cq$Write a function `letter_grade(score)` that returns:
+
+| Score | Letter |
+|---|---|
+| 90 or more | `"A"` |
+| 80 up to (not including) 90 | `"B"` |
+| 70 up to 80 | `"C"` |
+| 60 up to 70 | `"D"` |
+| below 60 | `"F"` |
+
+The starter already prints `letter_grade(85)`, so the output should be:
+
+```
+B
+```$cq$, $cq$Start with the highest grade: `if score >= 90: return "A"`, then use `elif` for the others and `else` for `"F"`.$cq$, $cq$# Grade Report - Step 1: turn a score into a letter
+def letter_grade(score):
+    # Your code here
+    pass
+
+
+print(letter_grade(85))$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses elif","value":"/\\belif\\b/"},{"type":"expr","name":"A and B grades are correct","value":"letter_grade(97) == \"A\" and letter_grade(90) == \"A\" and letter_grade(89.9) == \"B\" and letter_grade(80) == \"B\""},{"type":"expr","name":"C, D and F grades are correct","value":"letter_grade(75) == \"C\" and letter_grade(60) == \"D\" and letter_grade(59.5) == \"F\" and letter_grade(0) == \"F\""},{"type":"output","name":"Prints B","value":"B"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-grades$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$grades-average$cq$, $cq$theory_practice$cq$, $cq$Step 2: The Average$cq$, $cq$Each student has three scores, so the report needs their **average**: add the scores and divide by how many there are.
+
+Dividing with `/` always gives a float, which can have a long tail of decimals. `round(value, 1)` keeps just one decimal place:
+
+```python
+def mean_speed(lap1, lap2, lap3):
+    return round((lap1 + lap2 + lap3) / 3, 1)
+
+print(mean_speed(41, 39, 40))  # 40.0
+print(mean_speed(10, 11, 11))  # 10.7
+```
+
+Watch the parentheses: `lap1 + lap2 + lap3 / 3` would divide only `lap3`! Wrap the sum in its own brackets first.$cq$, $cq$Below the `# Step 2` comment, write a function `average(a, b, c)` that **returns** the average of the three scores, rounded to 1 decimal place.
+
+Then add `print(average(88, 92, 79))` at the very end. The full output should be:
+
+```
+B
+86.3
+```$cq$, $cq$`return round((a + b + c) / 3, 1)`$cq$, $cq$# Grade Report - Step 1: turn a score into a letter
+def letter_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
+
+
+# Step 2: write average(a, b, c) here
+
+
+print(letter_grade(85))$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses round()","value":"/round\\s*\\(/"},{"type":"expr","name":"average() returns a float","value":"isinstance(average(90, 85, 80), float) and average(90, 85, 80) == 85.0"},{"type":"expr","name":"average() rounds to 1 decimal","value":"average(70, 75, 81) == 75.3 and average(100, 100, 99) == 99.7"},{"type":"output","name":"Prints the letter and the average","value":"B\\n86.3"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-grades$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$grades-report$cq$, $cq$theory_practice$cq$, $cq$Step 3: The Report Line$cq$, $cq$Now let's put the pieces together. A function can call **other functions** you've already written, which keeps each job small and easy to test:
+
+```python
+def double(n):
+    return n * 2
+
+def show_bonus(player, coins):
+    bonus = double(coins)
+    print(f"{player} earned {bonus} bonus coins")
+
+show_bonus("Pip", 15)  # Pip earned 30 bonus coins
+```
+
+`show_bonus` doesn't return anything. Its job is just to **print** a line. That's exactly the kind of function a report needs.$cq$, $cq$Below the `# Step 3` comment, write a function `report(name, a, b, c)` that:
+
+1. Calculates the average with `average(a, b, c)`.
+2. Gets the letter by passing that average to `letter_grade(...)`.
+3. Prints a line like `Mia: average 86.3, grade B`.
+
+Then **replace** the two test `print(...)` lines at the bottom with:
+
+```python
+report("Mia", 88, 92, 79)
+report("Leo", 95, 91, 98)
+```
+
+The full output should be:
+
+```
+Mia: average 86.3, grade B
+Leo: average 94.7, grade A
+```$cq$, $cq$Inside `report`: `avg = average(a, b, c)`, `grade = letter_grade(avg)`, then `print(f"{name}: average {avg}, grade {grade}")`.$cq$, $cq$# Grade Report - Step 1: turn a score into a letter
+def letter_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
+
+
+# Step 2: write average(a, b, c) here
+def average(a, b, c):
+    return round((a + b + c) / 3, 1)
+
+
+# Step 3: write report(name, a, b, c) here
+
+
+print(letter_grade(85))
+print(average(88, 92, 79))$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Defines report(name, a, b, c)","value":"/def\\s+report\\s*\\(\\s*name\\s*,\\s*a\\s*,\\s*b\\s*,\\s*c\\s*\\)/"},{"type":"code","name":"report() reuses average() and letter_grade()","value":"/average\\s*\\(\\s*a\\s*,\\s*b\\s*,\\s*c\\s*\\)[\\s\\S]*letter_grade\\s*\\(/"},{"type":"expr","name":"Earlier functions still work","value":"average(60, 61, 62) == 61.0 and letter_grade(average(60, 61, 62)) == \"D\""},{"type":"output","name":"Prints both report lines","value":"Mia: average 86.3, grade B\\nLeo: average 94.7, grade A"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-grades$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$grades-honors$cq$, $cq$theory_practice$cq$, $cq$Step 4: Honor Roll$cq$, $cq$Time for the finishing touch: celebrating top students! An `if` **without** an `else` is perfect when something extra should happen only sometimes:
+
+```python
+def finish_level(player, stars):
+    print(f"{player} finished with {stars} stars")
+    if stars == 3:
+        print(f"{player} unlocked a secret level!")
+
+finish_level("Nova", 2)
+finish_level("Kip", 3)
+```
+
+Output:
+
+```
+Nova finished with 2 stars
+Kip finished with 3 stars
+Kip unlocked a secret level!
+```
+
+When the condition is false, Python simply skips the block and carries on.$cq$, $cq$Update `report` at the `# Step 4` comment: after printing the report line, if the average is **90 or more**, also print:
+
+```
+<name> made the honor roll!
+```
+
+Then add a third call at the bottom: `report("Ava", 72, 65, 70)`. The full output should be:
+
+```
+Mia: average 86.3, grade B
+Leo: average 94.7, grade A
+Leo made the honor roll!
+Ava: average 69.0, grade D
+```$cq$, $cq$Inside `report`, after the first `print`: `if avg >= 90:` then `print(f"{name} made the honor roll!")`.$cq$, $cq$# Grade Report - Step 1: turn a score into a letter
+def letter_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
+
+
+# Step 2: write average(a, b, c) here
+def average(a, b, c):
+    return round((a + b + c) / 3, 1)
+
+
+# Step 3: write report(name, a, b, c) here
+def report(name, a, b, c):
+    avg = average(a, b, c)
+    grade = letter_grade(avg)
+    print(f"{name}: average {avg}, grade {grade}")
+    # Step 4: print an honor roll message for averages of 90 or more
+
+
+report("Mia", 88, 92, 79)
+report("Leo", 95, 91, 98)$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Checks for an average of 90 or more","value":"/avg\\s*>=\\s*90|90\\s*<=/"},{"type":"includes","name":"Leo makes the honor roll","value":"Leo made the honor roll!"},{"type":"code","name":"Calls report for Ava","value":"/report\\s*\\(\\s*[\"']Ava[\"']\\s*,\\s*72\\s*,\\s*65\\s*,\\s*70\\s*\\)/"},{"type":"output","name":"Prints the full grade report","value":"Mia: average 86.3, grade B\\nLeo: average 94.7, grade A\\nLeo made the honor roll!\\nAva: average 69.0, grade D"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-grades$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$py-lists-basics$cq$, $cq$Lists Basics$cq$, $cq$## Creating lists
+```python
+gear = ["helmet", "boots", "cape"]
+mixed = ["Zip", 3, True]
+empty = []
+print(gear)   # ['helmet', 'boots', 'cape']
+```
+
+## Indexing
+```python
+gear[0]    # 'helmet'  (first, counting from 0)
+gear[-1]   # 'cape'    (last)
+gear[3]    # IndexError: list index out of range
+```
+
+## Changing items
+```python
+gear[1] = "sandals"
+levels = [1, 2, 3]
+levels[0] += 10      # [11, 2, 3]
+```
+
+## Adding
+```python
+gear.append("ring")      # add to the end
+gear.insert(0, "map")    # add at index 0
+```
+
+## Removing
+```python
+gear.remove("cape")      # first matching value (ValueError if missing)
+last = gear.pop()        # remove + return last item
+first = gear.pop(0)      # remove + return item at index 0
+```
+
+## Length and membership
+```python
+len(gear)                # number of items
+"ring" in gear           # True / False
+"axe" not in gear
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-lists$cq$, $cq$theory_practice$cq$, $cq$Creating Lists$cq$, $cq$So far each variable has held **one** value. A **list** holds many values in order, all inside one variable. Write the items between square brackets `[]`, separated by commas:
+
+```python
+party = ["knight", "archer", "healer"]
+lucky_numbers = [7, 13, 21]
+profile = ["Bolt", 4, 12.5, True]   # types can be mixed
+loot = []                           # an empty list, ready to fill later
+
+print(party)
+print(loot)
+```
+
+Output:
+
+```
+['knight', 'archer', 'healer']
+[]
+```
+
+Notice that Python prints lists with square brackets and shows strings in single quotes. An empty list `[]` is handy when you want to collect things as your program runs.$cq$, $cq$Create three lists:
+
+- `inventory` containing the strings `"sword"`, `"shield"` and `"potion"` (in that order)
+- `pet` containing `"Rex"`, `7` and `True`
+- `empty_bag`, an empty list
+
+Then print all three, one per line. Expected output:
+
+```
+['sword', 'shield', 'potion']
+['Rex', 7, True]
+[]
+```$cq$, $cq$`inventory = ["sword", "shield", "potion"]` and `empty_bag = []`. Then `print(inventory)` and so on.$cq$, $cq$# Create your three lists, then print them
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"inventory has the three items","value":"inventory == [\"sword\", \"shield\", \"potion\"]"},{"type":"expr","name":"pet mixes a string, a number and a boolean","value":"pet == [\"Rex\", 7, True] and pet[2] is True"},{"type":"expr","name":"empty_bag is an empty list","value":"empty_bag == [] and isinstance(empty_bag, list)"},{"type":"output","name":"Prints all three lists","value":"['sword', 'shield', 'potion']\\n['Rex', 7, True]\\n[]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-list-index$cq$, $cq$theory_practice$cq$, $cq$Indexing Lists$cq$, $cq$Every item in a list has a position called its **index**. Python starts counting at **0**, so the first item is at index `0`, the second at `1`, and so on. Put the index in square brackets to grab an item:
+
+```python
+planets = ["Mercury", "Venus", "Earth", "Mars"]
+print(planets[0])   # Mercury
+print(planets[2])   # Earth
+```
+
+**Negative indexes** count from the end: `-1` is the last item, `-2` the one before it.
+
+| Item | Mercury | Venus | Earth | Mars |
+|---|---|---|---|---|
+| Index | 0 | 1 | 2 | 3 |
+| Negative | -4 | -3 | -2 | -1 |
+
+Asking for a position that doesn't exist, like `planets[4]`, stops your program with an `IndexError: list index out of range`. A list of 4 items only goes up to index 3!$cq$, $cq$Using the `playlist` list:
+
+1. Store the **first** song in `first_song`.
+2. Store the **third** song in `third_song`.
+3. Store the **last** song in `last_song` using a **negative index**.
+4. Print the three variables, one per line.
+
+Expected output:
+
+```
+Intro
+Victory
+Credits
+```$cq$, $cq$The third song is at index `2`. The last one is `playlist[-1]`.$cq$, $cq$playlist = ["Intro", "Battle Theme", "Victory", "Credits"]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"first_song is the first item","value":"first_song == \"Intro\""},{"type":"expr","name":"third_song is the third item","value":"third_song == \"Victory\""},{"type":"code","name":"Uses a negative index","value":"/playlist\\s*\\[\\s*-1\\s*\\]/"},{"type":"output","name":"Prints the three songs","value":"Intro\\nVictory\\nCredits"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-list-change$cq$, $cq$theory_practice$cq$, $cq$Changing Items$cq$, $cq$Lists are **changeable** (programmers say *mutable*). To replace an item, assign a new value to its index:
+
+```python
+toppings = ["cheese", "olives", "ham"]
+toppings[1] = "mushrooms"
+print(toppings)   # ['cheese', 'mushrooms', 'ham']
+```
+
+Since `toppings[0]` behaves just like a variable, the shortcut operators work too:
+
+```python
+stamina = [30, 45, 60]
+stamina[0] += 20      # 30 becomes 50
+stamina[-1] -= 10     # 60 becomes 50
+print(stamina)        # [50, 45, 50]
+```
+
+The list keeps the same length and order; only the value at that spot changes.$cq$, $cq$1. In `pets`, replace `"hamster"` with `"parrot"`.
+2. In `scores`, set the **second** score to `60`.
+3. Add `10` to the **last** score using `+=` and a negative index.
+4. Print `pets`, then `scores`.
+
+Expected output:
+
+```
+['cat', 'dog', 'parrot']
+[40, 60, 80]
+```$cq$, $cq$`pets[2] = "parrot"`, `scores[1] = 60` and `scores[-1] += 10`.$cq$, $cq$pets = ["cat", "dog", "hamster"]
+scores = [40, 55, 70]
+
+# Your code here
+
+print(pets)
+print(scores)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"hamster was replaced by parrot","value":"pets == [\"cat\", \"dog\", \"parrot\"]"},{"type":"expr","name":"scores were updated","value":"scores == [40, 60, 80]"},{"type":"code","name":"Uses += with a negative index","value":"/scores\\s*\\[\\s*-1\\s*\\]\\s*\\+=\\s*10/"},{"type":"output","name":"Prints both lists","value":"['cat', 'dog', 'parrot']\\n[40, 60, 80]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$py-list-append-insert$cq$, $cq$theory_practice$cq$, $cq$Adding Items$cq$, $cq$Lists can grow! Two **methods** (functions that belong to the list, called with a dot) add items:
+
+- `.append(item)` adds the item to the **end**.
+- `.insert(index, item)` puts the item **at** that index and shifts the rest to the right.
+
+```python
+queue = ["Sam", "Ria"]
+queue.append("Theo")      # ['Sam', 'Ria', 'Theo']
+queue.insert(0, "Gus")    # ['Gus', 'Sam', 'Ria', 'Theo']
+```
+
+`append` is great inside a loop, building a list one item at a time from an empty start:
+
+```python
+evens = []
+for n in range(2, 9, 2):
+    evens.append(n)
+print(evens)   # [2, 4, 6, 8]
+```$cq$, $cq$1. Append `"Cross the bridge"` to `quest_log`.
+2. Insert `"Talk to the elder"` at the **start** of `quest_log`.
+3. Use a `for` loop with `range()` and `.append()` to fill `stars` with the numbers `1` to `5`.
+4. Print `quest_log`, then `stars`.
+
+Expected output:
+
+```
+['Talk to the elder', 'Find the map', 'Cross the bridge']
+[1, 2, 3, 4, 5]
+```$cq$, $cq$`quest_log.insert(0, "Talk to the elder")`. For the loop: `for n in range(1, 6): stars.append(n)`.$cq$, $cq$quest_log = ["Find the map"]
+stars = []
+
+# Your code here
+
+print(quest_log)
+print(stars)$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses .append()","value":"/\\.append\\s*\\(/"},{"type":"code","name":"Uses .insert()","value":"/\\.insert\\s*\\(\\s*0\\s*,/"},{"type":"expr","name":"quest_log is in the right order","value":"quest_log == [\"Talk to the elder\", \"Find the map\", \"Cross the bridge\"]"},{"type":"expr","name":"stars holds 1 to 5","value":"stars == [1, 2, 3, 4, 5]"},{"type":"output","name":"Prints both lists","value":"['Talk to the elder', 'Find the map', 'Cross the bridge']\\n[1, 2, 3, 4, 5]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$py-list-remove-pop$cq$, $cq$theory_practice$cq$, $cq$Removing Items$cq$, $cq$There are two main ways to take items out of a list:
+
+- `.remove(value)` deletes the **first** item equal to that value. If the value isn't in the list, you get a `ValueError`.
+- `.pop(index)` removes the item **at** an index and **gives it back** to you. With no index, `.pop()` removes the **last** item.
+
+```python
+deck = ["ace", "joker", "king", "queen", "joker"]
+deck.remove("joker")       # only the first joker goes
+top = deck.pop()           # removes and returns "joker"
+bottom = deck.pop(0)       # removes and returns "ace"
+print(deck)                # ['king', 'queen']
+print(top, bottom)         # joker ace
+```
+
+Use `remove` when you know **what** to delete, and `pop` when you know **where** it is, or when you want to keep the removed item.$cq$, $cq$Using the `cart` list:
+
+1. Remove `"candy"` by value.
+2. Pop the **last** item and store it in `last_item`.
+3. Pop the **first** item and store it in `first_item`.
+4. Print `cart`, then print `last_item` and `first_item` on one line.
+
+Expected output:
+
+```
+['bread', 'eggs']
+juice milk
+```$cq$, $cq$`cart.remove("candy")`, `last_item = cart.pop()`, `first_item = cart.pop(0)`, then `print(last_item, first_item)`.$cq$, $cq$cart = ["milk", "bread", "candy", "eggs", "juice"]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses .remove()","value":"/\\.remove\\s*\\(\\s*[\"']candy[\"']\\s*\\)/"},{"type":"code","name":"Uses .pop()","value":"/\\.pop\\s*\\(/"},{"type":"expr","name":"pop() results were saved","value":"last_item == \"juice\" and first_item == \"milk\""},{"type":"expr","name":"cart has two items left","value":"cart == [\"bread\", \"eggs\"]"},{"type":"output","name":"Prints the cart and the popped items","value":"['bread', 'eggs']\\njuice milk"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$py-list-len-in$cq$, $cq$theory_practice$cq$, $cq$Length and Membership$cq$, $cq$`len()` works on lists just like on strings: it tells you how many items there are. And the `in` / `not in` operators you used with text also check whether a value is **in a list**:
+
+```python
+crew = ["Juno", "Ozzy", "Bea"]
+print(len(crew))          # 3
+print("Ozzy" in crew)     # True
+print("Max" not in crew)  # True
+
+if "Bea" in crew:
+    print("Bea is on board!")
+```
+
+Membership checks compare whole items, so `"Oz" in crew` is `False`. These two tools are perfect inside functions that work with **any** list you pass in.$cq$, $cq$1. Store the number of guests in `count` using `len()`, then print `4 guests` using an f-string.
+2. Write a function `is_invited(guests, name)` that **returns** `True` if `name` is in the `guests` list and `False` otherwise.
+3. The starter's last two lines use your function. The full output should be:
+
+```
+4 guests
+Max is invited
+Leo is not on the list
+```$cq$, $cq$`count = len(guests)` and `print(f"{count} guests")`. The function can simply be `return name in guests`.$cq$, $cq$guests = ["Ivy", "Max", "Zoe", "Sam"]
+
+# Your code here
+
+
+def is_invited(guests, name):
+    pass
+
+
+if is_invited(guests, "Max"):
+    print("Max is invited")
+if not is_invited(guests, "Leo"):
+    print("Leo is not on the list")$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses len()","value":"/len\\s*\\(\\s*guests\\s*\\)/"},{"type":"expr","name":"count is 4","value":"count == 4"},{"type":"expr","name":"is_invited works with other lists","value":"is_invited([\"Ada\", \"Bo\"], \"Bo\") is True and is_invited([\"Ada\", \"Bo\"], \"Cy\") is False and is_invited([], \"Ada\") is False"},{"type":"output","name":"Prints the guest report","value":"4 guests\\nMax is invited\\nLeo is not on the list"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$recap-py-backpack$cq$, $cq$mastery$cq$, $cq$Recap: Backpack Manager$cq$, $cq$Quick recap of your list toolkit:
+
+- Create lists with `[]`; read items with `bag[0]` or `bag[-1]`.
+- Change an item with `bag[1] = "new"`.
+- Add with `.append(x)` or `.insert(i, x)`.
+- Remove with `.remove(x)` or `.pop(i)`; `pop` gives the item back.
+- `len(bag)` counts items and `x in bag` checks membership.
+
+Time to combine them into a small backpack manager!$cq$, $cq$Write a function `pack(bag, item)` that checks things in this order:
+
+1. If `item` is already in `bag`, return `"<item> is already packed"`.
+2. Otherwise, if the bag already holds **4 or more** items, return `"Backpack is full"`.
+3. Otherwise, append `item` to `bag` and return `"Packed <item>"`.
+
+Then, below the function (where the starter shows), pop the **first** item of `backpack` into `dropped`. The full output should be:
+
+```
+Packed rope
+map is already packed
+Packed snack
+Backpack is full
+Dropped map
+['water', 'rope', 'snack']
+```$cq$, $cq$Use `if item in bag:` first, then `if len(bag) >= 4:`. For the drop: `dropped = backpack.pop(0)`.$cq$, $cq$def pack(bag, item):
+    # Your code here
+    pass
+
+
+backpack = ["map", "water"]
+print(pack(backpack, "rope"))
+print(pack(backpack, "map"))
+print(pack(backpack, "snack"))
+print(pack(backpack, "tent"))
+
+dropped = None  # replace None: pop the first item
+print(f"Dropped {dropped}")
+print(backpack)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Packs a new item into the bag","value":"(lambda b: pack(b, \"lamp\") == \"Packed lamp\" and b == [\"key\", \"lamp\"])([\"key\"])"},{"type":"expr","name":"Refuses duplicates","value":"pack([\"coin\", \"gem\"], \"gem\") == \"gem is already packed\""},{"type":"expr","name":"Refuses when the bag is full","value":"(lambda b: pack(b, \"e\") == \"Backpack is full\" and len(b) == 4)([\"a\", \"b\", \"c\", \"d\"])"},{"type":"code","name":"Uses pop(0)","value":"/\\.pop\\s*\\(\\s*0\\s*\\)/"},{"type":"output","name":"Prints the full backpack log","value":"Packed rope\\nmap is already packed\\nPacked snack\\nBackpack is full\\nDropped map\\n['water', 'rope', 'snack']"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-lists-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$py-iterating$cq$, $cq$Iterating Over Sequences$cq$, $cq$## for over a list
+```python
+for fruit in ["kiwi", "plum"]:
+    print(fruit)
+```
+
+## Accumulator
+```python
+total = 0
+for cost in [4, 6, 2]:
+    total += cost        # 12
+```
+
+## enumerate()
+```python
+for n, fruit in enumerate(["kiwi", "plum"], start=1):
+    print(f"{n}. {fruit}")   # 1. kiwi / 2. plum
+```
+
+## range(len()) to change items
+```python
+hp = [20, 50, 10]
+for i in range(len(hp)):
+    hp[i] += 5           # [25, 55, 15]
+# for h in hp: h += 5   would NOT change the list
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-for-list$cq$, $cq$theory_practice$cq$, $cq$Looping Over a List$cq$, $cq$You already loop over `range()` and over the characters of a string. A `for` loop can walk through a **list** the same way, handing you one item per round:
+
+```python
+badges = ["Bronze", "Silver", "Gold"]
+for badge in badges:
+    print(f"Unlocked: {badge}")
+```
+
+Output:
+
+```
+Unlocked: Bronze
+Unlocked: Silver
+Unlocked: Gold
+```
+
+Pick a loop variable name that describes **one** item (`badge` for a list called `badges`). Combine the loop with an accumulator to total up a list of numbers:
+
+```python
+coins = [5, 12, 3]
+total = 0
+for amount in coins:
+    total += amount
+print(total)   # 20
+```$cq$, $cq$1. Loop over `snacks` and print `I love <snack>!` for each one.
+2. Loop over `prices` and add them up in `total` (start it at `0`).
+3. After the loops, print `Total: 7.25` using an f-string.
+
+Expected output:
+
+```
+I love chips!
+I love pretzels!
+I love grapes!
+Total: 7.25
+```$cq$, $cq$`for snack in snacks: print(f"I love {snack}!")`. Then `total = 0` and `for price in prices: total += price`.$cq$, $cq$snacks = ["chips", "pretzels", "grapes"]
+prices = [2.5, 1.75, 3.0]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Loops over snacks","value":"/for\\s+\\w+\\s+in\\s+snacks\\s*:/"},{"type":"code","name":"Loops over prices","value":"/for\\s+\\w+\\s+in\\s+prices\\s*:/"},{"type":"expr","name":"total is 7.25","value":"total == 7.25"},{"type":"output","name":"Prints every snack and the total","value":"I love chips!\\nI love pretzels!\\nI love grapes!\\nTotal: 7.25"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-iterating$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-enumerate$cq$, $cq$theory_practice$cq$, $cq$Counting with enumerate()$cq$, $cq$Sometimes you want each item **and** its position, for example to number a leaderboard. `enumerate()` gives you both at once. Write **two** loop variables separated by a comma: first the position, then the item.
+
+```python
+moves = ["jump", "dash", "slide"]
+for i, move in enumerate(moves):
+    print(i, move)
+```
+
+Output:
+
+```
+0 jump
+1 dash
+2 slide
+```
+
+Counting starts at `0`, like indexes. For human-friendly numbering, pass `start=1`:
+
+```python
+for number, move in enumerate(moves, start=1):
+    print(f"Move {number}: {move}")
+```
+
+This prints `Move 1: jump`, `Move 2: dash` and `Move 3: slide`. No manual counter variable needed!$cq$, $cq$Use a `for` loop with `enumerate(racers, start=1)` to print the race results as `<place>. <name>`.
+
+Expected output:
+
+```
+1. Luna
+2. Kai
+3. Remy
+4. Juno
+```$cq$, $cq$`for place, name in enumerate(racers, start=1):` then `print(f"{place}. {name}")`.$cq$, $cq$racers = ["Luna", "Kai", "Remy", "Juno"]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses enumerate()","value":"/enumerate\\s*\\(/"},{"type":"code","name":"Starts counting at 1","value":"/start\\s*=\\s*1/"},{"type":"output","name":"Prints the numbered results","value":"1. Luna\\n2. Kai\\n3. Remy\\n4. Juno"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-iterating$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-range-len$cq$, $cq$theory_practice$cq$, $cq$Looping with range(len())$cq$, $cq$Here's a sneaky trap. This loop does **not** change the list:
+
+```python
+hp = [20, 50, 10]
+for h in hp:
+    h += 5        # only changes the loop variable h
+print(hp)         # still [20, 50, 10]
+```
+
+To change items you need their **index**, so you can write `hp[i] = ...`. Combine `range()` with `len()` to loop over every index:
+
+```python
+hp = [20, 50, 10]
+for i in range(len(hp)):
+    hp[i] += 5
+print(hp)   # [25, 55, 15]
+```
+
+`len(hp)` is `3`, so `range(3)` gives the indexes `0`, `1` and `2`. Use this pattern whenever you need to **update** items in place.$cq$, $cq$Write a function `boost(values)` that adds `50` to every value **below 100** in the list, changing the list in place (no `return` needed).
+
+The starter calls `boost(xp)` and prints the list. Expected output:
+
+```
+[120, 95, 300, 130]
+```$cq$, $cq$`for i in range(len(values)):` then `if values[i] < 100: values[i] += 50`.$cq$, $cq$def boost(values):
+    # Your code here
+    pass
+
+
+xp = [120, 45, 300, 80]
+boost(xp)
+print(xp)$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses range(len(...))","value":"/range\\s*\\(\\s*len\\s*\\(/"},{"type":"expr","name":"boost() changes another list in place","value":"(lambda v: (boost(v), v)[1] == [100, 100, 60])([100, 50, 10])"},{"type":"expr","name":"boost() leaves big values alone","value":"(lambda v: (boost(v), v)[1] == [500, 149])([500, 99])"},{"type":"output","name":"Prints the boosted list","value":"[120, 95, 300, 130]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-iterating$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-py-scores$cq$, $cq$mastery$cq$, $cq$Recap: High Score Filter$cq$, $cq$You now have three ways to loop over a list:
+
+- `for item in items:` when you just need each value.
+- `for n, item in enumerate(items, start=1):` when you also want a friendly position number.
+- `for i in range(len(items)):` when you need the index to change items.
+
+Mix them with accumulators and functions, and you can analyse any list of data!$cq$, $cq$Write two functions:
+
+- `count_above(scores, limit)` returns **how many** scores are strictly greater than `limit`.
+- `total_above(scores, limit)` returns the **sum** of the scores strictly greater than `limit` (use an accumulator, not `sum()`).
+
+Then, at the comment, use `enumerate(scores, start=1)` to print `Round <n>: <score>` for each score above `limit`. The starter's last line prints the summary. Full expected output:
+
+```
+Round 2: 95
+Round 3: 88
+Round 5: 99
+3 scores above 85, total 282
+```$cq$, $cq$In each function start a variable at `0`, loop with `for score in scores:` and check `if score > limit:`. Add `1` to count, or add `score` to the total.$cq$, $cq$def count_above(scores, limit):
+    pass
+
+
+def total_above(scores, limit):
+    pass
+
+
+scores = [72, 95, 88, 40, 99]
+limit = 85
+
+# Print each round above the limit here
+
+print(f"{count_above(scores, limit)} scores above {limit}, total {total_above(scores, limit)}")$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"count_above() works on new lists","value":"count_above([10, 20, 30], 15) == 2 and count_above([], 5) == 0 and count_above([50, 50], 50) == 0"},{"type":"expr","name":"total_above() works on new lists","value":"total_above([10, 20, 30], 15) == 50 and total_above([5, 6], 10) == 0 and total_above([7, 8, 9], 7) == 17"},{"type":"code","name":"Uses enumerate()","value":"/enumerate\\s*\\(/"},{"type":"nocode","name":"Doesn't use sum()","value":"/\\bsum\\s*\\(/"},{"type":"output","name":"Prints the rounds and the summary","value":"Round 2: 95\\nRound 3: 88\\nRound 5: 99\\n3 scores above 85, total 282"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-iterating$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$py-lists-advanced$cq$, $cq$Lists Advanced$cq$, $cq$## Slicing
+```python
+gems = ["ruby", "opal", "jade", "onyx", "topaz"]
+gems[1:3]   # ['opal', 'jade']  (stop is not included)
+gems[:2]    # ['ruby', 'opal']
+gems[2:]    # ['jade', 'onyx', 'topaz']
+gems[-2:]   # ['onyx', 'topaz'] (last 2)
+gems[::2]   # ['ruby', 'jade', 'topaz'] (every 2nd)
+gems[::-1]  # reversed copy
+copy = gems[:]  # a real, separate copy
+```
+
+## sort() vs sorted()
+| Tool | Changes original? | Returns |
+|---|---|---|
+| `nums.sort()` | yes | `None` |
+| `sorted(nums)` | no | new sorted list |
+
+```python
+nums = [7, 2, 9]
+top = sorted(nums, reverse=True)  # [9, 7, 2], nums unchanged
+nums.sort()                       # nums is now [2, 7, 9]
+nums = nums.sort()                # ❌ nums becomes None
+```
+
+## min / max / sum
+```python
+cups = [2, 4, 3]
+min(cups)               # 2
+max(cups)               # 4
+sum(cups)               # 9
+sum(cups) / len(cups)   # 3.0 (average)
+```
+
+## Top N pattern
+```python
+best_three = sorted(scores, reverse=True)[:3]
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$py-slicing$cq$, $cq$theory_practice$cq$, $cq$Slicing Lists$cq$, $cq$A **slice** grabs a chunk of a list using `list[start:stop:step]`. You get a brand-new list with the items from `start` up to, but **not including**, `stop`.
+
+```python
+levels = ["Forest", "Cave", "Desert", "Castle", "Volcano"]
+print(levels[1:3])   # ['Cave', 'Desert']
+print(levels[:2])    # ['Forest', 'Cave']   (start defaults to 0)
+print(levels[3:])    # ['Castle', 'Volcano'] (stop defaults to the end)
+print(levels[-2:])   # ['Castle', 'Volcano'] (negative counts from the end)
+print(levels[::2])   # ['Forest', 'Desert', 'Volcano'] (every 2nd item)
+print(levels[::-1])  # the whole list backwards
+```
+
+| Slice | Meaning |
+|---|---|
+| `[a:b]` | items `a` to `b - 1` |
+| `[-n:]` | the last `n` items |
+| `[::-1]` | reversed copy |
+| `[:]` | a full copy |
+
+`backup = levels[:]` makes a real copy: changing `backup` later won't touch `levels`. Writing `backup = levels` would only give the same list a second name.$cq$, $cq$Using the `playlist` list, create:
+
+- `first_three`: the first 3 songs
+- `last_two`: the last 2 songs (use a negative index)
+- `every_other`: every second song, starting with the first
+- `backwards`: the whole playlist reversed
+- `backup`: a copy of the playlist made with `[:]`
+
+Then print `first_three`, `last_two`, `every_other` and `backwards`, one per line. Expected output:
+
+```
+['Intro', 'Battle', 'Boss']
+['Credits', 'Bonus']
+['Intro', 'Boss', 'Credits']
+['Bonus', 'Credits', 'Victory', 'Boss', 'Battle', 'Intro']
+```$cq$, $cq$`playlist[:3]`, `playlist[-2:]`, `playlist[::2]`, `playlist[::-1]` and `playlist[:]`.$cq$, $cq$playlist = ["Intro", "Battle", "Boss", "Victory", "Credits", "Bonus"]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the four slices","value":"['Intro', 'Battle', 'Boss']\\n['Credits', 'Bonus']\\n['Intro', 'Boss', 'Credits']\\n['Bonus', 'Credits', 'Victory', 'Boss', 'Battle', 'Intro']"},{"type":"code","name":"Uses a negative index in a slice","value":"/\\[\\s*-\\s*\\d+\\s*:\\s*\\]/"},{"type":"code","name":"Uses a step of -1","value":"/::\\s*-\\s*1\\s*\\]/"},{"type":"expr","name":"backup is an equal but separate copy","value":"backup == playlist and backup is not playlist"},{"type":"expr","name":"playlist itself is unchanged","value":"playlist == [\"Intro\", \"Battle\", \"Boss\", \"Victory\", \"Credits\", \"Bonus\"]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-advanced$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$py-sort-sorted$cq$, $cq$theory_practice$cq$, $cq$sort() vs sorted()$cq$, $cq$Python gives you two ways to put a list in order, and the difference matters:
+
+| Tool | Changes the original? | Gives back |
+|---|---|---|
+| `my_list.sort()` | yes, sorts in place | `None` |
+| `sorted(my_list)` | no | a **new** sorted list |
+
+```python
+pets = ["Mochi", "Biscuit", "Zed", "Luna"]
+in_order = sorted(pets)
+print(in_order)  # ['Biscuit', 'Luna', 'Mochi', 'Zed']
+print(pets)      # ['Mochi', 'Biscuit', 'Zed', 'Luna'] (untouched)
+
+pets.sort(reverse=True)
+print(pets)      # ['Zed', 'Mochi', 'Luna', 'Biscuit']
+```
+
+Numbers sort smallest to largest, strings alphabetically. Add `reverse=True` to either one to flip the order.
+
+Watch out for this classic trap: `pets = pets.sort()` leaves `pets` as `None`, because `sort()` returns nothing. Call it on its own line instead.$cq$, $cq$1. Create `ranked`, a **new** list with `scores` from highest to lowest, using `sorted()` with `reverse=True`.
+2. Print `scores` (still in its original order), then print `ranked`.
+3. Sort `scores` itself from lowest to highest with `.sort()` and print it again.
+
+Expected output:
+
+```
+[42, 17, 88, 63, 25]
+[88, 63, 42, 25, 17]
+[17, 25, 42, 63, 88]
+```$cq$, $cq$`ranked = sorted(scores, reverse=True)`, and later `scores.sort()` on its own line.$cq$, $cq$scores = [42, 17, 88, 63, 25]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints original, ranked and sorted lists","value":"[42, 17, 88, 63, 25]\\n[88, 63, 42, 25, 17]\\n[17, 25, 42, 63, 88]"},{"type":"code","name":"Uses sorted()","value":"/\\bsorted\\s*\\(/"},{"type":"code","name":"Uses reverse=True","value":"/reverse\\s*=\\s*True/"},{"type":"code","name":"Uses .sort()","value":"/\\.sort\\s*\\(/"},{"type":"expr","name":"ranked is highest to lowest","value":"ranked == [88, 63, 42, 25, 17]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-advanced$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$py-min-max-sum$cq$, $cq$theory_practice$cq$, $cq$min(), max() and sum()$cq$, $cq$Three built-in helpers crunch a list of numbers in one call:
+
+```python
+steps = [4200, 8100, 6500, 3900]
+print(min(steps))  # 3900  (smallest)
+print(max(steps))  # 8100  (largest)
+print(sum(steps))  # 22700 (everything added up)
+```
+
+There is no `average()` built in, but you already have the pieces: the total divided by how many items there are.
+
+```python
+average = sum(steps) / len(steps)
+print(average)  # 5675.0
+```
+
+`/` always gives a float, so the average may have lots of decimals. Tidy it with `round(average, 1)` or an f-string like `f"{average:.1f}"`.
+
+`min()` and `max()` also work on strings (alphabetical order), but `sum()` only works on numbers.$cq$, $cq$`coffee_cups` holds how many cups you drank each day this week. Create:
+
+- `lowest` with `min()`
+- `highest` with `max()`
+- `total` with `sum()`
+- `average`: `total` divided by the number of days (do not round the variable itself)
+
+Then print exactly (show the average rounded to 1 decimal):
+
+```
+Lowest: 1
+Highest: 5
+Total: 20
+Average: 2.9
+```$cq$, $cq$`average = total / len(coffee_cups)` and `print(f"Average: {average:.1f}")`.$cq$, $cq$coffee_cups = [2, 3, 1, 4, 2, 5, 3]
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the four stats","value":"Lowest: 1\\nHighest: 5\\nTotal: 20\\nAverage: 2.9"},{"type":"code","name":"Uses min(), max() and sum()","value":"/\\bmin\\s*\\([\\s\\S]*\\bmax\\s*\\([\\s\\S]*\\bsum\\s*\\(/"},{"type":"expr","name":"lowest, highest and total are right","value":"lowest == 1 and highest == 5 and total == 20"},{"type":"expr","name":"average is total / len (unrounded)","value":"abs(average - 20 / 7) < 1e-9"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$py-lists-advanced$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-py-leaderboard$cq$, $cq$mastery$cq$, $cq$Recap: Leaderboard$cq$, $cq$Time to combine the chapter! `sorted(..., reverse=True)` gives a new list from highest to lowest without touching the original, and a slice like `[:3]` keeps just the first three items. Chain them and you have a podium:
+
+```python
+best = sorted([5, 9, 2, 7], reverse=True)[:2]  # [9, 7]
+```
+
+Then loop with `enumerate()` (or `range(len(...))`) to print a rank next to each value.$cq$, $cq$1. Write a function `top_scores(scores, n)` that returns a **new** list with the `n` highest scores, from highest to lowest. It must not change the list passed in.
+2. Store `top_scores(scores, 3)` in `podium`.
+3. Loop over `podium` and print each entry as `#rank: score`, starting at rank 1.
+
+Expected output:
+
+```
+#1: 1500
+#2: 1200
+#3: 990
+```$cq$, $cq$`return sorted(scores, reverse=True)[:n]`. In the loop, the rank is the index + 1.$cq$, $cq$scores = [340, 1200, 875, 990, 410, 1500]
+
+
+def top_scores(scores, n):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the ranked podium","value":"#1: 1500\\n#2: 1200\\n#3: 990"},{"type":"expr","name":"top_scores works for other lists","value":"top_scores([3, 8, 1, 9], 2) == [9, 8] and top_scores([7], 3) == [7]"},{"type":"expr","name":"The original list is not changed","value":"scores == [340, 1200, 875, 990, 410, 1500]"},{"type":"code","name":"Uses sorted()","value":"/\\bsorted\\s*\\(/"},{"type":"code","name":"Uses a slice","value":"/\\[\\s*:\\s*\\w+\\s*\\]/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$py-lists-advanced$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$py-project-habits$cq$, $cq$Project: Habit Tracker$cq$, $cq$## Store data in lists
+```python
+habits = ["Drink water", "Stretch"]
+done_today = []          # names finished today
+week = [3, 2, 4, 1]      # one count per day
+```
+
+## Add without duplicates
+```python
+def add_habit(name):
+    if name in habits:
+        return False     # early return
+    habits.append(name)
+    return True
+```
+
+## Guard checks
+```python
+def check_off(name):
+    if name not in habits:
+        return False
+    if name not in done_today:
+        done_today.append(name)
+    return True
+```
+
+## Find the position of the best value
+```python
+best = max(week)
+for i in range(len(week)):
+    if week[i] == best:
+        print(f"Day {i + 1}")  # +1 for a human day number
+        break
+```
+
+## Numbered report
+```python
+for number, habit in enumerate(habits, start=1):
+    if habit in done_today:
+        mark = "✓"
+    else:
+        mark = "✗"
+    print(f"{number}. {mark} {habit}")
+print(f"Done: {len(done_today)} of {len(habits)}")
+```$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$habits-setup$cq$, $cq$theory_practice$cq$, $cq$Step 1: Your Habit List$cq$, $cq$Welcome to your next project: a **Habit Tracker**! Over five steps you'll build a little app that stores daily habits, checks them off, tracks a weekly streak and prints a tidy report, all with plain lists and functions.
+
+Every tracker starts with something to track. A list of strings is perfect:
+
+```python
+chores = ["Feed the cat", "Water plants"]
+
+def count_chores():
+    return len(chores)
+
+print(count_chores())  # 2
+```
+
+The function reads the global list, so if the list grows later, the function automatically reports the new size. Wrapping even tiny jobs in functions keeps the rest of the project easy to read.$cq$, $cq$1. Create a list `habits` with exactly these three habits, in order: `"Drink water"`, `"Read 10 pages"`, `"Stretch"`.
+2. Write a function `count_habits()` that **returns** how many habits are in the list (use `len()`).
+3. Print the message using the function:
+
+```
+Tracking 3 habits
+```$cq$, $cq$`return len(habits)` inside the function, then `print(f"Tracking {count_habits()} habits")`.$cq$, $cq$# Habit Tracker
+# Step 1: create the habits list and count_habits()$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Tracking 3 habits","value":"Tracking 3 habits"},{"type":"expr","name":"habits holds the three habits","value":"habits == [\"Drink water\", \"Read 10 pages\", \"Stretch\"]"},{"type":"expr","name":"count_habits() returns 3","value":"count_habits() == 3"},{"type":"expr","name":"count_habits() follows the list as it grows","value":"habits.append(\"Test habit\") or count_habits() == 4"},{"type":"code","name":"Uses len()","value":"/\\blen\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$habits-add$cq$, $cq$theory_practice$cq$, $cq$Step 2: Adding Habits$cq$, $cq$A good tracker lets you add new habits, but adding the same habit twice would only make a mess. The `in` operator lets a function check first and report what happened by returning a boolean:
+
+```python
+snacks = ["Apple"]
+
+def add_snack(name):
+    if name in snacks:
+        return False      # already there, do nothing
+    snacks.append(name)
+    return True           # added!
+
+print(add_snack("Pretzels"))  # True
+print(add_snack("Apple"))     # False
+```
+
+The **early return** stops the function as soon as we know the answer, so the `append` only runs for brand-new items. Returning `True`/`False` lets the caller decide what message to show.$cq$, $cq$Below the `# Step 2` comment:
+
+1. Write a function `add_habit(name)` that adds `name` to `habits` and returns `True`, **unless** it's already in the list, in which case it adds nothing and returns `False`.
+2. Print the result of `add_habit("Walk the dog")`, then the result of `add_habit("Stretch")`.
+3. Print `Tracking {count} habits` again using `count_habits()`.
+
+Full expected output:
+
+```
+Tracking 3 habits
+True
+False
+Tracking 4 habits
+```$cq$, $cq$Start with `if name in habits: return False`, then `habits.append(name)` and `return True`.$cq$, $cq$# Habit Tracker
+habits = ["Drink water", "Read 10 pages", "Stretch"]
+
+
+def count_habits():
+    return len(habits)
+
+
+print(f"Tracking {count_habits()} habits")
+
+# Step 2: write add_habit(name) and try it out$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full step 2 output","value":"Tracking 3 habits\\nTrue\\nFalse\\nTracking 4 habits"},{"type":"expr","name":"Walk the dog was added once","value":"habits == [\"Drink water\", \"Read 10 pages\", \"Stretch\", \"Walk the dog\"]"},{"type":"expr","name":"add_habit() adds a new habit and returns True","value":"add_habit(\"Yoga\") == True and \"Yoga\" in habits"},{"type":"expr","name":"add_habit() refuses duplicates and returns False","value":"add_habit(\"Meditate\") == True and add_habit(\"Meditate\") == False and habits.count(\"Meditate\") == 1"},{"type":"code","name":"Checks with in","value":"/\\bin\\s+habits\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$habits-check$cq$, $cq$theory_practice$cq$, $cq$Step 3: Checking Off Habits$cq$, $cq$Now for the satisfying part: ticking habits off! We'll keep a second list, `done_today`, that holds the names of habits finished today. It starts empty and grows as you check things off.
+
+```python
+quests = ["Find the key", "Open the gate"]
+finished = []
+
+def complete(name):
+    if name not in quests:
+        return False          # unknown quest
+    if name not in finished:
+        finished.append(name) # don't record it twice
+    return True
+
+complete("Find the key")
+print(complete("Slay a dragon"))  # False
+print(finished)                   # ['Find the key']
+```
+
+Two guard checks keep the data clean: one rejects names that aren't real habits, the other stops the same habit being counted twice.$cq$, $cq$Below the `# Step 3` comment:
+
+1. Create an empty list `done_today`.
+2. Write `check_off(name)`: if `name` is not in `habits`, return `False`. Otherwise add it to `done_today` (only if it isn't there yet) and return `True`.
+3. Check off `"Drink water"` and `"Stretch"` (no need to print those results).
+4. Print the result of `check_off("Juggle")`, then print `Done today: ` followed by the list.
+
+Full expected output:
+
+```
+Tracking 3 habits
+True
+False
+Tracking 4 habits
+False
+Done today: ['Drink water', 'Stretch']
+```$cq$, $cq$Use `if name not in habits: return False`, then `if name not in done_today: done_today.append(name)`, then `return True`.$cq$, $cq$# Habit Tracker
+habits = ["Drink water", "Read 10 pages", "Stretch"]
+
+
+def count_habits():
+    return len(habits)
+
+
+print(f"Tracking {count_habits()} habits")
+
+
+def add_habit(name):
+    if name in habits:
+        return False
+    habits.append(name)
+    return True
+
+
+print(add_habit("Walk the dog"))
+print(add_habit("Stretch"))
+print(f"Tracking {count_habits()} habits")
+
+# Step 3: create done_today and write check_off(name)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full step 3 output","value":"Tracking 3 habits\\nTrue\\nFalse\\nTracking 4 habits\\nFalse\\nDone today: ['Drink water', 'Stretch']"},{"type":"expr","name":"check_off() marks a real habit as done","value":"check_off(\"Read 10 pages\") == True and \"Read 10 pages\" in done_today"},{"type":"expr","name":"check_off() returns False for unknown habits","value":"check_off(\"Fly to the moon\") == False and \"Fly to the moon\" not in done_today"},{"type":"expr","name":"Checking off twice doesn't duplicate","value":"check_off(\"Walk the dog\") and check_off(\"Walk the dog\") and done_today.count(\"Walk the dog\") == 1"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$habits-streak$cq$, $cq$theory_practice$cq$, $cq$Step 4: Weekly Streak$cq$, $cq$One day is nice, but streaks are what keep you going. Let's store how many habits you completed on each day of the week in a list of numbers, one per day:
+
+```python
+laps = [5, 8, 6, 8]  # laps swum on days 1 to 4
+
+print(sum(laps))     # 27 laps in total
+fastest = max(laps)  # 8
+for i in range(len(laps)):
+    if laps[i] == fastest:
+        print(f"First best day: Day {i + 1}")  # Day 2
+        break
+```
+
+`sum()` and `max()` do the heavy lifting. To find *which* day was best, loop over the indexes with `range(len(...))` and stop at the first match. Indexes start at 0, so add 1 to get a friendly day number. Inside a function you can `return` instead of `break`.$cq$, $cq$Below the `# Step 4` comment:
+
+1. Create `week = [3, 2, 4, 1, 3, 4, 2]` (habits done on days 1 to 7).
+2. Write `total_checks(counts)` that returns the sum of the list it receives.
+3. Write `best_day(counts)` that returns the **day number** (index + 1) of the highest count. If there's a tie, return the earliest day.
+4. Print `Week total: ...` and `Best day: Day ...` for `week`.
+
+Full expected output:
+
+```
+Tracking 3 habits
+True
+False
+Tracking 4 habits
+False
+Done today: ['Drink water', 'Stretch']
+Week total: 19
+Best day: Day 3
+```$cq$, $cq$`best = max(counts)`, then loop `for i in range(len(counts)):` and `return i + 1` when `counts[i] == best`.$cq$, $cq$# Habit Tracker
+habits = ["Drink water", "Read 10 pages", "Stretch"]
+
+
+def count_habits():
+    return len(habits)
+
+
+print(f"Tracking {count_habits()} habits")
+
+
+def add_habit(name):
+    if name in habits:
+        return False
+    habits.append(name)
+    return True
+
+
+print(add_habit("Walk the dog"))
+print(add_habit("Stretch"))
+print(f"Tracking {count_habits()} habits")
+
+done_today = []
+
+
+def check_off(name):
+    if name not in habits:
+        return False
+    if name not in done_today:
+        done_today.append(name)
+    return True
+
+
+check_off("Drink water")
+check_off("Stretch")
+print(check_off("Juggle"))
+print(f"Done today: {done_today}")
+
+# Step 4: create week, total_checks(counts) and best_day(counts)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full step 4 output","value":"Tracking 3 habits\\nTrue\\nFalse\\nTracking 4 habits\\nFalse\\nDone today: ['Drink water', 'Stretch']\\nWeek total: 19\\nBest day: Day 3"},{"type":"expr","name":"total_checks() adds up any list","value":"total_checks([1, 2, 3]) == 6 and total_checks([0, 0]) == 0"},{"type":"expr","name":"best_day() returns the day number","value":"best_day([1, 5, 2]) == 2 and best_day([2, 1, 9]) == 3"},{"type":"expr","name":"best_day() picks the earliest day on a tie","value":"best_day([4, 4, 1]) == 1 and best_day([0, 7, 3, 7]) == 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$habits-report$cq$, $cq$theory_practice$cq$, $cq$Step 5: The Daily Report$cq$, $cq$Last step: a report that's easy to read at a glance. Numbered lists usually start at 1, and `enumerate()` can do that for you with `start=1`:
+
+```python
+tasks = ["Pack bag", "Charge phone"]
+packed = ["Charge phone"]
+
+for number, task in enumerate(tasks, start=1):
+    if task in packed:
+        mark = "✓"
+    else:
+        mark = "✗"
+    print(f"{number}. {mark} {task}")
+# 1. ✗ Pack bag
+# 2. ✓ Charge phone
+```
+
+Without `start=1` the numbers would begin at 0. Picking the mark with `if`/`else` and an `in` check reuses everything you've built: one list for all habits, one for the finished ones. Finish with a summary line using `len()`.$cq$, $cq$Below the `# Step 5` comment, write `print_report()` that:
+
+1. Loops over `habits` with `enumerate(habits, start=1)` and prints each one as `number. mark habit`, where the mark is `✓` if the habit is in `done_today` and `✗` otherwise.
+2. Then prints `Done: X of Y` (X = habits done today, Y = total habits).
+
+Call `print_report()` once at the end. Full expected output:
+
+```
+Tracking 3 habits
+True
+False
+Tracking 4 habits
+False
+Done today: ['Drink water', 'Stretch']
+Week total: 19
+Best day: Day 3
+1. ✓ Drink water
+2. ✗ Read 10 pages
+3. ✓ Stretch
+4. ✗ Walk the dog
+Done: 2 of 4
+```$cq$, $cq$`for number, habit in enumerate(habits, start=1):` and finally `print(f"Done: {len(done_today)} of {count_habits()}")`.$cq$, $cq$# Habit Tracker
+habits = ["Drink water", "Read 10 pages", "Stretch"]
+
+
+def count_habits():
+    return len(habits)
+
+
+print(f"Tracking {count_habits()} habits")
+
+
+def add_habit(name):
+    if name in habits:
+        return False
+    habits.append(name)
+    return True
+
+
+print(add_habit("Walk the dog"))
+print(add_habit("Stretch"))
+print(f"Tracking {count_habits()} habits")
+
+done_today = []
+
+
+def check_off(name):
+    if name not in habits:
+        return False
+    if name not in done_today:
+        done_today.append(name)
+    return True
+
+
+check_off("Drink water")
+check_off("Stretch")
+print(check_off("Juggle"))
+print(f"Done today: {done_today}")
+
+week = [3, 2, 4, 1, 3, 4, 2]
+
+
+def total_checks(counts):
+    return sum(counts)
+
+
+def best_day(counts):
+    best = max(counts)
+    for i in range(len(counts)):
+        if counts[i] == best:
+            return i + 1
+
+
+print(f"Week total: {total_checks(week)}")
+print(f"Best day: Day {best_day(week)}")
+
+# Step 5: write print_report() and call it$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full report","value":"Tracking 3 habits\\nTrue\\nFalse\\nTracking 4 habits\\nFalse\\nDone today: ['Drink water', 'Stretch']\\nWeek total: 19\\nBest day: Day 3\\n1. ✓ Drink water\\n2. ✗ Read 10 pages\\n3. ✓ Stretch\\n4. ✗ Walk the dog\\nDone: 2 of 4"},{"type":"includes","name":"Shows the summary line","value":"Done: 2 of 4"},{"type":"code","name":"Defines print_report()","value":"/def\\s+print_report\\s*\\(\\s*\\)/"},{"type":"code","name":"Uses enumerate with start=1","value":"/enumerate\\s*\\([^)]*start\\s*=\\s*1/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$py-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$py-final$cq$, $cq$Final Challenges$cq$, $cq$## Build a multi-line string
+```python
+result = ""
+for row in range(1, n + 1):
+    line = ""
+    for col in range(1, row + 1):
+        if col > 1:
+            line += " "      # space between, not after
+        line += str(col)
+    result += line
+    if row < n:
+        result += "\n"       # no trailing newline
+```
+
+## Min and max by hand
+```python
+low = numbers[0]             # start with the first item, not 0
+high = numbers[0]
+for n in numbers:
+    if n < low:
+        low = n
+    if n > high:
+        high = n
+```
+
+## Money formatting
+```python
+total = sum([45.5, 12.0])
+print(f"${total:.2f}")       # $57.50
+```
+
+## Return messages, print later
+```python
+def status(total, limit):
+    if total > limit:
+        return f"Over by ${total - limit:.2f}"
+    elif total < limit:
+        return f"Under by ${limit - total:.2f}"
+    return "Exactly on target!"
+```
+
+## Final checklist
+| Check | Why |
+|---|---|
+| `return` vs `print` | tests call your function |
+| Edge cases (0, 1 item, negatives) | hard-coded answers break |
+| Exact spacing | output tests compare text |$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-py-staircase$cq$, $cq$mastery$cq$, $cq$Final: Number Staircase$cq$, $cq$Welcome to the final challenges! These problems mix everything from your quest: loops, functions, strings, lists and careful output. Take them one step at a time.
+
+This one is a classic pattern puzzle. An outer loop walks through the rows, and an inner loop builds each row piece by piece. The tricky part is getting the spacing and newlines exactly right, so no extra space at the end of a row and no extra newline at the very end.$cq$, $cq$Write a function `staircase(n)` that **returns** (not prints) a string with `n` rows. Row 1 is `1`, row 2 is `1 2`, row 3 is `1 2 3`, and so on. Numbers in a row are separated by a single space, rows are joined with `"\n"`, and there is no trailing space or trailing newline. `staircase(0)` returns an empty string.
+
+Build it with **nested loops**, then print `staircase(4)`. Expected output:
+
+```
+1
+1 2
+1 2 3
+1 2 3 4
+```$cq$, $cq$For each row, start with `line = ""`, add a space before every number except the first, then add `line` to the result. Add `"\n"` only when `row < n`.$cq$, $cq$def staircase(n):
+    pass
+
+
+print(staircase(4))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the 4-row staircase","value":"1\\n1 2\\n1 2 3\\n1 2 3 4"},{"type":"expr","name":"Small staircases are exact","value":"staircase(1) == \"1\" and staircase(2) == \"1\\n1 2\" and staircase(0) == \"\""},{"type":"expr","name":"No trailing spaces or newline","value":"staircase(3) == \"1\\n1 2\\n1 2 3\""},{"type":"expr","name":"Works for bigger n","value":"staircase(10).split(\"\\n\")[-1] == \"1 2 3 4 5 6 7 8 9 10\" and staircase(10).count(\"\\n\") == 9"},{"type":"code","name":"Uses nested loops","value":"/for[^\\n]*:[\\s\\S]*\\n\\s+for\\b/"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$py-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-py-stats$cq$, $cq$mastery$cq$, $cq$Final: Stats Without Shortcuts$cq$, $cq$`min()` and `max()` are handy, but could you rebuild them yourself? Real programmers often need to scan a list by hand, for example to track several things in a single pass.
+
+The trick: start by assuming the **first** item is both the smallest and the largest, then walk through the rest and update whenever you find something better. Starting at `0` instead would break for lists full of negative numbers!$cq$, $cq$Write a function `stats(numbers)` that returns a string in exactly this format:
+
+```
+Min: <smallest>, Max: <largest>, Avg: <average with 1 decimal>
+```
+
+Rules:
+- Find the smallest and largest values with a loop. **Do not use `min()` or `max()`.**
+- You may use `sum()` and `len()` for the average.
+- Assume the list has at least one number.
+
+Then print `stats(lap_times)`. Expected output:
+
+```
+Min: 4, Max: 19, Avg: 11.4
+```$cq$, $cq$`low = numbers[0]` and `high = numbers[0]`, then `for n in numbers:` update them with `if n < low:` / `if n > high:`. Format with `f"{avg:.1f}"`.$cq$, $cq$lap_times = [12, 7, 19, 4, 15]
+
+
+def stats(numbers):
+    pass
+
+
+print(stats(lap_times))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the lap time stats","value":"Min: 4, Max: 19, Avg: 11.4"},{"type":"expr","name":"Works with a single number","value":"stats([5]) == \"Min: 5, Max: 5, Avg: 5.0\""},{"type":"expr","name":"Works with negative numbers","value":"stats([-3, 10, 2]) == \"Min: -3, Max: 10, Avg: 3.0\" and stats([-8, -2, -5]) == \"Min: -8, Max: -2, Avg: -5.0\""},{"type":"nocode","name":"Does not use min() or max()","value":"/\\b(min|max)\\s*\\(/"},{"type":"code","name":"Uses a loop","value":"/\\bfor\\b/"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$py-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-py-budget$cq$, $cq$mastery$cq$, $cq$Final: Budget Check$cq$, $cq$Your last challenge is a real-life helper: checking a weekend trip's spending against a budget. You'll add up a list, find the biggest item, compare against a limit and format money neatly with two decimals.
+
+Remember that money stored as floats can produce long decimals like `27.740000000000009`, so always format it with `:.2f` when you show it.$cq$, $cq$1. Write a function `budget_message(expenses, budget)` that returns:
+   - `Over budget by $X` if the total is more than the budget,
+   - `Under budget by $X` if the total is less than the budget,
+   - `Right on budget!` if they are equal,
+   where `X` is the difference formatted with 2 decimals.
+2. Using `expenses` and `budget`, print the total, the largest expense (both with 2 decimals) and the message.
+
+Expected output:
+
+```
+Total: $177.74
+Largest: $89.99
+Over budget by $27.74
+```$cq$, $cq$`total = sum(expenses)`. If over, the difference is `total - budget`; if under, it's `budget - total`. Use `f"{amount:.2f}"`.$cq$, $cq$expenses = [45.5, 12.0, 89.99, 30.25]
+budget = 150
+
+
+def budget_message(expenses, budget):
+    pass
+
+
+# Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints total, largest and message","value":"Total: $177.74\\nLargest: $89.99\\nOver budget by $27.74"},{"type":"expr","name":"Under budget message","value":"budget_message([10, 20], 50) == \"Under budget by $20.00\""},{"type":"expr","name":"Right on budget message","value":"budget_message([25, 25], 50) == \"Right on budget!\""},{"type":"expr","name":"Over budget message","value":"budget_message([60.5], 50) == \"Over budget by $10.50\""}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$py-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$python-logic-flow$cq$, $cq$Python Logic & Flow$cq$, $cq$Dictionaries, sets, comprehensions, error handling and higher-order functions.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$python-oop$cq$, $cq$Object-Oriented Python$cq$, $cq$Classes, inheritance, special methods and design patterns.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$sql$cq$, $cq$SQL$cq$, $cq$Ask questions of real data with SQL, from your first SELECT to joins and reports.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$sql-fundamentals$cq$, $cq$SQL Fundamentals$cq$, $cq$Query, filter, sort, summarize and change data, then combine tables with joins.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$sql-introduction$cq$, $cq$Introduction$cq$, $cq$## SELECT a value
+```sql
+SELECT 'Quest accepted!';   -- text in single quotes
+SELECT 42;                  -- numbers need no quotes
+SELECT 3, 'potions', 2.5;   -- several values = several columns
+```
+End each statement with a semicolon `;`. Keywords work in any case, but CAPITALS are easier to read.
+
+## Read a whole table
+```sql
+SELECT * FROM heroes;       -- * means "every column"
+```
+`FROM` names the table to look in. Check the **Tables** tab to see what's inside.
+
+## Comments
+```sql
+-- line comment: ignored until the end of the line
+/* block comment:
+   can span several lines */
+```
+
+## Words to know
+| Word | Meaning |
+|---|---|
+| table | data stored in rows and columns |
+| row | one record |
+| column | one named piece of information |
+| query | a question you ask with `SELECT` |$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, SQL!$cq$, $cq$**SQL** (Structured Query Language) is how you talk to a database. Instead of telling the computer *how* to find something step by step, you describe *what* you want, and the database works out the rest.
+
+Every question you ask starts with `SELECT`. The simplest one doesn't even need a table:
+
+```sql
+SELECT 'Quest accepted!';
+```
+
+Running it gives back a tiny result table with one row:
+
+```
+'Quest accepted!'
+-----------------
+Quest accepted!
+(1 row)
+```
+
+- Text values go inside **single quotes**: `'like this'`.
+- Numbers need no quotes: `SELECT 42;`
+- A semicolon `;` marks the end of a statement.
+- Keywords like `SELECT` work in any case, but writing them in CAPITALS makes queries easier to read.$cq$, $cq$Write a query that selects the text `Hello, SQL!`.$cq$, $cq$Put the text in single quotes after `SELECT`, and finish with a semicolon.$cq$, $cq$-- Write your query below$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses SELECT","value":"/\\bselect\\b/i"},{"type":"result","name":"Returns Hello, SQL!","value":"SELECT 'Hello, SQL!';"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-first-query$cq$, $cq$theory_practice$cq$, $cq$Your First Table$cq$, $cq$Databases keep data in **tables**. A table looks a lot like a spreadsheet:
+
+- each **column** has a name and holds one kind of information,
+- each **row** is one record.
+
+Open the **Tables** tab under the editor to see this lesson's `heroes` table. To read everything in it, use `*`, which means "every column":
+
+```sql
+SELECT * FROM heroes;
+```
+
+Read it out loud: *select every column from the heroes table*. `FROM` tells SQL which table to look in. The result lists every row in the table.$cq$, $cq$Show every column and every row of the `heroes` table.$cq$, $cq$`SELECT *` picks all columns. Add `FROM` and the table name.$cq$, $cq$-- Show the whole heroes table$cq$, $cq$CREATE TABLE heroes (id INTEGER PRIMARY KEY, name TEXT, class TEXT, level INTEGER);
+INSERT INTO heroes (name, class, level) VALUES
+  ('Aria', 'Mage', 12),
+  ('Bram', 'Knight', 9),
+  ('Cleo', 'Archer', 15),
+  ('Dax', 'Rogue', 7);$cq$, $cq$[{"type":"code","name":"Uses SELECT *","value":"/select\\s+\\*/i"},{"type":"code","name":"Reads from the heroes table","value":"/from\\s+heroes/i"},{"type":"result","name":"Shows all four heroes","value":"SELECT * FROM heroes;"},{"type":"columns","name":"Has every column","value":"id, name, class, level"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-comments$cq$, $cq$theory_practice$cq$, $cq$Comments and Many Values$cq$, $cq$**Comments** are notes for humans. The database skips them completely, so you can explain your thinking without breaking anything.
+
+```sql
+-- A line comment: everything after the two dashes is ignored
+/* A block comment
+   can stretch over several lines */
+SELECT 'Inventory check';
+```
+
+One `SELECT` can also return **several values at once**. Separate them with commas and each one becomes its own column:
+
+```sql
+SELECT 7, 'gold coins', 2.5;
+```
+
+```
+7 | 'gold coins' | 2.5
+--+--------------+----
+7 | gold coins   | 2.5
+(1 row)
+```
+
+Numbers stay bare, text goes in single quotes, and you can mix them freely in the same row.$cq$, $cq$Write three things, in this order:
+1. A line comment using `--` (any text you like).
+2. A block comment using `/* ... */` (any text you like).
+3. A query that selects three values in one row: the number `3`, the text `health potions` and the number `12`.$cq$, $cq$Values go after `SELECT`, separated by commas: number, then `'text'`, then number.$cq$, $cq$-- Your notes and query go below$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Has a -- line comment","value":"/--/"},{"type":"code","name":"Has a /* */ block comment","value":"/\\/\\*[\\s\\S]*?\\*\\//"},{"type":"result","name":"Selects 3, health potions, 12","value":"SELECT 3, 'health potions', 12;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$sql-selecting$cq$, $cq$Selecting Data$cq$, $cq$## Choose columns
+```sql
+SELECT name, species FROM pets;   -- columns appear in this order
+```
+
+## Aliases with AS
+```sql
+SELECT model AS sneaker, price_usd AS price FROM sneakers;
+```
+An alias renames the result heading only; the table doesn't change.
+
+## Calculated columns
+```sql
+SELECT item, price * quantity AS total FROM cafe_orders;
+```
+| Expression | Result |
+|---|---|
+| `7 + 2` | `9` |
+| `7 - 2` | `5` |
+| `7 * 2` | `14` |
+| `7 / 2` | `3` (whole numbers drop the remainder) |
+| `7 / 2.0` | `3.5` |
+
+## DISTINCT
+```sql
+SELECT DISTINCT region FROM quest_log;          -- each value once
+SELECT DISTINCT hero, region FROM quest_log;    -- each combination once
+```
+
+## LIMIT and OFFSET
+```sql
+SELECT player FROM arcade_scores LIMIT 3;           -- first 3 rows
+SELECT player FROM arcade_scores LIMIT 3 OFFSET 3;  -- skip 3, then 3 more
+```
+`LIMIT` goes at the very end of the query.$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-select-columns$cq$, $cq$theory_practice$cq$, $cq$Choosing Columns$cq$, $cq$`SELECT *` grabs every column, but most of the time you only need a few. List the columns you want, separated by commas:
+
+```sql
+SELECT name, age FROM pets;
+```
+
+The result shows **only** those columns, in **the order you wrote them**. Swap the names and the columns swap too:
+
+```sql
+SELECT age, name FROM pets;
+```
+
+```
+age | name
+----+------
+3   | Mochi
+...
+```
+
+Picking just the columns you need keeps results short and easy to read, which matters a lot once tables grow to dozens of columns. This lesson uses a `pets` table; peek at it in the **Tables** tab.$cq$, $cq$From the `pets` table, show the `name` and `species` columns, in that order.$cq$, $cq$Write both column names after `SELECT`, separated by a comma, then `FROM pets`.$cq$, $cq$-- Show each pet's name and species
+SELECT * FROM pets;$cq$, $cq$CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT, age INTEGER, mood TEXT);
+INSERT INTO pets (name, species, age, mood) VALUES
+  ('Mochi', 'Cat', 3, 'sleepy'),
+  ('Biscuit', 'Dog', 5, 'playful'),
+  ('Pickle', 'Turtle', 12, 'calm'),
+  ('Ziggy', 'Parrot', 2, 'chatty'),
+  ('Nugget', 'Hamster', 1, 'curious');$cq$, $cq$[{"type":"code","name":"Reads from pets","value":"/from\\s+pets/i"},{"type":"nocode","name":"Doesn't use SELECT *","value":"/select\\s+\\*/i"},{"type":"result","name":"Shows name then species","value":"SELECT name, species FROM pets;"},{"type":"columns","name":"Exactly name and species","value":"name, species"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-aliases$cq$, $cq$theory_practice$cq$, $cq$Renaming with AS$cq$, $cq$Column names in a database are often short or clunky, like `price_usd`. You can give a column a friendlier label in your result with **`AS`**:
+
+```sql
+SELECT brand AS maker, size AS shoe_size FROM sneakers;
+```
+
+```
+maker    | shoe_size
+---------+----------
+Zoomwave | 42
+...
+```
+
+The new name is called an **alias**. It only changes the heading of the result; the table itself stays exactly the same.
+
+A few tips:
+- Keep aliases to one word (use `_` instead of spaces).
+- You can alias some columns and leave others alone.
+- Aliases become really handy soon, when you start calculating new columns.
+
+Today's table is `sneakers`.$cq$, $cq$From the `sneakers` table, show `model` renamed to `sneaker`, and `price_usd` renamed to `price`, in that order.$cq$, $cq$`SELECT model AS sneaker, ... FROM sneakers;`$cq$, $cq$-- Rename model to sneaker and price_usd to price
+SELECT model, price_usd FROM sneakers;$cq$, $cq$CREATE TABLE sneakers (id INTEGER PRIMARY KEY, model TEXT, brand TEXT, price_usd INTEGER, size INTEGER);
+INSERT INTO sneakers (model, brand, price_usd, size) VALUES
+  ('Cloud Hopper', 'Zoomwave', 120, 42),
+  ('Street Comet', 'Kicklab', 95, 40),
+  ('Trail Fox', 'Zoomwave', 140, 44),
+  ('Retro Pop', 'Solestar', 80, 39);$cq$, $cq$[{"type":"code","name":"Uses AS","value":"/\\bas\\b/i"},{"type":"result","name":"Shows each model and price","value":"SELECT model, price_usd FROM sneakers;"},{"type":"columns","name":"Columns are named sneaker and price","value":"sneaker, price"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-calculated-columns$cq$, $cq$theory_practice$cq$, $cq$Calculated Columns$cq$, $cq$A column in your result doesn't have to exist in the table. You can **calculate** it with `+`, `-`, `*` and `/`, and the math runs once for every row:
+
+```sql
+SELECT item, price + 1 AS price_with_tip FROM cafe_orders;
+```
+
+Without an alias, the heading would be the whole expression (`price + 1`), so naming it with `AS` is a good habit.
+
+Watch out for **division**. When both numbers are whole numbers, SQLite drops the remainder:
+
+| Expression | Result |
+|---|---|
+| `7 / 2` | `3` |
+| `7 / 2.0` | `3.5` |
+| `7 * 2` | `14` |
+
+Add `.0` to one side whenever you need the decimal part. This lesson's table is `cafe_orders`, where `price` is the price of one item.$cq$, $cq$From `cafe_orders`, show three columns in this order: `item`, `quantity`, and the cost of the whole order (`price` times `quantity`) named `total`.$cq$, $cq$Multiply with `*`, then add `AS total` after the expression.$cq$, $cq$-- Show item, quantity and total
+SELECT item, quantity FROM cafe_orders;$cq$, $cq$CREATE TABLE cafe_orders (id INTEGER PRIMARY KEY, item TEXT, price INTEGER, quantity INTEGER);
+INSERT INTO cafe_orders (item, price, quantity) VALUES
+  ('Latte', 4, 2),
+  ('Croissant', 3, 3),
+  ('Matcha', 5, 1),
+  ('Bagel', 2, 4),
+  ('Hot Cocoa', 4, 3);$cq$, $cq$[{"type":"code","name":"Multiplies with *","value":"/\\*/"},{"type":"result","name":"Totals are correct","value":"SELECT item, quantity, price * quantity FROM cafe_orders;"},{"type":"columns","name":"Columns are item, quantity, total","value":"item, quantity, total"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-distinct$cq$, $cq$theory_practice$cq$, $cq$Removing Duplicates$cq$, $cq$Tables often repeat the same value many times. In a quest log, lots of quests happen in the same region. If you only want to know **which** values appear, add **`DISTINCT`** right after `SELECT`:
+
+```sql
+SELECT DISTINCT hero FROM quest_log;
+```
+
+Each hero now appears only once, no matter how many quests they did.
+
+With several columns, `DISTINCT` removes rows where the **whole combination** repeats:
+
+```sql
+SELECT DISTINCT hero, region FROM quest_log;
+```
+
+Here `Cleo | Mistwood` shows once even though Cleo did two quests there, but `Aria | Mistwood` is a separate row.
+
+The table for this lesson is `quest_log`.$cq$, $cq$From `quest_log`, list each `region` just once (one column, no duplicates).$cq$, $cq$Put `DISTINCT` between `SELECT` and the column name.$cq$, $cq$-- List every region once
+SELECT region FROM quest_log;$cq$, $cq$CREATE TABLE quest_log (id INTEGER PRIMARY KEY, hero TEXT, quest TEXT, region TEXT);
+INSERT INTO quest_log (hero, quest, region) VALUES
+  ('Aria', 'Find the lost lantern', 'Mistwood'),
+  ('Bram', 'Guard the bridge', 'Stonebridge'),
+  ('Aria', 'Tame the ice wolf', 'Frostpeak'),
+  ('Cleo', 'Collect moonberries', 'Mistwood'),
+  ('Bram', 'Climb the glacier', 'Frostpeak'),
+  ('Cleo', 'Rescue the goat', 'Mistwood'),
+  ('Dax', 'Pick the vault lock', 'Stonebridge');$cq$, $cq$[{"type":"code","name":"Uses DISTINCT","value":"/\\bdistinct\\b/i"},{"type":"rows","name":"Each region appears once","value":"SELECT DISTINCT region FROM quest_log;"},{"type":"columns","name":"Returns only region","value":"region"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-limit$cq$, $cq$theory_practice$cq$, $cq$LIMIT and OFFSET$cq$, $cq$Sometimes you only want a peek at a few rows. **`LIMIT`** goes at the end of the query and caps how many rows come back:
+
+```sql
+SELECT player, score FROM arcade_scores LIMIT 2;
+```
+
+That returns just the first two rows.
+
+**`OFFSET`** skips rows before the limit starts counting. Think of it like flipping pages on a leaderboard:
+
+```sql
+-- page 1: rows 1-3
+SELECT player FROM arcade_scores LIMIT 3;
+-- page 2: rows 4-6
+SELECT player FROM arcade_scores LIMIT 3 OFFSET 3;
+```
+
+`LIMIT 3 OFFSET 3` means "skip 3 rows, then give me the next 3".
+
+In `arcade_scores`, the rows were added from highest score to lowest, so the first rows are the leaders. (Later you'll learn to sort rows yourself.)$cq$, $cq$From `arcade_scores`, skip the first **2** rows and show the next **3**. Show the `player` and `score` columns, in that order.$cq$, $cq$End the query with `LIMIT 3 OFFSET 2`.$cq$, $cq$-- Skip 2 rows, then show 3
+SELECT player, score FROM arcade_scores;$cq$, $cq$CREATE TABLE arcade_scores (id INTEGER PRIMARY KEY, player TEXT, game TEXT, score INTEGER);
+INSERT INTO arcade_scores (player, game, score) VALUES
+  ('NeonNina', 'Galaxy Blaster', 98200),
+  ('PixelPete', 'Galaxy Blaster', 91450),
+  ('RetroRae', 'Maze Muncher', 87300),
+  ('ByteBoss', 'Galaxy Blaster', 80010),
+  ('JoyJules', 'Maze Muncher', 75600),
+  ('CoinKai', 'Turbo Kart', 70250),
+  ('LagLuna', 'Turbo Kart', 61900);$cq$, $cq$[{"type":"code","name":"Uses LIMIT","value":"/\\blimit\\b/i"},{"type":"code","name":"Uses OFFSET","value":"/\\boffset\\b/i"},{"type":"result","name":"Shows rows 3 to 5","value":"SELECT player, score FROM arcade_scores LIMIT 3 OFFSET 2;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-sql-select$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put your selecting skills together! You know how to pick columns, rename them, calculate new ones and trim the result with `LIMIT`. The greenhouse keeper needs a quick watering report from the `plants` table, and you're the one to write it.$cq$, $cq$From the `plants` table, show the **first 4 rows** with three columns, in this order:
+1. `name`, renamed to `plant`
+2. `room`
+3. how many millilitres of water the plant needs per week (`water_ml` times `waterings_per_week`), named `weekly_ml`$cq$, $cq$Alias the first column and the calculation with `AS`, and finish with `LIMIT 4`.$cq$, $cq$-- Weekly watering report
+SELECT * FROM plants;$cq$, $cq$CREATE TABLE plants (id INTEGER PRIMARY KEY, name TEXT, room TEXT, water_ml INTEGER, waterings_per_week INTEGER, price REAL);
+INSERT INTO plants (name, room, water_ml, waterings_per_week, price) VALUES
+  ('Fern', 'Bathroom', 200, 3, 14.5),
+  ('Cactus', 'Office', 50, 1, 9.0),
+  ('Monstera', 'Living room', 400, 2, 32.0),
+  ('Basil', 'Kitchen', 150, 4, 4.5),
+  ('Snake Plant', 'Bedroom', 100, 1, 21.0),
+  ('Orchid', 'Office', 80, 2, 27.5);$cq$, $cq$[{"type":"code","name":"Uses LIMIT","value":"/\\blimit\\b/i"},{"type":"result","name":"Report is correct","value":"SELECT name, room, water_ml * waterings_per_week FROM plants LIMIT 4;"},{"type":"columns","name":"Columns are plant, room, weekly_ml","value":"plant, room, weekly_ml"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-selecting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$sql-filtering$cq$, $cq$Filtering Rows$cq$, $cq$## WHERE
+```sql
+SELECT * FROM loot WHERE rarity = 'epic';
+```
+Order of clauses: `SELECT` → `FROM` → `WHERE` → `LIMIT`.
+
+## Comparison operators
+| Operator | Meaning |
+|---|---|
+| `=` | equal to |
+| `<>` or `!=` | not equal to |
+| `<` / `>` | less / greater than |
+| `<=` / `>=` | at most / at least |
+
+Text compares alphabetically: `WHERE title < 'M'`.
+
+## AND, OR, NOT
+```sql
+WHERE guild = 'Ember' AND level > 10   -- both true
+WHERE class = 'Mage' OR class = 'Bard' -- either true
+WHERE NOT class = 'Rogue'              -- flips the condition
+WHERE (class = 'Mage' OR class = 'Bard') AND level >= 10
+```
+`AND` runs before `OR`, so use parentheses when mixing them.
+
+## BETWEEN (inclusive)
+```sql
+WHERE calories BETWEEN 250 AND 400      -- 250 and 400 both count
+WHERE calories NOT BETWEEN 250 AND 400
+```
+Smaller value first.
+
+## IN
+```sql
+WHERE city IN ('Lima', 'Oslo', 'Seoul')
+WHERE kg NOT IN (1, 5, 10)
+```$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-where$cq$, $cq$theory_practice$cq$, $cq$Filtering with WHERE$cq$, $cq$So far every query returned **all** the rows. To keep only the rows you care about, add a **`WHERE`** clause after `FROM`:
+
+```sql
+SELECT item, value
+FROM loot
+WHERE rarity = 'rare';
+```
+
+SQL checks the condition on every row and keeps only the ones where it's true. Everything else is filtered out.
+
+- Compare text in **single quotes**: `WHERE rarity = 'rare'`.
+- Compare numbers without quotes: `WHERE weight = 3`.
+- A single `=` means "is equal to" (no `==` needed).
+
+The order of clauses matters: `SELECT` ... `FROM` ... `WHERE` ..., and later `LIMIT` comes last. Check the `loot` table in the **Tables** tab before you start.$cq$, $cq$From the `loot` table, show **every column** for the items whose `rarity` is `epic`.$cq$, $cq$`SELECT * FROM loot WHERE rarity = '...';`$cq$, $cq$-- Show only the epic loot
+SELECT * FROM loot;$cq$, $cq$CREATE TABLE loot (id INTEGER PRIMARY KEY, item TEXT, rarity TEXT, value INTEGER, weight INTEGER);
+INSERT INTO loot (item, rarity, value, weight) VALUES
+  ('Rusty Dagger', 'common', 5, 2),
+  ('Dragonscale Shield', 'epic', 900, 8),
+  ('Healing Herb', 'common', 3, 1),
+  ('Storm Bow', 'rare', 320, 4),
+  ('Crown of Echoes', 'epic', 1500, 3),
+  ('Silver Ring', 'rare', 210, 1);$cq$, $cq$[{"type":"code","name":"Uses WHERE","value":"/\\bwhere\\b/i"},{"type":"nocode","name":"Doesn't hard-code item names","value":"/Dragonscale|Echoes/i"},{"type":"result","name":"Shows only the epic items","value":"SELECT * FROM loot WHERE rarity = 'epic';"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-comparison$cq$, $cq$theory_practice$cq$, $cq$Comparison Operators$cq$, $cq$`=` is just one way to compare. `WHERE` understands a whole family of operators:
+
+| Operator | Meaning |
+|---|---|
+| `=` | equal to |
+| `<>` or `!=` | not equal to |
+| `<` / `>` | less than / greater than |
+| `<=` / `>=` | at most / at least |
+
+```sql
+-- songs played at least 500 times
+SELECT title FROM playlist WHERE plays >= 500;
+
+-- everything not by Lofi Fox
+SELECT title FROM playlist WHERE artist <> 'Lofi Fox';
+```
+
+They work on **text** too, comparing alphabetically: `WHERE title < 'M'` keeps titles that come before M in the alphabet. Watch the boundaries: `> 200` leaves out exactly 200, while `>= 200` keeps it.
+
+Today's table is `playlist`, where `seconds` is the length of each song.$cq$, $cq$From `playlist`, show the `title` and `seconds` of every song that is **longer than 210 seconds** (exactly 210 does not count).$cq$, $cq$Use `>` in the `WHERE` clause: `WHERE seconds > 210`.$cq$, $cq$-- Songs longer than 210 seconds
+SELECT title, seconds FROM playlist;$cq$, $cq$CREATE TABLE playlist (id INTEGER PRIMARY KEY, title TEXT, artist TEXT, seconds INTEGER, plays INTEGER);
+INSERT INTO playlist (title, artist, seconds, plays) VALUES
+  ('Midnight Arcade', 'Synth Owls', 245, 830),
+  ('Rainy Window', 'Lofi Fox', 180, 1210),
+  ('Boss Battle', 'Chip Knights', 210, 455),
+  ('Sunday Pancakes', 'Lofi Fox', 198, 640),
+  ('Hyperdrive', 'Synth Owls', 302, 390),
+  ('Pixel Garden', 'Chip Knights', 226, 712);$cq$, $cq$[{"type":"code","name":"Uses WHERE","value":"/\\bwhere\\b/i"},{"type":"result","name":"Shows songs over 210 seconds","value":"SELECT title, seconds FROM playlist WHERE seconds > 210;"},{"type":"columns","name":"Columns are title and seconds","value":"title, seconds"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-and-or-not$cq$, $cq$theory_practice$cq$, $cq$AND, OR and NOT$cq$, $cq$One condition is often not enough. Combine several with these keywords:
+
+- **`AND`**: both sides must be true.
+- **`OR`**: at least one side must be true.
+- **`NOT`**: flips a condition, so true becomes false.
+
+```sql
+SELECT name FROM adventurers
+WHERE guild = 'Ember' AND level > 10;
+
+SELECT name FROM adventurers
+WHERE NOT class = 'Rogue';
+```
+
+When you mix `AND` and `OR`, SQL handles `AND` first, which can surprise you. Use **parentheses** to say exactly what you mean:
+
+```sql
+WHERE (class = 'Mage' OR class = 'Bard') AND guild = 'Ember'
+```
+
+Without the parentheses, this would mean "every Mage, plus Bards from Ember", which is a different question!
+
+The table for this lesson is `adventurers`.$cq$, $cq$From `adventurers`, show `name`, `class` and `level` (in that order) for everyone who is a `Mage` **or** a `Healer` **and** has a `level` of at least `10`.$cq$, $cq$Wrap the two class checks in parentheses, then add `AND level >= 10`.$cq$, $cq$-- Mages or Healers at level 10 or higher
+SELECT name, class, level FROM adventurers;$cq$, $cq$CREATE TABLE adventurers (id INTEGER PRIMARY KEY, name TEXT, class TEXT, level INTEGER, guild TEXT);
+INSERT INTO adventurers (name, class, level, guild) VALUES
+  ('Ivy', 'Mage', 14, 'Ember'),
+  ('Rook', 'Knight', 11, 'Granite'),
+  ('Sol', 'Healer', 6, 'Ember'),
+  ('Wren', 'Healer', 12, 'Granite'),
+  ('Talon', 'Rogue', 15, 'Ember'),
+  ('Juniper', 'Mage', 8, 'Granite'),
+  ('Ezra', 'Mage', 10, 'Ember');$cq$, $cq$[{"type":"code","name":"Uses OR","value":"/\\bor\\b/i"},{"type":"code","name":"Uses AND","value":"/\\band\\b/i"},{"type":"result","name":"Shows the right adventurers","value":"SELECT name, class, level FROM adventurers WHERE (class = 'Mage' OR class = 'Healer') AND level >= 10;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-between$cq$, $cq$theory_practice$cq$, $cq$Ranges with BETWEEN$cq$, $cq$Looking for values inside a range? You could write two comparisons:
+
+```sql
+WHERE price_cents >= 200 AND price_cents <= 350
+```
+
+**`BETWEEN`** says the same thing in a shorter, friendlier way:
+
+```sql
+SELECT pastry, price_cents
+FROM bakery
+WHERE price_cents BETWEEN 200 AND 350;
+```
+
+Two things to remember:
+- `BETWEEN` is **inclusive**: both ends count, so a pastry costing exactly `200` or `350` is kept.
+- Write the **smaller** value first. `BETWEEN 350 AND 200` finds nothing.
+
+You can flip it with `NOT BETWEEN` to find everything outside the range.
+
+This lesson's table is `bakery`.$cq$, $cq$From `bakery`, show `pastry` and `calories` (in that order) for every pastry with between `250` and `400` calories, including both ends.$cq$, $cq$`WHERE calories BETWEEN 250 AND 400`$cq$, $cq$-- Pastries from 250 to 400 calories
+SELECT pastry, calories FROM bakery;$cq$, $cq$CREATE TABLE bakery (id INTEGER PRIMARY KEY, pastry TEXT, price_cents INTEGER, calories INTEGER);
+INSERT INTO bakery (pastry, price_cents, calories) VALUES
+  ('Cinnamon Swirl', 325, 420),
+  ('Lemon Tart', 290, 250),
+  ('Almond Croissant', 375, 400),
+  ('Mini Muffin', 150, 180),
+  ('Pain au Chocolat', 310, 330),
+  ('Fruit Scone', 240, 249),
+  ('Eclair', 350, 262);$cq$, $cq$[{"type":"code","name":"Uses BETWEEN","value":"/\\bbetween\\b/i"},{"type":"result","name":"Keeps 250 to 400 calories, both ends included","value":"SELECT pastry, calories FROM bakery WHERE calories BETWEEN 250 AND 400;"},{"type":"columns","name":"Columns are pastry and calories","value":"pastry, calories"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-in$cq$, $cq$theory_practice$cq$, $cq$Lists with IN$cq$, $cq$Checking one column against several values with `OR` gets long fast:
+
+```sql
+WHERE city = 'Lisbon' OR city = 'Oslo' OR city = 'Kyoto'
+```
+
+**`IN`** lets you write the list once, inside parentheses:
+
+```sql
+SELECT parcel_id, city
+FROM deliveries
+WHERE city IN ('Lisbon', 'Oslo', 'Kyoto');
+```
+
+A row is kept if its value matches **any** item in the list. The list can hold numbers too: `WHERE kg IN (1, 5, 10)`.
+
+Add `NOT` to get the opposite, every row whose value is **not** in the list:
+
+```sql
+WHERE city NOT IN ('Lisbon', 'Oslo')
+```
+
+Today you're sorting parcels in the `deliveries` table.$cq$, $cq$From `deliveries`, show `parcel_id`, `city` and `kg` (in that order) for parcels going to `Nairobi`, `Lima` or `Seoul`. Use `IN`.$cq$, $cq$`WHERE city IN ('Nairobi', 'Lima', 'Seoul')`$cq$, $cq$-- Parcels for Nairobi, Lima or Seoul
+SELECT parcel_id, city, kg FROM deliveries;$cq$, $cq$CREATE TABLE deliveries (parcel_id INTEGER PRIMARY KEY, city TEXT, kg INTEGER, courier TEXT);
+INSERT INTO deliveries (parcel_id, city, kg, courier) VALUES
+  (101, 'Lima', 3, 'Zip'),
+  (102, 'Oslo', 12, 'Dash'),
+  (103, 'Seoul', 1, 'Zip'),
+  (104, 'Cairo', 7, 'Bolt'),
+  (105, 'Nairobi', 5, 'Dash'),
+  (106, 'Lima', 9, 'Bolt'),
+  (107, 'Montreal', 2, 'Zip');$cq$, $cq$[{"type":"code","name":"Uses IN with a list","value":"/\\bin\\s*\\(/i"},{"type":"result","name":"Shows parcels for the three cities","value":"SELECT parcel_id, city, kg FROM deliveries WHERE city IN ('Nairobi', 'Lima', 'Seoul');"},{"type":"columns","name":"Columns are parcel_id, city, kg","value":"parcel_id, city, kg"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-sql-filtering$cq$, $cq$mastery$cq$, $cq$Recap: Bike Share$cq$, $cq$You've built a full filtering toolkit: `WHERE` with `=`, comparisons like `<>` and `>=`, `AND` / `OR` / `NOT` with parentheses, ranges with `BETWEEN` and lists with `IN`. The trick is combining them. Read each requirement, turn it into a condition, then join the conditions with `AND`. The city bike share needs your help picking rides from the `bikes` table.$cq$, $cq$From `bikes`, show `bike` and `hourly_rate` (in that order) for every vehicle that matches **all** of these:
+- its `type` is `e-bike` or `scooter` (use `IN`)
+- its `battery` is between `40` and `90`, inclusive
+- its `station` is **not** `Harbor`$cq$, $cq$Three conditions joined with `AND`: one `IN (...)`, one `BETWEEN ... AND ...`, one `<>`.$cq$, $cq$-- Find the rideable vehicles
+SELECT bike, hourly_rate FROM bikes;$cq$, $cq$CREATE TABLE bikes (id INTEGER PRIMARY KEY, bike TEXT, type TEXT, hourly_rate INTEGER, battery INTEGER, station TEXT);
+INSERT INTO bikes (bike, type, hourly_rate, battery, station) VALUES
+  ('Zippy', 'e-bike', 6, 85, 'Park'),
+  ('Old Faithful', 'classic', 3, 0, 'Park'),
+  ('Volt', 'scooter', 5, 40, 'Market'),
+  ('Breeze', 'e-bike', 6, 95, 'Market'),
+  ('Sparky', 'scooter', 5, 62, 'Harbor'),
+  ('Comet', 'e-bike', 7, 90, 'Station'),
+  ('Pebble', 'scooter', 4, 25, 'Park'),
+  ('Rover', 'cargo', 8, 70, 'Market');$cq$, $cq$[{"type":"code","name":"Uses IN","value":"/\\bin\\s*\\(/i"},{"type":"code","name":"Uses BETWEEN","value":"/\\bbetween\\b/i"},{"type":"result","name":"Shows the matching vehicles","value":"SELECT bike, hourly_rate FROM bikes WHERE type IN ('e-bike', 'scooter') AND battery BETWEEN 40 AND 90 AND station <> 'Harbor';"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-filtering$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$sql-patterns-null$cq$, $cq$Patterns & NULL$cq$, $cq$## LIKE with %
+```sql
+SELECT name FROM plants
+WHERE name LIKE '%Fern';     -- ends with Fern
+```
+`%` = any number of characters (even none).
+- `'Gold%'` starts with Gold
+- `'%Fern'` ends with Fern
+- `'%leaf%'` contains leaf anywhere
+
+## LIKE with _
+```sql
+SELECT code FROM arcade_machines
+WHERE code LIKE 'B__';       -- B + exactly 2 characters
+```
+`_` = exactly one character. Mix them: `'_1%'` = any char, then 1, then anything.
+
+SQLite's `LIKE` ignores upper/lower case for plain letters.
+
+## NULL
+```sql
+SELECT name FROM shelter_pets
+WHERE adopter IS NULL;       -- no value
+
+SELECT name FROM shelter_pets
+WHERE adopter IS NOT NULL;   -- has a value
+```
+NULL means "no value". It is not 0 and not `''`.
+
+## COALESCE / IFNULL
+```sql
+SELECT title, COALESCE(featuring, 'Solo') AS featuring
+FROM playlist;
+```
+Returns the first value that isn't NULL. `IFNULL(a, b)` does the same for two values. Only the result changes, not the table.
+
+## Common mistakes
+- `WHERE col = NULL` never matches: use `IS NULL`
+- Forgetting the quotes around the pattern: `LIKE '%Fern'`
+- Forgetting `AS` after `COALESCE(...)`: the column gets named after the whole expression$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-like$cq$, $cq$theory_practice$cq$, $cq$Matching Patterns with LIKE$cq$, $cq$Sometimes you only remember *part* of a value. `LIKE` lets you search text with a pattern instead of an exact match. Inside the pattern, `%` stands for **any number of characters** (even none).
+
+| Pattern | Matches text that... |
+|---|---|
+| `'Pothos%'` | starts with Pothos |
+| `'%Fern'` | ends with Fern |
+| `'%leaf%'` | contains leaf anywhere |
+
+```sql
+SELECT name
+FROM plants
+WHERE name LIKE '%Fern';
+```
+
+```
+name
+---------------
+Boston Fern
+Maidenhair Fern
+(2 rows)
+```
+
+Good to know: in SQLite, `LIKE` ignores upper and lower case for plain letters, so `'%fern'` finds `Boston Fern` too.$cq$, $cq$Using the `plants` table, show the `name` and `room` of every plant whose name contains the text `Plant` anywhere (even inside a longer word).$cq$, $cq$Put `%` on both sides of the word: `WHERE name LIKE '%Plant%'`.$cq$, $cq$-- Find the plants with "Plant" in their name$cq$, $cq$CREATE TABLE plants (id INTEGER PRIMARY KEY, name TEXT, room TEXT, water_days INTEGER);
+INSERT INTO plants (name, room, water_days) VALUES
+  ('Golden Pothos', 'Kitchen', 7),
+  ('Snake Plant', 'Bedroom', 14),
+  ('Boston Fern', 'Bathroom', 3),
+  ('Spider Plant', 'Office', 5),
+  ('Bird of Paradise', 'Living Room', 6),
+  ('Maidenhair Fern', 'Bathroom', 2),
+  ('Plantain Lily', 'Balcony', 4);$cq$, $cq$[{"type":"code","name":"Uses LIKE","value":"/\\blike\\b/i"},{"type":"nocode","name":"Doesn't hard-code plant names","value":"/'(Snake|Spider) Plant'/i"},{"type":"result","name":"Finds the three matching plants","value":"SELECT name, room FROM plants WHERE name LIKE '%Plant%';"},{"type":"columns","name":"Shows name and room","value":"name, room"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-patterns-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-like-underscore$cq$, $cq$theory_practice$cq$, $cq$One Character with _$cq$, $cq$`%` matches any number of characters, but sometimes you need to be more exact. The underscore `_` matches **exactly one** character, no more and no less.
+
+Our arcade labels its machines with codes like `A1`, `A12` or `B203`. To find codes that are the letter `B` followed by exactly two characters:
+
+```sql
+SELECT code, game
+FROM arcade_machines
+WHERE code LIKE 'B__';
+```
+
+That pattern matches `B12` but not `B4` (too short) or `B203` (too long).
+
+You can mix both wildcards: `'_1%'` means "any first character, then a 1, then anything". It would match `A12`, `C1` and `B15`.
+
+As before, `LIKE` in SQLite doesn't care about upper or lower case for plain letters.$cq$, $cq$Using the `arcade_machines` table, show the `code` and `game` of every machine whose code is the letter `A` followed by **exactly two** characters.$cq$, $cq$Use one `_` for each character after the A: `'A__'`.$cq$, $cq$-- Find codes like A12 (A plus exactly two characters)$cq$, $cq$CREATE TABLE arcade_machines (id INTEGER PRIMARY KEY, code TEXT, game TEXT, plays INTEGER);
+INSERT INTO arcade_machines (code, game, plays) VALUES
+  ('A1', 'Pixel Pinball', 310),
+  ('A12', 'Galaxy Raiders', 845),
+  ('B4', 'Turbo Karts', 512),
+  ('A203', 'Ghost Maze', 129),
+  ('A15', 'Neon Ninja', 677),
+  ('B12', 'Space Bowling', 402),
+  ('C21', 'Dino Dash', 233);$cq$, $cq$[{"type":"code","name":"Uses LIKE with underscores","value":"/like\\s+'a__'/i"},{"type":"result","name":"Finds A12 and A15 only","value":"SELECT code, game FROM arcade_machines WHERE code LIKE 'A__';"},{"type":"columns","name":"Shows code and game","value":"code, game"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-patterns-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-null$cq$, $cq$theory_practice$cq$, $cq$Missing Values with NULL$cq$, $cq$Not every cell has a value. When something is unknown or simply missing, the database stores **NULL**. It's not zero and not empty text: it means "nothing here".
+
+In the `shelter_pets` table, `adopter` is `NULL` for pets still waiting for a home. You might try `WHERE adopter = NULL`, but that never matches anything! NULL isn't equal to anything, not even another NULL, so the comparison is never true.
+
+Instead, use the special checks `IS NULL` and `IS NOT NULL`:
+
+```sql
+SELECT name, adopter
+FROM shelter_pets
+WHERE adopter IS NOT NULL;
+```
+
+```
+name    | adopter
+--------+--------
+Biscuit | Priya
+Waffles | Tom
+(2 rows)
+```
+
+That lists only the pets that already found a family.$cq$, $cq$Using the `shelter_pets` table, show the `name` and `species` of every pet that has **no** adopter yet.$cq$, $cq$Use `WHERE adopter IS NULL`, not `= NULL`.$cq$, $cq$-- Which pets are still waiting for a home?$cq$, $cq$CREATE TABLE shelter_pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT, age INTEGER, adopter TEXT);
+INSERT INTO shelter_pets (name, species, age, adopter) VALUES
+  ('Biscuit', 'Dog', 3, 'Priya'),
+  ('Pepper', 'Cat', 2, NULL),
+  ('Noodle', 'Rabbit', 1, NULL),
+  ('Waffles', 'Dog', 5, 'Tom'),
+  ('Sprout', 'Guinea Pig', 2, NULL);$cq$, $cq$[{"type":"code","name":"Uses IS NULL","value":"/\\bis\\s+null\\b/i"},{"type":"nocode","name":"Doesn't use = NULL","value":"/=\\s*null/i"},{"type":"result","name":"Finds the three waiting pets","value":"SELECT name, species FROM shelter_pets WHERE adopter IS NULL;"},{"type":"columns","name":"Shows name and species","value":"name, species"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-patterns-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-coalesce$cq$, $cq$theory_practice$cq$, $cq$Filling Gaps with COALESCE$cq$, $cq$A result full of `NULL` can look a bit unfriendly. `COALESCE` swaps a missing value for something nicer. You give it a list of values and it returns the **first one that isn't NULL**:
+
+```sql
+SELECT title, COALESCE(featuring, 'Solo') AS featuring
+FROM playlist;
+```
+
+If `featuring` has a name, you get that name. If it's `NULL`, you get `'Solo'` instead. The table itself doesn't change; only the result does.
+
+SQLite also has `IFNULL(value, fallback)`, which does the same job for exactly two values. `COALESCE` is the standard name and can take as many values as you like: `COALESCE(a, b, 'none')` tries `a`, then `b`, then falls back to `'none'`.
+
+Give the column an alias with `AS`, otherwise its name is the whole expression.$cq$, $cq$Using the `playlist` table, show each song's `title` and `featuring` artist. When `featuring` is missing, show `Solo` instead. Name the second column `featuring`.$cq$, $cq$`COALESCE(featuring, 'Solo') AS featuring`$cq$, $cq$-- Show title and featuring, with 'Solo' instead of NULL
+SELECT title, featuring
+FROM playlist;$cq$, $cq$CREATE TABLE playlist (id INTEGER PRIMARY KEY, title TEXT, artist TEXT, featuring TEXT, minutes REAL);
+INSERT INTO playlist (title, artist, featuring, minutes) VALUES
+  ('Midnight Arcade', 'The Pixels', NULL, 3.5),
+  ('Coffee Clouds', 'Luna Vale', 'Kai Rivers', 4.1),
+  ('Paper Boats', 'Sunny Hollow', NULL, 2.9),
+  ('Neon Rain', 'The Pixels', 'Mo Static', 3.8),
+  ('Slow Sunday', 'Luna Vale', NULL, 5.2);$cq$, $cq$[{"type":"code","name":"Uses COALESCE or IFNULL","value":"/\\b(coalesce|ifnull)\\s*\\(/i"},{"type":"result","name":"Replaces missing values with Solo","value":"SELECT title, COALESCE(featuring, 'Solo') FROM playlist;"},{"type":"columns","name":"Columns are title and featuring","value":"title, featuring"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-patterns-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-sql-patterns$cq$, $cq$mastery$cq$, $cq$Recap: Loot Hunt$cq$, $cq$Quick recap of this chapter:
+
+- `LIKE` with `%` matches any number of characters, and `_` matches exactly one. SQLite's `LIKE` ignores case for plain letters.
+- `NULL` means "no value". Test it with `IS NULL` / `IS NOT NULL`, never `= NULL`.
+- `COALESCE(value, fallback)` (or `IFNULL`) replaces NULL in the result.
+
+Time to combine them on the guild's `loot` table!$cq$, $cq$Using the `loot` table, find every item whose `name` contains `Sword` **and** that has an `enchant` (enchant is not NULL).
+
+Show two columns: `name`, and `owner`, where a missing owner is shown as `Unclaimed`. Name the second column `owner`.$cq$, $cq$`WHERE name LIKE '%Sword%' AND enchant IS NOT NULL`, and `COALESCE(owner, 'Unclaimed') AS owner` in the SELECT list.$cq$, $cq$-- Enchanted swords and who owns them$cq$, $cq$CREATE TABLE loot (id INTEGER PRIMARY KEY, name TEXT, slot TEXT, owner TEXT, enchant TEXT);
+INSERT INTO loot (name, slot, owner, enchant) VALUES
+  ('Iron Sword', 'hand', 'Bram', 'Sharpness'),
+  ('Shadow Sword', 'hand', NULL, 'Stealth'),
+  ('Swordfish Charm', 'neck', 'Aria', NULL),
+  ('Oak Shield', 'hand', NULL, 'Sturdy'),
+  ('Crystal Sword', 'hand', NULL, NULL),
+  ('Rusty Sword', 'hand', 'Dax', 'Lucky'),
+  ('Fire Ring', 'finger', 'Cleo', 'Blaze');$cq$, $cq$[{"type":"code","name":"Uses LIKE","value":"/\\blike\\b/i"},{"type":"code","name":"Checks for NULL with IS NOT NULL","value":"/\\bis\\s+not\\s+null\\b/i"},{"type":"result","name":"Lists the enchanted swords with owners","value":"SELECT name, COALESCE(owner, 'Unclaimed') FROM loot WHERE name LIKE '%Sword%' AND enchant IS NOT NULL;"},{"type":"columns","name":"Columns are name and owner","value":"name, owner"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-patterns-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$sql-sorting$cq$, $cq$Sorting Results$cq$, $cq$## ORDER BY
+```sql
+SELECT name, best_lap
+FROM racers
+ORDER BY best_lap;          -- smallest first
+```
+Ascending (`ASC`) is the default: small to big, A to Z.
+
+## DESC
+```sql
+SELECT player, score
+FROM high_scores
+ORDER BY score DESC;        -- biggest first
+```
+Works on text too: `ORDER BY player DESC` is Z to A.
+
+## Several sort columns
+```sql
+SELECT category, item, price
+FROM cafe_menu
+ORDER BY category, price DESC;
+```
+Sorts by `category` first; rows with the same category are then sorted by `price`. Each column gets its own direction.
+
+## Top-N
+```sql
+SELECT model, price
+FROM sneakers
+WHERE stock > 0
+ORDER BY price DESC
+LIMIT 3;
+```
+Sort first, then `LIMIT` keeps the first rows.
+
+## Clause order
+`SELECT` → `FROM` → `WHERE` → `ORDER BY` → `LIMIT`
+
+## Common mistakes
+- Putting `ORDER BY` before `WHERE`
+- Expecting a "natural" order without `ORDER BY`: always sort when order matters
+- `DESC` only applies to the column right before it$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-order-by$cq$, $cq$theory_practice$cq$, $cq$Sorting with ORDER BY$cq$, $cq$Without instructions, a database hands rows back in whatever order is convenient for it. To choose the order yourself, add `ORDER BY` at the end of the query, followed by the column to sort on:
+
+```sql
+SELECT name, kart
+FROM racers
+ORDER BY name;
+```
+
+```
+name  | kart
+------+--------------
+Bolt  | Thunder Bug
+Juno  | Pepper Rocket
+Mags  | Silver Snail
+Rosa  | Comet Zero
+Tiko  | Mud Hopper
+(5 rows)
+```
+
+The default direction is **ascending** (`ASC`): smallest number first, and text from A to Z. Writing `ORDER BY name ASC` means exactly the same thing.
+
+`ORDER BY` comes **after** `WHERE` when you use both: first pick the rows, then line them up.$cq$, $cq$The `racers` table holds each driver's best lap time in seconds. Show the `name` and `best_lap` of every racer, from the **fastest** (smallest time) to the slowest.$cq$, $cq$`ORDER BY best_lap` sorts from smallest to largest.$cq$, $cq$-- Racers from fastest to slowest
+SELECT name, best_lap
+FROM racers;$cq$, $cq$CREATE TABLE racers (id INTEGER PRIMARY KEY, name TEXT, kart TEXT, best_lap REAL);
+INSERT INTO racers (name, kart, best_lap) VALUES
+  ('Rosa', 'Comet Zero', 41.8),
+  ('Bolt', 'Thunder Bug', 39.2),
+  ('Tiko', 'Mud Hopper', 44.5),
+  ('Juno', 'Pepper Rocket', 40.6),
+  ('Mags', 'Silver Snail', 47.1);$cq$, $cq$[{"type":"code","name":"Uses ORDER BY","value":"/order\\s+by\\s+best_lap/i"},{"type":"result","name":"Fastest racer comes first","value":"SELECT name, best_lap FROM racers ORDER BY best_lap;"},{"type":"columns","name":"Shows name and best_lap","value":"name, best_lap"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-sorting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-order-desc$cq$, $cq$theory_practice$cq$, $cq$Biggest First with DESC$cq$, $cq$Ascending order is great for lap times, but for high scores you want the **biggest** number on top. Add `DESC` (short for *descending*) after the column:
+
+```sql
+SELECT player, score
+FROM high_scores
+ORDER BY score DESC;
+```
+
+Now the highest score leads the list and the lowest comes last.
+
+`DESC` works on text too: `ORDER BY player DESC` lists names from Z to A.
+
+A quick reminder of where everything goes:
+
+```sql
+SELECT ...
+FROM ...
+WHERE ...
+ORDER BY ... DESC;
+```$cq$, $cq$Using the `high_scores` table, show the `player` and `score` of every entry, with the **highest** score first.$cq$, $cq$Put `DESC` right after the column name in `ORDER BY`.$cq$, $cq$-- Leaderboard: highest score first$cq$, $cq$CREATE TABLE high_scores (id INTEGER PRIMARY KEY, player TEXT, game TEXT, score INTEGER);
+INSERT INTO high_scores (player, game, score) VALUES
+  ('ZIP', 'Galaxy Raiders', 18400),
+  ('MOX', 'Galaxy Raiders', 25150),
+  ('KAI', 'Galaxy Raiders', 9900),
+  ('BEA', 'Galaxy Raiders', 31275),
+  ('LOU', 'Galaxy Raiders', 22010),
+  ('REN', 'Galaxy Raiders', 14600);$cq$, $cq$[{"type":"code","name":"Sorts descending","value":"/order\\s+by\\s+score\\s+desc/i"},{"type":"result","name":"Highest score comes first","value":"SELECT player, score FROM high_scores ORDER BY score DESC;"},{"type":"columns","name":"Shows player and score","value":"player, score"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-sorting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-order-multiple$cq$, $cq$theory_practice$cq$, $cq$Sorting by Several Columns$cq$, $cq$What if two rows tie on the sort column? You can add a second column, separated by a comma, to break the tie. Each column gets its own direction:
+
+```sql
+SELECT category, item, price
+FROM cafe_menu
+ORDER BY category, price DESC;
+```
+
+SQL sorts by `category` first (A to Z). Only rows with the **same** category are then sorted by `price`, highest first:
+
+```
+category | item          | price
+---------+---------------+------
+Bakery   | Berry Tart    | 4.5
+Bakery   | Cinnamon Roll | 3.9
+Bakery   | Croissant     | 3.2
+Brunch   | Avocado Toast | 8.9
+...
+```
+
+Think of it like a phone book: sort by last name, and only when last names match, look at the first name. You can keep adding columns if you need even more tie-breakers.$cq$, $cq$Using the `cafe_menu` table, show `category`, `item` and `price` (in that order). Sort by `category` from A to Z, and within each category by `price` from **lowest** to highest.$cq$, $cq$`ORDER BY category, price` (both ascending).$cq$, $cq$-- Menu grouped by category, cheapest first inside each one$cq$, $cq$CREATE TABLE cafe_menu (id INTEGER PRIMARY KEY, item TEXT, category TEXT, price REAL);
+INSERT INTO cafe_menu (item, category, price) VALUES
+  ('Iced Matcha', 'Drinks', 5.2),
+  ('Croissant', 'Bakery', 3.2),
+  ('Berry Tart', 'Bakery', 4.5),
+  ('Flat White', 'Drinks', 3.8),
+  ('Avocado Toast', 'Brunch', 8.9),
+  ('Cinnamon Roll', 'Bakery', 3.9),
+  ('Hot Cocoa', 'Drinks', 3.4),
+  ('Pancake Stack', 'Brunch', 7.5);$cq$, $cq$[{"type":"code","name":"Sorts by two columns","value":"/order\\s+by\\s+category\\s*(asc\\s*)?,\\s*price/i"},{"type":"result","name":"Sorted by category, then price","value":"SELECT category, item, price FROM cafe_menu ORDER BY category, price;"},{"type":"columns","name":"Shows category, item and price","value":"category, item, price"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-sorting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sql-top-n$cq$, $cq$mastery$cq$, $cq$Recap: Top Sneakers$cq$, $cq$Sorting recap:
+
+- `ORDER BY col` sorts ascending (A to Z, small to big); add `DESC` for the reverse.
+- Separate several sort columns with commas to break ties.
+- `ORDER BY` + `LIMIT n` gives you a **top-N** list: sort first, then keep only the first n rows.
+
+Remember the clause order: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`.$cq$, $cq$The sneaker shop wants a "Top 3" banner. Using the `sneakers` table, show the `model` and `price` of the **3 most expensive** sneakers that are **in stock** (`stock` greater than 0), most expensive first.$cq$, $cq$Filter with `WHERE stock > 0`, then `ORDER BY price DESC`, then `LIMIT 3`.$cq$, $cq$-- Top 3 most expensive sneakers that are in stock$cq$, $cq$CREATE TABLE sneakers (id INTEGER PRIMARY KEY, model TEXT, brand TEXT, price INTEGER, stock INTEGER);
+INSERT INTO sneakers (model, brand, price, stock) VALUES
+  ('Cloud Hopper', 'Strida', 120, 4),
+  ('Lava Runner', 'Peakfoot', 185, 0),
+  ('Street Comet', 'Strida', 95, 12),
+  ('Moon Walker X', 'Orbita', 160, 2),
+  ('Trail Fox', 'Peakfoot', 140, 7),
+  ('Retro Court', 'Orbita', 75, 0),
+  ('Neon Dash', 'Strida', 110, 9);$cq$, $cq$[{"type":"code","name":"Uses ORDER BY ... DESC","value":"/order\\s+by\\s+price\\s+desc/i"},{"type":"code","name":"Uses LIMIT","value":"/\\blimit\\s+3\\b/i"},{"type":"result","name":"Shows the top 3 in-stock sneakers","value":"SELECT model, price FROM sneakers WHERE stock > 0 ORDER BY price DESC LIMIT 3;"},{"type":"columns","name":"Shows model and price","value":"model, price"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-sorting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$sql-project-library$cq$, $cq$Project: Library Catalog$cq$, $cq$## The books table
+| Column | Meaning |
+|---|---|
+| `title`, `author`, `genre` | text about the book |
+| `year`, `pages` | release year, length |
+| `rating` | average score out of 5 |
+| `available` | `1` on the shelf, `0` borrowed |
+| `series` | series name, or `NULL` if standalone |
+
+## Step by step
+```sql
+-- 1. Pick columns
+SELECT title, author, year
+FROM books;
+
+-- 2. Filter rows
+SELECT title, author, genre, year
+FROM books
+WHERE available = 1;
+
+-- 3. Fill NULLs
+SELECT title, author, genre, year,
+       COALESCE(series, 'Standalone') AS series
+FROM books
+WHERE available = 1;
+
+-- 4. Sort and keep the top 5
+SELECT title, author, genre, year,
+       COALESCE(series, 'Standalone') AS series, rating
+FROM books
+WHERE available = 1
+ORDER BY rating DESC
+LIMIT 5;
+```
+
+## Tips
+- Build a query one clause at a time and run it after each change
+- Name columns instead of `SELECT *` when the result is for people to read
+- Give calculated columns an alias with `AS`
+- Clause order: `SELECT` → `FROM` → `WHERE` → `ORDER BY` → `LIMIT`$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-library-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Meet the Catalog$cq$, $cq$Welcome to the **Maple Street Library**! The librarian, Ms. Ines, keeps every book in one table called `books`, and she'd love your help building a "Recommended Reads" list for the front desk. Over the next four steps you'll refine **one query** until it's ready to print.
+
+Open the **Tables** tab to explore `books`. Each row is one book:
+
+| Column | Meaning |
+|---|---|
+| `title`, `author`, `genre` | text about the book |
+| `year`, `pages` | when it came out, how long it is |
+| `rating` | readers' average score out of 5 |
+| `available` | `1` if it's on the shelf, `0` if borrowed |
+| `series` | the series name, or `NULL` for standalone books |
+
+A good list starts small. Ms. Ines first wants a simple overview with just the essentials:
+
+```sql
+SELECT title, author
+FROM books;
+```$cq$, $cq$Show the `title`, `author` and `year` (in that order) of every book in the `books` table.$cq$, $cq$List the three columns after `SELECT`, separated by commas, then `FROM books`.$cq$, $cq$-- Step 1: title, author and year of every book$cq$, $cq$CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author TEXT, genre TEXT, year INTEGER, pages INTEGER, rating REAL, available INTEGER, series TEXT);
+INSERT INTO books (title, author, genre, year, pages, rating, available, series) VALUES
+  ('The Clockwork Garden', 'Mira Okafor', 'Fantasy', 2015, 342, 4.5, 1, 'Gearbloom'),
+  ('Salt and Starlight', 'Jonas Reyes', 'Sci-Fi', 2019, 410, 4.2, 0, NULL),
+  ('A Recipe for Rain', 'Lena Park', 'Mystery', 2011, 288, 3.9, 1, NULL),
+  ('Dragons of the Low Tide', 'Mira Okafor', 'Fantasy', 2021, 505, 4.8, 1, 'Gearbloom'),
+  ('The Last Lighthouse', 'Theo Brandt', 'Mystery', 2008, 256, 4.1, 0, NULL),
+  ('Orbit of Small Things', 'Jonas Reyes', 'Sci-Fi', 2023, 380, 4.6, 1, 'Orbit Saga'),
+  ('The Quiet Map', 'Lena Park', 'Adventure', 2017, 198, 3.7, 1, NULL),
+  ('Moss and Mirrors', 'Ada Whitlock', 'Fantasy', 2012, 312, 4.0, 0, NULL),
+  ('Signals from the Deep', 'Theo Brandt', 'Sci-Fi', 2020, 450, 4.3, 1, NULL),
+  ('The Lantern Thief', 'Ada Whitlock', 'Adventure', 2018, 274, 4.4, 1, NULL);$cq$, $cq$[{"type":"code","name":"Reads from the books table","value":"/from\\s+books/i"},{"type":"nocode","name":"Picks columns instead of *","value":"/select\\s+\\*/i"},{"type":"result","name":"Lists title, author and year of all ten books","value":"SELECT title, author, year FROM books;"},{"type":"columns","name":"Columns are title, author, year","value":"title, author, year"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-library$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-library-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: On the Shelf$cq$, $cq$Nice overview! But there's a problem: some of those books are out with other readers right now. Recommending a book nobody can borrow would be a letdown.
+
+The `available` column tells you which ones are on the shelf: `1` means yes, `0` means it's borrowed. A `WHERE` clause keeps only the rows you want:
+
+```sql
+SELECT title
+FROM books
+WHERE available = 1;
+```
+
+Ms. Ines also likes to group her recommendations by mood, so the list should show each book's **genre** as well. Add it to the column list, right after the author.$cq$, $cq$Change your query so it shows `title`, `author`, `genre` and `year` (in that order), but only for books that are **available** (`available` is 1).$cq$, $cq$Add `genre` between `author` and `year`, then add `WHERE available = 1` after `FROM books`.$cq$, $cq$SELECT title, author, year
+FROM books;
+-- Step 2: add genre and keep only available books$cq$, $cq$CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author TEXT, genre TEXT, year INTEGER, pages INTEGER, rating REAL, available INTEGER, series TEXT);
+INSERT INTO books (title, author, genre, year, pages, rating, available, series) VALUES
+  ('The Clockwork Garden', 'Mira Okafor', 'Fantasy', 2015, 342, 4.5, 1, 'Gearbloom'),
+  ('Salt and Starlight', 'Jonas Reyes', 'Sci-Fi', 2019, 410, 4.2, 0, NULL),
+  ('A Recipe for Rain', 'Lena Park', 'Mystery', 2011, 288, 3.9, 1, NULL),
+  ('Dragons of the Low Tide', 'Mira Okafor', 'Fantasy', 2021, 505, 4.8, 1, 'Gearbloom'),
+  ('The Last Lighthouse', 'Theo Brandt', 'Mystery', 2008, 256, 4.1, 0, NULL),
+  ('Orbit of Small Things', 'Jonas Reyes', 'Sci-Fi', 2023, 380, 4.6, 1, 'Orbit Saga'),
+  ('The Quiet Map', 'Lena Park', 'Adventure', 2017, 198, 3.7, 1, NULL),
+  ('Moss and Mirrors', 'Ada Whitlock', 'Fantasy', 2012, 312, 4.0, 0, NULL),
+  ('Signals from the Deep', 'Theo Brandt', 'Sci-Fi', 2020, 450, 4.3, 1, NULL),
+  ('The Lantern Thief', 'Ada Whitlock', 'Adventure', 2018, 274, 4.4, 1, NULL);$cq$, $cq$[{"type":"code","name":"Filters with WHERE","value":"/\\bwhere\\b/i"},{"type":"result","name":"Shows only the seven available books","value":"SELECT title, author, genre, year FROM books WHERE available = 1;"},{"type":"columns","name":"Columns are title, author, genre, year","value":"title, author, genre, year"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-library$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-library-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Series or Standalone?$cq$, $cq$Readers often ask, "Is this part of a series?" The `series` column knows, but for standalone books it holds `NULL`, which would print as a bare `NULL` on the list. Not very welcoming!
+
+You already know the fix: `COALESCE` returns the first value that isn't NULL, so you can swap the gap for a friendly word.
+
+```sql
+SELECT title, COALESCE(series, 'Standalone') AS series
+FROM books;
+```
+
+Books in a series keep their series name, and every other book shows `Standalone`. Remember the alias, so the column is called `series` instead of the whole expression.$cq$, $cq$Add a fifth column to your query: the book's `series`, showing `Standalone` when it's missing. Name it `series`. Keep the other columns (`title`, `author`, `genre`, `year`) and the available-only filter exactly as they are.$cq$, $cq$Add `, COALESCE(series, 'Standalone') AS series` after `year` in the SELECT list.$cq$, $cq$SELECT title, author, genre, year
+FROM books
+WHERE available = 1;
+-- Step 3: add the series column ('Standalone' when missing)$cq$, $cq$CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author TEXT, genre TEXT, year INTEGER, pages INTEGER, rating REAL, available INTEGER, series TEXT);
+INSERT INTO books (title, author, genre, year, pages, rating, available, series) VALUES
+  ('The Clockwork Garden', 'Mira Okafor', 'Fantasy', 2015, 342, 4.5, 1, 'Gearbloom'),
+  ('Salt and Starlight', 'Jonas Reyes', 'Sci-Fi', 2019, 410, 4.2, 0, NULL),
+  ('A Recipe for Rain', 'Lena Park', 'Mystery', 2011, 288, 3.9, 1, NULL),
+  ('Dragons of the Low Tide', 'Mira Okafor', 'Fantasy', 2021, 505, 4.8, 1, 'Gearbloom'),
+  ('The Last Lighthouse', 'Theo Brandt', 'Mystery', 2008, 256, 4.1, 0, NULL),
+  ('Orbit of Small Things', 'Jonas Reyes', 'Sci-Fi', 2023, 380, 4.6, 1, 'Orbit Saga'),
+  ('The Quiet Map', 'Lena Park', 'Adventure', 2017, 198, 3.7, 1, NULL),
+  ('Moss and Mirrors', 'Ada Whitlock', 'Fantasy', 2012, 312, 4.0, 0, NULL),
+  ('Signals from the Deep', 'Theo Brandt', 'Sci-Fi', 2020, 450, 4.3, 1, NULL),
+  ('The Lantern Thief', 'Ada Whitlock', 'Adventure', 2018, 274, 4.4, 1, NULL);$cq$, $cq$[{"type":"code","name":"Uses COALESCE or IFNULL","value":"/\\b(coalesce|ifnull)\\s*\\(/i"},{"type":"result","name":"Adds the series column for available books","value":"SELECT title, author, genre, year, COALESCE(series, 'Standalone') FROM books WHERE available = 1;"},{"type":"columns","name":"Columns are title, author, genre, year, series","value":"title, author, genre, year, series"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-library$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-library-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: The Top Five$cq$, $cq$The list looks great, but the front-desk board only has room for **five** books. Which five? The best-loved ones, of course!
+
+The `rating` column holds each book's average score from readers. To finish the list:
+
+1. Show the `rating`, so readers can see why a book made the cut.
+2. Sort with `ORDER BY rating DESC`, so the highest-rated book comes first.
+3. Keep only the first five rows with `LIMIT 5`.
+
+Clause order matters: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, then `LIMIT` at the very end.
+
+```sql
+SELECT title, rating
+FROM books
+ORDER BY rating DESC
+LIMIT 5;
+```
+
+Once this runs, Ms. Ines can pin the result straight onto the board. Quest complete!$cq$, $cq$Finish the query: add `rating` as a sixth column (after `series`), sort the available books by `rating` from **highest** to lowest, and keep only the **top 5**. Keep all the other columns and the filter as they are.$cq$, $cq$Add `, rating` to the SELECT list, then `ORDER BY rating DESC` and `LIMIT 5` after the `WHERE` line.$cq$, $cq$SELECT title, author, genre, year, COALESCE(series, 'Standalone') AS series
+FROM books
+WHERE available = 1;
+-- Step 4: add rating, sort by it (highest first) and keep the top 5$cq$, $cq$CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author TEXT, genre TEXT, year INTEGER, pages INTEGER, rating REAL, available INTEGER, series TEXT);
+INSERT INTO books (title, author, genre, year, pages, rating, available, series) VALUES
+  ('The Clockwork Garden', 'Mira Okafor', 'Fantasy', 2015, 342, 4.5, 1, 'Gearbloom'),
+  ('Salt and Starlight', 'Jonas Reyes', 'Sci-Fi', 2019, 410, 4.2, 0, NULL),
+  ('A Recipe for Rain', 'Lena Park', 'Mystery', 2011, 288, 3.9, 1, NULL),
+  ('Dragons of the Low Tide', 'Mira Okafor', 'Fantasy', 2021, 505, 4.8, 1, 'Gearbloom'),
+  ('The Last Lighthouse', 'Theo Brandt', 'Mystery', 2008, 256, 4.1, 0, NULL),
+  ('Orbit of Small Things', 'Jonas Reyes', 'Sci-Fi', 2023, 380, 4.6, 1, 'Orbit Saga'),
+  ('The Quiet Map', 'Lena Park', 'Adventure', 2017, 198, 3.7, 1, NULL),
+  ('Moss and Mirrors', 'Ada Whitlock', 'Fantasy', 2012, 312, 4.0, 0, NULL),
+  ('Signals from the Deep', 'Theo Brandt', 'Sci-Fi', 2020, 450, 4.3, 1, NULL),
+  ('The Lantern Thief', 'Ada Whitlock', 'Adventure', 2018, 274, 4.4, 1, NULL);$cq$, $cq$[{"type":"code","name":"Sorts by rating, highest first","value":"/order\\s+by\\s+rating\\s+desc/i"},{"type":"code","name":"Keeps the top 5","value":"/\\blimit\\s+5\\b/i"},{"type":"result","name":"Shows the five best available books","value":"SELECT title, author, genre, year, COALESCE(series, 'Standalone'), rating FROM books WHERE available = 1 ORDER BY rating DESC LIMIT 5;"},{"type":"columns","name":"Columns are title, author, genre, year, series, rating","value":"title, author, genre, year, series, rating"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-library$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$sql-functions$cq$, $cq$Functions$cq$, $cq$## Text functions
+| Function | Example | Result |
+|---|---|---|
+| `UPPER(x)` | `UPPER('mochi')` | `MOCHI` |
+| `LOWER(x)` | `LOWER('BISCUIT')` | `biscuit` |
+| `LENGTH(x)` | `LENGTH('Pip')` | `3` |
+| `TRIM(x)` | `TRIM('  Fox  ')` | `Fox` |
+| `SUBSTR(x, start, count)` | `SUBSTR('ZPH-1001', 1, 3)` | `ZPH` |
+| `SUBSTR(x, start)` | `SUBSTR('ZPH-1001', 5)` | `1001` |
+| `REPLACE(x, find, swap)` | `REPLACE('sky_blue', '_', ' ')` | `sky blue` |
+
+Positions in `SUBSTR` start at **1**.
+
+## Gluing text with ||
+```sql
+SELECT name || ' the ' || title AS badge   -- Tova the Brave
+FROM adventurers;
+SELECT 'Lv ' || level FROM adventurers;    -- numbers become text
+```
+Spaces only appear if you add them: `'a' || 'b'` is `ab`.
+
+## Nesting
+```sql
+UPPER(TRIM(title))     -- innermost runs first: trim, then capitals
+```
+
+## Numbers
+```sql
+ROUND(3.14159, 2)      -- 3.14
+ROUND(2.6)             -- 3.0
+ABS(-7)                -- 7
+ABS(a - b)             -- distance between a and b
+450 / 1000             -- 0   (whole numbers: integer division)
+450 / 1000.0           -- 0.45
+```
+
+## CASE
+```sql
+SELECT name,
+       CASE
+         WHEN score >= 9000 THEN 'Gold'
+         WHEN score >= 5000 THEN 'Silver'
+         ELSE 'Bronze'
+       END AS medal
+FROM arcade_scores;
+```
+- The **first** true `WHEN` wins, so put the strictest test first.
+- No `ELSE` and no match gives `NULL`.
+- Don't forget `END`, and name the column with `AS`.
+
+Functions only change what the query shows, never the stored data.$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-text-functions$cq$, $cq$theory_practice$cq$, $cq$Shouting and Measuring Text$cq$, $cq$SQL comes with built-in **functions**: little helpers that take a value in parentheses and hand back a new one. Three handy ones for text:
+
+| Function | What it does | Example | Result |
+|---|---|---|---|
+| `UPPER(x)` | all capitals | `UPPER('mochi')` | `MOCHI` |
+| `LOWER(x)` | all small letters | `LOWER('BISCUIT')` | `biscuit` |
+| `LENGTH(x)` | number of characters | `LENGTH('Pip')` | `3` |
+
+You can use a function anywhere you'd write a column, and give the new column a friendly name with `AS`:
+
+```sql
+SELECT name, LENGTH(name) AS letters
+FROM pets;
+```
+
+```
+name    | letters
+--------+--------
+Mochi   | 5
+Pip     | 3
+(2 rows)
+```
+
+Functions never change the data stored in the table. They only change what your query shows.$cq$, $cq$The `pets` table lists the animals at a pet hotel. Show three columns, in this order:
+
+1. `name`
+2. the `species` in capital letters, named `species`
+3. the number of characters in the name, named `name_length`$cq$, $cq$Use `UPPER(species) AS species` and `LENGTH(name) AS name_length`.$cq$, $cq$-- Show name, UPPER species and name length
+SELECT name, species
+FROM pets;$cq$, $cq$CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT, age INTEGER);
+INSERT INTO pets (name, species, age) VALUES
+  ('Mochi', 'cat', 3),
+  ('Biscuit', 'dog', 5),
+  ('Pip', 'hamster', 1),
+  ('Sir Waddles', 'duck', 2),
+  ('Juniper', 'rabbit', 4);$cq$, $cq$[{"type":"code","name":"Uses UPPER","value":"/\\bupper\\s*\\(/i"},{"type":"code","name":"Uses LENGTH","value":"/\\blength\\s*\\(/i"},{"type":"result","name":"Shows name, loud species and name length","value":"SELECT name, UPPER(species), LENGTH(name) FROM pets;"},{"type":"columns","name":"Uses the right column names","value":"name, species, name_length"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-concat$cq$, $cq$theory_practice$cq$, $cq$Gluing Text Together$cq$, $cq$To join pieces of text into one, SQLite uses two pipe characters, `||`. It's called **concatenation**:
+
+```sql
+SELECT 'Level ' || 12 || ' unlocked!';
+```
+
+```
+'Level ' || 12 || ' unlocked!'
+------------------------------
+Level 12 unlocked!
+(1 row)
+```
+
+You can glue columns and fixed text together in any order. Numbers are turned into text automatically, but spaces only appear if you add them yourself:
+
+```sql
+SELECT first_name || ' ' || clan AS full_name
+FROM adventurers;
+```
+
+Forget the `' '` in the middle and you'd get `TovaIronroot` instead of `Tova Ironroot`. Because the result is a brand new column, it's a good habit to name it with `AS`.$cq$, $cq$The `adventurers` table lists a guild's members. Show two columns, in this order:
+
+1. `first_name`
+2. a badge named `badge` in the format `<first_name> the <title> (Lv <level>)`, for example `Tova the Brave (Lv 14)`$cq$, $cq$Chain everything with `||`: `first_name || ' the ' || title || ' (Lv ' || level || ')'`.$cq$, $cq$-- Build a badge for every adventurer
+SELECT first_name
+FROM adventurers;$cq$, $cq$CREATE TABLE adventurers (id INTEGER PRIMARY KEY, first_name TEXT, clan TEXT, title TEXT, level INTEGER);
+INSERT INTO adventurers (first_name, clan, title, level) VALUES
+  ('Tova', 'Ironroot', 'Brave', 14),
+  ('Emrys', 'Stormfeather', 'Wise', 22),
+  ('Lio', 'Quickstep', 'Swift', 8),
+  ('Nessa', 'Ironroot', 'Clever', 17);$cq$, $cq$[{"type":"code","name":"Uses the || operator","value":"/\\|\\|/"},{"type":"result","name":"Builds every badge","value":"SELECT first_name, first_name || ' the ' || title || ' (Lv ' || level || ')' FROM adventurers;"},{"type":"columns","name":"Names the columns first_name and badge","value":"first_name, badge"},{"type":"nocode","name":"Doesn't type the badges by hand","value":"/'Tova/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-substr-replace$cq$, $cq$theory_practice$cq$, $cq$Trimming, Slicing and Swapping$cq$, $cq$Real data is often a bit messy. These three functions help tidy it up:
+
+- `TRIM(x)` removes spaces from the start and end: `TRIM('  Cloud  ')` gives `Cloud`.
+- `SUBSTR(x, start, count)` cuts out part of the text. Positions start at **1**: `SUBSTR('NK-2024', 1, 2)` gives `NK`. Leave out `count` to keep everything to the end: `SUBSTR('NK-2024', 4)` gives `2024`.
+- `REPLACE(x, find, swap)` swaps every match: `REPLACE('red_and_white', '_', ' ')` gives `red and white`.
+
+```sql
+SELECT SUBSTR(code, 4) AS number,
+       REPLACE(code, '-', '/') AS slashed
+FROM tickets;
+```
+
+```
+number | slashed
+-------+--------
+2024   | NK/2024
+(1 row)
+```
+
+Functions can also be **nested**, one inside another, like `UPPER(TRIM(name))`. The innermost one runs first.$cq$, $cq$The `sneakers` table came from a sloppy spreadsheet. Show three tidy columns, in this order:
+
+1. `model` with the extra spaces removed, named `model`
+2. the first 3 characters of `sku` (the brand code), named `brand`
+3. `colorway` with every underscore `_` replaced by a space, named `colorway`$cq$, $cq$`TRIM(model)`, `SUBSTR(sku, 1, 3)` and `REPLACE(colorway, '_', ' ')`, each with an `AS` name.$cq$, $cq$-- Tidy up the sneakers
+SELECT model, sku, colorway
+FROM sneakers;$cq$, $cq$CREATE TABLE sneakers (id INTEGER PRIMARY KEY, model TEXT, sku TEXT, colorway TEXT, size REAL);
+INSERT INTO sneakers (model, sku, colorway, size) VALUES
+  ('  Cloud Hopper', 'ZPH-1001', 'sky_blue', 9.5),
+  ('Street Comet  ', 'VLT-2040', 'black_and_gold', 10),
+  (' Trail Fox ', 'ZPH-1187', 'forest_green', 8),
+  ('Neon Dash', 'KRA-0303', 'hot_pink_glow', 11);$cq$, $cq$[{"type":"code","name":"Uses TRIM","value":"/\\btrim\\s*\\(/i"},{"type":"code","name":"Uses SUBSTR","value":"/\\bsubstr\\s*\\(/i"},{"type":"code","name":"Uses REPLACE","value":"/\\breplace\\s*\\(/i"},{"type":"result","name":"Shows tidy model, brand and colorway","value":"SELECT TRIM(model), SUBSTR(sku, 1, 3), REPLACE(colorway, '_', ' ') FROM sneakers;"},{"type":"columns","name":"Names the columns model, brand, colorway","value":"model, brand, colorway"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-number-functions$cq$, $cq$theory_practice$cq$, $cq$Rounding and Distances$cq$, $cq$Numbers have helpers too:
+
+- `ROUND(x, digits)` rounds to that many decimal places: `ROUND(3.14159, 2)` gives `3.14`. With no digits, it rounds to a whole number (shown as `3.0`).
+- `ABS(x)` gives the **absolute value**, the distance from zero with the minus sign dropped: `ABS(-7)` gives `7`.
+
+They combine nicely with arithmetic. `ABS(a - b)` tells you how far apart two numbers are, no matter which one is bigger.
+
+Remember integer division: `450 / 1000` is `0`, because both numbers are whole. Divide by `1000.0` to keep the decimals:
+
+```sql
+SELECT ROUND(450 / 1000.0, 1) AS litres,
+       ABS(18 - 22) AS gap;
+```
+
+```
+litres | gap
+-------+----
+0.5    | 4
+(1 row)
+```$cq$, $cq$The `greenhouse` table tracks each plant's ideal and current temperature, plus its daily water in millilitres. Show three columns, in this order:
+
+1. `plant`
+2. how many degrees the current temperature is away from the target, always positive, named `temp_gap`
+3. the daily water in litres, rounded to 1 decimal place, named `litres`$cq$, $cq$`ABS(current_temp - target_temp)` and `ROUND(water_ml / 1000.0, 1)`. Don't forget the `.0`!$cq$, $cq$-- How far off is each plant, and how much water does it get?
+SELECT plant
+FROM greenhouse;$cq$, $cq$CREATE TABLE greenhouse (id INTEGER PRIMARY KEY, plant TEXT, target_temp INTEGER, current_temp INTEGER, water_ml INTEGER);
+INSERT INTO greenhouse (plant, target_temp, current_temp, water_ml) VALUES
+  ('Basil', 24, 21, 350),
+  ('Cactus', 28, 31, 40),
+  ('Fern', 19, 19, 820),
+  ('Tomato', 23, 17, 1460),
+  ('Orchid', 22, 25, 260);$cq$, $cq$[{"type":"code","name":"Uses ABS","value":"/\\babs\\s*\\(/i"},{"type":"code","name":"Uses ROUND","value":"/\\bround\\s*\\(/i"},{"type":"result","name":"Shows the temperature gap and litres","value":"SELECT plant, ABS(current_temp - target_temp), ROUND(water_ml / 1000.0, 1) FROM greenhouse;"},{"type":"columns","name":"Names the columns plant, temp_gap, litres","value":"plant, temp_gap, litres"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-case$cq$, $cq$theory_practice$cq$, $cq$Making Choices with CASE$cq$, $cq$`CASE` lets a query make decisions, like an *if / else* for each row:
+
+```sql
+SELECT player,
+       CASE
+         WHEN score >= 9000 THEN 'Gold'
+         WHEN score >= 5000 THEN 'Silver'
+         ELSE 'Bronze'
+       END AS medal
+FROM arcade_scores;
+```
+
+How it works:
+
+- SQL checks each `WHEN` from top to bottom and uses the `THEN` value of the **first** one that's true.
+- If none match, it uses the `ELSE` value. Without an `ELSE`, you'd get `NULL`.
+- `END` closes the whole thing, and `AS` names the new column.
+
+Order matters! A score of 9500 is also `>= 5000`, but because the Gold line comes first, it wins Gold.
+
+```
+player | medal
+-------+-------
+Kit    | Gold
+Rory   | Bronze
+(2 rows)
+```$cq$, $cq$The `snacks` table lists a café's treats. Show `name`, `calories` and a third column named `label`:
+
+- `Light` when calories are under 200,
+- `Medium` when calories are under 400,
+- `Hearty` for everything else.
+
+Keep the table's original row order.$cq$, $cq$`CASE WHEN calories < 200 THEN 'Light' WHEN calories < 400 THEN 'Medium' ELSE 'Hearty' END AS label`$cq$, $cq$-- Label every snack
+SELECT name, calories
+FROM snacks;$cq$, $cq$CREATE TABLE snacks (id INTEGER PRIMARY KEY, name TEXT, calories INTEGER, price REAL);
+INSERT INTO snacks (name, calories, price) VALUES
+  ('Fruit cup', 120, 3.5),
+  ('Cinnamon roll', 420, 4.25),
+  ('Granola bar', 200, 2.75),
+  ('Cheese toastie', 390, 5.5),
+  ('Mini muffin', 150, 1.95),
+  ('Brownie', 465, 3.75);$cq$, $cq$[{"type":"code","name":"Uses CASE ... END","value":"/\\bcase\\b[\\s\\S]*\\bend\\b/i"},{"type":"result","name":"Labels every snack correctly","value":"SELECT name, calories, CASE WHEN calories < 200 THEN 'Light' WHEN calories < 400 THEN 'Medium' ELSE 'Hearty' END FROM snacks;"},{"type":"columns","name":"Names the columns name, calories, label","value":"name, calories, label"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-sql-functions$cq$, $cq$mastery$cq$, $cq$Recap: Quest Board$cq$, $cq$This chapter gave you a toolbox for reshaping values in a query:
+
+- `UPPER`, `LOWER` and `LENGTH` for text,
+- `||` to glue pieces together,
+- `TRIM`, `SUBSTR` and `REPLACE` to clean and slice,
+- `ROUND` and `ABS` for numbers,
+- `CASE WHEN ... THEN ... ELSE ... END` for decisions.
+
+Functions can be nested, and the innermost one runs first. Time to use them together!$cq$, $cq$The tavern's `quests` table is a mess of stray spaces and odd capitals. Build a tidy quest board with three columns, in this order:
+
+1. `title` with extra spaces removed and written in capitals, named `quest`
+2. the reward in the format `<reward_gold> gold`, for example `120 gold`, named `reward`
+3. a column named `rank`: `S` when `danger` is 8 or more, `A` when it's 5 or more, otherwise `B`
+
+Sort the board by `danger` from highest to lowest.$cq$, $cq$`UPPER(TRIM(title))`, `reward_gold || ' gold'`, then a `CASE` with two `WHEN`s. Finish with `ORDER BY danger DESC`.$cq$, $cq$-- Build the tidy quest board
+SELECT title, reward_gold, danger
+FROM quests;$cq$, $cq$CREATE TABLE quests (id INTEGER PRIMARY KEY, title TEXT, reward_gold INTEGER, danger INTEGER);
+INSERT INTO quests (title, reward_gold, danger) VALUES
+  ('  rescue the baker''s cat', 40, 2),
+  ('Slay the Marsh Wyrm  ', 900, 9),
+  (' escort a Merchant ', 150, 5),
+  ('find the lost Lantern', 75, 3),
+  ('  Guard the North Gate', 220, 6);$cq$, $cq$[{"type":"code","name":"Uses CASE","value":"/\\bcase\\b/i"},{"type":"code","name":"Uses TRIM","value":"/\\btrim\\s*\\(/i"},{"type":"result","name":"Builds the sorted quest board","value":"SELECT UPPER(TRIM(title)), reward_gold || ' gold', CASE WHEN danger >= 8 THEN 'S' WHEN danger >= 5 THEN 'A' ELSE 'B' END FROM quests ORDER BY danger DESC;"},{"type":"columns","name":"Names the columns quest, reward, rank","value":"quest, reward, rank"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$sql-aggregates$cq$, $cq$Aggregates$cq$, $cq$## Aggregate functions
+| Function | Gives | NULLs |
+|---|---|---|
+| `COUNT(*)` | number of rows | counted |
+| `COUNT(col)` | rows where `col` has a value | skipped |
+| `SUM(col)` | total | skipped |
+| `AVG(col)` | average (always a decimal) | skipped |
+| `MIN(col)` / `MAX(col)` | smallest / largest | skipped |
+
+```sql
+SELECT COUNT(*) AS songs,
+       SUM(seconds) AS total,
+       ROUND(AVG(seconds), 1) AS average,
+       MAX(seconds) - MIN(seconds) AS spread
+FROM playlist;
+```
+Without `GROUP BY`, aggregates return **one row** for the whole table.
+
+## GROUP BY
+```sql
+SELECT hero, COUNT(*) AS items, SUM(gold_value) AS total_gold
+FROM loot
+GROUP BY hero
+ORDER BY total_gold DESC;
+```
+One result row per group. Every selected column should be in `GROUP BY` or inside an aggregate.
+
+## WHERE vs HAVING
+```sql
+SELECT flavor, COUNT(*) AS orders
+FROM smoothie_orders
+WHERE refunded = 0          -- filters rows, before grouping
+GROUP BY flavor
+HAVING COUNT(*) >= 3;       -- filters groups, after grouping
+```
+| | `WHERE` | `HAVING` |
+|---|---|---|
+| Filters | rows | groups |
+| Can use `COUNT`, `SUM`... | no | yes |
+
+## Clause order
+```
+SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...
+```
+
+## Watch out
+- `SELECT name, MAX(price)` doesn't reliably give the matching name. Use `ORDER BY price DESC LIMIT 1` to find the top row.
+- `AVG` of `4` and `5` is `4.5`; of `4` and `4` it's `4.0`.$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-count$cq$, $cq$theory_practice$cq$, $cq$Counting Rows$cq$, $cq$So far every query returned one result row per table row. **Aggregate functions** are different: they squash many rows into a single answer. The first one is `COUNT`.
+
+- `COUNT(*)` counts **every row**.
+- `COUNT(column)` counts only the rows where that column is **not NULL**.
+
+That difference is handy for spotting missing data:
+
+```sql
+SELECT COUNT(*) AS plants,
+       COUNT(last_watered) AS watered
+FROM houseplants;
+```
+
+```
+plants | watered
+-------+--------
+6      | 4
+(1 row)
+```
+
+Six plants, but only four have a watering date, so two are probably thirsty! You can also add a `WHERE` clause: it filters the rows first, and `COUNT` counts what's left.$cq$, $cq$The `sign_ups` table lists players who joined a summer tournament. Some never entered a team name, so their `team` is `NULL`.
+
+Looking **only at the `Pro` division**, return one row with two columns, in this order:
+
+1. the number of Pro sign-ups, named `players`
+2. how many of them have a team, named `with_team`$cq$, $cq$`COUNT(*)` and `COUNT(team)`, with `WHERE division = 'Pro'`.$cq$, $cq$-- Count the Pro sign-ups
+SELECT *
+FROM sign_ups;$cq$, $cq$CREATE TABLE sign_ups (id INTEGER PRIMARY KEY, gamer_tag TEXT, team TEXT, division TEXT);
+INSERT INTO sign_ups (gamer_tag, team, division) VALUES
+  ('PixelPanda', 'Byte Club', 'Pro'),
+  ('LagWizard', NULL, 'Rookie'),
+  ('NovaKick', 'Byte Club', 'Rookie'),
+  ('Glitchy', NULL, 'Pro'),
+  ('MossyRock', 'Turtle Power', 'Rookie'),
+  ('ZapZap', 'Turtle Power', 'Pro'),
+  ('Quill', NULL, 'Pro'),
+  ('Sprocket', 'Byte Club', 'Pro');$cq$, $cq$[{"type":"code","name":"Uses COUNT(*)","value":"/count\\s*\\(\\s*\\*\\s*\\)/i"},{"type":"code","name":"Counts the team column","value":"/count\\s*\\(\\s*team\\s*\\)/i"},{"type":"code","name":"Filters with WHERE","value":"/\\bwhere\\b/i"},{"type":"result","name":"Returns 5 Pro players, 3 with a team","value":"SELECT COUNT(*), COUNT(team) FROM sign_ups WHERE division = 'Pro';"},{"type":"columns","name":"Names the columns players and with_team","value":"players, with_team"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-sum-avg$cq$, $cq$theory_practice$cq$, $cq$Totals and Averages$cq$, $cq$Two more aggregates do the maths for you:
+
+- `SUM(column)` adds up all the values.
+- `AVG(column)` gives the average (the sum divided by how many values there are).
+
+Both skip `NULL` values. `AVG` always returns a decimal number, even for whole numbers, so it's common to wrap it in `ROUND`:
+
+```sql
+SELECT SUM(steps) AS total_steps,
+       ROUND(AVG(steps), 1) AS daily_average
+FROM walks;
+```
+
+```
+total_steps | daily_average
+------------+--------------
+24600       | 8200.0
+(1 row)
+```
+
+You can also aggregate a calculation, like `SUM(price * quantity)`: SQL works out the value for each row first, then adds the results.$cq$, $cq$The `playlist` table holds the songs for a road trip, with each song's length in seconds. Return one row with three columns, in this order:
+
+1. the number of songs, named `songs`
+2. the total length in seconds, named `total_seconds`
+3. the average length in seconds, rounded to 1 decimal place, named `avg_seconds`$cq$, $cq$`COUNT(*)`, `SUM(seconds)` and `ROUND(AVG(seconds), 1)`, each with an `AS` name.$cq$, $cq$-- Summarise the playlist
+SELECT title, seconds
+FROM playlist;$cq$, $cq$CREATE TABLE playlist (id INTEGER PRIMARY KEY, title TEXT, artist TEXT, seconds INTEGER);
+INSERT INTO playlist (title, artist, seconds) VALUES
+  ('Highway Sunrise', 'The Lanterns', 214),
+  ('Neon Raccoon', 'Synth Alley', 187),
+  ('Gas Station Tacos', 'Big Hat Trio', 241),
+  ('Windows Down', 'Lola Vey', 198),
+  ('Mile Marker 9', 'The Lanterns', 263),
+  ('Almost There', 'Synth Alley', 176);$cq$, $cq$[{"type":"code","name":"Uses SUM","value":"/\\bsum\\s*\\(/i"},{"type":"code","name":"Uses AVG","value":"/\\bavg\\s*\\(/i"},{"type":"result","name":"Returns 6 songs, 1279 seconds, 213.2 average","value":"SELECT COUNT(*), SUM(seconds), ROUND(AVG(seconds), 1) FROM playlist;"},{"type":"columns","name":"Names the columns songs, total_seconds, avg_seconds","value":"songs, total_seconds, avg_seconds"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-min-max$cq$, $cq$theory_practice$cq$, $cq$Smallest and Biggest$cq$, $cq$`MIN(column)` finds the smallest value and `MAX(column)` the largest. Like the other aggregates, they ignore `NULL`s.
+
+They work on text too: for text, "smallest" means first in alphabetical order.
+
+```sql
+SELECT MIN(price) AS cheapest,
+       MAX(price) AS priciest,
+       MAX(price) - MIN(price) AS price_range
+FROM cupcakes;
+```
+
+```
+cheapest | priciest | price_range
+---------+----------+------------
+2        | 6        | 4
+(1 row)
+```
+
+Notice the last column: you can do arithmetic with aggregate results, just like with normal columns.
+
+One thing to watch out for: `SELECT name, MAX(price)` looks like it would give you the name of the priciest cupcake, but mixing plain columns with aggregates like this isn't reliable. To find *which* row has the top value, use `ORDER BY price DESC LIMIT 1` instead.$cq$, $cq$The `sunflowers` table records the height in centimetres of each sunflower in a growing contest. Only look at the flowers in the `Junior` category. Return one row with three columns, in this order:
+
+1. the shortest height, named `shortest`
+2. the tallest height, named `tallest`
+3. the difference between them, named `spread`$cq$, $cq$`MIN(height_cm)`, `MAX(height_cm)` and `MAX(height_cm) - MIN(height_cm)`, plus `WHERE category = 'Junior'`.$cq$, $cq$-- Find the shortest and tallest Junior sunflowers
+SELECT grower, height_cm
+FROM sunflowers;$cq$, $cq$CREATE TABLE sunflowers (id INTEGER PRIMARY KEY, grower TEXT, category TEXT, height_cm INTEGER);
+INSERT INTO sunflowers (grower, category, height_cm) VALUES
+  ('Ivy', 'Junior', 142),
+  ('Marco', 'Open', 305),
+  ('Bea', 'Junior', 188),
+  ('Otis', 'Junior', 97),
+  ('Priya', 'Open', 262),
+  ('Finn', 'Junior', 171),
+  ('Hana', 'Open', 340);$cq$, $cq$[{"type":"code","name":"Uses MIN","value":"/\\bmin\\s*\\(/i"},{"type":"code","name":"Uses MAX","value":"/\\bmax\\s*\\(/i"},{"type":"result","name":"Returns 97, 188 and 91","value":"SELECT MIN(height_cm), MAX(height_cm), MAX(height_cm) - MIN(height_cm) FROM sunflowers WHERE category = 'Junior';"},{"type":"columns","name":"Names the columns shortest, tallest, spread","value":"shortest, tallest, spread"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-group-by$cq$, $cq$theory_practice$cq$, $cq$Grouping Rows$cq$, $cq$Aggregates so far gave one answer for the whole table. `GROUP BY` splits the rows into **groups** that share a value, then runs the aggregates once per group:
+
+```sql
+SELECT hero, COUNT(*) AS items
+FROM loot
+GROUP BY hero;
+```
+
+Think of it as sorting loot into a pile for each hero, then counting each pile:
+
+```
+hero  | items
+------+------
+Aria  | 3
+Bram  | 2
+(2 rows)
+```
+
+The rule of thumb: every column in your `SELECT` should either be in the `GROUP BY` or be inside an aggregate. `hero` is grouped, and `COUNT(*)` is an aggregate, so this works.
+
+The order of clauses is `SELECT ... FROM ... WHERE ... GROUP BY ... ORDER BY ...`. You can sort by an aggregate's alias too, like `ORDER BY items DESC`.$cq$, $cq$The `loot` table lists treasure found on a dungeon run. For each `hero`, show three columns, in this order:
+
+1. `hero`
+2. how many items they found, named `items`
+3. the total `gold_value` of their items, named `total_gold`
+
+Sort by `total_gold` from highest to lowest.$cq$, $cq$`SELECT hero, COUNT(*) AS items, SUM(gold_value) AS total_gold FROM loot GROUP BY hero`, then add `ORDER BY`.$cq$, $cq$-- Total up each hero's loot
+SELECT hero, item, gold_value
+FROM loot;$cq$, $cq$CREATE TABLE loot (id INTEGER PRIMARY KEY, hero TEXT, item TEXT, gold_value INTEGER);
+INSERT INTO loot (hero, item, gold_value) VALUES
+  ('Aria', 'Moonstone ring', 120),
+  ('Bram', 'Dented shield', 15),
+  ('Cleo', 'Silver arrows', 60),
+  ('Aria', 'Spell scroll', 45),
+  ('Bram', 'Dragon tooth', 300),
+  ('Cleo', 'Elven cloak', 210),
+  ('Aria', 'Healing potion', 25),
+  ('Cleo', 'Lucky coin', 5);$cq$, $cq$[{"type":"code","name":"Uses GROUP BY","value":"/group\\s+by\\s+hero/i"},{"type":"result","name":"Shows each hero's items and gold, richest first","value":"SELECT hero, COUNT(*), SUM(gold_value) AS t FROM loot GROUP BY hero ORDER BY t DESC;"},{"type":"columns","name":"Names the columns hero, items, total_gold","value":"hero, items, total_gold"},{"type":"nocode","name":"Doesn't type the totals by hand","value":"/\\b(315|275|190)\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-having$cq$, $cq$theory_practice$cq$, $cq$Filtering Groups with HAVING$cq$, $cq$`WHERE` filters **rows** before they're grouped, so it can't look at aggregate results. To filter **groups** after they're built, use `HAVING`:
+
+```sql
+SELECT drink, COUNT(*) AS orders
+FROM cafe_orders
+WHERE size <> 'small'
+GROUP BY drink
+HAVING COUNT(*) >= 3;
+```
+
+Step by step:
+
+1. `WHERE` throws away the small drinks.
+2. `GROUP BY` makes one group per drink.
+3. `HAVING` keeps only groups with at least 3 orders.
+
+| | `WHERE` | `HAVING` |
+|---|---|---|
+| Filters | single rows | whole groups |
+| Runs | before grouping | after grouping |
+| Can use `COUNT`, `SUM`... | no | yes |
+
+The full clause order is `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT`.$cq$, $cq$The `smoothie_orders` table lists a juice bar's orders. Ignore refunded orders (`refunded = 1`). Then, for each `flavor` that was ordered **at least 3 times**, show:
+
+1. `flavor`
+2. the number of orders, named `orders`
+3. the total amount earned (`price` added up), named `revenue`
+
+Sort by `revenue` from highest to lowest.$cq$, $cq$`WHERE refunded = 0`, then `GROUP BY flavor`, then `HAVING COUNT(*) >= 3`, then `ORDER BY revenue DESC`.$cq$, $cq$-- Popular smoothies only
+SELECT flavor, COUNT(*) AS orders, SUM(price) AS revenue
+FROM smoothie_orders
+GROUP BY flavor;$cq$, $cq$CREATE TABLE smoothie_orders (id INTEGER PRIMARY KEY, flavor TEXT, price REAL, refunded INTEGER);
+INSERT INTO smoothie_orders (flavor, price, refunded) VALUES
+  ('Mango Tango', 6.5, 0),
+  ('Berry Blast', 5.0, 0),
+  ('Green Machine', 7.0, 0),
+  ('Mango Tango', 6.5, 0),
+  ('Berry Blast', 5.0, 1),
+  ('Choco Banana', 6.0, 0),
+  ('Green Machine', 7.0, 0),
+  ('Berry Blast', 5.0, 0),
+  ('Mango Tango', 6.5, 0),
+  ('Green Machine', 7.0, 1),
+  ('Berry Blast', 5.0, 0);$cq$, $cq$[{"type":"code","name":"Uses HAVING","value":"/\\bhaving\\b/i"},{"type":"code","name":"Uses WHERE to drop refunds","value":"/\\bwhere\\b/i"},{"type":"result","name":"Shows only popular flavors, best earner first","value":"SELECT flavor, COUNT(*), SUM(price) AS r FROM smoothie_orders WHERE refunded = 0 GROUP BY flavor HAVING COUNT(*) >= 3 ORDER BY r DESC;"},{"type":"columns","name":"Names the columns flavor, orders, revenue","value":"flavor, orders, revenue"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-sql-aggregates$cq$, $cq$mastery$cq$, $cq$Recap: Arcade Night$cq$, $cq$Aggregates turn many rows into a summary:
+
+- `COUNT(*)` counts rows, `COUNT(col)` skips NULLs.
+- `SUM`, `AVG`, `MIN` and `MAX` do the maths (wrap `AVG` in `ROUND`).
+- `GROUP BY` gives one summary row per group.
+- `WHERE` filters rows before grouping; `HAVING` filters groups after.
+
+Clause order: `SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT`.$cq$, $cq$The `arcade_plays` table logs every game played at last night's arcade party. Practice rounds (`practice = 1`) don't count. For each `game` with **at least 2** real plays, show:
+
+1. `game`
+2. the number of real plays, named `plays`
+3. the best score, named `best`
+4. the average score rounded to 1 decimal place, named `average`
+
+Sort by `best` from highest to lowest.$cq$, $cq$`WHERE practice = 0`, `GROUP BY game`, `HAVING COUNT(*) >= 2`, `ORDER BY best DESC`.$cq$, $cq$-- Summarise arcade night
+SELECT *
+FROM arcade_plays;$cq$, $cq$CREATE TABLE arcade_plays (id INTEGER PRIMARY KEY, player TEXT, game TEXT, score INTEGER, practice INTEGER);
+INSERT INTO arcade_plays (player, game, score, practice) VALUES
+  ('Kit', 'Galaxy Blasters', 8200, 0),
+  ('Rory', 'Pac-Pal', 3100, 0),
+  ('Kit', 'Pac-Pal', 9900, 1),
+  ('June', 'Galaxy Blasters', 7450, 0),
+  ('Rory', 'Turbo Kart', 5600, 0),
+  ('June', 'Pac-Pal', 4025, 0),
+  ('Kit', 'Turbo Kart', 6100, 1),
+  ('Rory', 'Galaxy Blasters', 9100, 0),
+  ('June', 'Pinball Wizard', 12000, 0);$cq$, $cq$[{"type":"code","name":"Uses GROUP BY","value":"/group\\s+by/i"},{"type":"code","name":"Uses HAVING","value":"/\\bhaving\\b/i"},{"type":"result","name":"Shows the right games, best first","value":"SELECT game, COUNT(*), MAX(score) AS b, ROUND(AVG(score), 1) FROM arcade_plays WHERE practice = 0 GROUP BY game HAVING COUNT(*) >= 2 ORDER BY b DESC;"},{"type":"columns","name":"Names the columns game, plays, best, average","value":"game, plays, best, average"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-aggregates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$sql-creating-tables$cq$, $cq$Creating Tables$cq$, $cq$## CREATE TABLE
+```sql
+CREATE TABLE plants (
+  name TEXT,
+  species TEXT,
+  water_days INTEGER
+);
+CREATE TABLE IF NOT EXISTS plants (...);  -- no error if it exists
+```
+A new table starts empty: columns, no rows.
+
+## Data types
+| Type | Holds | Example |
+|---|---|---|
+| `INTEGER` | whole numbers | `7`, `-3` |
+| `REAL` | decimals | `4.99` |
+| `TEXT` | words | `'Latte'` |
+| `BLOB` | raw bytes | images, files |
+| `NULL` | no value | `NULL` |
+
+SQLite is relaxed about types, but pick the right one anyway.
+
+## Constraints
+```sql
+CREATE TABLE members (
+  id INTEGER PRIMARY KEY,          -- unique row id, auto-numbered
+  username TEXT NOT NULL UNIQUE,   -- required, no duplicates
+  level INTEGER DEFAULT 1          -- used when no value is given
+);
+```
+
+## ALTER TABLE
+```sql
+ALTER TABLE pets ADD COLUMN age INTEGER;         -- existing rows get NULL
+ALTER TABLE pets RENAME COLUMN species TO kind;
+ALTER TABLE pets RENAME TO animals;
+ALTER TABLE pets DROP COLUMN age;
+```
+
+## DROP TABLE
+```sql
+DROP TABLE pets_backup;
+DROP TABLE IF EXISTS pets_backup;  -- no error if already gone
+```
+Dropping deletes the table and all its rows. No undo!$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-create-table$cq$, $cq$theory_practice$cq$, $cq$Creating a Table$cq$, $cq$So far you have read tables that already existed. Now you get to build your own! `CREATE TABLE` makes a brand-new, empty table. You give it a name, then list its columns inside parentheses, separated by commas:
+
+```sql
+CREATE TABLE snacks (
+  name TEXT,
+  crunchy INTEGER
+);
+```
+
+Each column gets a **name** and a **type**: `TEXT` for words, `INTEGER` for whole numbers. (You will meet all the types in the next lesson.)
+
+The new table has columns but no rows yet. You can still look at it:
+
+```sql
+SELECT * FROM snacks;
+```
+
+Because it is empty, the console just shows the column names. Filling tables with rows comes in the next chapter.$cq$, $cq$Create a table named `plants` with three columns, in this order:
+
+1. `name` of type `TEXT`
+2. `species` of type `TEXT`
+3. `water_days` of type `INTEGER` (how many days between waterings)$cq$, $cq$Start with `CREATE TABLE plants (` and list `name TEXT, species TEXT, water_days INTEGER`, then close the parenthesis and add `;`.$cq$, $cq$-- Create the plants table below$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses CREATE TABLE","value":"/create\\s+table/i"},{"type":"expr","name":"The plants table exists","value":"SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'plants'"},{"type":"expr","name":"It has exactly three columns","value":"SELECT COUNT(*) = 3 FROM pragma_table_info('plants')"},{"type":"expr","name":"Columns are name, species, water_days in that order","value":"SELECT group_concat(name, ',') = 'name,species,water_days' FROM (SELECT name FROM pragma_table_info('plants') ORDER BY cid)"},{"type":"expr","name":"Column types are TEXT, TEXT, INTEGER","value":"SELECT COUNT(*) = 3 FROM pragma_table_info('plants') WHERE (name IN ('name', 'species') AND type = 'TEXT') OR (name = 'water_days' AND type = 'INTEGER')"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-creating-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-data-types$cq$, $cq$theory_practice$cq$, $cq$Data Types$cq$, $cq$Every column has a **type** that says what kind of value it is meant to hold. SQLite has five storage types:
+
+| Type | Holds | Example |
+|---|---|---|
+| `INTEGER` | whole numbers | `3`, `-12` |
+| `REAL` | numbers with decimals | `4.50` |
+| `TEXT` | words and characters | `'Latte'` |
+| `BLOB` | raw bytes (images, files) | rarely typed by hand |
+| `NULL` | "no value" | `NULL` |
+
+`NULL` isn't a type you write after a column name; it's the special empty value any column can hold.
+
+```sql
+CREATE TABLE drinks (
+  name TEXT,
+  size_ml INTEGER,
+  price REAL
+);
+```
+
+SQLite is famously relaxed: it will usually let you put text into an `INTEGER` column without complaining. Still, picking the right type documents your intent and makes sorting and maths behave the way you expect. Prices with cents? `REAL`. Counts of things? `INTEGER`.$cq$, $cq$A café needs a menu. Create a table named `menu_items` with these columns, in this order:
+
+1. `name`: `TEXT`
+2. `price`: `REAL`
+3. `stock`: `INTEGER`
+4. `notes`: `TEXT`$cq$, $cq$Prices have decimals, so `price REAL`. Stock counts whole items, so `stock INTEGER`.$cq$, $cq$-- Create the menu_items table$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The menu_items table exists","value":"SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'menu_items'"},{"type":"expr","name":"Columns are name, price, stock, notes in that order","value":"SELECT group_concat(name, ',') = 'name,price,stock,notes' FROM (SELECT name FROM pragma_table_info('menu_items') ORDER BY cid)"},{"type":"expr","name":"price is REAL","value":"SELECT COUNT(*) FROM pragma_table_info('menu_items') WHERE name = 'price' AND type = 'REAL'"},{"type":"expr","name":"stock is INTEGER","value":"SELECT COUNT(*) FROM pragma_table_info('menu_items') WHERE name = 'stock' AND type = 'INTEGER'"},{"type":"expr","name":"name and notes are TEXT","value":"SELECT COUNT(*) = 2 FROM pragma_table_info('menu_items') WHERE name IN ('name', 'notes') AND type = 'TEXT'"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-creating-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-constraints$cq$, $cq$theory_practice$cq$, $cq$Constraints$cq$, $cq$**Constraints** are rules a column must follow. The database checks them for you and refuses data that breaks them. Write them after the column's type:
+
+| Constraint | Rule |
+|---|---|
+| `PRIMARY KEY` | identifies each row; no two rows share it |
+| `NOT NULL` | the column must always have a value |
+| `UNIQUE` | no two rows may have the same value |
+| `DEFAULT x` | if no value is given, use `x` |
+
+```sql
+CREATE TABLE badges (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  points INTEGER DEFAULT 10
+);
+```
+
+An `INTEGER PRIMARY KEY` is special in SQLite: if you leave it out when adding a row, the database fills in the next number (1, 2, 3...) for you.
+
+You can stack several constraints on one column, like `NOT NULL UNIQUE` above.$cq$, $cq$Finish the `members` table for a gaming club so its columns have these rules (keep the order):
+
+1. `id`: `INTEGER`, the `PRIMARY KEY`
+2. `username`: `TEXT`, must be `NOT NULL` and `UNIQUE`
+3. `level`: `INTEGER` with a `DEFAULT` of `1`$cq$, $cq$Write each constraint right after the type: `username TEXT NOT NULL UNIQUE`, `level INTEGER DEFAULT 1`.$cq$, $cq$CREATE TABLE members (
+  id INTEGER,
+  username TEXT,
+  level INTEGER
+);$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"id is the INTEGER primary key","value":"SELECT pk = 1 AND type = 'INTEGER' FROM pragma_table_info('members') WHERE name = 'id'"},{"type":"expr","name":"username is TEXT and NOT NULL","value":"SELECT \"notnull\" = 1 AND type = 'TEXT' FROM pragma_table_info('members') WHERE name = 'username'"},{"type":"expr","name":"username is UNIQUE","value":"SELECT COUNT(*) FROM pragma_index_list('members') AS il, pragma_index_info(il.name) AS ii WHERE il.\"unique\" = 1 AND ii.name = 'username'"},{"type":"expr","name":"level is INTEGER and defaults to 1","value":"SELECT dflt_value = '1' AND type = 'INTEGER' FROM pragma_table_info('members') WHERE name = 'level'"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-creating-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-alter-drop$cq$, $cq$theory_practice$cq$, $cq$Changing and Dropping Tables$cq$, $cq$Plans change, and tables can change with them. `ALTER TABLE` reshapes a table that already exists:
+
+```sql
+-- add a new column at the end
+ALTER TABLE robots ADD COLUMN battery INTEGER;
+
+-- rename a column
+ALTER TABLE robots RENAME COLUMN model TO series;
+
+-- rename the whole table
+ALTER TABLE robots RENAME TO droids;
+```
+
+Rows already in the table get `NULL` in a newly added column (or its `DEFAULT`, if you give one).
+
+When a table isn't needed at all any more, `DROP TABLE` deletes it, rows and all:
+
+```sql
+DROP TABLE IF EXISTS old_robots;
+```
+
+`IF EXISTS` avoids an error if the table is already gone. Be careful: dropping a table can't be undone!$cq$, $cq$This lesson has two tables: `pets` and `pets_backup` (check the **Tables** tab). Write three statements:
+
+1. Add a column `age` of type `INTEGER` to `pets`.
+2. Rename the `species` column of `pets` to `kind`.
+3. Drop the `pets_backup` table.$cq$, $cq$`ALTER TABLE pets ADD COLUMN age INTEGER;`, then `ALTER TABLE pets RENAME COLUMN species TO kind;`, then `DROP TABLE ...;`.$cq$, $cq$-- 1. Add the age column
+
+-- 2. Rename species to kind
+
+-- 3. Drop pets_backup$cq$, $cq$CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT);
+INSERT INTO pets (name, species) VALUES
+  ('Mochi', 'cat'),
+  ('Pickle', 'hamster'),
+  ('Biscuit', 'dog');
+CREATE TABLE pets_backup (id INTEGER, name TEXT, species TEXT);
+INSERT INTO pets_backup VALUES (1, 'Mochi', 'cat');$cq$, $cq$[{"type":"expr","name":"pets has an INTEGER age column","value":"SELECT COUNT(*) FROM pragma_table_info('pets') WHERE name = 'age' AND type = 'INTEGER'"},{"type":"expr","name":"species was renamed to kind","value":"SELECT (SELECT COUNT(*) FROM pragma_table_info('pets') WHERE name = 'kind') = 1 AND (SELECT COUNT(*) FROM pragma_table_info('pets') WHERE name = 'species') = 0"},{"type":"expr","name":"The pets keep their data","value":"SELECT COUNT(*) = 3 AND SUM(kind = 'hamster' AND name = 'Pickle') = 1 FROM pets"},{"type":"expr","name":"pets_backup is gone","value":"SELECT COUNT(*) = 0 FROM sqlite_master WHERE type = 'table' AND name = 'pets_backup'"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-creating-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-sql-tables$cq$, $cq$mastery$cq$, $cq$Recap: Tables$cq$, $cq$You can now design tables yourself:
+
+- `CREATE TABLE name (column TYPE, ...)` builds a table.
+- Types: `INTEGER`, `REAL`, `TEXT`, `BLOB` (plus the empty value `NULL`).
+- Constraints: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `DEFAULT`.
+- `ALTER TABLE` adds or renames columns or renames a table; `DROP TABLE` removes one.
+
+Time to build a quest board from scratch and clear away the old notes.$cq$, $cq$The **Tables** tab shows an old `quest_notes` table that is no longer needed.
+
+1. Create a table named `quests` with these columns, in this order:
+   - `id`: `INTEGER PRIMARY KEY`
+   - `title`: `TEXT`, `NOT NULL` and `UNIQUE`
+   - `reward`: `INTEGER` with a `DEFAULT` of `0`
+   - `region`: `TEXT`
+2. Add a column `difficulty` of type `TEXT` to `quests` using `ALTER TABLE`.
+3. Drop the `quest_notes` table.$cq$, $cq$Build the table first, then one `ALTER TABLE quests ADD COLUMN ...;` and one `DROP TABLE ...;`.$cq$, $cq$-- Build the quests table, then tidy up$cq$, $cq$CREATE TABLE quest_notes (note TEXT);
+INSERT INTO quest_notes VALUES
+  ('Find the lost lantern'),
+  ('Ask the blacksmith about swords'),
+  ('Feed the dragon (carefully)');$cq$, $cq$[{"type":"code","name":"Uses ALTER TABLE to add difficulty","value":"/alter\\s+table\\s+quests\\s+add\\s+(column\\s+)?difficulty/i"},{"type":"expr","name":"quests has id, title, reward, region, difficulty in that order","value":"SELECT group_concat(name, ',') = 'id,title,reward,region,difficulty' FROM (SELECT name FROM pragma_table_info('quests') ORDER BY cid)"},{"type":"expr","name":"id is an INTEGER primary key","value":"SELECT pk = 1 AND type = 'INTEGER' FROM pragma_table_info('quests') WHERE name = 'id'"},{"type":"expr","name":"title is TEXT, NOT NULL and UNIQUE","value":"SELECT (SELECT \"notnull\" = 1 AND type = 'TEXT' FROM pragma_table_info('quests') WHERE name = 'title') AND (SELECT COUNT(*) FROM pragma_index_list('quests') AS il, pragma_index_info(il.name) AS ii WHERE il.\"unique\" = 1 AND ii.name = 'title')"},{"type":"expr","name":"reward defaults to 0, region and difficulty are TEXT, quest_notes is gone","value":"SELECT (SELECT dflt_value = '0' AND type = 'INTEGER' FROM pragma_table_info('quests') WHERE name = 'reward') AND (SELECT COUNT(*) = 2 FROM pragma_table_info('quests') WHERE name IN ('region', 'difficulty') AND type = 'TEXT') AND (SELECT COUNT(*) = 0 FROM sqlite_master WHERE type = 'table' AND name = 'quest_notes')"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-creating-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$sql-changing-data$cq$, $cq$Changing Data$cq$, $cq$## INSERT one row
+```sql
+INSERT INTO playlist (title, artist, minutes)
+VALUES ('Neon Rain', 'The Pixels', 4);
+```
+Values line up with the listed columns. Left-out columns get their `DEFAULT` or `NULL`; an `INTEGER PRIMARY KEY` numbers itself.
+
+## INSERT several rows
+```sql
+INSERT INTO sneakers (model, brand, price)
+VALUES
+  ('Cloud Hopper', 'Zoomly', 89.99),
+  ('Street Comet', 'Kicko', 74.5);
+```
+
+## UPDATE
+```sql
+UPDATE garden
+SET height_cm = 35, watered = 'yes'
+WHERE name = 'Fern';
+
+UPDATE games SET stock = stock + 10 WHERE stock = 0;  -- use the old value
+```
+
+## DELETE
+```sql
+DELETE FROM backpack
+WHERE value < 5;
+```
+`DELETE` removes rows; the table stays. `DROP TABLE` removes the table.
+
+## Forgetting WHERE
+| Statement | What happens |
+|---|---|
+| `UPDATE t SET x = 0;` | **every** row changes |
+| `DELETE FROM t;` | **every** row is deleted |
+
+Preview first: run `SELECT * FROM t WHERE ...;` with the same `WHERE`.
+
+## Seeing the result
+`INSERT`, `UPDATE` and `DELETE` print nothing. Add a `SELECT * FROM t;` afterwards to check.$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-insert$cq$, $cq$theory_practice$cq$, $cq$Adding a Row$cq$, $cq$Empty tables are no fun. `INSERT INTO` adds a new row. Name the table, list the columns you are filling, then give the matching values in the same order:
+
+```sql
+INSERT INTO arcade_scores (player, game, score)
+VALUES ('Nova', 'Space Dodge', 4200);
+```
+
+- The values line up with the columns one by one: `'Nova'` goes into `player`, `4200` into `score`.
+- Text needs single quotes; numbers don't.
+- Any column you leave out gets its `DEFAULT`, or `NULL` if it has none. An `INTEGER PRIMARY KEY` like `id` numbers itself, so you can skip it.
+
+Naming the columns is a good habit: your statement still works if someone adds a column later, and anyone reading it can see exactly what goes where.
+
+An `INSERT` doesn't print anything. Add a `SELECT` afterwards to see your new row.$cq$, $cq$The `playlist` table has three songs (see the **Tables** tab). Add a new song, naming the columns `title`, `artist` and `minutes`:
+
+- title: `Neon Rain`
+- artist: `The Pixels`
+- minutes: `4`
+
+Let `id` fill itself in.$cq$, $cq$`INSERT INTO playlist (title, artist, minutes) VALUES (...);` with the three values in the same order.$cq$, $cq$-- Add Neon Rain to the playlist
+
+SELECT * FROM playlist;$cq$, $cq$CREATE TABLE playlist (id INTEGER PRIMARY KEY, title TEXT, artist TEXT, minutes INTEGER);
+INSERT INTO playlist (title, artist, minutes) VALUES
+  ('Lofi Sunrise', 'Mellow Cat', 3),
+  ('Boss Battle', 'Chiptune Crew', 5),
+  ('Rainy Window', 'Mellow Cat', 4);$cq$, $cq$[{"type":"code","name":"Uses INSERT INTO playlist","value":"/insert\\s+into\\s+playlist/i"},{"type":"code","name":"Names the columns","value":"/playlist\\s*\\(\\s*title\\s*,\\s*artist\\s*,\\s*minutes\\s*\\)/i"},{"type":"expr","name":"The playlist now has four songs","value":"SELECT COUNT(*) = 4 FROM playlist"},{"type":"expr","name":"Neon Rain was added correctly","value":"SELECT COUNT(*) = 1 FROM playlist WHERE title = 'Neon Rain' AND artist = 'The Pixels' AND minutes = 4 AND id = 4"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-changing-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-insert-many$cq$, $cq$theory_practice$cq$, $cq$Adding Several Rows$cq$, $cq$Got a whole box of new stuff? One `INSERT` can add many rows at once. Write `VALUES` once, then list each row in its own parentheses, separated by commas:
+
+```sql
+INSERT INTO plushies (name, animal, price)
+VALUES
+  ('Sir Fluff', 'bunny', 12.5),
+  ('Captain Paws', 'cat', 15.0),
+  ('Wobbles', 'penguin', 9.0);
+```
+
+Every row must give values for the same columns, in the same order. Only the last row ends with the semicolon.
+
+This is tidier than three separate `INSERT` statements, and the database adds all the rows in one go.$cq$, $cq$A new shipment arrived for the `sneakers` table. Using **one** `INSERT` statement, add these three pairs, filling the columns `model`, `brand`, `size` and `price`:
+
+| model | brand | size | price |
+|---|---|---|---|
+| Cloud Hopper | Zoomly | 42 | 89.99 |
+| Street Comet | Kicko | 39 | 74.5 |
+| Trail Ghost | Zoomly | 44 | 120.0 |$cq$, $cq$One `INSERT INTO sneakers (model, brand, size, price) VALUES`, then three `(...)` groups separated by commas.$cq$, $cq$-- Add the three new pairs in one INSERT
+
+SELECT * FROM sneakers;$cq$, $cq$CREATE TABLE sneakers (id INTEGER PRIMARY KEY, model TEXT, brand TEXT, size INTEGER, price REAL);
+INSERT INTO sneakers (model, brand, size, price) VALUES
+  ('Retro Blaze', 'Kicko', 41, 65.0),
+  ('Sky Runner', 'Zoomly', 43, 99.99);$cq$, $cq$[{"type":"code","name":"Adds several rows in one VALUES list","value":"/values\\s*\\([^;]*\\)\\s*,\\s*\\(/i"},{"type":"expr","name":"There are now five pairs","value":"SELECT COUNT(*) = 5 FROM sneakers"},{"type":"expr","name":"Cloud Hopper is correct","value":"SELECT COUNT(*) = 1 FROM sneakers WHERE model = 'Cloud Hopper' AND brand = 'Zoomly' AND size = 42 AND price = 89.99"},{"type":"expr","name":"Street Comet and Trail Ghost are correct","value":"SELECT COUNT(*) = 2 FROM sneakers WHERE (model = 'Street Comet' AND brand = 'Kicko' AND size = 39 AND price = 74.5) OR (model = 'Trail Ghost' AND brand = 'Zoomly' AND size = 44 AND price = 120)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-changing-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-update$cq$, $cq$theory_practice$cq$, $cq$Updating Rows$cq$, $cq$Data changes all the time: a plant grows, a price goes up. `UPDATE` changes values in rows that already exist:
+
+```sql
+UPDATE robots
+SET battery = 100, status = 'ready'
+WHERE name = 'Bolt';
+```
+
+- `SET` lists the new values; separate several with commas.
+- `WHERE` picks which rows change, exactly like in a `SELECT`.
+- A new value can use the old one: `SET battery = battery - 10`.
+
+**Watch out:** without `WHERE`, *every* row is updated. `UPDATE robots SET battery = 0;` drains every robot at once! A handy trick is to write the `WHERE` part first, or test it with a `SELECT ... WHERE ...` to check which rows it matches.$cq$, $cq$In the `garden` table, the plant named `Fern` has just grown and been watered. Update **only** that row so that:
+
+- `height_cm` becomes `35`
+- `watered` becomes `'yes'`$cq$, $cq$`UPDATE garden SET height_cm = 35, watered = 'yes' WHERE name = 'Fern';`$cq$, $cq$-- Update the Fern row
+
+SELECT * FROM garden;$cq$, $cq$CREATE TABLE garden (id INTEGER PRIMARY KEY, name TEXT, height_cm INTEGER, watered TEXT);
+INSERT INTO garden (name, height_cm, watered) VALUES
+  ('Basil', 18, 'no'),
+  ('Fern', 30, 'no'),
+  ('Cactus', 12, 'no'),
+  ('Sunflower', 90, 'yes');$cq$, $cq$[{"type":"code","name":"Uses UPDATE with WHERE","value":"/update\\s+garden[\\s\\S]*\\bwhere\\b/i"},{"type":"expr","name":"Fern is 35 cm and watered","value":"SELECT height_cm = 35 AND watered = 'yes' FROM garden WHERE name = 'Fern'"},{"type":"expr","name":"The other plants are unchanged","value":"SELECT COUNT(*) = 3 FROM garden WHERE (name = 'Basil' AND height_cm = 18 AND watered = 'no') OR (name = 'Cactus' AND height_cm = 12 AND watered = 'no') OR (name = 'Sunflower' AND height_cm = 90 AND watered = 'yes')"},{"type":"expr","name":"Still four plants","value":"SELECT COUNT(*) = 4 FROM garden"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-changing-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-delete$cq$, $cq$theory_practice$cq$, $cq$Deleting Rows$cq$, $cq$Time to clean out the backpack. `DELETE FROM` removes whole rows:
+
+```sql
+DELETE FROM inbox
+WHERE folder = 'spam';
+```
+
+`WHERE` decides which rows go. Any condition you know works here: `=`, `<`, `AND`, `IN`, `LIKE` and friends.
+
+**The same warning as `UPDATE`, only stronger:** `DELETE FROM inbox;` with no `WHERE` empties the entire table, and there is no undo button. Before deleting, it is smart to run a `SELECT` with the same `WHERE` to preview exactly which rows will disappear:
+
+```sql
+SELECT * FROM inbox WHERE folder = 'spam';
+```
+
+Happy with the list? Swap `SELECT *` for `DELETE` and run it.
+
+Note that `DELETE` removes rows but keeps the table itself. Removing the table is the job of `DROP TABLE`.$cq$, $cq$The `backpack` table is overflowing. Delete every item whose `value` is less than `5` (they're junk). Keep everything else.$cq$, $cq$`DELETE FROM backpack WHERE value < 5;`$cq$, $cq$-- Throw out the junk
+
+SELECT * FROM backpack;$cq$, $cq$CREATE TABLE backpack (id INTEGER PRIMARY KEY, item TEXT, value INTEGER);
+INSERT INTO backpack (item, value) VALUES
+  ('Rusty Spoon', 1),
+  ('Healing Potion', 25),
+  ('Old Boot', 2),
+  ('Silver Ring', 60),
+  ('Pebble', 0),
+  ('Map Fragment', 15),
+  ('Bent Nail', 4);$cq$, $cq$[{"type":"code","name":"Uses DELETE with WHERE","value":"/delete\\s+from\\s+backpack\\s+where\\b/i"},{"type":"expr","name":"No junk is left","value":"SELECT COUNT(*) = 0 FROM backpack WHERE value < 5"},{"type":"expr","name":"The valuable items are all still there","value":"SELECT COUNT(*) = 3 FROM backpack WHERE item IN ('Healing Potion', 'Silver Ring', 'Map Fragment')"},{"type":"expr","name":"Exactly three items remain","value":"SELECT COUNT(*) = 3 FROM backpack"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-changing-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-sql-changes$cq$, $cq$mastery$cq$, $cq$Recap: Changing Data$cq$, $cq$You now have the full toolkit for changing data:
+
+- `INSERT INTO t (cols) VALUES (...), (...);` adds one or more rows.
+- `UPDATE t SET col = value WHERE ...;` changes existing rows.
+- `DELETE FROM t WHERE ...;` removes rows.
+
+Always double-check the `WHERE` on `UPDATE` and `DELETE`: leaving it out touches every row. Let's run a busy morning at the café.$cq$, $cq$Work on the `cafe_orders` table (see the **Tables** tab), in this order:
+
+1. Add two new orders in **one** `INSERT`, filling `customer`, `drink` and `status`:
+   - `Juno`, `Matcha Latte`, `waiting`
+   - `Oskar`, `Hot Chocolate`, `waiting`
+2. Mark **Pia**'s order as served: set its `status` to `'served'`.
+3. Delete every order whose `status` is `'cancelled'`.$cq$, $cq$One `INSERT ... VALUES (...), (...);`, then `UPDATE ... WHERE customer = 'Pia';`, then `DELETE ... WHERE status = 'cancelled';`.$cq$, $cq$-- 1. Two new orders
+
+-- 2. Pia's order is served
+
+-- 3. Remove cancelled orders
+
+SELECT * FROM cafe_orders;$cq$, $cq$CREATE TABLE cafe_orders (id INTEGER PRIMARY KEY, customer TEXT, drink TEXT, status TEXT);
+INSERT INTO cafe_orders (customer, drink, status) VALUES
+  ('Pia', 'Flat White', 'waiting'),
+  ('Theo', 'Chai', 'cancelled'),
+  ('Rina', 'Espresso', 'served'),
+  ('Max', 'Iced Tea', 'waiting'),
+  ('Lou', 'Mocha', 'cancelled');$cq$, $cq$[{"type":"code","name":"Adds both orders in one VALUES list","value":"/values\\s*\\([^;]*\\)\\s*,\\s*\\(/i"},{"type":"expr","name":"Juno and Oskar's orders are waiting","value":"SELECT COUNT(*) = 2 FROM cafe_orders WHERE (customer = 'Juno' AND drink = 'Matcha Latte' AND status = 'waiting') OR (customer = 'Oskar' AND drink = 'Hot Chocolate' AND status = 'waiting')"},{"type":"expr","name":"Pia's order is served and Max is still waiting","value":"SELECT (SELECT status FROM cafe_orders WHERE customer = 'Pia') = 'served' AND (SELECT status FROM cafe_orders WHERE customer = 'Max') = 'waiting'"},{"type":"expr","name":"No cancelled orders remain","value":"SELECT COUNT(*) = 0 FROM cafe_orders WHERE status = 'cancelled'"},{"type":"expr","name":"Five orders are left","value":"SELECT COUNT(*) = 5 FROM cafe_orders"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-changing-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$sql-project-store$cq$, $cq$Project: Game Store Inventory$cq$, $cq$## 1. Create the table
+```sql
+CREATE TABLE games (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  platform TEXT,
+  price REAL,
+  stock INTEGER DEFAULT 0
+);
+```
+
+## 2. Fill it
+```sql
+INSERT INTO games (title, platform, price, stock)
+VALUES
+  ('Dragon Courier', 'Switch', 49.99, 8),
+  ('Pixel Farm', 'PC', 19.99, 0);
+```
+
+## 3. Change it
+```sql
+UPDATE games SET stock = stock + 10 WHERE stock = 0;         -- restock
+UPDATE games SET price = price - 10 WHERE platform = 'Switch'; -- discount
+DELETE FROM games WHERE title = 'Ocean Explorer';             -- discontinue
+```
+Always check the `WHERE` before running.
+
+## 4. Report on it
+```sql
+SELECT title, platform, stock,
+       ROUND(price * stock, 2) AS stock_value
+FROM games
+ORDER BY stock_value DESC;
+```
+
+## The life of a table
+| Step | Statement |
+|---|---|
+| Build | `CREATE TABLE` |
+| Add | `INSERT INTO ... VALUES` |
+| Change | `UPDATE ... SET ... WHERE` |
+| Remove rows | `DELETE FROM ... WHERE` |
+| Read | `SELECT ... FROM ...` |$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-store-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Build the Shelves$cq$, $cq$Welcome to **Pixel Pit Games**, a tiny shop that sells video games. The owner keeps the stock list on sticky notes, and it's chaos. Your job over the next four steps: build a proper inventory database.
+
+1. Create the `games` table (this step).
+2. Stock it with games.
+3. Restock, discount and remove a discontinued game.
+4. Write a stock report for the owner.
+
+Your statements **build on each other**: each step starts with your code from the step before, and you add to it.
+
+Every game needs an id, a title, the platform it runs on, a price and how many copies are on the shelf. Think about the rules too: a game without a title makes no sense, two games shouldn't share a title, and a brand-new game starts with no copies until it's counted.$cq$, $cq$Create a table named `games` with these columns, in this order:
+
+1. `id`: `INTEGER PRIMARY KEY`
+2. `title`: `TEXT`, `NOT NULL` and `UNIQUE`
+3. `platform`: `TEXT`
+4. `price`: `REAL`
+5. `stock`: `INTEGER` with a `DEFAULT` of `0`$cq$, $cq$One `CREATE TABLE games (...)` with five column definitions separated by commas. Constraints go right after each type.$cq$, $cq$-- Step 1: Create the games table$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"games has id, title, platform, price, stock in that order","value":"SELECT group_concat(name, ',') = 'id,title,platform,price,stock' FROM (SELECT name FROM pragma_table_info('games') ORDER BY cid)"},{"type":"expr","name":"id is an INTEGER primary key","value":"SELECT pk = 1 AND type = 'INTEGER' FROM pragma_table_info('games') WHERE name = 'id'"},{"type":"expr","name":"title is TEXT, NOT NULL and UNIQUE","value":"SELECT (SELECT \"notnull\" = 1 AND type = 'TEXT' FROM pragma_table_info('games') WHERE name = 'title') AND (SELECT COUNT(*) FROM pragma_index_list('games') AS il, pragma_index_info(il.name) AS ii WHERE il.\"unique\" = 1 AND ii.name = 'title')"},{"type":"expr","name":"platform is TEXT, price is REAL, stock is INTEGER defaulting to 0","value":"SELECT (SELECT type = 'TEXT' FROM pragma_table_info('games') WHERE name = 'platform') AND (SELECT type = 'REAL' FROM pragma_table_info('games') WHERE name = 'price') AND (SELECT type = 'INTEGER' AND dflt_value = '0' FROM pragma_table_info('games') WHERE name = 'stock')"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-store-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Stock the Shelves$cq$, $cq$The shelves are built, now they need games! The owner has counted every box in the shop and handed you the list.
+
+Remember, a single `INSERT` can add many rows:
+
+```sql
+INSERT INTO table_name (col1, col2)
+VALUES
+  (..., ...),
+  (..., ...);
+```
+
+You don't need to give an `id`: the `INTEGER PRIMARY KEY` numbers each game for you (1, 2, 3...), in the order you list them.
+
+Your `CREATE TABLE` from Step 1 is already in the editor. Keep it there and add your `INSERT` below it.$cq$, $cq$Below the `CREATE TABLE`, add these six games in **one** `INSERT`, in this order, filling `title`, `platform`, `price` and `stock`:
+
+| title | platform | price | stock |
+|---|---|---|---|
+| Dragon Courier | Switch | 49.99 | 8 |
+| Pixel Farm | PC | 19.99 | 0 |
+| Galaxy Racers | PlayStation | 59.99 | 3 |
+| Haunted Hotel | Switch | 39.99 | 0 |
+| Retro Arcade Pack | PC | 14.99 | 12 |
+| Ocean Explorer | Xbox | 29.99 | 5 |$cq$, $cq$`INSERT INTO games (title, platform, price, stock) VALUES (...), (...), ...;` with six groups, then keep the `SELECT * FROM games;` at the end to check.$cq$, $cq$-- Step 1: Create the games table
+CREATE TABLE games (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  platform TEXT,
+  price REAL,
+  stock INTEGER DEFAULT 0
+);
+
+-- Step 2: Add the six games
+
+SELECT * FROM games;$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Adds the games in one VALUES list","value":"/values\\s*\\([^;]*\\)\\s*,\\s*\\(/i"},{"type":"expr","name":"The table still has its five columns","value":"SELECT group_concat(name, ',') = 'id,title,platform,price,stock' FROM (SELECT name FROM pragma_table_info('games') ORDER BY cid)"},{"type":"expr","name":"There are six games","value":"SELECT COUNT(*) = 6 FROM games"},{"type":"expr","name":"Every game has the right platform, price and stock","value":"SELECT COUNT(*) = 6 FROM games WHERE (title, platform, price, stock) IN (VALUES ('Dragon Courier', 'Switch', 49.99, 8), ('Pixel Farm', 'PC', 19.99, 0), ('Galaxy Racers', 'PlayStation', 59.99, 3), ('Haunted Hotel', 'Switch', 39.99, 0), ('Retro Arcade Pack', 'PC', 14.99, 12), ('Ocean Explorer', 'Xbox', 29.99, 5))"},{"type":"expr","name":"Games are numbered in the listed order","value":"SELECT (SELECT id FROM games WHERE title = 'Dragon Courier') = 1 AND (SELECT id FROM games WHERE title = 'Ocean Explorer') = 6"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-store-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Restock and Sale Day$cq$, $cq$Big news at Pixel Pit Games:
+
+- A delivery truck just arrived with **10 extra copies** of every game that had sold out.
+- It's Switch week: every **Switch** game is **10 off**.
+- The publisher has stopped making **Ocean Explorer**, so it leaves the inventory.
+
+An `UPDATE` can calculate a new value from the old one, which is perfect for restocking and discounts:
+
+```sql
+UPDATE games
+SET stock = stock + 10
+WHERE ...;
+```
+
+Double-check each `WHERE` before you run it. Forgetting it would restock (or discount) every game in the shop!$cq$, $cq$Keep your Step 1 and Step 2 code. Then add three statements, in this order:
+
+1. **Restock:** add `10` to the `stock` of every game whose `stock` is `0`.
+2. **Discount:** subtract `10` from the `price` of every game whose `platform` is `'Switch'`.
+3. **Discontinue:** delete the game titled `Ocean Explorer`.
+
+Use conditions on `stock`, `platform` and `title` as described, rather than ids.$cq$, $cq$`UPDATE games SET stock = stock + 10 WHERE stock = 0;`, then a similar `UPDATE` for the price, then `DELETE FROM games WHERE title = 'Ocean Explorer';`.$cq$, $cq$-- Step 1: Create the games table
+CREATE TABLE games (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  platform TEXT,
+  price REAL,
+  stock INTEGER DEFAULT 0
+);
+
+-- Step 2: Add the six games
+INSERT INTO games (title, platform, price, stock)
+VALUES
+  ('Dragon Courier', 'Switch', 49.99, 8),
+  ('Pixel Farm', 'PC', 19.99, 0),
+  ('Galaxy Racers', 'PlayStation', 59.99, 3),
+  ('Haunted Hotel', 'Switch', 39.99, 0),
+  ('Retro Arcade Pack', 'PC', 14.99, 12),
+  ('Ocean Explorer', 'Xbox', 29.99, 5);
+
+-- Step 3: Restock, discount and remove Ocean Explorer
+
+SELECT * FROM games;$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses UPDATE and DELETE with WHERE","value":"/update\\s+games[\\s\\S]*\\bwhere\\b[\\s\\S]*delete\\s+from\\s+games\\s+where\\b/i"},{"type":"expr","name":"Sold-out games were restocked to 10","value":"SELECT COUNT(*) = 2 FROM games WHERE title IN ('Pixel Farm', 'Haunted Hotel') AND stock = 10"},{"type":"expr","name":"Other stock levels are unchanged","value":"SELECT COUNT(*) = 3 FROM games WHERE (title = 'Dragon Courier' AND stock = 8) OR (title = 'Galaxy Racers' AND stock = 3) OR (title = 'Retro Arcade Pack' AND stock = 12)"},{"type":"expr","name":"Only Switch games are 10 off","value":"SELECT COUNT(*) = 5 FROM games WHERE (title = 'Dragon Courier' AND ROUND(price, 2) = 39.99) OR (title = 'Haunted Hotel' AND ROUND(price, 2) = 29.99) OR (title = 'Pixel Farm' AND price = 19.99) OR (title = 'Galaxy Racers' AND price = 59.99) OR (title = 'Retro Arcade Pack' AND price = 14.99)"},{"type":"expr","name":"Ocean Explorer is gone and five games remain","value":"SELECT COUNT(*) = 5 AND SUM(title = 'Ocean Explorer') = 0 FROM games"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-store-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: The Stock Report$cq$, $cq$The inventory is up to date. Now the owner wants to know where the money is sitting on the shelves: which games tie up the most cash?
+
+The **stock value** of a game is its price times the number of copies:
+
+```sql
+price * stock
+```
+
+Prices have cents, so wrap the calculation in `ROUND(..., 2)` to keep it tidy, and give it a clear name with `AS`. Then sort so the most valuable game comes first.
+
+Everything you've built still runs first: the table is created, filled and updated, and your report reads the result. That's the whole life of a database table in one script. Nice work, shopkeeper!$cq$, $cq$Keep Steps 1 to 3. Replace the final `SELECT * FROM games;` with a report that shows these columns, in this order:
+
+1. `title`
+2. `platform`
+3. `stock`
+4. `stock_value`: `price * stock` rounded to 2 decimal places
+
+Sort the rows by `stock_value` from highest to lowest.$cq$, $cq$`SELECT title, platform, stock, ROUND(price * stock, 2) AS stock_value FROM games ORDER BY stock_value DESC;`$cq$, $cq$-- Step 1: Create the games table
+CREATE TABLE games (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  platform TEXT,
+  price REAL,
+  stock INTEGER DEFAULT 0
+);
+
+-- Step 2: Add the six games
+INSERT INTO games (title, platform, price, stock)
+VALUES
+  ('Dragon Courier', 'Switch', 49.99, 8),
+  ('Pixel Farm', 'PC', 19.99, 0),
+  ('Galaxy Racers', 'PlayStation', 59.99, 3),
+  ('Haunted Hotel', 'Switch', 39.99, 0),
+  ('Retro Arcade Pack', 'PC', 14.99, 12),
+  ('Ocean Explorer', 'Xbox', 29.99, 5);
+
+-- Step 3: Restock, discount and remove Ocean Explorer
+UPDATE games
+SET stock = stock + 10
+WHERE stock = 0;
+
+UPDATE games
+SET price = price - 10
+WHERE platform = 'Switch';
+
+DELETE FROM games
+WHERE title = 'Ocean Explorer';
+
+-- Step 4: Replace this with the stock report
+SELECT * FROM games;$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Sorts by stock value, highest first","value":"/order\\s+by\\s+(stock_value|round\\s*\\(\\s*price\\s*\\*\\s*stock\\s*,\\s*2\\s*\\)|4)\\s+desc/i"},{"type":"columns","name":"Columns are title, platform, stock, stock_value","value":"title, platform, stock, stock_value"},{"type":"expr","name":"The inventory changes from Steps 1 to 3 are still there","value":"SELECT COUNT(*) = 5 AND SUM(title = 'Ocean Explorer') = 0 AND SUM(stock = 10) = 2 AND SUM(ROUND(price, 2) = 39.99 AND title = 'Dragon Courier') = 1 FROM games"},{"type":"result","name":"Shows the right report","value":"CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, platform TEXT, price REAL, stock INTEGER DEFAULT 0); INSERT INTO games (title, platform, price, stock) VALUES ('Dragon Courier', 'Switch', 49.99, 8), ('Pixel Farm', 'PC', 19.99, 0), ('Galaxy Racers', 'PlayStation', 59.99, 3), ('Haunted Hotel', 'Switch', 39.99, 0), ('Retro Arcade Pack', 'PC', 14.99, 12), ('Ocean Explorer', 'Xbox', 29.99, 5); UPDATE games SET stock = stock + 10 WHERE stock = 0; UPDATE games SET price = price - 10 WHERE platform = 'Switch'; DELETE FROM games WHERE title = 'Ocean Explorer'; SELECT title, platform, stock, ROUND(price * stock, 2) AS stock_value FROM games ORDER BY stock_value DESC;"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$sql-joins$cq$, $cq$Joins$cq$, $cq$## Foreign keys
+```sql
+-- pets.owner_id stores an owners.id
+CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, owner_id INTEGER);
+SELECT name FROM pets WHERE owner_id = 2;   -- follow a link by hand
+```
+
+## INNER JOIN
+```sql
+SELECT heroes.name, guilds.name
+FROM heroes
+INNER JOIN guilds ON heroes.guild_id = guilds.id;
+-- only rows with a match; JOIN = INNER JOIN
+```
+
+## Table aliases
+```sql
+SELECT o.customer, d.name, o.cups * d.price AS cost
+FROM orders AS o                 -- AS is optional: orders o
+JOIN drinks AS d ON o.drink_id = d.id;
+```
+
+## LEFT JOIN
+```sql
+SELECT p.name, s.game
+FROM players AS p
+LEFT JOIN scores AS s ON s.player_id = p.id;
+-- every player; no match -> NULL columns
+```
+
+## Find missing matches
+```sql
+SELECT p.name
+FROM players AS p
+LEFT JOIN scores AS s ON s.player_id = p.id
+WHERE s.id IS NULL;              -- players with no scores
+```
+
+## Three tables
+```sql
+SELECT a.name, q.title
+FROM completions AS c
+JOIN adventurers AS a ON c.adventurer_id = a.id
+JOIN quests AS q ON c.quest_id = q.id;
+```
+
+## Joins + GROUP BY
+```sql
+SELECT p.name, COUNT(v.id) AS visits   -- COUNT(col) skips NULL -> 0
+FROM pets AS p
+LEFT JOIN visits AS v ON v.pet_id = p.id
+GROUP BY p.id;
+```$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-relationships$cq$, $cq$theory_practice$cq$, $cq$Tables That Point at Each Other$cq$, $cq$Real databases rarely keep everything in one giant table. Instead, they split data into several tables and **link** them with ids.
+
+This lesson has two tables: `owners` and `pets`. Every owner has a unique `id` (its **primary key**). Each pet stores the id of its owner in an `owner_id` column. A column that holds another table's id is called a **foreign key**.
+
+| pets.name | pets.owner_id | owners.id | owners.name |
+|-----------|---------------|-----------|-------------|
+| Mochi     | 1             | 1         | Leo         |
+| Pickle    | 2             | 2         | Maya        |
+
+Why bother? If Maya changes her phone number, you update **one** row in `owners` instead of every pet she owns. No copies, no mismatches.
+
+Even before learning joins, you can follow a link by hand: look up the owner's id, then filter on the foreign key.
+
+```sql
+SELECT name FROM pets WHERE owner_id = 1;
+```$cq$, $cq$In the `owners` table, Maya has the id `2`. Show the `name` and `species` of every pet in `pets` whose `owner_id` is `2`, sorted by pet `name` (A to Z).$cq$, $cq$Filter `pets` with `WHERE owner_id = 2`, then add `ORDER BY name`.$cq$, $cq$-- Find Maya's pets$cq$, $cq$CREATE TABLE owners (id INTEGER PRIMARY KEY, name TEXT, phone TEXT);
+INSERT INTO owners (id, name, phone) VALUES
+  (1, 'Leo', '555-0101'),
+  (2, 'Maya', '555-0142'),
+  (3, 'Sam', '555-0177');
+CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT, owner_id INTEGER);
+INSERT INTO pets (id, name, species, owner_id) VALUES
+  (1, 'Mochi', 'cat', 1),
+  (2, 'Pickle', 'hamster', 2),
+  (3, 'Biscuit', 'dog', 3),
+  (4, 'Waffles', 'dog', 2),
+  (5, 'Nori', 'cat', 1),
+  (6, 'Bean', 'rabbit', 2);$cq$, $cq$[{"type":"code","name":"Filters on the owner_id foreign key","value":"/owner_id/i"},{"type":"code","name":"Sorts with ORDER BY","value":"/order\\s+by/i"},{"type":"result","name":"Lists Maya's pets A to Z","value":"SELECT name, species FROM pets WHERE owner_id = 2 ORDER BY name;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-inner-join$cq$, $cq$theory_practice$cq$, $cq$INNER JOIN$cq$, $cq$Looking up ids by hand gets old fast. A **join** lets SQL do it for you: it glues rows from two tables together wherever a condition is true.
+
+```sql
+SELECT heroes.name, guilds.name
+FROM heroes
+INNER JOIN guilds ON heroes.guild_id = guilds.id;
+```
+
+How to read it:
+
+- `FROM heroes` starts with the heroes table.
+- `INNER JOIN guilds` brings in the guilds table.
+- `ON heroes.guild_id = guilds.id` says which rows belong together.
+
+Because both tables have a `name` column, write `table.column` to say which one you mean.
+
+An **inner** join only keeps rows that found a partner. A hero whose `guild_id` is `NULL` (or points at a guild that doesn't exist) simply drops out of the result. Plain `JOIN` means the same thing as `INNER JOIN`.$cq$, $cq$Join `heroes` with `guilds`. Show two columns: the hero's `name`, then the guild's `name`. Sort by the hero's name (A to Z).$cq$, $cq$Use `INNER JOIN guilds ON heroes.guild_id = guilds.id` and finish with `ORDER BY heroes.name`.$cq$, $cq$SELECT name, guild_id
+FROM heroes;$cq$, $cq$CREATE TABLE guilds (id INTEGER PRIMARY KEY, name TEXT, hall TEXT);
+INSERT INTO guilds (id, name, hall) VALUES
+  (1, 'Silver Owls', 'North Tower'),
+  (2, 'Ember Fangs', 'Lava Forge'),
+  (3, 'Tide Callers', 'Harbor Keep');
+CREATE TABLE heroes (id INTEGER PRIMARY KEY, name TEXT, level INTEGER, guild_id INTEGER);
+INSERT INTO heroes (id, name, level, guild_id) VALUES
+  (1, 'Zara', 14, 2),
+  (2, 'Finn', 8, 1),
+  (3, 'Odette', 11, 3),
+  (4, 'Kip', 3, NULL),
+  (5, 'Bruno', 9, 2);$cq$, $cq$[{"type":"code","name":"Uses JOIN","value":"/\\bjoin\\b/i"},{"type":"code","name":"Matches rows with ON","value":"/\\bon\\b/i"},{"type":"result","name":"Hero and guild names, sorted by hero","value":"SELECT heroes.name, guilds.name FROM heroes INNER JOIN guilds ON heroes.guild_id = guilds.id ORDER BY heroes.name;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-table-aliases$cq$, $cq$theory_practice$cq$, $cq$Table Aliases$cq$, $cq$Writing `orders.customer` and `drinks.price` over and over is a lot of typing. Give each table a short nickname, an **alias**, right after its name:
+
+```sql
+SELECT o.customer, d.name
+FROM orders AS o
+JOIN drinks AS d ON o.drink_id = d.id;
+```
+
+Now `o` means `orders` and `d` means `drinks` everywhere in the query. The `AS` is optional for tables (`FROM orders o` works too), but it reads nicely.
+
+Aliases mix happily with everything you already know, like calculated columns and column aliases:
+
+```sql
+SELECT o.customer, o.cups * d.price AS cost
+FROM orders AS o
+JOIN drinks AS d ON o.drink_id = d.id;
+```
+
+Short aliases keep join queries tidy, especially once three or more tables show up.$cq$, $cq$Join `orders` (alias `o`) with `drinks` (alias `d`). Show three columns in this order: the `customer`, the drink's `name`, and the cost of the order (`cups` times `price`) named `cost`. Sort by the order's `id`.$cq$, $cq$`FROM orders AS o JOIN drinks AS d ON o.drink_id = d.id`, then select `o.customer, d.name, o.cups * d.price AS cost` and `ORDER BY o.id`.$cq$, $cq$-- Use the aliases o and d$cq$, $cq$CREATE TABLE drinks (id INTEGER PRIMARY KEY, name TEXT, price REAL);
+INSERT INTO drinks (id, name, price) VALUES
+  (1, 'Flat White', 3.5),
+  (2, 'Matcha Latte', 4.0),
+  (3, 'Hot Cocoa', 3.0);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, drink_id INTEGER, cups INTEGER);
+INSERT INTO orders (id, customer, drink_id, cups) VALUES
+  (1, 'Ines', 2, 1),
+  (2, 'Theo', 1, 2),
+  (3, 'Ruby', 3, 3),
+  (4, 'Ines', 1, 1),
+  (5, 'Omar', 2, 2);$cq$, $cq$[{"type":"code","name":"Uses the short aliases o and d","value":"/\\b[od]\\.\\w+/i"},{"type":"columns","name":"Last column is named cost","value":"customer, name, cost"},{"type":"result","name":"Customer, drink and cost per order","value":"SELECT o.customer, d.name, o.cups * d.price AS cost FROM orders AS o JOIN drinks AS d ON o.drink_id = d.id ORDER BY o.id;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-left-join$cq$, $cq$theory_practice$cq$, $cq$LEFT JOIN$cq$, $cq$An inner join hides rows without a partner. Sometimes those are exactly the rows you care about! A **LEFT JOIN** keeps *every* row from the left table (the one after `FROM`). When no match exists, the right table's columns are filled with `NULL`.
+
+```sql
+SELECT p.name, s.game
+FROM players AS p
+LEFT JOIN scores AS s ON s.player_id = p.id;
+```
+
+```
+name | game
+-----+-------------
+Juno | Pac-Racer
+Juno | Star Blaster
+Tobi | NULL
+```
+
+Tobi hasn't played yet, but still shows up, with `NULL` for the game.
+
+That `NULL` is a handy trick: to find rows with **no** match at all, keep only the ones where the right side came back empty.
+
+```sql
+WHERE s.id IS NULL
+```
+
+Remember, `= NULL` never works; always use `IS NULL`.$cq$, $cq$Find the players in `players` who have **no** rows in `scores`. Show only their `name`, sorted A to Z.$cq$, $cq$`LEFT JOIN scores AS s ON s.player_id = p.id`, then `WHERE s.id IS NULL` and `ORDER BY p.name`.$cq$, $cq$-- Which players have never posted a score?$cq$, $cq$CREATE TABLE players (id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO players (id, name) VALUES
+  (1, 'Juno'),
+  (2, 'Tobi'),
+  (3, 'Lark'),
+  (4, 'Pax'),
+  (5, 'Wren');
+CREATE TABLE scores (id INTEGER PRIMARY KEY, player_id INTEGER, game TEXT, points INTEGER);
+INSERT INTO scores (id, player_id, game, points) VALUES
+  (1, 1, 'Pac-Racer', 4200),
+  (2, 1, 'Star Blaster', 3100),
+  (3, 3, 'Pac-Racer', 5150),
+  (4, 5, 'Block Drop', 2800),
+  (5, 3, 'Block Drop', 3900);$cq$, $cq$[{"type":"code","name":"Uses LEFT JOIN","value":"/left\\s+(outer\\s+)?join/i"},{"type":"code","name":"Checks for missing matches with IS NULL","value":"/is\\s+null/i"},{"type":"nocode","name":"Doesn't hard-code the names","value":"/'(tobi|pax)'/i"},{"type":"result","name":"Lists players with no scores","value":"SELECT p.name FROM players AS p LEFT JOIN scores AS s ON s.player_id = p.id WHERE s.id IS NULL ORDER BY p.name;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-join-three$cq$, $cq$theory_practice$cq$, $cq$Joining Three Tables$cq$, $cq$Some links need a table in the middle. An adventurer can finish many quests, and a quest can be finished by many adventurers. So a third table, `completions`, stores pairs of ids: *who* finished *what*.
+
+| completions.id | adventurer_id | quest_id |
+|----------------|---------------|----------|
+| 1              | 2             | 3        |
+
+To turn those ids into names, just chain joins. Each new `JOIN` gets its own `ON`:
+
+```sql
+SELECT a.name, q.title
+FROM completions AS c
+JOIN adventurers AS a ON c.adventurer_id = a.id
+JOIN quests AS q ON c.quest_id = q.id;
+```
+
+SQL joins `completions` to `adventurers` first, then joins that result to `quests`. You can keep going like this for four, five or more tables. Aliases really earn their keep here!$cq$, $cq$Show who completed which quest. Return three columns in this order: the adventurer's `name`, the quest's `title` and the quest's `reward`. Sort by adventurer name, then by quest title (both A to Z).$cq$, $cq$Start `FROM completions AS c`, join `adventurers AS a` and `quests AS q`, then `ORDER BY a.name, q.title`.$cq$, $cq$SELECT adventurer_id, quest_id
+FROM completions;$cq$, $cq$CREATE TABLE adventurers (id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO adventurers (id, name) VALUES
+  (1, 'Ivy'),
+  (2, 'Rook'),
+  (3, 'Moss');
+CREATE TABLE quests (id INTEGER PRIMARY KEY, title TEXT, reward INTEGER);
+INSERT INTO quests (id, title, reward) VALUES
+  (1, 'Rescue the Cat', 20),
+  (2, 'Slay the Slime', 35),
+  (3, 'Map the Caves', 50);
+CREATE TABLE completions (id INTEGER PRIMARY KEY, adventurer_id INTEGER, quest_id INTEGER);
+INSERT INTO completions (id, adventurer_id, quest_id) VALUES
+  (1, 2, 3),
+  (2, 1, 1),
+  (3, 3, 2),
+  (4, 2, 1),
+  (5, 1, 3),
+  (6, 3, 3);$cq$, $cq$[{"type":"code","name":"Joins twice","value":"/join[\\s\\S]+join/i"},{"type":"result","name":"Name, title and reward, sorted","value":"SELECT a.name, q.title, q.reward FROM completions AS c JOIN adventurers AS a ON c.adventurer_id = a.id JOIN quests AS q ON c.quest_id = q.id ORDER BY a.name, q.title;"},{"type":"columns","name":"Returns name, title and reward","value":"name, title, reward"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-sql-joins$cq$, $cq$mastery$cq$, $cq$Recap: Joins$cq$, $cq$Quick recap of the chapter:
+
+- A **foreign key** column stores another table's id.
+- `JOIN ... ON` glues matching rows together; unmatched rows vanish.
+- `LEFT JOIN` keeps every row on the left and fills missing matches with `NULL`.
+- **Aliases** like `p` and `o` keep long queries short.
+- Chain several `JOIN`s to cross more than two tables.
+
+Joins also work with `GROUP BY`: `COUNT(v.id)` counts only real matches, so a pet with no visits gets `0`.$cq$, $cq$The vet clinic wants a visit report. Using `owners`, `pets` and `visits`, show three columns in this order: the owner's name as `owner`, the pet's name as `pet`, and how many visits that pet has had as `visits`. Include **every** pet, even those with zero visits. Sort by `visits` (highest first), then by `pet` (A to Z).$cq$, $cq$Join `pets` to `owners`, then `LEFT JOIN visits`. Use `COUNT(v.id)`, `GROUP BY p.id`, and `ORDER BY visits DESC, pet`.$cq$, $cq$-- owner | pet | visits$cq$, $cq$CREATE TABLE owners (id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO owners (id, name) VALUES
+  (1, 'Hana'),
+  (2, 'Felix'),
+  (3, 'Gus');
+CREATE TABLE pets (id INTEGER PRIMARY KEY, name TEXT, species TEXT, owner_id INTEGER);
+INSERT INTO pets (id, name, species, owner_id) VALUES
+  (1, 'Tofu', 'cat', 1),
+  (2, 'Rocket', 'dog', 2),
+  (3, 'Clover', 'rabbit', 1),
+  (4, 'Ziggy', 'parrot', 3),
+  (5, 'Pudding', 'dog', 3);
+CREATE TABLE visits (id INTEGER PRIMARY KEY, pet_id INTEGER, reason TEXT);
+INSERT INTO visits (id, pet_id, reason) VALUES
+  (1, 2, 'vaccines'),
+  (2, 1, 'checkup'),
+  (3, 2, 'sore paw'),
+  (4, 4, 'beak trim'),
+  (5, 2, 'checkup'),
+  (6, 1, 'dental');$cq$, $cq$[{"type":"code","name":"Uses LEFT JOIN","value":"/left\\s+(outer\\s+)?join/i"},{"type":"columns","name":"Columns are owner, pet, visits","value":"owner, pet, visits"},{"type":"result","name":"Every pet with its visit count, sorted","value":"SELECT o.name AS owner, p.name AS pet, COUNT(v.id) AS visits FROM pets AS p JOIN owners AS o ON p.owner_id = o.id LEFT JOIN visits AS v ON v.pet_id = p.id GROUP BY p.id ORDER BY visits DESC, pet;"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-joins$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$sql-subqueries$cq$, $cq$Subqueries$cq$, $cq$## Single value in WHERE
+```sql
+SELECT player, points
+FROM scores
+WHERE points > (SELECT AVG(points) FROM scores);
+-- inner query runs first and returns one value
+```
+
+## IN with a subquery
+```sql
+SELECT name
+FROM heroes
+WHERE id IN (SELECT hero_id FROM loot WHERE rarity = 'legendary');
+-- each hero appears once, however many matches
+```
+
+## NOT IN
+```sql
+SELECT name FROM heroes
+WHERE id NOT IN (SELECT hero_id FROM loot WHERE hero_id IS NOT NULL);
+-- a NULL in the list makes NOT IN match nothing
+```
+
+## Subquery in SELECT
+```sql
+SELECT title, seconds,
+       (SELECT SUM(seconds) FROM songs) AS total
+FROM songs;                      -- same value on every row
+```
+
+## Math with a subquery
+```sql
+SELECT title,
+       ROUND(seconds * 100.0 / (SELECT SUM(seconds) FROM songs), 1) AS share
+FROM songs;                      -- 100.0 avoids integer division
+```
+
+## Combine them
+```sql
+SELECT model, price
+FROM sneakers
+WHERE brand_id IN (SELECT id FROM brands WHERE country = 'Japan')
+  AND price > (SELECT AVG(price) FROM sneakers);
+```$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-subquery-where$cq$, $cq$theory_practice$cq$, $cq$Subqueries in WHERE$cq$, $cq$Which runners finished faster than average? You *could* run two queries: first find the average, then copy that number into a second query. But if the data changes, your copied number goes stale.
+
+A **subquery** is a query tucked inside another query, wrapped in parentheses. SQL runs the inner one first and drops its answer right into place:
+
+```sql
+SELECT name, minutes
+FROM runners
+WHERE minutes < (SELECT AVG(minutes) FROM runners);
+```
+
+Here `(SELECT AVG(minutes) FROM runners)` returns a single value, say `31.5`, so the outer query becomes `WHERE minutes < 31.5`. Because it produces one value, it's called a **single-value** (or scalar) subquery, and you can use it anywhere a number would fit: with `=`, `<`, `>`, `<>` and friends.
+
+The inner query can even use a different table or its own `WHERE`.$cq$, $cq$The `scores` table holds arcade results. Show the `player` and `points` of every score that is **higher than the average** `points`, sorted by `points` (highest first). Let a subquery work out the average.$cq$, $cq$`WHERE points > (SELECT AVG(points) FROM scores)`, then `ORDER BY points DESC`.$cq$, $cq$-- Who beat the average score?$cq$, $cq$CREATE TABLE scores (id INTEGER PRIMARY KEY, player TEXT, game TEXT, points INTEGER);
+INSERT INTO scores (id, player, game, points) VALUES
+  (1, 'NovaKid', 'Meteor Mash', 1800),
+  (2, 'PixelPam', 'Meteor Mash', 3400),
+  (3, 'Glitch', 'Turbo Kart', 2500),
+  (4, 'Ranger7', 'Turbo Kart', 900),
+  (5, 'Sprocket', 'Meteor Mash', 2950),
+  (6, 'Yuki', 'Turbo Kart', 2200),
+  (7, 'Bolt', 'Meteor Mash', 1450);$cq$, $cq$[{"type":"code","name":"Uses a subquery with AVG","value":"/\\(\\s*select\\s+avg\\s*\\(/i"},{"type":"nocode","name":"Doesn't hard-code the average","value":"/\\d{3,}/"},{"type":"result","name":"Scores above average, highest first","value":"SELECT player, points FROM scores WHERE points > (SELECT AVG(points) FROM scores) ORDER BY points DESC;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-subqueries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-subquery-in$cq$, $cq$theory_practice$cq$, $cq$IN with a Subquery$cq$, $cq$You already know `IN` with a list you type yourself: `WHERE id IN (1, 4, 7)`. The list can also come from a **subquery** that returns a whole column of values:
+
+```sql
+SELECT name
+FROM heroes
+WHERE id IN (SELECT hero_id FROM loot WHERE rarity = 'epic');
+```
+
+Step by step:
+
+1. The inner query collects every `hero_id` that owns an epic item, for example `2, 5, 2`.
+2. The outer query keeps heroes whose `id` is in that list.
+
+A nice bonus: even if a hero owns three epic items, they still appear only **once**, because `IN` just asks "is it in the list?". With a join you'd get one row per item.
+
+Flip it with `NOT IN` to find heroes who *don't* appear in the list. (Careful: if the subquery's column contains a `NULL`, `NOT IN` matches nothing, so filter those out first.)$cq$, $cq$Show the `name` of every hero in `heroes` who owns at least one item with `rarity` `'legendary'` in the `loot` table. Use `IN` with a subquery, and sort by name (A to Z).$cq$, $cq$`WHERE id IN (SELECT hero_id FROM loot WHERE rarity = 'legendary')`, then `ORDER BY name`.$cq$, $cq$-- Which heroes carry legendary loot?$cq$, $cq$CREATE TABLE heroes (id INTEGER PRIMARY KEY, name TEXT, class TEXT);
+INSERT INTO heroes (id, name, class) VALUES
+  (1, 'Selene', 'Mage'),
+  (2, 'Garrick', 'Knight'),
+  (3, 'Pippa', 'Bard'),
+  (4, 'Thorne', 'Ranger'),
+  (5, 'Ashby', 'Rogue');
+CREATE TABLE loot (id INTEGER PRIMARY KEY, hero_id INTEGER, item TEXT, rarity TEXT);
+INSERT INTO loot (id, hero_id, item, rarity) VALUES
+  (1, 2, 'Sunforged Blade', 'legendary'),
+  (2, 1, 'Moonstone Ring', 'rare'),
+  (3, 4, 'Whisperwind Bow', 'legendary'),
+  (4, 3, 'Lucky Lute', 'common'),
+  (5, 2, 'Dragonscale Shield', 'legendary'),
+  (6, 5, 'Shadow Cloak', 'rare'),
+  (7, 1, 'Starfall Staff', 'legendary');$cq$, $cq$[{"type":"code","name":"Uses IN with a subquery","value":"/\\bin\\s*\\(\\s*select\\b/i"},{"type":"nocode","name":"Doesn't hard-code hero names","value":"/'(selene|garrick|thorne)'/i"},{"type":"result","name":"Heroes with legendary loot, A to Z","value":"SELECT name FROM heroes WHERE id IN (SELECT hero_id FROM loot WHERE rarity = 'legendary') ORDER BY name;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-subqueries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-subquery-select$cq$, $cq$theory_practice$cq$, $cq$Subqueries in SELECT$cq$, $cq$A single-value subquery can also sit in the **SELECT list**, as one of the columns. It's calculated once and the same value is shown next to every row, which makes it easy to compare each row with the whole table:
+
+```sql
+SELECT name, stock,
+       (SELECT SUM(stock) FROM plants) AS total_stock
+FROM plants;
+```
+
+```
+name     | stock | total_stock
+---------+-------+------------
+Fern     | 4     | 20
+Cactus   | 10    | 20
+Monstera | 6     | 20
+```
+
+You can also do math with it. To show each plant's share of all the stock as a percentage:
+
+```sql
+SELECT name,
+       ROUND(stock * 100.0 / (SELECT SUM(stock) FROM plants), 1) AS share
+FROM plants;
+```
+
+Note the `100.0`: it keeps the division from being cut down to a whole number.$cq$, $cq$The `songs` table is a road-trip playlist. Show three columns in this order: `title`, `seconds`, and each song's share of the whole playlist's length as a percentage, rounded to 1 decimal place and named `share`. Keep the table's original order (by `id`).$cq$, $cq$`ROUND(seconds * 100.0 / (SELECT SUM(seconds) FROM songs), 1) AS share`, and `ORDER BY id`.$cq$, $cq$SELECT title, seconds
+FROM songs;$cq$, $cq$CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, artist TEXT, seconds INTEGER);
+INSERT INTO songs (id, title, artist, seconds) VALUES
+  (1, 'Highway Sunrise', 'The Odometers', 214),
+  (2, 'Gas Station Snacks', 'Mild Salsa', 158),
+  (3, 'Windows Down', 'Lumen Bay', 245),
+  (4, 'Are We There Yet', 'Backseat Choir', 187),
+  (5, 'Exit 42', 'The Odometers', 196);$cq$, $cq$[{"type":"code","name":"Uses a subquery inside the SELECT list","value":"/select[\\s\\S]*\\(\\s*select\\s+sum\\s*\\([\\s\\S]*from\\s+songs/i"},{"type":"columns","name":"Columns are title, seconds, share","value":"title, seconds, share"},{"type":"result","name":"Each song's share of the playlist","value":"SELECT title, seconds, ROUND(seconds * 100.0 / (SELECT SUM(seconds) FROM songs), 1) AS share FROM songs ORDER BY id;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sql-subqueries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sql-subqueries$cq$, $cq$mastery$cq$, $cq$Recap: Subqueries$cq$, $cq$A **subquery** is a query in parentheses inside another query. SQL runs it first and uses its answer:
+
+- One value in `WHERE`: `price > (SELECT AVG(price) FROM sneakers)`
+- A list of values with `IN`: `brand_id IN (SELECT id FROM brands WHERE ...)`
+- One value in the `SELECT` list, shown on every row and usable in math.
+
+You can mix all three in a single query.$cq$, $cq$Find the sneakers made by brands whose `country` is `'Japan'` (see the `brands` table) **and** that cost more than the average price of all sneakers. Show three columns in this order: `model`, `price`, and how far the price is above that average, rounded to 2 decimal places, named `above_avg`. Sort by `price` (highest first).$cq$, $cq$Filter with `brand_id IN (SELECT id FROM brands WHERE country = 'Japan')` and `price > (SELECT AVG(price) FROM sneakers)`. For the third column: `ROUND(price - (SELECT AVG(price) FROM sneakers), 2) AS above_avg`.$cq$, $cq$-- model | price | above_avg$cq$, $cq$CREATE TABLE brands (id INTEGER PRIMARY KEY, name TEXT, country TEXT);
+INSERT INTO brands (id, name, country) VALUES
+  (1, 'Kumo', 'Japan'),
+  (2, 'Veloce', 'Italy'),
+  (3, 'Stride Co', 'USA'),
+  (4, 'Hikari', 'Japan');
+CREATE TABLE sneakers (id INTEGER PRIMARY KEY, model TEXT, brand_id INTEGER, price INTEGER);
+INSERT INTO sneakers (id, model, brand_id, price) VALUES
+  (1, 'Cloud Hopper', 1, 135),
+  (2, 'Strada Lux', 2, 180),
+  (3, 'Street Dash', 3, 90),
+  (4, 'Neon Drift', 4, 150),
+  (5, 'Pebble Run', 1, 75),
+  (6, 'Corsa Prima', 2, 140),
+  (7, 'Night Owl', 4, 110),
+  (8, 'Court King', 3, 130);$cq$, $cq$[{"type":"code","name":"Uses IN with a subquery","value":"/\\bin\\s*\\(\\s*select\\b/i"},{"type":"code","name":"Compares with an AVG subquery","value":"/\\(\\s*select\\s+avg\\s*\\(/i"},{"type":"columns","name":"Columns are model, price, above_avg","value":"model, price, above_avg"},{"type":"result","name":"Pricey Japanese sneakers, highest first","value":"SELECT model, price, ROUND(price - (SELECT AVG(price) FROM sneakers), 2) AS above_avg FROM sneakers WHERE brand_id IN (SELECT id FROM brands WHERE country = 'Japan') AND price > (SELECT AVG(price) FROM sneakers) ORDER BY price DESC;"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sql-subqueries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$sql-project-gradebook$cq$, $cq$Project: School Gradebook$cq$, $cq$## The tables
+```sql
+-- students (id, name, year)
+-- courses  (id, title, teacher)
+-- grades   (id, student_id, course_id, score)
+```
+
+## Swap ids for names
+```sql
+SELECT s.name, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id;
+```
+
+## Add a second join
+```sql
+SELECT s.name, c.title, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+JOIN courses AS c ON g.course_id = c.id;
+```
+
+## Filter and sort joined rows
+```sql
+-- ...joins...
+WHERE g.score >= 80
+ORDER BY g.score DESC;
+```
+
+## Average per student
+```sql
+SELECT s.name, ROUND(AVG(g.score), 1) AS avg_score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+GROUP BY s.id                    -- id keeps same-named students apart
+ORDER BY avg_score DESC;
+```
+
+## Beat the overall average
+```sql
+-- ...GROUP BY s.id
+HAVING AVG(g.score) > (SELECT AVG(score) FROM grades)
+-- HAVING filters groups; goes before ORDER BY
+```
+
+## Clause order
+```sql
+SELECT ... FROM ... JOIN ... ON ...
+WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...;
+```$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sql-gradebook-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Names on the Grades$cq$, $cq$Welcome to Maplewood Middle School! The teachers keep their gradebook in three tables (check the **Tables** tab):
+
+| Table      | What it holds                                  |
+|------------|------------------------------------------------|
+| `students` | `id`, `name`, `year`                           |
+| `courses`  | `id`, `title`, `teacher`                       |
+| `grades`   | `id`, `student_id`, `course_id`, `score`       |
+
+`grades` is the table in the middle: each row says *which student* got *what score* in *which course*, using foreign keys.
+
+Over the next five steps you'll grow a single query into a full report card. First, the raw `grades` rows only show numbers like `student_id = 3`, which isn't very friendly. Time to swap those ids for real names with a join:
+
+```sql
+SELECT s.name, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id;
+```$cq$, $cq$Join `grades` (alias `g`) with `students` (alias `s`). Show two columns in this order: the student's `name` and the `score`. One row per grade; any order is fine.$cq$, $cq$`FROM grades AS g JOIN students AS s ON g.student_id = s.id`, then select `s.name, g.score`.$cq$, $cq$-- Step 1: show each grade with the student's name$cq$, $cq$CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO students (id, name, year) VALUES
+  (1, 'Ava', 7),
+  (2, 'Ben', 8),
+  (3, 'Chloe', 7),
+  (4, 'Diego', 8),
+  (5, 'Emi', 7);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);
+INSERT INTO courses (id, title, teacher) VALUES
+  (1, 'Algebra', 'Mr. Park'),
+  (2, 'Biology', 'Ms. Lane'),
+  (3, 'History', 'Mrs. Ortiz');
+CREATE TABLE grades (id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, score INTEGER);
+INSERT INTO grades (id, student_id, course_id, score) VALUES
+  (1, 1, 1, 92),
+  (2, 1, 2, 88),
+  (3, 2, 1, 75),
+  (4, 2, 3, 81),
+  (5, 3, 2, 95),
+  (6, 3, 3, 90),
+  (7, 4, 1, 68),
+  (8, 4, 2, 72),
+  (9, 5, 3, 85),
+  (10, 5, 1, 79);$cq$, $cq$[{"type":"code","name":"Joins grades with students","value":"/join\\s+students/i"},{"type":"rows","name":"One row per grade with the student's name","value":"SELECT s.name, g.score FROM grades AS g JOIN students AS s ON g.student_id = s.id;"},{"type":"columns","name":"Columns are name and score","value":"name, score"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-gradebook$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sql-gradebook-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add the Course Titles$cq$, $cq$Nice, names instead of numbers! But a score of `88` doesn't mean much until you know *which class* it's for. The course is still hiding behind `course_id`.
+
+Since `grades` links to **two** other tables, you can add a second join to the same query. Each join gets its own alias and its own `ON`:
+
+```sql
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+JOIN courses AS c ON g.course_id = c.id
+```
+
+Then pick any column from any of the three tables, like `c.title` or `c.teacher`.$cq$, $cq$Extend your query by joining `courses` (alias `c`). Show three columns in this order: the student's `name`, the course `title`, and the `score`. Any row order is fine.$cq$, $cq$Add `JOIN courses AS c ON g.course_id = c.id` and put `c.title` between `s.name` and `g.score`.$cq$, $cq$SELECT s.name, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id;
+-- Step 2: add the course title$cq$, $cq$CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO students (id, name, year) VALUES
+  (1, 'Ava', 7),
+  (2, 'Ben', 8),
+  (3, 'Chloe', 7),
+  (4, 'Diego', 8),
+  (5, 'Emi', 7);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);
+INSERT INTO courses (id, title, teacher) VALUES
+  (1, 'Algebra', 'Mr. Park'),
+  (2, 'Biology', 'Ms. Lane'),
+  (3, 'History', 'Mrs. Ortiz');
+CREATE TABLE grades (id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, score INTEGER);
+INSERT INTO grades (id, student_id, course_id, score) VALUES
+  (1, 1, 1, 92),
+  (2, 1, 2, 88),
+  (3, 2, 1, 75),
+  (4, 2, 3, 81),
+  (5, 3, 2, 95),
+  (6, 3, 3, 90),
+  (7, 4, 1, 68),
+  (8, 4, 2, 72),
+  (9, 5, 3, 85),
+  (10, 5, 1, 79);$cq$, $cq$[{"type":"code","name":"Joins the courses table","value":"/join\\s+courses/i"},{"type":"rows","name":"Name, course title and score for every grade","value":"SELECT s.name, c.title, g.score FROM grades AS g JOIN students AS s ON g.student_id = s.id JOIN courses AS c ON g.course_id = c.id;"},{"type":"columns","name":"Columns are name, title and score","value":"name, title, score"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-gradebook$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sql-gradebook-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: The Honor Roll$cq$, $cq$The principal wants an **honor roll**: every grade of 80 or more, best first.
+
+Good news: a join doesn't change how the rest of a query works. `WHERE` and `ORDER BY` go after all the joins, and they can use columns from any joined table through its alias:
+
+```sql
+SELECT ...
+FROM grades AS g
+JOIN students AS s ON ...
+JOIN courses AS c ON ...
+WHERE g.score >= 80
+ORDER BY g.score DESC;
+```
+
+The clause order is always the same: `SELECT`, `FROM` + joins, `WHERE`, then `ORDER BY`.$cq$, $cq$Keep the same three columns (`name`, `title`, `score`), but only show grades with a `score` of **80 or more**. Sort by `score`, highest first.$cq$, $cq$Add `WHERE g.score >= 80` after the joins, then `ORDER BY g.score DESC`.$cq$, $cq$SELECT s.name, c.title, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+JOIN courses AS c ON g.course_id = c.id;
+-- Step 3: keep scores of 80+ and sort best first$cq$, $cq$CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO students (id, name, year) VALUES
+  (1, 'Ava', 7),
+  (2, 'Ben', 8),
+  (3, 'Chloe', 7),
+  (4, 'Diego', 8),
+  (5, 'Emi', 7);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);
+INSERT INTO courses (id, title, teacher) VALUES
+  (1, 'Algebra', 'Mr. Park'),
+  (2, 'Biology', 'Ms. Lane'),
+  (3, 'History', 'Mrs. Ortiz');
+CREATE TABLE grades (id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, score INTEGER);
+INSERT INTO grades (id, student_id, course_id, score) VALUES
+  (1, 1, 1, 92),
+  (2, 1, 2, 88),
+  (3, 2, 1, 75),
+  (4, 2, 3, 81),
+  (5, 3, 2, 95),
+  (6, 3, 3, 90),
+  (7, 4, 1, 68),
+  (8, 4, 2, 72),
+  (9, 5, 3, 85),
+  (10, 5, 1, 79);$cq$, $cq$[{"type":"code","name":"Filters with WHERE","value":"/\\bwhere\\b/i"},{"type":"code","name":"Sorts by score, highest first","value":"/order\\s+by\\s+(g\\.)?score\\s+desc/i"},{"type":"result","name":"Honor roll grades, best first","value":"SELECT s.name, c.title, g.score FROM grades AS g JOIN students AS s ON g.student_id = s.id JOIN courses AS c ON g.course_id = c.id WHERE g.score >= 80 ORDER BY g.score DESC;"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-gradebook$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sql-gradebook-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Average per Student$cq$, $cq$Report cards are due! Each student needs one number: their **average score** across all their courses.
+
+That's a job for `GROUP BY`, which works on joined rows just like on a single table. Group by the student, and `AVG` squashes each group's scores into one value:
+
+```sql
+SELECT s.name, ROUND(AVG(g.score), 1) AS avg_score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+GROUP BY s.id;
+```
+
+Grouping by `s.id` (instead of `s.name`) keeps two students who happen to share a name apart.
+
+For this report you don't need course titles, so the `courses` join can go. And since every grade counts toward the average, the `score >= 80` filter has to go too.$cq$, $cq$Change your query to show one row per student with two columns in this order: the student's `name` and their average score rounded to 1 decimal place, named `avg_score`. Use **all** grades (no score filter). Sort by `avg_score`, highest first.$cq$, $cq$Remove the `WHERE` and the `courses` join, select `s.name, ROUND(AVG(g.score), 1) AS avg_score`, add `GROUP BY s.id`, and `ORDER BY avg_score DESC`.$cq$, $cq$SELECT s.name, c.title, g.score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+JOIN courses AS c ON g.course_id = c.id
+WHERE g.score >= 80
+ORDER BY g.score DESC;
+-- Step 4: one row per student with their average score$cq$, $cq$CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO students (id, name, year) VALUES
+  (1, 'Ava', 7),
+  (2, 'Ben', 8),
+  (3, 'Chloe', 7),
+  (4, 'Diego', 8),
+  (5, 'Emi', 7);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);
+INSERT INTO courses (id, title, teacher) VALUES
+  (1, 'Algebra', 'Mr. Park'),
+  (2, 'Biology', 'Ms. Lane'),
+  (3, 'History', 'Mrs. Ortiz');
+CREATE TABLE grades (id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, score INTEGER);
+INSERT INTO grades (id, student_id, course_id, score) VALUES
+  (1, 1, 1, 92),
+  (2, 1, 2, 88),
+  (3, 2, 1, 75),
+  (4, 2, 3, 81),
+  (5, 3, 2, 95),
+  (6, 3, 3, 90),
+  (7, 4, 1, 68),
+  (8, 4, 2, 72),
+  (9, 5, 3, 85),
+  (10, 5, 1, 79);$cq$, $cq$[{"type":"code","name":"Groups with GROUP BY","value":"/group\\s+by/i"},{"type":"columns","name":"Columns are name and avg_score","value":"name, avg_score"},{"type":"result","name":"Each student's average, highest first","value":"SELECT s.name, ROUND(AVG(g.score), 1) AS avg_score FROM grades AS g JOIN students AS s ON g.student_id = s.id GROUP BY s.id ORDER BY avg_score DESC;"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-gradebook$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$sql-gradebook-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Above the School Average$cq$, $cq$Last step! The school is handing out "Rising Star" certificates to every student whose personal average beats the **overall average** of all grades in the school.
+
+You need to filter *groups*, so this calls for `HAVING`, not `WHERE`. And the number to beat comes from a subquery, so it stays correct even when new grades arrive:
+
+```sql
+HAVING AVG(g.score) > (SELECT AVG(score) FROM grades)
+```
+
+`HAVING` goes right after `GROUP BY` and before `ORDER BY`. Note that the subquery reads the whole `grades` table on its own, ignoring the outer query's grouping.
+
+That's the gradebook done: joins, filtering, sorting, grouping and a subquery, all in one report. Great work!$cq$, $cq$Keep your Step 4 query (columns `name`, `avg_score`, sorted by `avg_score` highest first), but only show students whose average is **greater than** the average of all scores in `grades`. Compute that overall average with a subquery.$cq$, $cq$Add `HAVING AVG(g.score) > (SELECT AVG(score) FROM grades)` between `GROUP BY s.id` and `ORDER BY`.$cq$, $cq$SELECT s.name, ROUND(AVG(g.score), 1) AS avg_score
+FROM grades AS g
+JOIN students AS s ON g.student_id = s.id
+GROUP BY s.id
+ORDER BY avg_score DESC;
+-- Step 5: keep only students above the overall average$cq$, $cq$CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO students (id, name, year) VALUES
+  (1, 'Ava', 7),
+  (2, 'Ben', 8),
+  (3, 'Chloe', 7),
+  (4, 'Diego', 8),
+  (5, 'Emi', 7);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);
+INSERT INTO courses (id, title, teacher) VALUES
+  (1, 'Algebra', 'Mr. Park'),
+  (2, 'Biology', 'Ms. Lane'),
+  (3, 'History', 'Mrs. Ortiz');
+CREATE TABLE grades (id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, score INTEGER);
+INSERT INTO grades (id, student_id, course_id, score) VALUES
+  (1, 1, 1, 92),
+  (2, 1, 2, 88),
+  (3, 2, 1, 75),
+  (4, 2, 3, 81),
+  (5, 3, 2, 95),
+  (6, 3, 3, 90),
+  (7, 4, 1, 68),
+  (8, 4, 2, 72),
+  (9, 5, 3, 85),
+  (10, 5, 1, 79);$cq$, $cq$[{"type":"code","name":"Filters groups with HAVING","value":"/\\bhaving\\b/i"},{"type":"code","name":"Uses an AVG subquery","value":"/\\(\\s*select\\s+avg\\s*\\(\\s*score\\s*\\)\\s+from\\s+grades/i"},{"type":"nocode","name":"Doesn't hard-code the overall average","value":"/82(\\.5)?/"},{"type":"result","name":"Students above the overall average","value":"SELECT s.name, ROUND(AVG(g.score), 1) AS avg_score FROM grades AS g JOIN students AS s ON g.student_id = s.id GROUP BY s.id HAVING AVG(g.score) > (SELECT AVG(score) FROM grades) ORDER BY avg_score DESC;"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sql-project-gradebook$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$sql-final$cq$, $cq$Final Challenges$cq$, $cq$## Full SELECT shape
+```sql
+SELECT p.username, COUNT(*) AS matches, SUM(m.points) AS total
+FROM players AS p
+JOIN matches AS m ON m.player_id = p.id
+WHERE m.points > 0
+GROUP BY p.id, p.username
+HAVING COUNT(*) >= 2
+ORDER BY total DESC, p.username
+LIMIT 3;
+```
+Runs roughly as: `FROM`/`JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`.
+
+## Leaderboards and ties
+```sql
+ORDER BY total DESC, username   -- second column breaks ties
+LIMIT 3                         -- top 3 only
+```
+
+## Reports by month
+```sql
+SELECT month, ROUND(SUM(units * unit_price), 2) AS revenue
+FROM sales
+WHERE status = 'paid'                     -- drop rows first
+GROUP BY month
+HAVING SUM(units * unit_price) >= 100     -- then drop groups
+ORDER BY month;
+```
+Months stored as `'2026-03'` text sort correctly as text.
+
+## Cleaning data
+```sql
+UPDATE members SET name = TRIM(name), email = LOWER(TRIM(email));
+UPDATE members SET level = 1 WHERE level IS NULL;
+DELETE FROM members WHERE email IS NULL;
+```
+Clean values **before** comparing them for duplicates.
+
+## Removing duplicates (keep lowest id)
+```sql
+DELETE FROM members
+WHERE id NOT IN (SELECT MIN(id) FROM members GROUP BY email);
+```
+
+## Safety checklist
+- `UPDATE` / `DELETE` without `WHERE` changes **every** row.
+- Run a `SELECT` with the same `WHERE` first to preview what you'll change.
+- Use `IS NULL`, never `= NULL`.
+- Use `LEFT JOIN ... WHERE right.id IS NULL` to find rows with no match.$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-sql-top-players$cq$, $cq$mastery$cq$, $cq$Final: Top Players$cq$, $cq$The Pixel Cup season is over and the organisers need a leaderboard! Player details live in one table and match results in another, so you'll need everything from the course: a join to connect them, `GROUP BY` to total each player's matches, and `ORDER BY` with `LIMIT` to crown the winners.
+
+- `players` has one row per player (`id`, `username`, `country`).
+- `matches` has one row per match played, with `player_id` pointing at `players.id`, the `points` scored and `won` (`1` for a win, `0` for a loss).
+
+Watch out for ties: when two players have the same total, the task tells you how to break it.$cq$, $cq$Build the top 3 leaderboard. For each player, show four columns, in this order:
+
+1. `username`
+2. the number of matches they played, named `matches`
+3. the number of matches they won, named `wins`
+4. their total points, named `total_points`
+
+Sort by `total_points` from highest to lowest. If two players have the same total, put them in alphabetical order by `username`. Show only the top 3 rows.$cq$, $cq$Join `players AS p` to `matches AS m` ON `m.player_id = p.id`, `GROUP BY p.id, p.username`, use `SUM(m.won)` for wins, then `ORDER BY total_points DESC, username` and `LIMIT 3`.$cq$, $cq$-- Build the Pixel Cup top 3$cq$, $cq$CREATE TABLE players (id INTEGER PRIMARY KEY, username TEXT, country TEXT);
+INSERT INTO players (id, username, country) VALUES
+  (1, 'Ember', 'BR'),
+  (2, 'Volt', 'JP'),
+  (3, 'Sable', 'CA'),
+  (4, 'Mira', 'IN'),
+  (5, 'Ozzy', 'NZ'),
+  (6, 'Tango', 'DE');
+CREATE TABLE matches (id INTEGER PRIMARY KEY, player_id INTEGER, points INTEGER, won INTEGER);
+INSERT INTO matches (player_id, points, won) VALUES
+  (1, 120, 1),
+  (2, 200, 1),
+  (3, 60, 0),
+  (4, 300, 1),
+  (1, 80, 0),
+  (6, 100, 1),
+  (3, 110, 1),
+  (2, 90, 0),
+  (3, 70, 0),
+  (1, 150, 1),
+  (4, 40, 0),
+  (6, 95, 1),
+  (3, 50, 0);$cq$, $cq$[{"type":"code","name":"Uses a JOIN","value":"/\\bjoin\\b/i"},{"type":"code","name":"Uses GROUP BY","value":"/group\\s+by/i"},{"type":"code","name":"Uses LIMIT","value":"/\\blimit\\b/i"},{"type":"result","name":"Shows the correct top 3, ties broken by name","value":"SELECT p.username, COUNT(*), SUM(m.won), SUM(m.points) AS t FROM players p JOIN matches m ON m.player_id = p.id GROUP BY p.id ORDER BY t DESC, p.username LIMIT 3;"},{"type":"columns","name":"Names the columns username, matches, wins, total_points","value":"username, matches, wins, total_points"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$sql-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-sql-monthly-report$cq$, $cq$mastery$cq$, $cq$Final: Monthly Report$cq$, $cq$You run a small online sticker shop, and it's time for the monthly sales report. Every order is in the `sales` table:
+
+- `month` is stored as text like `'2026-03'` (year, then month), so sorting it alphabetically also sorts it by date.
+- `units` is how many stickers were bought and `unit_price` is the price of one.
+- `status` is either `'paid'` or `'refunded'`. Refunded orders earned nothing, so they must not count.
+
+The orders were typed in out of order, so the rows are jumbled. Your report should only show the months that were worth celebrating. Think about which filter belongs in `WHERE` and which belongs in `HAVING`!$cq$, $cq$Write one query that shows, for each `month`:
+
+1. `month`
+2. the number of paid orders, named `orders`
+3. the total units sold in paid orders, named `units`
+4. the money earned from paid orders (`units * unit_price`, added up), rounded to 2 decimals, named `revenue`
+
+Only include months where that revenue is **at least 100**. Sort by `month` from earliest to latest.$cq$, $cq$`WHERE status = 'paid'`, `GROUP BY month`, `HAVING SUM(units * unit_price) >= 100`, `ORDER BY month`.$cq$, $cq$-- Build the monthly sales report$cq$, $cq$CREATE TABLE sales (id INTEGER PRIMARY KEY, month TEXT, product TEXT, units INTEGER, unit_price REAL, status TEXT);
+INSERT INTO sales (month, product, units, unit_price, status) VALUES
+  ('2026-02', 'Holo Dragon', 4, 3.5, 'paid'),
+  ('2026-01', 'Cat Pack', 10, 2.25, 'paid'),
+  ('2026-03', 'Holo Dragon', 20, 3.5, 'paid'),
+  ('2026-01', 'Galaxy Set', 12, 6.0, 'paid'),
+  ('2026-02', 'Cat Pack', 5, 2.25, 'refunded'),
+  ('2026-04', 'Cat Pack', 30, 2.25, 'paid'),
+  ('2026-03', 'Galaxy Set', 8, 6.0, 'paid'),
+  ('2026-01', 'Holo Dragon', 3, 3.5, 'refunded'),
+  ('2026-02', 'Galaxy Set', 6, 6.0, 'paid'),
+  ('2026-04', 'Holo Dragon', 10, 3.5, 'refunded'),
+  ('2026-01', 'Cat Pack', 8, 2.25, 'paid'),
+  ('2026-03', 'Cat Pack', 4, 2.25, 'paid'),
+  ('2026-04', 'Galaxy Set', 7, 6.0, 'paid');$cq$, $cq$[{"type":"code","name":"Uses GROUP BY month","value":"/group\\s+by\\s+month/i"},{"type":"code","name":"Uses HAVING","value":"/\\bhaving\\b/i"},{"type":"result","name":"Shows the right months and totals","value":"SELECT month, COUNT(*), SUM(units), ROUND(SUM(units * unit_price), 2) FROM sales WHERE status = 'paid' GROUP BY month HAVING SUM(units * unit_price) >= 100 ORDER BY month;"},{"type":"columns","name":"Names the columns month, orders, units, revenue","value":"month, orders, units, revenue"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$sql-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-sql-cleanup$cq$, $cq$mastery$cq$, $cq$Final: Data Cleanup$cq$, $cq$The Guild of Wanderers imported its member list from three old spreadsheets, and the `members` table is a mess: stray spaces, shouting email addresses, missing levels, members with no email at all, and the same person signed up twice.
+
+This time you're not just reading data, you're **fixing** it with `UPDATE` and `DELETE`. Plan your steps carefully: the order can matter. For example, two emails that look different now might turn out to be the same once they're cleaned up.
+
+A subquery can help with duplicates. This query lists the lowest `id` for each email:
+
+```sql
+SELECT MIN(id) FROM members GROUP BY email;
+```
+
+Any row whose `id` is not in that list is a duplicate.$cq$, $cq$Clean up the `members` table so that:
+
+1. every `name` has no spaces at the start or end,
+2. every `email` has no spaces at the start or end and is all lowercase,
+3. every missing (`NULL`) `level` becomes `1`,
+4. members with no email (`NULL`) are deleted,
+5. when two members share the same (cleaned) email, only the one with the **lowest** `id` is kept.
+
+Finish by showing the whole table with `SELECT * FROM members ORDER BY id;`.$cq$, $cq$Two `UPDATE`s (use `TRIM` and `LOWER`), one `UPDATE ... WHERE level IS NULL`, `DELETE ... WHERE email IS NULL`, then `DELETE FROM members WHERE id NOT IN (SELECT MIN(id) FROM members GROUP BY email);`$cq$, $cq$-- Clean up the guild's member list$cq$, $cq$CREATE TABLE members (id INTEGER PRIMARY KEY, name TEXT, email TEXT, level INTEGER);
+INSERT INTO members (id, name, email, level) VALUES
+  (1, '  Rowan ', 'Rowan@Guild.io', 5),
+  (2, 'Saffi', 'saffi@guild.io ', NULL),
+  (3, 'Tobin  ', NULL, 3),
+  (4, 'Rowan', 'rowan@guild.io', 5),
+  (5, ' Uma', 'UMA@guild.io', 8),
+  (6, 'Wren', 'wren@guild.io', NULL),
+  (7, 'Saffi', ' SAFFI@GUILD.IO', 2),
+  (8, 'Xavi', NULL, 1);$cq$, $cq$[{"type":"expr","name":"Names and emails are tidy","value":"SELECT COUNT(*) > 0 AND SUM(name <> TRIM(name) OR email <> LOWER(TRIM(email))) = 0 FROM members"},{"type":"expr","name":"Missing levels became 1","value":"SELECT (SELECT COUNT(*) FROM members WHERE level IS NULL) = 0 AND (SELECT level FROM members WHERE id = 6) = 1"},{"type":"expr","name":"Members without email are gone","value":"SELECT (SELECT COUNT(*) FROM members WHERE email IS NULL) = 0 AND (SELECT COUNT(*) FROM members WHERE id IN (3, 8)) = 0"},{"type":"expr","name":"Duplicates removed, lowest ids kept","value":"SELECT COUNT(*) = 4 AND SUM(id) = 14 FROM members"},{"type":"result","name":"Shows the clean table","value":"UPDATE members SET name = TRIM(name), email = LOWER(TRIM(email)); UPDATE members SET level = 1 WHERE level IS NULL; DELETE FROM members WHERE email IS NULL; DELETE FROM members WHERE id NOT IN (SELECT MIN(id) FROM members GROUP BY email); SELECT * FROM members ORDER BY id;"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$sql-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$sql-analysis$cq$, $cq$SQL for Data Analysis$cq$, $cq$Common table expressions, window functions, dates and reporting queries.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$sql-database-design$cq$, $cq$Database Design$cq$, $cq$Modelling data, keys, normalization, indexes and transactions.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
 
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
