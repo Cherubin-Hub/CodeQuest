@@ -17,6 +17,7 @@
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/lint": "^6.9.8",
     "@codemirror/view": "^6.44.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
@@ -28,18 +29,22 @@
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "sucrase": "^3.35.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "jsdom": "^31.0.1",
     "pg": "^8.23.1",
     "pyodide": "^314.0.8",
+    "react-native-web": "^0.21.4",
     "sql.js": "1.17.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

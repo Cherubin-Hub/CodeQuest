@@ -10,7 +10,10 @@ export type LessonTest =
   // SQL only (lib/runner/sqlHarness.ts):
   | { type: "result"; name: string; value: string } // last result table equals the reference script's (ordered)
   | { type: "rows"; name: string; value: string } // same, any row order
-  | { type: "columns"; name: string; value: string }; // last result's column names, comma separated
+  | { type: "columns"; name: string; value: string } // last result's column names, comma separated
+  // TypeScript only (lib/runner/tsHarness.ts):
+  | { type: "typeok"; name: string; value: string } // learner code + this line type-checks
+  | { type: "typeerror"; name: string; value: string }; // learner code + this line has a type error in that line
 
 export type TestResult = { name: string; passed: boolean; message?: string };
 
@@ -19,7 +22,11 @@ export type RunResult = {
   error?: string;
   results: TestResult[];
   timedOut?: boolean;
+  /** TypeScript lessons: type errors to underline in the editor (offsets into the source). */
+  markers?: CodeMarker[];
 };
+
+export type CodeMarker = { from: number; to: number; message: string };
 
 /**
  * Plain-JS source defining `__runLesson(code, tests)`. Kept as a string so it can be

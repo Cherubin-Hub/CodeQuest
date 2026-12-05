@@ -2,16 +2,18 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, CircleX, Lightbulb, Loader2, Play, RotateCcw, Send, Table2, X, Zap } from "lucide-react";
 import { completeLesson } from "@/app/actions";
 import { Markdown } from "@/components/ui/Markdown";
 import { runCode } from "@/lib/runner/runCode";
 import { runPython, warmUpPython } from "@/lib/runner/runPython";
+import { runTypeScript, warmUpTypeScript } from "@/lib/runner/runTypeScript";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
 import type { CompleteLessonResult, LessonFull, LessonStatus } from "@/lib/types";
 import { RewardModal } from "./RewardModal";
+import { ReactPreview, type ReactPreviewHandle } from "./ReactPreview";
 
 const CodeEditor = dynamic(() => import("./CodeEditor"), {
   ssr: false,
@@ -45,8 +47,15 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [result, setResult] = useState<RunResult | null>(null);
   const isPython = lesson.language === "python";
   const isSql = lesson.language === "sql";
+  const isNative = lesson.language === "react-native";
+  // React and React Native lessons both render into the live Preview.
+  const isReact = lesson.language === "react" || isNative;
+  const isTs = lesson.language === "typescript";
   const hasTables = isSql && lesson.setup_code.trim() !== "";
-  const [tab, setTab] = useState<"tables" | "console" | "tests">(hasTables ? "tables" : "console");
+  const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
+    hasTables ? "tables" : isReact ? "preview" : "console",
+  );
+  const preview = useRef<ReactPreviewHandle>(null);
   const [tables, setTables] = useState<TablePreview[] | { error: string } | null>(null);
   const [busy, setBusy] = useState<null | "run" | "submit">(null);
   const [failedSubmits, setFailedSubmits] = useState(0);
@@ -55,15 +64,24 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [serverError, setServerError] = useState<string | null>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
-      isPython ? runPython(src, tests) : isSql ? runSql(src, lesson.setup_code, tests) : runCode(src, tests),
-    [isPython, isSql, lesson.setup_code],
+      isReact && preview.current
+        ? preview.current.run(src, tests)
+        : isPython
+          ? runPython(src, tests)
+          : isSql
+            ? runSql(src, lesson.setup_code, tests)
+            : isTs
+              ? runTypeScript(src, tests)
+              : runCode(src, tests),
+    [isPython, isSql, isReact, isTs, lesson.setup_code],
   );
 
-  // Python (Pyodide) and SQL (sql.js) load from a CDN: start as soon as the lesson opens.
+  // Python (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
   useEffect(() => {
     if (isPython) warmUpPython();
     if (isSql) warmUpSql();
-  }, [isPython, isSql]);
+    if (isTs) warmUpTypeScript();
+  }, [isPython, isSql, isTs]);
 
   // SQL lessons: show the starting tables so learners know what they can query.
   useEffect(() => {
@@ -90,9 +108,19 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     setBusy("run");
     const r = await execute(code, lesson.tests);
     setResult(r);
-    setTab("console");
+    setTab(isReact && !r.error ? "preview" : "console");
     setBusy(null);
-  }, [code, execute, lesson.tests]);
+  }, [code, execute, isReact, lesson.tests]);
+
+  // React lessons: console output from clicking around in the live preview.
+  const appendLog = useCallback((line: string) => {
+    setResult((r) => (r ? { ...r, logs: [...r.logs, line] } : r));
+  }, []);
+  const tabs = hasTables
+    ? (["tables", "console", "tests"] as const)
+    : isReact
+      ? (["preview", "console", "tests"] as const)
+      : (["console", "tests"] as const);
 
   const submit = useCallback(async () => {
     setBusy("submit");
@@ -209,7 +237,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -223,12 +251,12 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           </div>
 
           <div className="min-h-[240px] flex-1 overflow-hidden">
-            <CodeEditor value={code} onChange={setCode} language={lesson.language} />
+            <CodeEditor value={code} onChange={setCode} language={lesson.language} markers={result?.markers} />
           </div>
 
-          <div className="flex h-[38%] min-h-[190px] flex-col border-t border-line bg-panel">
+          <div className={`flex ${isNative ? "h-[56%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
             <div className="flex items-center gap-1 border-b border-line px-2">
-              {(hasTables ? (["tables", "console", "tests"] as const) : (["console", "tests"] as const)).map((t) => (
+              {tabs.map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -237,7 +265,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     tab === t ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
-                  {t === "tables" ? "Tables" : t === "console" ? "Console" : `Tests${result ? ` ${passedCount}/${result.results.length}` : ""}`}
+                  {t === "tables" ? "Tables" : t === "preview" ? "Preview" : t === "console" ? "Console" : `Tests${result ? ` ${passedCount}/${result.results.length}` : ""}`}
                 </button>
               ))}
               <div className="ml-auto flex gap-2 py-1.5">
@@ -262,9 +290,14 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto p-3 font-mono text-[13px]">
+            {isReact && (
+              <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
+                <ReactPreview ref={preview} onLog={appendLog} native={isNative} />
+              </div>
+            )}
+            <div className={`min-h-0 flex-1 overflow-y-auto p-3 font-mono text-[13px] ${tab === "preview" ? "hidden" : ""}`}>
               {serverError && <p className="mb-2 text-red-300">Couldn&apos;t save your progress: {serverError}</p>}
-              {tab === "tables" ? (
+              {tab === "preview" ? null : tab === "tables" ? (
                 <TablesView tables={tables} />
               ) : tab === "console" ? (
                 result ? (
@@ -282,6 +315,8 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     Press Run to see your output. Submit checks your solution.
                     {isPython && " Python loads the first time you run code, which takes a few seconds."}
                     {hasTables && " The Tables tab shows the data your query starts with."}
+                    {isReact && " Your App component appears in the Preview tab."}
+                    {isTs && " Your code is type-checked first: type errors show here with their line number."}
                   </p>
                 )
               ) : result ? (

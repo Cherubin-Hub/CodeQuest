@@ -3,14 +3,21 @@
 //      npm run content:verify -- a b c              (only these JavaScript lesson slugs)
 //      npm run content:verify -- --path python a b  (only these lessons from content/python)
 //      npm run content:verify -- --path sql a b     (only these lessons from content/sql)
+//      npm run content:verify -- --path react a b   (only these lessons from content/react)
+//      npm run content:verify -- --path typescript a b (only these lessons from content/typescript)
+//      npm run content:verify -- --path react-native a b (only these lessons from content/react-native)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { RUNNER_SOURCE, type RunResult, type LessonTest } from "../lib/runner/harness.ts";
 import { PY_RUNNER } from "../lib/runner/pyHarness.ts";
 import { SQL_RUNNER } from "../lib/runner/sqlHarness.ts";
+import { REACT_RUNNER } from "../lib/runner/reactHarness.ts";
+import { compileReact } from "../lib/runner/compileReact.ts";
+import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
 import { loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
 
-type Runner = (code: string, tests: LessonTest[], setup: string) => RunResult;
+type Runner = (code: string, tests: LessonTest[], setup: string) => RunResult | Promise<RunResult>;
 
 const runJs = new Function(`${RUNNER_SOURCE}; return __runLesson;`)() as Runner;
 
@@ -40,6 +47,86 @@ async function getPyRunner(): Promise<Runner> {
   return pyRunner;
 }
 
+// One jsdom page shared by the React and React Native runners (React needs a single set of DOM globals).
+let domEnv: { React: unknown; ReactDOM: unknown; createRoot: unknown; document: Document; window: Window } | null = null;
+function getDomEnv() {
+  if (domEnv) return domEnv;
+  const require = createRequire(import.meta.url);
+  const { JSDOM } = require("jsdom") as typeof import("jsdom");
+  const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', { pretendToBeVisual: true });
+  const g = globalThis as Record<string, unknown>;
+  // Expose the DOM globals React and learner code expect (window, document, HTMLElement, ...).
+  for (const key of Object.getOwnPropertyNames(dom.window)) {
+    if (!(key in g)) {
+      try {
+        g[key] = (dom.window as unknown as Record<string, unknown>)[key];
+      } catch {
+        /* some window properties can't be read outside a browsing context */
+      }
+    }
+  }
+  g.window = dom.window;
+  g.document = dom.window.document;
+  // react-native-web measures layout with ResizeObserver, which jsdom lacks.
+  const ro = class { observe() {} unobserve() {} disconnect() {} };
+  g.ResizeObserver ??= ro;
+  (dom.window as unknown as Record<string, unknown>).ResizeObserver ??= ro;
+  domEnv = {
+    React: require("react"),
+    ReactDOM: require("react-dom"),
+    createRoot: require("react-dom/client").createRoot,
+    document: dom.window.document,
+    window: dom.window as unknown as Window,
+  };
+  return domEnv;
+}
+
+const reactRunners: Record<string, Runner> = {};
+function getReactRunner(native = false): Runner {
+  const key = native ? "native" : "web";
+  if (reactRunners[key]) return reactRunners[key];
+  const require = createRequire(import.meta.url);
+  const run = new Function(`${REACT_RUNNER}; return __cq_react_run;`)() as (
+    env: object, compiled: string, source: string, tests: LessonTest[], compileError: string | null,
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const base = getDomEnv();
+  const env = { ...base, modules: native ? { "react-native": require("react-native-web") } : {} };
+  return (reactRunners[key] = async (code, tests) => {
+    const c = compileReact(code);
+    const r = await run(env, c.code, code, tests, c.error);
+    r.unmount(); // stop timers and effects left running by the last test
+    return { logs: r.logs, error: r.error, results: r.results };
+  });
+}
+
+let tsRunner: Runner | null = null;
+function getTsRunner(): Runner {
+  if (tsRunner) return tsRunner;
+  const require = createRequire(import.meta.url);
+  const ts = require("typescript");
+  const { env: makeEnv, check, refs } = new Function(`${TS_RUNNER}; return { env: __cq_ts_env, check: __cq_ts_check, refs: __cq_ts_lib_refs };`)() as {
+    env: (ts: unknown, libs: Record<string, string>) => unknown;
+    check: (env: unknown, source: string, tests: LessonTest[]) => TsCheck;
+    refs: (text: string) => string[];
+  };
+  // Same lib files the browser downloads, read from the installed typescript package.
+  const libDir = dirname(require.resolve("typescript/lib/" + TS_ROOT_LIB));
+  const libs: Record<string, string> = {};
+  const load = (name: string) => {
+    if (name in libs) return;
+    libs[name] = readFileSync(join(libDir, name), "utf8");
+    refs(libs[name]).forEach(load);
+  };
+  load(TS_ROOT_LIB);
+  const env = makeEnv(ts, libs);
+  tsRunner = (code, tests) => {
+    const c = check(env, code, tests);
+    const runtime = c.js === null ? null : runJs(c.js, runtimeTests(tests), "");
+    return finishTsRun(code, tests, c, runtime as RunResult | null);
+  };
+  return tsRunner;
+}
+
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
@@ -66,14 +153,15 @@ if (args.length) {
 // ---- run ----
 let failures = 0;
 for (const { lesson: l, language } of items) {
-  const run = language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : runJs;
-  const sol = run(l.solution, l.tests, l.setup);
+  const run =
+    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : runJs;
+  const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {
     failures++;
     console.error(`✗ ${l.slug}: solution fails`, sol.error ?? "", failed.map((f) => f.name), "\n  output:", sol.logs);
   }
-  const start = run(l.starter, l.tests, l.setup);
+  const start = await run(l.starter, l.tests, l.setup);
   if (start.results.every((r) => r.passed)) {
     failures++;
     console.error(`✗ ${l.slug}: starter code already passes every test`);

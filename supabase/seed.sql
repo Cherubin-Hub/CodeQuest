@@ -10270,6 +10270,13175 @@ insert into public.courses (path_id, step, slug, title, description, language)
 select id, 3, $cq$sql-database-design$cq$, $cq$Database Design$cq$, $cq$Modelling data, keys, normalization, indexes and transactions.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
 
+insert into public.paths (slug, title, description) values ($cq$react$cq$, $cq$React$cq$, $cq$Build interactive user interfaces with React components, props, state and effects.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$react-fundamentals$cq$, $cq$React Fundamentals$cq$, $cq$Components, JSX, props, lists, events, state, forms and effects, with three small apps.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$react-introduction$cq$, $cq$Introduction$cq$, $cq$## A component
+```jsx
+function App() {
+  return <h1>Ready, player one!</h1>;
+}
+```
+A function with a **Capital** name that returns JSX. `App` is drawn in the Preview.
+
+## Multi-line JSX
+```jsx
+function App() {
+  return (
+    <div>
+      <h2>Daily Quest</h2>
+      <p>Feed the dragon.</p>
+    </div>
+  );
+}
+```
+Wrap multi-line JSX in `( )` after `return`.
+
+## One parent element
+```jsx
+return (
+  <>
+    <h2>Base Camp</h2>
+    <p>Supplies: 12</p>
+  </>
+);
+```
+| Wrapper | Adds a tag to the page? |
+|---|---|
+| `<div>...</div>` | Yes |
+| `<>...</>` (fragment) | No |
+
+## Close every tag
+```jsx
+<p>Text</p>     → opening + closing tag
+<br />          → empty tag closes itself
+```$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, React!$cq$, $cq$**React** is a JavaScript library for building user interfaces. Instead of changing the page by hand, you describe what the screen should look like, and React keeps the page in sync with that description.
+
+You build a React app out of **components**. A component is just a JavaScript function that returns some markup:
+
+```jsx
+function App() {
+  return <h1>Ready, player one!</h1>;
+}
+```
+
+That HTML-looking line is called **JSX**. It's not a string: it's a special syntax that React turns into real page elements.
+
+In CodeQuest, your component named `App` is drawn in the **Preview** tab every time you press **Run**. Try clicking around in it: it's a real, live page.$cq$, $cq$Make the `App` component return an `<h1>` heading with the text `Hello, React!`.$cq$, $cq$Put the text between `<h1>` and `</h1>` after `return`.$cq$, $cq$function App() {
+  // Return an <h1> heading here
+  return null;
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Returns JSX","value":"/return\\s*\\(?\\s*<h1/i"},{"type":"expr","name":"Shows an h1 heading","value":"$(\"h1\") !== null"},{"type":"expr","name":"The heading says Hello, React!","value":"text(\"h1\") === \"Hello, React!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-first-component$cq$, $cq$theory_practice$cq$, $cq$Your First Component$cq$, $cq$A component is a function whose name starts with a **capital letter**, and that returns JSX. The capital letter matters: React treats `<button>` as a plain HTML tag, but `<Button>` as one of *your* components.
+
+JSX can return any HTML tags you know, nested inside each other:
+
+```jsx
+function App() {
+  return (
+    <div>
+      <h2>Daily Quest</h2>
+      <p>Water the garden plants.</p>
+    </div>
+  );
+}
+```
+
+When the JSX spans several lines, wrap it in **parentheses** after `return`. Without them, JavaScript would stop at the end of the `return` line and return nothing!
+
+You can also write `export default function App()`. Real React projects use `export default` so other files can import the component. CodeQuest accepts both.$cq$, $cq$Make `App` return a `<div>` that contains:
+
+1. an `<h2>` with the text `Snack Menu`
+2. a `<p>` with the text `Fresh popcorn is ready.`$cq$, $cq$Wrap both elements in one `<div>`, and put parentheses around the multi-line JSX.$cq$, $cq$function App() {
+  return (
+    <div>
+      <h2>Snack Menu</h2>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Has the Snack Menu heading","value":"text(\"h2\") === \"Snack Menu\""},{"type":"expr","name":"Has the paragraph","value":"text(\"p\") === \"Fresh popcorn is ready.\""},{"type":"expr","name":"Both are inside a div","value":"$(\"div > h2\") !== null && $(\"div > p\") !== null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-jsx-rules$cq$, $cq$theory_practice$cq$, $cq$JSX Rules$cq$, $cq$JSX looks like HTML, but it follows a few stricter rules.
+
+**1. Return one parent element.** A component can only return a single element, so this breaks:
+
+```jsx
+return (
+  <h2>Space Station</h2>
+  <p>Oxygen: 98%</p>
+);
+```
+
+Wrap the pieces in a `<div>`, or in a **fragment** `<>...</>` if you don't want an extra tag on the page:
+
+```jsx
+return (
+  <>
+    <h2>Space Station</h2>
+    <p>Oxygen: 98%</p>
+  </>
+);
+```
+
+A fragment groups elements without adding anything to the page: the heading and paragraph sit directly inside the app.
+
+**2. Close every tag.** HTML forgives a missing `</p>`, but JSX doesn't. Every tag needs a closing tag, or must close itself with `/>` (more on that soon).$cq$, $cq$The starter returns two elements side by side, which is an error. Fix `App` by wrapping them in a **fragment** (`<>` and `</>`), so it shows:
+
+1. an `<h2>` with the text `Space Station`
+2. a `<p>` with the text `Oxygen: 98%`
+
+Don't add a `<div>`.$cq$, $cq$Put `<>` on the line after `return (` and `</>` just before the closing `)`.$cq$, $cq$function App() {
+  // Wrap these two elements in a fragment
+  return (
+    <h2>Space Station</h2>
+    <p>Oxygen: 98%</p>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a fragment","value":"/<>[\\s\\S]*<\\/>/"},{"type":"nocode","name":"No extra div","value":"/<div/"},{"type":"expr","name":"Shows the heading","value":"text(\"h2\") === \"Space Station\""},{"type":"expr","name":"Shows the paragraph","value":"text(\"p\") === \"Oxygen: 98%\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$react-jsx$cq$, $cq$JSX$cq$, $cq$## Curly braces
+```jsx
+const hero = "Nova";
+const level = 4;
+
+<p>Level {level}</p>          → Level 4
+<p>Next: {level + 1}</p>      → Next: 5
+<p>{hero.toUpperCase()}</p>   → NOVA
+```
+Any expression works inside `{ }`; statements like `if` and `for` don't.
+
+## Attributes
+```jsx
+<p className="tip">Hydrate!</p>     → className, not class
+<img src={cover} alt={album} />    → values from variables
+```
+| Write | Gives |
+|---|---|
+| `alt="Fern"` | the text `Fern` |
+| `alt={plant}` | the value of `plant` |
+| `alt="{plant}"` | the text `{plant}` (oops) |
+
+## Inline styles
+```jsx
+<h2 style={{ color: "teal", fontSize: "24px" }}>Menu</h2>
+
+const box = { backgroundColor: "gold", padding: "8px" };
+<div style={box}>Prize</div>
+```
+| CSS | JSX |
+|---|---|
+| `font-size` | `fontSize` |
+| `background-color` | `backgroundColor` |
+| `text-align` | `textAlign` |
+
+## Self-closing tags
+```jsx
+<img src="cat.png" alt="Cat" />
+<br />
+<input placeholder="Name" />
+```
+
+## Comments
+```jsx
+<div>
+  {/* only this style works between tags */}
+  <p>Hi</p>
+</div>
+```$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-jsx-expressions$cq$, $cq$theory_practice$cq$, $cq$Curly Braces in JSX$cq$, $cq$Inside JSX, curly braces `{ }` open a little window back into JavaScript. Whatever expression you put inside is evaluated, and its result appears on the page.
+
+```jsx
+function App() {
+  const hero = "Nova";
+  const level = 4;
+  return (
+    <div>
+      <h2>{hero}</h2>
+      <p>Level {level}</p>
+      <p>Next level: {level + 1}</p>
+      <p>{hero.toUpperCase()}</p>
+    </div>
+  );
+}
+```
+
+You can use variables, math, string methods and function calls: anything that produces a value. Statements like `if` or `for` don't work inside braces, because they don't produce a value.
+
+In the Preview, the paragraphs read `Level 4`, `Next level: 5` and `NOVA`. Change `level` and press Run: the page follows the data.$cq$, $cq$The starter already defines `pet`, `treats` and `price`. Make `App` return a `<div>` with:
+
+1. an `<h2>` showing the `pet` variable (`Biscuit`)
+2. a `<p>` that reads `Treats: 3`, using `treats`
+3. a `<p>` that reads `Total: 6`, computing `treats * price` inside the braces
+
+Use the variables in braces, don't type the values by hand.$cq$, $cq$Write text and braces side by side: `<p>Treats: {treats}</p>`.$cq$, $cq$function App() {
+  const pet = "Biscuit";
+  const treats = 3;
+  const price = 2;
+  // Show the pet, the treats and the total in the JSX
+  return (
+    <div>
+      <h2>Pet name here</h2>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Heading shows the pet","value":"text(\"h2\") === \"Biscuit\""},{"type":"expr","name":"Shows the treats","value":"text(\"p:nth-of-type(1)\") === \"Treats: 3\""},{"type":"expr","name":"Shows the total","value":"text(\"p:nth-of-type(2)\") === \"Total: 6\""},{"type":"code","name":"Uses the pet variable in braces","value":"/\\{pet\\}/"},{"type":"code","name":"Computes the total in braces","value":"/\\{\\s*treats\\s*\\*\\s*price\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-jsx$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-jsx-attributes$cq$, $cq$theory_practice$cq$, $cq$JSX Attributes$cq$, $cq$JSX tags take attributes just like HTML, with two twists.
+
+**`className` instead of `class`.** `class` is a reserved word in JavaScript, so JSX uses `className`:
+
+```jsx
+<p className="tip">Drink water between levels.</p>
+```
+
+**Values from JavaScript.** Use quotes for fixed text, or curly braces to pass a JavaScript value:
+
+```jsx
+function App() {
+  const cover = "https://example.com/synthwave.png";
+  const album = "Synthwave Sunset";
+  return <img src={cover} alt={album} />;
+}
+```
+
+There are no quotes around `{cover}`: the braces replace them. Writing `src="{cover}"` would give the literal text `{cover}`.
+
+Images need `src` (where the picture is) and `alt` (a description for screen readers and broken images). The picture won't load here, so the Preview shows the `alt` text in its place.$cq$, $cq$Make `App` return a `<div>` with `className` `album`, containing:
+
+1. an `<h2>` showing the `title` variable (`Night Drive`)
+2. an `<img />` whose `src` is the `cover` variable and whose `alt` is the `title` variable
+
+Use braces for the variables, not quoted text.$cq$, $cq$`<img src={cover} alt={title} />`, with no quotes around the braces.$cq$, $cq$function App() {
+  const title = "Night Drive";
+  const cover = "https://example.com/night-drive.png";
+  // Add the className, the heading and the image
+  return (
+    <div>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The div has className album","value":"$(\"div.album\") !== null"},{"type":"expr","name":"Heading says Night Drive","value":"text(\"h2\") === \"Night Drive\""},{"type":"expr","name":"Image src comes from cover","value":"$(\"img\") !== null && $(\"img\").getAttribute(\"src\") === \"https://example.com/night-drive.png\""},{"type":"expr","name":"Image alt is the title","value":"$(\"img\") !== null && $(\"img\").getAttribute(\"alt\") === \"Night Drive\""},{"type":"code","name":"Uses braces for src and alt","value":"/src=\\{cover\\}[\\s\\S]*alt=\\{title\\}|alt=\\{title\\}[\\s\\S]*src=\\{cover\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-jsx$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-jsx-style$cq$, $cq$theory_practice$cq$, $cq$Inline Styles$cq$, $cq$In HTML you write `style="color: red"`. In JSX, `style` takes a **JavaScript object** instead:
+
+```jsx
+<p style={{ color: "teal", fontSize: "20px" }}>Mint Latte</p>
+```
+
+Why two pairs of braces? The outer `{ }` means "here comes JavaScript", and the inner `{ }` is the object itself.
+
+CSS property names become **camelCase**: `font-size` becomes `fontSize`, `background-color` becomes `backgroundColor`, `text-align` becomes `textAlign`. Values are usually strings, like `"20px"` or `"bold"`.
+
+You can also keep the object in a variable:
+
+```jsx
+const badge = { backgroundColor: "gold", padding: "8px" };
+return <span style={badge}>Barista of the Month</span>;
+```
+
+Run it and the Preview shows the colors right away.$cq$, $cq$Make `App` return a `<div>` with:
+
+1. an `<h2>` with the text `Café Menu`, styled with `color` `brown` and `textAlign` `center`
+2. a `<p>` with the text `Cocoa: $3`, styled with `backgroundColor` `beige` and `fontWeight` `bold`
+
+Use inline style objects.$cq$, $cq$`style={{ color: "brown", textAlign: "center" }}`: camelCase names, string values.$cq$, $cq$function App() {
+  return (
+    <div>
+      {/* Add style objects to these two elements */}
+      <h2>Café Menu</h2>
+      <p>Cocoa: $3</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Heading text is right","value":"text(\"h2\") === \"Café Menu\""},{"type":"expr","name":"Heading is brown and centered","value":"$(\"h2\").style.color === \"brown\" && $(\"h2\").style.textAlign === \"center\""},{"type":"expr","name":"Paragraph has a beige background","value":"text(\"p\") === \"Cocoa: $3\" && $(\"p\").style.backgroundColor === \"beige\""},{"type":"expr","name":"Paragraph is bold","value":"$(\"p\").style.fontWeight === \"bold\""},{"type":"code","name":"Uses camelCase properties","value":"/backgroundColor/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-jsx$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-jsx-self-closing$cq$, $cq$theory_practice$cq$, $cq$Self-Closing Tags and Comments$cq$, $cq$Some elements never have anything inside them: images, line breaks, text inputs. In HTML you can write `<br>` and move on, but JSX insists every tag is closed. For empty elements, close the tag itself with `/>`:
+
+```jsx
+<img src="fern.png" alt="Fern" />
+<br />
+<input placeholder="Plant name" />
+```
+
+Forget the slash and you'll get a compile error, so this is a very common first bug!
+
+Need a note in your JSX? Regular `//` comments don't work between tags. Wrap a block comment in braces instead:
+
+```jsx
+<div>
+  {/* Watering schedule goes here */}
+  <p>Water on Sundays</p>
+</div>
+```
+
+JSX comments are ignored completely: they never show up in the Preview.$cq$, $cq$The starter has broken, unclosed tags. Fix `App` so it returns a `<div>` with:
+
+1. an `<h2>` with the text `Plant Tracker`
+2. an `<img />` with `alt` `Cactus` and `src` `cactus.png`
+3. a `<br />`
+4. an `<input />` with `placeholder` `Add a plant`
+5. a JSX comment `{/* ... */}` anywhere inside the div (any text)$cq$, $cq$Add `/` before `>` on `<img>`, `<br>` and `<input>`, and write the comment as `{/* note */}`.$cq$, $cq$function App() {
+  // Close the empty tags and add a JSX comment
+  return (
+    <div>
+      <h2>Plant Tracker</h2>
+      <img src="cactus.png" alt="Cactus">
+      <br>
+      <input placeholder="Add a plant">
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the heading","value":"text(\"h2\") === \"Plant Tracker\""},{"type":"expr","name":"Has the cactus image","value":"$(\"img\") !== null && $(\"img\").getAttribute(\"alt\") === \"Cactus\" && $(\"img\").getAttribute(\"src\") === \"cactus.png\""},{"type":"expr","name":"Has a line break","value":"$(\"br\") !== null"},{"type":"expr","name":"Has the input with a placeholder","value":"$(\"input\") !== null && $(\"input\").getAttribute(\"placeholder\") === \"Add a plant\""},{"type":"code","name":"Uses a JSX comment","value":"/\\{\\s*\\/\\*[\\s\\S]*?\\*\\/\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-jsx$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-react-jsx$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put every JSX skill together: braces, attributes, `className`, inline styles, self-closing tags and comments. You're building the profile card for an arcade champion. Read the task carefully, because every text has to match exactly.$cq$, $cq$The starter defines `player`, `score`, `lives` and `avatar`. Make `App` return a `<div>` with `className` `profile-card` and the inline style `border` `2px solid purple`, containing:
+
+1. an `<h2>` showing `player` in upper case, using `player.toUpperCase()` (`PIXEL PIRATE`)
+2. an `<img />` with `src` set to `avatar` and `alt` set to `player`
+3. a `<p>` with `className` `score` that reads `Score: 4200`, using `score`
+4. a `<p>` that reads `Bonus: 420`, computing `score / 10` in braces
+5. a `<p>` that reads `Lives: 3`, using `lives`, styled with `color` `red`
+6. a JSX comment anywhere inside the card$cq$, $cq$Remember `style={{ ... }}` with camelCase names, and close the `<img />` tag.$cq$, $cq$function App() {
+  const player = "Pixel Pirate";
+  const score = 4200;
+  const lives = 3;
+  const avatar = "https://example.com/pirate.png";
+  // Build the profile card here
+  return null;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Card has className and border","value":"$(\"div.profile-card\") !== null && $(\"div.profile-card\").style.border === \"2px solid purple\""},{"type":"expr","name":"Heading is the player in upper case","value":"text(\"h2\") === \"PIXEL PIRATE\""},{"type":"expr","name":"Image uses avatar and player","value":"$(\"img\") !== null && $(\"img\").getAttribute(\"src\") === \"https://example.com/pirate.png\" && $(\"img\").getAttribute(\"alt\") === \"Pixel Pirate\""},{"type":"expr","name":"Score and bonus are shown","value":"text(\"p.score\") === \"Score: 4200\" && $$(\"p\").some(p => text(p) === \"Bonus: 420\")"},{"type":"expr","name":"Lives are red","value":"$$(\"p\").some(p => text(p) === \"Lives: 3\" && p.style.color === \"red\")"},{"type":"code","name":"Uses toUpperCase and a JSX comment","value":"/^(?=[\\s\\S]*toUpperCase\\(\\))(?=[\\s\\S]*\\{\\s*\\/\\*[\\s\\S]*?\\*\\/\\s*\\})/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-jsx$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$react-components$cq$, $cq$Components$cq$, $cq$## Define and use
+```jsx
+function Logo() {
+  return <h1>Rocket Burgers</h1>;
+}
+
+function App() {
+  return <Logo />;   // use it like a tag
+}
+```
+- Name starts with a capital letter: `<Logo />` is yours, `<p>` is HTML.
+- Define components at the top level, never inside another component.
+
+## Nesting (composition)
+```jsx
+function Price() {
+  return <p>$89</p>;
+}
+
+function ShoeCard() {
+  return (
+    <div>
+      <h3>Trail Blazer</h3>
+      <Price />
+    </div>
+  );
+}
+
+function App() {
+  return <ShoeCard />;
+}
+```
+`App` → `ShoeCard` → `Price` forms a component tree.
+
+## Reuse
+```jsx
+function Star() {
+  return <span>⭐</span>;
+}
+
+<p>
+  <Star />
+  <Star />
+  <Star />
+</p>
+```
+Change `Star` once and every copy updates.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-components-multiple$cq$, $cq$theory_practice$cq$, $cq$Many Components$cq$, $cq$One giant `App` gets messy fast. React's big idea is splitting the screen into small **components**, each one a function with a capital-letter name that returns JSX.
+
+Once a component exists, you use it like a brand-new HTML tag:
+
+```jsx
+function Logo() {
+  return <h1>Rocket Burgers</h1>;
+}
+
+function OpeningHours() {
+  return <p>Open 11am to 10pm</p>;
+}
+
+function App() {
+  return (
+    <div>
+      <Logo />
+      <OpeningHours />
+    </div>
+  );
+}
+```
+
+`<Logo />` tells React: "call `Logo` and put whatever it returns right here." A component with nothing inside it is written self-closing, just like `<img />`.
+
+Components are defined at the top level of the file, never inside another component. In the Preview you only see the final HTML: the heading and paragraph, with no trace of the component names.$cq$, $cq$Create two new components and use them in `App`:
+
+1. `Title`, which returns an `<h2>` with the text `Starship Crew`
+2. `Mission`, which returns a `<p>` with the text `Destination: Mars`
+
+`App` should return a `<div>` that renders `<Title />` and then `<Mission />`.$cq$, $cq$Write each component as its own `function` above `App`, then use them as `<Title />` and `<Mission />`.$cq$, $cq$// Define Title and Mission here
+
+function App() {
+  return (
+    <div>
+      {/* Use your components here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Title is a component","value":"typeof Title === \"function\" && (await render(Title), text(\"h2\") === \"Starship Crew\")"},{"type":"expr","name":"Mission is a component","value":"typeof Mission === \"function\" && (await render(Mission), text(\"p\") === \"Destination: Mars\")"},{"type":"code","name":"App uses both components","value":"/<Title\\s*\\/>[\\s\\S]*<Mission\\s*\\/>/"},{"type":"expr","name":"App shows both","value":"text(\"h2\") === \"Starship Crew\" && text(\"p\") === \"Destination: Mars\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-components-nesting$cq$, $cq$theory_practice$cq$, $cq$Nesting Components$cq$, $cq$Components can use other components, not just `App`. That's called **composition**, and it lets you build a whole page out of small pieces, like LEGO.
+
+```jsx
+function Ingredient() {
+  return <li>2 eggs</li>;
+}
+
+function IngredientList() {
+  return (
+    <ul>
+      <Ingredient />
+    </ul>
+  );
+}
+
+function RecipeCard() {
+  return (
+    <div>
+      <h2>Pancakes</h2>
+      <IngredientList />
+    </div>
+  );
+}
+
+function App() {
+  return <RecipeCard />;
+}
+```
+
+This forms a **component tree**: `App` renders `RecipeCard`, which renders `IngredientList`, which renders `Ingredient`. Each piece only worries about its own small job.
+
+When you change `Ingredient`, every place that uses it updates, and the Preview still shows plain HTML: a heading with a list underneath.$cq$, $cq$Build a small tree for a sneaker shop:
+
+1. `ShoeName` returns an `<h3>` with the text `Cloud Runner`
+2. `ShoePrice` returns a `<p>` with the text `$89`
+3. `ShoeCard` returns a `<div>` with `className` `shoe-card` that renders `<ShoeName />` and then `<ShoePrice />`
+4. `App` returns a `<main>` that contains an `<h2>` with the text `Sneaker Shop` followed by `<ShoeCard />`$cq$, $cq$`ShoeCard` uses the two small components; `App` only needs to use `ShoeCard`.$cq$, $cq$function ShoeName() {
+  return <h3>Cloud Runner</h3>;
+}
+
+// Add ShoePrice and ShoeCard here
+
+function App() {
+  return (
+    <main>
+      <h2>Sneaker Shop</h2>
+      <ShoeName />
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ShoePrice shows the price","value":"typeof ShoePrice === \"function\" && (await render(ShoePrice), text(\"p\") === \"$89\")"},{"type":"expr","name":"ShoeCard holds the name and price","value":"typeof ShoeCard === \"function\" && (await render(ShoeCard), $(\"div.shoe-card > h3\") !== null && text(\"h3\") === \"Cloud Runner\" && text(\"div.shoe-card > p\") === \"$89\")"},{"type":"code","name":"ShoeCard uses the small components","value":"/function ShoeCard[\\s\\S]*<ShoeName\\s*\\/>[\\s\\S]*<ShoePrice\\s*\\/>/"},{"type":"expr","name":"App shows the shop heading and the card","value":"text(\"main > h2\") === \"Sneaker Shop\" && $(\"main > div.shoe-card\") !== null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-components-reuse$cq$, $cq$theory_practice$cq$, $cq$Reusing Components$cq$, $cq$Write a component once, use it as many times as you like. Each `<Tag />` is a separate copy on the page.
+
+```jsx
+function Star() {
+  return <span>⭐</span>;
+}
+
+function Rating() {
+  return (
+    <p>
+      <Star />
+      <Star />
+      <Star />
+    </p>
+  );
+}
+```
+
+The Preview shows three stars. If you later change `Star` to show 🌟 instead, all three copies change together. That's the power of reuse: fix or restyle something in one place, and it's fixed everywhere.
+
+Right now every copy looks exactly the same. In the Props chapter you'll learn how to give each copy its own data, like a different name or score. For now, enjoy the copy-paste-free life!$cq$, $cq$Create a `Heart` component that returns a `<span>` with `className` `heart` and the text `❤️`.
+
+Then make `App` return a `<div>` containing:
+
+1. an `<h2>` with the text `Lives`
+2. three `<Heart />` components in a row$cq$, $cq$Define `Heart` once, then write `<Heart />` three times inside the div.$cq$, $cq$// Create the Heart component here
+
+function App() {
+  return (
+    <div>
+      <h2>Lives</h2>
+      {/* Show three hearts */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Heart is a component","value":"typeof Heart === \"function\" && (await render(Heart), $(\"span.heart\") !== null && text(\"span.heart\") === \"❤️\")"},{"type":"expr","name":"App shows the Lives heading","value":"text(\"h2\") === \"Lives\""},{"type":"expr","name":"App shows three hearts","value":"$$(\"span.heart\").length === 3"},{"type":"code","name":"Uses Heart three times","value":"/(<Heart\\s*\\/>[\\s\\S]*){3}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-react-components$cq$, $cq$mastery$cq$, $cq$Recap: Components$cq$, $cq$Quick recap of this chapter:
+
+- A component is a function with a **capital** name that returns JSX.
+- You use it like a tag: `<Banner />`.
+- Components can render other components, forming a **tree**.
+- The same component can be used many times, and every copy updates when you change it.
+
+Let's combine all three ideas in one small page.$cq$, $cq$Build a weekend playlist page:
+
+1. `Song` returns an `<li>` with the text `Lo-fi Rainy Day`
+2. `Playlist` returns a `<ul>` with `className` `playlist` containing **three** `<Song />` components
+3. `Header` returns an `<h2>` with the text `Weekend Mix`
+4. `App` returns a `<section>` that renders `<Header />` and then `<Playlist />`$cq$, $cq$`Playlist` reuses `Song` three times; `App` only needs `Header` and `Playlist`.$cq$, $cq$// Create Song, Playlist and Header here
+
+function App() {
+  return (
+    <section>
+      {/* Use Header and Playlist */}
+    </section>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Song returns the list item","value":"typeof Song === \"function\" && (await render(Song), text(\"li\") === \"Lo-fi Rainy Day\")"},{"type":"expr","name":"Playlist has three songs","value":"typeof Playlist === \"function\" && (await render(Playlist), $$(\"ul.playlist > li\").length === 3)"},{"type":"expr","name":"Header shows the title","value":"typeof Header === \"function\" && (await render(Header), text(\"h2\") === \"Weekend Mix\")"},{"type":"expr","name":"App shows the header and playlist","value":"text(\"section > h2\") === \"Weekend Mix\" && $$(\"section > ul.playlist > li\").length === 3"},{"type":"code","name":"App uses Header and Playlist","value":"/function App[\\s\\S]*<Header\\s*\\/>[\\s\\S]*<Playlist\\s*\\/>/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$react-props$cq$, $cq$Props$cq$, $cq$## Passing and reading props
+```jsx
+function Quest(props) {
+  return <li>{props.goal}</li>;
+}
+
+<Quest goal="Rescue the cat" />
+```
+
+## Destructuring
+```jsx
+function Planet({ name, moons }) {
+  return <p>{name} has {moons} moons</p>;
+}
+```
+
+## Default values
+```jsx
+function Smoothie({ flavor, size = "Medium" }) {
+  return <p>{size} {flavor}</p>;
+}
+
+<Smoothie flavor="Berry" />   // Medium Berry
+```
+Used only when the prop is missing.
+
+## Prop types
+| Value | Write it as |
+|---|---|
+| String | `name="Fern"` |
+| Number | `height={120}` |
+| Boolean | `indoor={true}` |
+| Array | `tags={["leafy", "easy"]}` |
+| Object | `care={{ water: "weekly" }}` |
+| Variable | `name={plantName}` |
+
+## children
+```jsx
+function Panel({ children }) {
+  return <div className="panel">{children}</div>;
+}
+
+<Panel>
+  <h3>Inventory</h3>
+  <p>3 potions</p>
+</Panel>
+```
+Whatever goes between the tags arrives as `children`.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-props-intro$cq$, $cq$theory_practice$cq$, $cq$Passing Props$cq$, $cq$Reusing a component is great, but so far every copy looks identical. **Props** fix that: they let a parent hand data to a child, just like attributes on an HTML tag.
+
+```jsx
+function Quest(props) {
+  return <li>Quest: {props.goal}</li>;
+}
+
+function App() {
+  return (
+    <ul>
+      <Quest goal="Find the lost sword" />
+      <Quest goal="Rescue the cat" />
+    </ul>
+  );
+}
+```
+
+React collects every attribute you write on `<Quest ... />` into one object and passes it as the first argument, usually called `props`. Here `props` is `{ goal: "Find the lost sword" }` for the first copy and `{ goal: "Rescue the cat" }` for the second.
+
+Inside the component, read a prop with `props.goal` in curly braces. One component, two different quests in the Preview!$cq$, $cq$Finish the `Greeting` component so it uses a `name` prop: it should return an `<h2>` that reads `Welcome back, ` followed by the name and `!`, using `props.name`. For example `<Greeting name="Zara" />` shows `Welcome back, Zara!`.
+
+Then make `App` return a `<div>` with two greetings: one with `name` `Zara` and one with `name` `Kenji`.$cq$, $cq$`<h2>Welcome back, {props.name}!</h2>` and `<Greeting name="Zara" />`.$cq$, $cq$function Greeting(props) {
+  // Use props.name here
+  return <h2>Welcome back, friend!</h2>;
+}
+
+function App() {
+  return (
+    <div>
+      <Greeting />
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Greeting uses the name prop","value":"(await render(Greeting, { name: \"Ada\" }), text(\"h2\") === \"Welcome back, Ada!\")"},{"type":"expr","name":"Works with any name","value":"(await render(Greeting, { name: \"Milo\" }), text(\"h2\") === \"Welcome back, Milo!\")"},{"type":"code","name":"Reads props.name","value":"/props\\.name/"},{"type":"expr","name":"App greets Zara and Kenji","value":"$$(\"h2\").length === 2 && text(\"h2:nth-of-type(1)\") === \"Welcome back, Zara!\" && text(\"h2:nth-of-type(2)\") === \"Welcome back, Kenji!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-props-destructuring$cq$, $cq$theory_practice$cq$, $cq$Destructuring Props$cq$, $cq$Writing `props.` over and over gets tiring. Since `props` is just an object, you can **destructure** it right in the parameter list:
+
+```jsx
+function Planet({ name, moons }) {
+  return (
+    <div>
+      <h3>{name}</h3>
+      <p>Moons: {moons}</p>
+    </div>
+  );
+}
+
+function App() {
+  return <Planet name="Saturn" moons="146" />;
+}
+```
+
+`{ name, moons }` pulls those two properties out of the props object and turns them into plain variables. It's the same JavaScript destructuring you already know, `const { name, moons } = props;`, just written in the parameter.
+
+Most React code you'll read uses this style, because the first line now tells you exactly which props the component expects.$cq$, $cq$Write a `PetTag` component that **destructures** two props, `name` and `emoji`, and returns a `<p>` with `className` `pet-tag` that shows the emoji, a space, then the name. For example `<PetTag name="Mochi" emoji="🐱" />` shows `🐱 Mochi`.
+
+Then make `App` return a `<div>` with two tags: `Mochi` with `🐱`, and `Pickles` with `🐶`.$cq$, $cq$Start with `function PetTag({ name, emoji })` and write `{emoji} {name}` inside the `<p>`.$cq$, $cq$// Write PetTag here, destructuring name and emoji
+
+function App() {
+  return (
+    <div>
+      {/* Two pet tags */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Destructures the props","value":"/function PetTag\\s*\\(\\s*\\{[^}]*\\bname\\b[^}]*\\}\\s*\\)/"},{"type":"expr","name":"PetTag shows emoji and name","value":"typeof PetTag === \"function\" && (await render(PetTag, { name: \"Noodle\", emoji: \"🐹\" }), text(\"p.pet-tag\") === \"🐹 Noodle\")"},{"type":"expr","name":"PetTag works with other values","value":"typeof PetTag === \"function\" && (await render(PetTag, { name: \"Sunny\", emoji: \"🐦\" }), text(\"p.pet-tag\") === \"🐦 Sunny\")"},{"type":"expr","name":"App shows Mochi and Pickles","value":"$$(\"p.pet-tag\").length === 2 && text(\"p.pet-tag:nth-of-type(1)\") === \"🐱 Mochi\" && text(\"p.pet-tag:nth-of-type(2)\") === \"🐶 Pickles\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-props-defaults$cq$, $cq$theory_practice$cq$, $cq$Default Prop Values$cq$, $cq$What happens if a parent forgets to pass a prop? Its value is `undefined`, and nothing shows up in that spot. Often you'd rather have a sensible fallback.
+
+Destructuring lets you set a **default value** with `=`:
+
+```jsx
+function Smoothie({ flavor, size = "Medium" }) {
+  return <p>{size} {flavor} smoothie</p>;
+}
+
+function App() {
+  return (
+    <div>
+      <Smoothie flavor="Mango" size="Large" />
+      <Smoothie flavor="Berry" />
+    </div>
+  );
+}
+```
+
+The first copy shows `Large Mango smoothie`. The second didn't pass `size`, so it falls back to `Medium Berry smoothie`.
+
+A default is only used when the prop is missing (`undefined`). If the parent passes a value, that value always wins.$cq$, $cq$Change `Badge` so its `rank` prop defaults to `Rookie`. It returns a `<span>` with `className` `badge` that reads the `player`, then ` - `, then the `rank`. For example `<Badge player="Luna" rank="Legend" />` shows `Luna - Legend`, and `<Badge player="Tom" />` shows `Tom - Rookie`.
+
+Then make `App` return a `<div>` with two badges: `Luna` with rank `Legend`, and `Tom` with no rank.$cq$, $cq$Write the default inside the braces: `function Badge({ player, rank = "Rookie" })`.$cq$, $cq$function Badge({ player, rank }) {
+  // Give rank a default value of "Rookie"
+  return <span className="badge">{player} - {rank}</span>;
+}
+
+function App() {
+  return (
+    <div>
+      <Badge player="Luna" rank="Legend" />
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses the rank when given","value":"(await render(Badge, { player: \"Ivy\", rank: \"Champion\" }), text(\"span.badge\") === \"Ivy - Champion\")"},{"type":"expr","name":"Falls back to Rookie","value":"(await render(Badge, { player: \"Rex\" }), text(\"span.badge\") === \"Rex - Rookie\")"},{"type":"code","name":"Sets the default in destructuring","value":"/rank\\s*=\\s*[\"']Rookie[\"']/"},{"type":"expr","name":"App shows Luna and Tom","value":"$$(\"span.badge\").length === 2 && text(\"span.badge:nth-of-type(1)\") === \"Luna - Legend\" && text(\"span.badge:nth-of-type(2)\") === \"Tom - Rookie\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-props-children$cq$, $cq$theory_practice$cq$, $cq$The children Prop$cq$, $cq$So far components have been self-closing, like `<Badge />`. But you can also give a component an opening and a closing tag and put content **between** them:
+
+```jsx
+function Panel({ children }) {
+  return <div className="panel">{children}</div>;
+}
+
+function App() {
+  return (
+    <Panel>
+      <h3>Inventory</h3>
+      <p>3 potions, 1 map</p>
+    </Panel>
+  );
+}
+```
+
+Whatever sits between `<Panel>` and `</Panel>` arrives in a special prop called **`children`**. The component decides where to place it, here inside a `div`.
+
+This is perfect for "wrapper" components: frames, cards, layouts and boxes that don't care what goes inside them. In the Preview, the heading and paragraph appear inside the panel `div`.$cq$, $cq$Write a `Frame` component that destructures `title` and `children` and returns a `<section>` with `className` `frame`, containing an `<h3>` with the `title`, followed by the `children`.
+
+Then make `App` return a `<Frame>` with `title` `Space Log` and, between its tags, a `<p>` with the text `Day 12: spotted a comet.`$cq$, $cq$`<section className="frame"><h3>{title}</h3>{children}</section>`, and use `<Frame title="Space Log">...</Frame>` in `App`.$cq$, $cq$// Write the Frame component here
+
+function App() {
+  return (
+    <div>
+      {/* Wrap the paragraph in a Frame */}
+      <p>Day 12: spotted a comet.</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Frame shows its title","value":"typeof Frame === \"function\" && (await render(Frame, { title: \"Notes\" }), text(\"section.frame > h3\") === \"Notes\")"},{"type":"expr","name":"Frame shows its children","value":"typeof Frame === \"function\" && (await render(Frame, { title: \"Notes\", children: React.createElement(\"p\", null, \"Hello there\") }), text(\"section.frame > p\") === \"Hello there\")"},{"type":"code","name":"Uses children","value":"/\\{\\s*children\\s*\\}/"},{"type":"expr","name":"App wraps the log entry in the Frame","value":"text(\"section.frame > h3\") === \"Space Log\" && text(\"section.frame > p\") === \"Day 12: spotted a comet.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-props-values$cq$, $cq$theory_practice$cq$, $cq$Props of Any Type$cq$, $cq$Quoted props are always **strings**. To pass anything else (a number, a boolean, an array, an object), use curly braces:
+
+```jsx
+<Plant
+  name="Monstera"
+  height={120}
+  indoor={true}
+  tags={["leafy", "easy"]}
+  care={{ water: "weekly", light: "bright" }}
+/>
+```
+
+Now `height` is a real number (so `height * 2` works), `indoor` is a real boolean, and `tags` is a real array. Notice `care={{ ... }}`: braces for JavaScript, then braces for the object, just like `style`.
+
+Inside the component, use them like any JavaScript values:
+
+```jsx
+function Plant({ name, height, tags, care }) {
+  return <p>{name}: {height / 100}m, water {care.water}, {tags.length} tags</p>;
+}
+```$cq$, $cq$Write a `HeroStats` component that destructures `name`, `hp`, `items` and `stats`, and returns a `<div>` with `className` `hero` containing:
+
+1. an `<h3>` with the `name`
+2. a `<p>` with `className` `hp` that reads `HP: ` followed by `hp * 2` (the hero's HP is doubled by armor)
+3. a `<p>` with `className` `items` that reads `Items: ` followed by `items.length`
+4. a `<p>` with `className` `power` that reads `Power: ` followed by `stats.power`
+
+Then render it in `App` with `name` `Aria`, `hp` the **number** `50`, `items` the array `["sword", "shield", "potion"]`, and `stats` the object `{ power: 9 }`. The preview should show `HP: 100`, `Items: 3` and `Power: 9`.$cq$, $cq$Use braces for non-strings: `hp={50}`, `items={["sword", "shield", "potion"]}`, `stats={{ power: 9 }}`.$cq$, $cq$function HeroStats({ name, hp, items, stats }) {
+  // Show the name, doubled hp, item count and power
+  return (
+    <div className="hero">
+      <h3>{name}</h3>
+    </div>
+  );
+}
+
+function App() {
+  return <HeroStats name="Aria" />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"HeroStats doubles hp","value":"(await render(HeroStats, { name: \"Bo\", hp: 7, items: [], stats: { power: 1 } }), text(\"p.hp\") === \"HP: 14\")"},{"type":"expr","name":"HeroStats counts items and reads power","value":"(await render(HeroStats, { name: \"Bo\", hp: 7, items: [\"a\", \"b\"], stats: { power: 4 } }), text(\"p.items\") === \"Items: 2\" && text(\"p.power\") === \"Power: 4\")"},{"type":"code","name":"Passes hp as a number","value":"/hp=\\{\\s*50\\s*\\}/"},{"type":"expr","name":"App shows Aria's stats","value":"text(\"h3\") === \"Aria\" && text(\"p.hp\") === \"HP: 100\" && text(\"p.items\") === \"Items: 3\" && text(\"p.power\") === \"Power: 9\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-react-props$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$You now know how to pass strings, numbers, arrays and objects as props, set defaults, and wrap content with `children`. Let's use them all to build a menu for a tiny ramen bar. Each piece is small; the trick is wiring them together exactly as described.$cq$, $cq$Build these components:
+
+1. `MenuItem` destructures `dish`, `price` (a number) and `spicy` with a default of `0`. It returns an `<li>` that reads the dish, then `: $`, then the price, then ` - spice ` and the spicy value. For example `<MenuItem dish="Miso Ramen" price={12} spicy={2} />` shows `Miso Ramen: $12 - spice 2`, and without `spicy` it shows `... - spice 0`.
+2. `Menu` destructures `title` and `children` and returns a `<div>` with `className` `menu` containing an `<h2>` with the `title` and a `<ul>` that holds the `children`.
+3. `App` returns a `<Menu>` with `title` `Ramen Bar`, wrapping three `MenuItem`s in this order:
+   - `Miso Ramen`, price `12`, spicy `2`
+   - `Tonkotsu`, price `14`, spicy `1`
+   - `Veggie Shio`, price `11`, no spicy prop
+
+Pass the prices and spice levels as numbers.$cq$, $cq$Inside `Menu`: `<ul>{children}</ul>`. Inside `MenuItem`: `{dish}: ${price} - spice {spicy}`.$cq$, $cq$// Build MenuItem and Menu here
+
+function App() {
+  // Use Menu and MenuItem
+  return null;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"MenuItem shows dish, price and spice","value":"typeof MenuItem === \"function\" && (await render(MenuItem, { dish: \"Udon\", price: 9, spicy: 3 }), text(\"li\") === \"Udon: $9 - spice 3\")"},{"type":"expr","name":"Spice defaults to 0","value":"typeof MenuItem === \"function\" && (await render(MenuItem, { dish: \"Soba\", price: 8 }), text(\"li\") === \"Soba: $8 - spice 0\")"},{"type":"expr","name":"Menu wraps children in a list","value":"typeof Menu === \"function\" && (await render(Menu, { title: \"Desserts\", children: React.createElement(\"li\", null, \"Mochi\") }), text(\"div.menu > h2\") === \"Desserts\" && text(\"div.menu > ul > li\") === \"Mochi\")"},{"type":"expr","name":"App shows the full menu","value":"text(\"div.menu > h2\") === \"Ramen Bar\" && $$(\"div.menu li\").length === 3 && text(\"li:nth-child(1)\") === \"Miso Ramen: $12 - spice 2\" && text(\"li:nth-child(2)\") === \"Tonkotsu: $14 - spice 1\" && text(\"li:nth-child(3)\") === \"Veggie Shio: $11 - spice 0\""},{"type":"code","name":"Passes prices as numbers","value":"/price=\\{\\s*12\\s*\\}/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-props$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$react-conditional$cq$, $cq$Conditional Rendering$cq$, $cq$## Ternary: one or the other
+```jsx
+<p>{lives > 0 ? "Keep playing!" : "Game over"}</p>
+
+{loggedIn ? <button>Log out</button> : <button>Log in</button>}
+```
+`condition ? ifTrue : ifFalse`. It's an expression, so it works inside `{}`.
+
+## &&: something or nothing
+```jsx
+{hasMap && <p>You carry a treasure map.</p>}
+{unread > 0 && <p>You have {unread} new messages</p>}
+```
+React skips `false`, `null` and `undefined`, but **prints `0`**. Use a comparison (`count > 0`) on the left, not a bare number.
+
+## Early return null
+```jsx
+function SaleBanner({ discount }) {
+  if (discount === 0) {
+    return null;
+  }
+  return <div className="banner">{discount}% off!</div>;
+}
+```
+`if` statements go **before** the `return`, never inside JSX. Returning `null` renders nothing.
+
+## Conditional className and style
+```jsx
+<li
+  className={thirsty ? "thirsty" : "happy"}
+  style={{ color: thirsty ? "red" : "green" }}
+>
+  {name}
+</li>
+```
+
+## Which one?
+| Situation | Use |
+| --- | --- |
+| Two possible outputs | `cond ? a : b` |
+| Show or hide one thing | `cond && <X />` |
+| Hide the whole component | `if (...) return null;` |
+| Change how it looks | ternary in `className` / `style` |
+
+## Common mistakes
+- `{count && ...}` shows `0` when `count` is `0`
+- Writing `if` inside `{}` in JSX → syntax error (use a ternary)
+- Forgetting the `:` part of a ternary$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-conditional-ternary$cq$, $cq$theory_practice$cq$, $cq$Choosing with a Ternary$cq$, $cq$Real apps change what they show: a door is locked or open, a player is online or away. In JSX you can't write an `if` statement inside the markup, but you *can* write any JavaScript **expression** inside `{}`. The ternary operator is an expression, so it fits perfectly:
+
+```jsx
+function Door({ hasKey }) {
+  return <p>{hasKey ? "The door creaks open." : "It's locked tight."}</p>;
+}
+```
+
+Read it as: *condition* `?` *value if true* `:` *value if false*. React shows exactly one of the two.
+
+A ternary can also pick between whole elements:
+
+```jsx
+{hasKey ? <button>Enter</button> : <span>Find the key first</span>}
+```
+
+Change the prop passed to the component, press **Run**, and watch the Preview switch between the two versions.$cq$, $cq$Finish the `PlayerStatus` component. It receives a `lives` prop (a number).
+
+- If `lives` is greater than `0`, return a `<p>` with the text `Keep playing!`
+- Otherwise, return a `<p>` with the text `Game over`
+
+Use a ternary (`? :`) inside the JSX. `App` already renders `<PlayerStatus lives={3} />`.$cq$, $cq$Inside the `<p>`, write `{lives > 0 ? "Keep playing!" : "Game over"}`.$cq$, $cq$function PlayerStatus({ lives }) {
+  // Show "Keep playing!" or "Game over" depending on lives
+  return <p>Keep playing!</p>;
+}
+
+function App() {
+  return <PlayerStatus lives={3} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows Keep playing! with 3 lives","value":"text(\"p\") === \"Keep playing!\""},{"type":"expr","name":"1 life still says Keep playing!","value":"(await render(PlayerStatus, { lives: 1 }), text(\"p\") === \"Keep playing!\")"},{"type":"expr","name":"0 lives says Game over","value":"(await render(PlayerStatus, { lives: 0 }), text(\"p\") === \"Game over\")"},{"type":"code","name":"Uses a ternary","value":"/\\?[\\s\\S]*:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-conditional$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-conditional-and$cq$, $cq$theory_practice$cq$, $cq$Show It or Skip It with &&$cq$, $cq$Sometimes there's no "else": you either show something or show nothing. For that, use `&&`:
+
+```jsx
+function Backpack({ hasMap }) {
+  return (
+    <div>
+      <h2>Backpack</h2>
+      {hasMap && <p>You carry a treasure map.</p>}
+    </div>
+  );
+}
+```
+
+If `hasMap` is `true`, the `<p>` appears. If it's `false`, React renders nothing there.
+
+**Watch out for numbers!** React skips `false`, `null` and `undefined`, but it *does* print the number `0`. So this has a bug:
+
+```jsx
+{coins && <p>You have {coins} coins</p>}
+```
+
+When `coins` is `0`, the Preview shows a lonely `0`. Fix it by making the left side a real true/false comparison: `{coins > 0 && ...}`.$cq$, $cq$The `Inbox` component receives an `unread` prop (a number). Right now, with `unread={0}`, a stray `0` shows up in the Preview.
+
+Fix it so that:
+
+- the `<h2>Inbox</h2>` heading always shows
+- a `<p>` with the text `You have N new messages` (N is the `unread` number) appears **only** when `unread` is greater than `0`
+- when `unread` is `0`, nothing else is rendered (no `<p>`, no `0`)
+
+Keep using `&&`.$cq$, $cq$Change the left side of `&&` to a comparison: `unread > 0`.$cq$, $cq$function Inbox({ unread }) {
+  return (
+    <div>
+      <h2>Inbox</h2>
+      {/* Fix this line so 0 doesn't appear */}
+      {unread && <p>You have {unread} new messages</p>}
+    </div>
+  );
+}
+
+function App() {
+  return <Inbox unread={0} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"3 unread shows the message","value":"(await render(Inbox, { unread: 3 }), text(\"p\") === \"You have 3 new messages\")"},{"type":"expr","name":"12 unread shows the message","value":"(await render(Inbox, { unread: 12 }), text(\"p\") === \"You have 12 new messages\")"},{"type":"expr","name":"0 unread shows only the heading (no stray 0)","value":"(await render(Inbox, { unread: 0 }), $(\"p\") === null && text() === \"Inbox\")"},{"type":"code","name":"Uses &&","value":"/&&/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-conditional$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-conditional-return-null$cq$, $cq$theory_practice$cq$, $cq$Returning Nothing with null$cq$, $cq$Sometimes a whole component should disappear. A component may **return `null`**, and React draws nothing for it.
+
+A handy pattern is the **early return**: check the special case first with a normal `if`, and leave the main JSX at the bottom.
+
+```jsx
+function StormWarning({ windSpeed }) {
+  if (windSpeed < 50) {
+    return null;
+  }
+  return <div>Storm alert: winds at {windSpeed} km/h!</div>;
+}
+```
+
+Because this `if` sits *before* the `return`, not inside the JSX, it's perfectly allowed. The parent doesn't need to know anything: it can always write `<StormWarning windSpeed={speed} />` and the component decides whether to show up.
+
+In the Preview, a component that returns `null` leaves no trace at all, not even an empty tag.$cq$, $cq$Finish the `SaleBanner` component. It receives a `discount` prop (a number).
+
+- If `discount` is `0`, return `null`
+- Otherwise, return a `<div className="banner">` with the text `Today only: N% off!` (N is the discount)
+
+`App` shows an `<h1>Sneaker Store</h1>` and two banners: one with `discount={20}` and one with `discount={0}`, so only one banner should appear.$cq$, $cq$Add `if (discount === 0) { return null; }` at the top of `SaleBanner`.$cq$, $cq$function SaleBanner({ discount }) {
+  // Return null when there's no discount
+  return <div className="banner">Today only: {discount}% off!</div>;
+}
+
+function App() {
+  return (
+    <div>
+      <h1>Sneaker Store</h1>
+      <SaleBanner discount={20} />
+      <SaleBanner discount={0} />
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A 35% discount shows the banner","value":"(await render(SaleBanner, { discount: 35 }), text(\".banner\") === \"Today only: 35% off!\")"},{"type":"expr","name":"A 0 discount renders nothing","value":"(await render(SaleBanner, { discount: 0 }), root.innerHTML === \"\")"},{"type":"expr","name":"App shows exactly one banner","value":"$$(\".banner\").length === 1 && text(\".banner\") === \"Today only: 20% off!\""},{"type":"code","name":"Returns null","value":"/return null/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-conditional$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-conditional-classes$cq$, $cq$theory_practice$cq$, $cq$Conditional Classes and Styles$cq$, $cq$Conditions don't only decide *whether* something shows. They can also change *how* it looks. Any attribute can take a ternary inside `{}`:
+
+```jsx
+function Seat({ number, taken }) {
+  return (
+    <span
+      className={taken ? "seat taken" : "seat free"}
+      style={{ color: taken ? "gray" : "blue" }}
+    >
+      Seat {number}
+    </span>
+  );
+}
+```
+
+Here the same `<span>` gets a different `className` and a different text color depending on the `taken` prop. Class names are useful for real stylesheets and for finding elements; inline `style` lets you see the change right away in the Preview.
+
+Tip: keep the element the same and only switch the value. That's often cleaner than writing two almost identical blocks of JSX.$cq$, $cq$Finish the `Plant` component. It receives `name` (a string) and `thirsty` (a boolean) and returns an `<li>` showing the `name`.
+
+- When `thirsty` is `true`: `className` is `thirsty` and the text color is `red`
+- When `thirsty` is `false`: `className` is `happy` and the text color is `green`
+
+Use ternaries for both the `className` and the `style` color. `App` already lists three plants.$cq$, $cq$`<li className={thirsty ? "thirsty" : "happy"} style={{ color: thirsty ? "red" : "green" }}>`$cq$, $cq$function Plant({ name, thirsty }) {
+  // Pick the className and color based on thirsty
+  return <li className="happy">{name}</li>;
+}
+
+function App() {
+  return (
+    <ul>
+      <Plant name="Fern" thirsty={true} />
+      <Plant name="Cactus" thirsty={false} />
+      <Plant name="Basil" thirsty={true} />
+    </ul>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A thirsty plant gets class thirsty","value":"(await render(Plant, { name: \"Mint\", thirsty: true }), $(\"li\").className === \"thirsty\" && text(\"li\") === \"Mint\")"},{"type":"expr","name":"A thirsty plant is red","value":"(await render(Plant, { name: \"Mint\", thirsty: true }), $(\"li\").style.color === \"red\")"},{"type":"expr","name":"A happy plant gets class happy and is green","value":"(await render(Plant, { name: \"Aloe\", thirsty: false }), $(\"li\").className === \"happy\" && $(\"li\").style.color === \"green\")"},{"type":"expr","name":"App shows two thirsty plants","value":"$$(\"li.thirsty\").length === 2 && $$(\"li.happy\").length === 1"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-conditional$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-react-conditional$cq$, $cq$mastery$cq$, $cq$Recap: Conditional Rendering$cq$, $cq$You now have three tools for changing what a component shows:
+
+- **Ternary** `cond ? a : b` picks one of two things.
+- **`&&`** shows something or nothing. Keep the left side a true/false comparison so a `0` never sneaks in.
+- **Early `return null`** hides the whole component.
+
+Ternaries work in attributes too, like `className={done ? "done" : ""}`. Let's use them all in one card.$cq$, $cq$Write a `QuestCard` component that receives `title` (string), `done` (boolean) and `reward` (number).
+
+1. If `title` is an empty string `""`, return `null`.
+2. Otherwise return a `<div>` whose `className` is `card done` when `done` is true, or just `card` when it's false. Inside it:
+   - an `<h3>` with the `title`
+   - a `<p>` with `Completed` when `done` is true, or `In progress` when it's false
+   - a `<span>` with `+N gold` (N is `reward`), shown **only** when `reward` is greater than `0`
+
+`App` already shows three quest cards (the one with an empty title should not appear).$cq$, $cq$Start with `if (title === "") return null;`, then use a ternary for the `className` and the `<p>`, and `reward > 0 && ...` for the `<span>`.$cq$, $cq$function QuestCard({ title, done, reward }) {
+  // 1. Return null for an empty title
+  // 2. Pick the className, the status text and the reward badge
+  return (
+    <div className="card">
+      <h3>{title}</h3>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <QuestCard title="Slay the slime" done={true} reward={50} />
+      <QuestCard title="Find the old map" done={false} reward={0} />
+      <QuestCard title="" done={false} reward={10} />
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A finished quest shows class, status and reward","value":"(await render(QuestCard, { title: \"Tame a dragon\", done: true, reward: 75 }), $(\"div\").className === \"card done\" && text(\"h3\") === \"Tame a dragon\" && text(\"p\") === \"Completed\" && text(\"span\") === \"+75 gold\")"},{"type":"expr","name":"An open quest with no reward has no badge and no 0","value":"(await render(QuestCard, { title: \"Brew a potion\", done: false, reward: 0 }), $(\"div\").className === \"card\" && text(\"p\") === \"In progress\" && $(\"span\") === null && text() === \"Brew a potionIn progress\")"},{"type":"expr","name":"An empty title renders nothing","value":"(await render(QuestCard, { title: \"\", done: true, reward: 20 }), root.innerHTML === \"\")"},{"type":"expr","name":"App shows two cards","value":"$$(\".card\").length === 2 && $$(\".done\").length === 1"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-conditional$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$react-lists$cq$, $cq$Rendering Lists$cq$, $cq$## map: array → elements
+```jsx
+<ul>
+  {songs.map((song) => (
+    <li key={song}>{song}</li>
+  ))}
+</ul>
+```
+`map` returns a new array of elements; React draws them in order.
+
+## Keys
+```jsx
+{ships.map((ship) => (
+  <li key={ship.id}>{ship.name}</li>
+))}
+```
+- Unique among siblings, stable over time: prefer an `id` from the data
+- Avoid `key={index}` if items can be added, removed or reordered
+- `key` is not passed to your component as a prop
+- Missing keys show a warning in the Console tab
+
+## Objects → components
+```jsx
+{recipes.map((recipe) => (
+  <RecipeCard
+    key={recipe.id}
+    name={recipe.name}
+    minutes={recipe.minutes}
+  />
+))}
+```
+The `key` goes on the tag inside `map`.
+
+## filter, then map
+```jsx
+const available = shoes.filter((shoe) => shoe.inStock);
+
+if (available.length === 0) {
+  return <p>Sold out!</p>;
+}
+
+return (
+  <ul>
+    {available.map((shoe) => (
+      <li key={shoe.id}>{shoe.name}</li>
+    ))}
+  </ul>
+);
+```
+
+## Counting
+| Want | Write |
+| --- | --- |
+| Total items | `items.length` |
+| Matching items | `items.filter(fn).length` |
+
+## Common mistakes
+- Arrow function with `{ }` but no `return` → nothing renders. Use `( )` or add `return`
+- Forgetting `key`
+- Mapping the original array instead of the filtered one$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-lists-map$cq$, $cq$theory_practice$cq$, $cq$Turning Arrays into Lists$cq$, $cq$Most apps show lists: songs, messages, high scores. You could type every `<li>` by hand, but the data usually lives in an **array**, and the list should follow it automatically.
+
+JSX can render an array of elements, so you can use the array method `map` to turn each item into an element:
+
+```jsx
+function Toppings() {
+  const toppings = ["Cheese", "Olives", "Mushrooms"];
+  return (
+    <ul>
+      {toppings.map((topping) => (
+        <li key={topping}>{topping}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+`map` runs the arrow function once per item and returns a new array of `<li>` elements, which React draws in order. Add or remove an item in the array, press **Run**, and the Preview updates by itself.
+
+Don't worry about `key` yet: it's a little label React needs for list items, and the next lesson is all about it. For now, use the item itself.$cq$, $cq$Finish the `SongList` component. It receives a `songs` prop (an array of strings).
+
+Return a `<ul>` with one `<li>` per song, showing the song's name. Use `songs.map(...)` and give each `<li>` a `key={song}`.
+
+`App` already passes three songs, so the Preview should show three list items.$cq$, $cq$Inside the `<ul>`, write `{songs.map((song) => <li key={song}>{song}</li>)}`.$cq$, $cq$function SongList({ songs }) {
+  return (
+    <ul>
+      {/* Make one <li> for every song */}
+      <li>{songs[0]}</li>
+    </ul>
+  );
+}
+
+function App() {
+  const songs = ["Neon Nights", "Pixel Rain", "Moon Drive"];
+  return <SongList songs={songs} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows three songs","value":"$$(\"li\").length === 3 && text(\"li:nth-child(2)\") === \"Pixel Rain\""},{"type":"expr","name":"Works with a different playlist","value":"(await render(SongList, { songs: [\"Lo-fi Loop\", \"Boss Battle\"] }), $$(\"li\").length === 2 && text(\"li:nth-child(1)\") === \"Lo-fi Loop\" && text(\"li:nth-child(2)\") === \"Boss Battle\")"},{"type":"expr","name":"An empty array gives an empty list","value":"(await render(SongList, { songs: [] }), $(\"ul\") !== null && $$(\"li\").length === 0)"},{"type":"code","name":"Uses map","value":"/\\.map\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-lists-keys$cq$, $cq$theory_practice$cq$, $cq$Keys for List Items$cq$, $cq$When a list changes (an item is added, removed or moved), React needs to tell the items apart so it updates the right one. That's what the `key` attribute is for: a **unique, stable label** for each item among its siblings.
+
+The best key is an id that comes with your data:
+
+```jsx
+const ships = [
+  { id: "s1", name: "Comet" },
+  { id: "s2", name: "Nebula" },
+];
+
+<ul>
+  {ships.map((ship) => (
+    <li key={ship.id}>{ship.name}</li>
+  ))}
+</ul>
+```
+
+A few rules:
+
+- Keys must be unique among siblings (two lists may reuse the same ids).
+- Avoid the array index (`key={index}`) when items can be reordered or removed: the index stays, but the item behind it changes.
+- `key` is for React only. Your component doesn't receive it as a prop.
+
+If you forget a key, React prints a warning in the **Console** tab.$cq$, $cq$Finish the `ScoreList` component. It receives `scores`: an array of objects like `{ id: "a1", player: "Zed", points: 900 }`.
+
+Return an `<ol>` with one `<li>` per score showing `Player: points`, for example `Zed: 900`.
+
+Give each `<li>` a key from the score's `id` (not the array index).$cq$, $cq$`<li key={score.id}>{score.player}: {score.points}</li>`$cq$, $cq$function ScoreList({ scores }) {
+  return (
+    <ol>
+      {/* Add a key from the id */}
+      {scores.map((score) => (
+        <li>{score.player}</li>
+      ))}
+    </ol>
+  );
+}
+
+function App() {
+  const scores = [
+    { id: "a1", player: "Zed", points: 900 },
+    { id: "b7", player: "Ivy", points: 750 },
+    { id: "c3", player: "Rook", points: 420 },
+  ];
+  return <ScoreList scores={scores} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows three scores","value":"$$(\"ol > li\").length === 3 && text(\"li:nth-child(1)\") === \"Zed: 900\" && text(\"li:nth-child(3)\") === \"Rook: 420\""},{"type":"expr","name":"Works with other scores","value":"(await render(ScoreList, { scores: [{ id: \"x9\", player: \"Nova\", points: 1200 }] }), $$(\"li\").length === 1 && text(\"li\") === \"Nova: 1200\")"},{"type":"code","name":"Uses the id as the key","value":"/key=\\{\\s*\\w+\\.id\\s*\\}/"},{"type":"nocode","name":"Doesn't use the index as the key","value":"/key=\\{\\s*(i|idx|index)\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-lists-objects$cq$, $cq$theory_practice$cq$, $cq$Lists of Components$cq$, $cq$List items are often more than one line of text. When each item needs a little layout, put that layout in its own component and `map` the data into that component:
+
+```jsx
+const planets = [
+  { id: 1, name: "Mars", moons: 2 },
+  { id: 2, name: "Jupiter", moons: 95 },
+];
+
+function PlanetRow({ name, moons }) {
+  return <p>{name} has {moons} moons</p>;
+}
+
+function App() {
+  return (
+    <div>
+      {planets.map((planet) => (
+        <PlanetRow key={planet.id} name={planet.name} moons={planet.moons} />
+      ))}
+    </div>
+  );
+}
+```
+
+Each object's fields become props. The `key` goes on the component tag inside `map`, not inside `PlanetRow`.
+
+This split keeps things tidy: `PlanetRow` only knows how to draw *one* planet, and `App` decides *which* planets to draw.$cq$, $cq$The `RecipeCard` component is ready: it shows one recipe as a `<div className="recipe">` with an `<h3>` name and a `<p>` like `20 min`.
+
+In `App`, below the `<h2>Recipe Box</h2>` heading, use `recipes.map(...)` to render one `<RecipeCard />` per recipe. Pass `name` and `minutes` as props and use the recipe's `id` as the `key`.$cq$, $cq$`{recipes.map((recipe) => <RecipeCard key={recipe.id} name={recipe.name} minutes={recipe.minutes} />)}`$cq$, $cq$const recipes = [
+  { id: 1, name: "Fluffy Pancakes", minutes: 20 },
+  { id: 2, name: "Tomato Soup", minutes: 35 },
+  { id: 3, name: "Berry Smoothie", minutes: 5 },
+];
+
+function RecipeCard({ name, minutes }) {
+  return (
+    <div className="recipe">
+      <h3>{name}</h3>
+      <p>{minutes} min</p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <h2>Recipe Box</h2>
+      {/* Render a RecipeCard for each recipe */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows three recipe cards","value":"$$(\".recipe\").length === 3"},{"type":"expr","name":"Cards show the right name and time","value":"text($$(\".recipe h3\")[1]) === \"Tomato Soup\" && text($$(\".recipe p\")[2]) === \"5 min\""},{"type":"expr","name":"The list follows the data","value":"(recipes.push({ id: 4, name: \"Garlic Toast\", minutes: 10 }), await render(App), recipes.pop(), $$(\".recipe\").length === 4 && text($$(\".recipe h3\")[3]) === \"Garlic Toast\")"},{"type":"code","name":"Uses map with RecipeCard","value":"/\\.map\\([\\s\\S]*<RecipeCard\\b/"},{"type":"code","name":"Uses the id as the key","value":"/key=\\{\\s*\\w+\\.id\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-lists-filter$cq$, $cq$theory_practice$cq$, $cq$Filtering Before You Map$cq$, $cq$Often you only want *some* items: unread messages, ripe tomatoes, levels you've unlocked. Chain `filter` before `map`: first keep the items you want, then turn them into elements.
+
+```jsx
+function UnlockedLevels({ levels }) {
+  const unlocked = levels.filter((level) => level.unlocked);
+
+  if (unlocked.length === 0) {
+    return <p>Keep playing to unlock levels!</p>;
+  }
+
+  return (
+    <ul>
+      {unlocked.map((level) => (
+        <li key={level.id}>{level.name}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+Storing the filtered array in a variable (`unlocked`) has a bonus: you can check its `length` and show a friendly **empty message** instead of a blank list. That small touch makes an app feel much more polished.$cq$, $cq$Finish the `ShoeList` component. It receives `shoes`: an array of objects like `{ id: 1, name: "Cloud Runner", inStock: true }`.
+
+- Show only the shoes where `inStock` is `true`, as `<li>` items inside a `<ul>`, each showing the shoe's `name` (use the `id` as the key).
+- If no shoes are in stock, return a `<p>` with the text `Sold out!` instead of the list.
+
+Use `filter`.$cq$, $cq$`const available = shoes.filter((shoe) => shoe.inStock);` then check `available.length === 0` before mapping.$cq$, $cq$function ShoeList({ shoes }) {
+  // Keep only the shoes in stock, and show "Sold out!" if there are none
+  return (
+    <ul>
+      {shoes.map((shoe) => (
+        <li key={shoe.id}>{shoe.name}</li>
+      ))}
+    </ul>
+  );
+}
+
+function App() {
+  const shoes = [
+    { id: 1, name: "Cloud Runner", inStock: true },
+    { id: 2, name: "Retro High", inStock: false },
+    { id: 3, name: "Trail Blazer", inStock: true },
+    { id: 4, name: "Court Classic", inStock: false },
+  ];
+  return <ShoeList shoes={shoes} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows only the two shoes in stock","value":"$$(\"li\").length === 2 && text(\"li:nth-child(1)\") === \"Cloud Runner\" && text(\"li:nth-child(2)\") === \"Trail Blazer\""},{"type":"expr","name":"Works with other shoes","value":"(await render(ShoeList, { shoes: [{ id: 7, name: \"Sky Jumper\", inStock: false }, { id: 8, name: \"Night Glide\", inStock: true }] }), $$(\"li\").length === 1 && text(\"li\") === \"Night Glide\")"},{"type":"expr","name":"Shows Sold out! when nothing is in stock","value":"(await render(ShoeList, { shoes: [{ id: 5, name: \"Mud Stomper\", inStock: false }] }), text(\"p\") === \"Sold out!\" && $(\"ul\") === null)"},{"type":"code","name":"Uses filter","value":"/\\.filter\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-react-lists$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Mission control needs a crew screen for the space station! This one brings together everything from the chapter: filtering an array, mapping objects to elements, keys, and a friendly message when the list is empty. Take it one step at a time.$cq$, $cq$Write a `Roster` component that receives `crew`: an array of objects like `{ id: 1, name: "Juno", role: "Pilot", onDuty: true }`.
+
+It returns a `<div>` containing:
+
+1. An `<h2>` with the text `On duty: N`, where N is the number of crew members whose `onDuty` is `true`.
+2. If at least one member is on duty: a `<ul>` with one `<li>` per **on-duty** member, showing `Name - Role` (for example `Juno - Pilot`). Use the `id` as the key.
+3. If nobody is on duty: a `<p>` with the text `Everyone is off duty.` instead of the list (the `<h2>` still shows `On duty: 0`).
+
+`App` already renders `<Roster crew={crew} />`.$cq$, $cq$Filter first (`const onDuty = crew.filter(...)`), use `onDuty.length` in the heading, then pick the list or the message with a ternary.$cq$, $cq$const crew = [
+  { id: 1, name: "Juno", role: "Pilot", onDuty: true },
+  { id: 2, name: "Orion", role: "Engineer", onDuty: false },
+  { id: 3, name: "Vega", role: "Medic", onDuty: true },
+  { id: 4, name: "Atlas", role: "Botanist", onDuty: true },
+];
+
+function Roster({ crew }) {
+  // Your code here
+  return <div></div>;
+}
+
+function App() {
+  return <Roster crew={crew} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App counts 3 on duty","value":"text(\"h2\") === \"On duty: 3\""},{"type":"expr","name":"App lists only on-duty crew","value":"$$(\"li\").length === 3 && text(\"li:nth-child(1)\") === \"Juno - Pilot\" && text(\"li:nth-child(2)\") === \"Vega - Medic\""},{"type":"expr","name":"Works with another crew","value":"(await render(Roster, { crew: [{ id: 9, name: \"Lyra\", role: \"Captain\", onDuty: true }, { id: 8, name: \"Rigel\", role: \"Cook\", onDuty: false }] }), text(\"h2\") === \"On duty: 1\" && $$(\"li\").length === 1 && text(\"li\") === \"Lyra - Captain\")"},{"type":"expr","name":"Shows the message when nobody is on duty","value":"(await render(Roster, { crew: [{ id: 5, name: \"Pip\", role: \"Cadet\", onDuty: false }] }), text(\"h2\") === \"On duty: 0\" && text(\"p\") === \"Everyone is off duty.\" && $(\"ul\") === null)"},{"type":"code","name":"Uses keys","value":"/key=\\{/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$react-project-pets$cq$, $cq$Project: Pet Adoption Board$cq$, $cq$## The data
+```jsx
+const pets = [
+  { id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false },
+  { id: 2, name: "Waffles", species: "Cat", age: 1, adopted: true },
+];
+```
+
+## Step 1: list with map
+```jsx
+<ul>
+  {pets.map((pet) => (
+    <li key={pet.id}>{pet.name} the {pet.species}</li>
+  ))}
+</ul>
+```
+
+## Step 2: one component per item
+```jsx
+function PetCard({ name, species, age }) {
+  return (
+    <li className="pet">
+      <h3>{name}</h3>
+      <p>{species}, age {age}</p>
+    </li>
+  );
+}
+
+<PetCard key={pet.id} name={pet.name} species={pet.species} age={pet.age} />
+```
+
+## Step 3: conditional class and badge
+```jsx
+<li className={adopted ? "pet adopted" : "pet"}>
+  ...
+  {adopted && <span>Adopted!</span>}
+</li>
+```
+
+## Step 4: a summary computed from data
+```jsx
+function Summary({ pets }) {
+  const waiting = pets.filter((pet) => !pet.adopted);
+  if (waiting.length === 0) {
+    return <p className="summary">Every pet has a home!</p>;
+  }
+  return (
+    <p className="summary">
+      {waiting.length} of {pets.length} pets still need a home
+    </p>
+  );
+}
+```
+Calculate counts while rendering instead of storing them separately.
+
+## Pattern recap
+| Job | Tool |
+| --- | --- |
+| Show every item | `map` + `key` |
+| Draw one item | a small component with props |
+| Mark some items | ternary / `&&` |
+| Count or pick items | `filter` + `length` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-pets-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Meet the Pets$cq$, $cq$Welcome to your first React project! The local animal shelter wants a **Pet Adoption Board**: a page listing every pet looking for a family.
+
+Over four steps you'll grow one small app. The data is ready: an array called `pets`, where every pet has an `id`, `name`, `species`, `age` and `adopted` flag.
+
+```jsx
+{ id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false }
+```
+
+First, just get every pet on the screen with `map`. Keep an eye on the Preview as the board comes to life.$cq$, $cq$In `App`, below the `<h1>Pet Adoption Board</h1>` heading, add a `<ul>` with one `<li>` per pet.
+
+Each `<li>` shows the text `Name the Species`, for example `Biscuit the Dog`. Use `pets.map(...)` and the pet's `id` as the key.$cq$, $cq$`<li key={pet.id}>{pet.name} the {pet.species}</li>`$cq$, $cq$const pets = [
+  { id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false },
+  { id: 2, name: "Waffles", species: "Cat", age: 1, adopted: true },
+  { id: 3, name: "Pebble", species: "Turtle", age: 12, adopted: false },
+  { id: 4, name: "Clover", species: "Rabbit", age: 2, adopted: true },
+];
+
+function App() {
+  return (
+    <div>
+      <h1>Pet Adoption Board</h1>
+      {/* Step 1: list every pet here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the heading","value":"text(\"h1\") === \"Pet Adoption Board\""},{"type":"expr","name":"Lists all four pets","value":"$$(\"ul > li\").length === 4 && text(\"li:nth-child(1)\") === \"Biscuit the Dog\" && text(\"li:nth-child(3)\") === \"Pebble the Turtle\""},{"type":"expr","name":"The list follows the data","value":"(pets.push({ id: 5, name: \"Ziggy\", species: \"Parrot\", age: 4, adopted: false }), await render(App), pets.pop(), $$(\"li\").length === 5 && text(\"li:nth-child(5)\") === \"Ziggy the Parrot\")"},{"type":"code","name":"Uses map with a key","value":"/\\.map\\([\\s\\S]*key=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-pets$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-pets-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: A Card for Every Pet$cq$, $cq$One line per pet is a start, but adopters want a few more details. Time to give each pet its own **component**.
+
+A `PetCard` component will draw a single pet from its props. `App` keeps the job of looping over the data and handing each pet's fields to a card. That way, if the shelter later wants a fancier card, you change one small component and every pet gets the update.$cq$, $cq$1. Create a `PetCard` component that receives `name`, `species` and `age` props and returns an `<li className="pet">` containing:
+   - an `<h3>` with the `name`
+   - a `<p>` with `Species, age N`, for example `Dog, age 3`
+2. In `App`, replace the plain `<li>` inside `map` with `<PetCard />`, passing the three props and the pet's `id` as the key.$cq$, $cq$`<PetCard key={pet.id} name={pet.name} species={pet.species} age={pet.age} />`$cq$, $cq$const pets = [
+  { id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false },
+  { id: 2, name: "Waffles", species: "Cat", age: 1, adopted: true },
+  { id: 3, name: "Pebble", species: "Turtle", age: 12, adopted: false },
+  { id: 4, name: "Clover", species: "Rabbit", age: 2, adopted: true },
+];
+
+// Step 2: create a PetCard component here
+
+function App() {
+  return (
+    <div>
+      <h1>Pet Adoption Board</h1>
+      <ul>
+        {pets.map((pet) => (
+          <li key={pet.id}>
+            {pet.name} the {pet.species}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"PetCard shows the name","value":"(await render(PetCard, { name: \"Nugget\", species: \"Hamster\", age: 1 }), $(\"li.pet\") !== null && text(\"h3\") === \"Nugget\")"},{"type":"expr","name":"PetCard shows species and age","value":"(await render(PetCard, { name: \"Nugget\", species: \"Hamster\", age: 1 }), text(\"p\") === \"Hamster, age 1\")"},{"type":"expr","name":"App shows four pet cards","value":"$$(\".pet\").length === 4 && text($$(\".pet h3\")[2]) === \"Pebble\" && text($$(\".pet p\")[0]) === \"Dog, age 3\""},{"type":"code","name":"App uses PetCard in map","value":"/\\.map\\([\\s\\S]*<PetCard\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-pets$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-pets-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Adopted!$cq$, $cq$Good news: some pets have already found a home! Visitors should spot them at a glance.
+
+The data already has an `adopted` flag. Pass it to `PetCard` and use what you learned about conditional rendering: a ternary to switch the card's `className`, and `&&` to show a badge only for adopted pets. Pets still waiting get no badge at all.$cq$, $cq$1. Pass the pet's `adopted` value to `PetCard` as an `adopted` prop.
+2. In `PetCard`:
+   - the `<li>` gets `className` `pet adopted` when `adopted` is true, and just `pet` otherwise
+   - after the `<p>`, show a `<span>` with the text `Adopted!` **only** when `adopted` is true$cq$, $cq$`className={adopted ? "pet adopted" : "pet"}` and `{adopted && <span>Adopted!</span>}`$cq$, $cq$const pets = [
+  { id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false },
+  { id: 2, name: "Waffles", species: "Cat", age: 1, adopted: true },
+  { id: 3, name: "Pebble", species: "Turtle", age: 12, adopted: false },
+  { id: 4, name: "Clover", species: "Rabbit", age: 2, adopted: true },
+];
+
+// Step 3: accept an adopted prop and mark adopted pets
+function PetCard({ name, species, age }) {
+  return (
+    <li className="pet">
+      <h3>{name}</h3>
+      <p>
+        {species}, age {age}
+      </p>
+    </li>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <h1>Pet Adoption Board</h1>
+      <ul>
+        {pets.map((pet) => (
+          <PetCard key={pet.id} name={pet.name} species={pet.species} age={pet.age} />
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"An adopted pet gets the adopted class and badge","value":"(await render(PetCard, { name: \"Nugget\", species: \"Hamster\", age: 1, adopted: true }), $(\"li\").className === \"pet adopted\" && text(\"span\") === \"Adopted!\")"},{"type":"expr","name":"A waiting pet has no badge","value":"(await render(PetCard, { name: \"Nugget\", species: \"Hamster\", age: 1, adopted: false }), $(\"li\").className === \"pet\" && $(\"span\") === null)"},{"type":"expr","name":"App marks exactly two adopted pets","value":"$$(\".pet\").length === 4 && $$(\".pet.adopted\").length === 2 && $$(\"span\").length === 2"},{"type":"expr","name":"The right pets are marked","value":"text($$(\".pet\")[1].querySelector(\"h3\")) === \"Waffles\" && $$(\".pet\")[1].classList.contains(\"adopted\") && !$$(\".pet\")[0].classList.contains(\"adopted\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-pets$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-pets-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: The Summary$cq$, $cq$Last step! The shelter manager wants a quick summary at the top of the board: how many pets are still waiting for a home?
+
+You don't need to store that number anywhere. **Calculate** it from the data each time the component renders: `filter` the pets that aren't adopted and read the `length`. If the data changes, the summary stays correct by itself. And when every pet is adopted, celebrate with a special message instead.$cq$, $cq$1. Create a `Summary` component that receives a `pets` prop (the array) and returns a `<p className="summary">`:
+   - normally with the text `N of T pets still need a home`, where N is the number of pets that are **not** adopted and T is the total number of pets
+   - if every pet is adopted (N is 0), with the text `Every pet has a home!`
+2. In `App`, render `<Summary pets={pets} />` between the `<h1>` and the `<ul>`.
+
+Use `filter` to count the waiting pets.$cq$, $cq$`const waiting = pets.filter((pet) => !pet.adopted);` then use `waiting.length` and `pets.length`.$cq$, $cq$const pets = [
+  { id: 1, name: "Biscuit", species: "Dog", age: 3, adopted: false },
+  { id: 2, name: "Waffles", species: "Cat", age: 1, adopted: true },
+  { id: 3, name: "Pebble", species: "Turtle", age: 12, adopted: false },
+  { id: 4, name: "Clover", species: "Rabbit", age: 2, adopted: true },
+];
+
+function PetCard({ name, species, age, adopted }) {
+  return (
+    <li className={adopted ? "pet adopted" : "pet"}>
+      <h3>{name}</h3>
+      <p>
+        {species}, age {age}
+      </p>
+      {adopted && <span>Adopted!</span>}
+    </li>
+  );
+}
+
+// Step 4: create a Summary component here
+
+function App() {
+  return (
+    <div>
+      <h1>Pet Adoption Board</h1>
+      <ul>
+        {pets.map((pet) => (
+          <PetCard
+            key={pet.id}
+            name={pet.name}
+            species={pet.species}
+            age={pet.age}
+            adopted={pet.adopted}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows the summary above the list","value":"text(\".summary\") === \"2 of 4 pets still need a home\" && $(\"h1 + .summary + ul\") !== null"},{"type":"expr","name":"Counts correctly for other pets","value":"(await render(Summary, { pets: [{ id: 1, name: \"Ziggy\", species: \"Parrot\", age: 4, adopted: false }, { id: 2, name: \"Fig\", species: \"Ferret\", age: 2, adopted: true }, { id: 3, name: \"Tofu\", species: \"Dog\", age: 6, adopted: true }] }), text(\".summary\") === \"1 of 3 pets still need a home\")"},{"type":"expr","name":"Celebrates when every pet is adopted","value":"(await render(Summary, { pets: [{ id: 1, name: \"Fig\", species: \"Ferret\", age: 2, adopted: true }] }), text(\".summary\") === \"Every pet has a home!\")"},{"type":"expr","name":"The pet cards are still there","value":"$$(\".pet\").length === 4 && $$(\".pet.adopted\").length === 2"},{"type":"code","name":"Uses filter","value":"/\\.filter\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-pets$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$react-events$cq$, $cq$Events$cq$, $cq$## Click handler
+```jsx
+<button onClick={() => console.log("Hi!")}>Wave</button>
+```
+
+## Named handler
+```jsx
+function App() {
+  function handleSave() {
+    console.log("Saved");
+  }
+  return <button onClick={handleSave}>Save</button>;
+}
+```
+
+## Pass the function, don't call it
+| Write | What happens |
+|---|---|
+| `onClick={handleSave}` | runs on every click |
+| `onClick={handleSave()}` | runs once while drawing, clicks do nothing |
+| `onClick={() => pick("red")}` | runs `pick("red")` on click |
+
+## The event object
+```jsx
+<input onChange={(e) => console.log(e.target.value)} />
+```
+
+## Stop a form reload
+```jsx
+function handleSubmit(e) {
+  e.preventDefault();
+}
+<form onSubmit={handleSubmit}>...</form>
+```
+
+## Common events
+| Prop | Fires when |
+|---|---|
+| `onClick` | element is clicked |
+| `onChange` | input value changes (every keystroke) |
+| `onSubmit` | form is submitted (Enter or button) |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-events-click$cq$, $cq$theory_practice$cq$, $cq$Handling Clicks$cq$, $cq$So far your components only *show* things. To react to the player, you attach an **event handler**: a function React calls when something happens, like a click.
+
+In JSX you add it as an attribute named `onClick` (camelCase, just like `className`). Its value goes inside `{}` and must be a **function**:
+
+```jsx
+function App() {
+  return (
+    <button onClick={() => console.log("Jump!")}>
+      Jump
+    </button>
+  );
+}
+```
+
+The arrow function `() => console.log("Jump!")` is not run while the page is drawn. React keeps it and calls it **every time** the button is clicked.
+
+We haven't learned how to change what's on screen yet (that's coming soon with state), so for now our handlers write to the **Console** tab. Run the code, click the button in the Preview, then check the Console.$cq$, $cq$Make the `Insert Coin` button log `Coin inserted!` to the console every time it is clicked.
+
+Use an `onClick` attribute with an inline arrow function. Nothing should be logged until the button is clicked.$cq$, $cq$Add `onClick={() => console.log("Coin inserted!")}` to the `<button>` tag.$cq$, $cq$function App() {
+  return (
+    <div>
+      <h2>Retro Arcade</h2>
+      {/* Add an onClick to this button */}
+      <button>Insert Coin</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses an onClick attribute","value":"/onClick=\\{/"},{"type":"expr","name":"The button still says Insert Coin","value":"text(\"button\") === \"Insert Coin\""},{"type":"expr","name":"Nothing is logged before a click","value":"logs().length === 0"},{"type":"expr","name":"Clicking logs Coin inserted!","value":"(await click(\"button\"), logs().includes(\"Coin inserted!\"))"},{"type":"expr","name":"Each click logs again","value":"(await click(\"button\"), await click(\"button\"), logs().filter(l => l === \"Coin inserted!\").length === 2)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-events-handlers$cq$, $cq$theory_practice$cq$, $cq$Named Event Handlers$cq$, $cq$Inline arrows are handy for one-liners. When a handler does more, give it a name and define it **inside** your component. By convention, handler names start with `handle`:
+
+```jsx
+function App() {
+  function handleRing() {
+    console.log("Ding ding!");
+  }
+
+  return <button onClick={handleRing}>Ring bell</button>;
+}
+```
+
+Look closely: it's `onClick={handleRing}`, **without** parentheses. You are handing the function to React so it can call it later.
+
+A very common bug is writing `onClick={handleRing()}`. The parentheses *call* the function right away, while the page is being drawn, and give React its return value (`undefined`) instead of a function. The message appears once on load, and clicks do nothing.$cq$, $cq$The café app has that bug: `Latte ordered` is logged as soon as the page loads, and clicking does nothing.
+
+1. Fix the `Order Latte` button so it passes `handleLatte` to `onClick` instead of calling it.
+2. Add a named handler `handleTea` inside `App` that logs `Tea ordered`.
+3. Add a second button `Order Tea` (after the first one) that uses `onClick={handleTea}`.
+
+Nothing should be logged until a button is clicked.$cq$, $cq$Remove the `()` after `handleLatte` in the JSX. Write `function handleTea() { ... }` next to `handleLatte`.$cq$, $cq$function App() {
+  function handleLatte() {
+    console.log("Latte ordered");
+  }
+
+  // Add handleTea here
+
+  return (
+    <div>
+      <h2>Moon Bean Café</h2>
+      <button onClick={handleLatte()}>Order Latte</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Passes the handlers without calling them","value":"/onClick=\\{handleLatte\\}[\\s\\S]*onClick=\\{handleTea\\}/"},{"type":"expr","name":"Nothing is logged on load","value":"logs().length === 0"},{"type":"expr","name":"Order Latte logs Latte ordered","value":"(await click($$(\"button\")[0]), logs().join(\"|\") === \"Latte ordered\")"},{"type":"expr","name":"Order Tea logs Tea ordered","value":"text($$(\"button\")[1]) === \"Order Tea\" && (await click($$(\"button\")[1]), logs().join(\"|\") === \"Tea ordered\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-events-arguments$cq$, $cq$theory_practice$cq$, $cq$Passing Arguments to Handlers$cq$, $cq$Sometimes several buttons do almost the same thing, with one small difference. Instead of writing a handler per button, write **one** function that takes a parameter:
+
+```jsx
+function App() {
+  function equip(item) {
+    console.log("Equipped the " + item);
+  }
+
+  return (
+    <div>
+      <button onClick={() => equip("shield")}>Shield</button>
+      <button onClick={() => equip("bow")}>Bow</button>
+    </div>
+  );
+}
+```
+
+Why the arrow function? `onClick={equip("shield")}` would *call* `equip` immediately while drawing, just like the bug from the last lesson. Wrapping it as `() => equip("shield")` creates a small new function that React calls on click, and *that* function calls `equip` with the right value.$cq$, $cq$In the pet shelter app, the function `choose(pet)` is ready and the `Cat` button already uses it.
+
+Add two more buttons after it, `Dog` and `Owl`, so that clicking them logs `You picked the Dog` and `You picked the Owl`. Both must call `choose` through an inline arrow function, like the `Cat` button.$cq$, $cq$Copy the `Cat` button and change the text and the argument: `onClick={() => choose("Dog")}`.$cq$, $cq$function App() {
+  function choose(pet) {
+    console.log(`You picked the ${pet}`);
+  }
+
+  return (
+    <div>
+      <h2>Who comes home today?</h2>
+      <button onClick={() => choose("Cat")}>Cat</button>
+      {/* Add the Dog and Owl buttons here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There are three buttons: Cat, Dog, Owl","value":"$$(\"button\").map(b => b.textContent.trim()).join(\",\") === \"Cat,Dog,Owl\""},{"type":"expr","name":"Dog logs You picked the Dog","value":"(await click($$(\"button\")[1]), logs().join(\"|\") === \"You picked the Dog\")"},{"type":"expr","name":"Owl logs You picked the Owl","value":"(await click($$(\"button\")[2]), logs().join(\"|\") === \"You picked the Owl\")"},{"type":"code","name":"Dog and Owl call choose with an arrow function","value":"/\\(\\)\\s*=>\\s*choose\\(\\s*[\"'`]Dog[\"'`]\\s*\\)[\\s\\S]*\\(\\)\\s*=>\\s*choose\\(\\s*[\"'`]Owl[\"'`]\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-events-object$cq$, $cq$theory_practice$cq$, $cq$The Event Object$cq$, $cq$When React calls your handler, it passes one argument: an **event object** (usually named `e`). It describes what just happened.
+
+Two parts you'll use all the time:
+
+- `e.target` is the element the event happened on. For an `<input>`, `e.target.value` is the text currently in it. The `onChange` event fires on every keystroke.
+- `e.preventDefault()` stops the browser's default behaviour. Submitting a `<form>` normally reloads the whole page, which would wipe out your app!
+
+```jsx
+function App() {
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log("Saved!");
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input onChange={(e) => console.log(e.target.value)} />
+      <button>Save</button>
+    </form>
+  );
+}
+```
+
+Type in the Preview and watch the Console fill up, one line per change.$cq$, $cq$Finish the space launch form:
+
+1. Give the `<input>` an `onChange` handler that logs `Destination: ` followed by the input's current value (for example `Destination: Mars`).
+2. Write a `handleSubmit(e)` function inside `App` that calls `e.preventDefault()` and then logs `Launching!`.
+3. Attach it to the form with `onSubmit={handleSubmit}`.$cq$, $cq$Use a template string: `` console.log(`Destination: ${e.target.value}`) ``. Don't forget to accept `e` as the handler's parameter.$cq$, $cq$function App() {
+  // Write handleSubmit here
+
+  return (
+    <form>
+      <h2>Mission Control</h2>
+      <input placeholder="Where to?" />
+      <button>Launch</button>
+    </form>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing Mars logs Destination: Mars","value":"(await type(\"input\", \"Mars\"), logs().includes(\"Destination: Mars\"))"},{"type":"expr","name":"Typing Venus logs Destination: Venus","value":"(await type(\"input\", \"Venus\"), logs().includes(\"Destination: Venus\"))"},{"type":"expr","name":"Submitting calls preventDefault","value":"(await submit()).defaultPrevented === true"},{"type":"expr","name":"Submitting logs Launching!","value":"(await submit(), logs().includes(\"Launching!\"))"},{"type":"code","name":"Reads e.target.value","value":"/\\.target\\.value/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-react-events$cq$, $cq$mastery$cq$, $cq$Recap: Events$cq$, $cq$Quick recap of events in React:
+
+- Attach handlers with camelCase props like `onClick`, `onChange` and `onSubmit`.
+- Pass a **function**: `onClick={handleClick}`, not `onClick={handleClick()}`.
+- To pass a value, wrap the call in an arrow: `onClick={() => pick(item)}`.
+- Handlers receive an event object: `e.target.value` reads an input, `e.preventDefault()` stops a form reload.
+
+Let's wire up a playlist!$cq$, $cq$Build the playlist controls in `App`:
+
+1. Render the `tracks` array as a `<ul>` with one `<li>` per track (use `.map` and `key={track}`). Each `<li>` contains a `<button>` showing the track name.
+2. Clicking a track's button calls `play(track)`, which logs `Now playing: ` plus the track name (for example `Now playing: Pixel Rain`).
+3. Write a named handler `handleSearch(e)` that logs `Searching: ` plus the input's current value, and attach it to the `<input>` with `onChange={handleSearch}`.$cq$, $cq$Inside the map: `<li key={track}><button onClick={() => play(track)}>{track}</button></li>`.$cq$, $cq$const tracks = ["Neon Nights", "Pixel Rain", "Lo-fi Lagoon", "Starlight Bus"];
+
+function App() {
+  function play(track) {
+    console.log(`Now playing: ${track}`);
+  }
+
+  // Write handleSearch here
+
+  return (
+    <div>
+      <h2>Night Drive Playlist</h2>
+      <input placeholder="Search tracks" />
+      <ul>
+        {/* One <li> with a <button> per track */}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"One button per track inside an li","value":"$$(\"li button\").length === 4 && text(\"li:nth-child(1) button\") === \"Neon Nights\""},{"type":"expr","name":"Clicking the third track plays it","value":"(await click(\"li:nth-child(3) button\"), logs().join(\"|\") === \"Now playing: Lo-fi Lagoon\")"},{"type":"expr","name":"Typing logs the search text","value":"(await type(\"input\", \"rain\"), logs().includes(\"Searching: rain\"))"},{"type":"code","name":"Uses map with keys","value":"/\\.map\\([\\s\\S]*key=\\{/"},{"type":"code","name":"Attaches handleSearch to onChange","value":"/onChange=\\{handleSearch\\}/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$react-state$cq$, $cq$State$cq$, $cq$## Create state
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [coins, setCoins] = useState(0); // value, setter, initial value
+  return <p>Coins: {coins}</p>;
+}
+```
+
+## Update state
+```jsx
+<button onClick={() => setCoins(coins + 1)}>Collect</button>
+<button onClick={() => setCoins(0)}>Reset</button>
+```
+
+## Toggle a boolean
+```jsx
+const [open, setOpen] = useState(false);
+<button onClick={() => setOpen(!open)}>{open ? "Close" : "Open"}</button>
+{open && <p>Surprise!</p>}
+```
+
+## Several pieces of state
+```jsx
+const [name, setName] = useState("Pip");
+const [level, setLevel] = useState(1);
+```
+
+## Updater function
+```jsx
+setCoins((c) => c + 1);
+setCoins((c) => c + 1); // +2 in total
+```
+Use it when the new value depends on the old one, especially for several updates in a row.
+
+## Rules
+| Do | Don't |
+|---|---|
+| change state with the setter | `coins = 5` or `coins++` |
+| call `useState` at the top of the component | call it inside `if`, loops or handlers |
+| expect the new value on the next render | read the new value right after `setCoins` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-state-intro$cq$, $cq$theory_practice$cq$, $cq$Meet State$cq$, $cq$Try the starter code: click **Water** and nothing changes on screen. The variable `drops` does go up, but React has no idea it should redraw. Worse, every time `App` runs again, `let drops = 0` starts over.
+
+To remember a value between renders *and* update the screen when it changes, a component needs **state**. You get it from the `useState` hook:
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [stars, setStars] = useState(0);
+
+  return <button onClick={() => setStars(stars + 1)}>Stars: {stars}</button>;
+}
+```
+
+`useState(0)` returns a pair, which we unpack with array destructuring:
+
+- `stars` is the current value (starting at `0`)
+- `setStars` is a function that changes it
+
+Calling `setStars(...)` tells React: "store this new value and draw the component again". Only change state through the setter, never with `stars = ...`.$cq$, $cq$Fix the plant watering app using state:
+
+1. Import `useState` from `"react"`.
+2. Replace the plain `drops` variable with a state variable `drops` (starting at `0`) and its setter `setDrops`.
+3. Clicking `Water` should add 1, so the paragraph shows `Water drops: 1`, then `Water drops: 2`, and so on.$cq$, $cq$`const [drops, setDrops] = useState(0);` and in the button: `onClick={() => setDrops(drops + 1)}`.$cq$, $cq$// Import useState here
+
+function App() {
+  let drops = 0;
+
+  function handleWater() {
+    drops = drops + 1;
+  }
+
+  return (
+    <div>
+      <h2>Thirsty Fern</h2>
+      <p>Water drops: {drops}</p>
+      <button onClick={handleWater}>Water</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses useState","value":"/useState\\(\\s*0\\s*\\)/"},{"type":"expr","name":"Starts at Water drops: 0","value":"text(\"p\") === \"Water drops: 0\""},{"type":"expr","name":"One click shows Water drops: 1","value":"(await click(\"button\"), text(\"p\") === \"Water drops: 1\")"},{"type":"expr","name":"Three clicks show Water drops: 3","value":"(await click(\"button\"), await click(\"button\"), await click(\"button\"), text(\"p\") === \"Water drops: 3\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-state-counter$cq$, $cq$theory_practice$cq$, $cq$Building a Counter$cq$, $cq$One piece of state can be changed by many different handlers. Each button just calls the setter with the new value it wants:
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [lives, setLives] = useState(3);
+
+  return (
+    <div>
+      <p>Lives: {lives}</p>
+      <button onClick={() => setLives(lives + 1)}>Extra life</button>
+      <button onClick={() => setLives(lives - 1)}>Ouch</button>
+      <button onClick={() => setLives(3)}>Restart</button>
+    </div>
+  );
+}
+```
+
+Notice that you don't touch the `<p>` yourself. You only change the *data* (`lives`), and React works out what on the page needs to change. That's the core idea of React: **the UI is a function of the state**.$cq$, $cq$Finish the arcade scoreboard. `score` state already exists and the `+10` button works.
+
+Add two more buttons after it, in this order:
+
+1. `-10` subtracts 10 from the score.
+2. `Reset` sets the score back to `0`.
+
+The heading always shows `Score: ` followed by the current score (for example `Score: 20`).$cq$, $cq$`onClick={() => setScore(score - 10)}` and `onClick={() => setScore(0)}`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [score, setScore] = useState(0);
+
+  return (
+    <div>
+      <h2>Score: {score}</h2>
+      <button onClick={() => setScore(score + 10)}>+10</button>
+      {/* Add the -10 and Reset buttons here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Buttons are +10, -10, Reset","value":"$$(\"button\").map(b => b.textContent.trim()).join(\",\") === \"+10,-10,Reset\""},{"type":"expr","name":"+10 twice shows Score: 20","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[0]), text(\"h2\") === \"Score: 20\")"},{"type":"expr","name":"-10 subtracts","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[1]), await click($$(\"button\")[1]), text(\"h2\") === \"Score: -10\")"},{"type":"expr","name":"Reset goes back to 0","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[0]), await click($$(\"button\")[2]), text(\"h2\") === \"Score: 0\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-state-toggle$cq$, $cq$theory_practice$cq$, $cq$Toggling with Booleans$cq$, $cq$State can hold any value, not just numbers. A **boolean** is perfect for anything that is on or off: a menu that opens, a light switch, a spoiler.
+
+To flip a boolean, set it to its opposite with `!`:
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [lightOn, setLightOn] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setLightOn(!lightOn)}>
+        {lightOn ? "Turn off" : "Turn on"}
+      </button>
+      {lightOn && <p>The lamp glows warmly.</p>}
+    </div>
+  );
+}
+```
+
+This combines state with the conditional rendering you already know: the ternary changes the button label, and `&&` shows the paragraph only while `lightOn` is `true`. Click the button a few times in the Preview to see it flip.$cq$, $cq$Make the secret recipe card toggle:
+
+1. Add a boolean state variable `open` that starts as `false`.
+2. The button's text is `Show recipe` when closed and `Hide recipe` when open.
+3. Clicking the button flips `open`.
+4. Only while open, show a `<p>` with the text `Secret ingredient: cinnamon`.$cq$, $cq$`const [open, setOpen] = useState(false);` then `onClick={() => setOpen(!open)}` and `{open && <p>...</p>}`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  // Add the open state here
+
+  return (
+    <div>
+      <h2>Grandma's Pancakes</h2>
+      <button>Show recipe</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts closed","value":"text(\"button\") === \"Show recipe\" && $(\"p\") === null"},{"type":"expr","name":"One click opens the card","value":"(await click(\"button\"), text(\"button\") === \"Hide recipe\" && text(\"p\") === \"Secret ingredient: cinnamon\")"},{"type":"expr","name":"A second click closes it again","value":"(await click(\"button\"), await click(\"button\"), text(\"button\") === \"Show recipe\" && $(\"p\") === null)"},{"type":"code","name":"Starts with useState(false)","value":"/useState\\(\\s*false\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-state-multiple$cq$, $cq$theory_practice$cq$, $cq$Several State Variables$cq$, $cq$A component can call `useState` as many times as it needs. Each call creates its own independent piece of state with its own setter:
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [topping, setTopping] = useState("plain");
+  const [scoops, setScoops] = useState(1);
+
+  return (
+    <div>
+      <p>{scoops} scoop(s), {topping}</p>
+      <button onClick={() => setScoops(scoops + 1)}>More</button>
+      <button onClick={() => setTopping("sprinkles")}>Sprinkles</button>
+    </div>
+  );
+}
+```
+
+Changing `scoops` leaves `topping` alone, and vice versa. A good rule: give each value that can change on its own its own `useState`.
+
+One important rule for hooks: call them at the **top level** of your component, never inside an `if`, a loop or a handler.$cq$, $cq$Finish the sneaker designer. The `size` state (starting at `40`) is done, but the color is hard-coded.
+
+1. Add a second state variable `color` that starts as `"white"`.
+2. The paragraph shows `Size {size} in {color}`, e.g. `Size 40 in white`.
+3. Keep the `Bigger` and `Smaller` buttons (they change size by 1), and add two buttons after them: `Black` sets the color to `"black"`, `Lime` sets it to `"lime"`.$cq$, $cq$`const [color, setColor] = useState("white");` and `onClick={() => setColor("lime")}`. Use `{color}` in the paragraph.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [size, setSize] = useState(40);
+  // Add the color state here
+
+  return (
+    <div>
+      <h2>Design Your Sneaker</h2>
+      <p>Size {size} in white</p>
+      <button onClick={() => setSize(size + 1)}>Bigger</button>
+      <button onClick={() => setSize(size - 1)}>Smaller</button>
+      {/* Add the Black and Lime buttons here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts as Size 40 in white","value":"text(\"p\") === \"Size 40 in white\""},{"type":"expr","name":"Lime changes only the color","value":"(await click($$(\"button\")[3]), text(\"p\") === \"Size 40 in lime\")"},{"type":"expr","name":"Size and color change independently","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[0]), await click($$(\"button\")[2]), await click($$(\"button\")[1]), text(\"p\") === \"Size 41 in black\")"},{"type":"code","name":"Uses two useState calls","value":"/useState\\([\\s\\S]*useState\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-state-updater$cq$, $cq$theory_practice$cq$, $cq$Updater Functions$cq$, $cq$Here's a surprise. What does this button add?
+
+```jsx
+<button onClick={() => {
+  setGems(gems + 1);
+  setGems(gems + 1);
+}}>Double gem</button>
+```
+
+Only **1**, not 2! Inside one click, `gems` is a fixed snapshot of the value from the current render. Both lines compute `0 + 1` and ask React to store `1`. The new value only appears in the *next* render.
+
+When the new value depends on the old one, pass the setter an **updater function** instead. React calls it with the latest pending value:
+
+```jsx
+setGems((g) => g + 1);
+setGems((g) => g + 1); // now really +2
+```
+
+React queues the updaters and runs them in order: `0 → 1 → 2`. A common habit is to name the parameter after the first letter of the state variable.$cq$, $cq$The rocket's `+3 boost` button is broken: it calls `setFuel(fuel + 1)` three times but only adds 1.
+
+Fix `handleBoost` so each of its three calls uses an updater function, making the button add 3. Keep the `+1` button working. The paragraph shows `Fuel: ` and the current amount, e.g. `Fuel: 3`.$cq$, $cq$Change each line to `setFuel((f) => f + 1);`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [fuel, setFuel] = useState(0);
+
+  function handleBoost() {
+    // Fix these three lines
+    setFuel(fuel + 1);
+    setFuel(fuel + 1);
+    setFuel(fuel + 1);
+  }
+
+  return (
+    <div>
+      <h2>Rocket Fuel</h2>
+      <p>Fuel: {fuel}</p>
+      <button onClick={() => setFuel(fuel + 1)}>+1</button>
+      <button onClick={handleBoost}>+3 boost</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"+1 still adds one","value":"(await click($$(\"button\")[0]), text(\"p\") === \"Fuel: 1\")"},{"type":"expr","name":"+3 boost adds three","value":"(await click($$(\"button\")[1]), text(\"p\") === \"Fuel: 3\")"},{"type":"expr","name":"Mixing the buttons works","value":"(await click($$(\"button\")[1]), await click($$(\"button\")[0]), await click($$(\"button\")[1]), text(\"p\") === \"Fuel: 7\")"},{"type":"code","name":"Uses an updater function","value":"/setFuel\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-react-state$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to run your own potion shop! You'll juggle two pieces of state that change together, guard against impossible moves, and show a warning based on the current state. Think about each button carefully before you write it: what must be true for the action to be allowed?$cq$, $cq$Build the potion shop in `App`. The `gold` (starting at `12`) and `potions` (starting at `0`) state variables are already there.
+
+Show:
+
+- `<p className="gold">` with `Gold: ` and the gold amount, e.g. `Gold: 12`
+- `<p className="potions">` with `Potions: ` and the potion count, e.g. `Potions: 0`
+- a button `Brew potion`: costs 5 gold and adds 1 potion, but **only if** you have at least 5 gold (otherwise nothing happens)
+- a button `Sell potion`: removes 1 potion and adds 8 gold, but **only if** you have at least 1 potion
+- while gold is below 5, a `<p className="warning">` with the text `Not enough gold!` (no warning otherwise)$cq$, $cq$Use an `if` inside each handler, e.g. `if (gold >= 5) { setGold(gold - 5); setPotions(potions + 1); }`. Show the warning with `{gold < 5 && <p ...>}`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [gold, setGold] = useState(12);
+  const [potions, setPotions] = useState(0);
+
+  // Write handleBrew and handleSell here
+
+  return (
+    <div>
+      <h2>Bubbling Cauldron</h2>
+      <p className="gold">Gold: {gold}</p>
+      {/* Potions paragraph, buttons and warning go here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with 12 gold, 0 potions and no warning","value":"text(\".gold\") === \"Gold: 12\" && text(\".potions\") === \"Potions: 0\" && $(\".warning\") === null"},{"type":"expr","name":"Brewing twice costs 10 gold and shows the warning","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[0]), text(\".gold\") === \"Gold: 2\" && text(\".potions\") === \"Potions: 2\" && text(\".warning\") === \"Not enough gold!\")"},{"type":"expr","name":"Can't brew without enough gold","value":"(await click($$(\"button\")[0]), await click($$(\"button\")[0]), await click($$(\"button\")[0]), text(\".gold\") === \"Gold: 2\" && text(\".potions\") === \"Potions: 2\")"},{"type":"expr","name":"Can't sell with no potions","value":"(await click($$(\"button\")[1]), text(\".gold\") === \"Gold: 12\" && text(\".potions\") === \"Potions: 0\")"},{"type":"expr","name":"Brew then sell earns gold","value":"text($$(\"button\")[1]) === \"Sell potion\" && (await click($$(\"button\")[0]), await click($$(\"button\")[1]), text(\".gold\") === \"Gold: 15\" && text(\".potions\") === \"Potions: 0\" && $(\".warning\") === null)"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$react-forms$cq$, $cq$Forms$cq$, $cq$## Text input
+```jsx
+const [title, setTitle] = useState("");
+<input value={title} onChange={(e) => setTitle(e.target.value)} />
+```
+
+## Checkbox
+```jsx
+const [done, setDone] = useState(false);
+<input
+  type="checkbox"
+  checked={done}
+  onChange={(e) => setDone(e.target.checked)}
+/>
+```
+
+## Select
+```jsx
+const [genre, setGenre] = useState("jazz");
+<select value={genre} onChange={(e) => setGenre(e.target.value)}>
+  <option value="jazz">Jazz</option>
+  <option value="rock">Rock</option>
+</select>
+```
+
+## Submit
+```jsx
+function handleSubmit(e) {
+  e.preventDefault();          // no page reload
+  if (title.trim() === "") return;
+  setSaved(title);
+  setTitle("");                // clears the input
+}
+<form onSubmit={handleSubmit}>...</form>
+```
+
+## Cheat table
+| Control | Controlled by | Read in onChange |
+|---|---|---|
+| `<input>` / `<textarea>` | `value` | `e.target.value` |
+| `<select>` | `value` | `e.target.value` |
+| `<input type="checkbox">` | `checked` | `e.target.checked` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-forms-input$cq$, $cq$theory_practice$cq$, $cq$Controlled Text Inputs$cq$, $cq$In the Events chapter you *logged* what was typed. Now that you know state, you can keep the text in state and show it anywhere on the page.
+
+A **controlled input** gets its `value` from state, and its `onChange` writes every keystroke back into state:
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [hero, setHero] = useState("");
+
+  return (
+    <div>
+      <input value={hero} onChange={(e) => setHero(e.target.value)} />
+      <h3>Hero: {hero}</h3>
+    </div>
+  );
+}
+```
+
+The loop goes: you type → `onChange` runs → state updates → React re-renders → the input shows the new state. State is the single source of truth, so the heading and the input can never disagree.
+
+If you set `value` but forget `onChange`, the input becomes read-only: React keeps resetting it to the state!$cq$, $cq$Build a live pet name tag:
+
+1. Add a state variable `name` that starts as an empty string `""`.
+2. Make the `<input>` controlled with `value={name}` and an `onChange` that stores `e.target.value`.
+3. The paragraph shows `Tag reads: ` followed by the typed name, e.g. `Tag reads: Biscuit`.$cq$, $cq$`const [name, setName] = useState("");`, then `onChange={(e) => setName(e.target.value)}` and `{name}` in the paragraph.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  // Add the name state here
+
+  return (
+    <div>
+      <h2>Engrave a Pet Tag</h2>
+      <input placeholder="Pet name" />
+      <p>Tag reads: </p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts empty","value":"text(\"p\") === \"Tag reads:\" && $(\"input\").value === \"\""},{"type":"expr","name":"Typing Biscuit updates the tag","value":"(await type(\"input\", \"Biscuit\"), text(\"p\") === \"Tag reads: Biscuit\")"},{"type":"expr","name":"Typing Pickle updates the tag","value":"(await type(\"input\", \"Pickle\"), text(\"p\") === \"Tag reads: Pickle\" && $(\"input\").value === \"Pickle\")"},{"type":"code","name":"The input is controlled","value":"/value=\\{name\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-forms-checkbox$cq$, $cq$theory_practice$cq$, $cq$Checkboxes$cq$, $cq$A checkbox is on or off, so its state is a **boolean**. Two things differ from a text input:
+
+- you control it with `checked`, not `value`
+- in `onChange` you read `e.target.checked` (`true` or `false`)
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [muted, setMuted] = useState(false);
+
+  return (
+    <div>
+      <label>
+        <input
+          type="checkbox"
+          checked={muted}
+          onChange={(e) => setMuted(e.target.checked)}
+        />
+        Mute music
+      </label>
+      <p>{muted ? "Shhh..." : "Now playing!"}</p>
+    </div>
+  );
+}
+```
+
+Wrapping the input in a `<label>` means clicking the words toggles the box too. Handy on small screens!$cq$, $cq$Add an "extra shot" option to the coffee order:
+
+1. Add a boolean state variable `extraShot` that starts as `false`.
+2. Inside the `<label>`, make the checkbox controlled with `checked={extraShot}` and an `onChange` that stores `e.target.checked`.
+3. The paragraph shows `Price: $5` when the box is checked and `Price: $4` when it isn't.$cq$, $cq$`checked={extraShot}`, `onChange={(e) => setExtraShot(e.target.checked)}` and `{extraShot ? 5 : 4}` for the price.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  // Add the extraShot state here
+
+  return (
+    <div>
+      <h2>Flat White</h2>
+      <label>
+        <input type="checkbox" />
+        Extra shot
+      </label>
+      <p>Price: $4</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts unchecked at $4","value":"$(\"input\").checked === false && text(\"p\") === \"Price: $4\""},{"type":"expr","name":"Checking the box costs $5","value":"(await click(\"input\"), $(\"input\").checked === true && text(\"p\") === \"Price: $5\")"},{"type":"expr","name":"Unchecking goes back to $4","value":"(await click(\"input\"), await click(\"input\"), $(\"input\").checked === false && text(\"p\") === \"Price: $4\")"},{"type":"code","name":"Reads e.target.checked","value":"/\\.target\\.checked/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-forms-select$cq$, $cq$theory_practice$cq$, $cq$Select Menus$cq$, $cq$A `<select>` dropdown works just like a text input in React: put the chosen option in state, pass it as `value`, and update it in `onChange`.
+
+```jsx
+import { useState } from "react";
+
+function App() {
+  const [size, setSize] = useState("medium");
+
+  return (
+    <div>
+      <select value={size} onChange={(e) => setSize(e.target.value)}>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <p>You picked a {size} pizza.</p>
+    </div>
+  );
+}
+```
+
+Each `<option>` has a `value`; that's the string you get in `e.target.value`. The text between the tags is just what the player sees. In React you choose the starting option with the state's initial value, not with a `selected` attribute.$cq$, $cq$Build the space travel planner:
+
+1. Add a state variable `planet` that starts as `"Mars"`.
+2. Make the `<select>` controlled with `value={planet}` and an `onChange`.
+3. The paragraph shows `Next stop: ` + the planet + ` (` + its travel time from the `travelMonths` object + ` months)`, e.g. `Next stop: Mars (7 months)` or `Next stop: Jupiter (24 months)`.$cq$, $cq$Look up the months with `travelMonths[planet]`.$cq$, $cq$import { useState } from "react";
+
+const travelMonths = { Mars: 7, Venus: 5, Jupiter: 24 };
+
+function App() {
+  // Add the planet state here
+
+  return (
+    <div>
+      <h2>Galactic Travel Desk</h2>
+      <select>
+        <option value="Mars">Mars</option>
+        <option value="Venus">Venus</option>
+        <option value="Jupiter">Jupiter</option>
+      </select>
+      <p>Next stop: Mars (7 months)</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on Mars","value":"$(\"select\").value === \"Mars\" && text(\"p\") === \"Next stop: Mars (7 months)\""},{"type":"expr","name":"Choosing Jupiter updates the text","value":"(await type(\"select\", \"Jupiter\"), text(\"p\") === \"Next stop: Jupiter (24 months)\")"},{"type":"expr","name":"Choosing Venus updates the text","value":"(await type(\"select\", \"Venus\"), $(\"select\").value === \"Venus\" && text(\"p\") === \"Next stop: Venus (5 months)\")"},{"type":"code","name":"The select is controlled","value":"/value=\\{planet\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-forms-submit$cq$, $cq$theory_practice$cq$, $cq$Submitting Forms$cq$, $cq$Wrapping inputs in a `<form>` gives you a bonus: pressing **Enter** in a field or clicking a button inside the form both fire the form's `onSubmit` event. Handle it on the `<form>`, not on the button.
+
+Remember the default behaviour from the Events chapter: a submit reloads the page. Always call `e.preventDefault()` first. Then use the state you collected, and often reset the input by setting its state back to `""`:
+
+```jsx
+function handleSubmit(e) {
+  e.preventDefault();
+  if (code.trim() === "") return; // ignore empty submits
+  setMessage(`Code ${code} redeemed!`);
+  setCode(""); // clears the controlled input
+}
+```
+
+Because the input is controlled, clearing the state clears the box on screen too. That's the power of a single source of truth.$cq$, $cq$Finish the starship crew sign-up. The controlled `name` input is ready.
+
+1. Write `handleSubmit(e)` and attach it with `onSubmit={handleSubmit}` on the `<form>`.
+2. It must call `e.preventDefault()`.
+3. If the trimmed name is empty, do nothing else.
+4. Otherwise set the `welcome` state to `Welcome aboard, ` + name + `!` (e.g. `Welcome aboard, Nova!`) and clear the input.
+
+The `<p>` already only shows when `welcome` isn't empty.$cq$, $cq$``setWelcome(`Welcome aboard, ${name}!`);`` then `setName("");`. Use `name.trim() === ""` for the empty check.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+  const [welcome, setWelcome] = useState("");
+
+  // Write handleSubmit here
+
+  return (
+    <div>
+      <h2>Join the Crew</h2>
+      <form>
+        <input
+          placeholder="Crew name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <button>Sign up</button>
+      </form>
+      {welcome && <p>{welcome}</p>}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting calls preventDefault","value":"(await submit()).defaultPrevented === true"},{"type":"expr","name":"Submitting a name shows the welcome","value":"(await type(\"input\", \"Nova\"), await submit(), text(\"p\") === \"Welcome aboard, Nova!\")"},{"type":"expr","name":"The input is cleared after submitting","value":"(await type(\"input\", \"Orion\"), await submit(), $(\"input\").value === \"\" && text(\"p\") === \"Welcome aboard, Orion!\")"},{"type":"expr","name":"An empty name is ignored","value":"(await type(\"input\", \"   \"), await submit(), $(\"p\") === null)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-react-forms$cq$, $cq$mastery$cq$, $cq$Recap: Forms$cq$, $cq$Forms in React, in a nutshell:
+
+- **Text inputs** and **selects**: `value={state}` plus `onChange` reading `e.target.value`.
+- **Checkboxes**: `checked={state}` plus `onChange` reading `e.target.checked`.
+- **Submitting**: `onSubmit` on the `<form>`, call `e.preventDefault()`, use the state, then reset it.
+
+Now combine all of them in one order form!$cq$, $cq$Build the smoothie bar order form. Inside the `<form>`, in this order:
+
+1. `<input type="text">` controlled by a `name` state (starts `""`).
+2. `<select>` controlled by a `fruit` state (starts `"Mango"`) with options `Mango`, `Berry` and `Banana` (value = text).
+3. `<input type="checkbox">` controlled by a `protein` state (starts `false`).
+4. A `<button>` with the text `Order`.
+
+On submit: call `e.preventDefault()`, then set a `receipt` state to `{fruit} smoothie for {name}`, adding ` with protein` at the end when the box is checked. For example `Berry smoothie for Kai with protein` or `Mango smoothie for Jo`. Then clear the name input. Show the receipt in a `<p className="receipt">` only when it isn't empty.$cq$, $cq$Build the text with a ternary: `` `${fruit} smoothie for ${name}${protein ? " with protein" : ""}` ``.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+  const [receipt, setReceipt] = useState("");
+  // Add fruit and protein state here
+
+  // Write handleSubmit here
+
+  return (
+    <div>
+      <h2>Smoothie Bar</h2>
+      <form>
+        <input
+          type="text"
+          placeholder="Your name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        {/* Add the select, the checkbox and the Order button */}
+      </form>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No receipt before ordering","value":"$(\".receipt\") === null && $(\"select\").value === \"Mango\" && $(\"input[type=checkbox]\").checked === false"},{"type":"expr","name":"Default order for Jo","value":"(await type(\"input[type=text]\", \"Jo\"), await submit(), text(\".receipt\") === \"Mango smoothie for Jo\")"},{"type":"expr","name":"Berry with protein for Kai","value":"(await type(\"input[type=text]\", \"Kai\"), await type(\"select\", \"Berry\"), await click(\"input[type=checkbox]\"), await submit(), text(\".receipt\") === \"Berry smoothie for Kai with protein\")"},{"type":"expr","name":"Submitting prevents reload and clears the name","value":"(await type(\"input[type=text]\", \"Ada\"), (await submit()).defaultPrevented && $(\"input[type=text]\").value === \"\")"},{"type":"expr","name":"Has an Order button","value":"text(\"button\") === \"Order\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$react-state-collections$cq$, $cq$Objects and Arrays in State$cq$, $cq$## Golden rule
+Never change state in place. Build a **new** object or array and pass it to the setter.
+```jsx
+hero.hp -= 10;        // ✗ mutates, React won't redraw
+setHero(hero);
+
+setHero({ ...hero, hp: hero.hp - 10 });   // ✓ new object
+```
+
+## Objects
+```jsx
+setHero({ ...hero, gold: hero.gold + 5 });   // copy, then override one field
+```
+
+## Arrays
+```jsx
+setSongs([...songs, "Starlight"]);           // add to end
+setSongs(["Starlight", ...songs]);           // add to start
+setPlants(plants.filter((p) => p.id !== id)); // remove
+setPlayers(players.map((p) =>               // update one
+  p.id === id ? { ...p, score: p.score + 10 } : p
+));
+```
+
+## Avoid vs use
+| Avoid (mutates) | Use instead |
+| --- | --- |
+| `push`, `unshift` | `[...arr, x]`, `[x, ...arr]` |
+| `splice` | `filter` |
+| `arr[i].x = y`, `obj.x += 1` | `map` + `{ ...item, x: y }` |
+
+## Find before you change
+```jsx
+const existing = items.find((item) => item.name === name);
+if (existing) {
+  // update it with map
+} else {
+  // add a new one with spread
+}
+```$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-state-objects$cq$, $cq$theory_practice$cq$, $cq$Objects in State$cq$, $cq$State can hold a whole object, like a hero with several stats:
+
+```jsx
+const [hero, setHero] = useState({ name: "Nova", hp: 100, gold: 20 });
+```
+
+Here's the golden rule: **never change state directly**. Writing `hero.hp -= 10` edits the old object, and when you pass that same object back to `setHero`, React sees nothing new and skips the redraw.
+
+Instead, make a **copy** with the spread syntax and override just the field that changes:
+
+```jsx
+setHero({ ...hero, hp: hero.hp - 10 });
+```
+
+`...hero` copies `name`, `hp` and `gold` into a brand-new object, then `hp:` replaces the old value. The other fields come along untouched.$cq$, $cq$The **Take hit** button in the starter mutates the hero, so the Preview never updates. Fix it, then finish **Find gold**:
+
+1. `takeHit` must lower `hp` by `10` by passing a **new** object to `setHero` (use `...hero`).
+2. `findGold` must raise `gold` by `5` the same way.
+
+The paragraphs should keep showing `HP: <hp>` and `Gold: <gold>`, and the name in the `<h2>` must not change.$cq$, $cq$`setHero({ ...hero, gold: hero.gold + 5 });`$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [hero, setHero] = useState({ name: "Nova", hp: 100, gold: 20 });
+
+  function takeHit() {
+    // This changes the old object, so React doesn't redraw. Fix it!
+    hero.hp -= 10;
+    setHero(hero);
+  }
+
+  function findGold() {
+    // ...
+  }
+
+  return (
+    <div>
+      <h2>{hero.name}</h2>
+      <p className="hp">HP: {hero.hp}</p>
+      <p className="gold">Gold: {hero.gold}</p>
+      <button className="hit" onClick={takeHit}>Take hit</button>
+      <button className="loot" onClick={findGold}>Find gold</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Take hit lowers HP by 10 each time","value":"(await click(\".hit\"), await click(\".hit\"), text(\".hp\") === \"HP: 80\")"},{"type":"expr","name":"Find gold adds 5 gold","value":"(await click(\".loot\"), text(\".gold\") === \"Gold: 25\")"},{"type":"expr","name":"Other fields stay the same","value":"(await click(\".hit\"), await click(\".loot\"), text(\"h2\") === \"Nova\" && text(\".hp\") === \"HP: 90\" && text(\".gold\") === \"Gold: 25\")"},{"type":"code","name":"Copies the hero with spread","value":"/\\.\\.\\.hero/"},{"type":"nocode","name":"Doesn't mutate the hero","value":"/hero\\.\\w+\\s*(-=|\\+=|=[^=])/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-state-array-add$cq$, $cq$theory_practice$cq$, $cq$Adding to an Array$cq$, $cq$Arrays in state follow the same rule as objects: **don't change the old one, make a new one**.
+
+`push` changes the original array in place. React compares the old and new values, sees the very same array, and decides nothing happened. So instead, spread the old items into a fresh array and put the new item where you want it:
+
+```jsx
+setSongs([...songs, "Midnight Arcade"]);   // add to the end
+setSongs(["Midnight Arcade", ...songs]);   // add to the start
+```
+
+A new array means React notices the change and redraws the list. Watch the playlist grow in the Preview!$cq$, $cq$The starter uses `push`, so the playlist never updates. Rewrite `addSong` so that:
+
+1. it adds the text from the input (`draft`) to the **end** of `songs` using `[...songs, draft]`,
+2. it then clears the input (sets `draft` to `""`),
+3. it does nothing if the input is empty or only spaces.
+
+Don't use `push`.$cq$, $cq$Start with `if (draft.trim() === "") return;`, then call `setSongs` with a new array and `setDraft("")`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [songs, setSongs] = useState(["Neon Nights", "Lo-fi Rain"]);
+  const [draft, setDraft] = useState("");
+
+  function addSong() {
+    // push changes the old array, so React doesn't redraw. Fix it!
+    songs.push(draft);
+    setSongs(songs);
+  }
+
+  return (
+    <div>
+      <h2>My Playlist</h2>
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} />
+      <button onClick={addSong}>Add song</button>
+      <ul>
+        {songs.map((song) => (
+          <li key={song}>{song}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adds the song to the end","value":"(await type(\"input\", \"Pixel Sunrise\"), await click(\"button\"), $$(\"li\").length === 3 && text(\"li:nth-child(3)\") === \"Pixel Sunrise\")"},{"type":"expr","name":"Adds several songs in order","value":"(await type(\"input\", \"Bass Drop\"), await click(\"button\"), await type(\"input\", \"Starlight\"), await click(\"button\"), $$(\"li\").length === 4 && text(\"li:nth-child(3)\") === \"Bass Drop\" && text(\"li:nth-child(4)\") === \"Starlight\")"},{"type":"expr","name":"Clears the input after adding","value":"(await type(\"input\", \"Echo\"), await click(\"button\"), $(\"input\").value === \"\")"},{"type":"expr","name":"Ignores an empty input","value":"(await click(\"button\"), $$(\"li\").length === 2)"},{"type":"nocode","name":"Doesn't use push","value":"/\\.push\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-state-array-remove$cq$, $cq$theory_practice$cq$, $cq$Removing from an Array$cq$, $cq$To take an item out of an array in state, reach for `filter`. It never touches the original: it builds a **new** array with only the items you decide to keep.
+
+```jsx
+function removePlant(id) {
+  setPlants(plants.filter((plant) => plant.id !== id));
+}
+```
+
+Read it as "keep every plant whose id is *not* this one". Avoid `splice`: like `push`, it changes the old array in place, and React won't see a change.
+
+Each button needs to know *which* plant it belongs to, so pass the id with an arrow function: `onClick={() => removePlant(plant.id)}`.$cq$, $cq$1. Finish `removePlant(id)` so it removes the plant with that `id` using `filter`.
+2. When the shelf has no plants left, show a `<p>` with the text `The shelf is empty.` instead of the `<ul>`.$cq$, $cq$`{plants.length === 0 ? <p>The shelf is empty.</p> : <ul>...</ul>}`$cq$, $cq$import { useState } from "react";
+
+const startingPlants = [
+  { id: 1, name: "Fern" },
+  { id: 2, name: "Cactus" },
+  { id: 3, name: "Monstera" },
+];
+
+function App() {
+  const [plants, setPlants] = useState(startingPlants);
+
+  function removePlant(id) {
+    // ...
+  }
+
+  return (
+    <div>
+      <h2>Plant Shelf</h2>
+      <ul>
+        {plants.map((plant) => (
+          <li key={plant.id}>
+            <span>{plant.name}</span>
+            <button onClick={() => removePlant(plant.id)}>Remove</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Removes the clicked plant","value":"(await click(\"li:nth-child(2) button\"), $$(\"li\").length === 2 && text(\"li:nth-child(1) span\") === \"Fern\" && text(\"li:nth-child(2) span\") === \"Monstera\")"},{"type":"expr","name":"Removing the first plant keeps the others","value":"(await click(\"li:nth-child(1) button\"), text(\"li:nth-child(1) span\") === \"Cactus\")"},{"type":"expr","name":"Empty shelf shows a message","value":"(await click(\"li button\"), await click(\"li button\"), await click(\"li button\"), $(\"ul\") === null && text(\"p\") === \"The shelf is empty.\")"},{"type":"code","name":"Uses filter","value":"/\\.filter\\(/"},{"type":"nocode","name":"Doesn't use splice","value":"/\\.splice\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-state-array-update$cq$, $cq$theory_practice$cq$, $cq$Updating an Item in an Array$cq$, $cq$What if one item in the array needs to change, like one player's arcade score? Combine the two tricks you know: `map` over the array to build a new one, and use the object spread for the item that changes.
+
+```jsx
+setPlayers(players.map((player) =>
+  player.id === id
+    ? { ...player, score: player.score + 10 }
+    : player
+));
+```
+
+For the matching player you return a **new** object with the bigger score. Every other player is returned as it is. The result is a brand-new array, so React redraws, and nothing old was mutated.$cq$, $cq$The starter finds the player and changes their score directly, so the Preview never updates. Rewrite `addPoints(id)` so it uses `players.map` and returns a new object `{ ...player, score: player.score + 10 }` for the matching player.
+
+Each row already shows the name in `.name`, the score in `.score` and a `+10` button.$cq$, $cq$Inside `map`, use a ternary: matching id → a copied object with the new score, otherwise → the same player.$cq$, $cq$import { useState } from "react";
+
+const startingPlayers = [
+  { id: 1, name: "Pixel", score: 120 },
+  { id: 2, name: "Blip", score: 90 },
+  { id: 3, name: "Zed", score: 45 },
+];
+
+function App() {
+  const [players, setPlayers] = useState(startingPlayers);
+
+  function addPoints(id) {
+    // This mutates a player object. Fix it with map and spread!
+    const player = players.find((p) => p.id === id);
+    player.score += 10;
+    setPlayers(players);
+  }
+
+  return (
+    <div>
+      <h2>Arcade Scores</h2>
+      <ul>
+        {players.map((player) => (
+          <li key={player.id}>
+            <span className="name">{player.name}</span>{" "}
+            <span className="score">{player.score}</span>{" "}
+            <button onClick={() => addPoints(player.id)}>+10</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clicking +10 raises that player's score","value":"(await click(\"li:nth-child(2) button\"), await click(\"li:nth-child(2) button\"), text(\"li:nth-child(2) .score\") === \"110\")"},{"type":"expr","name":"Other players' scores don't change","value":"(await click(\"li:nth-child(3) button\"), text(\"li:nth-child(1) .score\") === \"120\" && text(\"li:nth-child(2) .score\") === \"90\" && text(\"li:nth-child(3) .score\") === \"55\")"},{"type":"expr","name":"Names stay the same","value":"(await click(\"li:nth-child(1) button\"), text(\"li:nth-child(1) .name\") === \"Pixel\" && text(\"li:nth-child(1) .score\") === \"130\")"},{"type":"code","name":"Copies the player with spread","value":"/\\.\\.\\.\\w+/"},{"type":"nocode","name":"Doesn't mutate the score","value":"/\\.score\\s*(\\+=|-=|=[^=])/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-react-collections$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$You can now add, remove and update items in state without ever mutating them. Let's put all three together in a **camping trip packing list** that can grow, shrink and count. Pack wisely, explorer!$cq$, $cq$Build the packing list in `App`. `items` starts as `startingItems`. Each item renders as an `<li>` containing, in this order:
+
+- `<span className="name">` with the item name,
+- `<span className="qty">` with the text `x` followed by the quantity (e.g. `x3`),
+- `<button className="plus">` with the text `+` that raises the quantity by 1,
+- `<button className="minus">` with the text `-` that lowers the quantity by 1. If the quantity was `1`, the item is **removed** instead.
+
+Below the list there is a `<form>` with an `<input>` and a `<button>` with the text `Pack`. On submit (prevent the default):
+
+- ignore an empty or spaces-only input,
+- if an item with exactly that name already exists, raise its quantity by 1,
+- otherwise add `{ id: Date.now(), name: <input text>, qty: 1 }` to the end,
+- then clear the input.
+
+Never mutate state: no `push`, `splice` or `+=` on items.$cq$, $cq$Use `items.find((item) => item.name === name)` to check if it exists. Write a helper `changeQty(id, amount)` with `map`, and remove with `filter` when the quantity would hit 0.$cq$, $cq$import { useState } from "react";
+
+const startingItems = [
+  { id: 1, name: "Tent", qty: 1 },
+  { id: 2, name: "Lantern", qty: 3 },
+];
+
+function App() {
+  const [items, setItems] = useState(startingItems);
+  const [name, setName] = useState("");
+
+  // ...
+
+  return (
+    <div>
+      <h2>Packing List</h2>
+      <ul>
+        {/* one <li> per item */}
+      </ul>
+      <form>
+        <input value={name} onChange={(e) => setName(e.target.value)} />
+        <button>Pack</button>
+      </form>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows each item with its quantity","value":"$$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Lantern\" && text(\"li:nth-child(2) .qty\") === \"x3\""},{"type":"expr","name":"+ and - change the quantity","value":"(await click(\"li:nth-child(2) .plus\"), await click(\"li:nth-child(2) .plus\"), await click(\"li:nth-child(2) .minus\"), text(\"li:nth-child(2) .qty\") === \"x4\" && text(\"li:nth-child(1) .qty\") === \"x1\")"},{"type":"expr","name":"- on a single item removes it","value":"(await click(\"li:nth-child(1) .minus\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Lantern\")"},{"type":"expr","name":"Packing a new item adds it with x1 and clears the input","value":"(await type(\"input\", \"Compass\"), await submit(), $$(\"li\").length === 3 && text(\"li:nth-child(3) .name\") === \"Compass\" && text(\"li:nth-child(3) .qty\") === \"x1\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Packing an existing item raises its quantity","value":"(await type(\"input\", \"Tent\"), await submit(), await type(\"input\", \" \"), await submit(), $$(\"li\").length === 2 && text(\"li:nth-child(1) .qty\") === \"x2\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$react-project-quests$cq$, $cq$Project: Quest Log$cq$, $cq$## List in state
+```jsx
+const [quests, setQuests] = useState(startingQuests);
+
+<ul>
+  {quests.map((quest) => (
+    <li key={quest.id}>{quest.title}</li>
+  ))}
+</ul>
+```
+
+## Add from a form
+```jsx
+function handleSubmit(e) {
+  e.preventDefault();
+  if (title.trim() === "") return;      // ignore empty input
+  setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+  setTitle("");                         // clear the input
+}
+```
+
+## Toggle one item
+```jsx
+setQuests(quests.map((q) =>
+  q.id === id ? { ...q, done: !q.done } : q
+));
+```
+
+## Remove one item
+```jsx
+setQuests(quests.filter((q) => q.id !== id));
+```
+
+## Counts and filters
+```jsx
+const [filter, setFilter] = useState("all");
+const doneCount = quests.filter((q) => q.done).length;
+const visibleQuests = quests.filter((q) => {
+  if (filter === "active") return !q.done;
+  if (filter === "done") return q.done;
+  return true;
+});
+```
+
+| Goal | Tool |
+| --- | --- |
+| Add | `[...list, item]` |
+| Change one | `map` + `{ ...item, field }` |
+| Remove | `filter` |
+| Count / show some | `filter(...).length`, a derived array |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-quests-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Show the Quests$cq$, $cq$Time to build a real little app: a **Quest Log** where an adventurer tracks what to do next. Over five steps you'll add quests, check them off, remove them and filter them.
+
+Because the list will change while the app runs, it lives in **state** from the very start. Each quest is an object with an `id`, a `title` and a `done` flag:
+
+```jsx
+const [quests, setQuests] = useState(startingQuests);
+```
+
+Then you render it the way you learned in the lists chapter: `map` each quest to an `<li>` and give it `key={quest.id}`. We won't call `setQuests` yet, but it's ready for the next steps.$cq$, $cq$In `App`:
+
+1. Store `startingQuests` in state with `useState`, in a variable called `quests`.
+2. Inside the `<ul>`, use `quests.map` to render one `<li>` per quest, showing the quest's `title`.
+3. Give every `<li>` a `key` set to the quest's `id`.
+
+Keep the `<h1>` that says `Quest Log`.$cq$, $cq$`{quests.map((quest) => <li key={quest.id}>{quest.title}</li>)}` goes between `<ul>` and `</ul>`.$cq$, $cq$import { useState } from "react";
+
+const startingQuests = [
+  { id: 1, title: "Slay the cave troll", done: false },
+  { id: 2, title: "Find the silver key", done: true },
+  { id: 3, title: "Brew a healing potion", done: false },
+];
+
+function App() {
+  // Step 1: put startingQuests in state
+
+  return (
+    <div>
+      <h1>Quest Log</h1>
+      <ul>
+        {/* render one <li> per quest */}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Heading says Quest Log","value":"text(\"h1\") === \"Quest Log\""},{"type":"expr","name":"Shows all three quests","value":"$$(\"li\").length === 3 && text(\"li:nth-child(1)\") === \"Slay the cave troll\" && text(\"li:nth-child(3)\") === \"Brew a healing potion\""},{"type":"code","name":"Quests are kept in state","value":"/useState\\(\\s*startingQuests\\s*\\)/"},{"type":"code","name":"Uses map and keys","value":"/\\.map\\(/"},{"type":"code","name":"Each li has a key","value":"/key=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-quests-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add New Quests$cq$, $cq$A quest log that can't grow isn't much use. Let's add a form so the adventurer can write new quests.
+
+You already know controlled inputs and `onSubmit`. The new trick is updating an **array** in state. Don't `push` into the old array: build a **new** array that has all the old quests plus the new one, and hand it to the setter:
+
+```jsx
+setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+```
+
+The `...quests` spread copies every existing quest into the new array. `Date.now()` gives a fresh number to use as the `id`. It works just like the playlist you built in the last chapter.$cq$, $cq$Finish the form in `App`:
+
+1. Keep the input's text in a state variable called `title` (a controlled input).
+2. When the form is submitted, call `e.preventDefault()`, then add a new quest `{ id: Date.now(), title: title, done: false }` to the **end** of `quests` using the spread syntax.
+3. After adding, clear the input (set `title` back to `""`).
+4. If the input is empty (or only spaces), don't add anything.$cq$, $cq$Check `if (title.trim() === "") return;` first, then `setQuests([...quests, newQuest])` and `setTitle("")`.$cq$, $cq$import { useState } from "react";
+
+const startingQuests = [
+  { id: 1, title: "Slay the cave troll", done: false },
+  { id: 2, title: "Find the silver key", done: true },
+  { id: 3, title: "Brew a healing potion", done: false },
+];
+
+function App() {
+  const [quests, setQuests] = useState(startingQuests);
+  // Step 2: add a title state and a handleSubmit function
+
+  return (
+    <div>
+      <h1>Quest Log</h1>
+      <form>
+        <input placeholder="New quest" />
+        <button>Add</button>
+      </form>
+      <ul>
+        {quests.map((quest) => (
+          <li key={quest.id}>{quest.title}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting adds the quest at the end","value":"(await type(\"input\", \"Map the swamp\"), await submit(), $$(\"li\").length === 4 && text(\"li:nth-child(4)\") === \"Map the swamp\")"},{"type":"expr","name":"Two quests can be added","value":"(await type(\"input\", \"Tame a dragon\"), await submit(), await type(\"input\", \"Sell the loot\"), await submit(), $$(\"li\").length === 5 && text(\"li:nth-child(5)\") === \"Sell the loot\")"},{"type":"expr","name":"The input is cleared and the page doesn't reload","value":"(await type(\"input\", \"Climb the tower\"), (await submit()).defaultPrevented && $(\"input\").value === \"\")"},{"type":"expr","name":"Empty quests are ignored","value":"(await type(\"input\", \"   \"), await submit(), $$(\"li\").length === 3)"},{"type":"code","name":"Uses the spread syntax","value":"/\\.\\.\\.quests/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-quests-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Complete Quests$cq$, $cq$Heroes love checking things off. Each quest gets a button that flips its `done` flag.
+
+To change **one** quest, `map` over the array and return a **new** object for the matching quest, keeping every other quest as it is:
+
+```jsx
+setQuests(quests.map((q) =>
+  q.id === id ? { ...q, done: !q.done } : q
+));
+```
+
+`{ ...q, done: !q.done }` copies all of the quest's fields, then overrides `done`. The old objects are never changed, so React notices the new array and redraws. In the Preview, finished quests will get the `done` class.$cq$, $cq$1. Write a function `toggleQuest(id)` in `App` that flips the `done` value of the quest with that `id`, using `map` and the object spread as shown.
+2. Change each `<li>` so it contains:
+   - a `<span>` with the quest's title,
+   - a `<button>` with `className="toggle"` whose text is `Undo` when the quest is done and `Done` when it isn't. Clicking it calls `toggleQuest(quest.id)`.
+3. Give the `<li>` `className="done"` when the quest is done, and `className=""` otherwise.$cq$, $cq$On the button: `onClick={() => toggleQuest(quest.id)}`. On the li: `className={quest.done ? "done" : ""}`.$cq$, $cq$import { useState } from "react";
+
+const startingQuests = [
+  { id: 1, title: "Slay the cave troll", done: false },
+  { id: 2, title: "Find the silver key", done: true },
+  { id: 3, title: "Brew a healing potion", done: false },
+];
+
+function App() {
+  const [quests, setQuests] = useState(startingQuests);
+  const [title, setTitle] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (title.trim() === "") return;
+    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setTitle("");
+  }
+
+  // Step 3: write toggleQuest(id)
+
+  return (
+    <div>
+      <h1>Quest Log</h1>
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="New quest"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button>Add</button>
+      </form>
+      <ul>
+        {quests.map((quest) => (
+          <li key={quest.id}>{quest.title}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Each quest shows its title in a span","value":"text(\"li:nth-child(1) span\") === \"Slay the cave troll\" && $$(\"li span\").length === 3"},{"type":"expr","name":"Buttons show Done or Undo","value":"text(\"li:nth-child(1) .toggle\") === \"Done\" && text(\"li:nth-child(2) .toggle\") === \"Undo\""},{"type":"expr","name":"Clicking Done completes the quest","value":"(await click(\"li:nth-child(1) .toggle\"), $(\"li:nth-child(1)\").className === \"done\" && text(\"li:nth-child(1) .toggle\") === \"Undo\")"},{"type":"expr","name":"Clicking Undo reopens a quest, others stay the same","value":"(await click(\"li:nth-child(2) .toggle\"), $(\"li:nth-child(2)\").className === \"\" && $(\"li:nth-child(1)\").className === \"\" && text(\"li:nth-child(2) .toggle\") === \"Done\")"},{"type":"expr","name":"Toggling twice goes back","value":"(await click(\"li:nth-child(3) .toggle\"), await click(\"li:nth-child(3) .toggle\"), $(\"li:nth-child(3)\").className === \"\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-quests-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Remove Quests$cq$, $cq$Some quests turn out to be a bad idea (that troll was *huge*). Let's let the adventurer drop them.
+
+Removing an item from an array in state is a job for `filter`. It returns a **new** array with only the items that pass the test, so keep every quest whose `id` is **not** the one being removed:
+
+```jsx
+setQuests(quests.filter((q) => q.id !== id));
+```
+
+The original array isn't touched, which is exactly what React wants. And once the list is empty, it's friendly to tell the player instead of showing a blank space.$cq$, $cq$1. Write a function `removeQuest(id)` in `App` that removes the quest with that `id` using `filter`.
+2. Add a second button to each `<li>`, after the toggle button, with `className="remove"` and the text `Remove`. Clicking it calls `removeQuest(quest.id)`.
+3. When there are no quests left, show a `<p>` with the text `No quests yet. Time to rest!` instead of the `<ul>`.$cq$, $cq$For the empty message, use a ternary: `{quests.length === 0 ? <p>...</p> : <ul>...</ul>}`.$cq$, $cq$import { useState } from "react";
+
+const startingQuests = [
+  { id: 1, title: "Slay the cave troll", done: false },
+  { id: 2, title: "Find the silver key", done: true },
+  { id: 3, title: "Brew a healing potion", done: false },
+];
+
+function App() {
+  const [quests, setQuests] = useState(startingQuests);
+  const [title, setTitle] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (title.trim() === "") return;
+    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setTitle("");
+  }
+
+  function toggleQuest(id) {
+    setQuests(quests.map((q) => (q.id === id ? { ...q, done: !q.done } : q)));
+  }
+
+  // Step 4: write removeQuest(id) and show a message when the list is empty
+
+  return (
+    <div>
+      <h1>Quest Log</h1>
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="New quest"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button>Add</button>
+      </form>
+      <ul>
+        {quests.map((quest) => (
+          <li key={quest.id} className={quest.done ? "done" : ""}>
+            <span>{quest.title}</span>
+            <button className="toggle" onClick={() => toggleQuest(quest.id)}>
+              {quest.done ? "Undo" : "Done"}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Every quest has a Remove button","value":"$$(\"li .remove\").length === 3 && text(\"li .remove\") === \"Remove\""},{"type":"expr","name":"Remove deletes the right quest","value":"(await click(\"li:nth-child(2) .remove\"), $$(\"li\").length === 2 && text(\"li:nth-child(1) span\") === \"Slay the cave troll\" && text(\"li:nth-child(2) span\") === \"Brew a healing potion\")"},{"type":"expr","name":"Removing everything shows the rest message","value":"(await click(\"li .remove\"), await click(\"li .remove\"), await click(\"li .remove\"), $(\"ul\") === null && text(\"p\") === \"No quests yet. Time to rest!\")"},{"type":"expr","name":"No message while quests remain","value":"$(\"p\") === null"},{"type":"code","name":"Uses filter","value":"/\\.filter\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-quests-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Progress and Filters$cq$, $cq$Final touch: a progress line and buttons to show **All**, **Active** or **Done** quests.
+
+The progress numbers don't need their own state. You can work them out from `quests` every render:
+
+```jsx
+const doneCount = quests.filter((q) => q.done).length;
+```
+
+The filter choice *is* new information, so it gets a small state: `"all"`, `"active"` or `"done"`. Then build a `visibleQuests` array from `quests` and the filter, and `map` over that instead. The real list stays complete; you just choose what to show. Try the buttons in the Preview!$cq$, $cq$1. Under the form, add a `<p className="summary">` with the text `X of Y done`, where X is the number of done quests and Y the total number of quests (for the starting data: `1 of 3 done`).
+2. Add a `filter` state that starts as `"all"`, and three buttons (outside the form) with these ids and texts:
+   - `id="show-all"`, text `All`
+   - `id="show-active"`, text `Active` (only quests that are not done)
+   - `id="show-done"`, text `Done` (only done quests)
+3. Render the `<li>` items from a `visibleQuests` array that respects the filter. The summary always counts **all** quests.$cq$, $cq$`const visibleQuests = quests.filter((q) => filter === "all" || (filter === "done" ? q.done : !q.done));`$cq$, $cq$import { useState } from "react";
+
+const startingQuests = [
+  { id: 1, title: "Slay the cave troll", done: false },
+  { id: 2, title: "Find the silver key", done: true },
+  { id: 3, title: "Brew a healing potion", done: false },
+];
+
+function App() {
+  const [quests, setQuests] = useState(startingQuests);
+  const [title, setTitle] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (title.trim() === "") return;
+    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setTitle("");
+  }
+
+  function toggleQuest(id) {
+    setQuests(quests.map((q) => (q.id === id ? { ...q, done: !q.done } : q)));
+  }
+
+  function removeQuest(id) {
+    setQuests(quests.filter((q) => q.id !== id));
+  }
+
+  // Step 5: add a filter state, a done count and visibleQuests
+
+  return (
+    <div>
+      <h1>Quest Log</h1>
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="New quest"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button>Add</button>
+      </form>
+      {quests.length === 0 ? (
+        <p>No quests yet. Time to rest!</p>
+      ) : (
+        <ul>
+          {quests.map((quest) => (
+            <li key={quest.id} className={quest.done ? "done" : ""}>
+              <span>{quest.title}</span>
+              <button className="toggle" onClick={() => toggleQuest(quest.id)}>
+                {quest.done ? "Undo" : "Done"}
+              </button>
+              <button className="remove" onClick={() => removeQuest(quest.id)}>
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Summary starts at 1 of 3 done","value":"text(\".summary\") === \"1 of 3 done\""},{"type":"expr","name":"Summary updates when quests change","value":"(await click(\"li:nth-child(1) .toggle\"), await click(\"li:nth-child(3) .remove\"), text(\".summary\") === \"2 of 2 done\")"},{"type":"expr","name":"Active shows only unfinished quests","value":"(await click(\"#show-active\"), $$(\"li\").length === 2 && text(\"li:nth-child(2) span\") === \"Brew a healing potion\")"},{"type":"expr","name":"Done shows only finished quests, All shows everything again","value":"(await click(\"#show-done\"), $$(\"li\").length === 1 && text(\"li span\") === \"Find the silver key\") && (await click(\"#show-all\"), $$(\"li\").length === 3)"},{"type":"expr","name":"Filter buttons have the right labels","value":"text(\"#show-all\") === \"All\" && text(\"#show-active\") === \"Active\" && text(\"#show-done\") === \"Done\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$react-sharing-state$cq$, $cq$Sharing State$cq$, $cq$## Lifting state up
+Put shared state in the closest common parent, pass it down as props.
+```jsx
+function App() {
+  const [temp, setTemp] = useState(20);
+  return (
+    <>
+      <TempDisplay temp={temp} />
+      <TempControls temp={temp} setTemp={setTemp} />
+    </>
+  );
+}
+```
+
+## Callback props
+Children report events by calling a function prop (named `on...`).
+```jsx
+function PetOption({ name, onSelect }) {
+  return <button onClick={() => onSelect(name)}>{name}</button>;
+}
+
+<PetOption name="Mochi" onSelect={setChosen} />
+```
+
+## Derived values
+Calculate from existing state during render; don't store duplicates.
+```jsx
+const [message, setMessage] = useState("");
+const charsLeft = 40 - message.length;
+const tooLong = charsLeft < 0;
+const starredCount = drinks.filter((d) => d.starred).length;
+```
+
+| Data | Where it lives |
+| --- | --- |
+| Used by one component | that component's state |
+| Used by siblings | parent's state, passed as props |
+| Computable from other state | a plain variable in render |
+| Child needs to change it | parent passes a callback prop |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-lifting-state$cq$, $cq$theory_practice$cq$, $cq$Lifting State Up$cq$, $cq$Each component's state is private. If `TempControls` keeps the temperature in its own `useState`, its sibling `TempDisplay` can't see it, and the two drift apart.
+
+The fix is called **lifting state up**: move the state into the closest **parent** that contains both children, then pass it down as props.
+
+```jsx
+function App() {
+  const [temp, setTemp] = useState(20);
+  return (
+    <>
+      <TempDisplay temp={temp} />
+      <TempControls temp={temp} setTemp={setTemp} />
+    </>
+  );
+}
+```
+
+Now there is one source of truth. The display only *reads* `temp`; the controls receive `setTemp` so their buttons can change the parent's state. Press the buttons in the Preview and both parts stay in sync.$cq$, $cq$Right now `TempControls` has its own state, so the display never changes. Lift the state up:
+
+1. In `App`, create the state `temp` (starting at `20`) with `setTemp`.
+2. Pass `temp` to `TempDisplay`, and both `temp` and `setTemp` to `TempControls`.
+3. Change `TempControls` to use the `temp` and `setTemp` props instead of its own state. Keep its two buttons in this order: `Warmer` (+1) then `Cooler` (−1).
+
+`TempDisplay` shows `<p className="display">Temperature: 20</p>` (with the current number).$cq$, $cq$`function TempControls({ temp, setTemp })`, and delete the `useState` line inside it.$cq$, $cq$import { useState } from "react";
+
+function TempDisplay({ temp }) {
+  return <p className="display">Temperature: {temp}</p>;
+}
+
+function TempControls() {
+  // This state is private, so TempDisplay never sees it. Lift it up!
+  const [temp, setTemp] = useState(20);
+  return (
+    <div>
+      <button onClick={() => setTemp(temp + 1)}>Warmer</button>
+      <button onClick={() => setTemp(temp - 1)}>Cooler</button>
+    </div>
+  );
+}
+
+function App() {
+  // ...
+  return (
+    <div>
+      <h2>Cozy Cabin Thermostat</h2>
+      <TempDisplay temp={20} />
+      <TempControls />
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 20","value":"text(\".display\") === \"Temperature: 20\""},{"type":"expr","name":"Warmer updates the display","value":"(await click(\"button\"), await click(\"button\"), text(\".display\") === \"Temperature: 22\")"},{"type":"expr","name":"Cooler updates the display","value":"(await click(\"button:nth-child(2)\"), text(\".display\") === \"Temperature: 19\")"},{"type":"expr","name":"TempControls uses the setTemp prop","value":"(async () => { let got; await render(TempControls, { temp: 5, setTemp: (v) => { got = v; } }); await click(\"button\"); return typeof got === \"function\" ? got(5) === 6 : got === 6; })()"},{"type":"code","name":"Passes setTemp down as a prop","value":"/setTemp=\\{setTemp\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-sharing-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-callback-props$cq$, $cq$theory_practice$cq$, $cq$Callback Props$cq$, $cq$Props flow **down**, from parent to child. So how does a child tell its parent that something happened? The parent passes it a **function** as a prop, and the child calls it. These are called **callback props**, and by convention their names start with `on`:
+
+```jsx
+function SnackButton({ snack, onPick }) {
+  return <button onClick={() => onPick(snack)}>{snack}</button>;
+}
+
+// in the parent:
+<SnackButton snack="Pretzel" onPick={setFavorite} />
+```
+
+The child doesn't know or care what `onPick` does: it just reports "I was picked, here's my value". The parent decides what happens, like updating its own state. That keeps the child simple and reusable.$cq$, $cq$1. Finish the `PetOption` component. It receives `name` and `onSelect` props and renders a `<button>` showing the `name`. Clicking it calls `onSelect(name)`.
+2. In `App`, render three `PetOption`s with the names `Mochi`, `Biscuit` and `Pepper` (in that order), each with `onSelect={setChosen}`.
+
+The `<p>` should show `Chosen: none` at first, and `Chosen: Biscuit` after clicking Biscuit.$cq$, $cq$Inside `PetOption`: `<button onClick={() => onSelect(name)}>{name}</button>`.$cq$, $cq$import { useState } from "react";
+
+function PetOption({ name, onSelect }) {
+  // ...
+  return null;
+}
+
+function App() {
+  const [chosen, setChosen] = useState("none");
+  return (
+    <div>
+      <h2>Adopt a Pet</h2>
+      {/* render three PetOption components here */}
+      <p>Chosen: {chosen}</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows three pet buttons","value":"$$(\"button\").length === 3 && text(\"button:nth-of-type(3)\") === \"Pepper\""},{"type":"expr","name":"Starts with no pet chosen","value":"text(\"p\") === \"Chosen: none\""},{"type":"expr","name":"Clicking a pet updates the parent","value":"(await click(\"button:nth-of-type(2)\"), text(\"p\") === \"Chosen: Biscuit\") && (await click(\"button:nth-of-type(1)\"), text(\"p\") === \"Chosen: Mochi\")"},{"type":"expr","name":"PetOption calls onSelect with its name","value":"(async () => { let got; await render(PetOption, { name: \"Ziggy\", onSelect: (v) => { got = v; } }); await click(\"button\"); return text(\"button\") === \"Ziggy\" && got === \"Ziggy\"; })()"},{"type":"code","name":"Passes the callback as onSelect","value":"/onSelect=\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-sharing-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-derived-state$cq$, $cq$theory_practice$cq$, $cq$Derived State$cq$, $cq$Not every value needs its own `useState`. If you can **calculate** something from state you already have, just calculate it during render:
+
+```jsx
+const [message, setMessage] = useState("");
+const charsLeft = 40 - message.length;   // derived, not stored
+```
+
+Every time `message` changes, the component runs again and `charsLeft` is worked out fresh. It can never be out of date.
+
+Storing it in a second state is a classic bug: you have to remember to update both every time, and when you forget, the screen shows two values that disagree. Rule of thumb: **keep the smallest state you need, and derive the rest.**$cq$, $cq$You're writing a postcard from space, limited to 40 characters. The starter stores `charsLeft` in its own state and forgets to update it. Fix it:
+
+1. Remove the `charsLeft` state and compute `charsLeft` as `40 - message.length`.
+2. Also derive `tooLong` (true when `charsLeft` is below 0).
+3. The `<p className="left">` shows `X characters left` normally, or `Too long by N characters` when the message is too long (e.g. 45 characters → `Too long by 5 characters`).
+4. The **Send** button is `disabled` when the message is empty or too long.$cq$, $cq$`<button disabled={message === "" || tooLong}>Send</button>`, and use a ternary for the paragraph. `-charsLeft` turns a negative number positive.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [message, setMessage] = useState("");
+  const [charsLeft, setCharsLeft] = useState(40);
+
+  return (
+    <div>
+      <h2>Postcard from Space</h2>
+      <input value={message} onChange={(e) => setMessage(e.target.value)} />
+      <p className="left">{charsLeft} characters left</p>
+      <button>Send</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Counts down as you type","value":"(await type(\"input\", \"Hi from Mars\"), text(\".left\") === \"28 characters left\") && (await type(\"input\", \"Hi\"), text(\".left\") === \"38 characters left\")"},{"type":"expr","name":"Shows how much too long the message is","value":"(await type(\"input\", \"x\".repeat(45)), text(\".left\") === \"Too long by 5 characters\")"},{"type":"expr","name":"Send is disabled when empty or too long","value":"$(\"button\").disabled === true && (await type(\"input\", \"x\".repeat(41)), $(\"button\").disabled === true)"},{"type":"expr","name":"Send is enabled for a normal message","value":"(await type(\"input\", \"Greetings, Earth!\"), $(\"button\").disabled === false)"},{"type":"nocode","name":"No extra state for charsLeft","value":"/setCharsLeft/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-sharing-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-react-sharing$cq$, $cq$mastery$cq$, $cq$Recap: Sharing State$cq$, $cq$When several components need the same data, **lift the state** to their closest common parent and pass it down as props. Children report events back through **callback props** like `onToggle`, and the parent updates its state. Anything you can calculate from that state, such as a count, should be **derived** during render instead of stored twice. One source of truth, many happy components!$cq$, $cq$Build a café favorites menu:
+
+1. Finish `DrinkRow({ drink, onToggleStar })`. It renders an `<li>` with a `<span>` showing `drink.name` and a `<button>` whose text is `Unstar` when `drink.starred` is true and `Star` otherwise. Clicking the button calls `onToggleStar(drink.id)`. `DrinkRow` must not use state.
+2. In `App`, write `toggleStar(id)` that flips `starred` for that drink (use `map` and spread), and render one `DrinkRow` per drink inside the `<ul>`, passing `onToggleStar={toggleStar}` and a `key`.
+3. Derive the number of starred drinks and show it in `<p className="count">Favorites: N</p>`.$cq$, $cq$`const starredCount = drinks.filter((d) => d.starred).length;`$cq$, $cq$import { useState } from "react";
+
+const menu = [
+  { id: 1, name: "Matcha Latte", starred: false },
+  { id: 2, name: "Iced Mocha", starred: true },
+  { id: 3, name: "Chai Tea", starred: false },
+];
+
+function DrinkRow({ drink, onToggleStar }) {
+  return (
+    <li>
+      <span>{drink.name}</span>
+      {/* add the Star / Unstar button */}
+    </li>
+  );
+}
+
+function App() {
+  const [drinks, setDrinks] = useState(menu);
+
+  // ...
+
+  return (
+    <div>
+      <h2>Café Favorites</h2>
+      <ul>
+        {/* one DrinkRow per drink */}
+      </ul>
+      <p className="count">Favorites: ?</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Lists every drink with the right button","value":"$$(\"li\").length === 3 && text(\"li:nth-child(1) button\") === \"Star\" && text(\"li:nth-child(2) button\") === \"Unstar\""},{"type":"expr","name":"Count starts at 1","value":"text(\".count\") === \"Favorites: 1\""},{"type":"expr","name":"Starring and unstarring update the count","value":"(await click(\"li:nth-child(1) button\"), await click(\"li:nth-child(3) button\"), text(\".count\") === \"Favorites: 3\" && text(\"li:nth-child(3) button\") === \"Unstar\") && (await click(\"li:nth-child(2) button\"), text(\".count\") === \"Favorites: 2\")"},{"type":"expr","name":"DrinkRow reports its id through onToggleStar","value":"(async () => { let got; await render(DrinkRow, { drink: { id: 9, name: \"Cold Brew\", starred: true }, onToggleStar: (v) => { got = v; } }); await click(\"button\"); return text(\"span\") === \"Cold Brew\" && text(\"button\") === \"Unstar\" && got === 9; })()"},{"type":"expr","name":"DrinkRow has no state of its own","value":"!String(DrinkRow).includes(\"useState\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-sharing-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$react-effects$cq$, $cq$Effects and Refs$cq$, $cq$## useEffect basics
+```jsx
+import { useState, useEffect } from "react";
+
+useEffect(() => {
+  document.title = `Coins: ${coins}`;   // runs after render
+});
+```
+
+## Dependency array
+```jsx
+useEffect(() => { /* ... */ });          // after every render
+useEffect(() => { /* ... */ }, []);      // once, after the first render
+useEffect(() => { /* ... */ }, [song]);  // first render + when song changes
+```
+
+| Second argument | Runs |
+| --- | --- |
+| none | after every render |
+| `[]` | once |
+| `[a, b]` | when `a` or `b` changed |
+
+## Cleanup
+```jsx
+useEffect(() => {
+  const id = setInterval(() => {
+    setSeconds((s) => s + 1);            // updater form: always the latest value
+  }, 1000);
+  return () => clearInterval(id);        // runs on unmount / before re-running
+}, []);
+```
+
+## Effect that only sometimes starts work
+```jsx
+useEffect(() => {
+  if (!running) return;                  // nothing to start, nothing to clean up
+  const id = setInterval(tick, 1000);
+  return () => clearInterval(id);
+}, [running]);
+```
+
+## Refs
+```jsx
+import { useRef } from "react";
+
+const inputRef = useRef(null);           // { current: null }
+<input ref={inputRef} />
+<button onClick={() => inputRef.current.focus()}>Edit</button>
+```
+
+| | State | Ref |
+| --- | --- | --- |
+| Changing it re-renders? | yes | no |
+| Use for | what's on screen | DOM elements, behind-the-scenes values |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-effects-intro$cq$, $cq$theory_practice$cq$, $cq$Your First Effect$cq$, $cq$A component's main job is to return JSX. But sometimes you need to touch something **outside** React: the browser tab's title, a timer, the console. That kind of work is called a **side effect**, and React gives you a hook for it: `useEffect`.
+
+```jsx
+import { useState, useEffect } from "react";
+
+function App() {
+  const [gems, setGems] = useState(0);
+
+  useEffect(() => {
+    document.title = `Gems: ${gems}`;
+  });
+
+  return <button onClick={() => setGems(gems + 1)}>Mine</button>;
+}
+```
+
+You pass `useEffect` a function. React calls it **after** the component has rendered and the page is updated. Without any extra argument, the effect runs after *every* render, so each click re-renders the button and then refreshes the title.
+
+Keep the JSX part pure (just describe the screen) and put outside-world chores inside effects.$cq$, $cq$The `App` below already counts coins. Add a `useEffect` (import it from `react` next to `useState`) that sets `document.title` to `Coins: ` followed by the number of coins, for example `Coins: 0` at the start and `Coins: 2` after two clicks.
+
+Keep the `<button>` (`Collect coin`) and the `<p>` (`Coins: 0`, `Coins: 1`, ...) working as they are.$cq$, $cq$Inside the effect, assign a template string to `document.title`, like ``document.title = `Coins: ${coins}`;``.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [coins, setCoins] = useState(0);
+
+  // Add a useEffect here that updates document.title
+
+  return (
+    <div>
+      <h2>Coin Collector</h2>
+      <p>Coins: {coins}</p>
+      <button onClick={() => setCoins(coins + 1)}>Collect coin</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses useEffect","value":"/useEffect\\(/"},{"type":"expr","name":"Title is set after the first render","value":"document.title === \"Coins: 0\""},{"type":"expr","name":"Title follows the clicks","value":"(document.title = \"\", await click(\"button\"), await click(\"button\"), document.title === \"Coins: 2\")"},{"type":"expr","name":"The paragraph still counts","value":"(await click(\"button\"), text(\"p\") === \"Coins: 1\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-effects-deps$cq$, $cq$theory_practice$cq$, $cq$Effect Dependencies$cq$, $cq$Running an effect after *every* render is often wasteful. The second argument to `useEffect`, the **dependency array**, tells React when the effect really needs to run:
+
+```jsx
+useEffect(() => {
+  console.log("Shop opened");
+}, []); // [] = only once, after the first render
+
+useEffect(() => {
+  console.log(`Flavor changed to ${flavor}`);
+}, [flavor]); // first render + whenever flavor changes
+```
+
+| Second argument | When the effect runs |
+| --- | --- |
+| *(none)* | after every render |
+| `[]` | once, after the first render |
+| `[a, b]` | first render, then whenever `a` or `b` changed |
+
+React compares each value in the array with the one from the previous render. If nothing changed, the effect is skipped. Other state changes (like a volume counter) re-render the component but won't re-run an effect that doesn't list them.
+
+Open the **Console** tab after clicking around to see when each effect fires.$cq$, $cq$This music player logs too much: both effects run after every render. Fix them with dependency arrays:
+
+1. The effect that logs `Player ready` must run **only once**, after the first render.
+2. The effect that logs `Now playing: <song>` must run after the first render and then **only when `song` changes** (not when the volume changes).
+
+Keep the buttons (`#lofi`, `#synth`, `#vol`) and the paragraphs as they are.$cq$, $cq$Add `[]` as the second argument of the first effect, and `[song]` to the second one.$cq$, $cq$import { useState, useEffect } from "react";
+
+function App() {
+  const [song, setSong] = useState("Lo-fi Beats");
+  const [volume, setVolume] = useState(5);
+
+  // Add dependency arrays to both effects
+  useEffect(() => {
+    console.log("Player ready");
+  });
+
+  useEffect(() => {
+    console.log(`Now playing: ${song}`);
+  });
+
+  return (
+    <div>
+      <p id="now">Now playing: {song}</p>
+      <p id="volume">Volume: {volume}</p>
+      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>Lo-fi Beats</button>
+      <button id="synth" onClick={() => setSong("Synthwave")}>Synthwave</button>
+      <button id="vol" onClick={() => setVolume(volume + 1)}>Volume up</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Both effects run after the first render","value":"logs().join(\"|\") === \"Player ready|Now playing: Lo-fi Beats\""},{"type":"expr","name":"Changing the volume runs no effect","value":"(await click(\"#vol\"), await click(\"#vol\"), text(\"#volume\") === \"Volume: 7\" && logs().length === 2)"},{"type":"expr","name":"Changing the song re-runs only the song effect","value":"(await click(\"#synth\"), logs().join(\"|\") === \"Player ready|Now playing: Lo-fi Beats|Now playing: Synthwave\")"},{"type":"code","name":"Uses an empty dependency array","value":"/\\},\\s*\\[\\s*\\]\\s*\\)/"},{"type":"code","name":"Lists song as a dependency","value":"/\\[\\s*song\\s*\\]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-effects-cleanup$cq$, $cq$theory_practice$cq$, $cq$Cleaning Up Effects$cq$, $cq$Some effects start something that keeps going, like a timer. If the component disappears, that timer would keep ticking in the background. To stop it, **return a cleanup function** from the effect:
+
+```jsx
+useEffect(() => {
+  const id = setInterval(() => {
+    setFuel((f) => f - 1);
+  }, 1000);
+
+  return () => clearInterval(id); // cleanup
+}, []);
+```
+
+React runs the cleanup when the component is removed from the screen (and before re-running the effect, if its dependencies change). Think of it as "undo whatever the effect started".
+
+Two details matter here:
+
+- The dependency array is `[]`, so only one interval is created.
+- The updater form `setFuel((f) => f - 1)` always uses the latest value, even though the interval's function was created during the first render.
+
+In the Preview, watch the number tick, then hide the timer: its interval stops with it.$cq$, $cq$Finish the `Timer` component so the pizza actually bakes:
+
+1. Add a `useEffect` with an empty dependency array that starts a `setInterval` running every `1000` ms and adds 1 to `seconds` (use the updater form).
+2. Return a cleanup function that calls `clearInterval`.
+
+The paragraph `#time` must read `Baking: 0s`, then `Baking: 1s` after one second, and so on. The `App` and its `#toggle` button (which hides and shows the timer) are already done.$cq$, $cq$Save the id: `const id = setInterval(...)`, then `return () => clearInterval(id);`.$cq$, $cq$import { useState, useEffect } from "react";
+
+function Timer() {
+  const [seconds, setSeconds] = useState(0);
+
+  // Start an interval here, and clean it up
+
+  return <p id="time">Baking: {seconds}s</p>;
+}
+
+function App() {
+  const [baking, setBaking] = useState(true);
+
+  return (
+    <div>
+      <h2>Pizza Oven</h2>
+      {baking && <Timer />}
+      <button id="toggle" onClick={() => setBaking(!baking)}>
+        {baking ? "Stop" : "Start"}
+      </button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 0 seconds","value":"text(\"#time\") === \"Baking: 0s\""},{"type":"expr","name":"Ticks after one second","value":"(await wait(1100), text(\"#time\") === \"Baking: 1s\")"},{"type":"code","name":"Starts an interval in an effect","value":"/useEffect\\([\\s\\S]*setInterval\\(/"},{"type":"code","name":"Cleans up with clearInterval","value":"/return\\s*\\(\\)\\s*=>\\s*\\{?\\s*clearInterval\\(/"},{"type":"expr","name":"The toggle still hides the timer","value":"(await click(\"#toggle\"), $(\"#time\") === null && text(\"#toggle\") === \"Start\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-refs$cq$, $cq$theory_practice$cq$, $cq$Refs and Focus$cq$, $cq$Usually React handles the page for you. But a few things can only be done by talking to a real DOM element directly, like putting the cursor in an input with `.focus()`. For that you use a **ref**.
+
+```jsx
+import { useRef } from "react";
+
+function SearchBar() {
+  const boxRef = useRef(null);
+
+  return (
+    <>
+      <input ref={boxRef} />
+      <button onClick={() => boxRef.current.focus()}>Search</button>
+    </>
+  );
+}
+```
+
+`useRef(null)` gives you an object like `{ current: null }`. When you write `ref={boxRef}` on a tag, React puts the real element into `boxRef.current` once it's on the page. After that, you can call DOM methods on it.
+
+Unlike state, changing a ref never causes a re-render. Use refs for "reach into the page" jobs, and keep using state for anything that should appear on screen.
+
+In the Preview, click the button and watch the cursor jump into the box.$cq$, $cq$In the wizard's spell book, make the `Ready!` button put the cursor into the spell input:
+
+1. Create a ref with `useRef(null)` (import it from `react`).
+2. Attach it to the `<input>` with `ref={...}`.
+3. When the `<button>` (`Ready!`) is clicked, call `.focus()` on the input through the ref.$cq$, $cq$`const spellRef = useRef(null);`, then `<input ref={spellRef} />` and `onClick={() => spellRef.current.focus()}`.$cq$, $cq$function App() {
+  // Create a ref here
+
+  return (
+    <div>
+      <h2>Spell Book</h2>
+      <input placeholder="Type a spell" />
+      <button>Ready!</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses useRef","value":"/useRef\\(/"},{"type":"code","name":"Attaches the ref to the input","value":"/<input[^>]*ref=\\{/"},{"type":"expr","name":"Clicking Ready! focuses the input","value":"document.activeElement !== $(\"input\") && (await click(\"button\"), document.activeElement === $(\"input\"))"},{"type":"nocode","name":"Doesn't use autoFocus","value":"/autoFocus/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$react-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-react-effects$cq$, $cq$mastery$cq$, $cq$Recap: Effects and Refs$cq$, $cq$Quick recap of this chapter:
+
+- `useEffect(fn)` runs `fn` after render, for work outside React (titles, timers, logs).
+- The dependency array controls when: none = every render, `[]` = once, `[x]` = when `x` changes.
+- Return a cleanup function to stop what the effect started, like `clearInterval`.
+- `useRef(null)` + `ref={...}` gives you the real element, e.g. to call `.focus()`.
+
+Time to use all four in one study timer!$cq$, $cq$Build the study timer in `App`:
+
+1. **Title:** an effect with `[task]` as dependencies sets `document.title` to `Focus: <task>` (for example `Focus: Read chapter 3`), or to `Study Timer` when `task` is empty.
+2. **Ref:** clicking the `#edit` button (`Edit task`) focuses the `#task` input.
+3. **Timer:** clicking `#start` toggles `running`. Its text is `Start` when stopped and `Pause` when running. While `running` is `true`, an effect with `[running]` as dependencies runs a `setInterval` every `1000` ms that adds 1 to `seconds`, and returns a cleanup that calls `clearInterval`. When not running, the effect starts nothing.
+
+`#elapsed` shows `Elapsed: <seconds>s` and starts at `Elapsed: 0s`.$cq$, $cq$In the timer effect, start with `if (!running) return;`, then create the interval and return the cleanup.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  const [task, setTask] = useState("");
+  const [running, setRunning] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+
+  // 1. Title effect   2. Ref for the input   3. Timer effect with cleanup
+
+  return (
+    <div>
+      <h2>Study Timer</h2>
+      <input id="task" value={task} onChange={(e) => setTask(e.target.value)} />
+      <button id="edit">Edit task</button>
+      <p id="elapsed">Elapsed: {seconds}s</p>
+      <button id="start" onClick={() => setRunning(!running)}>
+        Start
+      </button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Start runs the timer","value":"text(\"#elapsed\") === \"Elapsed: 0s\" && (await click(\"#start\"), await wait(1100), text(\"#elapsed\") === \"Elapsed: 1s\" && text(\"#start\") === \"Pause\")"},{"type":"expr","name":"Title follows the task","value":"(document.title = \"\", await type(\"#task\", \"Read chapter 3\"), document.title === \"Focus: Read chapter 3\") && (await type(\"#task\", \"\"), document.title === \"Study Timer\")"},{"type":"expr","name":"Edit task focuses the input","value":"(await click(\"#edit\"), document.activeElement === $(\"#task\"))"},{"type":"code","name":"Uses [task] and [running] dependency arrays","value":"/\\[\\s*task\\s*\\][\\s\\S]*\\[\\s*running\\s*\\]|\\[\\s*running\\s*\\][\\s\\S]*\\[\\s*task\\s*\\]/"},{"type":"code","name":"Cleans up the interval","value":"/clearInterval\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$react-project-shop$cq$, $cq$Project: Snack Shop$cq$, $cq$## Money formatting
+```jsx
+<p>${snack.price.toFixed(2)}</p>        // 2.5 -> $2.50
+```
+
+## Callback prop to add items
+```jsx
+function ProductCard({ snack, onAdd }) {
+  return <button onClick={() => onAdd(snack.id)}>Add to cart</button>;
+}
+
+<ProductCard key={snack.id} snack={snack} onAdd={addToCart} />
+```
+
+## Look up by id
+```jsx
+const snack = snacks.find((s) => s.id === id);
+cart.some((item) => item.id === id);    // true if it's in the cart
+```
+
+## Quantities without mutation
+```jsx
+// +1
+setCart(cart.map((item) =>
+  item.id === id ? { ...item, qty: item.qty + 1 } : item
+));
+
+// -1, and drop items at 0
+setCart(cart
+  .map((item) => item.id === id ? { ...item, qty: item.qty - 1 } : item)
+  .filter((item) => item.qty > 0));
+```
+
+## Derived totals (no extra state)
+```jsx
+let itemCount = 0;
+let total = 0;
+for (const item of cart) {
+  itemCount += item.qty;
+  total += getSnack(item.id).price * item.qty;
+}
+```
+
+## Checkout form
+```jsx
+function handleCheckout(e) {
+  e.preventDefault();
+  if (cart.length === 0 || name.trim() === "") return;
+  setOrderedBy(name);
+  setCart([]);
+  setName("");
+}
+```$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-shop-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: The Snack Shelf$cq$, $cq$Welcome to your new job at the **Snack Shop**! Over the next five steps you'll build a little store: a product shelf, a cart with quantities, totals, and a checkout.
+
+The snacks live in an array of objects. Prices are numbers, so to show them as money use `toFixed(2)`, which always gives two decimals:
+
+```jsx
+const price = 3.5;
+<p>${price.toFixed(2)}</p> // shows $3.50
+```
+
+The `$` before `{` is just a normal character in JSX; only the part inside `{}` is JavaScript.$cq$, $cq$1. Finish `ProductCard({ snack })` so it returns an `<li className="product">` with an `<h3>` holding the snack's name and a `<p>` with its price as money (e.g. `$2.50`).
+2. In `App`, map over `snacks` inside the `<ul className="products">` and render a `ProductCard` for each one, with `key={snack.id}`.$cq$, $cq$`{snacks.map((snack) => <ProductCard key={snack.id} snack={snack} />)}`$cq$, $cq$const snacks = [
+  { id: 1, name: "Pretzel", price: 2.5 },
+  { id: 2, name: "Nachos", price: 4 },
+  { id: 3, name: "Lemonade", price: 1.75 },
+];
+
+function ProductCard({ snack }) {
+  // Return an <li className="product"> with an <h3> and a <p>
+  return null;
+}
+
+function App() {
+  return (
+    <div>
+      <h1>Snack Shop</h1>
+      <ul className="products">
+        {/* Render a ProductCard for each snack */}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows three products","value":"$$(\"li.product\").length === 3 && text(\"li.product h3\") === \"Pretzel\""},{"type":"expr","name":"Prices have two decimals","value":"text(\"li.product:nth-child(2) p\") === \"$4.00\" && text(\"li.product:nth-child(3) p\") === \"$1.75\""},{"type":"expr","name":"ProductCard uses its snack prop","value":"(await render(ProductCard, { snack: { id: 9, name: \"Churro\", price: 3.2 } }), text(\"h3\") === \"Churro\" && text(\"p\") === \"$3.20\")"},{"type":"code","name":"Uses keys","value":"/key=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-shop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-shop-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add to Cart$cq$, $cq$Customers need a cart! The cart changes over time, so it belongs in **state**. For now, store just the **ids** of the chosen snacks: `[2, 1]` means Nachos and Pretzel.
+
+The cart lives in `App`, but the buttons live in `ProductCard`, so pass a callback prop down. To turn an id back into a snack, use `find`, which returns the first item that matches:
+
+```jsx
+const snack = snacks.find((s) => s.id === 2); // the Nachos object
+```$cq$, $cq$1. In `App`, add a `cart` state that starts as `[]`, and an `addToCart(id)` function that adds the id to the cart (with spread), but **only if it isn't already in the cart** (use `includes`).
+2. Give `ProductCard` an `onAdd` prop. Inside the `<li>`, after the price, add a `<button>` with the text `Add to cart` that calls `onAdd(snack.id)`.
+3. Below the products, add an `<h2>` with the text `Cart`. Then, if the cart is empty, show `<p className="empty">Your cart is empty.</p>`; otherwise show a `<ul className="cart">` with one `<li>` per id containing just the snack's name (use `key={id}`).$cq$, $cq$`{cart.length === 0 ? <p className="empty">...</p> : <ul className="cart">{cart.map((id) => <li key={id}>{snacks.find((s) => s.id === id).name}</li>)}</ul>}`$cq$, $cq$const snacks = [
+  { id: 1, name: "Pretzel", price: 2.5 },
+  { id: 2, name: "Nachos", price: 4 },
+  { id: 3, name: "Lemonade", price: 1.75 },
+];
+
+function ProductCard({ snack }) {
+  return (
+    <li className="product">
+      <h3>{snack.name}</h3>
+      <p>${snack.price.toFixed(2)}</p>
+    </li>
+  );
+}
+
+function App() {
+  // Step 2: add cart state, an Add to cart button and the cart list
+  return (
+    <div>
+      <h1>Snack Shop</h1>
+      <ul className="products">
+        {snacks.map((snack) => (
+          <ProductCard key={snack.id} snack={snack} />
+        ))}
+      </ul>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Cart starts empty","value":"text(\"h2\") === \"Cart\" && text(\".empty\") === \"Your cart is empty.\" && $(\".cart\") === null"},{"type":"expr","name":"Adding shows the snack in the cart","value":"(await click(\"li.product:nth-child(2) button\"), $$(\".cart li\").length === 1 && text(\".cart li\") === \"Nachos\" && $(\".empty\") === null)"},{"type":"expr","name":"Keeps the order and skips duplicates","value":"(await click(\"li.product:nth-child(1) button\"), await click(\"li.product:nth-child(3) button\"), await click(\"li.product:nth-child(1) button\"), $$(\".cart li\").length === 2 && text(\".cart li:nth-child(1)\") === \"Pretzel\" && text(\".cart li:nth-child(2)\") === \"Lemonade\")"},{"type":"code","name":"Passes an onAdd callback","value":"/onAdd=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-shop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-shop-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Quantities$cq$, $cq$Hungry customers want *two* pretzels. Time to upgrade the cart: instead of ids, store objects like `{ id: 1, qty: 2 }`.
+
+Changing a quantity means building a **new** array where one item is replaced, which is exactly what `map` is for. Never write `item.qty++`: that mutates state behind React's back.
+
+```jsx
+setCart(cart.map((item) =>
+  item.id === id ? { ...item, qty: item.qty + 1 } : item
+));
+```
+
+To drop items whose quantity reaches 0, chain a `filter` after the `map`.$cq$, $cq$Change the cart to hold `{ id, qty }` objects:
+
+1. `increase(id)` adds 1 to that item's `qty` (with `map` and spread).
+2. `decrease(id)` subtracts 1 and **removes** the item when its `qty` reaches 0 (`map`, then `filter`).
+3. `addToCart(id)`: if the snack is already in the cart, call `increase(id)`; otherwise add `{ id, qty: 1 }` to the end. (`cart.some((item) => item.id === id)` tells you whether it's there.)
+4. Each cart `<li>` (key `item.id`) contains: a `<span className="item">` with `<name> x <qty>` (e.g. `Nachos x 2`), a `<button className="minus">` with text `-` and a `<button className="plus">` with text `+`.$cq$, $cq$In the cart list: `const snack = getSnack(item.id);` then render `{snack.name} x {item.qty}` inside the span.$cq$, $cq$import { useState } from "react";
+
+const snacks = [
+  { id: 1, name: "Pretzel", price: 2.5 },
+  { id: 2, name: "Nachos", price: 4 },
+  { id: 3, name: "Lemonade", price: 1.75 },
+];
+
+function getSnack(id) {
+  return snacks.find((s) => s.id === id);
+}
+
+function ProductCard({ snack, onAdd }) {
+  return (
+    <li className="product">
+      <h3>{snack.name}</h3>
+      <p>${snack.price.toFixed(2)}</p>
+      <button onClick={() => onAdd(snack.id)}>Add to cart</button>
+    </li>
+  );
+}
+
+function App() {
+  const [cart, setCart] = useState([]);
+
+  // Step 3: store { id, qty } objects, add increase/decrease and +/- buttons
+  function addToCart(id) {
+    if (!cart.includes(id)) {
+      setCart([...cart, id]);
+    }
+  }
+
+  return (
+    <div>
+      <h1>Snack Shop</h1>
+      <ul className="products">
+        {snacks.map((snack) => (
+          <ProductCard key={snack.id} snack={snack} onAdd={addToCart} />
+        ))}
+      </ul>
+      <h2>Cart</h2>
+      {cart.length === 0 ? (
+        <p className="empty">Your cart is empty.</p>
+      ) : (
+        <ul className="cart">
+          {cart.map((id) => (
+            <li key={id}>{getSnack(id).name}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adding twice raises the quantity","value":"(await click(\"li.product:nth-child(2) button\"), await click(\"li.product:nth-child(2) button\"), $$(\".cart li\").length === 1 && text(\".cart .item\") === \"Nachos x 2\")"},{"type":"expr","name":"The + button adds one","value":"(await click(\"li.product:nth-child(1) button\"), await click(\".cart .plus\"), await click(\".cart .plus\"), text(\".cart .item\") === \"Pretzel x 3\")"},{"type":"expr","name":"The - button removes the item at 0","value":"(await click(\"li.product:nth-child(3) button\"), await click(\".cart .plus\"), await click(\".cart .minus\"), text(\".cart .item\") === \"Lemonade x 1\") && (await click(\".cart .minus\"), $(\".cart li\") === null && text(\".empty\") === \"Your cart is empty.\")"},{"type":"expr","name":"Different snacks get their own lines","value":"(await click(\"li.product:nth-child(1) button\"), await click(\"li.product:nth-child(3) button\"), text(\".cart li:nth-child(2) .item\") === \"Lemonade x 1\" && $$(\".cart li\").length === 2)"},{"type":"nocode","name":"Doesn't mutate qty directly","value":"/\\.qty\\s*(\\+\\+|--|\\+=|-=)/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-shop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-shop-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Totals$cq$, $cq$The cashier needs a total. Should it be another piece of state? **No!** The total can always be calculated from the cart, so compute it during render. Then it can never get out of sync.
+
+```jsx
+let itemCount = 0;
+for (const item of cart) {
+  itemCount += item.qty;
+}
+```
+
+Every time the cart changes, `App` re-renders and the numbers are recalculated for free. Format money with `toFixed(2)`, so `6.5` shows as `$6.50`.$cq$, $cq$Below the cart, add two paragraphs computed from `cart` (do not store them in state):
+
+1. `<p className="count">` with `Items: <total quantity>`, e.g. `Items: 3`.
+2. `<p className="total">` with `Total: $<sum of price x qty>` using `toFixed(2)`, e.g. `Total: $6.75`.
+
+With an empty cart they show `Items: 0` and `Total: $0.00`.$cq$, $cq$Loop over the cart once: add `item.qty` to the count and `getSnack(item.id).price * item.qty` to the total.$cq$, $cq$import { useState } from "react";
+
+const snacks = [
+  { id: 1, name: "Pretzel", price: 2.5 },
+  { id: 2, name: "Nachos", price: 4 },
+  { id: 3, name: "Lemonade", price: 1.75 },
+];
+
+function getSnack(id) {
+  return snacks.find((s) => s.id === id);
+}
+
+function ProductCard({ snack, onAdd }) {
+  return (
+    <li className="product">
+      <h3>{snack.name}</h3>
+      <p>${snack.price.toFixed(2)}</p>
+      <button onClick={() => onAdd(snack.id)}>Add to cart</button>
+    </li>
+  );
+}
+
+function App() {
+  const [cart, setCart] = useState([]);
+
+  function increase(id) {
+    setCart(cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item)));
+  }
+
+  function decrease(id) {
+    setCart(
+      cart
+        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .filter((item) => item.qty > 0)
+    );
+  }
+
+  function addToCart(id) {
+    if (cart.some((item) => item.id === id)) {
+      increase(id);
+    } else {
+      setCart([...cart, { id, qty: 1 }]);
+    }
+  }
+
+  // Step 4: compute the item count and the total here
+
+  return (
+    <div>
+      <h1>Snack Shop</h1>
+      <ul className="products">
+        {snacks.map((snack) => (
+          <ProductCard key={snack.id} snack={snack} onAdd={addToCart} />
+        ))}
+      </ul>
+      <h2>Cart</h2>
+      {cart.length === 0 ? (
+        <p className="empty">Your cart is empty.</p>
+      ) : (
+        <ul className="cart">
+          {cart.map((item) => (
+            <li key={item.id}>
+              <span className="item">
+                {getSnack(item.id).name} x {item.qty}
+              </span>
+              <button className="minus" onClick={() => decrease(item.id)}>-</button>
+              <button className="plus" onClick={() => increase(item.id)}>+</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Empty cart shows zeros","value":"text(\".count\") === \"Items: 0\" && text(\".total\") === \"Total: $0.00\""},{"type":"expr","name":"Totals add up price x quantity","value":"(await click(\"li.product:nth-child(1) button\"), await click(\"li.product:nth-child(1) button\"), await click(\"li.product:nth-child(3) button\"), text(\".count\") === \"Items: 3\" && text(\".total\") === \"Total: $6.75\")"},{"type":"expr","name":"Totals update when quantities drop","value":"(await click(\"li.product:nth-child(2) button\"), await click(\".cart .plus\"), text(\".total\") === \"Total: $8.00\") && (await click(\".cart .minus\"), await click(\".cart .minus\"), text(\".total\") === \"Total: $0.00\" && text(\".count\") === \"Items: 0\")"},{"type":"code","name":"Formats with toFixed(2)","value":"/total[\\s\\S]*toFixed\\(2\\)/"},{"type":"nocode","name":"Doesn't keep totals in state","value":"/set(Total|ItemCount|Count)\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-shop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-shop-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Checkout$cq$, $cq$Last step: let customers pay and go! A checkout is a small controlled form. When it's submitted, you update several pieces of state at once:
+
+```jsx
+function handleCheckout(e) {
+  e.preventDefault();
+  setOrderedBy(name); // remember who ordered
+  setCart([]);        // empty the cart
+  setName("");        // clear the input
+}
+```
+
+React batches these updates into one re-render. And because the totals are derived from `cart`, they drop back to `$0.00` all by themselves. That's the payoff of not storing duplicates!$cq$, $cq$Below the totals, add a checkout:
+
+1. New state: `name` (starts `""`) and `orderedBy` (starts `""`).
+2. A `<form className="checkout">` with a controlled `<input id="name" placeholder="Your name" />` and a `<button type="submit">` with the text `Place order`.
+3. On submit: call `e.preventDefault()`. If the cart is empty **or** the name is blank (after `trim()`), do nothing else. Otherwise set `orderedBy` to the name, empty the cart and clear the input.
+4. When `orderedBy` isn't empty, show `<p className="thanks">Thanks, <name>! Your snacks are on the way.</p>` (e.g. `Thanks, Riley! Your snacks are on the way.`).$cq$, $cq$Start the handler with `e.preventDefault();` and then `if (cart.length === 0 || name.trim() === "") return;`.$cq$, $cq$import { useState } from "react";
+
+const snacks = [
+  { id: 1, name: "Pretzel", price: 2.5 },
+  { id: 2, name: "Nachos", price: 4 },
+  { id: 3, name: "Lemonade", price: 1.75 },
+];
+
+function getSnack(id) {
+  return snacks.find((s) => s.id === id);
+}
+
+function ProductCard({ snack, onAdd }) {
+  return (
+    <li className="product">
+      <h3>{snack.name}</h3>
+      <p>${snack.price.toFixed(2)}</p>
+      <button onClick={() => onAdd(snack.id)}>Add to cart</button>
+    </li>
+  );
+}
+
+function App() {
+  const [cart, setCart] = useState([]);
+  // Step 5: add name and orderedBy state, a checkout form and a thank-you message
+
+  function increase(id) {
+    setCart(cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item)));
+  }
+
+  function decrease(id) {
+    setCart(
+      cart
+        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .filter((item) => item.qty > 0)
+    );
+  }
+
+  function addToCart(id) {
+    if (cart.some((item) => item.id === id)) {
+      increase(id);
+    } else {
+      setCart([...cart, { id, qty: 1 }]);
+    }
+  }
+
+  let itemCount = 0;
+  let total = 0;
+  for (const item of cart) {
+    itemCount += item.qty;
+    total += getSnack(item.id).price * item.qty;
+  }
+
+  return (
+    <div>
+      <h1>Snack Shop</h1>
+      <ul className="products">
+        {snacks.map((snack) => (
+          <ProductCard key={snack.id} snack={snack} onAdd={addToCart} />
+        ))}
+      </ul>
+      <h2>Cart</h2>
+      {cart.length === 0 ? (
+        <p className="empty">Your cart is empty.</p>
+      ) : (
+        <ul className="cart">
+          {cart.map((item) => (
+            <li key={item.id}>
+              <span className="item">
+                {getSnack(item.id).name} x {item.qty}
+              </span>
+              <button className="minus" onClick={() => decrease(item.id)}>-</button>
+              <button className="plus" onClick={() => increase(item.id)}>+</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="count">Items: {itemCount}</p>
+      <p className="total">Total: ${total.toFixed(2)}</p>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No thank-you message at first","value":"$(\".thanks\") === null && $(\"form.checkout\") !== null"},{"type":"expr","name":"Checkout thanks the customer and empties the cart","value":"(await click(\"li.product:nth-child(1) button\"), await type(\"#name\", \"Riley\"), (await submit()).defaultPrevented && text(\".thanks\") === \"Thanks, Riley! Your snacks are on the way.\" && $(\".cart\") === null && text(\".total\") === \"Total: $0.00\")"},{"type":"expr","name":"Clears the name input","value":"(await click(\"li.product:nth-child(2) button\"), await type(\"#name\", \"Kai\"), await submit(), $(\"#name\").value === \"\" && text(\".thanks\") === \"Thanks, Kai! Your snacks are on the way.\")"},{"type":"expr","name":"Ignores an empty cart or blank name","value":"(await type(\"#name\", \"Sam\"), await submit(), $(\".thanks\") === null) && (await click(\"li.product:nth-child(3) button\"), await type(\"#name\", \"   \"), await submit(), $(\".thanks\") === null && $$(\".cart li\").length === 1)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$react-project-shop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$react-final$cq$, $cq$Final Challenges$cq$, $cq$## Sort a copy, never the state
+```jsx
+const ranked = [...players].sort((a, b) => b.score - a.score); // highest first
+const leader = ranked[0];
+```
+
+## Clamp a value
+```jsx
+Math.max(0, score - 1);                  // never below 0
+```
+
+## Live search
+```jsx
+const [query, setQuery] = useState("");
+const shown = items.filter((x) =>
+  x.toLowerCase().includes(query.toLowerCase())
+);
+```
+
+## Empty-result message
+```jsx
+{shown.length === 0 ? <p>Nothing found.</p> : <ul>{/* ... */}</ul>}
+```
+
+## Multi-step form
+```jsx
+const [step, setStep] = useState(1);
+
+{step === 1 && <input value={name} onChange={(e) => setName(e.target.value)} />}
+{step === 2 && <select value={pick} onChange={(e) => setPick(e.target.value)}>...</select>}
+{step > 1 && <button onClick={() => setStep(step - 1)}>Back</button>}
+{step < 3 && <button disabled={name.trim() === ""} onClick={() => setStep(step + 1)}>Next</button>}
+```
+
+## Checklist
+| Need | Tool |
+| --- | --- |
+| value changes over time | `useState` |
+| value computable from state | derive it during render |
+| update one item | `map` + spread |
+| remove items | `filter` |
+| outside-world work | `useEffect` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-react-scoreboard$cq$, $cq$mastery$cq$, $cq$Final: Arcade Scoreboard$cq$, $cq$The arcade's high-score screen is broken, and the owner has asked you to rebuild it. Players gain and lose points live, and the board must re-sort itself after every change.
+
+You'll need state holding an array of objects, immutable updates with `map`, and a **sorted copy** for display. Remember that `sort` changes the array it's called on, so copy first: `[...players].sort(...)`. Good luck, champion!$cq$, $cq$Build the scoreboard in `App`, starting from the `startingPlayers` data:
+
+1. Keep the players in state.
+2. Render a `<ul>` with one `<li className="player">` per player (key = `id`), **sorted by score, highest first**. Each `<li>` contains `<span className="name">`, `<span className="score">` (just the number), a `<button className="plus">` with text `+` and a `<button className="minus">` with text `-`.
+3. `+` adds 1 to that player's score, `-` subtracts 1, but a score never goes below `0`.
+4. Above the list, an `<h2>` shows `Leader: <name of the top player>`, e.g. `Leader: Blaze`.
+
+Don't sort or change the state array directly.$cq$, $cq$Compute `const ranked = [...players].sort((a, b) => b.score - a.score);` during render, and use `Math.max(0, p.score - 1)` for the minus button.$cq$, $cq$import { useState } from "react";
+
+const startingPlayers = [
+  { id: 1, name: "Nova", score: 5 },
+  { id: 2, name: "Blaze", score: 8 },
+  { id: 3, name: "Pixel", score: 2 },
+];
+
+function App() {
+  // ...
+  return (
+    <div>
+      <h2>Leader: ?</h2>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sorted highest first","value":"$$(\".player .name\").map((el) => el.textContent).join(\",\") === \"Blaze,Nova,Pixel\" && text(\".player .score\") === \"8\" && text(\"h2\") === \"Leader: Blaze\""},{"type":"expr","name":"Plus moves a player up the board","value":"(async () => { const row = (n) => $$(\".player\").find((li) => text(li.querySelector(\".name\")) === n); for (let i = 0; i < 7; i++) await click(row(\"Pixel\").querySelector(\".plus\")); return text(row(\"Pixel\").querySelector(\".score\")) === \"9\" && text(\".player .name\") === \"Pixel\" && text(\"h2\") === \"Leader: Pixel\"; })()"},{"type":"expr","name":"Minus moves a player down","value":"(async () => { const row = (n) => $$(\".player\").find((li) => text(li.querySelector(\".name\")) === n); for (let i = 0; i < 4; i++) await click(row(\"Blaze\").querySelector(\".minus\")); return $$(\".player .name\").map((el) => el.textContent).join(\",\") === \"Nova,Blaze,Pixel\" && text(\"h2\") === \"Leader: Nova\"; })()"},{"type":"expr","name":"Scores never go below 0","value":"(async () => { const row = (n) => $$(\".player\").find((li) => text(li.querySelector(\".name\")) === n); for (let i = 0; i < 4; i++) await click(row(\"Pixel\").querySelector(\".minus\")); return text(row(\"Pixel\").querySelector(\".score\")) === \"0\"; })()"},{"type":"nocode","name":"Doesn't sort the state array in place","value":"/players\\.sort\\(/"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$react-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-react-search$cq$, $cq$mastery$cq$, $cq$Final: Recipe Search$cq$, $cq$A busy cook has too many recipes to scroll through. Give them a search box that filters the list **as they type**.
+
+The trick: store only the search text in state. The matching recipes and the count are derived from it on every render with `filter`. To match regardless of capitals, compare lowercase versions: `"Apple Pie".toLowerCase().includes("pie")`.$cq$, $cq$Build the recipe finder in `App` using the `recipes` array:
+
+1. A controlled `<input id="search" />` holding the search text (starts empty).
+2. A `<ul>` with one `<li>` per recipe whose name contains the search text, **ignoring upper/lower case**. With an empty search, all recipes show. Use the recipe name as the `key`.
+3. A `<p className="count">` with `Showing <shown> of <total> recipes`, e.g. `Showing 2 of 8 recipes`.
+4. When nothing matches, show no `<li>` and instead `<p className="empty">No recipes match "<search>".</p>` (with the double quotes), e.g. `No recipes match "zzz".`
+5. A `<button id="clear">` with text `Clear` that empties the search.$cq$, $cq$`const shown = recipes.filter((r) => r.toLowerCase().includes(query.toLowerCase()));`$cq$, $cq$import { useState } from "react";
+
+const recipes = [
+  "Pancakes",
+  "Tomato Soup",
+  "Veggie Tacos",
+  "Banana Bread",
+  "Pad Thai",
+  "Mushroom Risotto",
+  "Apple Pie",
+  "Tomato Pasta",
+];
+
+function App() {
+  // ...
+  return (
+    <div>
+      <h2>Recipe Finder</h2>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows every recipe at first","value":"$$(\"li\").length === 8 && text(\".count\") === \"Showing 8 of 8 recipes\""},{"type":"expr","name":"Filters as you type","value":"(await type(\"#search\", \"tomato\"), $$(\"li\").map((li) => li.textContent).join(\",\") === \"Tomato Soup,Tomato Pasta\" && text(\".count\") === \"Showing 2 of 8 recipes\")"},{"type":"expr","name":"Ignores capital letters","value":"(await type(\"#search\", \"PIE\"), $$(\"li\").length === 1 && text(\"li\") === \"Apple Pie\" && $(\".empty\") === null)"},{"type":"expr","name":"Shows a message when nothing matches","value":"(await type(\"#search\", \"zzz\"), $$(\"li\").length === 0 && text(\".empty\") === \"No recipes match \\\"zzz\\\".\" && text(\".count\") === \"Showing 0 of 8 recipes\")"},{"type":"expr","name":"Clear resets the search","value":"(await type(\"#search\", \"ban\"), await click(\"#clear\"), $$(\"li\").length === 8 && $(\"#search\").value === \"\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$react-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-react-wizard$cq$, $cq$mastery$cq$, $cq$Final: Hero Wizard$cq$, $cq$Every adventure starts with creating a hero! Your last challenge is a **multi-step form**: one screen at a time, with Next and Back buttons and a summary at the end.
+
+Keep a `step` number in state and use conditional rendering to decide which screen to show. The answers live in state in `App` too, so nothing is lost when the player goes back a step. You've got every tool you need. Go forge that hero!$cq$, $cq$Build a 3-step wizard in `App`:
+
+1. An `<h2>` always shows `Step <n> of 3`.
+2. **Step 1:** a controlled `<input id="name" />` for the hero's name.
+3. **Step 2:** a controlled `<select id="class">` with the options `Warrior`, `Mage` and `Rogue` (value = text). It starts on `Warrior`.
+4. **Step 3:** `<p className="summary">Ready, <name> the <class>!</p>` (e.g. `Ready, Lyra the Mage!`) and a `<button id="restart">` with text `Start over` that goes back to step 1 and resets the name to `""` and the class to `Warrior`.
+5. A `<button id="back">` (`Back`) goes one step back. It is **not rendered** on step 1.
+6. A `<button id="next">` (`Next`) goes one step forward. It is **not rendered** on step 3, and it is `disabled` on step 1 while the name is blank (after `trim()`).
+
+Answers must be kept when going back and forth.$cq$, $cq$Render each screen with `{step === 1 && (...)}`, and give the Next button `disabled={step === 1 && name.trim() === ""}`.$cq$, $cq$import { useState } from "react";
+
+function App() {
+  // ...
+  return (
+    <div>
+      <h2>Step 1 of 3</h2>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on step 1 with Next disabled","value":"text(\"h2\") === \"Step 1 of 3\" && $(\"#back\") === null && $(\"#next\").disabled === true && $(\"#name\") !== null"},{"type":"expr","name":"Next goes to the class step","value":"(await type(\"#name\", \"Orin\"), $(\"#next\").disabled === false && (await click(\"#next\"), text(\"h2\") === \"Step 2 of 3\" && $(\"#class\").value === \"Warrior\" && $(\"#back\") !== null && $(\"#name\") === null))"},{"type":"expr","name":"Summary shows the chosen hero","value":"(await type(\"#name\", \"Lyra\"), await click(\"#next\"), await type(\"#class\", \"Mage\"), await click(\"#next\"), text(\"h2\") === \"Step 3 of 3\" && text(\".summary\") === \"Ready, Lyra the Mage!\" && $(\"#next\") === null)"},{"type":"expr","name":"Back keeps the answers","value":"(await type(\"#name\", \"Bo\"), await click(\"#next\"), await type(\"#class\", \"Rogue\"), await click(\"#back\"), $(\"#name\").value === \"Bo\") && (await click(\"#next\"), $(\"#class\").value === \"Rogue\")"},{"type":"expr","name":"Start over resets everything","value":"(await type(\"#name\", \"Zed\"), await click(\"#next\"), await type(\"#class\", \"Mage\"), await click(\"#next\"), await click(\"#restart\"), text(\"h2\") === \"Step 1 of 3\" && $(\"#name\").value === \"\" && $(\"#next\").disabled === true) && (await type(\"#name\", \"Ivy\"), await click(\"#next\"), $(\"#class\").value === \"Warrior\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$react-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$react-hooks$cq$, $cq$React Hooks in Depth$cq$, $cq$useReducer, context, custom hooks, memoization and data fetching patterns.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$react-apps$cq$, $cq$Building React Apps$cq$, $cq$Routing, component architecture, testing and shipping a complete app.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$typescript$cq$, $cq$TypeScript$cq$, $cq$Add types to your JavaScript and let the compiler catch bugs before your code ever runs.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$typescript-fundamentals$cq$, $cq$TypeScript Fundamentals$cq$, $cq$Types, functions, objects, interfaces, unions, narrowing, generics and classes, with three projects.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$ts-introduction$cq$, $cq$Introduction$cq$, $cq$## Type annotations
+```ts
+const shipName: string = "Comet";
+let fuel: number = 80;
+fuel = "full"; // ✗ type error
+```
+`: type` after a name says what it may hold. Run type-checks first; code only runs with no errors.
+
+## Reading a type error
+```
+Line 2: Type 'string' is not assignable to type 'number'.
+```
+On line 2, you gave a `string` where a `number` belongs. Fix the **value**, not the type.
+
+## Inference
+```ts
+let lives = 3;      // inferred: number
+lives = "three";    // ✗ still caught
+```
+A value lets TypeScript work out the type, so no annotation is needed.
+
+## Declaring without a value
+```ts
+let winner: string;
+winner = "Kael";
+```
+| Declaration | Checked? |
+|---|---|
+| `let score = 0;` | Yes, inferred `number` |
+| `let winner: string;` | Yes, annotated |
+| `let winner;` | No, anything goes |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, TypeScript!$cq$, $cq$**TypeScript** is JavaScript with **types**. You write the same code you already know, plus small labels that say what kind of value each thing holds:
+
+```ts
+const shipName: string = "Comet";
+let fuel: number = 80;
+```
+
+The `: string` and `: number` parts are **type annotations**. Before your code runs, the TypeScript compiler checks every line against them. If you later write `fuel = "full"`, it stops you with a **type error**, so the bug never reaches your players.
+
+When the check passes, the types are removed and plain JavaScript runs. That's why `console.log` works exactly as before.
+
+In CodeQuest, pressing **Run** first type-checks your code. Type errors appear in the Console with their line number, and your code only runs once they're fixed.$cq$, $cq$Add type annotations to both variables: `playerName` is a `string` and `level` is a `number`. Keep the values `"Nova"` and `1`, so the program prints `Nova is level 1`.$cq$, $cq$Put the type after the name and a colon: `const playerName: string = ...`.$cq$, $cq$// Add a type annotation to each variable
+const playerName = "Nova";
+let level = 1;
+
+console.log(`${playerName} is level ${level}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the greeting","value":"Nova is level 1"},{"type":"code","name":"playerName is annotated as a string","value":"/playerName\\s*:\\s*string/"},{"type":"code","name":"level is annotated as a number","value":"/level\\s*:\\s*number/"},{"type":"typeerror","name":"level can't hold text","value":"level = \"two\";"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-type-errors$cq$, $cq$theory_practice$cq$, $cq$Reading Type Errors$cq$, $cq$A type error is TypeScript telling you, *before* anything runs, that a value doesn't fit where you put it. Each error names the line and explains the mismatch:
+
+```
+Line 2: Type 'string' is not assignable to type 'number'.
+```
+
+Read it as: "on line 2, you gave me a `string`, but this spot needs a `number`." Here's code that causes it:
+
+```ts
+let gems: number = 12;
+gems = "twelve"; // ✗ a number variable can't hold text
+```
+
+The fix is almost always to make the value match the type (`gems = 13;`), not to delete the type. Types are a promise about your data, and the errors keep that promise honest.
+
+Functions get checked too: if a function expects a `number` and you pass `"5"`, TypeScript points straight at that argument.$cq$, $cq$This loot counter has two type errors, so it doesn't run. Press **Run** to read them, then fix the values (don't change any type annotations). The program should print `Total coins: 60`.$cq$, $cq$`"50"` and `"10"` are strings. Numbers are written without quotes.$cq$, $cq$function addCoins(current: number, found: number): number {
+  return current + found;
+}
+
+let coins: number = "50";
+const total = addCoins(coins, "10");
+console.log("Total coins: " + total);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the total","value":"Total coins: 60"},{"type":"code","name":"Keeps the number annotations","value":"/coins\\s*:\\s*number/"},{"type":"typeok","name":"coins holds a number","value":"const check: number = coins;"},{"type":"typeerror","name":"addCoins still only accepts numbers","value":"addCoins(coins, \"5\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-inference$cq$, $cq$theory_practice$cq$, $cq$Letting TypeScript Infer$cq$, $cq$You don't have to annotate everything. When you give a variable a value, TypeScript **infers** its type from that value:
+
+```ts
+let lives = 3;        // TypeScript treats this as a number
+const hero = "Kael";  // and this as a string
+lives = "three";      // ✗ Type 'string' is not assignable to type 'number'.
+```
+
+Inference is just as strict as an annotation: `lives` is a `number` forever, even though you never wrote `: number`. Most TypeScript code relies on it, so skip annotations when the value already makes the type obvious.
+
+The exception is a variable you declare **without** a value. TypeScript has nothing to infer from, so it won't protect it. Give it a type up front:
+
+```ts
+let winner: string;
+winner = "Kael";  // ✓
+winner = 7;       // ✗ caught
+```$cq$, $cq$The weather report declares `forecast` without a value, so nothing stops it from holding the wrong kind of data. Annotate it as a `string` (still with no value: `let forecast: string;`).
+
+Leave `city` and `temperature` without annotations; their values already give TypeScript the types. The program should print `Lisbon: 21°C, sunny`.$cq$, $cq$Write the type straight after the name: `let forecast: string;`.$cq$, $cq$let city = "Lisbon";
+let temperature = 21;
+
+// Give forecast a type (it has no value yet)
+let forecast;
+
+if (temperature > 20) {
+  forecast = "sunny";
+} else {
+  forecast = "cloudy";
+}
+
+console.log(`${city}: ${temperature}°C, ${forecast}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the report","value":"Lisbon: 21°C, sunny"},{"type":"code","name":"forecast is annotated as a string","value":"/let\\s+forecast\\s*:\\s*string\\s*;/"},{"type":"nocode","name":"city and temperature are left to inference","value":"/(city|temperature)\\s*:\\s*(string|number)/"},{"type":"typeerror","name":"forecast can't hold a number","value":"forecast = 42;"},{"type":"typeerror","name":"temperature was inferred as a number","value":"temperature = \"warm\";"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$ts-basic-types$cq$, $cq$Basic Types$cq$, $cq$## Primitives
+```ts
+let title: string = "Pixel Raiders";
+let score: number = 9800;
+let online: boolean = true;
+```
+| Type | Values |
+|---|---|
+| `string` | `"text"`, template strings |
+| `number` | `42`, `3.5`, `-1` |
+| `boolean` | `true`, `false` |
+| `bigint` | `10n` (rare) |
+| `symbol` | `Symbol("id")` (rare) |
+
+Always lowercase: `string`, not `String`.
+
+## Arrays
+```ts
+const levels: number[] = [1, 2, 3];
+const songs: string[] = [];
+const temps: Array<number> = [18, 21];
+```
+`number[]` and `Array<number>` mean the same. Annotate arrays that start empty.
+
+## Tuples
+```ts
+let departure: [string, number] = ["Harbor Line", 7];
+const [line, minutes] = departure;
+```
+Fixed length, fixed type per position. Needs an explicit annotation.
+
+## any
+```ts
+let prize: any = "100";
+prize.fly(); // no error, crashes at runtime
+```
+`any` turns checking off. Avoid it; prefer a real type (`unknown` comes later).$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-primitive-types$cq$, $cq$theory_practice$cq$, $cq$Primitive Types$cq$, $cq$The three types you'll use every day are the **primitives**:
+
+| Type | Example values |
+|---|---|
+| `string` | `"Pixel Raiders"`, `'A'`, template strings |
+| `number` | `42`, `3.5`, `-1` (whole numbers and decimals alike) |
+| `boolean` | `true`, `false` |
+
+```ts
+let coins: number = 120;
+let paused: boolean = false;
+paused = "no"; // ✗ Type 'string' is not assignable to type 'boolean'.
+```
+
+Always write them in **lowercase**. `String`, `Number` and `Boolean` (capitalised) are JavaScript wrapper objects, not the types you want.
+
+There are two rarer primitives too: `bigint` for huge whole numbers (`9007199254740993n`) and `symbol` for unique keys. You'll seldom need them, so we'll leave them there.$cq$, $cq$Annotate the arcade cabinet's variables: `gameTitle` is a `string`, `highScore` is a `number` and `isOnline` is a `boolean`. Use lowercase types and keep the values, so the program prints `Pixel Raiders | high score 9800 | online: true`.$cq$, $cq$`const gameTitle: string = ...`, and the same pattern with `number` and `boolean`.$cq$, $cq$// Annotate each variable with string, number or boolean
+const gameTitle = "Pixel Raiders";
+let highScore = 9800;
+let isOnline = true;
+
+console.log(`${gameTitle} | high score ${highScore} | online: ${isOnline}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the cabinet info","value":"Pixel Raiders | high score 9800 | online: true"},{"type":"code","name":"All three variables are annotated","value":"/gameTitle\\s*:\\s*string[\\s\\S]*highScore\\s*:\\s*number[\\s\\S]*isOnline\\s*:\\s*boolean/"},{"type":"nocode","name":"Uses lowercase type names","value":"/:\\s*(String|Number|Boolean)\\b/"},{"type":"typeerror","name":"isOnline only accepts true or false","value":"isOnline = \"yes\";"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-basic-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-array-types$cq$, $cq$theory_practice$cq$, $cq$Array Types$cq$, $cq$An array type is the element type followed by `[]`:
+
+```ts
+const levels: number[] = [1, 2, 3];
+const badges: string[] = ["Speedy", "Collector"];
+badges.push(10); // ✗ Argument of type 'number' is not assignable to parameter of type 'string'.
+```
+
+Every element must match, and TypeScript checks everything you add later too.
+
+You may also see `Array<number>`. It means exactly the same as `number[]`, just written differently. Pick whichever reads better to you.
+
+Annotations matter most for arrays that **start empty**. With `const list = [];` TypeScript can't tell what will go in, so it lets anything in. Writing `const list: string[] = [];` locks the contents to strings from the very first line.$cq$, $cq$Build a playlist:
+
+1. Declare `songs` as an empty `string[]`. The starter already pushes three songs into it.
+2. Annotate `durations` with the `Array<number>` syntax.
+
+The program should print:
+```
+Night Drive, Sunburst, Low Tide
+3 songs, 635 seconds
+```$cq$, $cq$`const songs: string[] = [];` and `const durations: Array<number> = [...]`.$cq$, $cq$// Give songs a type: an empty array of strings
+const songs = [];
+songs.push("Night Drive");
+songs.push("Sunburst");
+songs.push("Low Tide");
+
+// Annotate durations using Array<number>
+const durations = [210, 185, 240];
+
+const totalSeconds = durations.reduce((sum, d) => sum + d, 0);
+console.log(songs.join(", "));
+console.log(`${songs.length} songs, ${totalSeconds} seconds`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the playlist","value":"Night Drive, Sunburst, Low Tide\\n3 songs, 635 seconds"},{"type":"code","name":"songs is a string[]","value":"/songs\\s*:\\s*string\\[\\]/"},{"type":"code","name":"durations uses Array<number>","value":"/durations\\s*:\\s*Array<number>/"},{"type":"typeerror","name":"songs only accepts strings","value":"songs.push(42);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-basic-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-tuples$cq$, $cq$theory_practice$cq$, $cq$Tuples$cq$, $cq$Sometimes an array has a fixed shape: "a label, then a number", always two items. That's a **tuple**:
+
+```ts
+let seat: [string, number] = ["Window", 14];
+seat = [14, "Window"];      // ✗ wrong order
+seat = ["Aisle", 3, 9];     // ✗ too many items
+```
+
+Each position has its own type, so TypeScript knows `seat[0]` is a `string` and `seat[1]` is a `number`. Destructuring keeps those types too: `const [side, row] = seat;`.
+
+Without the annotation, `["Window", 14]` would be inferred as `(string | number)[]`: an array of any length where every item could be either. That's why tuples need an explicit type.$cq$, $cq$Annotate `departure` as a tuple `[string, number]`: the train line, then the minutes until it leaves. The program should print `Harbor Line leaves in 7 min`.$cq$, $cq$`let departure: [string, number] = [...]`.$cq$, $cq$// Make departure a [string, number] tuple
+let departure = ["Harbor Line", 7];
+
+const [line, minutes] = departure;
+console.log(`${line} leaves in ${minutes} min`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the departure","value":"Harbor Line leaves in 7 min"},{"type":"typeok","name":"A new line and minutes fit","value":"departure = [\"Express\", 3];"},{"type":"typeerror","name":"The order is fixed","value":"departure = [7, \"Harbor Line\"];"},{"type":"typeerror","name":"The length is fixed","value":"departure = [\"Express\", 3, 9];"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-basic-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-any$cq$, $cq$theory_practice$cq$, $cq$The any Escape Hatch$cq$, $cq$`any` switches type-checking **off** for a value. Anything can go in, and you can do anything with it:
+
+```ts
+let prize: any = "100";
+prize = true;   // no complaint
+prize.fly();    // no complaint... until it crashes at runtime
+```
+
+That sounds convenient, but it throws away the whole reason you're using TypeScript. Bugs slip through silently: `"100" + 5` quietly becomes `"1005"` instead of `105`.
+
+Treat `any` as a last resort. If you know what a value is, say so (`number`, `string[]`, ...). For values whose type you truly don't know yet, TypeScript has a safer type called `unknown`, which you'll meet later in the course.$cq$, $cq$This gold counter prints `Total gold: 5025` instead of `Total gold: 75` because `any` hid a bug. Replace both `any` annotations with `number` and fix the value of `reward` so the program prints `Total gold: 75`.$cq$, $cq$Change `: any` to `: number`, then read the new error: `"50"` is a string.$cq$, $cq$let reward: any = "50";
+
+function addBonus(gold: any) {
+  return gold + 25;
+}
+
+console.log(`Total gold: ${addBonus(reward)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the correct total","value":"Total gold: 75"},{"type":"nocode","name":"No any left","value":"/:\\s*any\\b/"},{"type":"code","name":"reward is a number","value":"/reward\\s*:\\s*number/"},{"type":"typeerror","name":"addBonus rejects text","value":"addBonus(\"50\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-basic-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ts-basic-types$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to stock the shelves! This plant shop uses every basic type you've learned: primitives, arrays and a tuple. Someone set it up with `any` everywhere. Replace each one with a real type and finish the price list.$cq$, $cq$1. Replace every `any` with the right type: `shopName` is a `string`, `isOpen` a `boolean`, `plants` a `string[]`, `prices` a `number[]`, and `bestSeller` a `[string, number]` tuple.
+2. Print one line per plant using the price at the same index, then the best seller line.
+
+The program should print exactly:
+```
+Leafy Corner is open
+Fern costs 12
+Cactus costs 8
+Monstera costs 15
+Best seller: Monstera (15)
+```$cq$, $cq$`plants.forEach((plant, i) => ...)` gives you the index to read `prices[i]`. Destructure the tuple with `const [name, price] = bestSeller;`.$cq$, $cq$const shopName: any = "Leafy Corner";
+let isOpen: any = true;
+const plants: any = ["Fern", "Cactus", "Monstera"];
+const prices: any = [12, 8, 15];
+const bestSeller: any = ["Monstera", 15];
+
+console.log(`${shopName} is ${isOpen ? "open" : "closed"}`);
+// Print "<plant> costs <price>" for each plant
+
+// Print the best seller line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the shop list","value":"Leafy Corner is open\\nFern costs 12\\nCactus costs 8\\nMonstera costs 15\\nBest seller: Monstera (15)"},{"type":"nocode","name":"No any left","value":"/:\\s*any\\b/"},{"type":"code","name":"bestSeller is a [string, number] tuple","value":"/bestSeller\\s*:\\s*\\[\\s*string\\s*,\\s*number\\s*\\]/"},{"type":"typeerror","name":"prices only holds numbers","value":"prices.push(\"9\");"},{"type":"typeerror","name":"The tuple's price slot is a number","value":"bestSeller[1] = \"15\";"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-basic-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$ts-functions$cq$, $cq$Typed Functions$cq$, $cq$## Parameters and return type
+```ts
+function tripCost(km: number, pricePerKm: number): number {
+  return km * pricePerKm;
+}
+```
+Parameters must be annotated. The return type goes after `)`.
+
+## Optional and default parameters
+```ts
+function brew(drink: string, shots: number = 1, milk?: string): string {
+  if (milk) {
+    return `${drink} x${shots} with ${milk}`;
+  }
+  return `${drink} x${shots}`;
+}
+```
+| Syntax | If left out | Inside the function |
+|---|---|---|
+| `shots: number = 1` | Uses `1` | Always a `number` |
+| `milk?: string` | `undefined` | Check before use |
+
+Optional and default parameters go after required ones.
+
+## Function types
+```ts
+const toWarp: (speed: number) => number = (speed) => speed * 10;
+
+function boostAll(speeds: number[], boost: (speed: number) => number): number[] {
+  return speeds.map(boost);
+}
+```
+Inline callbacks get their parameter types from the function type.
+
+## void
+```ts
+function ringBell(platform: number): void {
+  console.log(`Ding! Platform ${platform}`);
+}
+```
+`void` = returns nothing useful. `never` = never finishes (e.g. always throws).$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-function-params$cq$, $cq$theory_practice$cq$, $cq$Typing Parameters$cq$, $cq$Function parameters get annotations just like variables, written right after each name:
+
+```ts
+function waterPlant(plant: string, cups: number) {
+  console.log(`${plant} got ${cups} cups of water`);
+}
+
+waterPlant("Basil", 2);     // ✓
+waterPlant("Basil", "two"); // ✗ Argument of type 'string' is not assignable to parameter of type 'number'.
+waterPlant("Basil");        // ✗ Expected 2 arguments, but got 1.
+```
+
+TypeScript can't infer a parameter's type from a value, because the value only arrives when someone calls the function. So under strict mode, leaving a parameter bare is an error:
+
+```
+Parameter 'plant' implicitly has an 'any' type.
+```
+
+Once the parameters are typed, every call is checked: the right types, and the right number of arguments.$cq$, $cq$`feedPet` doesn't type-check yet. Annotate its parameters: `name` is a `string` and `treats` is a `number`. The program should print:
+```
+Mochi ate 3 treats
+Biscuit ate 5 treats
+```$cq$, $cq$`function feedPet(name: string, treats: number) { ... }`$cq$, $cq$// Annotate both parameters
+function feedPet(name, treats) {
+  console.log(`${name} ate ${treats} treats`);
+}
+
+feedPet("Mochi", 3);
+feedPet("Biscuit", 5);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both feedings","value":"Mochi ate 3 treats\\nBiscuit ate 5 treats"},{"type":"typeerror","name":"treats must be a number","value":"feedPet(\"Mochi\", \"three\");"},{"type":"typeerror","name":"name must be a string","value":"feedPet(3, 2);"},{"type":"typeerror","name":"Both arguments are required","value":"feedPet(\"Mochi\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-return-types$cq$, $cq$theory_practice$cq$, $cq$Return Types$cq$, $cq$A **return type** goes after the parameter list and says what the function hands back:
+
+```ts
+function tripCost(km: number, pricePerKm: number): number {
+  return km * pricePerKm;
+}
+```
+
+TypeScript can usually infer return types, but writing them down turns them into a promise the function body must keep. Break the promise and you get an error right inside the function, instead of a confusing one far away where the result is used:
+
+```ts
+function ticketCode(line: string): string {
+  const code = line.slice(0, 3).toUpperCase();
+  // ✗ forgot to return: Function lacks ending return statement...
+}
+```
+
+Callers benefit too: `const cost: number = tripCost(12, 2);` is guaranteed to work.$cq$, $cq$Scale a recipe written for 2 people:
+
+1. Give `gramsFor` the return type `number` and fix its missing `return` (it should return `(gramsForTwo / 2) * guests`).
+2. Give `labelIngredient` the return type `string`.
+
+The program should print:
+```
+600g flour
+75g sugar
+```$cq$, $cq$Put `: number` between `)` and `{`. Then replace the last line of `gramsFor` with `return total;`.$cq$, $cq$// Add a return type and fix the missing return
+function gramsFor(gramsForTwo: number, guests: number) {
+  const total = (gramsForTwo / 2) * guests;
+}
+
+// Add a return type
+function labelIngredient(name: string, grams: number) {
+  return `${grams}g ${name}`;
+}
+
+console.log(labelIngredient("flour", gramsFor(200, 6)));
+console.log(labelIngredient("sugar", gramsFor(50, 3)));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the scaled ingredients","value":"600g flour\\n75g sugar"},{"type":"code","name":"gramsFor returns a number","value":"/gramsFor\\s*\\([^)]*\\)\\s*:\\s*number/"},{"type":"code","name":"labelIngredient returns a string","value":"/labelIngredient\\s*\\([^)]*\\)\\s*:\\s*string/"},{"type":"expr","name":"gramsFor(100, 4) returns 200","value":"gramsFor(100, 4) === 200"},{"type":"typeerror","name":"labelIngredient's result is not a number","value":"const grams: number = labelIngredient(\"salt\", 2);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-optional-params$cq$, $cq$theory_practice$cq$, $cq$Optional and Default Parameters$cq$, $cq$In TypeScript, every parameter is required unless you say otherwise. Two ways to relax that:
+
+```ts
+function brew(drink: string, shots: number = 1, milk?: string) {
+  if (milk) {
+    return `${drink} x${shots} with ${milk}`;
+  }
+  return `${drink} x${shots}`;
+}
+
+brew("Espresso");               // shots is 1, milk is undefined
+brew("Latte", 2, "oat");
+```
+
+- **Default value** (`shots: number = 1`): if the caller leaves it out, the default is used. Inside the function it's always a `number`.
+- **Optional** (`milk?: string`): the caller may leave it out, so inside the function it might be `undefined`. TypeScript makes you check before using it: `milk.toUpperCase()` without the `if` is an error (`'milk' is possibly 'undefined'`).
+
+Optional and default parameters must come after the required ones.$cq$, $cq$Make `sneakerLabel` flexible:
+
+- `size` gets a default value of `42`.
+- `color` becomes optional (`color?: string`).
+- Return `"<model>, size <size>, <color>"` when a color is given, otherwise `"<model>, size <size>"`.
+
+The program should print:
+```
+Cloud Runner, size 42
+Street Hopper, size 38
+Trail Blazer, size 44, teal
+```$cq$, $cq$Use `size: number = 42` and `color?: string`, then `if (color) { ... }` before building the longer label.$cq$, $cq$// Give size a default of 42 and make color optional
+function sneakerLabel(model: string, size: number, color: string): string {
+  return `${model}, size ${size}, ${color}`;
+}
+
+console.log(sneakerLabel("Cloud Runner"));
+console.log(sneakerLabel("Street Hopper", 38));
+console.log(sneakerLabel("Trail Blazer", 44, "teal"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all three labels","value":"Cloud Runner, size 42\\nStreet Hopper, size 38\\nTrail Blazer, size 44, teal"},{"type":"code","name":"color is optional","value":"/color\\s*\\?\\s*:\\s*string/"},{"type":"expr","name":"size defaults to 42","value":"sneakerLabel(\"Mini\") === \"Mini, size 42\""},{"type":"typeok","name":"Model alone is enough","value":"sneakerLabel(\"Mini\");"},{"type":"typeerror","name":"size must still be a number","value":"sneakerLabel(\"Mini\", \"42\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-function-types$cq$, $cq$theory_practice$cq$, $cq$Function Types$cq$, $cq$Functions are values in JavaScript, so they need types too. A **function type** looks like an arrow function with types instead of code:
+
+```ts
+let toCelsius: (fahrenheit: number) => number;
+toCelsius = (f) => Math.round((f - 32) / 1.8);  // f is a number
+```
+
+Read `(fahrenheit: number) => number` as "takes a number, returns a number". The parameter name is just a label; only the types count.
+
+Function types shine for **callbacks**: parameters that are functions.
+
+```ts
+function forecast(temps: number[], convert: (f: number) => number) {
+  return temps.map(convert);
+}
+forecast([50, 68], toCelsius);              // ✓
+forecast([50, 68], (f) => `${f} degrees`);  // ✗ returns a string, not a number
+```
+
+Notice the inline callback `(f) => ...` needs no annotation: TypeScript already knows `f` is a number from the function type.$cq$, $cq$Finish the rocket speed booster:
+
+1. Annotate `toWarp` with the function type `(speed: number) => number`.
+2. Annotate the `boost` parameter of `boostAll` with the same function type, and give `boostAll` the return type `number[]`.
+
+The program should print:
+```
+[ 10, 20, 30 ]
+[ 6, 9 ]
+```$cq$, $cq$`const toWarp: (speed: number) => number = (speed) => speed * 10;`$cq$, $cq$// Annotate toWarp with a function type
+const toWarp = (speed) => speed * 10;
+
+// Type the boost callback and the return value
+function boostAll(speeds: number[], boost) {
+  return speeds.map(boost);
+}
+
+console.log(boostAll([1, 2, 3], toWarp));
+console.log(boostAll([5, 8], (s) => s + 1));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the boosted speeds","value":"[ 10, 20, 30 ]\\n[ 6, 9 ]"},{"type":"code","name":"toWarp has a function type","value":"/toWarp\\s*:\\s*\\(\\s*\\w+\\s*:\\s*number\\s*\\)\\s*=>\\s*number/"},{"type":"code","name":"boost has a function type","value":"/boost\\s*:\\s*\\(\\s*\\w+\\s*:\\s*number\\s*\\)\\s*=>\\s*number/"},{"type":"typeerror","name":"The callback must return a number","value":"boostAll([1], (s) => \"fast\");"},{"type":"typeerror","name":"The callback must accept a number","value":"boostAll([1], (s: string) => 1);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ts-void$cq$, $cq$theory_practice$cq$, $cq$Functions That Return Nothing$cq$, $cq$Some functions do a job (print, update, save) and hand nothing back. Their return type is `void`:
+
+```ts
+function ringBell(platform: number): void {
+  console.log(`Ding! Platform ${platform}`);
+}
+
+const result: string = ringBell(2); // ✗ Type 'void' is not assignable to type 'string'.
+```
+
+`void` also stops you returning a value by accident: `return "done";` inside `ringBell` is an error.
+
+It's common in callback types: `(stop: string) => void` means "a function you call for its effect; I won't use what it returns".
+
+You may also spot `never` one day. It's for functions that never finish at all, such as one that always throws an error. You'll meet it properly later in the course.$cq$, $cq$1. `announce` is marked `: void` but returns a string, so it doesn't type-check. Make it `console.log` the message instead (keep the text and the `: void`).
+2. Write `everyStop(stops: string[], action: (stop: string) => void): void` that calls `action` once for each stop, in order.
+
+The program should print:
+```
+Next stop: Maple Street in 2 min
+Next stop: Old Mill in 5 min
+Now boarding at Maple Street
+Now boarding at Old Mill
+Now boarding at Harbor
+```$cq$, $cq$Inside `everyStop`, `stops.forEach(action);` or a `for...of` loop calling `action(stop)` both work.$cq$, $cq$function announce(station: string, minutes: number): void {
+  return `Next stop: ${station} in ${minutes} min`;
+}
+
+// Write everyStop here
+
+announce("Maple Street", 2);
+announce("Old Mill", 5);
+everyStop(["Maple Street", "Old Mill", "Harbor"], (stop) => {
+  console.log(`Now boarding at ${stop}`);
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the announcements","value":"Next stop: Maple Street in 2 min\\nNext stop: Old Mill in 5 min\\nNow boarding at Maple Street\\nNow boarding at Old Mill\\nNow boarding at Harbor"},{"type":"code","name":"everyStop returns void","value":"/everyStop\\s*\\([\\s\\S]*?\\)\\s*:\\s*void\\s*\\{/"},{"type":"code","name":"action has a function type","value":"/action\\s*:\\s*\\(\\s*\\w+\\s*:\\s*string\\s*\\)\\s*=>\\s*void/"},{"type":"typeerror","name":"announce gives back nothing usable","value":"const message: string = announce(\"Harbor\", 1);"},{"type":"typeerror","name":"action must be a function","value":"everyStop([\"Harbor\"], \"board\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-ts-functions$cq$, $cq$mastery$cq$, $cq$Recap: Typed Functions$cq$, $cq$You can now describe a function completely: typed **parameters**, a **return type**, **optional** (`?`) and **default** parameters, **function types** like `(n: number) => string` for callbacks, and `void` for functions that only do something. Let's put all of it to work on an arcade high-score table.$cq$, $cq$Write four functions:
+
+1. `addScore(scores: number[], points: number): number[]` returns a **new** array with `points` added at the end (`[...scores, points]`).
+2. `bestScore(scores: number[]): number` returns the highest score (`Math.max(...scores)` works).
+3. `formatScore(player: string, points: number, unit: string = "pts"): string` returns `"<player>: <points> <unit>"`.
+4. `printEach(scores: number[], show: (points: number, rank: number) => void): void` calls `show` for every score with its rank (first score is rank `1`).
+
+With the starter's calls, the program should print:
+```
+Best: 410 pts
+Ari: 50 coins
+#1: 120
+#2: 340
+#3: 90
+#4: 410
+```$cq$, $cq$In `printEach`, `scores.forEach((points, i) => show(points, i + 1));` turns indexes into ranks.$cq$, $cq$// Write addScore, bestScore, formatScore and printEach here
+
+let scores: number[] = [120, 340, 90];
+scores = addScore(scores, 410);
+
+console.log(formatScore("Best", bestScore(scores)));
+console.log(formatScore("Ari", 50, "coins"));
+printEach(scores, (points, rank) => {
+  console.log(`#${rank}: ${points}`);
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the score table","value":"Best: 410 pts\\nAri: 50 coins\\n#1: 120\\n#2: 340\\n#3: 90\\n#4: 410"},{"type":"expr","name":"addScore doesn't change the original array","value":"(() => { const a = [1]; const b = addScore(a, 2); return a.length === 1 && b.length === 2 && b[1] === 2; })()"},{"type":"expr","name":"unit defaults to \"pts\"","value":"formatScore(\"Zed\", 5) === \"Zed: 5 pts\""},{"type":"typeerror","name":"bestScore only takes numbers","value":"bestScore([\"100\"]);"},{"type":"typeerror","name":"show receives numbers","value":"printEach([1], (points: string, rank: number) => {});"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$ts-objects$cq$, $cq$Object Types$cq$, $cq$## Object types
+```ts
+let potion: { name: string; heals: number } = { name: "Red Flask", heals: 25 };
+```
+| Object literal | Result |
+|---|---|
+| Missing a property | Error |
+| Wrong property type | Error |
+| Extra property | Error |
+
+## Type aliases
+```ts
+type Train = { name: string; seats: number };
+type Minutes = number;
+type Timetable = Train[];
+
+const express: Train = { name: "Silver Arrow", seats: 300 };
+```
+`type Name = ...` names any type. Capitalised by convention.
+
+## Optional properties
+```ts
+type Song = { title: string; featuring?: string };
+
+function credits(song: Song): string {
+  if (song.featuring) {
+    return `${song.title} ft. ${song.featuring}`;
+  }
+  return song.title;
+}
+```
+`?` means it may be missing (`undefined`). Check it before use.
+
+## readonly
+```ts
+type Badge = { readonly code: string; points: number };
+const days: readonly string[] = ["Mon", "Tue"];
+```
+| Code | Allowed? |
+|---|---|
+| `badge.points = 20` | Yes |
+| `badge.code = "X"` | No |
+| `days.push("Wed")` | No |
+| `days.forEach(...)` | Yes |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-object-types$cq$, $cq$theory_practice$cq$, $cq$Object Types$cq$, $cq$An **object type** lists each property and its type between braces, separated by semicolons:
+
+```ts
+let potion: { name: string; heals: number } = { name: "Red Flask", heals: 25 };
+```
+
+TypeScript then checks the **shape** of every object you use there:
+
+```ts
+potion = { name: "Blue Flask" };                       // ✗ Property 'heals' is missing
+potion = { name: "Blue Flask", heals: "lots" };        // ✗ 'heals' must be a number
+potion = { name: "Blue Flask", heals: 10, fizzy: true }; // ✗ 'fizzy' does not exist in type
+```
+
+That last one surprises people: an **extra** property in an object literal is an error too, because it's usually a typo or a misunderstanding.
+
+The same syntax works for parameters, so a function can say exactly what kind of object it needs, and every `item.name` or `item.heals` you read inside it is checked too.$cq$, $cq$Annotate the `item` parameter of `describeLoot` with the object type `{ name: string; value: number; rare: boolean }`. The function already returns `"<name>: <value> gold"`, with `", rare!"` added for rare items.
+
+The program should print:
+```
+Moon Blade: 250 gold, rare!
+Old Boot: 2 gold
+```$cq$, $cq$`function describeLoot(item: { name: string; value: number; rare: boolean }): string`$cq$, $cq$// Give item an object type
+function describeLoot(item): string {
+  return `${item.name}: ${item.value} gold${item.rare ? ", rare!" : ""}`;
+}
+
+console.log(describeLoot({ name: "Moon Blade", value: 250, rare: true }));
+console.log(describeLoot({ name: "Old Boot", value: 2, rare: false }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both items","value":"Moon Blade: 250 gold, rare!\\nOld Boot: 2 gold"},{"type":"typeok","name":"A complete item is accepted","value":"describeLoot({ name: \"Gem\", value: 5, rare: false });"},{"type":"typeerror","name":"value must be a number","value":"describeLoot({ name: \"Gem\", value: \"lots\", rare: true });"},{"type":"typeerror","name":"Missing properties are rejected","value":"describeLoot({ name: \"Gem\", value: 5 });"},{"type":"typeerror","name":"Extra properties are rejected","value":"describeLoot({ name: \"Gem\", value: 5, rare: true, cursed: true });"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-objects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-type-aliases$cq$, $cq$theory_practice$cq$, $cq$Type Aliases$cq$, $cq$Writing `{ name: string; seats: number }` over and over gets old fast. A **type alias** gives a type a name you can reuse:
+
+```ts
+type Train = { name: string; seats: number; electric: boolean };
+
+const express: Train = { name: "Silver Arrow", seats: 300, electric: true };
+
+function canBoard(train: Train, passengers: number): boolean {
+  return passengers <= train.seats;
+}
+```
+
+`type Name = ...` creates no value and doesn't exist at runtime. It's purely a label for the checker. Alias names start with a capital letter by convention.
+
+Aliases work for **any** type, not just objects: `type Minutes = number;`, `type Timetable = Train[];` or `type Stop = [string, number];`. Change the alias once, and every place that uses it updates.$cq$, $cq$The plant type is written out twice. Create a type alias `Plant` for `{ name: string; waterEvery: number; indoor: boolean }`, then use it for the `garden` array (`Plant[]`) and the `plant` parameter of `needsWater`.
+
+The output stays the same:
+```
+Water the Fern
+Water the Tomato
+```$cq$, $cq$Start with `type Plant = { ... };` at the top, then replace each inline object type with `Plant`.$cq$, $cq$// Create a Plant type alias and use it below
+const garden: { name: string; waterEvery: number; indoor: boolean }[] = [
+  { name: "Fern", waterEvery: 3, indoor: true },
+  { name: "Cactus", waterEvery: 14, indoor: true },
+  { name: "Tomato", waterEvery: 1, indoor: false },
+];
+
+function needsWater(plant: { name: string; waterEvery: number; indoor: boolean }, daysDry: number): boolean {
+  return daysDry >= plant.waterEvery;
+}
+
+garden.forEach((plant) => {
+  if (needsWater(plant, 3)) {
+    console.log(`Water the ${plant.name}`);
+  }
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the plants to water","value":"Water the Fern\\nWater the Tomato"},{"type":"code","name":"garden uses Plant[]","value":"/garden\\s*:\\s*Plant\\[\\]/"},{"type":"code","name":"needsWater takes a Plant","value":"/plant\\s*:\\s*Plant\\b/"},{"type":"typeok","name":"Plant describes a plant","value":"const mint: Plant = { name: \"Mint\", waterEvery: 2, indoor: true };"},{"type":"typeerror","name":"waterEvery must be a number","value":"const mint: Plant = { name: \"Mint\", waterEvery: \"often\", indoor: true };"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-objects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-optional-properties$cq$, $cq$theory_practice$cq$, $cq$Optional Properties$cq$, $cq$Not every object has every detail. Mark a property **optional** with `?` and objects may leave it out:
+
+```ts
+type Song = { title: string; artist: string; featuring?: string };
+
+const a: Song = { title: "Glow", artist: "Lumen" };                     // ✓
+const b: Song = { title: "Drift", artist: "Lumen", featuring: "Vale" }; // ✓
+```
+
+The catch: reading `song.featuring` might give you `undefined`. TypeScript won't let you treat it as a definite string until you check:
+
+```ts
+function credits(song: Song): string {
+  return song.featuring.toUpperCase(); // ✗ 'song.featuring' is possibly 'undefined'.
+}
+```
+
+Wrap it in a check like `if (song.featuring) { ... }` and inside that block TypeScript knows it's a real string.$cq$, $cq$Not every pet has a nickname, so the second call doesn't type-check.
+
+1. Make `nickname` optional in the `Pet` type.
+2. Update `petCard` so it returns `"<name> the <species>, aka <NICKNAME IN CAPITALS>"` when there's a nickname, and just `"<name> the <species>"` when there isn't.
+
+The program should print:
+```
+Mochi the cat, aka MOCHI-MOO
+Rex the dog
+```$cq$, $cq$Use `nickname?: string`, then `if (pet.nickname) { return ...; }` before the shorter `return`.$cq$, $cq$type Pet = { name: string; species: string; nickname: string };
+
+function petCard(pet: Pet): string {
+  // Only add the nickname when there is one
+  return `${pet.name} the ${pet.species}, aka ${pet.nickname.toUpperCase()}`;
+}
+
+console.log(petCard({ name: "Mochi", species: "cat", nickname: "Mochi-moo" }));
+console.log(petCard({ name: "Rex", species: "dog" }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both pet cards","value":"Mochi the cat, aka MOCHI-MOO\\nRex the dog"},{"type":"code","name":"nickname is optional","value":"/nickname\\s*\\?\\s*:\\s*string/"},{"type":"typeok","name":"A pet without a nickname is fine","value":"const pip: Pet = { name: \"Pip\", species: \"parrot\" };"},{"type":"typeerror","name":"A nickname must still be a string","value":"const pip: Pet = { name: \"Pip\", species: \"parrot\", nickname: 7 };"},{"type":"expr","name":"No nickname gives the short card","value":"petCard({ name: \"Pip\", species: \"parrot\" }) === \"Pip the parrot\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-objects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-readonly$cq$, $cq$theory_practice$cq$, $cq$Readonly Properties$cq$, $cq$Some values should never change after an object is created: an ID, a serial number, a birthday. Mark those properties `readonly`:
+
+```ts
+type Badge = { readonly code: string; points: number };
+
+const badge: Badge = { code: "STAR-1", points: 10 };
+badge.points = 20;      // ✓ normal property
+badge.code = "STAR-2";  // ✗ Cannot assign to 'code' because it is a read-only property.
+```
+
+Arrays can be locked too. A `readonly string[]` can be read and looped over, but not changed:
+
+```ts
+const days: readonly string[] = ["Mon", "Tue"];
+days.push("Wed"); // ✗ Property 'push' does not exist on type 'readonly string[]'.
+```
+
+`readonly` is checked only by TypeScript; it costs nothing at runtime. It's simply a promise that no code will change the value.$cq$, $cq$1. In the `Rocket` type, make `serial` a `readonly` property (`fuel` stays changeable).
+2. Make `checklist` a `readonly string[]`.
+
+The program should print:
+```
+ZX-9 fuel: 100%
+1. Fuel ready
+2. Systems ready
+3. Crew ready
+```$cq$, $cq$Write `readonly` right before the property name: `readonly serial: string`. For the array, `const checklist: readonly string[] = ...`.$cq$, $cq$// Make serial readonly
+type Rocket = { serial: string; fuel: number };
+
+const falcon: Rocket = { serial: "ZX-9", fuel: 40 };
+// Make checklist a readonly array of strings
+const checklist: string[] = ["Fuel", "Systems", "Crew"];
+
+function refuel(rocket: Rocket, amount: number): void {
+  rocket.fuel += amount;
+}
+
+refuel(falcon, 60);
+console.log(`${falcon.serial} fuel: ${falcon.fuel}%`);
+checklist.forEach((step, i) => {
+  console.log(`${i + 1}. ${step} ready`);
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the launch report","value":"ZX-9 fuel: 100%\\n1. Fuel ready\\n2. Systems ready\\n3. Crew ready"},{"type":"typeerror","name":"serial can't be changed","value":"falcon.serial = \"ZX-10\";"},{"type":"typeok","name":"fuel can still change","value":"falcon.fuel = 75;"},{"type":"typeerror","name":"checklist can't grow","value":"checklist.push(\"Snacks\");"},{"type":"code","name":"serial is marked readonly","value":"/readonly\\s+serial/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-objects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ts-objects$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$The kitchen needs a recipe book that can't be scribbled on by accident! Combine a type alias, an optional property and `readonly` to describe recipes safely, then pick out the quick ones for a busy weeknight.$cq$, $cq$1. Create a type alias `Recipe` with: `readonly id: number`, `title: string`, `minutes: number`, `vegetarian: boolean`, and an optional `tip: string`.
+2. Annotate `cookbook` as `readonly Recipe[]`.
+3. Write `quickRecipes(recipes: readonly Recipe[], maxMinutes: number): Recipe[]` that returns the recipes taking `maxMinutes` or less.
+4. Write `recipeLine(recipe: Recipe): string` that returns `"#<id> <title> (<minutes> min)"`, followed by `" [veg]"` if vegetarian, followed by `" - tip: <tip>"` if there is a tip.
+
+The starter prints the quick recipes, so the program should print:
+```
+#1 Miso Soup (15 min) [veg] - tip: Add the miso last
+#3 Avocado Toast (10 min) [veg]
+#5 Tuna Melt (12 min)
+```$cq$, $cq$Build the line step by step: `let line = ...;` then `if (recipe.vegetarian) { line += " [veg]"; }` and the same for `tip`. `filter` works on readonly arrays and returns a normal array.$cq$, $cq$// 1. Create the Recipe type alias
+
+// 2. Annotate cookbook as readonly Recipe[]
+const cookbook = [
+  { id: 1, title: "Miso Soup", minutes: 15, vegetarian: true, tip: "Add the miso last" },
+  { id: 2, title: "Beef Stew", minutes: 120, vegetarian: false },
+  { id: 3, title: "Avocado Toast", minutes: 10, vegetarian: true },
+  { id: 4, title: "Pad Thai", minutes: 25, vegetarian: false, tip: "Soak the noodles first" },
+  { id: 5, title: "Tuna Melt", minutes: 12, vegetarian: false },
+];
+
+// 3. Write quickRecipes
+
+// 4. Write recipeLine
+
+quickRecipes(cookbook, 20).forEach((recipe) => {
+  console.log(recipeLine(recipe));
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the quick recipes","value":"#1 Miso Soup (15 min) [veg] - tip: Add the miso last\\n#3 Avocado Toast (10 min) [veg]\\n#5 Tuna Melt (12 min)"},{"type":"typeok","name":"tip is optional","value":"const salad: Recipe = { id: 9, title: \"Salad\", minutes: 5, vegetarian: true };"},{"type":"typeerror","name":"A recipe's id can't change","value":"cookbook[0].id = 42;"},{"type":"typeerror","name":"The cookbook can't be changed","value":"cookbook.push(cookbook[0]);"},{"type":"expr","name":"quickRecipes filters by time","value":"quickRecipes(cookbook, 10).length === 1 && quickRecipes(cookbook, 200).length === 5"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-objects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$ts-interfaces$cq$, $cq$Interfaces$cq$, $cq$## Declaring an interface
+```ts
+interface Pet {
+  name: string;
+  age: number;
+  nickname?: string;    // optional
+  readonly id: number;  // can't be reassigned
+}
+
+const mochi: Pet = { id: 1, name: "Mochi", age: 2 };
+```
+
+## interface vs type
+```ts
+interface Tile { x: number; y: number }
+type Tile2 = { x: number; y: number };
+type Score = number;   // only `type` can name non-objects
+```
+| | `interface` | `type` |
+|---|---|---|
+| Object shapes | Yes | Yes |
+| Other types (`number`, `string[]`...) | No | Yes |
+| Extend with | `extends` | `&` |
+
+## Extending
+```ts
+interface Player { name: string; score: number }
+interface Champion extends Player { title: string }
+
+const ace: Champion = { name: "Zed", score: 10, title: "Ace" };
+const p: Player = ace;   // a Champion is also a Player
+```
+
+## Intersections
+```ts
+type Ship = { name: string };
+type Armed = { lasers: number };
+type Warship = Ship & Armed;   // has name AND lasers
+```
+
+## Index signatures
+```ts
+interface Scoreboard {
+  [player: string]: number;
+}
+
+const board: Scoreboard = { Ada: 120 };
+board["Lin"] = 95;       // any string key
+board["Bo"] = "high";    // ✗ values must be numbers
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-interface-intro$cq$, $cq$theory_practice$cq$, $cq$Meet Interfaces$cq$, $cq$An **interface** is another way to name an object shape. It looks a lot like a type alias, minus the `=`:
+
+```ts
+interface Plushie {
+  name: string;
+  color: string;
+  squeaks: boolean;
+}
+
+const bunny: Plushie = { name: "Clover", color: "pink", squeaks: true };
+const bear: Plushie = { name: "Toffee", color: "brown" }; // ✗ Property 'squeaks' is missing
+```
+
+Everything you learned about object types still applies: missing or extra properties are errors, and you can use `?` and `readonly` inside an interface.
+
+So which should you pick, `interface` or `type`? For object shapes, both work and plenty of teams use either. A handy rule: use `interface` for object shapes you'll build on (you'll see why in the next lesson), and `type` for everything else, like `type Score = number`. The compiler checks them the same way.$cq$, $cq$Declare an `interface Pet` with three properties: `name` (`string`), `species` (`string`) and `age` (`number`).
+
+Then annotate the parameter of `describePet` as `Pet` and give the function a `string` return type. The program should print:
+
+`Mochi the cat is 2 years old`
+`Biscuit the rabbit is 4 years old`$cq$, $cq$`interface Pet { name: string; species: string; age: number; }`, then `function describePet(pet: Pet): string`.$cq$, $cq$// Declare the Pet interface here
+
+
+function describePet(pet) {
+  return `${pet.name} the ${pet.species} is ${pet.age} years old`;
+}
+
+console.log(describePet({ name: "Mochi", species: "cat", age: 2 }));
+console.log(describePet({ name: "Biscuit", species: "rabbit", age: 4 }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both pets","value":"Mochi the cat is 2 years old\\nBiscuit the rabbit is 4 years old"},{"type":"code","name":"Declares an interface named Pet","value":"/interface\\s+Pet\\b/"},{"type":"typeok","name":"A full pet fits the interface","value":"const rex: Pet = { name: \"Rex\", species: \"dog\", age: 3 };"},{"type":"typeerror","name":"A pet without an age is rejected","value":"describePet({ name: \"Pip\", species: \"parrot\" });"},{"type":"typeerror","name":"age must be a number","value":"const bad: Pet = { name: \"Pip\", species: \"parrot\", age: \"old\" };"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-interfaces$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-interface-extends$cq$, $cq$theory_practice$cq$, $cq$Extending Interfaces$cq$, $cq$Often one shape is "the same as another, plus a bit more". Instead of copying properties, an interface can **extend** another one:
+
+```ts
+interface Plant {
+  name: string;
+  waterEveryDays: number;
+}
+
+interface FloweringPlant extends Plant {
+  bloomColor: string;
+}
+
+const tulip: FloweringPlant = { name: "Tulip", waterEveryDays: 3, bloomColor: "red" };
+```
+
+`FloweringPlant` has all of `Plant`'s properties plus `bloomColor`. Leave out `name` and you get an error, just as if you had written that property yourself.
+
+There's a bonus: a `FloweringPlant` **is also a** `Plant`. Any function that accepts a `Plant` happily takes `tulip` too, because it has everything a `Plant` needs. An interface can even extend several others at once: `interface Rose extends FloweringPlant, Thorny { ... }`.$cq$, $cq$`Player` is already declared. Declare an `interface Champion` that **extends** `Player` and adds a `title` property of type `string`.
+
+The program should then print:
+
+`Pixel: 9800 points`
+`Grandmaster Pixel wins with 9800 points!`$cq$, $cq$`interface Champion extends Player { title: string; }`$cq$, $cq$interface Player {
+  name: string;
+  score: number;
+}
+
+// Declare Champion here (it extends Player)
+
+
+function showScore(player: Player): string {
+  return `${player.name}: ${player.score} points`;
+}
+
+function announce(champ: Champion): string {
+  return `${champ.title} ${champ.name} wins with ${champ.score} points!`;
+}
+
+const winner: Champion = { name: "Pixel", score: 9800, title: "Grandmaster" };
+console.log(showScore(winner));
+console.log(announce(winner));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the score and the announcement","value":"Pixel: 9800 points\\nGrandmaster Pixel wins with 9800 points!"},{"type":"code","name":"Champion extends Player","value":"/interface\\s+Champion\\s+extends\\s+Player\\b/"},{"type":"typeok","name":"A champion has the player properties plus a title","value":"const ace: Champion = { name: \"Zed\", score: 10, title: \"Ace\" };"},{"type":"typeerror","name":"A champion needs a title","value":"const noTitle: Champion = { name: \"Zed\", score: 10 };"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-interfaces$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-intersections$cq$, $cq$theory_practice$cq$, $cq$Intersection Types$cq$, $cq$An **intersection** glues types together with `&`. The result has every property from each part:
+
+```ts
+type Recipe = { title: string; minutes: number };
+type Vegan = { plantBased: true };
+
+type VeganRecipe = Recipe & Vegan;
+
+const curry: VeganRecipe = { title: "Chickpea curry", minutes: 30, plantBased: true };
+const toast: VeganRecipe = { title: "Toast", minutes: 5 }; // ✗ Property 'plantBased' is missing
+```
+
+Read `A & B` as "an A **and** a B at the same time".
+
+This is close to `extends`, but you don't need to declare a new interface: you combine existing shapes on the spot. That makes intersections handy for mixing small, reusable pieces like `HasId & HasPrice`. It works with interfaces too: if `Recipe` were an interface, `Recipe & Vegan` would be just as fine.
+
+You can use an intersection anywhere a type goes, even directly on a parameter: `function cook(r: Recipe & Vegan)`.$cq$, $cq$`Ship` and `Armed` are already declared. Create a type alias `Warship` that is the intersection of `Ship` and `Armed`, then use it as the parameter type of `describeWarship` (return type `string`).
+
+The program should print `Hawk: 4 crew, 2 lasers`.$cq$, $cq$`type Warship = Ship & Armed;` and `function describeWarship(ship: Warship): string`.$cq$, $cq$type Ship = {
+  name: string;
+  crew: number;
+};
+
+type Armed = {
+  lasers: number;
+};
+
+// Create the Warship type here
+
+
+function describeWarship(ship) {
+  return `${ship.name}: ${ship.crew} crew, ${ship.lasers} lasers`;
+}
+
+console.log(describeWarship({ name: "Hawk", crew: 4, lasers: 2 }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the warship","value":"Hawk: 4 crew, 2 lasers"},{"type":"code","name":"Warship is Ship & Armed","value":"/type\\s+Warship\\s*=\\s*(Ship\\s*&\\s*Armed|Armed\\s*&\\s*Ship)/"},{"type":"typeok","name":"A warship has all three properties","value":"const w: Warship = { name: \"Kite\", crew: 2, lasers: 1 };"},{"type":"typeerror","name":"A warship without lasers is rejected","value":"describeWarship({ name: \"Kite\", crew: 2 });"},{"type":"typeerror","name":"A warship without a name is rejected","value":"describeWarship({ crew: 2, lasers: 1 });"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-interfaces$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-index-signatures$cq$, $cq$theory_practice$cq$, $cq$Index Signatures$cq$, $cq$Sometimes you don't know the property names ahead of time, only what kind of values they hold. Think of a scoreboard where any player's name can become a key. An **index signature** describes that:
+
+```ts
+interface Scoreboard {
+  [player: string]: number;
+}
+
+const scores: Scoreboard = { Ada: 120, Kofi: 95 };
+scores["Lin"] = 140;      // any string key is fine
+scores["Rosa"] = "lots"; // ✗ Type 'string' is not assignable to type 'number'
+```
+
+Read `[player: string]: number` as "every string key maps to a number". The name `player` is just a label to make it readable.
+
+Without the index signature, TypeScript fixes the object's shape from its starting value, so `scores["Lin"] = 140` would be an error: `Property 'Lin' does not exist`.
+
+You can loop over such an object with `for...in` or `Object.values(...)`, and every value is a `number`.$cq$, $cq$Declare an `interface SeedStock` with an index signature: any `string` key maps to a `number`. Annotate `stock` as `SeedStock`.
+
+Then complete `function countPackets(seeds: SeedStock): number` so it returns the sum of all the values. The program should print:
+
+`Seed types: 3`
+`Total packets: 25`$cq$, $cq$`interface SeedStock { [seed: string]: number; }`. For the sum, `Object.values(seeds)` gives you a `number[]` you can `reduce`.$cq$, $cq$// Declare the SeedStock interface here
+
+
+const stock = { tomato: 12, basil: 5 };
+stock["sunflower"] = 8;
+
+function countPackets(seeds) {
+  // ...
+}
+
+console.log(`Seed types: ${Object.keys(stock).length}`);
+console.log(`Total packets: ${countPackets(stock)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the seed summary","value":"Seed types: 3\\nTotal packets: 25"},{"type":"code","name":"SeedStock has a string-to-number index signature","value":"/interface\\s+SeedStock\\s*\\{\\s*\\[\\s*\\w+\\s*:\\s*string\\s*\\]\\s*:\\s*number/"},{"type":"typeok","name":"New seed names can be added to stock","value":"stock[\"mint\"] = 3;"},{"type":"typeerror","name":"Values must be numbers","value":"stock[\"mint\"] = \"lots\";"},{"type":"expr","name":"countPackets adds up any stock","value":"countPackets({ carrot: 4, pea: 6, kale: 1 }) === 11"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-interfaces$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ts-interfaces$cq$, $cq$mastery$cq$, $cq$Recap: Interfaces$cq$, $cq$Quick recap of the chapter:
+
+- `interface Song { title: string; }` names an object shape, just like a type alias.
+- `interface B extends A { ... }` takes `A`'s properties and adds more. A `B` fits anywhere an `A` is expected.
+- `A & B` (an intersection) combines shapes on the spot.
+- `{ [key: string]: number }` (an index signature) allows any key, as long as the value has the right type.
+
+Time to put them together in a playlist app.$cq$, $cq$Write the types for this playlist app (the function bodies and data are already there):
+
+- `interface Song` with `title` (`string`) and `seconds` (`number`).
+- `interface Playlist` with `name` (`string`) and `songs` (`Song[]`).
+- `interface SharedPlaylist` that **extends** `Playlist` and adds `owner` (`string`).
+- `interface PlayCounts` with an index signature: any `string` key maps to a `number`.
+
+Then add the annotations: `totalSeconds(list: Playlist): number`, `describe(list: SharedPlaylist): string`, `mostPlayed(counts: PlayCounts): string`, `roadTrip: SharedPlaylist` and `plays: PlayCounts`. The program should print:
+
+`Road Trip by Juno: 3 songs, 545 seconds`
+`Most played: Desert Lights`$cq$, $cq$Start with `Song`, then `Playlist` (it uses `Song[]`), then `interface SharedPlaylist extends Playlist { owner: string; }`.$cq$, $cq$// Declare Song, Playlist, SharedPlaylist and PlayCounts here
+
+
+// Add the parameter and return types
+function totalSeconds(list) {
+  return list.songs.reduce((sum, song) => sum + song.seconds, 0);
+}
+
+function describe(list) {
+  return `${list.name} by ${list.owner}: ${list.songs.length} songs, ${totalSeconds(list)} seconds`;
+}
+
+function mostPlayed(counts) {
+  let best = "";
+  let max = -1;
+  for (const title in counts) {
+    if (counts[title] > max) {
+      max = counts[title];
+      best = title;
+    }
+  }
+  return best;
+}
+
+const roadTrip = {
+  name: "Road Trip",
+  owner: "Juno",
+  songs: [
+    { title: "Open Highway", seconds: 210 },
+    { title: "Desert Lights", seconds: 185 },
+    { title: "Gas Station Tacos", seconds: 150 },
+  ],
+};
+
+const plays = { "Open Highway": 12, "Desert Lights": 30, "Gas Station Tacos": 7 };
+
+console.log(describe(roadTrip));
+console.log(`Most played: ${mostPlayed(plays)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the playlist summary","value":"Road Trip by Juno: 3 songs, 545 seconds\\nMost played: Desert Lights"},{"type":"code","name":"SharedPlaylist extends Playlist","value":"/interface\\s+SharedPlaylist\\s+extends\\s+Playlist\\b/"},{"type":"code","name":"PlayCounts has a string-to-number index signature","value":"/interface\\s+PlayCounts\\s*\\{\\s*\\[\\s*\\w+\\s*:\\s*string\\s*\\]\\s*:\\s*number/"},{"type":"typeerror","name":"describe needs a playlist with an owner","value":"describe({ name: \"Chill\", songs: [] });"},{"type":"typeerror","name":"Song lengths must be numbers","value":"totalSeconds({ name: \"Chill\", songs: [{ title: \"Rain\", seconds: \"200\" }] });"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-interfaces$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$ts-project-cargo$cq$, $cq$Project: Cargo Manifest$cq$, $cq$## The Crate shape
+```ts
+interface Crate {
+  readonly id: number;
+  label: string;
+  kg: number;
+  fragile?: boolean;
+}
+
+const hold: Crate[] = [{ id: 1, label: "Moon rocks", kg: 120 }];
+```
+
+## Functions over Crate[]
+```ts
+function totalWeight(crates: Crate[]): number {
+  return crates.reduce((sum, c) => sum + c.kg, 0);
+}
+
+function crateLabel(crates: Crate[], id: number): string {
+  const crate = crates.find((c) => c.id === id);
+  return crate ? crate.label : "Unknown crate";   // find may return nothing
+}
+```
+
+## Optional and readonly
+| Property | Meaning |
+|---|---|
+| `readonly id: number` | Set once, `crate.id = 7` is an error |
+| `fragile?: boolean` | May be left out (then it's `undefined`) |
+
+## Extending for special crates
+```ts
+interface HazardousCrate extends Crate {
+  hazard: string;
+}
+
+const acid: HazardousCrate = { id: 4, label: "Comet acid", kg: 40, hazard: "corrosive" };
+hold.push(acid);   // still a Crate
+```
+
+## Printing with void
+```ts
+function printManifest(crates: Crate[]): void {
+  for (const c of crates) {
+    console.log(`#${c.id} ${c.label}: ${c.kg} kg`);
+  }
+}
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-cargo-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Load the Hold$cq$, $cq$Welcome aboard the freighter **Stardust**! You're the new cargo officer, and over the next four steps you'll build a small, fully typed cargo manifest.
+
+Every crate in the hold has an `id`, a `label` and a weight in `kg`. Describing that shape once with an interface means every crate you add later gets checked automatically:
+
+```ts
+interface Satellite {
+  code: string;
+  orbitKm: number;
+}
+
+const fleet: Satellite[] = [{ code: "SAT-1", orbitKm: 550 }];
+```
+
+`Satellite[]` means "an array where every item is a `Satellite`". Push something with the wrong shape and TypeScript refuses before the ship leaves the dock.$cq$, $cq$Declare an `interface Crate` with `id` (`number`), `label` (`string`) and `kg` (`number`). Then annotate `hold` as `Crate[]`.
+
+Keep the three crates as they are. The program should print `Crates loaded: 3`.$cq$, $cq$`interface Crate { id: number; label: string; kg: number; }` and `const hold: Crate[] = [...]`.$cq$, $cq$// Declare the Crate interface here
+
+
+const hold = [
+  { id: 1, label: "Moon rocks", kg: 120 },
+  { id: 2, label: "Oxygen tanks", kg: 80 },
+  { id: 3, label: "Space noodles", kg: 25 },
+];
+
+console.log(`Crates loaded: ${hold.length}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the crate count","value":"Crates loaded: 3"},{"type":"code","name":"Declares an interface named Crate","value":"/interface\\s+Crate\\b/"},{"type":"code","name":"hold is annotated as Crate[]","value":"/hold\\s*:\\s*Crate\\[\\]/"},{"type":"typeok","name":"A correct crate can be pushed","value":"hold.push({ id: 4, label: \"Ice\", kg: 90 });"},{"type":"typeerror","name":"A crate with a text weight is rejected","value":"const odd: Crate = { id: 5, label: \"Ice\", kg: \"90\" };"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cargo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-cargo-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Weigh and Find$cq$, $cq$The captain wants two quick answers: how heavy is the hold, and what's in crate number X?
+
+Because `hold` is a `Crate[]`, functions can take a `Crate[]` parameter, and inside callbacks like `reduce` or `find` TypeScript already knows each item is a `Crate`, so `c.kg` is a `number` and `c.label` is a `string`.
+
+One catch: `find` might not find anything, so its result could be missing. Check it before using it:
+
+```ts
+const crate = crates.find((c) => c.id === id);
+return crate ? crate.label : "Unknown crate";
+```
+
+TypeScript notices that check and lets you read `crate.label` safely. You'll learn exactly how this works in the Unions chapter.$cq$, $cq$Below the `// Step 2` comment, write two functions:
+
+- `totalWeight(crates: Crate[]): number` returns the sum of all `kg` values.
+- `crateLabel(crates: Crate[], id: number): string` returns the label of the crate with that `id`, or `"Unknown crate"` if there isn't one.
+
+Then add these two lines at the end:
+
+```ts
+console.log(`Total weight: ${totalWeight(hold)} kg`);
+console.log(`Crate 2: ${crateLabel(hold, 2)}`);
+```
+
+The program should print:
+
+`Crates loaded: 3`
+`Total weight: 225 kg`
+`Crate 2: Oxygen tanks`$cq$, $cq$`crates.reduce((sum, c) => sum + c.kg, 0)` adds up the weights.$cq$, $cq$interface Crate {
+  id: number;
+  label: string;
+  kg: number;
+}
+
+const hold: Crate[] = [
+  { id: 1, label: "Moon rocks", kg: 120 },
+  { id: 2, label: "Oxygen tanks", kg: 80 },
+  { id: 3, label: "Space noodles", kg: 25 },
+];
+
+console.log(`Crates loaded: ${hold.length}`);
+
+// Step 2: write totalWeight and crateLabel, then print the results$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the count, weight and crate 2","value":"Crates loaded: 3\\nTotal weight: 225 kg\\nCrate 2: Oxygen tanks"},{"type":"expr","name":"totalWeight adds up any crates","value":"totalWeight([{ id: 9, label: \"a\", kg: 5 }, { id: 8, label: \"b\", kg: 7 }]) === 12"},{"type":"expr","name":"crateLabel handles a missing id","value":"crateLabel(hold, 99) === \"Unknown crate\""},{"type":"typeerror","name":"totalWeight only accepts crates","value":"totalWeight([\"Moon rocks\"]);"},{"type":"typeerror","name":"crateLabel needs a number id","value":"crateLabel(hold, \"2\");"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cargo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-cargo-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Fragile and Fixed$cq$, $cq$Two new rules from the dock crew:
+
+1. A crate's `id` is stamped on at loading and must **never change**. Mark it `readonly`, and any later `crate.id = ...` becomes a type error.
+2. Some crates are **fragile**, but most aren't. An optional property (`fragile?: boolean`) lets you set it only where it matters.
+
+```ts
+interface Parcel {
+  readonly trackingCode: string;
+  express?: boolean;
+}
+```
+
+Remember that an optional property may be `undefined`, so compare it explicitly (`p.express === true`) or check it before relying on it.$cq$, $cq$Update the `Crate` interface: make `id` **readonly** and add an optional `fragile` property of type `boolean`. Mark the **Oxygen tanks** crate as `fragile: true`.
+
+Then, below the `// Step 3` comment, write `fragileLabels(crates: Crate[]): string[]` that returns the labels of the crates whose `fragile` is `true`, and print them:
+
+```ts
+console.log(`Fragile: ${fragileLabels(hold).join(", ")}`);
+```
+
+The program should print:
+
+`Crates loaded: 3`
+`Total weight: 225 kg`
+`Crate 2: Oxygen tanks`
+`Fragile: Oxygen tanks`$cq$, $cq$`crates.filter((c) => c.fragile === true).map((c) => c.label)`$cq$, $cq$interface Crate {
+  id: number;
+  label: string;
+  kg: number;
+}
+
+const hold: Crate[] = [
+  { id: 1, label: "Moon rocks", kg: 120 },
+  { id: 2, label: "Oxygen tanks", kg: 80 },
+  { id: 3, label: "Space noodles", kg: 25 },
+];
+
+console.log(`Crates loaded: ${hold.length}`);
+
+function totalWeight(crates: Crate[]): number {
+  return crates.reduce((sum, c) => sum + c.kg, 0);
+}
+
+function crateLabel(crates: Crate[], id: number): string {
+  const crate = crates.find((c) => c.id === id);
+  return crate ? crate.label : "Unknown crate";
+}
+
+console.log(`Total weight: ${totalWeight(hold)} kg`);
+console.log(`Crate 2: ${crateLabel(hold, 2)}`);
+
+// Step 3: update Crate (readonly id, optional fragile), mark the oxygen tanks, then write fragileLabels$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the fragile crates too","value":"Crates loaded: 3\\nTotal weight: 225 kg\\nCrate 2: Oxygen tanks\\nFragile: Oxygen tanks"},{"type":"typeerror","name":"A crate's id can't be changed","value":"hold[0].id = 7;"},{"type":"typeok","name":"A crate can be marked fragile","value":"const glass: Crate = { id: 6, label: \"Glass domes\", kg: 4, fragile: true };"},{"type":"typeok","name":"fragile can be left out","value":"const socks: Crate = { id: 7, label: \"Socks\", kg: 2 };"},{"type":"expr","name":"fragileLabels picks only fragile crates","value":"fragileLabels([{ id: 1, label: \"a\", kg: 1, fragile: true }, { id: 2, label: \"b\", kg: 1 }, { id: 3, label: \"c\", kg: 1, fragile: true }]).join() === \"a,c\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cargo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-cargo-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Hazards and the Manifest$cq$, $cq$A last-minute delivery arrives: a barrel of **comet acid**. Hazardous crates are normal crates with one extra piece of information, the kind of `hazard`. That's a perfect job for `extends`:
+
+```ts
+interface ExpressParcel extends Parcel {
+  deadline: string;
+}
+```
+
+Since a hazardous crate **is also a** `Crate`, it can go straight into `hold` and through every function that takes `Crate[]`. Only the functions that need the hazard ask for the more specific type.
+
+Finally, the port authority wants a printed manifest. A function that only prints and returns nothing gets a `void` return type.$cq$, $cq$Below the `// Step 4` comment:
+
+1. Declare `interface HazardousCrate` that **extends** `Crate` and adds `hazard` (`string`).
+2. Create `const acid: HazardousCrate = { id: 4, label: "Comet acid", kg: 40, hazard: "corrosive" };` and push it into `hold`.
+3. Write `printManifest(crates: Crate[]): void` that prints `=== Manifest ===`, then one line per crate like `#2 Oxygen tanks: 80 kg (fragile)` (add ` (fragile)` only for fragile crates, otherwise `#1 Moon rocks: 120 kg`), then `Total: <count> crates, <weight> kg` (use `totalWeight`).
+4. Write `hazardWarning(crate: HazardousCrate): string` that returns `Warning: <label> is <hazard>`.
+5. Call `printManifest(hold);` then `console.log(hazardWarning(acid));`
+
+The full output should be:
+
+`Crates loaded: 3`
+`Total weight: 225 kg`
+`Crate 2: Oxygen tanks`
+`Fragile: Oxygen tanks`
+`=== Manifest ===`
+`#1 Moon rocks: 120 kg`
+`#2 Oxygen tanks: 80 kg (fragile)`
+`#3 Space noodles: 25 kg`
+`#4 Comet acid: 40 kg`
+`Total: 4 crates, 265 kg`
+`Warning: Comet acid is corrosive`$cq$, $cq$Inside the loop: `const note = c.fragile ? " (fragile)" : "";` then log `` `#${c.id} ${c.label}: ${c.kg} kg${note}` ``.$cq$, $cq$interface Crate {
+  readonly id: number;
+  label: string;
+  kg: number;
+  fragile?: boolean;
+}
+
+const hold: Crate[] = [
+  { id: 1, label: "Moon rocks", kg: 120 },
+  { id: 2, label: "Oxygen tanks", kg: 80, fragile: true },
+  { id: 3, label: "Space noodles", kg: 25 },
+];
+
+console.log(`Crates loaded: ${hold.length}`);
+
+function totalWeight(crates: Crate[]): number {
+  return crates.reduce((sum, c) => sum + c.kg, 0);
+}
+
+function crateLabel(crates: Crate[], id: number): string {
+  const crate = crates.find((c) => c.id === id);
+  return crate ? crate.label : "Unknown crate";
+}
+
+console.log(`Total weight: ${totalWeight(hold)} kg`);
+console.log(`Crate 2: ${crateLabel(hold, 2)}`);
+
+function fragileLabels(crates: Crate[]): string[] {
+  return crates.filter((c) => c.fragile === true).map((c) => c.label);
+}
+
+console.log(`Fragile: ${fragileLabels(hold).join(", ")}`);
+
+// Step 4: HazardousCrate, the acid crate, printManifest and hazardWarning$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full manifest","value":"Crates loaded: 3\\nTotal weight: 225 kg\\nCrate 2: Oxygen tanks\\nFragile: Oxygen tanks\\n=== Manifest ===\\n#1 Moon rocks: 120 kg\\n#2 Oxygen tanks: 80 kg (fragile)\\n#3 Space noodles: 25 kg\\n#4 Comet acid: 40 kg\\nTotal: 4 crates, 265 kg\\nWarning: Comet acid is corrosive"},{"type":"code","name":"HazardousCrate extends Crate","value":"/interface\\s+HazardousCrate\\s+extends\\s+Crate\\b/"},{"type":"code","name":"printManifest returns void","value":"/function\\s+printManifest\\s*\\([^)]*\\)\\s*:\\s*void/"},{"type":"typeok","name":"A hazardous crate has every crate property plus a hazard","value":"const fuel: HazardousCrate = { id: 5, label: \"Fuel cells\", kg: 10, hazard: \"flammable\" };"},{"type":"typeerror","name":"hazardWarning needs a crate with a hazard","value":"hazardWarning({ id: 5, label: \"Fuel cells\", kg: 10 });"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cargo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$ts-unions$cq$, $cq$Unions and Literals$cq$, $cq$## Union types
+```ts
+let locker: number | string = 12;
+locker = "B4";     // fine
+locker = true;     // ✗ not in the union
+```
+Without narrowing, you can only use what **every** member supports.
+
+## Literal types
+```ts
+type Difficulty = "easy" | "normal" | "hard";
+type DiceRoll = 1 | 2 | 3 | 4 | 5 | 6;
+
+const mode = "easy";            // type "easy"
+let pick: Difficulty = "hard";  // annotate let, or it widens to string
+```
+
+## Narrowing
+| Check | Narrows to |
+|---|---|
+| `typeof x === "string"` | `string` |
+| `typeof x === "number"` | `number` |
+| `"wheels" in bot` | members with a `wheels` property |
+| `Array.isArray(x)` | the array member |
+| `x !== null` | everything except `null` |
+
+```ts
+function priceTag(price: number | string): string {
+  if (typeof price === "number") {
+    return `${price.toFixed(2)} coins`;
+  }
+  return price.toUpperCase();   // only string is left
+}
+```
+
+## null and undefined
+```ts
+function waterNote(lastWatered: string | null): string {
+  if (lastWatered === null) {
+    return "Never watered";
+  }
+  return `Watered on ${lastWatered}`;
+}
+```
+
+## ?. and ??
+```ts
+plant.tag?.color             // undefined if tag is missing
+plant.tag?.color ?? "none"   // fallback for null / undefined
+0 ?? 5                       // 0  (?? keeps 0 and "")
+0 || 5                       // 5  (|| replaces them)
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-union-types$cq$, $cq$theory_practice$cq$, $cq$Union Types$cq$, $cq$Some values come in more than one form. A locker might be labelled `12` or `"B4"`. A **union type** says "this OR that" with a `|`:
+
+```ts
+let locker: number | string = 12;
+locker = "B4";   // fine, strings are allowed too
+locker = true;   // ✗ Type 'boolean' is not assignable to type 'string | number'
+```
+
+Unions work on parameters as well: `function openLocker(code: number | string)` accepts both.
+
+There's one rule to know: with a union, TypeScript only lets you do things that work for **every** member. Template strings and `console.log` are fine for both, but this isn't:
+
+```ts
+function shout(code: number | string) {
+  return code.toUpperCase(); // ✗ Property 'toUpperCase' does not exist on type 'string | number'
+}
+```
+
+Numbers don't have `toUpperCase`, so TypeScript stops you. In the next lessons you'll learn how to check which member you have.$cq$, $cq$This arcade code has two type errors. Fix them by changing the types (not the values):
+
+- `formatSeat` should accept a `number` **or** a `string` (`number | string`).
+- `reward` should be able to hold a `number` **or** a `string`.
+
+The program should print:
+
+`Seat 14`
+`Seat B7`
+`Reward: 50`
+`Reward: Mystery box`$cq$, $cq$Annotate with a union: `seat: number | string` and `let reward: number | string = 50;`.$cq$, $cq$function formatSeat(seat: number): string {
+  return `Seat ${seat}`;
+}
+
+console.log(formatSeat(14));
+console.log(formatSeat("B7"));
+
+let reward = 50;
+console.log(`Reward: ${reward}`);
+reward = "Mystery box";
+console.log(`Reward: ${reward}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both seats and both rewards","value":"Seat 14\\nSeat B7\\nReward: 50\\nReward: Mystery box"},{"type":"code","name":"reward is annotated with a union","value":"/reward\\s*:\\s*(number\\s*\\|\\s*string|string\\s*\\|\\s*number)/"},{"type":"typeok","name":"formatSeat accepts numbers and strings","value":"formatSeat(3); formatSeat(\"C2\");"},{"type":"typeerror","name":"formatSeat rejects booleans","value":"formatSeat(true);"},{"type":"typeerror","name":"reward can't hold a boolean","value":"reward = false;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-literal-types$cq$, $cq$theory_practice$cq$, $cq$Literal Types$cq$, $cq$A type can be one **exact value**. `"small"` as a type means "only the string `"small"`". On its own that's not very useful, but in a union it becomes a list of allowed choices:
+
+```ts
+type CupSize = "small" | "medium" | "large";
+
+let order: CupSize = "medium";
+order = "huge"; // ✗ Type '"huge"' is not assignable to type 'CupSize'
+```
+
+Typos are caught too: `"meduim"` is rejected immediately. Numbers work the same way: `type DiceRoll = 1 | 2 | 3 | 4 | 5 | 6;`.
+
+One thing to watch: `const pick = "large"` gets the literal type `"large"` because a `const` never changes. But `let pick = "large"` is widened to plain `string`, since it could change later. Passing a plain `string` where a `CupSize` is expected is an error, so annotate the `let` (`let pick: CupSize = "large"`).$cq$, $cq$Create `type Difficulty` that allows only `"easy"`, `"normal"` and `"hard"`. Then change the parameter of `enemyCount` from `string` to `Difficulty`, and annotate `levels` as `Difficulty[]`.
+
+The program should print:
+
+`easy: 3 enemies`
+`normal: 6 enemies`
+`hard: 10 enemies`$cq$, $cq$`type Difficulty = "easy" | "normal" | "hard";`$cq$, $cq$// Create the Difficulty type here
+
+
+function enemyCount(level: string): number {
+  if (level === "easy") {
+    return 3;
+  }
+  if (level === "normal") {
+    return 6;
+  }
+  return 10;
+}
+
+const levels = ["easy", "normal", "hard"];
+for (const level of levels) {
+  console.log(`${level}: ${enemyCount(level)} enemies`);
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the enemies per level","value":"easy: 3 enemies\\nnormal: 6 enemies\\nhard: 10 enemies"},{"type":"code","name":"Declares the Difficulty type","value":"/type\\s+Difficulty\\s*=/"},{"type":"typeok","name":"\"hard\" is a valid Difficulty","value":"const d: Difficulty = \"hard\";"},{"type":"typeerror","name":"enemyCount rejects unknown levels","value":"enemyCount(\"impossible\");"},{"type":"typeerror","name":"levels only holds valid difficulties","value":"levels.push(\"nightmare\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-narrowing-typeof$cq$, $cq$theory_practice$cq$, $cq$Narrowing with typeof$cq$, $cq$A union value could be any of its members, so TypeScript only allows shared operations. To do more, **check which one you have**. Inside an `if` that tests `typeof`, TypeScript **narrows** the type:
+
+```ts
+function trackLength(length: number | string): string {
+  if (typeof length === "number") {
+    return `${Math.round(length / 60)} min`; // here length is a number
+  }
+  return length.trim(); // here it can only be a string
+}
+```
+
+This is called **narrowing**. After the `if` returns, TypeScript knows the number case is gone, so the rest of the function treats `length` as a `string`.
+
+`typeof` checks you can use: `"string"`, `"number"`, `"boolean"`, `"bigint"`, `"symbol"`, `"undefined"`, `"function"` and `"object"`. A typo like `typeof length === "nubmer"` is itself an error, because TypeScript knows the possible answers.$cq$, $cq$`priceTag` receives either a number of coins or a text price like `"free"`, but it currently has a type error. Use a `typeof` check so that:
+
+- a `number` returns the price with two decimals and ` coins`, e.g. `12.50 coins` (use `toFixed(2)`)
+- a `string` returns the text in upper case, e.g. `FREE`
+
+The program should print:
+
+`Sword: 12.50 coins`
+`Shield: 40.00 coins`
+`Map: FREE`$cq$, $cq$Wrap the number return in `if (typeof price === "number") { ... }`, then `return price.toUpperCase();` after it.$cq$, $cq$function priceTag(price: number | string): string {
+  // Check the type before using toFixed
+  return `${price.toFixed(2)} coins`;
+}
+
+console.log(`Sword: ${priceTag(12.5)}`);
+console.log(`Shield: ${priceTag(40)}`);
+console.log(`Map: ${priceTag("free")}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the three price tags","value":"Sword: 12.50 coins\\nShield: 40.00 coins\\nMap: FREE"},{"type":"code","name":"Uses a typeof check on price","value":"/typeof\\s+price\\s*===?\\s*[\"'](number|string)[\"']/"},{"type":"expr","name":"Numbers get two decimals","value":"priceTag(3) === \"3.00 coins\""},{"type":"expr","name":"Text is upper-cased","value":"priceTag(\"sold out\") === \"SOLD OUT\""},{"type":"typeerror","name":"priceTag still rejects booleans","value":"priceTag(false);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-narrowing-in$cq$, $cq$theory_practice$cq$, $cq$Narrowing with in and Array.isArray$cq$, $cq$`typeof` says `"object"` for every object and array, so it can't tell two object types apart. Two other checks can.
+
+**The `in` operator** checks whether a property exists. TypeScript narrows to the members that have it:
+
+```ts
+type Sailboat = { name: string; sails: number };
+type Rowboat = { name: string; oars: number };
+
+function power(boat: Sailboat | Rowboat): string {
+  if ("sails" in boat) {
+    return `${boat.sails} sails`; // boat is a Sailboat here
+  }
+  return `${boat.oars} oars`;    // so this must be a Rowboat
+}
+```
+
+**`Array.isArray(value)`** separates arrays from everything else:
+
+```ts
+function tags(t: string | string[]): string[] {
+  return Array.isArray(t) ? t : [t];
+}
+```
+
+Both checks also work at runtime, because they're plain JavaScript. TypeScript simply understands what they prove.$cq$, $cq$Welcome to the Mars base. Fix both functions using narrowing:
+
+- `describeBot(bot: Drone | Rover): string` uses `in` to check for `maxAltitude`. A drone returns `<model> flies up to <maxAltitude> m`, a rover returns `<model> rolls on <wheels> wheels`.
+- `crewList(crew: string | string[]): string` uses `Array.isArray`. An array is joined with `", "`, a single name is returned as it is.
+
+The program should print:
+
+`Skylark flies up to 120 m`
+`Dusty rolls on 6 wheels`
+`Crew: Ada, Kofi, Lin`
+`Crew: Rosa`$cq$, $cq$`if ("maxAltitude" in bot) { ... }` and `if (Array.isArray(crew)) { return crew.join(", "); }`.$cq$, $cq$type Drone = { model: string; maxAltitude: number };
+type Rover = { model: string; wheels: number };
+
+function describeBot(bot: Drone | Rover): string {
+  // Check which kind of bot this is first
+  return `${bot.model} flies up to ${bot.maxAltitude} m`;
+}
+
+function crewList(crew: string | string[]): string {
+  // Check for an array first
+  return crew.join(", ");
+}
+
+console.log(describeBot({ model: "Skylark", maxAltitude: 120 }));
+console.log(describeBot({ model: "Dusty", wheels: 6 }));
+console.log(`Crew: ${crewList(["Ada", "Kofi", "Lin"])}`);
+console.log(`Crew: ${crewList("Rosa")}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both bots and both crews","value":"Skylark flies up to 120 m\\nDusty rolls on 6 wheels\\nCrew: Ada, Kofi, Lin\\nCrew: Rosa"},{"type":"code","name":"Uses the in operator on bot","value":"/[\"'](maxAltitude|wheels)[\"']\\s+in\\s+bot\\b/"},{"type":"code","name":"Uses Array.isArray","value":"/Array\\.isArray\\(/"},{"type":"expr","name":"Rovers are described correctly","value":"describeBot({ model: \"Q\", wheels: 4 }) === \"Q rolls on 4 wheels\""},{"type":"typeerror","name":"crewList rejects numbers","value":"crewList(42);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ts-null-checks$cq$, $cq$theory_practice$cq$, $cq$Handling null and undefined$cq$, $cq$Under `strict`, `null` and `undefined` are their own types. A value that might be missing is written as a union, like `string | null`, and TypeScript makes you deal with the missing case:
+
+```ts
+function nameLength(champion: string | null): number {
+  return champion.length;   // ✗ 'champion' is possibly 'null'
+}
+
+function safeLength(champion: string | null): number {
+  if (champion !== null) {
+    return champion.length; // fine, narrowed to string
+  }
+  return 0;
+}
+```
+
+Two operators make this shorter:
+
+- **Optional chaining** `?.` stops and gives `undefined` if the left side is `null` or `undefined`: `ticket.seat?.row`.
+- **Nullish coalescing** `??` gives a fallback when the left side is `null` or `undefined`: `nickname ?? "Guest"`.
+
+```ts
+const row = ticket.seat?.row ?? "standing";
+```
+
+Prefer `??` over `||` for fallbacks: `||` also replaces `0` and `""`, which are often real values.$cq$, $cq$Finish the plant tracker. A plant's `lastWatered` is a day name or `null`, and `tag` is optional.
+
+- `waterNote(plant: Plant): string` returns `<name> was watered on <lastWatered>`, or `<name> has never been watered` when `lastWatered` is `null` (check with `!== null` or `=== null`).
+- `tagColor(plant: Plant): string` returns the tag's color, or `"no tag"` when there's no tag. Use `?.` and `??`.
+
+The program should print:
+
+`Fern was watered on Monday`
+`Tag: green`
+`Cactus has never been watered`
+`Tag: no tag`$cq$, $cq$`return plant.tag?.color ?? "no tag";`$cq$, $cq$type Plant = {
+  name: string;
+  lastWatered: string | null;
+  tag?: { color: string };
+};
+
+function waterNote(plant: Plant): string {
+  // Handle the null case
+  return `${plant.name} was watered on ${plant.lastWatered}`;
+}
+
+function tagColor(plant: Plant): string {
+  return plant.tag.color;
+}
+
+const fern: Plant = { name: "Fern", lastWatered: "Monday", tag: { color: "green" } };
+const cactus: Plant = { name: "Cactus", lastWatered: null };
+
+console.log(waterNote(fern));
+console.log(`Tag: ${tagColor(fern)}`);
+console.log(waterNote(cactus));
+console.log(`Tag: ${tagColor(cactus)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints notes and tags for both plants","value":"Fern was watered on Monday\\nTag: green\\nCactus has never been watered\\nTag: no tag"},{"type":"expr","name":"waterNote handles null","value":"waterNote({ name: \"Ivy\", lastWatered: null }) === \"Ivy has never been watered\""},{"type":"expr","name":"tagColor falls back to \"no tag\"","value":"tagColor({ name: \"Ivy\", lastWatered: \"Friday\" }) === \"no tag\""},{"type":"code","name":"Uses optional chaining","value":"/\\?\\./"},{"type":"code","name":"Uses nullish coalescing","value":"/\\?\\?/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-ts-unions$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$The weather network is a mess: some stations report Celsius, some Fahrenheit, an old sensor sends its numbers as text, and one station is offline. Your job is to turn all of it into a clean report.
+
+You'll need everything from this chapter: a literal union for the unit, a union for the reading, `typeof` narrowing for the old sensor, and a `null` check for the offline station.$cq$, $cq$Write these types and functions:
+
+- `type Unit` that allows only `"C"` and `"F"`.
+- `interface Reading` with `station` (`string`), `temp` (`number | string | null`) and `unit` (`Unit`).
+- `toCelsius(reading: Reading): number | null`:
+  - return `null` if `temp` is `null`
+  - if `temp` is a string, turn it into a number with `Number(...)`
+  - if the unit is `"F"`, convert with `(value - 32) * 5 / 9` and round with `Math.round`
+  - otherwise return the value as it is
+- `report(reading: Reading): string` returns `<station>: offline` when `toCelsius` gives `null`, otherwise `<station>: <celsius>C`.
+
+The program should print:
+
+`Harbor: 18C`
+`Ridge: 10C`
+`Valley: offline`
+`Desert: 35C`$cq$, $cq$Handle `null` first, then `const value = typeof reading.temp === "string" ? Number(reading.temp) : reading.temp;`.$cq$, $cq$// Create Unit, Reading, toCelsius and report here
+
+
+const readings: Reading[] = [
+  { station: "Harbor", temp: 18, unit: "C" },
+  { station: "Ridge", temp: "50", unit: "F" },
+  { station: "Valley", temp: null, unit: "C" },
+  { station: "Desert", temp: 95, unit: "F" },
+];
+
+for (const r of readings) {
+  console.log(report(r));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the weather report","value":"Harbor: 18C\\nRidge: 10C\\nValley: offline\\nDesert: 35C"},{"type":"expr","name":"toCelsius converts text Fahrenheit","value":"toCelsius({ station: \"T\", temp: \"212\", unit: \"F\" }) === 100"},{"type":"expr","name":"toCelsius returns null when offline","value":"toCelsius({ station: \"T\", temp: null, unit: \"C\" }) === null"},{"type":"typeok","name":"A text temperature is allowed","value":"const old: Reading = { station: \"Mill\", temp: \"70\", unit: \"F\" };"},{"type":"typeerror","name":"Only C and F are valid units","value":"const kelvin: Reading = { station: \"Lab\", temp: 300, unit: \"K\" };"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-unions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$ts-narrowing$cq$, $cq$Narrowing in Depth$cq$, $cq$## Discriminated unions
+```ts
+interface Fireball { kind: "fireball"; damage: number }
+interface Heal { kind: "heal"; amount: number }
+type Spell = Fireball | Heal;
+
+function cast(spell: Spell): string {
+  switch (spell.kind) {
+    case "fireball":
+      return `Hits for ${spell.damage}`;   // spell is a Fireball
+    case "heal":
+      return `Restores ${spell.amount}`;   // spell is a Heal
+  }
+}
+```
+
+## Exhaustive check with never
+```ts
+default: {
+  const missing: never = spell;   // ✗ error if a case is missing
+  throw new Error("Unhandled: " + JSON.stringify(missing));
+}
+```
+
+## Custom type guards
+```ts
+function isPotion(item: Potion | Weapon): item is Potion {
+  return "heals" in item;
+}
+
+if (isPotion(item)) { item.heals; }              // narrowed
+const potions: Potion[] = items.filter(isPotion); // filter narrows too
+```
+
+## unknown vs any
+| | `any` | `unknown` |
+|---|---|---|
+| Accepts any value | Yes | Yes |
+| Use without checking | Yes (unsafe) | No, narrow first |
+
+```ts
+function openBox(contents: unknown): string {
+  if (typeof contents === "string") return contents;
+  if (Array.isArray(contents)) return `${contents.length} items`;
+  return "Something strange";
+}
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-discriminated-unions$cq$, $cq$theory_practice$cq$, $cq$Discriminated Unions$cq$, $cq$When a union's members are objects, give each one a shared property with a **different literal value**, usually called `kind`. That tag tells you (and TypeScript) exactly which member you have:
+
+```ts
+interface Bus { kind: "bus"; route: number }
+interface Ferry { kind: "ferry"; dock: string }
+type Ride = Bus | Ferry;
+
+function boarding(ride: Ride): string {
+  switch (ride.kind) {
+    case "bus":
+      return `Bus ${ride.route}`;  // ride is a Bus here
+    case "ferry":
+      return `Dock ${ride.dock}`;  // ride is a Ferry here
+  }
+}
+```
+
+This pattern is called a **discriminated union**. Inside each `case`, TypeScript narrows to the matching member, so you can use its own properties. Mixing them up is caught: `{ kind: "bus", dock: "A" }` is an error, because buses don't have docks.
+
+It's one of the most useful patterns in TypeScript for anything that comes in several flavours: events, messages, shapes of data.$cq$, $cq$The spell book doesn't type-check yet. Add a `kind` property to each interface: `kind: "fireball"` for `Fireball`, `kind: "heal"` for `Heal` and `kind: "shield"` for `Shield`.
+
+Then complete `castSpell` with a `switch (spell.kind)` that returns:
+
+- fireball: `Fireball hits for <damage> damage`
+- heal: `Heal restores <amount> HP`
+- shield: `Shield lasts <turns> turns`
+
+The program should print:
+
+`Fireball hits for 30 damage`
+`Heal restores 20 HP`
+`Shield lasts 2 turns`$cq$, $cq$`interface Fireball { kind: "fireball"; damage: number; }`, then `case "fireball": return ...;` inside the switch.$cq$, $cq$// Add a kind property to each interface
+interface Fireball {
+  damage: number;
+}
+
+interface Heal {
+  amount: number;
+}
+
+interface Shield {
+  turns: number;
+}
+
+type Spell = Fireball | Heal | Shield;
+
+function castSpell(spell: Spell): string {
+  // switch on spell.kind
+  return "";
+}
+
+const spellbook: Spell[] = [
+  { kind: "fireball", damage: 30 },
+  { kind: "heal", amount: 20 },
+  { kind: "shield", turns: 2 },
+];
+
+for (const spell of spellbook) {
+  console.log(castSpell(spell));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Casts all three spells","value":"Fireball hits for 30 damage\\nHeal restores 20 HP\\nShield lasts 2 turns"},{"type":"code","name":"Switches on spell.kind","value":"/switch\\s*\\(\\s*spell\\.kind\\s*\\)/"},{"type":"expr","name":"Fireball uses its damage","value":"castSpell({ kind: \"fireball\", damage: 7 }) === \"Fireball hits for 7 damage\""},{"type":"typeok","name":"A shield spell is valid","value":"castSpell({ kind: \"shield\", turns: 1 });"},{"type":"typeerror","name":"A heal spell can't have damage","value":"castSpell({ kind: \"heal\", damage: 5 });"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-narrowing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-exhaustive-checks$cq$, $cq$theory_practice$cq$, $cq$Exhaustive Checks with never$cq$, $cq$What happens when someone adds a new member to a union but forgets to handle it in a `switch`? You can make TypeScript catch that with the **`never`** type: the type of a value that can't exist.
+
+```ts
+type Light = { kind: "red" } | { kind: "green" } | { kind: "amber" };
+
+function action(light: Light): string {
+  switch (light.kind) {
+    case "red":
+      return "Stop";
+    case "green":
+      return "Go";
+    default: {
+      const missing: never = light; // ✗ Type '{ kind: "amber"; }' is not assignable to type 'never'
+      throw new Error("Unhandled light: " + JSON.stringify(missing));
+    }
+  }
+}
+```
+
+When every case is handled, nothing is left for `default`, so `light` there is `never` and the assignment is fine. Miss a case and the leftover member can't be assigned to `never`, so you get an error that names exactly what you forgot. Add `case "amber"` and it disappears.$cq$, $cq$`Snowy` was just added to the `Weather` union. Finish `forecast`:
+
+1. Add a `case "snowy"` that returns `Snow: <cm> cm, build a snowman`.
+2. Add a `default` branch with an exhaustive check: assign `day` to a variable of type `never`, then `throw new Error(...)`.
+
+The program should print:
+
+`Sunny with UV 7, wear sunscreen`
+`Rain: 12 mm, bring an umbrella`
+`Snow: 30 cm, build a snowman`$cq$, $cq$`default: { const missing: never = day; throw new Error("Unknown weather: " + JSON.stringify(missing)); }`$cq$, $cq$interface Sunny {
+  kind: "sunny";
+  uv: number;
+}
+
+interface Rainy {
+  kind: "rainy";
+  mm: number;
+}
+
+interface Snowy {
+  kind: "snowy";
+  cm: number;
+}
+
+type Weather = Sunny | Rainy | Snowy;
+
+function forecast(day: Weather): string {
+  switch (day.kind) {
+    case "sunny":
+      return `Sunny with UV ${day.uv}, wear sunscreen`;
+    case "rainy":
+      return `Rain: ${day.mm} mm, bring an umbrella`;
+    // Add the snowy case and an exhaustive default
+  }
+}
+
+const week: Weather[] = [
+  { kind: "sunny", uv: 7 },
+  { kind: "rainy", mm: 12 },
+  { kind: "snowy", cm: 30 },
+];
+
+for (const day of week) {
+  console.log(forecast(day));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the whole forecast","value":"Sunny with UV 7, wear sunscreen\\nRain: 12 mm, bring an umbrella\\nSnow: 30 cm, build a snowman"},{"type":"code","name":"Has an exhaustive check with never","value":"/:\\s*never\\s*=\\s*day\\b/"},{"type":"expr","name":"Snowy days are handled","value":"forecast({ kind: \"snowy\", cm: 5 }) === \"Snow: 5 cm, build a snowman\""},{"type":"typeok","name":"Rainy days still work","value":"forecast({ kind: \"rainy\", mm: 4 });"},{"type":"typeerror","name":"Unknown weather kinds are rejected","value":"forecast({ kind: \"foggy\" });"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-narrowing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-type-guards$cq$, $cq$theory_practice$cq$, $cq$Custom Type Guards$cq$, $cq$Checks like `"sails" in boat` are great, but repeating them everywhere gets messy. You can wrap a check in a function, but a function that returns plain `boolean` tells TypeScript nothing about the type. The fix is a **type predicate** as the return type:
+
+```ts
+type Card = { title: string; mana: number };
+type Token = { title: string; power: number };
+
+function isCard(piece: Card | Token): piece is Card {
+  return "mana" in piece;
+}
+```
+
+`piece is Card` means "when this returns `true`, `piece` is a `Card`". Now the function narrows just like a built-in check:
+
+```ts
+if (isCard(piece)) {
+  console.log(piece.mana); // piece is a Card here
+}
+const cards: Card[] = deck.filter(isCard); // filter narrows too!
+```
+
+Such a function is called a **type guard**. Be honest in its body: TypeScript trusts your predicate, so a wrong check leads to wrong types.$cq$, $cq$`isPotion` returns `boolean`, so `backpack.filter(isPotion)` is still an `Item[]` and the `potions` line has a type error. Change the return type of `isPotion` to the type predicate `item is Potion`.
+
+Then add this line at the end, so the program prints the total healing:
+
+```ts
+console.log(`Total healing: ${potions.reduce((sum, p) => sum + p.heals, 0)}`);
+```
+
+The program should print:
+
+`Potions: Red Potion, Blue Potion`
+`Total healing: 65`$cq$, $cq$`function isPotion(item: Item): item is Potion { ... }`$cq$, $cq$type Potion = { name: string; heals: number };
+type Weapon = { name: string; damage: number };
+type Item = Potion | Weapon;
+
+function isPotion(item: Item): boolean {
+  return "heals" in item;
+}
+
+const backpack: Item[] = [
+  { name: "Red Potion", heals: 25 },
+  { name: "Iron Sword", damage: 12 },
+  { name: "Blue Potion", heals: 40 },
+  { name: "Longbow", damage: 8 },
+];
+
+const potions: Potion[] = backpack.filter(isPotion);
+console.log(`Potions: ${potions.map((p) => p.name).join(", ")}`);
+// Print the total healing here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the potions and total healing","value":"Potions: Red Potion, Blue Potion\\nTotal healing: 65"},{"type":"code","name":"isPotion returns a type predicate","value":"/\\)\\s*:\\s*item\\s+is\\s+Potion\\b/"},{"type":"expr","name":"isPotion tells potions from weapons","value":"isPotion({ name: \"x\", heals: 5 }) === true && isPotion({ name: \"y\", damage: 3 }) === false"},{"type":"typeok","name":"isPotion narrows inside an if","value":"const it: Item = backpack[1]; if (isPotion(it)) { const h: number = it.heals; }"},{"type":"typeerror","name":"isPotion only accepts items","value":"isPotion(\"elixir\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-narrowing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-unknown$cq$, $cq$theory_practice$cq$, $cq$The unknown Type$cq$, $cq$Sometimes you truly don't know what a value is, like data from `JSON.parse` or a save file. You've seen `any`, which switches type checking off. **`unknown`** is its safe twin: anything can go **into** an `unknown`, but you can't **use** it until you narrow it.
+
+```ts
+const save: unknown = JSON.parse('{"level": 4}');
+
+save.level;              // ✗ 'save' is of type 'unknown'
+const anySave: any = save;
+anySave.levle.toFixed(); // no error, but it crashes when it runs
+```
+
+With `unknown`, TypeScript forces you to check first, using the tools you already know:
+
+```ts
+if (typeof save === "number") {
+  console.log(save.toFixed(1)); // fine, save is a number here
+}
+```
+
+`typeof`, `Array.isArray`, `in` and your own type guards all work. Rule of thumb: if you don't know a value's type, use `unknown`, not `any`.$cq$, $cq$A portal spits out mystery boxes with contents of `unknown` type. Write `openBox(contents: unknown): string` that narrows the value and returns:
+
+- a string: `A note that says "<contents>"`
+- a number: `<contents> gold coins`
+- an array: `A bag with <length> items`
+- anything else: `Something strange`
+
+Don't use `any`. The program should print:
+
+`A note that says "beware the goose"`
+`250 gold coins`
+`A bag with 3 items`
+`Something strange`$cq$, $cq$Check `typeof contents === "string"`, then `typeof contents === "number"`, then `Array.isArray(contents)`, and return `"Something strange"` at the end.$cq$, $cq$function openBox(contents: unknown): string {
+  // Narrow contents before using it
+  return contents.toUpperCase();
+}
+
+const portal: unknown[] = ["beware the goose", 250, ["map", "rope", "lantern"], true];
+
+for (const box of portal) {
+  console.log(openBox(box));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Opens all four boxes","value":"A note that says \"beware the goose\"\\n250 gold coins\\nA bag with 3 items\\nSomething strange"},{"type":"code","name":"contents stays unknown","value":"/contents\\s*:\\s*unknown/"},{"type":"nocode","name":"Doesn't use any","value":"/:\\s*any\\b/"},{"type":"expr","name":"Strings and numbers are handled","value":"openBox(\"hi\") === 'A note that says \"hi\"' && openBox(7) === \"7 gold coins\""},{"type":"expr","name":"Arrays and other values are handled","value":"openBox([1, 2]) === \"A bag with 2 items\" && openBox(null) === \"Something strange\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-narrowing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ts-narrowing$cq$, $cq$mastery$cq$, $cq$Recap: Narrowing in Depth$cq$, $cq$What you've learned in this chapter:
+
+- **Discriminated unions**: each member has a `kind` literal, and `switch (x.kind)` narrows to the right one.
+- **Exhaustive checks**: assigning to `never` in `default` flags any case you forgot.
+- **Type guards**: `function isX(v): v is X` narrows in `if` and `filter`.
+- **`unknown`**: accepts anything, but must be narrowed before use.
+
+Let's wire up an arcade cabinet's event log.$cq$, $cq$The event types are ready. Write:
+
+- `describe(event: ArcadeEvent): string` with a `switch (event.kind)` and an exhaustive `never` check in `default`. It returns:
+  - coin: `Inserted <amount> coins`
+  - score: `<player> scored <points>`
+  - tilt: `TILT! Game paused`
+- `isScore(event: ArcadeEvent): event is ScoreEvent`, a type guard that is `true` for score events.
+
+The program should print:
+
+`Inserted 2 coins`
+`Mika scored 4200`
+`TILT! Game paused`
+`Jo scored 5100`
+`Score events: 2`$cq$, $cq$For the guard, `return event.kind === "score";` is enough.$cq$, $cq$interface CoinEvent {
+  kind: "coin";
+  amount: number;
+}
+
+interface ScoreEvent {
+  kind: "score";
+  player: string;
+  points: number;
+}
+
+interface TiltEvent {
+  kind: "tilt";
+}
+
+type ArcadeEvent = CoinEvent | ScoreEvent | TiltEvent;
+
+// Write describe and isScore here
+
+
+const log: ArcadeEvent[] = [
+  { kind: "coin", amount: 2 },
+  { kind: "score", player: "Mika", points: 4200 },
+  { kind: "tilt" },
+  { kind: "score", player: "Jo", points: 5100 },
+];
+
+for (const event of log) {
+  console.log(describe(event));
+}
+
+const scores: ScoreEvent[] = log.filter(isScore);
+console.log(`Score events: ${scores.length}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the event log","value":"Inserted 2 coins\\nMika scored 4200\\nTILT! Game paused\\nJo scored 5100\\nScore events: 2"},{"type":"code","name":"Has an exhaustive never check","value":"/:\\s*never\\s*=/"},{"type":"expr","name":"Tilt events are described","value":"describe({ kind: \"tilt\" }) === \"TILT! Game paused\""},{"type":"expr","name":"isScore spots score events","value":"isScore({ kind: \"score\", player: \"A\", points: 1 }) && !isScore({ kind: \"coin\", amount: 1 })"},{"type":"typeerror","name":"A score event needs points","value":"describe({ kind: \"score\", player: \"Ana\" });"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-narrowing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$ts-enums$cq$, $cq$Enums and Constants$cq$, $cq$## Numeric enum
+```ts
+enum Speed {
+  Slow,    // 0
+  Normal,  // 1
+  Fast,    // 2
+}
+
+let pace: Speed = Speed.Fast;
+console.log(pace);        // 2
+console.log(Speed[2]);    // Fast (reverse lookup)
+```
+
+## String enum
+```ts
+enum Mood {
+  Happy = "happy",
+  Grumpy = "grumpy",
+}
+
+function setMood(mood: Mood) {}
+setMood(Mood.Happy);   // ✓
+setMood("happy");      // ✗ only members are accepted
+```
+
+| | Numeric enum | String enum |
+|---|---|---|
+| Values | `0, 1, 2...` automatically | Written by you |
+| Reverse lookup `E[0]` | Yes | No |
+| Readable in logs | No | Yes |
+
+## as const
+```ts
+const SEASONS = ["spring", "summer", "autumn", "winter"] as const;
+type Season = (typeof SEASONS)[number];
+// "spring" | "summer" | "autumn" | "winter"
+
+const LIMITS = { min: 1, max: 9 } as const;
+LIMITS.max = 10;   // ✗ read-only
+```
+`as const` makes values **readonly** and keeps their **literal types**.$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-enums$cq$, $cq$theory_practice$cq$, $cq$Numeric Enums$cq$, $cq$Sometimes a value can only be one of a few named options: a game's difficulty, a traffic light, a day of the week. An **enum** gives that set of options one name:
+
+```ts
+enum Difficulty {
+  Easy,
+  Normal,
+  Hard,
+}
+
+let mode: Difficulty = Difficulty.Hard;
+console.log(mode); // 2
+```
+
+Each member is really a number, counting up from `0`: `Easy` is `0`, `Normal` is `1`, `Hard` is `2`. The enum is also a type, so a parameter typed `Difficulty` only accepts its members:
+
+```ts
+function startGame(level: Difficulty) {}
+startGame(Difficulty.Easy);
+startGame("Easy"); // ✗ a string isn't a Difficulty
+```
+
+Numeric enums also work backwards: `Difficulty[2]` gives the member's name, `"Hard"`. That's handy for printing. Unlike types, enums don't disappear when your code runs: TypeScript turns them into a real object.$cq$, $cq$1. Create a numeric enum `Weather` with the members `Sunny`, `Cloudy`, `Rainy` and `Stormy` (in that order).
+2. Finish `packingTip` so its parameter `weather` has the type `Weather` and it returns a `string`: `"Bring sunglasses"` for `Sunny`, `"Bring a jacket"` for `Cloudy`, `"Bring an umbrella"` for `Rainy` and `"Stay inside"` for `Stormy`.
+
+The program should print:
+`Today: Rainy (2)`
+`Bring an umbrella`$cq$, $cq$Compare against the members, for example `case Weather.Sunny:` inside a `switch (weather)`.$cq$, $cq$// 1. Create the Weather enum here
+
+// 2. Type the parameter and finish the function
+function packingTip(weather) {
+  // ...
+  return "";
+}
+
+const today = Weather.Rainy;
+console.log(`Today: ${Weather[today]} (${today})`);
+console.log(packingTip(today));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints today's weather and tip","value":"Today: Rainy (2)\\nBring an umbrella"},{"type":"code","name":"Declares the Weather enum","value":"/enum\\s+Weather\\b/"},{"type":"expr","name":"Every member gets the right tip","value":"packingTip(Weather.Sunny) === \"Bring sunglasses\" && packingTip(Weather.Cloudy) === \"Bring a jacket\" && packingTip(Weather.Stormy) === \"Stay inside\""},{"type":"typeok","name":"Weather members are Weather values","value":"const w: Weather = Weather.Cloudy;"},{"type":"typeerror","name":"packingTip only accepts Weather members","value":"packingTip(\"Sunny\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-enums$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-string-enums$cq$, $cq$theory_practice$cq$, $cq$String Enums$cq$, $cq$Numbers like `2` aren't very readable in a log. In a **string enum**, you give every member its own text value:
+
+```ts
+enum Plan {
+  Free = "free",
+  Pro = "pro",
+  Team = "team",
+}
+
+console.log(Plan.Pro); // pro
+```
+
+Now the value is meaningful wherever it shows up: in the Console, in saved data, or sent to a server. String enums don't count up automatically, so every member needs a value, and they have no reverse lookup like `Plan[1]`.
+
+String enums are strict: even text that matches a member's value is rejected. You have to go through the enum:
+
+```ts
+function upgrade(to: Plan) {}
+upgrade(Plan.Team);
+upgrade("team"); // ✗ "team" is not assignable to Plan
+```
+
+That strictness is the point: every use of an option goes through one name, so renaming it or searching for it is easy.$cq$, $cq$1. Create a string enum `Rarity` with the members `Common = "common"`, `Rare = "rare"` and `Epic = "epic"`.
+2. Change the `rarity` parameter of `describeLoot` from `string` to `Rarity`.
+3. Update the two calls to use `Rarity.Common` and `Rarity.Epic`.
+
+The program should still print:
+`Iron Sword [common]`
+`Dragon Scale [epic]`$cq$, $cq$Each member needs `= "value"`. Then call `describeLoot("Iron Sword", Rarity.Common)`.$cq$, $cq$// 1. Create the Rarity string enum here
+
+function describeLoot(name: string, rarity: string): string {
+  return `${name} [${rarity}]`;
+}
+
+console.log(describeLoot("Iron Sword", "common"));
+console.log(describeLoot("Dragon Scale", "epic"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both loot lines","value":"Iron Sword [common]\\nDragon Scale [epic]"},{"type":"code","name":"Declares the Rarity enum","value":"/enum\\s+Rarity\\b/"},{"type":"expr","name":"Members hold the right text","value":"Rarity.Common === \"common\" && Rarity.Rare === \"rare\" && Rarity.Epic === \"epic\""},{"type":"typeok","name":"describeLoot accepts a Rarity member","value":"describeLoot(\"Shield\", Rarity.Rare);"},{"type":"typeerror","name":"describeLoot rejects plain strings","value":"describeLoot(\"Shield\", \"rare\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-enums$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-as-const$cq$, $cq$theory_practice$cq$, $cq$Constants with as const$cq$, $cq$Enums aren't the only way to name a set of options. Write a plain array and add `as const`:
+
+```ts
+const FLAVORS = ["mint", "mango", "berry"] as const;
+type Flavor = (typeof FLAVORS)[number]; // "mint" | "mango" | "berry"
+```
+
+Without `as const`, TypeScript sees `string[]`. With it, the array becomes **readonly** and each item keeps its **literal type**. Then `(typeof FLAVORS)[number]` reads "the type of any item in FLAVORS", which builds a literal union for you. Add a flavor to the array and the type updates by itself, and you can still loop over the array at runtime.
+
+It works on objects too:
+
+```ts
+const SPEEDS = { walk: 1, run: 3 } as const;
+SPEEDS.run = 5; // ✗ cannot assign to 'run' because it is read-only
+```
+
+Many teams prefer this to enums because it's plain JavaScript plus a type.$cq$, $cq$1. Add `as const` to the `LINES` array.
+2. Replace `type Line = string;` with a union derived from the array: `type Line = (typeof LINES)[number];`
+3. Keep `announce(line: Line, stop: string): string` as it is.
+
+The program should print:
+`Next red line train to Harbor`
+`Next blue line train to Harbor`
+`Next green line train to Harbor`$cq$, $cq$`as const` goes right after the closing `]` of the array.$cq$, $cq$const LINES = ["red", "blue", "green"];
+type Line = string;
+
+function announce(line: Line, stop: string): string {
+  return `Next ${line} line train to ${stop}`;
+}
+
+for (const line of LINES) {
+  console.log(announce(line, "Harbor"));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Announces every line","value":"Next red line train to Harbor\\nNext blue line train to Harbor\\nNext green line train to Harbor"},{"type":"code","name":"Uses as const","value":"/as\\s+const/"},{"type":"typeok","name":"Line accepts \"blue\"","value":"const l: Line = \"blue\";"},{"type":"typeerror","name":"Line rejects unknown lines","value":"announce(\"purple\", \"Harbor\");"},{"type":"typeerror","name":"LINES is readonly","value":"LINES.push(\"pink\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-enums$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-ts-enums$cq$, $cq$mastery$cq$, $cq$Recap: Enums and Constants$cq$, $cq$- A **numeric enum** names numbered options (`0`, `1`, `2`, ...) and supports reverse lookup: `Stage[1]` gives the name.
+- A **string enum** gives each member readable text, and only its members are accepted, not raw strings.
+- `as const` freezes an array or object into readonly literals, and `(typeof X)[number]` turns an array into a literal union.
+
+Time to use all three in one mission log.$cq$, $cq$Create:
+1. A numeric enum `Stage` with `Launch`, `Orbit`, `Landing`.
+2. A string enum `Crew` with `Pilot = "pilot"`, `Engineer = "engineer"`, `Medic = "medic"`.
+3. `const PLANETS = ["Mars", "Europa", "Titan"] as const;` and a `type Planet` derived from it.
+4. `missionLog(planet: Planet, stage: Stage, lead: Crew): string`, returning the planet, the stage number, the stage name in parentheses (from the enum's reverse lookup) and the lead, like `Mars: stage 1 (Orbit) led by pilot`.
+
+The program should print:
+`Mars: stage 1 (Orbit) led by pilot`
+`Titan: stage 2 (Landing) led by medic`$cq$, $cq$`Stage[stage]` turns `1` back into `"Orbit"`. The planet type is `(typeof PLANETS)[number]`.$cq$, $cq$// Create Stage, Crew, PLANETS, Planet and missionLog here
+
+console.log(missionLog("Mars", Stage.Orbit, Crew.Pilot));
+console.log(missionLog("Titan", Stage.Landing, Crew.Medic));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both log lines","value":"Mars: stage 1 (Orbit) led by pilot\\nTitan: stage 2 (Landing) led by medic"},{"type":"expr","name":"Enums hold the right values","value":"Stage.Launch === 0 && Stage.Landing === 2 && Crew.Engineer === \"engineer\""},{"type":"code","name":"PLANETS uses as const","value":"/as\\s+const/"},{"type":"typeerror","name":"Unknown planets are rejected","value":"missionLog(\"Pluto\", Stage.Launch, Crew.Engineer);"},{"type":"typeerror","name":"Crew must be an enum member","value":"missionLog(\"Europa\", Stage.Launch, \"pilot\");"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-enums$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$ts-project-cafe$cq$, $cq$Project: Café Orders$cq$, $cq$## Literal union for options
+```ts
+type Size = "small" | "medium" | "large";
+
+function sizeExtra(size: Size): number {
+  if (size === "small") return 0;
+  if (size === "medium") return 0.5;
+  return 1;
+}
+```
+
+## Discriminated union
+```ts
+type DrinkOrder = { kind: "drink"; item: MenuItem; size: Size };
+type FoodOrder = { kind: "food"; item: MenuItem; warmed: boolean };
+type Order = DrinkOrder | FoodOrder;
+```
+The shared `kind` field tells the members apart.
+
+## Switch with an exhaustive check
+```ts
+function orderPrice(order: Order): number {
+  switch (order.kind) {
+    case "drink":
+      return order.item.price + sizeExtra(order.size);
+    case "food":
+      return order.item.price;
+    default: {
+      const unhandled: never = order;   // ✗ if a kind is missing
+      return unhandled;
+    }
+  }
+}
+```
+
+## Status union
+```ts
+type Status = "received" | "brewing" | "ready";
+type Ticket = { id: number; orders: Order[]; status: Status };
+
+ticket.status = "ready";   // ✓
+ticket.status = "lost";    // ✗ not a Status
+```
+
+## Money formatting
+| Code | Prints |
+|---|---|
+| `(5).toFixed(2)` | `5.00` |
+| `` `$${(3.5).toFixed(2)}` `` | `$3.50` |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-cafe-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Sizes and the Menu$cq$, $cq$Welcome to the **Café Orders** project! Over five steps you'll build the order system for a tiny café: a menu, orders of different kinds, prices, and a printed receipt.
+
+Drinks come in three sizes, and nothing else should ever sneak in. That's a perfect job for a literal union:
+
+```ts
+type Size = "small" | "medium" | "large";
+```
+
+A function that takes a `Size` can only be called with one of those three strings, so a typo like `"lrage"` is caught before the café opens. The menu items are already typed for you with a `MenuItem` type.$cq$, $cq$1. Create `type Size` as the union `"small" | "medium" | "large"`.
+2. Write `sizeExtra(size: Size): number` that returns the extra cost of a size: `0` for `"small"`, `0.5` for `"medium"` and `1` for `"large"`.
+
+The program should print:
+`Menu ready: Latte, Cocoa, Croissant`
+`Large Latte: $5.00`
+`Small Cocoa: $3.50`$cq$, $cq$Check `if (size === "small") return 0;`, then medium, and return `1` at the end.$cq$, $cq$// Café Orders, step 1: sizes and the menu
+// Create the Size type here
+
+type MenuItem = {
+  name: string;
+  price: number;
+};
+
+const latte: MenuItem = { name: "Latte", price: 4 };
+const cocoa: MenuItem = { name: "Cocoa", price: 3.5 };
+const croissant: MenuItem = { name: "Croissant", price: 3 };
+
+// Write sizeExtra here
+
+console.log(`Menu ready: ${latte.name}, ${cocoa.name}, ${croissant.name}`);
+console.log(`Large Latte: $${(latte.price + sizeExtra("large")).toFixed(2)}`);
+console.log(`Small Cocoa: $${(cocoa.price + sizeExtra("small")).toFixed(2)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the menu and two prices","value":"Menu ready: Latte, Cocoa, Croissant\\nLarge Latte: $5.00\\nSmall Cocoa: $3.50"},{"type":"expr","name":"Medium costs 0.5 extra","value":"sizeExtra(\"medium\") === 0.5 && sizeExtra(\"small\") === 0 && sizeExtra(\"large\") === 1"},{"type":"typeok","name":"Size accepts \"medium\"","value":"const s: Size = \"medium\";"},{"type":"typeerror","name":"Size rejects other sizes","value":"sizeExtra(\"huge\");"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cafe$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-cafe-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Kinds of Orders$cq$, $cq$Customers order two kinds of things. A drink has a size; a food item can be warmed up. Each kind gets its own type, with a shared `kind` field that tells them apart:
+
+```ts
+type DrinkOrder = { kind: "drink"; item: MenuItem; size: Size };
+```
+
+Joined with `|`, they form a **discriminated union**. Checking `order.kind` narrows the order, so inside `if (order.kind === "drink")` TypeScript knows `order.size` exists, and after it, that the order must be food.$cq$, $cq$1. Create `type DrinkOrder` with `kind: "drink"`, `item: MenuItem` and `size: Size`.
+2. Create `type FoodOrder` with `kind: "food"`, `item: MenuItem` and `warmed: boolean`.
+3. Create `type Order = DrinkOrder | FoodOrder;`
+4. Write `describe(order: Order): string`: a drink returns its size, a space and the item's name (like `large Latte`), food returns `warm Croissant` if warmed, or just the name otherwise.
+5. Replace the three `console.log` lines at the bottom with an `orders: Order[]` array holding a large latte, a warmed croissant and a small cocoa (in that order), then log `describe(order)` for each.
+
+The program should print:
+`large Latte`
+`warm Croissant`
+`small Cocoa`$cq$, $cq$`{ kind: "food", item: croissant, warmed: true }` is a `FoodOrder`. Use a `for...of` loop to log each description.$cq$, $cq$type Size = "small" | "medium" | "large";
+
+type MenuItem = {
+  name: string;
+  price: number;
+};
+
+const latte: MenuItem = { name: "Latte", price: 4 };
+const cocoa: MenuItem = { name: "Cocoa", price: 3.5 };
+const croissant: MenuItem = { name: "Croissant", price: 3 };
+
+function sizeExtra(size: Size): number {
+  if (size === "small") return 0;
+  if (size === "medium") return 0.5;
+  return 1;
+}
+
+// Step 2: add DrinkOrder, FoodOrder, Order and describe,
+// then replace these logs with an orders array and a loop
+console.log(`Menu ready: ${latte.name}, ${cocoa.name}, ${croissant.name}`);
+console.log(`Large Latte: $${(latte.price + sizeExtra("large")).toFixed(2)}`);
+console.log(`Small Cocoa: $${(cocoa.price + sizeExtra("small")).toFixed(2)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Describes all three orders","value":"large Latte\\nwarm Croissant\\nsmall Cocoa"},{"type":"expr","name":"Cold food is just its name","value":"describe({ kind: \"food\", item: cocoa, warmed: false }) === \"Cocoa\""},{"type":"typeok","name":"A food order is an Order","value":"const ok: Order = { kind: \"food\", item: croissant, warmed: false };"},{"type":"typeerror","name":"A drink needs a size, not warmed","value":"const bad: Order = { kind: \"drink\", item: latte, warmed: true };"},{"type":"typeerror","name":"Unknown kinds are rejected","value":"const bad2: Order = { kind: \"soup\", item: cocoa, size: \"small\" };"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cafe$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-cafe-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Pricing with a Switch$cq$, $cq$Time to charge for things! Each kind of order is priced differently, so a `switch` on `order.kind` fits well:
+
+```ts
+switch (order.kind) {
+  case "drink":
+    // order is a DrinkOrder here, so order.size works
+  case "food":
+    // order is a FoodOrder here, so order.warmed works
+}
+```
+
+Because the switch covers every kind in the union, TypeScript knows the function always returns, even without a `default`.$cq$, $cq$1. Write `orderPrice(order: Order): number` using `switch (order.kind)`:
+   - a drink costs `item.price + sizeExtra(size)`
+   - food costs `item.price`, plus `0.5` if it's warmed
+2. Replace the loop at the bottom so each order prints as `` `${describe(order)}: $${price}` `` with the price formatted by `.toFixed(2)`, then print the total of all orders the same way after `Total: `.
+
+The program should print:
+`large Latte: $5.00`
+`warm Croissant: $3.50`
+`small Cocoa: $3.50`
+`Total: $12.00`$cq$, $cq$Add up the total with `orders.reduce((sum, order) => sum + orderPrice(order), 0)`.$cq$, $cq$type Size = "small" | "medium" | "large";
+
+type MenuItem = {
+  name: string;
+  price: number;
+};
+
+const latte: MenuItem = { name: "Latte", price: 4 };
+const cocoa: MenuItem = { name: "Cocoa", price: 3.5 };
+const croissant: MenuItem = { name: "Croissant", price: 3 };
+
+function sizeExtra(size: Size): number {
+  if (size === "small") return 0;
+  if (size === "medium") return 0.5;
+  return 1;
+}
+
+type DrinkOrder = {
+  kind: "drink";
+  item: MenuItem;
+  size: Size;
+};
+
+type FoodOrder = {
+  kind: "food";
+  item: MenuItem;
+  warmed: boolean;
+};
+
+type Order = DrinkOrder | FoodOrder;
+
+function describe(order: Order): string {
+  if (order.kind === "drink") {
+    return `${order.size} ${order.item.name}`;
+  }
+  return order.warmed ? `warm ${order.item.name}` : order.item.name;
+}
+
+// Step 3: write orderPrice here
+
+const orders: Order[] = [
+  { kind: "drink", item: latte, size: "large" },
+  { kind: "food", item: croissant, warmed: true },
+  { kind: "drink", item: cocoa, size: "small" },
+];
+
+// Step 3: print each order with its price, then the total
+for (const order of orders) {
+  console.log(describe(order));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints prices and the total","value":"large Latte: $5.00\\nwarm Croissant: $3.50\\nsmall Cocoa: $3.50\\nTotal: $12.00"},{"type":"code","name":"Switches on order.kind","value":"/switch\\s*\\(\\s*order\\.kind\\s*\\)/"},{"type":"expr","name":"Prices drinks and food correctly","value":"orderPrice({ kind: \"drink\", item: latte, size: \"medium\" }) === 4.5 && orderPrice({ kind: \"food\", item: croissant, warmed: false }) === 3"},{"type":"typeok","name":"orderPrice returns a number","value":"const p: number = orderPrice(orders[0]);"},{"type":"typeerror","name":"orderPrice only accepts orders","value":"orderPrice(\"latte\");"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cafe$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-cafe-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Combos and Exhaustive Checks$cq$, $cq$The café launches a **combo**: a drink plus a food item, with $1 off. Adding a new kind to `Order` is easy, but every function that handles orders must learn about it too. A `never` check makes TypeScript remind you:
+
+```ts
+default: {
+  const unhandled: never = order;
+  return unhandled;
+}
+```
+
+If any kind reaches the `default`, `order` isn't `never` and the assignment fails, pointing straight at the switch that's missing a case. Add the check first, then the new kind, and let the errors guide you.$cq$, $cq$1. Add a `default` branch with the `never` check to the switch in `orderPrice`.
+2. Create `type ComboOrder` with `kind: "combo"`, `drink: MenuItem`, `size: Size` and `food: MenuItem`, and add it to `Order`.
+3. Fix the errors: in `orderPrice`, a combo costs `drink.price + sizeExtra(size) + food.price - 1`. In `describe`, a combo returns its size, the drink's name, ` + ` and the food's name, like `medium Cocoa + Croissant`.
+4. Add a fourth order: a combo with a medium cocoa and a croissant.
+
+The program should print:
+`large Latte: $5.00`
+`warm Croissant: $3.50`
+`small Cocoa: $3.50`
+`medium Cocoa + Croissant: $6.00`
+`Total: $18.00`$cq$, $cq$In `describe`, check `if (order.kind === "combo")` before the drink check, and return `` `${order.size} ${order.drink.name} + ${order.food.name}` ``.$cq$, $cq$type Size = "small" | "medium" | "large";
+
+type MenuItem = {
+  name: string;
+  price: number;
+};
+
+const latte: MenuItem = { name: "Latte", price: 4 };
+const cocoa: MenuItem = { name: "Cocoa", price: 3.5 };
+const croissant: MenuItem = { name: "Croissant", price: 3 };
+
+function sizeExtra(size: Size): number {
+  if (size === "small") return 0;
+  if (size === "medium") return 0.5;
+  return 1;
+}
+
+type DrinkOrder = {
+  kind: "drink";
+  item: MenuItem;
+  size: Size;
+};
+
+type FoodOrder = {
+  kind: "food";
+  item: MenuItem;
+  warmed: boolean;
+};
+
+// Step 4: add ComboOrder and include it in Order
+type Order = DrinkOrder | FoodOrder;
+
+function describe(order: Order): string {
+  if (order.kind === "drink") {
+    return `${order.size} ${order.item.name}`;
+  }
+  return order.warmed ? `warm ${order.item.name}` : order.item.name;
+}
+
+function orderPrice(order: Order): number {
+  switch (order.kind) {
+    case "drink":
+      return order.item.price + sizeExtra(order.size);
+    case "food":
+      return order.warmed ? order.item.price + 0.5 : order.item.price;
+    // Step 4: add the combo case and a never check
+  }
+}
+
+const orders: Order[] = [
+  { kind: "drink", item: latte, size: "large" },
+  { kind: "food", item: croissant, warmed: true },
+  { kind: "drink", item: cocoa, size: "small" },
+];
+
+for (const order of orders) {
+  console.log(`${describe(order)}: $${orderPrice(order).toFixed(2)}`);
+}
+const total = orders.reduce((sum, order) => sum + orderPrice(order), 0);
+console.log(`Total: $${total.toFixed(2)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all four orders and the total","value":"large Latte: $5.00\\nwarm Croissant: $3.50\\nsmall Cocoa: $3.50\\nmedium Cocoa + Croissant: $6.00\\nTotal: $18.00"},{"type":"code","name":"Adds a never check","value":"/:\\s*never\\s*=/"},{"type":"expr","name":"Prices a large latte combo","value":"orderPrice({ kind: \"combo\", drink: latte, size: \"large\", food: croissant }) === 7"},{"type":"typeok","name":"A combo is an Order","value":"const c: Order = { kind: \"combo\", drink: latte, size: \"large\", food: croissant };"},{"type":"typeerror","name":"A combo needs its food","value":"const bad: Order = { kind: \"combo\", drink: latte, size: \"large\" };"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cafe$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ts-cafe-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Tickets and Receipts$cq$, $cq$Last step! Orders are grouped into a **ticket** that moves through the kitchen: received, then brewing, then ready. Another literal union keeps the status honest:
+
+```ts
+type Status = "received" | "brewing" | "ready";
+```
+
+Now `ticket.status = "lost"` is a type error, and any `if (ticket.status === "brewing")` check is compared against real options only. A `void` function prints the receipt, and your café is open for business.$cq$, $cq$1. Create `type Status = "received" | "brewing" | "ready";`
+2. Create `type Ticket` with `id: number`, `orders: Order[]` and `status: Status`.
+3. Write `advance(ticket: Ticket): void`: `"received"` becomes `"brewing"`, `"brewing"` becomes `"ready"`, and `"ready"` stays `"ready"`.
+4. Write `printReceipt(ticket: Ticket): void` that prints `` `Ticket #${id} (${status})` ``, then one line per order as `` `- ${describe(order)}: $${price}` `` (price with `.toFixed(2)`), then the `Total: $...` line.
+5. Replace the code at the bottom (after `orders`) with: `const ticket: Ticket = { id: 42, orders: orders, status: "received" };`, then `advance(ticket);` and `printReceipt(ticket);`.
+
+The program should print:
+`Ticket #42 (brewing)`
+`- large Latte: $5.00`
+`- warm Croissant: $3.50`
+`- small Cocoa: $3.50`
+`- medium Cocoa + Croissant: $6.00`
+`Total: $18.00`$cq$, $cq$Move the existing loop and total into `printReceipt`, using `ticket.orders` instead of `orders`.$cq$, $cq$type Size = "small" | "medium" | "large";
+
+type MenuItem = {
+  name: string;
+  price: number;
+};
+
+const latte: MenuItem = { name: "Latte", price: 4 };
+const cocoa: MenuItem = { name: "Cocoa", price: 3.5 };
+const croissant: MenuItem = { name: "Croissant", price: 3 };
+
+function sizeExtra(size: Size): number {
+  if (size === "small") return 0;
+  if (size === "medium") return 0.5;
+  return 1;
+}
+
+type DrinkOrder = {
+  kind: "drink";
+  item: MenuItem;
+  size: Size;
+};
+
+type FoodOrder = {
+  kind: "food";
+  item: MenuItem;
+  warmed: boolean;
+};
+
+type ComboOrder = {
+  kind: "combo";
+  drink: MenuItem;
+  size: Size;
+  food: MenuItem;
+};
+
+type Order = DrinkOrder | FoodOrder | ComboOrder;
+
+function describe(order: Order): string {
+  if (order.kind === "combo") {
+    return `${order.size} ${order.drink.name} + ${order.food.name}`;
+  }
+  if (order.kind === "drink") {
+    return `${order.size} ${order.item.name}`;
+  }
+  return order.warmed ? `warm ${order.item.name}` : order.item.name;
+}
+
+function orderPrice(order: Order): number {
+  switch (order.kind) {
+    case "drink":
+      return order.item.price + sizeExtra(order.size);
+    case "food":
+      return order.warmed ? order.item.price + 0.5 : order.item.price;
+    case "combo":
+      return order.drink.price + sizeExtra(order.size) + order.food.price - 1;
+    default: {
+      const unhandled: never = order;
+      return unhandled;
+    }
+  }
+}
+
+// Step 5: add Status, Ticket, advance and printReceipt here
+
+const orders: Order[] = [
+  { kind: "drink", item: latte, size: "large" },
+  { kind: "food", item: croissant, warmed: true },
+  { kind: "drink", item: cocoa, size: "small" },
+  { kind: "combo", drink: cocoa, size: "medium", food: croissant },
+];
+
+// Step 5: replace this with a ticket, advance it and print the receipt
+for (const order of orders) {
+  console.log(`${describe(order)}: $${orderPrice(order).toFixed(2)}`);
+}
+const total = orders.reduce((sum, order) => sum + orderPrice(order), 0);
+console.log(`Total: $${total.toFixed(2)}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full receipt","value":"Ticket #42 (brewing)\\n- large Latte: $5.00\\n- warm Croissant: $3.50\\n- small Cocoa: $3.50\\n- medium Cocoa + Croissant: $6.00\\nTotal: $18.00"},{"type":"expr","name":"advance moves brewing to ready, and ready stays ready","value":"(() => { const a = { id: 1, orders: [], status: \"brewing\" }; advance(a); const b = { id: 2, orders: [], status: \"ready\" }; advance(b); return a.status === \"ready\" && b.status === \"ready\"; })()"},{"type":"typeok","name":"A ticket can be ready","value":"const t: Ticket = { id: 1, orders: [], status: \"ready\" };"},{"type":"typeerror","name":"Status rejects unknown values","value":"ticket.status = \"eaten\";"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-cafe$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$ts-generics$cq$, $cq$Generics$cq$, $cq$## Generic function
+```ts
+function lastItem<T>(items: T[]): T | undefined {
+  return items[items.length - 1];
+}
+
+lastItem([1, 2, 3]);         // T is number
+lastItem<string>(["a"]);     // T written by hand
+```
+
+## Several type parameters
+```ts
+function mapAll<T, U>(items: T[], change: (item: T) => U): U[] {
+  return items.map(change);
+}
+```
+
+## Generic types
+```ts
+interface Crate<T> {
+  label: string;
+  contents: T;
+}
+
+type Outcome<T> = { ok: true; value: T } | { ok: false; error: string };
+
+const box: Crate<number> = { label: "Bolts", contents: 12 };
+```
+
+## Constraints
+```ts
+function shout<T extends { title: string }>(thing: T): string {
+  return thing.title.toUpperCase();
+}
+
+shout({ title: "Hi", extra: 1 });   // ✓
+shout({ extra: 1 });                // ✗ no title
+```
+
+## keyof and T[K]
+```ts
+type Track = { title: string; plays: number };
+type TrackField = keyof Track;   // "title" | "plays"
+
+function readField<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+```
+
+| Syntax | Meaning |
+|---|---|
+| `<T>` | A type parameter |
+| `T extends X` | T must fit X |
+| `keyof T` | Union of T's property names |
+| `T[K]` | Type of property K in T |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-generics-intro$cq$, $cq$theory_practice$cq$, $cq$Your First Generic Function$cq$, $cq$Say you want a helper that returns the last item of any array: numbers, names, high scores. Typing it with `any` works, but the result is `any` too, and TypeScript stops checking it.
+
+A **generic** function takes a type as a parameter, written in angle brackets:
+
+```ts
+function lastItem<T>(items: T[]): T | undefined {
+  return items[items.length - 1];
+}
+
+const lastScore = lastItem([120, 340, 95]);    // number | undefined
+const lastName = lastItem(["Kai", "Rumi"]);    // string | undefined
+```
+
+`T` is a placeholder. Each time you call the function, TypeScript looks at the argument, **infers** what `T` is, and fills it in everywhere: give it a `number[]` and you get a number back. You can also write the type yourself: `lastItem<string>(names)`.
+
+One function, many types, and nothing is lost along the way.$cq$, $cq$`repeatItem` builds an array that holds `item` the given number of `times`, but it uses `any`, so its result isn't checked.
+
+Make it generic: `repeatItem<T>(item: T, times: number): T[]`. Don't use `any` anywhere.
+
+The program should print:
+`[ 'star', 'star', 'star' ]`
+`[ 7, 7 ]`$cq$, $cq$Replace both `any`s with `T`, and add `<T>` right after the function name. The `result` array becomes `T[]` too.$cq$, $cq$function repeatItem(item: any, times: number): any[] {
+  const result: any[] = [];
+  for (let i = 0; i < times; i++) {
+    result.push(item);
+  }
+  return result;
+}
+
+console.log(repeatItem("star", 3));
+console.log(repeatItem(7, 2));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both arrays","value":"[ 'star', 'star', 'star' ]\\n[ 7, 7 ]"},{"type":"code","name":"Declares a type parameter T","value":"/repeatItem\\s*<\\s*T\\s*>/"},{"type":"nocode","name":"Doesn't use any","value":"/\\bany\\b/"},{"type":"typeok","name":"Repeating numbers gives number[]","value":"const xs: number[] = repeatItem(5, 2);"},{"type":"typeerror","name":"Repeating numbers doesn't give string[]","value":"const ys: string[] = repeatItem(5, 2);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-generic-arrays$cq$, $cq$theory_practice$cq$, $cq$Generic Array Helpers$cq$, $cq$Generics shine in array helpers. The type parameter can show up in callbacks too, so the callback knows exactly what it receives:
+
+```ts
+function mapAll<T, U>(items: T[], change: (item: T) => U): U[] {
+  const out: U[] = [];
+  for (const item of items) out.push(change(item));
+  return out;
+}
+
+const lengths = mapAll(["fern", "basil"], (plant) => plant.length);
+// plant is a string, lengths is number[]
+```
+
+A function can have **several type parameters**, separated by commas: `<T, U>`. Here `T` is the type going in and `U` is the type coming out. TypeScript infers `T` from the array, then infers `U` from what the callback returns.
+
+Short single letters are the convention (`T`, `U`, `K`, `V`, `A`, `B`), but a longer name like `<Item>` is fine too.$cq$, $cq$Replace the `any` types with generics:
+
+1. `countWhere<T>(items: T[], test: (item: T) => boolean): number` counts the items for which `test` returns `true`.
+2. `pairUp<A, B>(lefts: A[], rights: B[]): [A, B][]` pairs items at the same index into tuples (stopping at the shorter array).
+
+Don't use `any` anywhere. The program should print:
+`2`
+`[ [ 'Mochi', 3 ], [ 'Rex', 5 ], [ 'Pip', 1 ] ]`$cq$, $cq$Inside `pairUp`, the `pairs` array has the type `[A, B][]`.$cq$, $cq$function countWhere(items: any[], test: (item: any) => boolean): number {
+  let count = 0;
+  for (const item of items) {
+    if (test(item)) count++;
+  }
+  return count;
+}
+
+function pairUp(lefts: any[], rights: any[]): any[] {
+  const pairs: any[] = [];
+  const length = Math.min(lefts.length, rights.length);
+  for (let i = 0; i < length; i++) {
+    pairs.push([lefts[i], rights[i]]);
+  }
+  return pairs;
+}
+
+const pets = ["Mochi", "Rex", "Pip"];
+const ages = [3, 5, 1];
+console.log(countWhere(ages, (age) => age >= 3));
+console.log(pairUp(pets, ages));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the count and the pairs","value":"2\\n[ [ 'Mochi', 3 ], [ 'Rex', 5 ], [ 'Pip', 1 ] ]"},{"type":"nocode","name":"Doesn't use any","value":"/\\bany\\b/"},{"type":"expr","name":"countWhere counts matches","value":"countWhere([1, 5, 8], (n) => n > 4) === 2 && countWhere([], () => true) === 0"},{"type":"typeok","name":"pairUp keeps both types","value":"const p: [string, boolean][] = pairUp([\"a\"], [true]);"},{"type":"typeerror","name":"The callback knows its item type","value":"countWhere([\"a\", \"b\"], (s) => s > 2);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-generic-types$cq$, $cq$theory_practice$cq$, $cq$Generic Types$cq$, $cq$Types and interfaces can take type parameters too. Think of them as templates you fill in:
+
+```ts
+interface Crate<T> {
+  label: string;
+  contents: T;
+}
+
+const apples: Crate<number> = { label: "Apples", contents: 40 };
+const notes: Crate<string[]> = { label: "Notes", contents: ["hi"] };
+```
+
+`Crate<number>` and `Crate<string[]>` share one definition but hold different contents. For types (unlike functions), you usually write the type argument yourself.
+
+A popular generic type describes "it worked, or it didn't". It combines a type parameter with a discriminated union:
+
+```ts
+type Outcome<T> = { ok: true; value: T } | { ok: false; error: string };
+```
+
+Check `outcome.ok` and TypeScript narrows to the right branch: `value` on success, `error` on failure.$cq$, $cq$1. Make `Result` generic: `type Result<T> = { ok: true; value: T } | { ok: false; error: string };` (no `any`).
+2. Change `parseLevel` to return `Result<number>`.
+3. Make `showResult` generic: `showResult<T>(result: Result<T>): string`.
+
+The program should print:
+`OK: 12`
+`Error: "abc" is not a level`$cq$, $cq$Replace `value: any` with `value: T` and add `<T>` after `Result`. Then use `Result<number>` and `Result<T>` where the type is used.$cq$, $cq$// Make Result generic
+type Result = { ok: true; value: any } | { ok: false; error: string };
+
+function parseLevel(input: string): Result {
+  const level = Number(input);
+  if (input.trim() === "" || !Number.isInteger(level)) {
+    return { ok: false, error: `"${input}" is not a level` };
+  }
+  return { ok: true, value: level };
+}
+
+function showResult(result: Result): string {
+  if (result.ok) {
+    return `OK: ${result.value}`;
+  }
+  return `Error: ${result.error}`;
+}
+
+console.log(showResult(parseLevel("12")));
+console.log(showResult(parseLevel("abc")));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both results","value":"OK: 12\\nError: \"abc\" is not a level"},{"type":"code","name":"Result has a type parameter","value":"/type\\s+Result\\s*<\\s*T\\s*>/"},{"type":"typeok","name":"Result works with strings","value":"const r: Result<string> = { ok: true, value: \"hi\" };"},{"type":"typeerror","name":"Result<number> needs a number value","value":"const r2: Result<number> = { ok: true, value: \"hi\" };"},{"type":"typeerror","name":"parseLevel returns Result<number>","value":"const r3: Result<string> = parseLevel(\"5\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-generic-constraints$cq$, $cq$theory_practice$cq$, $cq$Generic Constraints$cq$, $cq$Inside a generic function, `T` could be *anything*, so TypeScript won't let you read properties from it:
+
+```ts
+function shout<T>(thing: T): string {
+  return thing.title.toUpperCase(); // ✗ Property 'title' does not exist on type 'T'
+}
+```
+
+A **constraint** says what `T` must at least have, using `extends`:
+
+```ts
+function shout<T extends { title: string }>(thing: T): string {
+  return thing.title.toUpperCase();
+}
+
+shout({ title: "Space Waltz", minutes: 4 }); // ✓ has a title
+shout({ minutes: 4 });                       // ✗ no title
+```
+
+Now any object with a `title` string is allowed, whatever else it has. And because the function is still generic, it can return `T` itself, keeping all the extra properties. A plain `{ title: string }` parameter would forget them.$cq$, $cq$`findByName` has a type error: it reads `item.name`, but `T` might not have one.
+
+Add a constraint so `T` must have a `name: string` property: `findByName<T extends { name: string }>(items: T[], name: string): T | undefined`.
+
+The program should print:
+`Water the Fern every 3 days`
+`Size: 42`
+`undefined`$cq$, $cq$Write `extends { name: string }` right after `T` inside the angle brackets.$cq$, $cq$function findByName<T>(items: T[], name: string): T | undefined {
+  return items.find((item) => item.name === name);
+}
+
+const plants = [
+  { name: "Fern", water: 3 },
+  { name: "Cactus", water: 14 },
+];
+const sneakers = [{ name: "Cloud Runner", size: 42 }];
+
+const fern = findByName(plants, "Fern");
+console.log(`Water the Fern every ${fern?.water} days`);
+console.log(`Size: ${findByName(sneakers, "Cloud Runner")?.size}`);
+console.log(findByName(sneakers, "Moon Boot"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all three lines","value":"Water the Fern every 3 days\\nSize: 42\\nundefined"},{"type":"code","name":"Constrains T to have a name","value":"/extends\\s*\\{\\s*name\\s*:\\s*string/"},{"type":"expr","name":"Finds the cactus","value":"findByName(plants, \"Cactus\").water === 14"},{"type":"typeok","name":"The result keeps its extra properties","value":"const w: number | undefined = findByName(plants, \"Cactus\")?.water;"},{"type":"typeerror","name":"Items without a name are rejected","value":"findByName([{ title: \"Oops\" }], \"Oops\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ts-keyof$cq$, $cq$theory_practice$cq$, $cq$keyof and Property Lookups$cq$, $cq$`keyof` turns an object type into a union of its property names:
+
+```ts
+type Track = { title: string; artist: string; plays: number };
+type TrackField = keyof Track; // "title" | "artist" | "plays"
+```
+
+Combine it with generics to write a function that reads any property safely:
+
+```ts
+function readField<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const song: Track = { title: "Glow", artist: "Lumen", plays: 88 };
+const plays = readField(song, "plays");  // number
+readField(song, "likes");                // ✗ "likes" is not a key of Track
+```
+
+`K extends keyof T` means "K must be one of T's keys". The return type `T[K]` is an **indexed access type**: the type of property `K` in `T`. Ask for `"plays"` and you get a `number`; ask for `"title"` and you get a `string`.$cq$, $cq$Rewrite `pluck` so it's fully typed: `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]`. It returns the value of `key` from every item.
+
+The program should print:
+`Ada, Bo, Cy`
+`[ 980, 1200, 750 ]`$cq$, $cq$Add a second type parameter `K extends keyof T`, type `key` as `K`, and return `T[K][]`.$cq$, $cq$type ArcadeScore = { player: string; score: number; stage: number };
+
+const scores: ArcadeScore[] = [
+  { player: "Ada", score: 980, stage: 4 },
+  { player: "Bo", score: 1200, stage: 5 },
+  { player: "Cy", score: 750, stage: 3 },
+];
+
+function pluck<T>(items: T[], key: string): any[] {
+  return items.map((item) => item[key]);
+}
+
+console.log(pluck(scores, "player").join(", "));
+console.log(pluck(scores, "score"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the players and scores","value":"Ada, Bo, Cy\\n[ 980, 1200, 750 ]"},{"type":"code","name":"Uses keyof in a constraint","value":"/extends\\s+keyof\\s+\\w+/"},{"type":"typeok","name":"Plucking scores gives number[]","value":"const s: number[] = pluck(scores, \"score\");"},{"type":"typeerror","name":"Plucking players doesn't give number[]","value":"const p: number[] = pluck(scores, \"player\");"},{"type":"typeerror","name":"Unknown keys are rejected","value":"pluck(scores, \"lives\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-ts-generics$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Your potion shop needs an inventory that works for potions today and for scrolls, gems or anything else tomorrow. That's a job for generics: one generic type, one constrained helper, and one `keyof` lookup. Write it once, use it for every item type.$cq$, $cq$1. Create a generic type `Stack<T>` with `item: T` and `qty: number`.
+2. Write `addItem<T extends { id: string }>(stacks: Stack<T>[], item: T, qty: number): void`. If a stack with the same `item.id` exists, add `qty` to it; otherwise push a new stack `{ item, qty }`.
+3. Write `listField<T, K extends keyof T>(stacks: Stack<T>[], key: K): T[K][]` that returns `item[key]` for every stack, in order.
+
+Don't use `any`. The program should print:
+`heal x5, mana x1`
+`[ 'red', 'blue' ]`$cq$, $cq$`stacks.find((stack) => stack.item.id === item.id)` gives the existing stack or `undefined`.$cq$, $cq$type Potion = { id: string; color: string; power: number };
+
+// 1. Stack<T>
+
+// 2. addItem
+
+// 3. listField
+
+const bag: Stack<Potion>[] = [];
+addItem(bag, { id: "heal", color: "red", power: 20 }, 2);
+addItem(bag, { id: "mana", color: "blue", power: 15 }, 1);
+addItem(bag, { id: "heal", color: "red", power: 20 }, 3);
+
+console.log(bag.map((stack) => `${stack.item.id} x${stack.qty}`).join(", "));
+console.log(listField(bag, "color"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the bag and the colors","value":"heal x5, mana x1\\n[ 'red', 'blue' ]"},{"type":"expr","name":"addItem merges stacks with the same id","value":"(() => { const b = []; addItem(b, { id: \"x\" }, 2); addItem(b, { id: \"x\" }, 4); addItem(b, { id: \"y\" }, 1); return b.length === 2 && b[0].qty === 6 && b[1].qty === 1; })()"},{"type":"typeok","name":"listField keeps the property type","value":"const powers: number[] = listField(bag, \"power\");"},{"type":"typeerror","name":"addItem needs items with an id","value":"addItem([{ item: 5, qty: 1 }], 5, 1);"},{"type":"typeerror","name":"listField rejects unknown keys","value":"listField(bag, \"weight\");"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$ts-utility-types$cq$, $cq$Utility Types$cq$, $cq$## Starting type
+```ts
+type Plant = { id: number; name: string; water?: number };
+```
+
+## Partial
+```ts
+function updatePlant(plant: Plant, changes: Partial<Plant>): Plant {
+  return { ...plant, ...changes };
+}
+
+updatePlant(fern, { name: "Big Fern" });   // ✓ only what changed
+```
+
+## Pick and Omit
+```ts
+type PlantLabel = Pick<Plant, "name">;          // { name: string }
+type NewPlant = Omit<Plant, "id">;              // { name: string; water?: number }
+type Small = Pick<Plant, "id" | "name">;        // several keys with |
+```
+
+## Record
+```ts
+type Room = "kitchen" | "office";
+
+const plantsPerRoom: Record<Room, number> = { kitchen: 3, office: 1 };
+const scores: Record<string, number> = {};
+```
+With a literal union as keys, every key must be present.
+
+## Readonly and Required
+```ts
+const cactus: Readonly<Plant> = { id: 1, name: "Cactus" };
+cactus.name = "Spiky";   // ✗ read-only
+
+const full: Required<Plant> = { id: 2, name: "Ivy", water: 4 };   // water is required now
+```
+
+| Utility | What it does |
+|---|---|
+| `Partial<T>` | Every property optional |
+| `Required<T>` | Every property required |
+| `Readonly<T>` | Every property read-only |
+| `Pick<T, K>` | Keep only keys K |
+| `Omit<T, K>` | Drop keys K |
+| `Record<K, V>` | Keys K, each with a V value |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-partial$cq$, $cq$theory_practice$cq$, $cq$Partial for Updates$cq$, $cq$TypeScript ships with **utility types**: generic types that build a new type from an existing one. The first is `Partial<T>`, which makes every property optional:
+
+```ts
+type Pet = { name: string; mood: string; energy: number };
+
+type PetChanges = Partial<Pet>;
+// { name?: string; mood?: string; energy?: number }
+```
+
+It's perfect for update functions, where the caller only passes what changed:
+
+```ts
+function updatePet(pet: Pet, changes: Partial<Pet>): Pet {
+  return { ...pet, ...changes };
+}
+
+updatePet(mochi, { mood: "sleepy" });     // ✓ just one field
+updatePet(mochi, { energy: "lots" });     // ✗ energy must be a number
+```
+
+The properties are optional, but they're still checked: wrong types and unknown property names are errors. And you never had to write a second, almost identical type by hand.$cq$, $cq$`updateSong` should accept just the fields that change, but right now its `changes` parameter requires a whole `Song`, so the calls at the bottom have type errors.
+
+Change the parameter to `changes: Partial<Song>`. The function still returns a new `Song` built with `{ ...song, ...changes }`.
+
+The program should print:
+`Neon Rain by Pixel Pilots: volume 8, liked true`
+`Original volume: 5`$cq$, $cq$Only the parameter's type changes: `changes: Partial<Song>`.$cq$, $cq$type Song = { title: string; artist: string; volume: number; liked: boolean };
+
+function updateSong(song: Song, changes: Song): Song {
+  return { ...song, ...changes };
+}
+
+const song: Song = { title: "Neon Rain", artist: "Pixel Pilots", volume: 5, liked: false };
+const louder = updateSong(song, { volume: 8 });
+const loved = updateSong(louder, { liked: true });
+
+console.log(`${loved.title} by ${loved.artist}: volume ${loved.volume}, liked ${loved.liked}`);
+console.log(`Original volume: ${song.volume}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the updated song","value":"Neon Rain by Pixel Pilots: volume 8, liked true\\nOriginal volume: 5"},{"type":"code","name":"Uses Partial<Song>","value":"/Partial\\s*<\\s*Song\\s*>/"},{"type":"typeok","name":"An empty update is allowed","value":"updateSong(song, {});"},{"type":"typeerror","name":"Changed values are still type-checked","value":"updateSong(song, { volume: \"max\" });"},{"type":"typeerror","name":"Unknown fields are rejected","value":"updateSong(song, { tempo: 120 });"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-utility-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-pick-omit$cq$, $cq$theory_practice$cq$, $cq$Pick and Omit$cq$, $cq$Often you need a *slice* of a type. `Pick<T, Keys>` keeps only the listed properties, and `Omit<T, Keys>` keeps everything except them:
+
+```ts
+type Spaceship = { id: number; name: string; crew: number; launchCode: string };
+
+type ShipBadge = Pick<Spaceship, "name" | "crew">;
+// { name: string; crew: number }
+
+type NewShip = Omit<Spaceship, "id">;
+// { name: string; crew: number; launchCode: string }
+```
+
+The keys are a literal union of property names, and TypeScript checks them: `Pick<Spaceship, "speed">` is an error because `Spaceship` has no `speed`.
+
+Typical uses: `Pick` for a public view that hides secrets, `Omit` for "everything except the id", since ids are often assigned later. When `Spaceship` gains a property, both derived types stay in sync automatically.$cq$, $cq$1. Change `PublicPlayer` to `Pick<Player, "name" | "rank">`.
+2. Change `PlayerDraft` to `Omit<Player, "id">`.
+
+`toPublic` and `register` are already written. The program should print:
+`{ id: 7, name: 'Zed', rank: 'Gold', pin: '4321' }`
+`{ name: 'Zed', rank: 'Gold' }`$cq$, $cq$Several keys are joined with `|`: `"name" | "rank"`.$cq$, $cq$type Player = { id: number; name: string; rank: string; pin: string };
+
+// Fix these two types
+type PublicPlayer = Player;
+type PlayerDraft = Player;
+
+function toPublic(player: Player): PublicPlayer {
+  return { name: player.name, rank: player.rank };
+}
+
+function register(draft: PlayerDraft, id: number): Player {
+  return { id, ...draft };
+}
+
+const draft: PlayerDraft = { name: "Zed", rank: "Gold", pin: "4321" };
+const zed = register(draft, 7);
+console.log(zed);
+console.log(toPublic(zed));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the player and the public view","value":"{ id: 7, name: 'Zed', rank: 'Gold', pin: '4321' }\\n{ name: 'Zed', rank: 'Gold' }"},{"type":"code","name":"Uses Pick and Omit on Player","value":"/Pick\\s*<\\s*Player[\\s\\S]*Omit\\s*<\\s*Player|Omit\\s*<\\s*Player[\\s\\S]*Pick\\s*<\\s*Player/"},{"type":"typeerror","name":"PublicPlayer hides the pin","value":"const leak: PublicPlayer = { name: \"A\", rank: \"B\", pin: \"1\" };"},{"type":"typeerror","name":"PlayerDraft has no id","value":"const d: PlayerDraft = { id: 1, name: \"A\", rank: \"B\", pin: \"1\" };"},{"type":"typeok","name":"PlayerDraft keeps the other fields","value":"const d2: PlayerDraft = { name: \"A\", rank: \"B\", pin: \"1\" };"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-utility-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-record$cq$, $cq$theory_practice$cq$, $cq$Record$cq$, $cq$`Record<Keys, Value>` describes an object whose keys are `Keys` and whose values are all `Value`. With a literal union for the keys, every key is **required**:
+
+```ts
+type Planet = "mercury" | "venus" | "mars";
+
+const dayLength: Record<Planet, number> = {
+  mercury: 4223,
+  venus: 2802,
+  // ✗ Property 'mars' is missing
+};
+```
+
+Forget a planet and TypeScript tells you; add an extra one and it complains too. Reading `dayLength[planet]` with a `Planet` always gives a `number`.
+
+With `string` keys, `Record<string, number>` works like the index signature `{ [key: string]: number }` you saw earlier, just shorter to write.
+
+Records are great for lookup tables and counters: one entry per option, nothing missing, nothing extra.$cq$, $cq$1. Fix `mealsPerDay`: it's a `Record<Pet, number>`, but it's missing `parrot`. Give the parrot `4` meals.
+2. Write `countPets(pets: Pet[]): Record<Pet, number>` that counts how often each pet appears. Start every count at `0`.
+
+The program should print:
+`A dog eats 14 meals a week`
+`{ cat: 2, dog: 0, parrot: 1 }`$cq$, $cq$Start with `const counts: Record<Pet, number> = { cat: 0, dog: 0, parrot: 0 };`, then do `counts[pet]++` for each pet.$cq$, $cq$type Pet = "cat" | "dog" | "parrot";
+
+const mealsPerDay: Record<Pet, number> = { cat: 3, dog: 2 };
+
+function weeklyMeals(pet: Pet): number {
+  return mealsPerDay[pet] * 7;
+}
+
+// Write countPets here
+
+console.log(`A dog eats ${weeklyMeals("dog")} meals a week`);
+console.log(countPets(["cat", "parrot", "cat"]));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the meals and the counts","value":"A dog eats 14 meals a week\\n{ cat: 2, dog: 0, parrot: 1 }"},{"type":"code","name":"countPets returns Record<Pet, number>","value":"/countPets\\s*\\([^)]*\\)\\s*:\\s*Record\\s*<\\s*Pet\\s*,\\s*number\\s*>/"},{"type":"expr","name":"Parrots eat 4 times a day and counts start at 0","value":"weeklyMeals(\"parrot\") === 28 && countPets([]).cat === 0 && countPets([\"dog\", \"dog\"]).dog === 2"},{"type":"typeok","name":"countPets returns a full Record","value":"const c: Record<Pet, number> = countPets([\"dog\"]);"},{"type":"typeerror","name":"countPets only takes known pets","value":"countPets([\"hamster\"]);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-utility-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-readonly-required$cq$, $cq$theory_practice$cq$, $cq$Readonly and Required$cq$, $cq$Two more utility types change every property at once:
+
+- `Readonly<T>` marks every property `readonly`, so nothing can be reassigned.
+- `Required<T>` removes every `?`, so every property must be there.
+
+```ts
+type Robot = { name: string; arms?: number };
+
+const bolt: Readonly<Robot> = { name: "Bolt" };
+bolt.name = "Volt"; // ✗ Cannot assign to 'name' because it is a read-only property
+
+const spark: Required<Robot> = { name: "Spark" }; // ✗ Property 'arms' is missing
+```
+
+They combine nicely with defaults: accept a type with optional properties, fill in the gaps, and return a `Required` version, so the rest of your code never has to check for `undefined`. Wrap it in `Readonly` and it can't be changed by accident either.$cq$, $cq$1. Change `FullTrain` to `Required<Train>`.
+2. Change the return type of `buildTrain` to `Readonly<FullTrain>`.
+
+The function already fills in defaults (`4` cars, no dining car). The program should print:
+`Night Owl: 4 cars, dining true`
+`{ name: 'Coastal', cars: 6, dining: false }`$cq$, $cq$Utility types wrap the type in angle brackets: `Required<Train>`, `Readonly<FullTrain>`.$cq$, $cq$type Train = { name: string; cars?: number; dining?: boolean };
+
+// Fix FullTrain and the return type of buildTrain
+type FullTrain = Train;
+
+function buildTrain(train: Train): FullTrain {
+  return { name: train.name, cars: train.cars ?? 4, dining: train.dining ?? false };
+}
+
+const express = buildTrain({ name: "Night Owl", dining: true });
+console.log(`${express.name}: ${express.cars} cars, dining ${express.dining}`);
+console.log(buildTrain({ name: "Coastal", cars: 6 }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both trains","value":"Night Owl: 4 cars, dining true\\n{ name: 'Coastal', cars: 6, dining: false }"},{"type":"typeok","name":"Built trains always have cars","value":"const n: number = express.cars;"},{"type":"typeerror","name":"FullTrain needs every property","value":"const f: FullTrain = { name: \"Tiny\" };"},{"type":"typeerror","name":"Built trains are read-only","value":"express.cars = 10;"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-utility-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ts-utility$cq$, $cq$mastery$cq$, $cq$Recap: Utility Types$cq$, $cq$- `Partial<T>`: every property optional, great for updates.
+- `Pick<T, K>` / `Omit<T, K>`: keep only some properties, or drop some.
+- `Record<K, V>`: one `V` value for every key in `K`.
+- `Readonly<T>` / `Required<T>`: no reassigning, or no missing properties.
+
+Each one builds a new type from one you already have, so they stay in sync. Let's put them to work in a recipe book.$cq$, $cq$Using the given `Course` and `Recipe` types, create:
+1. `type RecipeDraft = Omit<Recipe, "id">;`
+2. `createRecipe(id: number, draft: RecipeDraft): Readonly<Recipe>` that returns `{ id, ...draft }`.
+3. `editRecipe(recipe: Readonly<Recipe>, changes: Partial<RecipeDraft>): Readonly<Recipe>` that returns a new recipe with the changes applied.
+4. `countByCourse(recipes: Readonly<Recipe>[]): Record<Course, number>` that counts the recipes per course (every course starts at `0`).
+
+The program should print:
+`Veggie Curry now takes 25 minutes`
+`{ starter: 2, main: 1, dessert: 0 }`$cq$, $cq$For `editRecipe`, spread the old recipe first and the changes second: `{ ...recipe, ...changes }`.$cq$, $cq$type Course = "starter" | "main" | "dessert";
+
+type Recipe = {
+  id: number;
+  title: string;
+  minutes: number;
+  course: Course;
+};
+
+// Create RecipeDraft, createRecipe, editRecipe and countByCourse here
+
+const soup = createRecipe(1, { title: "Tomato Soup", minutes: 30, course: "starter" });
+const salad = createRecipe(2, { title: "Crunchy Salad", minutes: 10, course: "starter" });
+const curry = createRecipe(3, { title: "Veggie Curry", minutes: 45, course: "main" });
+const quickCurry = editRecipe(curry, { minutes: 25 });
+
+console.log(`${quickCurry.title} now takes ${quickCurry.minutes} minutes`);
+console.log(countByCourse([soup, salad, quickCurry]));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the edit and the counts","value":"Veggie Curry now takes 25 minutes\\n{ starter: 2, main: 1, dessert: 0 }"},{"type":"typeok","name":"Edits can change just the title","value":"editRecipe(soup, { title: \"Hot Soup\" });"},{"type":"typeerror","name":"Drafts can't include an id","value":"createRecipe(9, { id: 9, title: \"Toast\", minutes: 5, course: \"starter\" });"},{"type":"typeerror","name":"Recipes are read-only","value":"soup.minutes = 5;"},{"type":"typeerror","name":"Edits are still type-checked","value":"editRecipe(soup, { course: \"snack\" });"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-utility-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$ts-classes$cq$, $cq$Classes$cq$, $cq$## Typed fields
+```ts
+class Robot {
+  name: string;          // declared with a type
+  battery: number = 100; // or with a starting value
+
+  constructor(name: string) {
+    this.name = name;    // every field needs a value
+  }
+
+  recharge(amount: number): void {
+    this.battery += amount;
+  }
+}
+```
+
+## Access modifiers
+| Modifier | Who can use it |
+|---|---|
+| `public` (default) | anyone |
+| `private` | only this class |
+| `protected` | this class and subclasses |
+| `readonly` | read anywhere, set only in the constructor |
+
+```ts
+bank.coins = 1000;  // ✗ 'coins' is private
+bank.owner = "Max"; // ✗ 'owner' is read-only
+```
+Checked at compile time only: `#field` is JavaScript's runtime-private field.
+
+## Parameter properties
+```ts
+class Train {
+  constructor(readonly line: string, private speed: number) {}
+}
+```
+A modifier on a constructor parameter declares the field and assigns it.
+
+## implements
+```ts
+interface Playable {
+  title: string;
+  play(): string;
+}
+
+class Song implements Playable {
+  constructor(public title: string) {}
+  play(): string {
+    return `Now playing: ${this.title}`;
+  }
+}
+```
+Missing or wrongly typed members are errors. Several interfaces: `implements A, B`.$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-class-basics$cq$, $cq$theory_practice$cq$, $cq$Typed Classes$cq$, $cq$Classes work just like in JavaScript, with one new rule: TypeScript wants to know about every **field** up front. You declare each field with its type at the top of the class body:
+
+```ts
+class Robot {
+  name: string;
+  battery: number = 100; // a field can start with a value
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  recharge(amount: number): void {
+    this.battery += amount;
+  }
+}
+```
+
+If you write `this.name = name` without declaring `name: string`, you get `Property 'name' does not exist on type 'Robot'`. Under `strict`, every field must also get a value, either right where it's declared or in the constructor.
+
+Constructor and method parameters are annotated like any other function, so `new Robot(7)` or `robot.recharge("full")` is caught before it runs.$cq$, $cq$Finish the `Plant` class so it type-checks:
+
+- Declare a field `name` of type `string` and a field `water` of type `number` that starts at `0`.
+- Annotate the constructor parameter `name` as a `string`.
+- `addWater(ml)` takes a `number` and returns `void`.
+- `status()` returns a `string`.
+
+The program should print `Fern has 200 ml`.$cq$, $cq$Fields go at the top of the class: `name: string;` and `water: number = 0;`. Then add types to the parameters and return values.$cq$, $cq$class Plant {
+  // Declare the fields here
+
+  constructor(name) {
+    this.name = name;
+  }
+
+  addWater(ml) {
+    this.water += ml;
+  }
+
+  status() {
+    return `${this.name} has ${this.water} ml`;
+  }
+}
+
+const fern = new Plant("Fern");
+fern.addWater(150);
+fern.addWater(50);
+console.log(fern.status());$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the plant status","value":"Fern has 200 ml"},{"type":"code","name":"water is declared as a number field","value":"/water\\s*:\\s*number/"},{"type":"typeerror","name":"addWater only accepts numbers","value":"new Plant(\"Cactus\").addWater(\"lots\");"},{"type":"typeerror","name":"The constructor needs a string name","value":"new Plant(42);"},{"type":"typeok","name":"status() returns a string","value":"const s: string = new Plant(\"Ivy\").status();"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-classes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-access-modifiers$cq$, $cq$theory_practice$cq$, $cq$Access Modifiers$cq$, $cq$TypeScript lets you decide who may touch each field or method:
+
+| Modifier | Who can use it |
+|---|---|
+| `public` (default) | anyone |
+| `private` | only code inside this class |
+| `protected` | this class and classes that `extends` it |
+| `readonly` | anyone can read it, nobody can change it after the constructor |
+
+```ts
+class PiggyBank {
+  private coins: number = 0;
+  readonly owner: string;
+
+  constructor(owner: string) {
+    this.owner = owner;
+  }
+}
+
+const bank = new PiggyBank("Juno");
+bank.coins = 1000; // ✗ Property 'coins' is private
+bank.owner = "Max"; // ✗ Cannot assign to 'owner' because it is a read-only property
+```
+
+These checks happen at **compile time** only: the JavaScript that runs has no idea a field was `private`. (JavaScript's own `#coins` fields are private at runtime too.) Use them so the rest of your program goes through your methods instead of poking at the data directly.$cq$, $cq$The `ArcadeMachine` works, but anyone can give themselves free credits. Protect it:
+
+- Make `credits` **private**.
+- Make `name` **readonly**.
+- Add a method `getCredits(): number` that returns the current credits.
+
+Keep the rest as it is. The program should print `Star Blaster: game on!` and then `Star Blaster: insert coin`.$cq$, $cq$Put the modifier in front of the field: `private credits: number = 0;` and `readonly name: string;`.$cq$, $cq$class ArcadeMachine {
+  credits: number = 0;
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  insertCoin(): void {
+    this.credits += 1;
+  }
+
+  play(): string {
+    if (this.credits > 0) {
+      this.credits -= 1;
+      return `${this.name}: game on!`;
+    }
+    return `${this.name}: insert coin`;
+  }
+
+  // Add getCredits() here
+}
+
+const cabinet = new ArcadeMachine("Star Blaster");
+cabinet.insertCoin();
+console.log(cabinet.play());
+console.log(cabinet.play());$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Plays once, then asks for a coin","value":"Star Blaster: game on!\\nStar Blaster: insert coin"},{"type":"typeerror","name":"credits can't be changed from outside","value":"cabinet.credits = 99;"},{"type":"typeerror","name":"name is read-only","value":"cabinet.name = \"Free Play\";"},{"type":"typeok","name":"getCredits() returns a number","value":"const left: number = cabinet.getCredits();"},{"type":"expr","name":"getCredits() counts inserted coins","value":"(() => { const m = new ArcadeMachine(\"Test\"); m.insertCoin(); m.insertCoin(); return m.getCredits() === 2; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-classes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-parameter-properties$cq$, $cq$theory_practice$cq$, $cq$Parameter Properties$cq$, $cq$Declaring a field, adding a constructor parameter, and copying one into the other is a lot of typing for one value. TypeScript has a shortcut: put a modifier (`public`, `private`, `protected` or `readonly`) in front of a constructor parameter, and it becomes a field automatically.
+
+```ts
+// Long way
+class Lamp {
+  private brightness: number;
+  constructor(brightness: number) {
+    this.brightness = brightness;
+  }
+}
+
+// Short way: the same class
+class Lamp {
+  constructor(private brightness: number) {}
+}
+```
+
+These are called **parameter properties**. The field is declared *and* assigned for you, so the constructor body is often empty. You can mix them with normal parameters and combine modifiers like `private readonly`. A parameter without a modifier stays just a parameter and does not become a field.$cq$, $cq$Rewrite the `Train` class using parameter properties. The constructor should be exactly `constructor(readonly line: string, private speed: number) {}`, and the separate field declarations and the `this.line = ...` / `this.speed = ...` lines should be gone.
+
+Keep `accelerate` and `report` as they are. The program should print `Blue line at 100 km/h`.$cq$, $cq$Delete the two field lines and the two assignments, then move `readonly` and `private` into the constructor's parameter list.$cq$, $cq$class Train {
+  readonly line: string;
+  private speed: number;
+
+  constructor(line: string, speed: number) {
+    this.line = line;
+    this.speed = speed;
+  }
+
+  accelerate(kmh: number): void {
+    this.speed += kmh;
+  }
+
+  report(): string {
+    return `${this.line} line at ${this.speed} km/h`;
+  }
+}
+
+const express = new Train("Blue", 60);
+express.accelerate(40);
+console.log(express.report());$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the train report","value":"Blue line at 100 km/h"},{"type":"code","name":"Uses parameter properties in the constructor","value":"/constructor\\s*\\(\\s*readonly\\s+line\\s*:\\s*string\\s*,\\s*private\\s+speed\\s*:\\s*number\\s*\\)/"},{"type":"nocode","name":"No manual assignments left","value":"/this\\.(line|speed)\\s*=[^=]/"},{"type":"typeerror","name":"speed is still private","value":"express.speed = 300;"},{"type":"typeerror","name":"line is still read-only","value":"express.line = \"Red\";"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-classes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-implements$cq$, $cq$theory_practice$cq$, $cq$Implementing Interfaces$cq$, $cq$An interface can describe what a class must offer. Write `implements` after the class name, and TypeScript checks that the class really has every property and method, with the right types:
+
+```ts
+interface Glowing {
+  color: string;
+  glow(): string;
+}
+
+class Firefly implements Glowing {
+  constructor(public color: string) {}
+
+  glow(): string {
+    return `A ${this.color} flicker`;
+  }
+}
+
+class Pebble implements Glowing { // ✗ Class 'Pebble' incorrectly implements interface 'Glowing'
+  color = "grey";
+}
+```
+
+A class can implement several interfaces: `class Lantern implements Glowing, Portable`. The payoff: any function that takes a `Glowing` accepts a `Firefly` or a `Lantern`.
+
+You may also meet **abstract classes** (`abstract class Light`): base classes that can't be created with `new` and can leave methods for subclasses to fill in. Interfaces cover most everyday needs, so we'll stick with them.$cq$, $cq$Both media classes should be usable as a `Playable`:
+
+- Make `Song` and `Podcast` both `implements Playable`.
+- Give `Podcast` a `play(): string` method that returns `Now streaming: <title>, episode <episode>`.
+
+The program should print:
+`Now playing: Midnight Run by Lumen`
+`Now streaming: Space Chat, episode 12`$cq$, $cq$Add `implements Playable` after each class name. The error at the bottom disappears once `Podcast` has a `play()` method.$cq$, $cq$interface Playable {
+  title: string;
+  play(): string;
+}
+
+class Song {
+  constructor(public title: string, public artist: string) {}
+
+  play(): string {
+    return `Now playing: ${this.title} by ${this.artist}`;
+  }
+}
+
+class Podcast {
+  constructor(public title: string, public episode: number) {}
+
+  // Add play() here
+}
+
+function playAll(items: Playable[]): void {
+  for (const item of items) {
+    console.log(item.play());
+  }
+}
+
+playAll([new Song("Midnight Run", "Lumen"), new Podcast("Space Chat", 12)]);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Plays the song and the podcast","value":"Now playing: Midnight Run by Lumen\\nNow streaming: Space Chat, episode 12"},{"type":"code","name":"Song implements Playable","value":"/class\\s+Song\\s+implements\\s+Playable\\b/"},{"type":"code","name":"Podcast implements Playable","value":"/class\\s+Podcast\\s+implements\\s+Playable\\b/"},{"type":"typeok","name":"A Podcast fits where a Playable is expected","value":"const show: Playable = new Podcast(\"Deep Sea\", 3);"},{"type":"typeerror","name":"The episode must be a number","value":"new Podcast(\"Deep Sea\", \"three\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-classes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ts-classes$cq$, $cq$mastery$cq$, $cq$Recap: Classes$cq$, $cq$Classes in TypeScript, in one breath:
+
+- Declare **typed fields**, and give each one a value.
+- `private` and `protected` limit who can touch a member; `readonly` stops changes after the constructor.
+- **Parameter properties** (`constructor(private hp: number)`) declare and assign a field in one go.
+- `implements` makes the compiler check that a class matches an interface.
+
+Time to use them all on one small drone.$cq$, $cq$Write a class `Drone` that `implements Chargeable` (the interface is given):
+
+- Constructor: `constructor(readonly callsign: string, private battery: number)`.
+- `charge(amount: number): void` adds to the battery, but never above `100`.
+- `level(): number` returns the battery.
+- `fly(minutes: number): string` uses `2` battery per minute. If the battery is too low for the whole flight, return `<callsign> needs charging` and change nothing. Otherwise subtract the cost and return `<callsign> flew <minutes> min, battery <battery>%`.
+
+The program should print:
+`Hawk flew 10 min, battery 10%`
+`Hawk needs charging`
+`Hawk flew 5 min, battery 90%`$cq$, $cq$In `fly`, compute `const cost = minutes * 2;` first and compare it with `this.battery`. For the cap, `Math.min(this.battery + amount, 100)` does the job.$cq$, $cq$interface Chargeable {
+  charge(amount: number): void;
+  level(): number;
+}
+
+// Write the Drone class here
+
+const hawk = new Drone("Hawk", 30);
+console.log(hawk.fly(10));
+console.log(hawk.fly(10));
+hawk.charge(200);
+console.log(hawk.fly(5));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Flies, refuses, recharges and flies again","value":"Hawk flew 10 min, battery 10%\\nHawk needs charging\\nHawk flew 5 min, battery 90%"},{"type":"code","name":"Drone implements Chargeable","value":"/class\\s+Drone\\s+implements\\s+Chargeable\\b/"},{"type":"typeerror","name":"battery is private","value":"hawk.battery = 100;"},{"type":"typeerror","name":"callsign is read-only","value":"hawk.callsign = \"Eagle\";"},{"type":"expr","name":"charge() caps the battery at 100","value":"(() => { const d = new Drone(\"Test\", 90); d.charge(50); return d.level() === 100; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-classes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$ts-project-quests$cq$, $cq$Project: Quest Board$cq$, $cq$## A class with a private list
+```ts
+class QuestBoard {
+  private quests: Quest[] = [];
+
+  add(quest: Omit<Quest, "status">): void {
+    this.quests.push({ ...quest, status: "open" });
+  }
+}
+```
+
+## Status as a literal union
+```ts
+type QuestStatus = "open" | "done";
+quest.status = "dun"; // ✗ not a QuestStatus
+```
+
+## Generic finder
+```ts
+function findById<T extends { id: number }>(items: T[], id: number): T | undefined {
+  return items.find((item) => item.id === id);
+}
+```
+Works for any type with a numeric `id` and returns that same type.
+
+## Safe updates
+```ts
+update(id: number, changes: Partial<Pick<Quest, "title" | "reward">>): boolean
+```
+| Call | Result |
+|---|---|
+| `update(2, { reward: 35 })` | OK |
+| `update(2, { id: 99 })` | Error: id isn't editable |
+| `update(2, { status: "done" })` | Error: status isn't editable |
+
+## Counting with Record
+```ts
+const counts: Record<QuestStatus, number> = { open: 0, done: 0 };
+counts[quest.status] += 1;
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-quests-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: The Board$cq$, $cq$The village tavern needs a **quest board**: adventurers pin up jobs, others take them on and collect the reward. Over the next five steps you'll build it with everything you've learned.
+
+It starts with two pieces: a `Quest` interface that describes one job, and a `QuestBoard` class that keeps the quests in a **private** array. Nobody outside the board should be able to swap or wipe the list; they have to go through its methods.
+
+```ts
+class Shelf {
+  private books: string[] = [];
+}
+```$cq$, $cq$- Fill in the `Quest` interface with `id: number`, `title: string` and `reward: number`.
+- Give `QuestBoard` a private field `quests` of type `Quest[]` that starts as an empty array.
+
+The program should print `Quests on the board: 2`.$cq$, $cq$Inside the class: `private quests: Quest[] = [];`.$cq$, $cq$// Step 1: describe a quest and build the board
+interface Quest {
+  // id, title, reward
+}
+
+class QuestBoard {
+  // a private array of quests
+
+  add(quest: Quest): void {
+    this.quests.push(quest);
+  }
+
+  count(): number {
+    return this.quests.length;
+  }
+}
+
+const board = new QuestBoard();
+board.add({ id: 1, title: "Rescue the cat", reward: 50 });
+board.add({ id: 2, title: "Deliver the bread", reward: 20 });
+console.log(`Quests on the board: ${board.count()}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Counts the quests","value":"Quests on the board: 2"},{"type":"code","name":"quests is a private Quest[] field","value":"/private\\s+(readonly\\s+)?quests\\s*:\\s*Quest\\[\\]/"},{"type":"typeerror","name":"A quest needs a reward","value":"board.add({ id: 3, title: \"Slay the slime\" });"},{"type":"typeerror","name":"The reward must be a number","value":"board.add({ id: 3, title: \"Slay the slime\", reward: \"lots\" });"},{"type":"typeerror","name":"The list can't be replaced from outside","value":"board.quests = [];"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-quests-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Completing Quests$cq$, $cq$A quest is either still **open** or already **done**. A literal union describes that perfectly, and the compiler will reject typos like `"dun"`.
+
+New quests always start open, so whoever adds one shouldn't have to pass a status at all. `Omit` builds that "quest without a status" type for you:
+
+```ts
+add(quest: Omit<Quest, "status">): void {
+  this.quests.push({ ...quest, status: "open" });
+}
+```$cq$, $cq$- Add `type QuestStatus = "open" | "done";` and a `status: QuestStatus` field to `Quest`.
+- Change `add` to take `Omit<Quest, "status">` and store the quest with `status: "open"`.
+- Add a method `complete(id: number): boolean`. If a quest with that id exists and is open, mark it `"done"` and return `true`. Otherwise (missing, or already done) return `false`.
+- At the end of the program, add these two lines:
+  `` console.log(`Completed quest 1: ${board.complete(1)}`); ``
+  `` console.log(`Completed quest 9: ${board.complete(9)}`); ``
+
+The program should print:
+`Quests on the board: 2`
+`Completed quest 1: true`
+`Completed quest 9: false`$cq$, $cq$Use `this.quests.find((q) => q.id === id)`. It returns `Quest | undefined`, so check for `undefined` before changing `status`.$cq$, $cq$// Step 2: add a QuestStatus type and a status field
+interface Quest {
+  id: number;
+  title: string;
+  reward: number;
+}
+
+class QuestBoard {
+  private quests: Quest[] = [];
+
+  add(quest: Quest): void {
+    this.quests.push(quest);
+  }
+
+  // Step 2: add complete(id)
+
+  count(): number {
+    return this.quests.length;
+  }
+}
+
+const board = new QuestBoard();
+board.add({ id: 1, title: "Rescue the cat", reward: 50 });
+board.add({ id: 2, title: "Deliver the bread", reward: 20 });
+console.log(`Quests on the board: ${board.count()}`);
+// Step 2: complete quests 1 and 9$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Completes quest 1 but not quest 9","value":"Quests on the board: 2\\nCompleted quest 1: true\\nCompleted quest 9: false"},{"type":"typeok","name":"A quest can be done","value":"const q: Quest = { id: 5, title: \"Find the key\", reward: 10, status: \"done\" };"},{"type":"typeerror","name":"Only \"open\" or \"done\" are allowed","value":"const q: Quest = { id: 5, title: \"Find the key\", reward: 10, status: \"lost\" };"},{"type":"expr","name":"A quest can't be completed twice","value":"(() => { const b = new QuestBoard(); b.add({ id: 7, title: \"Test\", reward: 1 }); return b.complete(7) === true && b.complete(7) === false; })()"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-quests-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: A Generic Finder$cq$, $cq$Finding something by its `id` is a job you'll do again and again: quests today, adventurers and shop items tomorrow. Instead of writing the same `find` for each type, write it once as a **generic** function. The constraint `T extends { id: number }` says "any type, as long as it has a numeric `id`", and the return type keeps the exact type you passed in:
+
+```ts
+const heroes = [{ id: 4, name: "Bram" }];
+const hero = findById(heroes, 4); // { id: number; name: string } | undefined
+```$cq$, $cq$- Above the class, write `function findById<T extends { id: number }>(items: T[], id: number): T | undefined` that returns the first item with that `id`.
+- Use `findById` inside `complete` instead of `this.quests.find(...)`.
+- Add a method `get(id: number): Quest | undefined` that returns `findById(this.quests, id)`.
+- At the end of the program, look up quest `2` and quest `42` with `board.get`. For each one, print `Found: <title>` if it exists, or `Not found` if it doesn't.
+
+The program should print:
+`Quests on the board: 2`
+`Completed quest 1: true`
+`Completed quest 9: false`
+`Found: Deliver the bread`
+`Not found`$cq$, $cq$`get` returns `Quest | undefined`, so check it first: ``console.log(bread ? `Found: ${bread.title}` : "Not found");``$cq$, $cq$type QuestStatus = "open" | "done";
+
+interface Quest {
+  id: number;
+  title: string;
+  reward: number;
+  status: QuestStatus;
+}
+
+// Step 3: write findById here
+
+class QuestBoard {
+  private quests: Quest[] = [];
+
+  add(quest: Omit<Quest, "status">): void {
+    this.quests.push({ ...quest, status: "open" });
+  }
+
+  complete(id: number): boolean {
+    const quest = this.quests.find((q) => q.id === id);
+    if (quest === undefined || quest.status === "done") {
+      return false;
+    }
+    quest.status = "done";
+    return true;
+  }
+
+  // Step 3: add get(id)
+
+  count(): number {
+    return this.quests.length;
+  }
+}
+
+const board = new QuestBoard();
+board.add({ id: 1, title: "Rescue the cat", reward: 50 });
+board.add({ id: 2, title: "Deliver the bread", reward: 20 });
+console.log(`Quests on the board: ${board.count()}`);
+console.log(`Completed quest 1: ${board.complete(1)}`);
+console.log(`Completed quest 9: ${board.complete(9)}`);
+// Step 3: look up quests 2 and 42$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Finds quest 2 but not quest 42","value":"Quests on the board: 2\\nCompleted quest 1: true\\nCompleted quest 9: false\\nFound: Deliver the bread\\nNot found"},{"type":"code","name":"findById is generic with an id constraint","value":"/function\\s+findById\\s*<\\s*T\\s+extends\\s*\\{\\s*id\\s*:\\s*number\\s*;?\\s*\\}\\s*>/"},{"type":"typeok","name":"findById keeps the item's own type","value":"const tag: string | undefined = findById([{ id: 1, tag: \"red\" }], 1)?.tag;"},{"type":"typeerror","name":"Items without an id are rejected","value":"findById([{ name: \"no id here\" }], 1);"},{"type":"expr","name":"get() returns the right quest","value":"board.get(1).title === \"Rescue the cat\" && board.get(42) === undefined"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ts-quests-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Updates and Filters$cq$, $cq$Quest givers sometimes raise a reward or reword a title. An update should allow changing *some* fields, but never the `id` (that's the quest's identity) or the `status` (only `complete` may do that). Combine two utility types to say exactly that:
+
+```ts
+type QuestChanges = Partial<Pick<Quest, "title" | "reward">>;
+// { title?: string; reward?: number }
+```
+
+`Pick` keeps just the editable fields, and `Partial` makes each of them optional. Passing `{ id: 99 }` is now a type error.$cq$, $cq$- Add a method `update(id: number, changes: Partial<Pick<Quest, "title" | "reward">>): boolean`. If the quest exists, copy the changes onto it and return `true`; otherwise return `false`.
+- Add a method `list(status: QuestStatus): Quest[]` that returns the quests with that status.
+- At the end of the program:
+  - add quest `{ id: 3, title: "Map the caves", reward: 80 }`
+  - update quest `2` to a reward of `35`
+  - print the open quests as `Open: <title> (<reward> gold), <title> (<reward> gold)` (joined with `", "`)
+
+The program should print:
+`Quests on the board: 2`
+`Completed quest 1: true`
+`Completed quest 9: false`
+`Found: Deliver the bread`
+`Not found`
+`Open: Deliver the bread (35 gold), Map the caves (80 gold)`$cq$, $cq$`Object.assign(quest, changes);` copies the changed fields onto the quest. For the last line, `map` each open quest to a string and `join(", ")`.$cq$, $cq$type QuestStatus = "open" | "done";
+
+interface Quest {
+  id: number;
+  title: string;
+  reward: number;
+  status: QuestStatus;
+}
+
+function findById<T extends { id: number }>(items: T[], id: number): T | undefined {
+  return items.find((item) => item.id === id);
+}
+
+class QuestBoard {
+  private quests: Quest[] = [];
+
+  add(quest: Omit<Quest, "status">): void {
+    this.quests.push({ ...quest, status: "open" });
+  }
+
+  complete(id: number): boolean {
+    const quest = findById(this.quests, id);
+    if (quest === undefined || quest.status === "done") {
+      return false;
+    }
+    quest.status = "done";
+    return true;
+  }
+
+  get(id: number): Quest | undefined {
+    return findById(this.quests, id);
+  }
+
+  // Step 4: add update(id, changes) and list(status)
+
+  count(): number {
+    return this.quests.length;
+  }
+}
+
+const board = new QuestBoard();
+board.add({ id: 1, title: "Rescue the cat", reward: 50 });
+board.add({ id: 2, title: "Deliver the bread", reward: 20 });
+console.log(`Quests on the board: ${board.count()}`);
+console.log(`Completed quest 1: ${board.complete(1)}`);
+console.log(`Completed quest 9: ${board.complete(9)}`);
+
+const bread = board.get(2);
+console.log(bread ? `Found: ${bread.title}` : "Not found");
+const dragon = board.get(42);
+console.log(dragon ? `Found: ${dragon.title}` : "Not found");
+// Step 4: add quest 3, raise quest 2's reward, print the open quests$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the open quests","value":"Quests on the board: 2\\nCompleted quest 1: true\\nCompleted quest 9: false\\nFound: Deliver the bread\\nNot found\\nOpen: Deliver the bread (35 gold), Map the caves (80 gold)"},{"type":"typeok","name":"The title can be updated","value":"board.update(1, { title: \"Rescue two cats\" });"},{"type":"typeerror","name":"The id can't be updated","value":"board.update(2, { id: 99 });"},{"type":"typeerror","name":"The status can't be updated","value":"board.update(2, { status: \"done\" });"},{"type":"typeerror","name":"list() only takes a real status","value":"board.list(\"lost\");"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ts-quests-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: The Summary$cq$, $cq$Last step: the tavern keeper wants a one-line summary of the board. Counting quests per status is a perfect job for `Record`. Because the keys are `QuestStatus`, TypeScript insists you start a count for **every** status, and `counts[quest.status]` is always a valid key:
+
+```ts
+const counts: Record<QuestStatus, number> = { open: 0, done: 0 };
+counts[quest.status] += 1;
+```
+
+If you ever add a third status like `"failed"`, this line turns red until you add it, which is exactly the reminder you want.$cq$, $cq$- Add a method `summary(): string` to `QuestBoard`. Inside, count the quests per status in a `Record<QuestStatus, number>`, and add up the rewards of the **open** quests.
+- It returns `<open> open, <done> done, <gold> gold up for grabs`.
+- At the end of the program, print `board.summary()`.
+
+The program should print everything from Step 4, then:
+`2 open, 1 done, 115 gold up for grabs`$cq$, $cq$Loop over `this.quests`, do `counts[quest.status] += 1;`, and only add `quest.reward` when `quest.status === "open"`.$cq$, $cq$type QuestStatus = "open" | "done";
+
+interface Quest {
+  id: number;
+  title: string;
+  reward: number;
+  status: QuestStatus;
+}
+
+function findById<T extends { id: number }>(items: T[], id: number): T | undefined {
+  return items.find((item) => item.id === id);
+}
+
+class QuestBoard {
+  private quests: Quest[] = [];
+
+  add(quest: Omit<Quest, "status">): void {
+    this.quests.push({ ...quest, status: "open" });
+  }
+
+  complete(id: number): boolean {
+    const quest = findById(this.quests, id);
+    if (quest === undefined || quest.status === "done") {
+      return false;
+    }
+    quest.status = "done";
+    return true;
+  }
+
+  get(id: number): Quest | undefined {
+    return findById(this.quests, id);
+  }
+
+  update(id: number, changes: Partial<Pick<Quest, "title" | "reward">>): boolean {
+    const quest = findById(this.quests, id);
+    if (quest === undefined) {
+      return false;
+    }
+    Object.assign(quest, changes);
+    return true;
+  }
+
+  list(status: QuestStatus): Quest[] {
+    return this.quests.filter((q) => q.status === status);
+  }
+
+  // Step 5: add summary()
+
+  count(): number {
+    return this.quests.length;
+  }
+}
+
+const board = new QuestBoard();
+board.add({ id: 1, title: "Rescue the cat", reward: 50 });
+board.add({ id: 2, title: "Deliver the bread", reward: 20 });
+console.log(`Quests on the board: ${board.count()}`);
+console.log(`Completed quest 1: ${board.complete(1)}`);
+console.log(`Completed quest 9: ${board.complete(9)}`);
+
+const bread = board.get(2);
+console.log(bread ? `Found: ${bread.title}` : "Not found");
+const dragon = board.get(42);
+console.log(dragon ? `Found: ${dragon.title}` : "Not found");
+
+board.add({ id: 3, title: "Map the caves", reward: 80 });
+board.update(2, { reward: 35 });
+const open = board.list("open").map((q) => `${q.title} (${q.reward} gold)`);
+console.log(`Open: ${open.join(", ")}`);
+// Step 5: print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the summary last","value":"Quests on the board: 2\\nCompleted quest 1: true\\nCompleted quest 9: false\\nFound: Deliver the bread\\nNot found\\nOpen: Deliver the bread (35 gold), Map the caves (80 gold)\\n2 open, 1 done, 115 gold up for grabs"},{"type":"code","name":"Counts with a Record keyed by QuestStatus","value":"/Record<\\s*QuestStatus\\s*,\\s*number\\s*>/"},{"type":"typeok","name":"summary() returns a string","value":"const line: string = board.summary();"},{"type":"expr","name":"summary() works on any board","value":"(() => { const b = new QuestBoard(); b.add({ id: 1, title: \"a\", reward: 10 }); b.add({ id: 2, title: \"b\", reward: 5 }); b.complete(2); return b.summary() === \"1 open, 1 done, 10 gold up for grabs\"; })()"},{"type":"nocode","name":"The summary isn't hard-coded","value":"/[\"'`]2 open/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ts-project-quests$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$ts-safety$cq$, $cq$Assertions and Safety$cq$, $cq$## as (type assertion)
+```ts
+const raw: unknown = JSON.parse('{"city":"Oslo","tempC":-3}');
+const today = raw as Weather;
+"hot" as number;            // ✗ obviously impossible
+"hot" as unknown as number; // compiles, but it's a lie
+```
+`as` checks and converts nothing at runtime.
+
+## ! (non-null assertion)
+```ts
+const hit = tracks.find((t) => t === "Encore")!; // string, maybe a crash later
+```
+Safer options:
+```ts
+const found = tracks.find((t) => t === "Encore");
+if (found === undefined) { /* handle it */ }
+found?.length;            // undefined instead of a crash
+found ?? "No encore";     // fallback value
+```
+
+## satisfies
+```ts
+type Volume = number | "mute";
+const mixer = { music: 70, voice: "mute" } satisfies Record<string, Volume>;
+mixer.music + 5; // fine: still a number
+```
+
+## Which one?
+| Tool | Checks the value? | Keeps the precise type? |
+|---|---|---|
+| `: Type` | Yes | No, uses `Type` |
+| `satisfies Type` | Yes | Yes |
+| `as Type` | No, trusts you | No, uses `Type` |
+| `!` | No, trusts you | Removes `null`/`undefined` |$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ts-assertions$cq$, $cq$theory_practice$cq$, $cq$Type Assertions$cq$, $cq$Sometimes you know more than the compiler. Data parsed from text, for example, comes back as `any` or `unknown`, even though you know its shape. A **type assertion** with `as` tells TypeScript "treat this value as this type":
+
+```ts
+interface Weather {
+  city: string;
+  tempC: number;
+}
+
+const raw: unknown = JSON.parse('{"city":"Oslo","tempC":-3}');
+const today = raw as Weather;
+console.log(today.tempC); // allowed: today is a Weather now
+```
+
+Careful: `as` **checks nothing and converts nothing** at runtime. It's a promise you make, and the compiler believes you. If the data actually had `temp` instead of `tempC`, `today.tempC` would quietly be `undefined`.
+
+TypeScript does stop obviously impossible assertions like `"hot" as number`. But you can force anything with a double hop, `"hot" as unknown as number`, which is a lie the compiler can't catch. Use `as` sparingly, only when you're sure, and prefer narrowing whenever you can check the value instead.$cq$, $cq$The save data is parsed into an `unknown` value.
+
+- Write an `interface SaveFile` with `name: string` and `coins: number`.
+- Create `const save = saved as SaveFile;`.
+
+The program should print `Pixel has 120 coins`.$cq$, $cq$Put the interface above the `console.log`, then add `const save = saved as SaveFile;` on the line before it.$cq$, $cq$const saved: unknown = JSON.parse('{"name":"Pixel","coins":120}');
+
+// Describe the save file and assert its type here
+
+console.log(`${save.name} has ${save.coins} coins`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the save file","value":"Pixel has 120 coins"},{"type":"code","name":"Asserts the value as a SaveFile","value":"/saved\\s+as\\s+SaveFile\\b/"},{"type":"typeok","name":"coins is a number","value":"const total: number = save.coins + 10;"},{"type":"typeerror","name":"coins is not a string","value":"const label: string = save.coins;"},{"type":"typeerror","name":"SaveFile has no level field","value":"console.log(save.level);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-safety$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ts-non-null$cq$, $cq$theory_practice$cq$, $cq$The Non-Null Assertion$cq$, $cq$Writing `!` after a value is a tiny assertion: "this is definitely not `null` or `undefined`". TypeScript removes `null` and `undefined` from the type and stops complaining:
+
+```ts
+const tracks = ["Intro", "Neon Rain", "Outro"];
+const hit = tracks.find((t) => t.startsWith("Neon"))!; // string, not string | undefined
+console.log(hit.length);
+```
+
+Like `as`, the `!` disappears when the code runs. If the value really *is* missing, you crash anyway:
+
+```ts
+const bonus = tracks.find((t) => t === "Encore")!;
+console.log(bonus.length); // TypeError at runtime: reading 'length' of undefined
+```
+
+So `!` trades a compile-time warning for a possible runtime crash. A real check (`if (x === undefined)`), optional chaining `?.` or a fallback with `??` handles the missing case instead of hiding it. Keep `!` for the rare spots where you've just proven a value exists and the compiler can't see it.$cq$, $cq$`waterReport` uses `!` and crashes when a plant isn't in the garden. Remove the `!` and handle the missing plant: if `findPlant` returns `undefined`, return `No plant called <name>`. Keep the other two messages as they are.
+
+The program should print:
+`Water the basil`
+`mint is fine`
+`No plant called rose`$cq$, $cq$Drop the `!`, then add `if (plant === undefined) { return ... }` before using `plant`. TypeScript will tell you if you forgot the check.$cq$, $cq$interface Plant {
+  name: string;
+  thirsty: boolean;
+}
+
+const garden: Plant[] = [
+  { name: "basil", thirsty: true },
+  { name: "mint", thirsty: false },
+];
+
+function findPlant(name: string): Plant | undefined {
+  return garden.find((p) => p.name === name);
+}
+
+function waterReport(name: string): string {
+  const plant = findPlant(name)!;
+  return plant.thirsty ? `Water the ${plant.name}` : `${plant.name} is fine`;
+}
+
+console.log(waterReport("basil"));
+console.log(waterReport("mint"));
+console.log(waterReport("rose"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Handles the missing rose","value":"Water the basil\\nmint is fine\\nNo plant called rose"},{"type":"nocode","name":"No non-null assertion left","value":"/[\\w)\\]]!(?!=)/"},{"type":"expr","name":"Works for any missing plant","value":"waterReport(\"orchid\") === \"No plant called orchid\""},{"type":"typeok","name":"waterReport still returns a string","value":"const report: string = waterReport(\"basil\");"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-safety$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ts-satisfies$cq$, $cq$theory_practice$cq$, $cq$The satisfies Operator$cq$, $cq$An annotation **replaces** a value's type with the one you wrote. That's usually what you want, but sometimes it throws away useful detail:
+
+```ts
+type Volume = number | "mute";
+
+const mixer: Record<string, Volume> = { music: 70, voice: "mute" };
+mixer.music + 5; // ✗ mixer.music is number | "mute" now
+```
+
+`satisfies` checks the value against a type **without** replacing it. You still get an error if the shape is wrong, but TypeScript remembers what each property actually holds:
+
+```ts
+const mixer = { music: 70, voice: "mute" } satisfies Record<string, Volume>;
+mixer.music + 5;  // fine: music is a number
+mixer.voice;      // "mute"
+const broken = { music: "loud" } satisfies Record<string, Volume>; // ✗ "loud" isn't a Volume
+```
+
+Think of it as "check, but keep the details". It's handy for config objects and lookup tables.$cq$, $cq$`skills` is annotated, so `skills.sword` is `Level` (maybe `"max"`) and the `+ 1` fails. Change the annotation to `satisfies Record<SkillName, Level>` so the object is still checked, but `sword` stays a `number`.
+
+The program should print:
+`Sword next level: 8`
+`Bow: max`$cq$, $cq$Remove `: Record<SkillName, Level>` after `skills` and write `satisfies Record<SkillName, Level>` after the closing `}` (before the `;`).$cq$, $cq$type SkillName = "sword" | "bow" | "magic";
+type Level = number | "max";
+
+const skills: Record<SkillName, Level> = { sword: 7, bow: "max", magic: 3 };
+
+console.log(`Sword next level: ${skills.sword + 1}`);
+console.log(`Bow: ${skills.bow}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both skills","value":"Sword next level: 8\\nBow: max"},{"type":"code","name":"Uses satisfies with Record<SkillName, Level>","value":"/satisfies\\s+Record<\\s*SkillName\\s*,\\s*Level\\s*>/"},{"type":"typeok","name":"sword stays a number","value":"const next: number = skills.sword * 2;"},{"type":"typeok","name":"skills still fits the Record type","value":"const check: Record<SkillName, Level> = skills;"},{"type":"typeerror","name":"Unknown skills are still caught","value":"console.log(skills.archery);"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ts-safety$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-ts-safety$cq$, $cq$mastery$cq$, $cq$Recap: Assertions and Safety$cq$, $cq$Three tools, three levels of trust:
+
+- `value as Type` says "trust me". It checks nothing at runtime, so use it only when you're sure (like data you just parsed).
+- `value!` says "this isn't null or undefined". A real check or `??` is almost always safer.
+- `value satisfies Type` checks the shape *and* keeps the precise type. No trust needed.
+
+Let's use each one where it fits on a space shuttle booking desk.$cq$, $cq$The types are given. Write:
+
+- `const fares = { mars: 300, titan: 950, europa: 720 } satisfies Record<Planet, number>;`
+- `const tickets = raw as Ticket[];`
+- `function findTicket(name: string): Ticket | undefined` that finds the ticket whose `passenger` is `name`.
+- `function fareFor(name: string): string` that returns `<passenger> to <planet>: <fare> credits`, or `No ticket for <name>` when there is none. Handle the missing ticket with a check, **not** with `!`.
+
+The program should print:
+`Zed to titan: 950 credits`
+`Ivy to mars: 300 credits`
+`No ticket for Bob`$cq$, $cq$Look up the fare with `fares[ticket.planet]`. Because `planet` is a `Planet`, that lookup is always a `number`.$cq$, $cq$type Planet = "mars" | "titan" | "europa";
+
+interface Ticket {
+  passenger: string;
+  planet: Planet;
+}
+
+const raw: unknown = JSON.parse('[{"passenger":"Zed","planet":"titan"},{"passenger":"Ivy","planet":"mars"}]');
+
+// Write fares, tickets, findTicket and fareFor here
+
+console.log(fareFor("Zed"));
+console.log(fareFor("Ivy"));
+console.log(fareFor("Bob"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints two fares and a missing ticket","value":"Zed to titan: 950 credits\\nIvy to mars: 300 credits\\nNo ticket for Bob"},{"type":"code","name":"fares uses satisfies","value":"/satisfies\\s+Record<\\s*Planet\\s*,\\s*number\\s*>/"},{"type":"code","name":"raw is asserted as Ticket[]","value":"/raw\\s+as\\s+Ticket\\[\\]/"},{"type":"nocode","name":"No non-null assertion","value":"/[\\w)\\]]!(?!=)/"},{"type":"typeerror","name":"findTicket needs a name string","value":"findTicket(42);"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ts-safety$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$ts-final$cq$, $cq$Final Challenges$cq$, $cq$## Read-only ids, safe changes
+```ts
+interface Item {
+  readonly id: number;
+  name: string;
+  rarity: "common" | "rare" | "legendary";
+}
+
+function updateItem(items: Item[], id: number, changes: Partial<Omit<Item, "id">>): boolean
+```
+
+## Tally with Record
+```ts
+const counts: Record<Rarity, number> = { common: 0, rare: 0, legendary: 0 };
+counts[item.rarity] += item.qty;
+```
+
+## Discriminated union + exhaustive switch
+```ts
+type GameEvent =
+  | { kind: "score"; points: number }
+  | { kind: "ko"; by: string };
+
+switch (event.kind) {
+  case "score": return `+${event.points}`;
+  case "ko": return `KO by ${event.by}`;
+  default: {
+    const unhandled: never = event; // error if a kind is missing
+    return unhandled;
+  }
+}
+```
+
+## Generic class
+```ts
+class Store<T extends { id: string }> {
+  private items: T[] = [];
+
+  get(id: string): T | undefined {
+    return this.items.find((item) => item.id === id);
+  }
+
+  list(): T[] {
+    return [...this.items]; // a copy
+  }
+}
+
+const book = new Store<Recipe>();
+```$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-ts-inventory$cq$, $cq$mastery$cq$, $cq$Final: Adventurer's Bag$cq$, $cq$Every adventurer needs a well-organised bag. In this challenge you'll type an inventory from scratch: an interface with a literal union and a read-only id, an update function that only accepts safe changes, and a per-rarity tally. No new ideas, just everything working together.$cq$, $cq$Write the types and functions so the program at the bottom works:
+
+- `type Rarity = "common" | "rare" | "legendary";`
+- `interface Item` with `readonly id: number`, `name: string`, `rarity: Rarity` and `qty: number`.
+- `function updateItem(items: Item[], id: number, changes: Partial<Omit<Item, "id">>): boolean`: if an item with that id exists, copy the changes onto it and return `true`; otherwise return `false`.
+- `function countByRarity(items: Item[]): Record<Rarity, number>`: adds up the `qty` of the items for each rarity (every rarity starts at `0`).
+
+Don't change the program at the bottom. It should print:
+`common: 5, rare: 0, legendary: 2`
+`Potion, Moon Crystal, Phoenix Feather`$cq$, $cq$Use `items.find(...)` and `Object.assign(item, changes)` in `updateItem`. In `countByRarity`, start with `{ common: 0, rare: 0, legendary: 0 }` and add `item.qty` to `counts[item.rarity]`.$cq$, $cq$// Write Rarity, Item, updateItem and countByRarity here
+
+const bag: Item[] = [
+  { id: 1, name: "Potion", rarity: "common", qty: 3 },
+  { id: 2, name: "Moon Shard", rarity: "rare", qty: 1 },
+  { id: 3, name: "Phoenix Feather", rarity: "legendary", qty: 1 },
+];
+
+updateItem(bag, 1, { qty: 5 });
+updateItem(bag, 2, { name: "Moon Crystal", rarity: "legendary" });
+
+const counts = countByRarity(bag);
+console.log(`common: ${counts.common}, rare: ${counts.rare}, legendary: ${counts.legendary}`);
+console.log(bag.map((item) => item.name).join(", "));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the tally and the item names","value":"common: 5, rare: 0, legendary: 2\\nPotion, Moon Crystal, Phoenix Feather"},{"type":"typeerror","name":"Item ids can't be changed by updateItem","value":"updateItem(bag, 1, { id: 7 });"},{"type":"typeerror","name":"Only real rarities are allowed","value":"updateItem(bag, 1, { rarity: \"epic\" });"},{"type":"typeerror","name":"id is read-only","value":"bag[0].id = 5;"},{"type":"expr","name":"Missing items return false and empty bags count zero","value":"updateItem(bag, 99, { qty: 1 }) === false && countByRarity([]).rare === 0"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$ts-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-ts-events$cq$, $cq$mastery$cq$, $cq$Final: Match Replay$cq$, $cq$An arena game records every moment of a match as an event: points scored, power-ups grabbed, players knocked out. Each kind of event carries different data, which makes it a perfect discriminated union. Your job: turn the event log into a play-by-play and a final summary, with an exhaustive switch that would complain if a new kind of event ever appeared.$cq$, $cq$Write:
+
+- `type GameEvent`, a union of three object types, each with a `kind` field:
+  - `{ kind: "score"; player: string; points: number }`
+  - `{ kind: "powerup"; player: string; item: string }`
+  - `{ kind: "ko"; player: string; by: string }`
+- `function describe(event: GameEvent): string` using a `switch` on `event.kind`:
+  - score: `<player> scored <points>`
+  - powerup: `<player> grabbed <item>`
+  - ko: `<player> was knocked out by <by>`
+  - `default`: assign `event` to a variable of type `never` (exhaustive check) and return it.
+- `interface MatchSummary` with `totalPoints: number`, `powerups: number` and `knockouts: number`.
+- `function summarize(events: GameEvent[]): MatchSummary` that adds up all points and counts the power-ups and knockouts.
+
+Don't change the program at the bottom. It should print:
+`Rin scored 100`
+`Max grabbed Rocket Boots`
+`Max scored 150`
+`Rin was knocked out by Max`
+`Points: 250 | Power-ups: 1 | Knockouts: 1`$cq$, $cq$For the default branch: `const unhandled: never = event; return unhandled;`. In `summarize`, a `switch` or `if` on `event.kind` narrows the event so you can read `event.points`.$cq$, $cq$// Write GameEvent, describe, MatchSummary and summarize here
+
+const log: GameEvent[] = [
+  { kind: "score", player: "Rin", points: 100 },
+  { kind: "powerup", player: "Max", item: "Rocket Boots" },
+  { kind: "score", player: "Max", points: 150 },
+  { kind: "ko", player: "Rin", by: "Max" },
+];
+
+for (const event of log) {
+  console.log(describe(event));
+}
+
+const result = summarize(log);
+console.log(`Points: ${result.totalPoints} | Power-ups: ${result.powerups} | Knockouts: ${result.knockouts}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the replay and the summary","value":"Rin scored 100\\nMax grabbed Rocket Boots\\nMax scored 150\\nRin was knocked out by Max\\nPoints: 250 | Power-ups: 1 | Knockouts: 1"},{"type":"code","name":"Has an exhaustive never check","value":"/:\\s*never\\s*=\\s*event\\b/"},{"type":"typeerror","name":"Unknown event kinds are rejected","value":"describe({ kind: \"warp\", player: \"Rin\" });"},{"type":"typeerror","name":"A score event needs points, not an item","value":"describe({ kind: \"score\", player: \"Rin\", item: \"Shield\" });"},{"type":"expr","name":"summarize counts any log","value":"(() => { const s = summarize([{ kind: \"ko\", player: \"a\", by: \"b\" }, { kind: \"ko\", player: \"b\", by: \"a\" }, { kind: \"score\", player: \"a\", points: 7 }]); return s.knockouts === 2 && s.totalPoints === 7 && s.powerups === 0; })()"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$ts-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-ts-store$cq$, $cq$mastery$cq$, $cq$Final: Recipe Store$cq$, $cq$Last challenge! Apps keep collections of things everywhere: recipes, songs, players, orders. Instead of writing a new class for each, build one **generic** store that works for any type with a string `id`. It combines a class with a private field, a generic constraint, and utility types for safe updates.$cq$, $cq$Write `class Store<T extends { id: string }>` with:
+
+- a private field `items` of type `T[]`, starting empty.
+- `add(item: T): boolean`: if an item with the same `id` is already stored, return `false` and add nothing; otherwise add it and return `true`.
+- `get(id: string): T | undefined`.
+- `update(id: string, changes: Partial<Omit<T, "id">>): boolean`: copy the changes onto the stored item and return `true`, or return `false` if there's no such item.
+- `list(): T[]`: returns a **copy** of the items array.
+
+Don't change the program at the bottom. It should print:
+`false`
+`Lentil Soup`
+`Pancakes (15 min), Lentil Soup (45 min)`$cq$, $cq$`this.items.find((item) => item.id === id)` works because the constraint guarantees every `T` has an `id`. Use `Object.assign(item, changes)` for updates and `[...this.items]` for the copy.$cq$, $cq$interface Recipe {
+  id: string;
+  title: string;
+  minutes: number;
+  vegan: boolean;
+}
+
+// Write the Store class here
+
+const book = new Store<Recipe>();
+book.add({ id: "r1", title: "Pancakes", minutes: 20, vegan: false });
+book.add({ id: "r2", title: "Lentil Soup", minutes: 45, vegan: true });
+console.log(book.add({ id: "r1", title: "Copycat Pancakes", minutes: 5, vegan: true }));
+
+book.update("r1", { minutes: 15 });
+
+const soup = book.get("r2");
+console.log(soup ? soup.title : "missing");
+console.log(book.list().map((r) => `${r.title} (${r.minutes} min)`).join(", "));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Rejects the duplicate and lists the recipes","value":"false\\nLentil Soup\\nPancakes (15 min), Lentil Soup (45 min)"},{"type":"typeerror","name":"Items must have a string id","value":"new Store<{ id: number }>();"},{"type":"typeerror","name":"Updates must match the item's types","value":"book.update(\"r2\", { minutes: \"slow\" });"},{"type":"typeerror","name":"items is private","value":"book.items = [];"},{"type":"expr","name":"Works for any item type","value":"(() => { const s = new Store(); s.add({ id: \"a\", n: 1 }); s.update(\"a\", { n: 2 }); s.list().pop(); return s.get(\"a\").n === 2 && s.get(\"zz\") === undefined && s.update(\"zz\", { n: 3 }) === false && s.list().length === 1; })()"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$ts-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$typescript-in-practice$cq$, $cq$TypeScript in Practice$cq$, $cq$Async code and promises, modules, working with JSON and APIs, and typing real projects.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$typescript-advanced-types$cq$, $cq$Advanced Types$cq$, $cq$Mapped types, conditional types, template literal types and building your own utility types.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$react-native$cq$, $cq$React Native$cq$, $cq$Build mobile app screens with React Native: core components, styling, flexbox, touch, input and lists.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$react-native-fundamentals$cq$, $cq$React Native Fundamentals$cq$, $cq$Core components, StyleSheet and flexbox, touch, state, text input, lists and screens, with three small apps.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$rn-introduction$cq$, $cq$Introduction$cq$, $cq$## An App component
+```jsx
+import { View, Text } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      <Text>Ready for liftoff!</Text>
+    </View>
+  );
+}
+```
+`App` is drawn on the phone in the **Preview** tab (via react-native-web).
+
+## HTML to core components
+| Web | React Native |
+|---|---|
+| `div` | `View` |
+| `p`, `span`, `h1` | `Text` |
+| `img` | `Image` |
+| `input` | `TextInput` |
+| `button` | `Pressable` / `Button` |
+| scrolling page | `ScrollView` |
+
+## All text inside Text
+```jsx
+<View>
+  <Text>Steps today: 9,120</Text>
+</View>
+```
+A raw string directly inside a `View` crashes on a phone.
+
+## Nested Text
+```jsx
+<Text>
+  <Text style={{ fontWeight: "bold" }}>Sam:</Text> Running late!
+</Text>
+```
+Inner `Text` stays on the same line and inherits the outer style.
+
+## Limit lines
+```jsx
+<Text numberOfLines={1}>A very long message preview that gets cut…</Text>
+```
+| Prop | Effect |
+|---|---|
+| `numberOfLines={1}` | one line, then `…` |
+| `numberOfLines={2}` | two lines, then `…` |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, React Native!$cq$, $cq$**React Native** lets you build real phone apps for iPhone and Android with the React you already know. You still write components, props and state, but instead of HTML tags you use **core components** that turn into native screen elements:
+
+```jsx
+import { View, Text } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      <Text>Welcome aboard, captain!</Text>
+    </View>
+  );
+}
+```
+
+- `View` is a box that holds other things (like a `div`).
+- `Text` shows text. On a phone, **every** piece of text must be inside a `Text`.
+
+In CodeQuest your `App` appears on a phone screen in the **Preview** tab. It runs on the web with **react-native-web**, which draws the same components in a browser.$cq$, $cq$Make `App` return a `View` with a `Text` inside that says `Hello, React Native!`. Import both components from `"react-native"`.$cq$, $cq$Add `Text` to the import, then put `<Text>Hello, React Native!</Text>` between `<View>` and `</View>`.$cq$, $cq$import { View } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      {/* Add a Text here */}
+    </View>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Imports Text from react-native","value":"/import\\s*\\{[^}]*\\bText\\b[^}]*\\}\\s*from\\s*[\"']react-native[\"']/"},{"type":"code","name":"Uses a Text component","value":"/<Text\\b/"},{"type":"expr","name":"The screen says Hello, React Native!","value":"text() === \"Hello, React Native!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-core-components$cq$, $cq$theory_practice$cq$, $cq$A Tour of Core Components$cq$, $cq$React Native has no HTML. There is no `div`, `p` or `button`, because a phone screen isn't a web page. Instead you import **core components** from `"react-native"`, and each one becomes a real native element on iPhone and Android.
+
+| Web habit | React Native |
+|---|---|
+| `div` | `View` |
+| `p`, `span`, `h1` | `Text` |
+| `img` | `Image` |
+| `input` | `TextInput` |
+| `button` | `Pressable` or `Button` |
+| a scrolling page | `ScrollView` |
+
+```jsx
+import { View, Text } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      <Text>Morning run</Text>
+      <Text>5.2 km in 28 min</Text>
+    </View>
+  );
+}
+```
+
+You'll meet each of these in later chapters. For now, the two you use everywhere are `View` (a box that groups things) and `Text` (anything readable). Notice that headings and paragraphs are both just `Text`: size and weight come from styles, not from the tag.$cq$, $cq$The starter is a weather card written with web habits. Rewrite it with React Native components:
+
+- Replace the outer `div` with a `View` that has `testID="card"`.
+- Replace the `h1`, `p` and `span` with three `Text` components with these testIDs and texts, in this order:
+  - `testID="city"`: `Lisbon`
+  - `testID="temp"`: `21°C`
+  - `testID="sky"`: `Sunny with a light breeze`
+- Import `View` and `Text` from `"react-native"`. No HTML tags may remain.$cq$, $cq$Every `div` becomes `<View>` and every `h1`/`p`/`span` becomes `<Text>`. Move each `testID` onto the new component.$cq$, $cq$import { View, Text } from "react-native";
+
+export default function App() {
+  return (
+    <div testID="card">
+      <h1 testID="city">Lisbon</h1>
+      <p testID="temp">21°C</p>
+      <span testID="sky">Sunny with a light breeze</span>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"No HTML tags left","value":"/<\\/?(div|h1|p|span)\\b/"},{"type":"code","name":"Uses View and Text","value":"/<View\\b[\\s\\S]*<Text\\b/"},{"type":"expr","name":"The card shows the city, temperature and sky","value":"text(tid(\"city\")) === \"Lisbon\" && text(tid(\"temp\")) === \"21°C\" && text(tid(\"sky\")) === \"Sunny with a light breeze\""},{"type":"expr","name":"All three texts are inside the card","value":"text(tid(\"card\")) === \"Lisbon21°CSunny with a light breeze\" || text(tid(\"card\")) === \"Lisbon 21°C Sunny with a light breeze\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-text-rules$cq$, $cq$theory_practice$cq$, $cq$The Rules of Text$cq$, $cq$On the web you can drop words straight into a `div`. In React Native that crashes the app on a phone: **every string must live inside a `Text`**. A `View` can only hold other components.
+
+```jsx
+<View>
+  Tap to start          {/* ✗ raw text in a View */}
+  <Text>Tap to start</Text>  {/* ✓ */}
+</View>
+```
+
+`Text` can be **nested** inside another `Text`. The inner one shares the same line and can change part of the style, like making one word bold:
+
+```jsx
+<Text numberOfLines={1}>
+  <Text style={{ fontWeight: "bold" }}>Leo:</Text> Who's bringing snacks?
+</Text>
+```
+
+`numberOfLines` limits how many lines the text may use. Anything longer is cut off with `…`, which is perfect for message previews in a chat list. (The `style` prop is coming in the next chapter; here an inline object is enough.)$cq$, $cq$Build a chat preview. The starter puts raw text straight into a `View`. Fix it:
+
+- Inside the `View`, add a `Text` with `testID="message"` and `numberOfLines={2}`.
+- At the start of that `Text`, nest a bold `Text` with `testID="sender"` and `style={{ fontWeight: "bold" }}` that says `Mia:`.
+- After the nested `Text`, the message continues with ` See you at the climbing gym at 6!` so the whole message reads `Mia: See you at the climbing gym at 6!`.
+- Below it, add a separate `Text` with `testID="time"` that says `2 min ago`.
+
+No raw text may stay directly inside the `View`.$cq$, $cq$`<Text testID="message" numberOfLines={2}><Text testID="sender" style={{ fontWeight: "bold" }}>Mia:</Text> See you at the climbing gym at 6!</Text>`$cq$, $cq$import { View, Text } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      Mia: See you at the climbing gym at 6!
+      2 min ago
+    </View>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The message reads Mia: See you at the climbing gym at 6!","value":"text(tid(\"message\")) === \"Mia: See you at the climbing gym at 6!\""},{"type":"expr","name":"Mia: is a bold Text nested inside the message","value":"!!$(tid(\"message\") + \" \" + tid(\"sender\")) && text(tid(\"sender\")) === \"Mia:\" && [\"bold\", \"700\"].includes(css(tid(\"sender\")).fontWeight)"},{"type":"expr","name":"The time says 2 min ago","value":"text(tid(\"time\")) === \"2 min ago\""},{"type":"code","name":"The message is limited with numberOfLines={2}","value":"/numberOfLines=\\{2\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$rn-styling$cq$, $cq$Styling$cq$, $cq$## StyleSheet.create
+```jsx
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.box}>
+      <Text style={styles.label}>Hydrate 💧</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: { backgroundColor: "#e0f2fe", padding: 16 },
+  label: { fontSize: 18 },
+});
+```
+Styles are JS objects in **camelCase**. No CSS files, no `className`.
+
+## Style arrays
+```jsx
+<Text style={[styles.item, isDone && styles.done]}>Walk the dog</Text>
+```
+Merged left to right; later styles win. `false`/`null` are skipped.
+
+## Units and colors
+```jsx
+card: {
+  width: 120,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: "tomato",
+  backgroundColor: "rgba(0, 0, 0, 0.1)",
+}
+```
+| Value | Meaning |
+|---|---|
+| `16` | 16 density-independent pixels |
+| `"#1e293b"` | hex color |
+| `"tomato"` | named color |
+| `"rgba(0, 0, 0, 0.5)"` | color with opacity |
+
+## Text styles
+```jsx
+title: {
+  fontSize: 22,
+  fontWeight: "700",
+  color: "#334155",
+  textAlign: "center",
+  lineHeight: 28,
+}
+```
+Text styles go on the `Text`. They do **not** inherit from a `View` (only from a parent `Text`).
+
+| Property | Example |
+|---|---|
+| `fontWeight` | `"400"`, `"700"`, `"bold"` (a string) |
+| `textAlign` | `"left"`, `"center"`, `"right"` |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-stylesheet$cq$, $cq$theory_practice$cq$, $cq$Styling with StyleSheet$cq$, $cq$React Native has no CSS files and no `className`. Styles are plain JavaScript objects, written in **camelCase** (`backgroundColor`, not `background-color`), passed to a component's `style` prop.
+
+The usual way to organise them is `StyleSheet.create`, placed at the bottom of the file:
+
+```jsx
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.badge}>
+      <Text style={styles.label}>Level 7</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  badge: { backgroundColor: "#fde68a", padding: 12 },
+  label: { fontSize: 18 },
+});
+```
+
+Each key (`badge`, `label`) is a named style you apply with `style={styles.badge}`. `StyleSheet.create` checks your style names and keeps everything in one tidy place. You can still write inline `style={{ ... }}` for a quick one-off, but named styles are easier to read and reuse. Watch the Preview change as you edit a value!$cq$, $cq$Style the plant card using `StyleSheet.create`:
+
+- Add a `card` style with `backgroundColor: "#dcfce7"` and `padding: 16`, and apply it to the `View` with `testID="card"`.
+- Add a `name` style with `fontSize: 22`, and apply it to the `Text` with `testID="name"`.
+- Keep the `Text` with `testID="water"` as it is.$cq$, $cq$Inside `StyleSheet.create({ ... })` add `card: { backgroundColor: "#dcfce7", padding: 16 }` and `name: { fontSize: 22 }`, then use `style={styles.card}` and `style={styles.name}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="card">
+      <Text testID="name">🌿 Monstera</Text>
+      <Text testID="water">Water every 7 days</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Add the card and name styles here
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses StyleSheet.create","value":"/StyleSheet\\.create\\(/"},{"type":"expr","name":"styles.card has the right color and padding","value":"styles.card.backgroundColor === \"#dcfce7\" && styles.card.padding === 16"},{"type":"expr","name":"The card is light green with 16px padding","value":"css(tid(\"card\")).backgroundColor === \"rgb(220, 252, 231)\" && css(tid(\"card\")).paddingTop === \"16px\""},{"type":"expr","name":"The plant name is 22px","value":"css(tid(\"name\")).fontSize === \"22px\" && text(tid(\"name\")) === \"🌿 Monstera\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-style-arrays$cq$, $cq$theory_practice$cq$, $cq$Combining Styles with Arrays$cq$, $cq$The `style` prop also accepts an **array** of styles. They are merged from left to right, so later styles win when they set the same property:
+
+```jsx
+<Text style={[styles.tag, styles.urgent]}>Feed the cat</Text>
+```
+
+This is how you build variations: one base style plus small extras. Because falsy values like `false` and `null` are simply skipped, you can add a style **conditionally**:
+
+```jsx
+function Song({ title, liked }) {
+  return <Text style={[styles.song, liked && styles.liked]}>{title}</Text>;
+}
+
+const styles = StyleSheet.create({
+  song: { fontSize: 16, color: "#334155" },
+  liked: { color: "#e11d48" },
+});
+```
+
+When `liked` is `true`, `styles.liked` joins the array and its `color` overrides the base color. When it's `false`, the array is `[styles.song, false]` and only the base style applies. No string juggling like `className` on the web!$cq$, $cq$`TaskRow` shows one to-do item. Right now every row uses only `styles.task`.
+
+Change the `Text` in `TaskRow` (it has `testID="row"`) to use a style array: always `styles.task`, plus `styles.done` only when the `done` prop is `true`.
+
+The styles are already written: `task` is `fontSize: 18` with dark color `#111827`, and `done` sets the color to grey `#9ca3af`. Don't change them.$cq$, $cq$`style={[styles.task, done && styles.done]}`$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+function TaskRow({ label, done }) {
+  return (
+    <Text testID="row" style={styles.task}>
+      {done ? "✓ " : "○ "}{label}
+    </Text>
+  );
+}
+
+export default function App() {
+  return (
+    <View>
+      <TaskRow label="Water the plants" done={true} />
+      <TaskRow label="Stretch for 10 minutes" done={false} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  task: {
+    fontSize: 18,
+    color: "#111827",
+  },
+  done: {
+    color: "#9ca3af",
+  },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a style array","value":"/style=\\{\\[\\s*styles\\.task/"},{"type":"expr","name":"A done row is grey and still 18px","value":"(await render(TaskRow, { label: \"Read a chapter\", done: true }), css(tid(\"row\")).color === \"rgb(156, 163, 175)\" && css(tid(\"row\")).fontSize === \"18px\")"},{"type":"expr","name":"An unfinished row stays dark","value":"(await render(TaskRow, { label: \"Call grandma\", done: false }), css(tid(\"row\")).color === \"rgb(17, 24, 39)\" && text(tid(\"row\")) === \"○ Call grandma\")"},{"type":"expr","name":"App shows two rows, the first one grey","value":"$$(tid(\"row\")).length === 2 && css($$(tid(\"row\"))[0]).color === \"rgb(156, 163, 175)\" && css($$(tid(\"row\"))[1]).color === \"rgb(17, 24, 39)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-units-colors$cq$, $cq$theory_practice$cq$, $cq$Units, Colors and Borders$cq$, $cq$In React Native, sizes are **plain numbers** with no `px`, `em` or `%` strings needed. `padding: 16` means 16 *density-independent pixels*: the device scales them so a box looks about the same size on a small phone and a sharp high-resolution one.
+
+Colors are strings, and you can use several formats:
+
+```jsx
+const styles = StyleSheet.create({
+  ticket: {
+    backgroundColor: "#0f172a",          // hex
+    borderColor: "orange",               // color name
+    borderWidth: 2,                      // border thickness
+    borderRadius: 14,                    // rounded corners
+  },
+  stamp: {
+    backgroundColor: "rgba(255, 255, 255, 0.15)", // see-through white
+  },
+});
+```
+
+There's no `border: 2px solid orange` shorthand: set `borderWidth` and `borderColor` separately (borders are solid by default). `borderRadius` rounds all four corners; a large value on a square box makes a circle. `rgba` is great for soft overlays because the last number is the opacity, from `0` (invisible) to `1` (solid).$cq$, $cq$Turn the plain box into a wallet card. In `StyleSheet.create`:
+
+- `card` (on `testID="card"`): `backgroundColor: "#1e3a8a"`, `borderRadius: 16`, `borderWidth: 2`, `borderColor: "gold"`, `padding: 20`.
+- `chip` (on `testID="chip"`): `backgroundColor: "rgba(255, 255, 255, 0.2)"`, `borderRadius: 6`, `width: 40`, `height: 28`.
+
+Both `style` props are already in place; only fill in the styles.$cq$, $cq$Numbers have no units: `borderRadius: 16`, not `"16px"`. Colors are strings: `"gold"`, `"#1e3a8a"`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="card" style={styles.card}>
+      <View testID="chip" style={styles.chip} />
+      <Text>💳 Travel Wallet</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    // Add the card styles here
+  },
+  chip: {
+    // Add the chip styles here
+  },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The card is dark blue with 20px padding","value":"css(tid(\"card\")).backgroundColor === \"rgb(30, 58, 138)\" && css(tid(\"card\")).paddingLeft === \"20px\""},{"type":"expr","name":"The card has a 2px gold border and rounded corners","value":"styles.card.borderWidth === 2 && styles.card.borderColor === \"gold\" && styles.card.borderRadius === 16"},{"type":"expr","name":"The chip is a see-through white 40×28 box","value":"css(tid(\"chip\")).backgroundColor === \"rgba(255, 255, 255, 0.2)\" && css(tid(\"chip\")).width === \"40px\" && css(tid(\"chip\")).height === \"28px\""},{"type":"expr","name":"The chip has 6px rounded corners","value":"styles.chip.borderRadius === 6"},{"type":"nocode","name":"Sizes are numbers, not px strings","value":"/[\"']\\d+px[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-text-styles$cq$, $cq$theory_practice$cq$, $cq$Styling Text$cq$, $cq$Text has its own style properties:
+
+```jsx
+const styles = StyleSheet.create({
+  heading: {
+    fontSize: 24,
+    fontWeight: "700",   // a string: "400", "600", "700" or "bold"
+    color: "#0c4a6e",
+    textAlign: "center",
+  },
+  body: {
+    fontSize: 15,
+    lineHeight: 22,      // space for each line, in dp
+  },
+});
+```
+
+Here's a big difference from the web: **text styles don't inherit from a `View`**. Setting `color` or `fontSize` on a container `View` does nothing to the `Text` inside it. Put text styles on the `Text` itself.
+
+The one exception is nested `Text`: an inner `Text` *does* inherit from its parent `Text`, which is why only the bold word changed in the chat preview earlier.
+
+Note that `fontWeight` is a **string**, not a number. And `textAlign: "center"` centers the words inside the `Text`'s own box.$cq$, $cq$The recipe screen tries to style its text through the container `View`, which doesn't work. Fix it:
+
+- Remove `color` and `fontSize` from `styles.container` (keep its `padding: 16`).
+- Add a `title` style for the `Text` with `testID="title"`: `fontSize: 26`, `fontWeight: "700"`, `color: "#7c2d12"`, `textAlign: "center"`.
+- Add a `steps` style for the `Text` with `testID="steps"`: `fontSize: 16`, `lineHeight: 24`, `color: "#44403c"`.$cq$, $cq$Text styles go on the `Text`: `<Text testID="title" style={styles.title}>`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text testID="title">🍝 Lemon Garlic Pasta</Text>
+      <Text testID="steps">
+        Boil the pasta. Warm olive oil with sliced garlic. Toss everything with lemon zest, juice and a handful of parsley.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    color: "#7c2d12",
+    fontSize: 26,
+  },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The title is 26px, bold, brown and centered","value":"css(tid(\"title\")).fontSize === \"26px\" && css(tid(\"title\")).fontWeight === \"700\" && css(tid(\"title\")).color === \"rgb(124, 45, 18)\" && css(tid(\"title\")).textAlign === \"center\""},{"type":"expr","name":"The steps have size 16, line height 24 and a stone color","value":"css(tid(\"steps\")).fontSize === \"16px\" && css(tid(\"steps\")).lineHeight === \"24px\" && css(tid(\"steps\")).color === \"rgb(68, 64, 60)\""},{"type":"expr","name":"The container no longer sets text styles","value":"styles.container.color === undefined && styles.container.fontSize === undefined && styles.container.padding === 16"},{"type":"expr","name":"fontWeight is written as a string","value":"styles.title.fontWeight === \"700\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-rn-styling$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to show off your styling skills! You'll design a track card for a music player app using everything from this chapter: `StyleSheet.create`, numbers and colors, borders, text styles and a conditional style array. The same component should look different depending on whether its song is playing.$cq$, $cq$Finish `TrackCard({ title, artist, playing })`. Write these styles in `StyleSheet.create` and apply them:
+
+- `card` on the `View` with `testID="card"`: `backgroundColor: "#18181b"`, `borderRadius: 12`, `padding: 16`.
+- `active`: `borderWidth: 2`, `borderColor: "#22c55e"`. The card uses a style array so `active` is added **only when `playing` is true**.
+- `title` on the `Text` with `testID="title"`: `fontSize: 20`, `fontWeight: "700"`, `color: "#ffffff"`.
+- `artist` on the `Text` with `testID="artist"`: `fontSize: 14`, `color: "#a1a1aa"`.
+- The `Text` with `testID="status"` shows `▶ Now playing` when `playing` is true and `Paused` otherwise. It always uses the `status` style (`fontSize: 12`, `color: "#a1a1aa"`), plus a `statusOn` style (`color: "#22c55e"`) only when playing.
+
+`App` already renders two cards; leave it as it is.$cq$, $cq$Use `style={[styles.card, playing && styles.active]}` and the same pattern for the status. Pick the status text with `playing ? "▶ Now playing" : "Paused"`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+function TrackCard({ title, artist, playing }) {
+  return (
+    <View testID="card">
+      <Text testID="title">{title}</Text>
+      <Text testID="artist">{artist}</Text>
+      <Text testID="status">Paused</Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <View>
+      <TrackCard title="Midnight Drive" artist="Neon Coast" playing={true} />
+      <TrackCard title="Paper Kites" artist="Lumen" playing={false} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // card, active, title, artist, status, statusOn
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The card is dark with rounded corners and padding","value":"(await render(TrackCard, { title: \"Echo\", artist: \"Vale\", playing: false }), css(tid(\"card\")).backgroundColor === \"rgb(24, 24, 27)\" && css(tid(\"card\")).paddingTop === \"16px\" && styles.card.borderRadius === 12)"},{"type":"expr","name":"Title and artist are styled","value":"(await render(TrackCard, { title: \"Echo\", artist: \"Vale\", playing: false }), css(tid(\"title\")).fontSize === \"20px\" && css(tid(\"title\")).fontWeight === \"700\" && css(tid(\"title\")).color === \"rgb(255, 255, 255)\" && css(tid(\"artist\")).fontSize === \"14px\" && css(tid(\"artist\")).color === \"rgb(161, 161, 170)\")"},{"type":"expr","name":"A playing card gets a green border and a green Now playing status","value":"(await render(TrackCard, { title: \"Echo\", artist: \"Vale\", playing: true }), css(tid(\"card\")).borderTopWidth === \"2px\" && css(tid(\"card\")).borderTopColor === \"rgb(34, 197, 94)\" && text(tid(\"status\")) === \"▶ Now playing\" && css(tid(\"status\")).color === \"rgb(34, 197, 94)\")"},{"type":"expr","name":"A paused card has no border and a grey Paused status","value":"(await render(TrackCard, { title: \"Echo\", artist: \"Vale\", playing: false }), css(tid(\"card\")).borderTopWidth !== \"2px\" && text(tid(\"status\")) === \"Paused\" && css(tid(\"status\")).color === \"rgb(161, 161, 170)\" && css(tid(\"status\")).fontSize === \"12px\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$rn-flexbox$cq$, $cq$Layout with Flexbox$cq$, $cq$## Direction
+```jsx
+row: { flexDirection: "row" }
+```
+| `flexDirection` | Main axis |
+|---|---|
+| `"column"` (default) | top to bottom |
+| `"row"` | left to right |
+
+## justifyContent (main axis)
+```jsx
+bar: { flexDirection: "row", justifyContent: "space-between" }
+```
+| Value | Result |
+|---|---|
+| `"flex-start"` | at the start (default) |
+| `"center"` | in the middle |
+| `"flex-end"` | at the end |
+| `"space-between"` | edges + equal gaps |
+| `"space-evenly"` | equal gaps everywhere |
+
+## alignItems (cross axis)
+```jsx
+header: { alignItems: "center" }
+```
+| Value | Result |
+|---|---|
+| `"stretch"` | fill the cross axis (default) |
+| `"center"` | centered |
+| `"flex-start"` / `"flex-end"` | start / end |
+
+Use `alignSelf` on one child to override.
+
+## Perfect center
+```jsx
+center: { flex: 1, justifyContent: "center", alignItems: "center" }
+```
+
+## flex
+```jsx
+<View style={{ flex: 1 }}>
+  <View style={{ flex: 2 }} />
+  <View style={{ flex: 1 }} />
+</View>
+```
+Free space is shared 2:1. The root screen usually has `flex: 1`.
+
+## Spacing
+```jsx
+card: {
+  paddingHorizontal: 20,
+  paddingVertical: 12,
+  marginBottom: 16,
+  gap: 8,
+}
+```
+| Property | Space |
+|---|---|
+| `padding` | inside the box |
+| `margin` | outside the box |
+| `gap` | between children |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-flex-direction$cq$, $cq$theory_practice$cq$, $cq$Rows and Columns$cq$, $cq$Every `View` in React Native is a **flexbox container** already; you never write `display: "flex"`. But there's a twist for web developers: the default `flexDirection` is **`"column"`**, not `"row"`. Children stack from top to bottom, which suits tall phone screens.
+
+To lay children out side by side, set `flexDirection: "row"`:
+
+```jsx
+<View style={styles.toolbar}>
+  <Text>🏠</Text>
+  <Text>🔍</Text>
+  <Text>👤</Text>
+</View>
+
+const styles = StyleSheet.create({
+  toolbar: { flexDirection: "row" },
+});
+```
+
+The direction you choose sets the **main axis**: vertical for `"column"`, horizontal for `"row"`. The other direction is the **cross axis**. Keep this in mind: the next lessons align things along these two axes. You can also use `"column-reverse"` and `"row-reverse"` to flip the order.
+
+Look at the Preview: without any style, the three stats below sit on top of each other.$cq$, $cq$The fitness screen has a title and three stats. Make the stats sit in a row:
+
+- Add a `stats` style with `flexDirection: "row"` and apply it to the `View` with `testID="stats"`.
+- Leave the outer `View` (`testID="screen"`) as a column (the default), so the title stays above the row.$cq$, $cq$In `StyleSheet.create` add `stats: { flexDirection: "row" }`, then `style={styles.stats}` on the stats `View`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="screen">
+      <Text style={styles.title}>Today</Text>
+      <View testID="stats">
+        <Text style={styles.stat}>👟 8,240</Text>
+        <Text style={styles.stat}>📍 6.1 km</Text>
+        <Text style={styles.stat}>🔥 410 kcal</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+  },
+  stat: {
+    fontSize: 16,
+    padding: 8,
+  },
+  // Add the stats style here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The stats are laid out in a row","value":"css(tid(\"stats\")).flexDirection === \"row\""},{"type":"expr","name":"The screen is still a column","value":"css(tid(\"screen\")).flexDirection === \"column\""},{"type":"expr","name":"The row holds all three stats","value":"text(tid(\"stats\")).includes(\"8,240\") && text(tid(\"stats\")).includes(\"6.1 km\") && text(tid(\"stats\")).includes(\"410 kcal\")"},{"type":"code","name":"Sets flexDirection: \"row\" in a style","value":"/flexDirection:\\s*[\"']row[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-justify-content$cq$, $cq$theory_practice$cq$, $cq$Spacing Along the Main Axis$cq$, $cq$`justifyContent` decides how children are spread along the **main axis**: top to bottom in a column, left to right in a row.
+
+| Value | What happens |
+|---|---|
+| `"flex-start"` | packed at the start (default) |
+| `"center"` | packed in the middle |
+| `"flex-end"` | packed at the end |
+| `"space-between"` | first and last at the edges, equal gaps between |
+| `"space-around"` | equal space around each child |
+| `"space-evenly"` | exactly equal gaps everywhere |
+
+```jsx
+const styles = StyleSheet.create({
+  scoreBar: {
+    flexDirection: "row",
+    justifyContent: "space-between", // ❤️ on the left, ⭐ on the right
+  },
+  splash: {
+    height: 200,
+    justifyContent: "center",        // column: centered vertically
+  },
+});
+```
+
+Remember that the axis follows `flexDirection`: in a default column, `justifyContent: "center"` centers things **vertically**. The container also needs room to spread into, so a fixed `height` (or `flex: 1`, coming soon) helps you see the effect in the Preview.$cq$, $cq$Lay out a music player:
+
+- Give the `View` with `testID="art"` a style `art` with `height: 160`, `backgroundColor: "#ede9fe"` and `justifyContent: "center"` (so the note sits in the vertical middle).
+- Give the `View` with `testID="controls"` a style `controls` with `flexDirection: "row"` and `justifyContent: "space-between"` (so ⏮ is at the left edge and ⏭ at the right).$cq$, $cq$`art: { height: 160, backgroundColor: "#ede9fe", justifyContent: "center" }` and `controls: { flexDirection: "row", justifyContent: "space-between" }`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      <View testID="art">
+        <Text style={styles.note}>🎵</Text>
+      </View>
+      <Text style={styles.song}>Ocean Lights · Aria Bloom</Text>
+      <View testID="controls">
+        <Text style={styles.button}>⏮</Text>
+        <Text style={styles.button}>⏯</Text>
+        <Text style={styles.button}>⏭</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  note: {
+    fontSize: 48,
+    textAlign: "center",
+  },
+  song: {
+    fontSize: 16,
+    padding: 12,
+  },
+  button: {
+    fontSize: 28,
+  },
+  // Add art and controls here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The art box is 160 tall, lilac and centers its content","value":"css(tid(\"art\")).height === \"160px\" && css(tid(\"art\")).backgroundColor === \"rgb(237, 233, 254)\" && css(tid(\"art\")).justifyContent === \"center\""},{"type":"expr","name":"The controls are a row","value":"css(tid(\"controls\")).flexDirection === \"row\""},{"type":"expr","name":"The controls are spread with space-between","value":"css(tid(\"controls\")).justifyContent === \"space-between\""},{"type":"expr","name":"All three controls are present","value":"text(tid(\"controls\")).includes(\"⏮\") && text(tid(\"controls\")).includes(\"⏯\") && text(tid(\"controls\")).includes(\"⏭\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-align-items$cq$, $cq$theory_practice$cq$, $cq$Aligning on the Cross Axis$cq$, $cq$`justifyContent` works along the main axis. Its partner, `alignItems`, works along the **cross axis**: horizontally in a column, vertically in a row.
+
+| Value | What happens |
+|---|---|
+| `"stretch"` | children fill the cross axis (default) |
+| `"flex-start"` | lined up at the start |
+| `"center"` | centered |
+| `"flex-end"` | lined up at the end |
+
+```jsx
+const styles = StyleSheet.create({
+  petCard: {
+    alignItems: "center",   // column: avatar and name centered horizontally
+  },
+  ownerRow: {
+    flexDirection: "row",
+    alignItems: "center",   // row: small text lines up with a big emoji
+  },
+});
+```
+
+That default `"stretch"` is why a `View` in a column is as wide as the screen. A child can break the rule for itself with `alignSelf`, e.g. `alignSelf: "flex-end"` pushes just one item to the end.
+
+Tip: the perfect center of a box is `justifyContent: "center"` **plus** `alignItems: "center"`.$cq$, $cq$Style a pet profile header:
+
+- `profile` style on the `View` with `testID="profile"`: `alignItems: "center"` (the big emoji, name and breed are centered horizontally).
+- `owner` style on the `View` with `testID="owner"`: `flexDirection: "row"` and `alignItems: "center"` (the small text lines up with the middle of the 👩 emoji).$cq$, $cq$`profile: { alignItems: "center" }` and `owner: { flexDirection: "row", alignItems: "center" }`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      <View testID="profile">
+        <Text style={styles.avatar}>🐶</Text>
+        <Text style={styles.name}>Biscuit</Text>
+        <Text>Golden Retriever · 3 years</Text>
+      </View>
+      <View testID="owner">
+        <Text style={styles.ownerIcon}>👩</Text>
+        <Text>Owner: Priya</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  avatar: {
+    fontSize: 64,
+  },
+  name: {
+    fontSize: 24,
+    fontWeight: "700",
+  },
+  ownerIcon: {
+    fontSize: 36,
+  },
+  // Add profile and owner here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The profile centers its children","value":"css(tid(\"profile\")).alignItems === \"center\" && css(tid(\"profile\")).flexDirection === \"column\""},{"type":"expr","name":"The owner line is a row","value":"css(tid(\"owner\")).flexDirection === \"row\""},{"type":"expr","name":"The owner row centers items vertically","value":"css(tid(\"owner\")).alignItems === \"center\""},{"type":"expr","name":"The owner row shows Owner: Priya","value":"text(tid(\"owner\")).includes(\"Owner: Priya\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-flex-sizing$cq$, $cq$theory_practice$cq$, $cq$Sharing Space with flex$cq$, $cq$`flex` is a number that says how much of the **free space** along the main axis a child should take.
+
+- `flex: 1` on a single child: it grows to fill everything that's left.
+- Several children with `flex`: the space is split by their numbers. `flex: 1` and `flex: 2` share it 1:2, so the second gets two thirds.
+
+```jsx
+<View style={{ flex: 1 }}>                    {/* the whole screen */}
+  <View style={{ flex: 3, backgroundColor: "#bae6fd" }} /> {/* 3 parts */}
+  <View style={{ flex: 1, backgroundColor: "#fef08a" }} /> {/* 1 part */}
+</View>
+```
+
+For a child to fill the screen, its parent needs space to give, which is why app screens usually start with a root `View` that has `flex: 1`. Children without `flex` just take the size of their content.
+
+In a row it works the same way horizontally: two buttons with `flex: 1` each become equal halves.$cq$, $cq$Build a weather screen that fills the phone:
+
+- `screen` style on the root `View` (`testID="screen"`): `flex: 1`.
+- `today` style on the `View` with `testID="today"`: `flex: 2` and `backgroundColor: "#38bdf8"`.
+- `forecast` style on the `View` with `testID="forecast"`: `flex: 1` and `backgroundColor: "#e0f2fe"`.
+
+The today panel should take two thirds of the height and the forecast one third.$cq$, $cq$Put `flex: 2` in `today` and `flex: 1` in `forecast`. The root needs `flex: 1` too, or there is no space to share.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="screen">
+      <View testID="today">
+        <Text style={styles.big}>☀️ 24°</Text>
+        <Text>Barcelona · Clear sky</Text>
+      </View>
+      <View testID="forecast">
+        <Text>Tomorrow 🌤 22° · Saturday 🌧 18°</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  big: {
+    fontSize: 48,
+  },
+  // Add screen, today and forecast here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The screen fills the phone with flex: 1","value":"styles.screen.flex === 1 && css(tid(\"screen\")).flexGrow === \"1\""},{"type":"expr","name":"Today takes 2 parts and is sky blue","value":"styles.today.flex === 2 && css(tid(\"today\")).flexGrow === \"2\" && css(tid(\"today\")).backgroundColor === \"rgb(56, 189, 248)\""},{"type":"expr","name":"Forecast takes 1 part and is pale blue","value":"styles.forecast.flex === 1 && css(tid(\"forecast\")).flexGrow === \"1\" && css(tid(\"forecast\")).backgroundColor === \"rgb(224, 242, 254)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$rn-gap-spacing$cq$, $cq$theory_practice$cq$, $cq$Padding, Margin and Gap$cq$, $cq$Three tools control breathing room:
+
+- **`padding`**: space *inside* a box, between its border and its children.
+- **`margin`**: space *outside* a box, pushing neighbours away.
+- **`gap`**: space *between* the children of a flex container, without touching the outer edges.
+
+Each comes in handy variants. `paddingHorizontal` sets left and right together, `paddingVertical` top and bottom; `marginHorizontal`, `marginVertical` and side-specific ones like `marginTop` work the same way.
+
+```jsx
+const styles = StyleSheet.create({
+  ticket: {
+    paddingHorizontal: 20,  // left + right
+    paddingVertical: 12,    // top + bottom
+    marginBottom: 16,       // space below the ticket
+  },
+  tags: {
+    flexDirection: "row",
+    gap: 8,                 // 8 between each tag, none at the ends
+  },
+});
+```
+
+`gap` saves you from adding a margin to every child and then removing it from the last one. There are also `rowGap` and `columnGap` if you need different spacing in each direction.$cq$, $cq$Give the travel card some room:
+
+- `card` (on `testID="card"`): `paddingHorizontal: 20`, `paddingVertical: 12`, `margin: 16`, `backgroundColor: "#fff7ed"`.
+- `tags` (on `testID="tags"`): `flexDirection: "row"` and `gap: 8`.$cq$, $cq$`card: { paddingHorizontal: 20, paddingVertical: 12, margin: 16, backgroundColor: "#fff7ed" }` and `tags: { flexDirection: "row", gap: 8 }`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="card">
+      <Text style={styles.city}>🗼 Weekend in Paris</Text>
+      <Text>2 nights · 3 museums · 1 boat ride</Text>
+      <View testID="tags">
+        <Text style={styles.tag}>Culture</Text>
+        <Text style={styles.tag}>Food</Text>
+        <Text style={styles.tag}>Walks</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  city: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  tag: {
+    backgroundColor: "#fed7aa",
+    paddingHorizontal: 8,
+    borderRadius: 8,
+  },
+  // Add card and tags here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The card has 20 padding on the sides and 12 on top and bottom","value":"css(tid(\"card\")).paddingLeft === \"20px\" && css(tid(\"card\")).paddingRight === \"20px\" && css(tid(\"card\")).paddingTop === \"12px\" && css(tid(\"card\")).paddingBottom === \"12px\""},{"type":"expr","name":"The card has a 16 margin and a peach background","value":"css(tid(\"card\")).marginTop === \"16px\" && css(tid(\"card\")).marginLeft === \"16px\" && css(tid(\"card\")).backgroundColor === \"rgb(255, 247, 237)\""},{"type":"expr","name":"The tags are a row with a gap of 8","value":"css(tid(\"tags\")).flexDirection === \"row\" && styles.tags.gap === 8"},{"type":"code","name":"Uses paddingHorizontal and paddingVertical","value":"/paddingHorizontal:\\s*20[\\s\\S]*paddingVertical:\\s*12|paddingVertical:\\s*12[\\s\\S]*paddingHorizontal:\\s*20/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-rn-flexbox$cq$, $cq$mastery$cq$, $cq$Recap: Layout with Flexbox$cq$, $cq$Quick recap of React Native layout:
+
+- Views are flex containers that stack in a **column** by default; `flexDirection: "row"` puts children side by side.
+- `justifyContent` spreads children along the main axis; `alignItems` aligns them on the cross axis.
+- `flex` shares free space: `flex: 1` fills, `flex: 2` takes twice as much.
+- `padding`, `margin` and `gap` add room inside, outside and between.$cq$, $cq$Build a space-game screen with a header, a body and a footer:
+
+- `screen` (root, `testID="screen"`): `flex: 1`, `backgroundColor: "#0b1026"`.
+- `header` (`testID="header"`): `flexDirection: "row"`, `justifyContent: "space-between"`, `alignItems: "center"`, `padding: 16`.
+- `body` (`testID="body"`): `flex: 1`, `justifyContent: "center"`, `alignItems: "center"`.
+- `footer` (`testID="footer"`): `flexDirection: "row"`, `justifyContent: "center"`, `gap: 12`, `paddingVertical: 20`.
+
+The texts and their styles are already written; only add these four styles and apply them.$cq$, $cq$Header and footer are rows; the body uses `flex: 1` plus both centering properties to put the rocket in the middle.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View testID="screen">
+      <View testID="header">
+        <Text style={styles.label}>⭐ 1,250</Text>
+        <Text style={styles.label}>Level 4</Text>
+        <Text style={styles.label}>❤️ 3</Text>
+      </View>
+      <View testID="body">
+        <Text style={styles.rocket}>🚀</Text>
+      </View>
+      <View testID="footer">
+        <Text style={styles.button}>⬅️</Text>
+        <Text style={styles.button}>🔥</Text>
+        <Text style={styles.button}>➡️</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  label: {
+    color: "#e0e7ff",
+    fontSize: 16,
+  },
+  rocket: {
+    fontSize: 72,
+  },
+  button: {
+    fontSize: 32,
+  },
+  // Add screen, header, body and footer here
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The screen fills the phone with a dark background","value":"css(tid(\"screen\")).flexGrow === \"1\" && css(tid(\"screen\")).backgroundColor === \"rgb(11, 16, 38)\""},{"type":"expr","name":"The header is a spaced-out, centered row with padding","value":"css(tid(\"header\")).flexDirection === \"row\" && css(tid(\"header\")).justifyContent === \"space-between\" && css(tid(\"header\")).alignItems === \"center\" && css(tid(\"header\")).paddingTop === \"16px\""},{"type":"expr","name":"The body fills the space and centers the rocket","value":"css(tid(\"body\")).flexGrow === \"1\" && css(tid(\"body\")).justifyContent === \"center\" && css(tid(\"body\")).alignItems === \"center\""},{"type":"expr","name":"The footer is a centered row with a 12 gap and vertical padding","value":"css(tid(\"footer\")).flexDirection === \"row\" && css(tid(\"footer\")).justifyContent === \"center\" && styles.footer.gap === 12 && css(tid(\"footer\")).paddingTop === \"20px\" && css(tid(\"footer\")).paddingLeft !== \"20px\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$rn-components$cq$, $cq$Components and Props$cq$, $cq$## Your own component
+```jsx
+function StreakBanner() {
+  return (
+    <View>
+      <Text>🔥 5-day streak!</Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return <StreakBanner />;
+}
+```
+Capitalized function that returns JSX made of core components.
+
+## Props
+```jsx
+function BatteryLevel({ device, percent }) {
+  return <Text>{device}: {percent}%</Text>;
+}
+
+<BatteryLevel device="Watch" percent={40} />
+```
+| Value | How to pass it |
+|---|---|
+| String | `name="Rex"` |
+| Number, boolean, object | `age={3}` |
+
+## children
+```jsx
+function Bubble({ title, children }) {
+  return (
+    <View style={styles.bubble}>
+      <Text>{title}</Text>
+      {children}
+    </View>
+  );
+}
+
+<Bubble title="Mia">
+  <Text>On my way! 🚲</Text>
+</Bubble>
+```
+Whatever sits between the tags arrives as `children`.
+
+## Style prop
+```jsx
+function Chip({ label, style }) {
+  return (
+    <View style={[styles.chip, style]}>
+      <Text>{label}</Text>
+    </View>
+  );
+}
+```
+Later array items win; `undefined` is skipped.
+
+## Variant prop
+```jsx
+<Text style={[styles.text, size === "large" && styles.big]}>
+```
+| Pattern | Use it for |
+|---|---|
+| `style` prop | One-off tweaks from the caller |
+| `size="large"` | A small set of preset looks |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-custom-components$cq$, $cq$theory_practice$cq$, $cq$Your Own Components$cq$, $cq$In React Native you build screens the same way as in web React: by writing **your own components** and combining them. A component is still a function with a Capitalized name that returns JSX. The only change is what's inside: core components like `View` and `Text` instead of HTML tags.
+
+```jsx
+import { View, Text } from "react-native";
+
+function StreakBanner() {
+  return (
+    <View>
+      <Text>🔥 5-day streak!</Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <View>
+      <StreakBanner />
+      <StreakBanner />
+    </View>
+  );
+}
+```
+
+Write a component once and use it as many times as you like. In the **Preview** above you'd see the banner twice. Splitting a screen into small pieces keeps `App` short and easy to read.$cq$, $cq$Create a component called `StepCard` (above `App`). It returns a `View` with `testID="stepCard"` containing one `Text` that says `👟 8,000 steps today`.
+
+Then make `App` render `StepCard` **twice** inside its `View`.$cq$, $cq$Write `function StepCard() { return (<View testID="stepCard">...</View>); }`, then put `<StepCard />` twice in `App`.$cq$, $cq$import { View, Text } from "react-native";
+
+// Create the StepCard component here
+
+export default function App() {
+  return (
+    <View>
+      <Text>Fitness Tracker</Text>
+      {/* Render StepCard twice */}
+    </View>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Defines a StepCard component","value":"/function\\s+StepCard\\s*\\(/"},{"type":"expr","name":"StepCard shows the step count","value":"(await render(StepCard), text(tid(\"stepCard\")) === \"👟 8,000 steps today\")"},{"type":"expr","name":"App shows two step cards","value":"$$(tid(\"stepCard\")).length === 2"},{"type":"code","name":"App uses <StepCard />","value":"/<StepCard\\s*\\/>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-props$cq$, $cq$theory_practice$cq$, $cq$Props in React Native$cq$, $cq$Props work exactly like in web React: the parent passes values as attributes, and the component receives them in one object, usually destructured right in the parameter list.
+
+```jsx
+function BatteryLevel({ device, percent }) {
+  return (
+    <Text>
+      {device}: {percent}%
+    </Text>
+  );
+}
+
+<BatteryLevel device="Phone" percent={82} />
+<BatteryLevel device="Watch" percent={40} />
+```
+
+Strings can be passed in quotes; numbers, booleans, arrays and objects go inside `{ }`. One component plus different props gives you a whole list of rows that all look the same but show different data.
+
+Remember the React Native rule: the values you show must end up **inside a `Text`**, never loose inside a `View`.$cq$, $cq$Finish the `WeatherRow` component. It receives two props, `city` and `temp`, and returns a `Text` with `testID="weatherRow"` that shows the city, a colon, a space, the temperature and `°C`. For example, `city="Oslo"` and `temp={4}` show `Oslo: 4°C`.
+
+`App` already renders three rows. Don't change `App`.$cq$, $cq$Destructure the props with `function WeatherRow({ city, temp })` and write `{city}: {temp}°C` inside the `Text`.$cq$, $cq$import { View, Text } from "react-native";
+
+function WeatherRow() {
+  // Use the city and temp props
+  return <Text testID="weatherRow">Oslo: 4°C</Text>;
+}
+
+export default function App() {
+  return (
+    <View>
+      <WeatherRow city="Oslo" temp={4} />
+      <WeatherRow city="Cairo" temp={31} />
+      <WeatherRow city="Tokyo" temp={18} />
+    </View>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows three weather rows","value":"$$(tid(\"weatherRow\")).length === 3"},{"type":"expr","name":"The second row is Cairo: 31°C","value":"text($$(tid(\"weatherRow\"))[1]) === \"Cairo: 31°C\""},{"type":"expr","name":"Works with any city and temperature","value":"(await render(WeatherRow, { city: \"Lima\", temp: 19 }), text(tid(\"weatherRow\")) === \"Lima: 19°C\")"},{"type":"expr","name":"Works with negative temperatures","value":"(await render(WeatherRow, { city: \"Nuuk\", temp: -7 }), text(tid(\"weatherRow\")) === \"Nuuk: -7°C\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-children$cq$, $cq$theory_practice$cq$, $cq$Wrapping with children$cq$, $cq$Many apps reuse the same "frame" around different content: a card, a panel, a bubble. Anything you put **between** a component's opening and closing tags arrives in a special prop called `children`:
+
+```jsx
+function Bubble({ children }) {
+  return <View style={styles.bubble}>{children}</View>;
+}
+
+<Bubble>
+  <Text>See you at 7? 🍕</Text>
+</Bubble>
+```
+
+`Bubble` doesn't know or care what's inside. It just draws its box and places `{children}` in it. You can mix `children` with normal props too, for example a `title` that the frame shows above the content.
+
+Because children often contain text, the caller wraps it in `Text`. The frame itself only needs a `View`.$cq$, $cq$Finish the `Card` component for a pet app. It receives a `title` prop and `children`. It should return a `View` with `testID="card"` and `style={styles.card}` that contains, in order:
+
+1. a `Text` with `testID="cardTitle"` and `style={styles.title}` showing the `title`
+2. the `children`
+
+Don't change `App`: it already uses two cards with content inside.$cq$, $cq$Use `function Card({ title, children })` and put `{children}` after the title `Text`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+function Card() {
+  // Show the title, then the children
+  return <View testID="card" style={styles.card} />;
+}
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Card title="Biscuit">
+        <Text testID="petInfo">🐶 Beagle, 3 years old</Text>
+      </Card>
+      <Card title="Mochi">
+        <Text testID="petInfo">🐱 Loves sunny windowsills</Text>
+      </Card>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 16, gap: 12 },
+  card: { padding: 16, borderRadius: 12, backgroundColor: "#fef3c7" },
+  title: { fontSize: 18, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Each card shows its title","value":"text($$(tid(\"cardTitle\"))[0]) === \"Biscuit\" && text($$(tid(\"cardTitle\"))[1]) === \"Mochi\""},{"type":"expr","name":"The children appear inside the cards","value":"$$(tid(\"card\") + \" \" + tid(\"petInfo\")).length === 2 && text($$(tid(\"card\"))[1]) === \"Mochi🐱 Loves sunny windowsills\""},{"type":"expr","name":"The title comes from the prop","value":"(await render(Card, { title: \"Pickles\" }), text(tid(\"cardTitle\")) === \"Pickles\")"},{"type":"code","name":"Renders {children}","value":"/\\{\\s*children\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-style-props$cq$, $cq$theory_practice$cq$, $cq$Style and Variant Props$cq$, $cq$A reusable component has its own default look, but callers often want to tweak it. Two common patterns:
+
+**1. A `style` prop merged with an array.** Later items win, so the caller's style overrides the defaults:
+
+```jsx
+function Chip({ label, style }) {
+  return (
+    <View style={[styles.chip, style]}>
+      <Text>{label}</Text>
+    </View>
+  );
+}
+
+<Chip label="Vegan" style={{ backgroundColor: "#bbf7d0" }} />
+```
+
+If no `style` is passed it's `undefined`, and React Native simply skips it.
+
+**2. A variant prop** like `size="large"` that switches on an extra style with `&&`:
+
+```jsx
+<Text style={[styles.text, size === "large" && styles.bigText]}>
+```
+
+When the condition is `false`, that array item is ignored. Variant props keep the choices limited and consistent, while `style` allows one-off changes.$cq$, $cq$Finish the `Tag` component for a music app. It receives `label`, `size` and `style` props.
+
+- The outer `View` (`testID="tag"`) uses `style={[styles.tag, style]}` so a caller's style is merged in.
+- The inner `Text` (`testID="tagLabel"`) shows the `label`. Its style is `styles.label`, plus `styles.large` when `size` is `"large"`.
+
+`App` already uses three tags; the Preview should show one big tag and one pink tag.$cq$, $cq$On the Text: `style={[styles.label, size === "large" && styles.large]}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+function Tag({ label, size, style }) {
+  // Merge the style prop, and use styles.large when size is "large"
+  return (
+    <View testID="tag" style={styles.tag}>
+      <Text testID="tagLabel" style={styles.label}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <View style={styles.row}>
+      <Tag label="Jazz" />
+      <Tag label="Lo-fi" size="large" />
+      <Tag label="Pop" style={{ backgroundColor: "#fbcfe8" }} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: "row", gap: 8, padding: 16, alignItems: "center" },
+  tag: { backgroundColor: "#e0e7ff", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+  label: { fontSize: 14, color: "#312e81" },
+  large: { fontSize: 20, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A plain tag keeps the default look","value":"(await render(Tag, { label: \"Rock\" }), text(tid(\"tagLabel\")) === \"Rock\" && css(tid(\"tagLabel\")).fontSize === \"14px\" && css(tid(\"tag\")).backgroundColor === \"rgb(224, 231, 255)\")"},{"type":"expr","name":"size=\"large\" makes the label 20px","value":"(await render(Tag, { label: \"Rock\", size: \"large\" }), css(tid(\"tagLabel\")).fontSize === \"20px\")"},{"type":"expr","name":"The style prop overrides the background","value":"(await render(Tag, { label: \"Rock\", style: { backgroundColor: \"#fde68a\" } }), css(tid(\"tag\")).backgroundColor === \"rgb(253, 230, 138)\")"},{"type":"code","name":"Merges styles with an array","value":"/style=\\{\\[\\s*styles\\.tag\\s*,\\s*style\\s*\\]\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-rn-components$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put components, props, `children` and style props together! You'll build a playlist screen for a music player out of two small, reusable pieces. No new ideas here, just everything from this chapter working as a team. 🎧$cq$, $cq$Build two components and use them in `App`.
+
+**`Section`** receives `heading` and `children`. It returns a `View` with `testID="section"` containing a `Text` with `testID="heading"` showing the heading, followed by the children.
+
+**`SongRow`** receives `title`, `artist` and `style`. It returns a `View` with `testID="songRow"` and `style={[styles.row, style]}`, containing:
+- a `Text` with `testID="songTitle"` showing the title
+- a `Text` with `testID="songArtist"` showing the artist
+
+**`App`** renders one `Section` with heading `Road Trip Mix` and three `SongRow`s inside it, in this order:
+1. `Highway Hum` by `The Mileposts`
+2. `Desert Lights` by `Nova Bay`, with `style={styles.nowPlaying}`
+3. `Last Exit` by `Juniper Lane`$cq$, $cq$`SongRow` looks like the `Tag` from the last lesson: merge with `[styles.row, style]`. `Section` puts `{children}` after its heading.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+// Create Section and SongRow here
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      {/* Build the Road Trip Mix section */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 20, backgroundColor: "#0f172a" },
+  heading: { fontSize: 22, fontWeight: "700", color: "#f8fafc", marginBottom: 12 },
+  row: { padding: 12, borderRadius: 10, marginBottom: 8, backgroundColor: "#1e293b" },
+  nowPlaying: { backgroundColor: "#166534" },
+  title: { fontSize: 16, color: "#f8fafc" },
+  artist: { fontSize: 13, color: "#94a3b8" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The section is headed Road Trip Mix with three songs inside","value":"text(tid(\"heading\")) === \"Road Trip Mix\" && $$(tid(\"section\") + \" \" + tid(\"songRow\")).length === 3"},{"type":"expr","name":"Songs and artists are in the right order","value":"$$(tid(\"songTitle\")).map(t => text(t)).join(\",\") === \"Highway Hum,Desert Lights,Last Exit\" && text($$(tid(\"songArtist\"))[2]) === \"Juniper Lane\""},{"type":"expr","name":"Only the second song is highlighted","value":"css($$(tid(\"songRow\"))[1]).backgroundColor === \"rgb(22, 101, 52)\" && css($$(tid(\"songRow\"))[0]).backgroundColor === \"rgb(30, 41, 59)\""},{"type":"expr","name":"SongRow works with any props","value":"(await render(SongRow, { title: \"Rain Song\", artist: \"Mira\" }), text(tid(\"songTitle\")) === \"Rain Song\" && text(tid(\"songArtist\")) === \"Mira\")"},{"type":"expr","name":"Section shows any heading","value":"(await render(Section, { heading: \"Chill Vibes\" }), text(tid(\"heading\")) === \"Chill Vibes\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$rn-images-scrolling$cq$, $cq$Images and Scrolling$cq$, $cq$## Image
+```jsx
+<Image
+  source={{ uri: "https://example.com/dog.png" }}
+  style={{ width: 120, height: 120 }}
+  resizeMode="cover"
+  accessibilityLabel="A happy dog"
+/>
+```
+| Prop | What it does |
+|---|---|
+| `source={{ uri }}` | Where the picture comes from |
+| `style` width + height | Required for URL images |
+| `resizeMode` | `"cover"` crops to fill, `"contain"` shows it all |
+| `accessibilityLabel` | Description for screen readers |
+
+## ScrollView
+```jsx
+<ScrollView contentContainerStyle={styles.list}>
+  <Text>Row 1</Text>
+  <Text>Row 2</Text>
+</ScrollView>
+```
+A plain `View` never scrolls; long content goes in a `ScrollView`.
+
+| Prop | Styles |
+|---|---|
+| `style` | The scrolling window |
+| `contentContainerStyle` | The content inside (padding, gap) |
+
+## Horizontal scrolling
+```jsx
+<ScrollView horizontal contentContainerStyle={{ gap: 8 }}>
+  <Text>🏖️</Text>
+  <Text>🏔️</Text>
+</ScrollView>
+```
+
+## Screen layout with SafeAreaView
+```jsx
+<SafeAreaView style={{ flex: 1 }}>
+  <View style={styles.header} />
+  <View style={{ flex: 1 }} />
+  <View style={styles.footer} />
+</SafeAreaView>
+```
+Keeps content clear of notches. On the web it acts like a `View`.$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-image$cq$, $cq$theory_practice$cq$, $cq$Showing Images$cq$, $cq$The `Image` component shows a picture. Instead of `src`, it takes a `source` prop. For a picture from a URL, pass an object with a `uri`:
+
+```jsx
+<Image
+  source={{ uri: "https://example.com/sunset.png" }}
+  style={{ width: 120, height: 80 }}
+  resizeMode="cover"
+  accessibilityLabel="Sunset over the bay"
+/>
+```
+
+Three things are different from a web `<img>`:
+
+- **Width and height are required** for URL images. A phone can't know the size before downloading, so without them the image is 0 × 0 and invisible.
+- `resizeMode` decides how the picture fits its box: `"cover"` fills and crops, `"contain"` shows it all.
+- `accessibilityLabel` describes the image for screen readers (like `alt` on the web).
+
+In CodeQuest there's no internet, so we use tiny **SVG data URIs**: the whole picture is written inside the `uri` string.$cq$, $cq$Add an `Image` above the name for this astronaut profile:
+
+- `testID="avatar"`
+- `source={{ uri: avatarUri }}` (the constant is already defined)
+- `style={styles.avatar}` (96 × 96, already in the StyleSheet)
+- `accessibilityLabel="Astronaut avatar"`
+
+Remember to import `Image` from `"react-native"`.$cq$, $cq$`<Image testID="avatar" source={{ uri: avatarUri }} style={styles.avatar} accessibilityLabel="Astronaut avatar" />`$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const avatarUri =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><circle cx='48' cy='48' r='46' fill='%236366f1'/><circle cx='48' cy='40' r='18' fill='%23e0e7ff'/></svg>";
+
+export default function App() {
+  return (
+    <View style={styles.profile}>
+      {/* Add the avatar Image here */}
+      <Text style={styles.name}>Commander Vega</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  profile: { alignItems: "center", padding: 24, gap: 12 },
+  avatar: { width: 96, height: 96, borderRadius: 48 },
+  name: { fontSize: 20, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses an Image component","value":"/<Image\\b/"},{"type":"expr","name":"The image shows the avatar picture","value":"decodeURIComponent($(tid(\"avatar\") + \" img\").getAttribute(\"src\")) === avatarUri"},{"type":"expr","name":"The image is labelled Astronaut avatar","value":"$(tid(\"avatar\") + \" img\").getAttribute(\"alt\") === \"Astronaut avatar\""},{"type":"expr","name":"The image is 96 × 96","value":"css(tid(\"avatar\")).width === \"96px\" && css(tid(\"avatar\")).height === \"96px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-images-scrolling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-scrollview$cq$, $cq$theory_practice$cq$, $cq$Scrolling with ScrollView$cq$, $cq$On the web, a long page scrolls by itself. In React Native it **doesn't**: a `View` that's taller than the screen just gets cut off. To let content scroll, put it inside a `ScrollView`:
+
+```jsx
+<ScrollView contentContainerStyle={styles.list}>
+  <Text>Mon: Leg day 🦵</Text>
+  <Text>Tue: Rest 😴</Text>
+  {/* ...many more rows */}
+</ScrollView>
+```
+
+- `style` styles the scrolling window itself (its size, background).
+- `contentContainerStyle` styles the **inner** content: padding and gap between items go here.
+
+Add `horizontal` and the content lines up in a row that scrolls sideways, which is perfect for photo strips or category chips:
+
+```jsx
+<ScrollView horizontal contentContainerStyle={styles.strip}>
+```
+
+Try scrolling both lists in the Preview once you're done.$cq$, $cq$This travel itinerary is too long for the screen. Make two changes:
+
+1. Replace the outer `View` (`testID="itinerary"`) with a `ScrollView`, keep `testID="itinerary"`, and give it `contentContainerStyle={styles.list}` instead of `style`.
+2. Replace the photo `View` (`testID="photos"`) with a `ScrollView` that has the `horizontal` prop. Keep its testID and use `contentContainerStyle={styles.strip}`.
+
+Import `ScrollView` from `"react-native"`.$cq$, $cq$`<ScrollView testID="photos" horizontal contentContainerStyle={styles.strip}>`. Don't forget the closing tags.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const days = [
+  "Day 1: Land in Lisbon ✈️",
+  "Day 2: Tram 28 and pastries 🥐",
+  "Day 3: Train to Porto 🚆",
+  "Day 4: River cruise ⛴️",
+  "Day 5: Hike in Gerês 🥾",
+  "Day 6: Beach day in Nazaré 🌊",
+  "Day 7: Sintra palaces 🏰",
+  "Day 8: Fly home 🏠",
+];
+
+export default function App() {
+  return (
+    <View testID="itinerary" style={styles.list}>
+      <Text style={styles.title}>Portugal Trip</Text>
+      <View testID="photos" style={styles.strip}>
+        <Text style={styles.photo}>🏖️</Text>
+        <Text style={styles.photo}>🌉</Text>
+        <Text style={styles.photo}>🍷</Text>
+        <Text style={styles.photo}>🌄</Text>
+        <Text style={styles.photo}>⛪</Text>
+      </View>
+      {days.map((day) => (
+        <Text key={day} testID="day" style={styles.day}>
+          {day}
+        </Text>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { padding: 16, gap: 12 },
+  title: { fontSize: 24, fontWeight: "700" },
+  strip: { gap: 8 },
+  photo: { fontSize: 48, padding: 12, borderRadius: 12, backgroundColor: "#e0f2fe" },
+  day: { fontSize: 16, padding: 16, borderRadius: 10, backgroundColor: "#f1f5f9" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ScrollView","value":"/<ScrollView\\b/"},{"type":"expr","name":"All 8 days are inside the itinerary","value":"$$(tid(\"itinerary\") + \" \" + tid(\"day\")).length === 8"},{"type":"code","name":"The itinerary uses contentContainerStyle={styles.list}","value":"/<ScrollView[^>]*testID=\"itinerary\"[^>]*contentContainerStyle=\\{styles\\.list\\}|<ScrollView[^>]*contentContainerStyle=\\{styles\\.list\\}[^>]*testID=\"itinerary\"/"},{"type":"expr","name":"The photo strip scrolls sideways","value":"css($(tid(\"photos\")).firstElementChild).flexDirection === \"row\""},{"type":"code","name":"The photo strip is a horizontal ScrollView","value":"/<ScrollView[^>]*\\bhorizontal\\b[^>]*>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-images-scrolling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-safe-area$cq$, $cq$theory_practice$cq$, $cq$Safe Areas and Screen Layout$cq$, $cq$Modern phones have notches, camera holes and rounded corners. Content placed at the very top can hide behind them. `SafeAreaView` adds just enough padding to keep its children in the **safe** part of the screen:
+
+```jsx
+<SafeAreaView style={{ flex: 1 }}>
+  <View style={styles.header}>...</View>
+  <View style={{ flex: 1 }}>...</View>
+  <View style={styles.footer}>...</View>
+</SafeAreaView>
+```
+
+This is the classic phone screen layout:
+
+- the root takes the **whole screen** with `flex: 1`
+- a header at the top and a footer at the bottom keep their natural height
+- the body in the middle gets `flex: 1`, so it stretches to fill everything left over
+
+On the web (our Preview) there's no notch, so `SafeAreaView` behaves like a plain `View`. On iPhones it makes the difference between a polished app and one with a clock covering the title. (Big real apps often use the `react-native-safe-area-context` library for more control.)$cq$, $cq$Build a weather screen:
+
+- Root: a `SafeAreaView` with `testID="screen"` and `style={styles.screen}`.
+- Inside it, in this order:
+  1. a `View` with `testID="header"` and `style={styles.header}` containing a `Text` that says `☀️ Sunny Side`
+  2. a `View` with `testID="body"` and `style={styles.body}` containing a `Text` that says `Today: 23°C, light breeze`
+  3. a `View` with `testID="footer"` and `style={styles.footer}` containing a `Text` that says `Updated 5 min ago`
+
+Then add `flex: 1` to both `styles.screen` and `styles.body`.$cq$, $cq$Import `SafeAreaView`. In the StyleSheet: `screen: { flex: 1, backgroundColor: "#e0f2fe" }` and `body: { flex: 1, ... }`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View>
+      {/* Build the screen: SafeAreaView with header, body and footer */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { backgroundColor: "#e0f2fe" },
+  header: { padding: 16, backgroundColor: "#0284c7" },
+  body: { padding: 16, justifyContent: "center", alignItems: "center" },
+  footer: { padding: 12, alignItems: "center", backgroundColor: "#bae6fd" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses SafeAreaView","value":"/<SafeAreaView\\b/"},{"type":"expr","name":"Header, body and footer are in order inside the screen","value":"$$(tid(\"screen\") + \" > *\").map(el => el.getAttribute(\"data-testid\")).join(\",\") === \"header,body,footer\""},{"type":"expr","name":"The texts are correct","value":"text(tid(\"header\")) === \"☀️ Sunny Side\" && text(tid(\"body\")) === \"Today: 23°C, light breeze\" && text(tid(\"footer\")) === \"Updated 5 min ago\""},{"type":"expr","name":"The screen and body both use flex: 1","value":"styles.screen.flex === 1 && styles.body.flex === 1 && css(tid(\"body\")).flexGrow === \"1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-images-scrolling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-rn-images-scrolling$cq$, $cq$mastery$cq$, $cq$Recap: Images and Scrolling$cq$, $cq$Quick recap:
+
+- `Image` takes `source={{ uri }}`, **needs a width and height**, and should have an `accessibilityLabel`.
+- Long content only scrolls inside a `ScrollView`; padding and gaps go in `contentContainerStyle`, and `horizontal` scrolls sideways.
+- `SafeAreaView` with `flex: 1` keeps the screen clear of notches and fills the phone.
+
+Now combine them into a little space photo gallery. 🔭$cq$, $cq$Finish the space gallery.
+
+**`Photo`** receives `uri` and `caption`. It returns a `View` with `style={styles.card}` containing:
+- an `Image` with `testID="photo"`, `source={{ uri }}`, `style={styles.image}` and `accessibilityLabel` set to the caption
+- a `Text` with `testID="caption"` showing the caption
+
+**`App`** returns a `SafeAreaView` with `style={styles.screen}` containing:
+1. a `Text` that says `Deep Space Gallery`
+2. a `ScrollView` with `testID="gallery"` and `contentContainerStyle={styles.list}` that renders one `Photo` for each item in the `photos` array (use `map`, with `key={photo.caption}`)$cq$, $cq$Inside the ScrollView: `{photos.map((photo) => <Photo key={photo.caption} uri={photo.uri} caption={photo.caption} />)}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const photos = [
+  { caption: "Ring Nebula", uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%230f172a'/><circle cx='100' cy='60' r='34' fill='none' stroke='%23f472b6' stroke-width='12'/></svg>" },
+  { caption: "Red Planet", uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%230f172a'/><circle cx='100' cy='60' r='40' fill='%23ef4444'/></svg>" },
+  { caption: "Blue Moon", uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%230f172a'/><circle cx='100' cy='60' r='30' fill='%2393c5fd'/></svg>" },
+];
+
+function Photo({ uri, caption }) {
+  // Show the image and its caption
+  return <View style={styles.card} />;
+}
+
+export default function App() {
+  return (
+    <View>
+      {/* SafeAreaView with a title and a ScrollView of photos */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: "#020617" },
+  title: { fontSize: 24, fontWeight: "700", color: "#f8fafc", padding: 16 },
+  list: { paddingHorizontal: 16, gap: 16 },
+  card: { borderRadius: 12, overflow: "hidden", backgroundColor: "#1e293b" },
+  image: { width: 200, height: 120 },
+  caption: { color: "#e2e8f0", padding: 10 },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses SafeAreaView","value":"/<SafeAreaView\\b/"},{"type":"expr","name":"The gallery has three photos with captions","value":"$$(tid(\"gallery\") + \" \" + tid(\"photo\")).length === 3 && $$(tid(\"caption\")).map(c => text(c)).join(\",\") === \"Ring Nebula,Red Planet,Blue Moon\""},{"type":"expr","name":"Each image is labelled with its caption","value":"$$(tid(\"photo\") + \" img\").map(i => i.getAttribute(\"alt\")).join(\",\") === \"Ring Nebula,Red Planet,Blue Moon\""},{"type":"expr","name":"Photo works with any caption and picture","value":"(await render(Photo, { uri: photos[1].uri, caption: \"Comet Tail\" }), text(tid(\"caption\")) === \"Comet Tail\" && decodeURIComponent($(tid(\"photo\") + \" img\").getAttribute(\"src\")) === photos[1].uri && css(tid(\"photo\")).width === \"200px\")"},{"type":"expr","name":"The title is shown","value":"text().startsWith(\"Deep Space Gallery\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-images-scrolling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$rn-project-profile$cq$, $cq$Project: Plant Profile$cq$, $cq$## Data in one object
+```jsx
+const plant = { name: "Monstera", emoji: "🪴", tips: ["Water weekly"] };
+
+<Text>{plant.emoji} {plant.name}</Text>
+```
+The screen reads from the data, so changing the data changes the screen.
+
+## A reusable card
+```jsx
+function InfoCard({ label, value }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardLabel}>{label}</Text>
+      <Text style={styles.cardValue}>{value}</Text>
+    </View>
+  );
+}
+```
+
+## Equal tiles in a row
+```jsx
+stats: { flexDirection: "row", gap: 8 },
+stat: { flex: 1, alignItems: "center" },
+```
+| Style | Effect |
+|---|---|
+| `flexDirection: "row"` | Children side by side |
+| `flex: 1` on each child | Equal share of the width |
+
+## List from an array
+```jsx
+{plant.tips.map((tip) => (
+  <Text key={tip}>• {tip}</Text>
+))}
+```
+
+## Scrolling the whole screen
+```jsx
+<ScrollView contentContainerStyle={styles.screen}>
+  {/* header, cards, stats, tips */}
+</ScrollView>
+```$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-profile-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: The Plant Header$cq$, $cq$Let's build a **Plant Profile** screen for a plant-care app, one piece at a time. 🪴
+
+All the information lives in one `plant` object at the top of the file. The screen reads from it, so if the data changes, the screen follows:
+
+```jsx
+<Text>{plant.emoji}</Text>
+```
+
+Real apps load this kind of data from a server; here it's written by hand. In this first step you'll build the header: a big emoji, the plant's name and its nickname. The styles are already in the StyleSheet for you.$cq$, $cq$Inside the `profile` View, add a `View` with `testID="header"` and `style={styles.header}` containing three `Text`s, in this order:
+
+1. `testID="emoji"`, `style={styles.emoji}`: shows `plant.emoji`
+2. `testID="name"`, `style={styles.name}`: shows `plant.name`
+3. `testID="nickname"`, `style={styles.nickname}`: shows `aka ` followed by `plant.nickname` (for example `aka Monty`)
+
+Read every value from the `plant` object; don't type `Monstera` or `Monty` in the JSX.$cq$, $cq$`<Text testID="nickname" style={styles.nickname}>aka {plant.nickname}</Text>`$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const plant = {
+  name: "Monstera",
+  nickname: "Monty",
+  emoji: "🪴",
+  species: "Monstera deliciosa",
+  room: "Living room",
+  water: "Weekly",
+  sun: "Bright, indirect",
+  height: "1.2 m",
+  tips: [
+    "Water when the top 5 cm of soil is dry",
+    "Wipe the big leaves with a damp cloth",
+    "Turn the pot a little every week",
+    "Keep it away from cold drafts",
+  ],
+};
+
+export default function App() {
+  return (
+    <View testID="profile" style={styles.screen}>
+      {/* Step 1: add the header here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 20, gap: 16, backgroundColor: "#f0fdf4" },
+  header: { alignItems: "center", gap: 4 },
+  emoji: { fontSize: 64 },
+  name: { fontSize: 28, fontWeight: "700", color: "#14532d" },
+  nickname: { fontSize: 16, color: "#4d7c0f" },
+  card: { padding: 14, borderRadius: 12, backgroundColor: "#ffffff", borderWidth: 1, borderColor: "#bbf7d0" },
+  cardLabel: { fontSize: 12, color: "#6b7280" },
+  cardValue: { fontSize: 16, fontWeight: "600", color: "#14532d" },
+  statIcon: { fontSize: 24 },
+  statValue: { fontSize: 13, color: "#166534", textAlign: "center" },
+  tipsTitle: { fontSize: 20, fontWeight: "700", color: "#14532d" },
+  tip: { fontSize: 15, padding: 12, borderRadius: 10, backgroundColor: "#ffffff" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header shows the emoji, name and nickname","value":"$$(tid(\"header\") + \" > *\").length === 3 && text(tid(\"emoji\")) === \"🪴\" && text(tid(\"name\")) === \"Monstera\" && text(tid(\"nickname\")) === \"aka Monty\""},{"type":"expr","name":"The name is styled at 28px","value":"css(tid(\"name\")).fontSize === \"28px\""},{"type":"expr","name":"The values come from the plant object","value":"await (async () => { const old = { ...plant }; try { plant.name = \"Fiddle Fig\"; plant.nickname = \"Figgy\"; await render(App); return text(tid(\"name\")) === \"Fiddle Fig\" && text(tid(\"nickname\")) === \"aka Figgy\"; } finally { Object.assign(plant, old); } })()"},{"type":"nocode","name":"Doesn't type the name in the JSX","value":"/>\\s*(Monstera|aka Monty)\\s*</"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-profile$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-profile-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Info Cards$cq$, $cq$Under the header we want small cards that each show a **label** and a **value**, like "Species: Monstera deliciosa". Instead of writing the same `View` + two `Text`s again and again, make one `InfoCard` component and feed it props:
+
+```jsx
+<InfoCard label="Species" value={plant.species} />
+```
+
+Every card now looks identical, and if you later restyle `styles.card`, all of them change at once. That's the payoff of components.$cq$, $cq$Create an `InfoCard` component (above `App`) that receives `label` and `value`. It returns a `View` with `testID="infoCard"` and `style={styles.card}` containing:
+
+1. a `Text` with `testID="infoLabel"` and `style={styles.cardLabel}` showing the label
+2. a `Text` with `testID="infoValue"` and `style={styles.cardValue}` showing the value
+
+Below the header, render two cards:
+- label `Species`, value `plant.species`
+- label `Lives in`, value `plant.room`$cq$, $cq$`function InfoCard({ label, value }) { ... }`, then `<InfoCard label="Lives in" value={plant.room} />` in `App`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const plant = {
+  name: "Monstera",
+  nickname: "Monty",
+  emoji: "🪴",
+  species: "Monstera deliciosa",
+  room: "Living room",
+  water: "Weekly",
+  sun: "Bright, indirect",
+  height: "1.2 m",
+  tips: [
+    "Water when the top 5 cm of soil is dry",
+    "Wipe the big leaves with a damp cloth",
+    "Turn the pot a little every week",
+    "Keep it away from cold drafts",
+  ],
+};
+
+// Step 2: create the InfoCard component here
+
+export default function App() {
+  return (
+    <View testID="profile" style={styles.screen}>
+      <View testID="header" style={styles.header}>
+        <Text testID="emoji" style={styles.emoji}>
+          {plant.emoji}
+        </Text>
+        <Text testID="name" style={styles.name}>
+          {plant.name}
+        </Text>
+        <Text testID="nickname" style={styles.nickname}>
+          aka {plant.nickname}
+        </Text>
+      </View>
+      {/* Step 2: add two InfoCards here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 20, gap: 16, backgroundColor: "#f0fdf4" },
+  header: { alignItems: "center", gap: 4 },
+  emoji: { fontSize: 64 },
+  name: { fontSize: 28, fontWeight: "700", color: "#14532d" },
+  nickname: { fontSize: 16, color: "#4d7c0f" },
+  card: { padding: 14, borderRadius: 12, backgroundColor: "#ffffff", borderWidth: 1, borderColor: "#bbf7d0" },
+  cardLabel: { fontSize: 12, color: "#6b7280" },
+  cardValue: { fontSize: 16, fontWeight: "600", color: "#14532d" },
+  statIcon: { fontSize: 24 },
+  statValue: { fontSize: 13, color: "#166534", textAlign: "center" },
+  tipsTitle: { fontSize: 20, fontWeight: "700", color: "#14532d" },
+  tip: { fontSize: 15, padding: 12, borderRadius: 10, backgroundColor: "#ffffff" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"InfoCard shows any label and value","value":"(await render(InfoCard, { label: \"Pot\", value: \"Terracotta\" }), text(tid(\"infoLabel\")) === \"Pot\" && text(tid(\"infoValue\")) === \"Terracotta\" && css(tid(\"infoCard\")).backgroundColor === \"rgb(255, 255, 255)\")"},{"type":"expr","name":"App shows the Species and Lives in cards","value":"$$(tid(\"infoCard\")).length === 2 && text($$(tid(\"infoCard\"))[0]) === \"SpeciesMonstera deliciosa\" && text($$(tid(\"infoCard\"))[1]) === \"Lives inLiving room\""},{"type":"expr","name":"The header is still there","value":"text(tid(\"name\")) === \"Monstera\" && text(tid(\"nickname\")) === \"aka Monty\""},{"type":"code","name":"Reads the values from plant","value":"/value=\\{\\s*plant\\.species\\s*\\}/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-profile$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-profile-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: The Stats Row$cq$, $cq$Now a row of three quick stats: water 💧, sun ☀️ and height 📏. This is a job for flexbox:
+
+```jsx
+stats: { flexDirection: "row", gap: 8 },
+stat: { flex: 1, alignItems: "center" },
+```
+
+Remember that React Native stacks children in a **column** by default, so the row needs `flexDirection: "row"`. Giving every stat `flex: 1` splits the width into three equal boxes, however long their text is. Check the Preview: the three tiles should sit side by side, all the same width.$cq$, $cq$1. Create a `Stat` component that receives `icon` and `value`. It returns a `View` with `testID="stat"` and `style={styles.stat}` containing a `Text` with `style={styles.statIcon}` showing the icon, then a `Text` with `testID="statValue"` and `style={styles.statValue}` showing the value.
+2. Below the info cards, add a `View` with `testID="stats"` and `style={styles.stats}` holding three `Stat`s, in order: icon `💧` with `plant.water`, icon `☀️` with `plant.sun`, icon `📏` with `plant.height`.
+3. Add two styles to the StyleSheet: `stats` with `flexDirection: "row"` and `gap: 8`, and `stat` with `flex: 1`, `alignItems: "center"`, `padding: 12`, `borderRadius: 12` and `backgroundColor: "#dcfce7"`.$cq$, $cq$`<Stat icon="💧" value={plant.water} />`. The styles go inside `StyleSheet.create({ ... })` next to the others.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const plant = {
+  name: "Monstera",
+  nickname: "Monty",
+  emoji: "🪴",
+  species: "Monstera deliciosa",
+  room: "Living room",
+  water: "Weekly",
+  sun: "Bright, indirect",
+  height: "1.2 m",
+  tips: [
+    "Water when the top 5 cm of soil is dry",
+    "Wipe the big leaves with a damp cloth",
+    "Turn the pot a little every week",
+    "Keep it away from cold drafts",
+  ],
+};
+
+function InfoCard({ label, value }) {
+  return (
+    <View testID="infoCard" style={styles.card}>
+      <Text testID="infoLabel" style={styles.cardLabel}>
+        {label}
+      </Text>
+      <Text testID="infoValue" style={styles.cardValue}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
+// Step 3: create the Stat component here
+
+export default function App() {
+  return (
+    <View testID="profile" style={styles.screen}>
+      <View testID="header" style={styles.header}>
+        <Text testID="emoji" style={styles.emoji}>
+          {plant.emoji}
+        </Text>
+        <Text testID="name" style={styles.name}>
+          {plant.name}
+        </Text>
+        <Text testID="nickname" style={styles.nickname}>
+          aka {plant.nickname}
+        </Text>
+      </View>
+      <InfoCard label="Species" value={plant.species} />
+      <InfoCard label="Lives in" value={plant.room} />
+      {/* Step 3: add the stats row here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 20, gap: 16, backgroundColor: "#f0fdf4" },
+  header: { alignItems: "center", gap: 4 },
+  emoji: { fontSize: 64 },
+  name: { fontSize: 28, fontWeight: "700", color: "#14532d" },
+  nickname: { fontSize: 16, color: "#4d7c0f" },
+  card: { padding: 14, borderRadius: 12, backgroundColor: "#ffffff", borderWidth: 1, borderColor: "#bbf7d0" },
+  cardLabel: { fontSize: 12, color: "#6b7280" },
+  cardValue: { fontSize: 16, fontWeight: "600", color: "#14532d" },
+  // Step 3: add the stats and stat styles here
+  statIcon: { fontSize: 24 },
+  statValue: { fontSize: 13, color: "#166534", textAlign: "center" },
+  tipsTitle: { fontSize: 20, fontWeight: "700", color: "#14532d" },
+  tip: { fontSize: 15, padding: 12, borderRadius: 10, backgroundColor: "#ffffff" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The stats row holds three stats in order","value":"$$(tid(\"stats\") + \" \" + tid(\"stat\")).length === 3 && $$(tid(\"statValue\")).map(s => text(s)).join(\"|\") === \"Weekly|Bright, indirect|1.2 m\""},{"type":"expr","name":"The stats sit side by side","value":"css(tid(\"stats\")).flexDirection === \"row\""},{"type":"expr","name":"Each stat takes an equal share with flex: 1","value":"styles.stat.flex === 1 && css($$(tid(\"stat\"))[2]).flexGrow === \"1\" && css(tid(\"stat\")).backgroundColor === \"rgb(220, 252, 231)\""},{"type":"expr","name":"Stat shows any icon and value","value":"(await render(Stat, { icon: \"🌡️\", value: \"18–27°C\" }), text(tid(\"stat\")) === \"🌡️18–27°C\" && text(tid(\"statValue\")) === \"18–27°C\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-profile$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-profile-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Care Tips List$cq$, $cq$Last piece: the care tips. They're an array in `plant.tips`, so render them with `map`, giving each one a `key`:
+
+```jsx
+{plant.tips.map((tip) => (
+  <Text key={tip}>• {tip}</Text>
+))}
+```
+
+With the header, cards, stats and tips, the screen is getting taller than a phone. Turn the root `View` into a `ScrollView` so the whole profile can scroll. Move its style to `contentContainerStyle`, because padding and gap belong to the inner content. Then scroll the Preview to admire your finished plant profile! 🌿$cq$, $cq$1. Change the root `View` (`testID="profile"`) into a `ScrollView` with the same testID and `contentContainerStyle={styles.screen}` (instead of `style`). Import `ScrollView`.
+2. Below the stats row, add a `Text` with `testID="tipsTitle"` and `style={styles.tipsTitle}` that says `Care tips`.
+3. Below that, render every item of `plant.tips` with `map` as a `Text` with `testID="tip"`, `style={styles.tip}` and `key={tip}`, showing `• ` followed by the tip (for example `• Turn the pot a little every week`).$cq$, $cq$Replace both `<View testID="profile" ...>` and its closing `</View>` with `ScrollView`. The tip text is `• {tip}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const plant = {
+  name: "Monstera",
+  nickname: "Monty",
+  emoji: "🪴",
+  species: "Monstera deliciosa",
+  room: "Living room",
+  water: "Weekly",
+  sun: "Bright, indirect",
+  height: "1.2 m",
+  tips: [
+    "Water when the top 5 cm of soil is dry",
+    "Wipe the big leaves with a damp cloth",
+    "Turn the pot a little every week",
+    "Keep it away from cold drafts",
+  ],
+};
+
+function InfoCard({ label, value }) {
+  return (
+    <View testID="infoCard" style={styles.card}>
+      <Text testID="infoLabel" style={styles.cardLabel}>
+        {label}
+      </Text>
+      <Text testID="infoValue" style={styles.cardValue}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
+function Stat({ icon, value }) {
+  return (
+    <View testID="stat" style={styles.stat}>
+      <Text style={styles.statIcon}>{icon}</Text>
+      <Text testID="statValue" style={styles.statValue}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
+export default function App() {
+  // Step 4: make the root a ScrollView
+  return (
+    <View testID="profile" style={styles.screen}>
+      <View testID="header" style={styles.header}>
+        <Text testID="emoji" style={styles.emoji}>
+          {plant.emoji}
+        </Text>
+        <Text testID="name" style={styles.name}>
+          {plant.name}
+        </Text>
+        <Text testID="nickname" style={styles.nickname}>
+          aka {plant.nickname}
+        </Text>
+      </View>
+      <InfoCard label="Species" value={plant.species} />
+      <InfoCard label="Lives in" value={plant.room} />
+      <View testID="stats" style={styles.stats}>
+        <Stat icon="💧" value={plant.water} />
+        <Stat icon="☀️" value={plant.sun} />
+        <Stat icon="📏" value={plant.height} />
+      </View>
+      {/* Step 4: add the Care tips title and the list of tips here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 20, gap: 16, backgroundColor: "#f0fdf4" },
+  header: { alignItems: "center", gap: 4 },
+  emoji: { fontSize: 64 },
+  name: { fontSize: 28, fontWeight: "700", color: "#14532d" },
+  nickname: { fontSize: 16, color: "#4d7c0f" },
+  card: { padding: 14, borderRadius: 12, backgroundColor: "#ffffff", borderWidth: 1, borderColor: "#bbf7d0" },
+  cardLabel: { fontSize: 12, color: "#6b7280" },
+  cardValue: { fontSize: 16, fontWeight: "600", color: "#14532d" },
+  stats: { flexDirection: "row", gap: 8 },
+  stat: { flex: 1, alignItems: "center", padding: 12, borderRadius: 12, backgroundColor: "#dcfce7" },
+  statIcon: { fontSize: 24 },
+  statValue: { fontSize: 13, color: "#166534", textAlign: "center" },
+  tipsTitle: { fontSize: 20, fontWeight: "700", color: "#14532d" },
+  tip: { fontSize: 15, padding: 12, borderRadius: 10, backgroundColor: "#ffffff" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"The profile is a ScrollView with contentContainerStyle","value":"/<ScrollView[^>]*contentContainerStyle=\\{styles\\.screen\\}/"},{"type":"expr","name":"Shows the Care tips title and four tips inside the profile","value":"text(tid(\"tipsTitle\")) === \"Care tips\" && $$(tid(\"profile\") + \" \" + tid(\"tip\")).length === 4"},{"type":"expr","name":"Each tip starts with a bullet","value":"text($$(tid(\"tip\"))[2]) === \"• Turn the pot a little every week\""},{"type":"expr","name":"The tips come from plant.tips with map","value":"await (async () => { const old = plant.tips; try { plant.tips = [\"Mist the leaves\", \"Repot in spring\"]; await render(App); return $$(tid(\"tip\")).map(t => text(t)).join(\"|\") === \"• Mist the leaves|• Repot in spring\"; } finally { plant.tips = old; } })()"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-profile$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$rn-touch$cq$, $cq$Touch and Buttons$cq$, $cq$## Pressable
+```jsx
+<Pressable onPress={() => console.log("Tapped!")} style={styles.button}>
+  <Text>Tap me</Text>
+</Pressable>
+```
+Use `onPress`, not `onClick`. Style it like a `View`, label it with a `Text`.
+
+## Button
+```jsx
+<Button title="Save" color="#16a34a" onPress={save} />
+<Button title="Delete" disabled onPress={remove} />
+```
+| Prop | What it does |
+|---|---|
+| `title` | The label (no children) |
+| `onPress` | Runs on press |
+| `color` | Main color |
+| `disabled` | Greys out, ignores presses |
+
+## TouchableOpacity
+```jsx
+<TouchableOpacity activeOpacity={0.6} onPress={play} style={styles.play}>
+  <Text>▶ Play</Text>
+</TouchableOpacity>
+```
+Fades while pressed. `activeOpacity` is how faint it gets (default `0.2`).
+
+## Which one?
+| Component | Best for |
+|---|---|
+| `Button` | Quick standard buttons |
+| `TouchableOpacity` | Custom buttons with a fade |
+| `Pressable` | Full control over touch and style |
+
+## Passing arguments
+```jsx
+<Pressable onPress={() => pick("blue")}>...</Pressable>
+<Pressable onPress={refresh}>...</Pressable>
+```
+| Code | When it runs |
+|---|---|
+| `onPress={() => pick("blue")}` | On press |
+| `onPress={pick("blue")}` | Right away, during render (bug!) |
+
+## Function props
+```jsx
+function PadButton({ label, onPress }) {
+  return (
+    <Pressable onPress={onPress}>
+      <Text>{label}</Text>
+    </Pressable>
+  );
+}
+```$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-pressable$cq$, $cq$theory_practice$cq$, $cq$Pressable and onPress$cq$, $cq$Phones don't have mouse clicks, they have **presses**. In React Native you make something tappable by wrapping it in `Pressable` and giving it an `onPress` function (not `onClick`!):
+
+```jsx
+<Pressable onPress={() => console.log("Snack time! 🥕")} style={styles.button}>
+  <Text>Feed the bunny</Text>
+</Pressable>
+```
+
+`Pressable` is just a box that reacts to touch. It has no look of its own, so you style it like a `View` and put a `Text` inside for the label.
+
+You haven't learned state yet, so for now handlers will **log** a message. Press the button in the Preview, then open the **Console** tab to see your message appear. (Pressable can also change style while held down with `style={({ pressed }) => ...}`, a trick for later.)$cq$, $cq$The photo app has a `❤️ Like` button that does nothing yet. Give the `Pressable` (`testID="likeButton"`) an `onPress` that logs exactly `Liked the photo!` with `console.log`.$cq$, $cq$`onPress={() => console.log("Liked the photo!")}`$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.photo}>🌅</Text>
+      {/* Add onPress to the Pressable */}
+      <Pressable testID="likeButton" style={styles.button}>
+        <Text style={styles.label}>❤️ Like</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 24, alignItems: "center", gap: 16 },
+  photo: { fontSize: 96 },
+  button: { paddingVertical: 12, paddingHorizontal: 24, borderRadius: 24, backgroundColor: "#ffe4e6" },
+  label: { fontSize: 16, fontWeight: "600", color: "#be123c" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Nothing is logged before pressing","value":"logs().length === 0"},{"type":"expr","name":"Pressing logs Liked the photo!","value":"(await press(tid(\"likeButton\")), logs().includes(\"Liked the photo!\"))"},{"type":"expr","name":"Each press logs once","value":"(await press(tid(\"likeButton\")), await press(tid(\"likeButton\")), logs().filter(l => l === \"Liked the photo!\").length === 2)"},{"type":"code","name":"Uses onPress","value":"/onPress=\\{/"},{"type":"nocode","name":"Doesn't use onClick","value":"/onClick/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-touch$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-button$cq$, $cq$theory_practice$cq$, $cq$The Button Component$cq$, $cq$When you just need a standard button quickly, React Native has a ready-made `Button`. It doesn't take children; the label goes in the `title` prop:
+
+```jsx
+<Button title="Water plants 💧" onPress={() => console.log("Watered!")} />
+<Button title="Order more soil" color="#a16207" onPress={order} />
+<Button title="Harvest" disabled onPress={harvest} />
+```
+
+- `title` is the text on the button (required).
+- `onPress` runs when it's pressed.
+- `color` changes the button's main color.
+- `disabled` greys it out and ignores presses.
+
+`Button` looks like the platform's own button and can't be styled much (no `style` prop!). That's why many apps use `Pressable` for custom-designed buttons and keep `Button` for simple screens and prototypes.$cq$, $cq$Add two `Button`s below the workout text:
+
+1. `testID="start"`, `title="Start workout"`, `color="#16a34a"`, and an `onPress` that logs `Workout started`.
+2. `testID="skip"`, `title="Skip rest"`, `disabled`, and an `onPress` that logs `Rest skipped` (it won't run while disabled).
+
+Import `Button` from `"react-native"`.$cq$, $cq$`<Button testID="start" title="Start workout" color="#16a34a" onPress={() => console.log("Workout started")} />`$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🏋️ Upper Body, 30 min</Text>
+      {/* Add the two Buttons here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 24, gap: 12 },
+  title: { fontSize: 20, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses the Button component","value":"/<Button\\b/"},{"type":"expr","name":"The buttons say Start workout and Skip rest","value":"text(tid(\"start\")) === \"Start workout\" && text(tid(\"skip\")) === \"Skip rest\""},{"type":"expr","name":"Start workout logs Workout started","value":"(await press(tid(\"start\")), logs().includes(\"Workout started\"))"},{"type":"expr","name":"Start workout is green","value":"css(tid(\"start\")).backgroundColor === \"rgb(22, 163, 74)\""},{"type":"expr","name":"Skip rest is disabled and logs nothing","value":"(await press(tid(\"skip\")), $(tid(\"skip\")).getAttribute(\"aria-disabled\") === \"true\" && logs().length === 0)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-touch$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-touchable-opacity$cq$, $cq$theory_practice$cq$, $cq$TouchableOpacity$cq$, $cq$`TouchableOpacity` is another way to make something tappable. When you press it, it **fades** a little, giving instant feedback without any extra code:
+
+```jsx
+<TouchableOpacity activeOpacity={0.5} onPress={() => console.log("Next track ⏭")} style={styles.round}>
+  <Text>⏭</Text>
+</TouchableOpacity>
+```
+
+`activeOpacity` sets how see-through it gets while held: `1` means no fade, `0.2` is very faint (the default is `0.2`).
+
+So which should you pick?
+
+| Component | Best for |
+|---|---|
+| `Button` | Quick, standard buttons with little styling |
+| `TouchableOpacity` | Custom buttons that should simply fade on press |
+| `Pressable` | Full control (different styles while pressed, long presses) |
+
+All three use `onPress`. Newer code tends to prefer `Pressable`, but you'll see `TouchableOpacity` in lots of real apps.$cq$, $cq$Turn the play button of this music player into a `TouchableOpacity`:
+
+- `testID="playButton"`
+- `style={styles.play}`
+- `activeOpacity={0.6}`
+- an `onPress` that logs `Playing: Midnight Drive`
+
+Keep the `Text` with `▶ Play` inside it. Import `TouchableOpacity` from `"react-native"`.$cq$, $cq$Replace the `View` with `<TouchableOpacity testID="playButton" style={styles.play} activeOpacity={0.6} onPress={...}>`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.cover}>🎵</Text>
+      <Text style={styles.song}>Midnight Drive</Text>
+      {/* Make this a TouchableOpacity that logs when pressed */}
+      <View testID="playButton" style={styles.play}>
+        <Text style={styles.playText}>▶ Play</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 24, alignItems: "center", gap: 12 },
+  cover: { fontSize: 80 },
+  song: { fontSize: 20, fontWeight: "700" },
+  play: { paddingVertical: 12, paddingHorizontal: 32, borderRadius: 999, backgroundColor: "#7c3aed" },
+  playText: { color: "#ffffff", fontSize: 16, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses TouchableOpacity","value":"/<TouchableOpacity\\b/"},{"type":"code","name":"Sets activeOpacity to 0.6","value":"/activeOpacity=\\{\\s*0?\\.6\\s*\\}/"},{"type":"expr","name":"Pressing play logs Playing: Midnight Drive","value":"(await press(tid(\"playButton\")), logs().includes(\"Playing: Midnight Drive\"))"},{"type":"expr","name":"The button keeps its label and purple style","value":"text(tid(\"playButton\")) === \"▶ Play\" && css(tid(\"playButton\")).backgroundColor === \"rgb(124, 58, 237)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-touch$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-press-arguments$cq$, $cq$theory_practice$cq$, $cq$Passing Arguments on Press$cq$, $cq$Often several buttons share one function and only differ by a value: which size, which color, which answer. Wrap the call in an arrow function so you can pass that value:
+
+```jsx
+function pickSize(size) {
+  console.log("Coffee size: " + size);
+}
+
+<Pressable onPress={() => pickSize("small")}>...</Pressable>
+<Pressable onPress={() => pickSize("large")}>...</Pressable>
+```
+
+⚠️ A classic mistake is writing `onPress={pickSize("small")}`. Without the arrow, `pickSize` runs **immediately while the screen renders**, not when the button is pressed, and `onPress` receives its return value (`undefined`).
+
+If a function needs no arguments you can pass it directly: `onPress={refresh}`, with no `()`.$cq$, $cq$The theme picker has a `choose(color)` function that logs `Theme: ` plus the color. Give each of the three `Pressable`s an `onPress` that calls `choose` with its color:
+
+- `testID="pick-green"` calls `choose("green")`
+- `testID="pick-blue"` calls `choose("blue")`
+- `testID="pick-orange"` calls `choose("orange")`
+
+Nothing should be logged until a button is pressed.$cq$, $cq$`onPress={() => choose("green")}`. Don't forget the `() =>`.$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+function choose(color) {
+  console.log("Theme: " + color);
+}
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>Pick a theme</Text>
+      <View style={styles.row}>
+        {/* Add an onPress to each Pressable */}
+        <Pressable testID="pick-green" style={[styles.swatch, styles.green]}>
+          <Text style={styles.label}>Green</Text>
+        </Pressable>
+        <Pressable testID="pick-blue" style={[styles.swatch, styles.blue]}>
+          <Text style={styles.label}>Blue</Text>
+        </Pressable>
+        <Pressable testID="pick-orange" style={[styles.swatch, styles.orange]}>
+          <Text style={styles.label}>Orange</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 24, gap: 16 },
+  title: { fontSize: 20, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 12 },
+  swatch: { flex: 1, paddingVertical: 20, borderRadius: 12, alignItems: "center" },
+  green: { backgroundColor: "#22c55e" },
+  blue: { backgroundColor: "#3b82f6" },
+  orange: { backgroundColor: "#f97316" },
+  label: { color: "#ffffff", fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Nothing is logged while rendering","value":"logs().length === 0"},{"type":"expr","name":"Blue logs Theme: blue","value":"(await press(tid(\"pick-blue\")), logs().join(\",\") === \"Theme: blue\")"},{"type":"expr","name":"Green then orange log in order","value":"(await press(tid(\"pick-green\")), await press(tid(\"pick-orange\")), logs().join(\",\") === \"Theme: green,Theme: orange\")"},{"type":"code","name":"Uses an arrow function to pass the color","value":"/onPress=\\{\\s*\\(\\)\\s*=>\\s*choose\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-touch$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-rn-touch$cq$, $cq$mastery$cq$, $cq$Recap: Touch and Buttons$cq$, $cq$Quick recap:
+
+- Tappable things use `onPress`, never `onClick`.
+- `Pressable` is a fully stylable touch box; `TouchableOpacity` fades when pressed; `Button` is a ready-made button with `title`, `color` and `disabled`.
+- To pass a value, wrap the call: `onPress={() => move("up")}`.
+- A component can receive a function as a prop and hand it to `onPress`.
+
+Let's build a tiny game controller! 🎮$cq$, $cq$Build the controller.
+
+**`PadButton`** receives `id`, `label` and `onPress`. It returns a `TouchableOpacity` with `testID={id}`, `style={styles.pad}`, `activeOpacity={0.7}` and `onPress={onPress}`, containing a `Text` with `style={styles.padText}` showing the label.
+
+**`App`** uses the `move(direction)` function that's already written:
+- Inside the `View` with `style={styles.padRow}`, render four `PadButton`s, in order: id `left` label `⬅️`, id `up` label `⬆️`, id `down` label `⬇️`, id `right` label `➡️`. Each one calls `move` with its id (for example `move("left")`).
+- Below the row, add a `Button` with `testID="jump"`, `title="Jump"` and `color="#e11d48"` whose `onPress` logs `Jump!`.$cq$, $cq$`<PadButton id="up" label="⬆️" onPress={() => move("up")} />`. Inside `PadButton`, pass the prop straight through: `onPress={onPress}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+function move(direction) {
+  console.log("Moved " + direction);
+}
+
+// Create the PadButton component here
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🕹️ Pixel Quest</Text>
+      <View style={styles.padRow}>
+        {/* Four PadButtons: left, up, down, right */}
+      </View>
+      {/* Jump Button */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 24, gap: 16, alignItems: "center" },
+  title: { fontSize: 22, fontWeight: "700" },
+  padRow: { flexDirection: "row", gap: 8 },
+  pad: { width: 56, height: 56, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "#1f2937" },
+  padText: { fontSize: 24 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The pad shows four arrows in order","value":"[\"left\", \"up\", \"down\", \"right\"].map(id => text(tid(id))).join(\"\") === \"⬅️⬆️⬇️➡️\" && logs().length === 0"},{"type":"expr","name":"Arrows call move with their direction","value":"(await press(tid(\"up\")), await press(tid(\"left\")), await press(tid(\"right\")), logs().join(\",\") === \"Moved up,Moved left,Moved right\")"},{"type":"expr","name":"Jump logs Jump!","value":"(await press(tid(\"jump\")), text(tid(\"jump\")) === \"Jump\" && logs().join(\",\") === \"Jump!\")"},{"type":"expr","name":"PadButton passes onPress through","value":"(await render(PadButton, { id: \"star\", label: \"⭐\", onPress: () => console.log(\"Star power\") }), await press(tid(\"star\")), text(tid(\"star\")) === \"⭐\" && logs().includes(\"Star power\"))"},{"type":"code","name":"PadButton uses TouchableOpacity","value":"/<TouchableOpacity\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-touch$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$rn-state$cq$, $cq$State$cq$, $cq$## useState
+```jsx
+import { useState } from "react";
+import { View, Text, Pressable } from "react-native";
+
+export default function App() {
+  const [steps, setSteps] = useState(0);
+  return (
+    <Pressable onPress={() => setSteps(steps + 1)}>
+      <Text>Steps: {steps}</Text>
+    </Pressable>
+  );
+}
+```
+`useState` comes from `"react"`. Calling the setter re-renders the screen.
+
+## Boolean show / hide
+```jsx
+const [open, setOpen] = useState(false);
+
+<Pressable onPress={() => setOpen(!open)}>
+  <Text>{open ? "Hide" : "Show"}</Text>
+</Pressable>
+{open && <Text>Secret level unlocked 🔓</Text>}
+```
+Keep the left side of `&&` a real boolean: a bare `0` outside `Text` crashes on a phone.
+
+## Switch
+```jsx
+const [alerts, setAlerts] = useState(true);
+
+<Switch value={alerts} onValueChange={setAlerts} />
+```
+| Prop | Meaning |
+|---|---|
+| `value` | current boolean from state |
+| `onValueChange` | called with the new boolean |
+| `trackColor` | `{ false: "#ccc", true: "#22c55e" }` |
+| `thumbColor` | color of the round knob |
+
+## Several values and updater functions
+```jsx
+const [score, setScore] = useState(0);
+const [lives, setLives] = useState(3);
+
+setScore((s) => s + 10);
+setLives((l) => l - 1);
+```
+| Write | When |
+|---|---|
+| `setX(5)` | the new value doesn't depend on the old one |
+| `setX((x) => x + 1)` | based on the previous value, safe to repeat |
+
+## Keep a number in range
+```jsx
+setVolume((v) => Math.min(10, v + 1));
+setVolume((v) => Math.max(0, v - 1));
+```$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-usestate$cq$, $cq$theory_practice$cq$, $cq$State with useState$cq$, $cq$So far your buttons could only log to the console. To make the **screen** change, you need **state**, and it works exactly like in web React: `useState` comes from `"react"`, not from `"react-native"`.
+
+```jsx
+import { useState } from "react";
+import { View, Text, Pressable } from "react-native";
+
+export default function App() {
+  const [laps, setLaps] = useState(0);
+
+  return (
+    <View>
+      <Text>Laps swum: {laps}</Text>
+      <Pressable onPress={() => setLaps(laps + 1)}>
+        <Text>Finish a lap</Text>
+      </Pressable>
+    </View>
+  );
+}
+```
+
+Every time you call `setLaps`, React re-renders `App` and the new number appears. The only RN twist: the number is inside a `Text`, and the press handler is `onPress`, never `onClick`. Tap the button in the **Preview** and watch the count climb.$cq$, $cq$Build a water tracker:
+
+1. Import `useState` from `"react"` and add a state variable `glasses` that starts at `0`.
+2. The `Text` with `testID="glasses"` shows `Glasses today: ` followed by the number, e.g. `Glasses today: 0`.
+3. Pressing the `Pressable` with `testID="drink"` adds 1 to `glasses`.$cq$, $cq$`const [glasses, setGlasses] = useState(0);` then `onPress={() => setGlasses(glasses + 1)}`.$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the glasses state here
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="glasses" style={styles.count}>Glasses today: 0</Text>
+      <Pressable testID="drink" style={styles.button}>
+        <Text style={styles.buttonText}>💧 Drink a glass</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, justifyContent: "center", alignItems: "center", gap: 16 },
+  count: { fontSize: 22, fontWeight: "600" },
+  button: { backgroundColor: "#0ea5e9", paddingVertical: 12, paddingHorizontal: 20, borderRadius: 10 },
+  buttonText: { color: "white", fontSize: 16 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 0 glasses","value":"text(tid(\"glasses\")) === \"Glasses today: 0\""},{"type":"expr","name":"One press shows 1","value":"(await press(tid(\"drink\")), text(tid(\"glasses\")) === \"Glasses today: 1\")"},{"type":"expr","name":"Three presses show 3","value":"(await press(tid(\"drink\")), await press(tid(\"drink\")), await press(tid(\"drink\")), text(tid(\"glasses\")) === \"Glasses today: 3\")"},{"type":"code","name":"Uses useState","value":"/useState\\(\\s*0\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-toggle$cq$, $cq$theory_practice$cq$, $cq$Show and Hide with a Boolean$cq$, $cq$A boolean state is perfect for anything that is either on or off: a hidden hint, an expanded card, a spoiler.
+
+```jsx
+const [open, setOpen] = useState(false);
+
+<Pressable onPress={() => setOpen(!open)}>
+  <Text>{open ? "Hide forecast" : "Show forecast"}</Text>
+</Pressable>
+{open && <Text>Sunny, 24°C all week ☀️</Text>}
+```
+
+- `setOpen(!open)` flips the value: `false` becomes `true` and back again.
+- `{open && <Text>...</Text>}` draws the `Text` only while `open` is `true`. When it's `false`, nothing is rendered at all.
+- A ternary `open ? "A" : "B"` picks between two labels.
+
+One React Native gotcha: with `&&`, make sure the left side is a real boolean. `{count && <Text/>}` with `count` equal to `0` would try to draw a bare `0` outside a `Text`, which crashes on a phone.$cq$, $cq$Make a recipe card whose ingredients can be shown and hidden:
+
+1. Add a boolean state `showIngredients` that starts as `false`.
+2. The `Pressable` with `testID="toggle"` flips it on every press.
+3. Its inner `Text` with `testID="toggleLabel"` reads `Show ingredients` while hidden and `Hide ingredients` while shown.
+4. Only while shown, render a `Text` with `testID="ingredients"` reading `Oats, banana, honey`.$cq$, $cq$`{showIngredients && <Text testID="ingredients">...</Text>}` and `{showIngredients ? "Hide ingredients" : "Show ingredients"}`.$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the showIngredients state here
+
+  return (
+    <View style={styles.card}>
+      <Text style={styles.title}>🥣 Banana Overnight Oats</Text>
+      <Pressable testID="toggle" style={styles.button}>
+        <Text testID="toggleLabel" style={styles.buttonText}>Show ingredients</Text>
+      </Pressable>
+      {/* Show the ingredients Text only when showIngredients is true */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { margin: 20, padding: 16, borderRadius: 12, backgroundColor: "#fef3c7", gap: 12 },
+  title: { fontSize: 20, fontWeight: "700" },
+  button: { backgroundColor: "#d97706", padding: 10, borderRadius: 8 },
+  buttonText: { color: "white", textAlign: "center" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Ingredients start hidden","value":"$(tid(\"ingredients\")) === null && text(tid(\"toggleLabel\")) === \"Show ingredients\""},{"type":"expr","name":"One press shows them","value":"(await press(tid(\"toggle\")), text(tid(\"ingredients\")) === \"Oats, banana, honey\" && text(tid(\"toggleLabel\")) === \"Hide ingredients\")"},{"type":"expr","name":"A second press hides them again","value":"(await press(tid(\"toggle\")), await press(tid(\"toggle\")), $(tid(\"ingredients\")) === null && text(tid(\"toggleLabel\")) === \"Show ingredients\")"},{"type":"code","name":"Uses useState(false)","value":"/useState\\(\\s*false\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-switch$cq$, $cq$theory_practice$cq$, $cq$The Switch Component$cq$, $cq$Settings screens are full of on/off toggles. React Native gives you a ready-made one: `Switch`. It has no state of its own, so you control it with two props:
+
+```jsx
+const [silent, setSilent] = useState(false);
+
+<Switch value={silent} onValueChange={setSilent} />
+<Text>{silent ? "Silent mode 🔕" : "Ringer on 🔔"}</Text>
+```
+
+- `value` is the current boolean (from state).
+- `onValueChange` is called with the **new** boolean when the user flips it. Because `setSilent` already takes a boolean, you can pass it directly.
+
+On the web a `Switch` doesn't exist as an HTML tag, so react-native-web draws a sliding track that looks like the phone version. You can tint it with `trackColor={{ false: "#ccc", true: "#22c55e" }}` and `thumbColor`. Flip the one in the **Preview**!$cq$, $cq$Build a dark-mode setting:
+
+1. Add a boolean state `darkMode` that starts as `false`.
+2. Render a `Switch` with `testID="darkSwitch"`, `value={darkMode}` and an `onValueChange` that updates the state.
+3. The `Text` with `testID="modeLabel"` reads `Dark mode: off` or `Dark mode: on`.
+4. The outer `View` with `testID="screen"` uses `styles.light` when off and `styles.dark` when on (already defined: `dark` has background `#111827`).$cq$, $cq$`<Switch testID="darkSwitch" value={darkMode} onValueChange={setDarkMode} />` and `style={darkMode ? styles.dark : styles.light}`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the darkMode state here
+
+  return (
+    <View testID="screen" style={styles.light}>
+      <View style={styles.row}>
+        <Text testID="modeLabel" style={styles.label}>Dark mode: off</Text>
+        {/* Add the Switch here */}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  light: { flex: 1, padding: 24, backgroundColor: "#f9fafb" },
+  dark: { flex: 1, padding: 24, backgroundColor: "#111827" },
+  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", backgroundColor: "white", padding: 12, borderRadius: 10 },
+  label: { fontSize: 16 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts off","value":"text(tid(\"modeLabel\")) === \"Dark mode: off\" && $(tid(\"darkSwitch\") + \" input\").checked === false"},{"type":"expr","name":"Flipping the Switch turns it on","value":"(await click(tid(\"darkSwitch\") + \" input\"), text(tid(\"modeLabel\")) === \"Dark mode: on\" && $(tid(\"darkSwitch\") + \" input\").checked === true)"},{"type":"expr","name":"The screen turns dark","value":"(await click(tid(\"darkSwitch\") + \" input\"), css(tid(\"screen\")).backgroundColor === \"rgb(17, 24, 39)\")"},{"type":"expr","name":"Flipping twice turns it off again","value":"(await click(tid(\"darkSwitch\") + \" input\"), await click(tid(\"darkSwitch\") + \" input\"), text(tid(\"modeLabel\")) === \"Dark mode: off\")"},{"type":"code","name":"Uses onValueChange","value":"/onValueChange=\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-multiple-state$cq$, $cq$theory_practice$cq$, $cq$Several State Values$cq$, $cq$A screen often tracks more than one thing. Just call `useState` once per value; each one is independent.
+
+```jsx
+const [score, setScore] = useState(0);
+const [lives, setLives] = useState(3);
+
+<Pressable onPress={() => setScore((s) => s + 10)}>
+  <Text>Collect a star ⭐</Text>
+</Pressable>
+<Pressable onPress={() => setLives((l) => l - 1)}>
+  <Text>Hit an asteroid ☄️</Text>
+</Pressable>
+```
+
+Notice `setScore((s) => s + 10)`. Instead of a value you pass an **updater function**: React hands it the latest state and uses what it returns. This is the safe way to change state based on its previous value, especially if you update it more than once in a single press:
+
+```jsx
+setScore((s) => s + 10);
+setScore((s) => s + 10); // really adds 20
+```
+
+With `setScore(score + 10)` written twice, both lines would read the same old `score`, and you'd only get +10.$cq$, $cq$Build a workout tracker with two state values, both starting at `0`: `reps` and `sets`.
+
+1. `Text` `testID="reps"` shows `Reps: ` and the number; `Text` `testID="sets"` shows `Sets: ` and the number.
+2. `Pressable` `testID="addRep"` adds 1 rep using an updater function.
+3. `Pressable` `testID="finishSet"` adds 1 to `sets` and resets `reps` to `0`.
+4. `Pressable` `testID="bonus"` adds **2** reps by calling the updater `(r) => r + 1` twice in the same handler.$cq$, $cq$`setReps((r) => r + 1)` adds one. For finishing a set: `setSets((s) => s + 1); setReps(0);`.$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add reps and sets state here
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="reps" style={styles.big}>Reps: 0</Text>
+      <Text testID="sets" style={styles.big}>Sets: 0</Text>
+      <View style={styles.row}>
+        <Pressable testID="addRep" style={styles.button}>
+          <Text style={styles.buttonText}>+1 rep</Text>
+        </Pressable>
+        <Pressable testID="bonus" style={styles.button}>
+          <Text style={styles.buttonText}>+2 bonus</Text>
+        </Pressable>
+        <Pressable testID="finishSet" style={styles.button}>
+          <Text style={styles.buttonText}>Finish set</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 8 },
+  big: { fontSize: 24, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 8, marginTop: 12 },
+  button: { backgroundColor: "#7c3aed", padding: 10, borderRadius: 8 },
+  buttonText: { color: "white" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 0 reps and 0 sets","value":"text(tid(\"reps\")) === \"Reps: 0\" && text(tid(\"sets\")) === \"Sets: 0\""},{"type":"expr","name":"+1 rep twice shows 2 reps","value":"(await press(tid(\"addRep\")), await press(tid(\"addRep\")), text(tid(\"reps\")) === \"Reps: 2\")"},{"type":"expr","name":"Bonus adds 2 reps","value":"(await press(tid(\"addRep\")), await press(tid(\"bonus\")), text(tid(\"reps\")) === \"Reps: 3\")"},{"type":"expr","name":"Finishing a set counts it and resets reps","value":"(await press(tid(\"addRep\")), await press(tid(\"finishSet\")), await press(tid(\"finishSet\")), text(tid(\"sets\")) === \"Sets: 2\" && text(tid(\"reps\")) === \"Reps: 0\")"},{"type":"code","name":"Uses an updater function","value":"/set\\w+\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>\\s*\\w+\\s*\\+\\s*1\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-rn-state$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put state to work! You'll combine a number, a boolean `Switch` and conditional styling in one little music player screen. 🎧 Take it one testID at a time and check the **Preview** as you go.$cq$, $cq$Build a music player volume panel:
+
+1. State `volume` starts at `5`. `Text` `testID="volume"` shows `Volume: 5` (the current number).
+2. `Pressable` `testID="up"` raises the volume by 1 but never above `10`. `Pressable` `testID="down"` lowers it by 1 but never below `0`.
+3. State `muted` starts as `false`, controlled by a `Switch` with `testID="mute"`.
+4. While muted, the `volume` Text reads `Muted 🔇` instead, and pressing `up`/`down` still changes the hidden volume (unmuting shows the new number).
+5. When the volume is `10` and not muted, the `volume` Text also uses `styles.loud` (red color `#dc2626`) on top of `styles.label`, using a style array.$cq$, $cq$`setVolume((v) => Math.min(10, v + 1))` keeps it in range. For the style: `style={[styles.label, !muted && volume === 10 && styles.loud]}`.$cq$, $cq$import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Your state here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.song}>🎵 Midnight Drive</Text>
+      {/* Volume text, buttons and mute Switch here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 16, alignItems: "center" },
+  song: { fontSize: 20, fontWeight: "700" },
+  label: { fontSize: 28, color: "#111827" },
+  loud: { color: "#dc2626" },
+  row: { flexDirection: "row", gap: 12, alignItems: "center" },
+  button: { backgroundColor: "#1f2937", width: 48, height: 48, borderRadius: 24, justifyContent: "center", alignItems: "center" },
+  buttonText: { color: "white", fontSize: 22 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at volume 5","value":"text(tid(\"volume\")) === \"Volume: 5\""},{"type":"expr","name":"Up and down change the volume","value":"(await press(tid(\"up\")), await press(tid(\"up\")), await press(tid(\"down\")), text(tid(\"volume\")) === \"Volume: 6\")"},{"type":"expr","name":"Volume stops at 10 and turns red","value":"(await press(tid(\"up\")), await press(tid(\"up\")), await press(tid(\"up\")), await press(tid(\"up\")), await press(tid(\"up\")), await press(tid(\"up\")), text(tid(\"volume\")) === \"Volume: 10\" && css(tid(\"volume\")).color === \"rgb(220, 38, 38)\")"},{"type":"expr","name":"Volume stops at 0","value":"(await press(tid(\"down\")), await press(tid(\"down\")), await press(tid(\"down\")), await press(tid(\"down\")), await press(tid(\"down\")), await press(tid(\"down\")), text(tid(\"volume\")) === \"Volume: 0\" && css(tid(\"volume\")).color === \"rgb(17, 24, 39)\")"},{"type":"expr","name":"Mute hides the number but keeps changes","value":"(await click(tid(\"mute\") + \" input\"), await press(tid(\"down\")), text(tid(\"volume\")) === \"Muted 🔇\" && (await click(tid(\"mute\") + \" input\"), text(tid(\"volume\")) === \"Volume: 4\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$rn-input$cq$, $cq$Text Input$cq$, $cq$## Controlled TextInput
+```jsx
+const [city, setCity] = useState("");
+
+<TextInput value={city} onChangeText={setCity} style={styles.input} />
+<Text>Searching: {city}</Text>
+```
+`onChangeText` gives you the **string**. There is no `e.target.value` in React Native.
+
+| Web React | React Native |
+|---|---|
+| `<input>` | `<TextInput>` |
+| `onChange={(e) => set(e.target.value)}` | `onChangeText={set}` |
+| form submit | `onSubmitEditing` |
+
+## Handy props
+```jsx
+<TextInput placeholder="Email" keyboardType="email-address" autoCapitalize="none" />
+<TextInput placeholder="PIN" secureTextEntry maxLength={4} />
+<TextInput placeholder="Notes" multiline />
+```
+| Prop | Effect |
+|---|---|
+| `placeholder` | grey hint while empty |
+| `maxLength` | character limit |
+| `secureTextEntry` | hides text (passwords) |
+| `multiline` | several lines |
+| `keyboardType` | `"numeric"`, `"email-address"`, `"phone-pad"`, `"decimal-pad"` |
+| `autoCapitalize` | `"none"`, `"sentences"`, `"words"`, `"characters"` |
+
+A plain `TextInput` has no border: add `borderWidth` and `padding`.
+
+## Send and clear
+```jsx
+function send() {
+  setLastSent(draft);
+  setDraft("");
+}
+
+<TextInput value={draft} onChangeText={setDraft} onSubmitEditing={send} />
+<Button title="Send" onPress={send} />
+```
+
+## Validation
+```jsx
+const clean = name.trim();
+const tooShort = clean.length > 0 && clean.length < 3;
+
+{tooShort && <Text style={styles.error}>Too short</Text>}
+<Button title="Save" disabled={clean.length < 3} onPress={save} />
+```
+Compute checks from state each render; `disabled` ignores presses.
+
+## Numbers from text
+```jsx
+const value = Number(amount);
+const ok = value > 0;
+total.toFixed(2);
+```
+`Number("abc")` is `NaN`, and `NaN > 0` is `false`.$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-textinput$cq$, $cq$theory_practice$cq$, $cq$Controlled TextInput$cq$, $cq$`TextInput` is React Native's text box (like `<input>` on the web). The big difference is the event: instead of `onChange` with `e.target.value`, you use **`onChangeText`**, which hands you the new text string directly.
+
+```jsx
+const [city, setCity] = useState("");
+
+<TextInput
+  value={city}
+  onChangeText={setCity}
+  style={styles.input}
+/>
+<Text>Weather for: {city}</Text>
+```
+
+This is a **controlled** input: the text lives in state, `value` shows it, and every keystroke goes back into state through `onChangeText`. Because `setCity` already takes a string, you can pass it straight in.
+
+A bare `TextInput` has no border on a phone, so it's easy to miss! Give it a style like `borderWidth: 1` and some `padding`. Type in the **Preview** and the `Text` updates letter by letter.$cq$, $cq$Build a pet name tag:
+
+1. Add a state variable `petName` starting as `""`.
+2. Make the `TextInput` with `testID="nameInput"` controlled with `value` and `onChangeText`.
+3. The `Text` with `testID="tag"` shows `🐾 ` followed by the name, e.g. `🐾 Mochi`.$cq$, $cq$`const [petName, setPetName] = useState("");` then `value={petName} onChangeText={setPetName}` and `🐾 {petName}` in the Text.$cq$, $cq$import { View, Text, TextInput, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add petName state here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.label}>Your pet's name</Text>
+      <TextInput testID="nameInput" style={styles.input} />
+      <Text testID="tag" style={styles.tag}>🐾 </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 10 },
+  label: { fontSize: 16, color: "#4b5563" },
+  input: { borderWidth: 1, borderColor: "#d1d5db", borderRadius: 8, padding: 10, fontSize: 16 },
+  tag: { fontSize: 26, fontWeight: "700", marginTop: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing Mochi updates the tag","value":"(await type(tid(\"nameInput\"), \"Mochi\"), text(tid(\"tag\")) === \"🐾 Mochi\")"},{"type":"expr","name":"Typing Pepper updates the tag","value":"(await type(tid(\"nameInput\"), \"Pepper\"), text(tid(\"tag\")) === \"🐾 Pepper\" && $(tid(\"nameInput\")).value === \"Pepper\")"},{"type":"code","name":"Uses onChangeText","value":"/onChangeText=\\{/"},{"type":"code","name":"The input is controlled","value":"/value=\\{petName\\}/"},{"type":"nocode","name":"No web onChange","value":"/onChange=\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-input$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-textinput-props$cq$, $cq$theory_practice$cq$, $cq$Useful TextInput Props$cq$, $cq$`TextInput` has props that shape what the user can type and which keyboard pops up:
+
+```jsx
+<TextInput placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" />
+<TextInput placeholder="PIN" secureTextEntry maxLength={4} keyboardType="number-pad" />
+<TextInput placeholder="Trip notes..." multiline numberOfLines={4} />
+```
+
+| Prop | What it does |
+|---|---|
+| `placeholder` | grey hint text shown while empty |
+| `maxLength` | stops typing after that many characters |
+| `secureTextEntry` | hides the text with dots, for passwords |
+| `multiline` | allows several lines (on the web it becomes a `<textarea>`) |
+| `keyboardType` | which phone keyboard opens: `"numeric"`, `"email-address"`, `"phone-pad"`... |
+| `autoCapitalize` | `"none"`, `"sentences"`, `"words"`, `"characters"` |
+
+`keyboardType` only matters on a real phone; in the browser **Preview** you'll still type on your normal keyboard.$cq$, $cq$Finish a travel sign-up form. Keep each `TextInput` controlled (state + `onChangeText`) and add these props:
+
+1. `testID="email"`: placeholder `Email address`, `keyboardType="email-address"`, `autoCapitalize="none"`.
+2. `testID="password"`: placeholder `Password`, `secureTextEntry`.
+3. `testID="code"`: placeholder `Trip code`, `maxLength={6}`.
+4. `testID="notes"`: placeholder `Anything we should know?`, `multiline`.$cq$, $cq$Props without a value like `secureTextEntry` and `multiline` mean `true`. Write `maxLength={6}` with braces because it's a number.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, StyleSheet } from "react-native";
+
+export default function App() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [notes, setNotes] = useState("");
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>✈️ Join the trip</Text>
+      <TextInput testID="email" style={styles.input} value={email} onChangeText={setEmail} />
+      <TextInput testID="password" style={styles.input} value={password} onChangeText={setPassword} />
+      <TextInput testID="code" style={styles.input} value={code} onChangeText={setCode} />
+      <TextInput testID="notes" style={[styles.input, styles.notes]} value={notes} onChangeText={setNotes} />
+      <Text testID="summary">Code: {code}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 10 },
+  title: { fontSize: 22, fontWeight: "700", marginBottom: 8 },
+  input: { borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, padding: 10 },
+  notes: { height: 90 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"All four placeholders are set","value":"$(tid(\"email\")).getAttribute(\"placeholder\") === \"Email address\" && $(tid(\"password\")).getAttribute(\"placeholder\") === \"Password\" && $(tid(\"code\")).getAttribute(\"placeholder\") === \"Trip code\" && $(tid(\"notes\")).getAttribute(\"placeholder\") === \"Anything we should know?\""},{"type":"expr","name":"The password is hidden","value":"$(tid(\"password\")).getAttribute(\"type\") === \"password\""},{"type":"expr","name":"The trip code allows at most 6 characters","value":"$(tid(\"code\")).getAttribute(\"maxlength\") === \"6\""},{"type":"expr","name":"The notes box is multiline","value":"$(tid(\"notes\")).tagName === \"TEXTAREA\""},{"type":"code","name":"Email uses the email keyboard","value":"/keyboardType=[\"']email-address[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-input$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-input-submit$cq$, $cq$theory_practice$cq$, $cq$Sending and Clearing Input$cq$, $cq$Most inputs are paired with an action: send a chat message, add a to-do, search. The pattern is always the same: read the input's state, use it, then **clear** it by setting the state back to `""`.
+
+```jsx
+const [draft, setDraft] = useState("");
+const [lastSent, setLastSent] = useState("");
+
+function send() {
+  setLastSent(draft);
+  setDraft(""); // the TextInput empties because it's controlled
+}
+
+<TextInput value={draft} onChangeText={setDraft} onSubmitEditing={send} />
+<Button title="Send" onPress={send} />
+```
+
+Clearing only works because the input is controlled: `value={draft}` follows the state, so `setDraft("")` wipes the box.
+
+`onSubmitEditing` fires when the user taps the keyboard's return/"done" key, so people can send without reaching for the button. Point both at the same function.$cq$, $cq$Build a tiny chat composer:
+
+1. The `TextInput` with `testID="draft"` is controlled by a `draft` state (starts `""`) and calls `send` on `onSubmitEditing`.
+2. The `Button` with `testID="send"` and title `Send` calls `send` when pressed.
+3. `send` stores the draft as the last message, adds 1 to a `sentCount` state, and clears the input.
+4. `Text` `testID="last"` shows `Last message: ` plus the last sent text. `Text` `testID="count"` shows `Sent: ` plus the count, e.g. `Sent: 2`.$cq$, $cq$Inside `send`: `setLastSent(draft); setSentCount((c) => c + 1); setDraft("");`$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add draft, lastSent and sentCount state here
+
+  // Write the send function here
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="last" style={styles.bubble}>Last message: </Text>
+      <Text testID="count" style={styles.count}>Sent: 0</Text>
+      <View style={styles.composer}>
+        <TextInput testID="draft" style={styles.input} placeholder="Say something nice..." />
+        {/* Add the Send Button here */}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, justifyContent: "flex-end", gap: 10 },
+  bubble: { alignSelf: "flex-end", backgroundColor: "#dbeafe", padding: 10, borderRadius: 12 },
+  count: { color: "#6b7280", textAlign: "right" },
+  composer: { flexDirection: "row", gap: 8, alignItems: "center" },
+  input: { flex: 1, borderWidth: 1, borderColor: "#d1d5db", borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sending shows the message","value":"(await type(tid(\"draft\"), \"See you at 6!\"), await press(tid(\"send\")), text(tid(\"last\")) === \"Last message: See you at 6!\")"},{"type":"expr","name":"The input is cleared after sending","value":"(await type(tid(\"draft\"), \"On my way\"), await press(tid(\"send\")), $(tid(\"draft\")).value === \"\")"},{"type":"expr","name":"Two sends count 2 and show the latest","value":"(await type(tid(\"draft\"), \"Hi\"), await press(tid(\"send\")), await type(tid(\"draft\"), \"Bye\"), await press(tid(\"send\")), text(tid(\"count\")) === \"Sent: 2\" && text(tid(\"last\")) === \"Last message: Bye\")"},{"type":"expr","name":"The button is titled Send","value":"text(tid(\"send\")) === \"Send\""},{"type":"code","name":"Uses onSubmitEditing","value":"/onSubmitEditing=\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-input$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-validation$cq$, $cq$theory_practice$cq$, $cq$Validating Input$cq$, $cq$Good forms tell people what's wrong *before* they hit the button. You don't need a library: just compute from state on every render.
+
+```jsx
+const [username, setUsername] = useState("");
+
+const tooShort = username.length > 0 && username.length < 3;
+const canSave = username.length >= 3;
+
+<TextInput value={username} onChangeText={setUsername} />
+{tooShort && <Text style={styles.error}>At least 3 letters, please</Text>}
+<Button title="Save" onPress={save} disabled={!canSave} />
+```
+
+- `tooShort` and `canSave` are plain variables, recalculated every time the text changes. No extra state needed.
+- Showing the error only when `length > 0` avoids scolding someone who hasn't typed yet.
+- `disabled` greys out the `Button` and ignores presses. `Pressable` and `TouchableOpacity` take `disabled` too.
+
+Use `.trim()` if spaces alone shouldn't count: `"   ".trim()` is `""`.$cq$, $cq$Build a plant nickname form (for a plant app 🌱):
+
+1. The `TextInput` `testID="nickname"` is controlled by a `nickname` state.
+2. Use the trimmed nickname. When it's not empty but shorter than 3 characters, show a `Text` with `testID="error"` reading `Nickname needs 3+ characters`. Otherwise render no error Text.
+3. The `Button` `testID="save"` (title `Save`) is `disabled` unless the trimmed nickname has 3 or more characters.
+4. The `Text` `testID="saved"` already shows the `saved` state. Make pressing Save set it to `Saved: ` plus the **trimmed** nickname, e.g. `Saved: Ferny`.$cq$, $cq$`const clean = nickname.trim();` then `disabled={clean.length < 3}` and `{clean.length > 0 && clean.length < 3 && <Text testID="error">...</Text>}`.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+
+export default function App() {
+  const [nickname, setNickname] = useState("");
+  const [saved, setSaved] = useState("");
+
+  // Work out the trimmed nickname and whether it's valid here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌱 Name your plant</Text>
+      <TextInput testID="nickname" style={styles.input} value={nickname} onChangeText={setNickname} />
+      {/* Error Text here */}
+      <Button testID="save" title="Save" onPress={() => setSaved("Saved: " + nickname)} />
+      <Text testID="saved" style={styles.saved}>{saved}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 10 },
+  title: { fontSize: 22, fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#a3e635", borderRadius: 8, padding: 10 },
+  error: { color: "#dc2626" },
+  saved: { color: "#15803d", fontWeight: "600" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No error before typing","value":"$(tid(\"error\")) === null"},{"type":"expr","name":"A short name shows the error","value":"(await type(tid(\"nickname\"), \"Fi\"), text(tid(\"error\")) === \"Nickname needs 3+ characters\")"},{"type":"expr","name":"Only spaces show no error and can't save","value":"(await type(tid(\"nickname\"), \"    \"), await press(tid(\"save\")), $(tid(\"error\")) === null && text(tid(\"saved\")) === \"\")"},{"type":"expr","name":"A short name can't be saved","value":"(await type(tid(\"nickname\"), \"  Fi  \"), await press(tid(\"save\")), text(tid(\"saved\")) === \"\")"},{"type":"expr","name":"A valid name hides the error and saves trimmed","value":"(await type(tid(\"nickname\"), \" Ferny \"), await press(tid(\"save\")), $(tid(\"error\")) === null && $(tid(\"saved\")).textContent === \"Saved: Ferny\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-input$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-rn-input$cq$, $cq$mastery$cq$, $cq$Recap: Text Input$cq$, $cq$Quick recap of text input in React Native:
+
+- `TextInput` + `value` + **`onChangeText`** (gives you the string, not an event) = a controlled input.
+- Props like `placeholder`, `maxLength`, `secureTextEntry`, `multiline` and `keyboardType` shape the input.
+- To submit: use the state, then clear it with `setX("")`. `onSubmitEditing` handles the keyboard's return key.
+- Validate by computing from state each render, show an error `Text`, and set `disabled` on the button.$cq$, $cq$Build a wallet "add expense" form 💳:
+
+1. `TextInput` `testID="label"` (placeholder `What for?`, `maxLength={20}`) and `TextInput` `testID="amount"` (placeholder `0.00`, `keyboardType="decimal-pad"`), both controlled.
+2. The form is valid when the trimmed label isn't empty **and** `Number(amount)` is greater than `0`.
+3. If `amount` is not empty and `Number(amount)` is not greater than 0 (or not a number), show `Text` `testID="amountError"` reading `Enter an amount above 0`.
+4. `Button` `testID="add"` titled `Add expense` is disabled unless the form is valid. Pressing it adds the amount to a `total` state (starts `0`), sets a `Text` `testID="lastItem"` to `Added: ` plus the trimmed label, and clears both inputs.
+5. `Text` `testID="total"` shows `Total: $` plus the total with 2 decimals, e.g. `Total: $12.50` (use `total.toFixed(2)`).$cq$, $cq$`const value = Number(amount); const valid = label.trim() !== "" && value > 0;` and `setTotal((t) => t + value)`. `Number("abc")` is `NaN`, and `NaN > 0` is `false`.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+
+export default function App() {
+  // Your state and validation here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>💳 Add expense</Text>
+      {/* Inputs, error, button, last item and total here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 10 },
+  title: { fontSize: 22, fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, padding: 10 },
+  error: { color: "#dc2626" },
+  total: { fontSize: 24, fontWeight: "700", marginTop: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Total: $0.00 with placeholders","value":"text(tid(\"total\")) === \"Total: $0.00\" && $(tid(\"label\")).getAttribute(\"placeholder\") === \"What for?\" && $(tid(\"amount\")).getAttribute(\"placeholder\") === \"0.00\" && $(tid(\"label\")).getAttribute(\"maxlength\") === \"20\""},{"type":"expr","name":"A bad amount shows the error and can't be added","value":"(await type(tid(\"label\"), \"Snacks\"), await type(tid(\"amount\"), \"abc\"), await press(tid(\"add\")), text(tid(\"amountError\")) === \"Enter an amount above 0\" && text(tid(\"total\")) === \"Total: $0.00\")"},{"type":"expr","name":"A missing label can't be added","value":"(await type(tid(\"amount\"), \"5\"), await press(tid(\"add\")), text(tid(\"total\")) === \"Total: $0.00\" && $(tid(\"amountError\")) === null)"},{"type":"expr","name":"Adding updates total, last item and clears inputs","value":"(await type(tid(\"label\"), \" Coffee \"), await type(tid(\"amount\"), \"4.5\"), await press(tid(\"add\")), text(tid(\"total\")) === \"Total: $4.50\" && $(tid(\"lastItem\")).textContent === \"Added: Coffee\" && $(tid(\"label\")).value === \"\" && $(tid(\"amount\")).value === \"\")"},{"type":"expr","name":"Two expenses add up","value":"(await type(tid(\"label\"), \"Bus\"), await type(tid(\"amount\"), \"2.25\"), await press(tid(\"add\")), await type(tid(\"label\"), \"Lunch\"), await type(tid(\"amount\"), \"10\"), await press(tid(\"add\")), text(tid(\"total\")) === \"Total: $12.25\" && text(tid(\"lastItem\")) === \"Added: Lunch\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-input$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$rn-lists$cq$, $cq$Lists$cq$, $cq$## map inside a ScrollView
+```jsx
+<ScrollView>
+  {books.map((book) => (
+    <View key={book.id} style={styles.row}>
+      <Text>📚 {book.title}</Text>
+    </View>
+  ))}
+</ScrollView>
+```
+Fine for short lists. Use a stable `id` as the `key`.
+
+## FlatList
+```jsx
+<FlatList
+  data={books}
+  keyExtractor={(book) => book.id}
+  renderItem={({ item }) => <Text>{item.title}</Text>}
+/>
+```
+| Prop | Meaning |
+|---|---|
+| `data` | the array |
+| `renderItem` | draws one row; the data is in `item` (also `index`) |
+| `keyExtractor` | returns a unique string key per item |
+
+FlatList only draws rows near the screen and scrolls by itself. Don't nest it in a `ScrollView`.
+
+## Extra slots
+```jsx
+<FlatList
+  data={books}
+  keyExtractor={(b) => b.id}
+  renderItem={({ item }) => <Text>{item.title}</Text>}
+  ListHeaderComponent={<Text>My shelf</Text>}
+  ItemSeparatorComponent={() => <View style={styles.line} />}
+  ListEmptyComponent={<Text>No books yet</Text>}
+  ListFooterComponent={<Text>The end</Text>}
+/>
+```
+| Slot | Shown |
+|---|---|
+| `ListHeaderComponent` | once, above the rows |
+| `ItemSeparatorComponent` | between rows only |
+| `ListEmptyComponent` | when `data` is empty |
+| `ListFooterComponent` | once, below the rows |
+
+## Select a row
+```jsx
+const [selectedId, setSelectedId] = useState(null);
+
+renderItem={({ item }) => (
+  <Pressable
+    onPress={() => setSelectedId(item.id)}
+    style={[styles.row, item.id === selectedId && styles.selected]}
+  >
+    <Text>{item.title}</Text>
+  </Pressable>
+)}
+
+const chosen = books.find((b) => b.id === selectedId);
+```
+
+## Filter with a search box
+```jsx
+const shown = books.filter((b) =>
+  b.title.toLowerCase().includes(search.toLowerCase())
+);
+
+<FlatList data={shown} ... />
+```$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-map-lists$cq$, $cq$theory_practice$cq$, $cq$Lists with map$cq$, $cq$You already know `array.map()` from React. It works the same in React Native: turn each item into a component, and give each one a unique `key`.
+
+```jsx
+const planets = [
+  { id: "p1", name: "Mercury", moons: 0 },
+  { id: "p2", name: "Mars", moons: 2 },
+  { id: "p3", name: "Jupiter", moons: 95 },
+];
+
+<ScrollView>
+  {planets.map((planet) => (
+    <View key={planet.id} style={styles.row}>
+      <Text>🪐 {planet.name}</Text>
+      <Text>{planet.moons} moons</Text>
+    </View>
+  ))}
+</ScrollView>
+```
+
+Two RN details:
+- Wrap the list in a `ScrollView`, or rows that go past the bottom of the phone screen are simply cut off (a `View` never scrolls).
+- Use a stable `id` for the `key`, not the index, so React can tell rows apart when the list changes.
+
+`map` + `ScrollView` is perfect for short lists. In the next lesson you'll meet `FlatList` for long ones.$cq$, $cq$Finish the `PlaylistScreen` component. It receives a `songs` prop (an array of `{ id, title, artist }`):
+
+1. Inside the `ScrollView`, use `songs.map` to render one `View` per song with `testID="song"` and `key={song.id}`.
+2. Each row contains a `Text` `testID="songTitle"` with the title and a `Text` `testID="artist"` with the artist.
+3. Keep the existing `Text` `testID="songCount"` showing the number of songs, e.g. `4 songs`.
+
+`App` already renders `PlaylistScreen` with four songs.$cq$, $cq$`{songs.map((song) => (<View key={song.id} testID="song" style={styles.row}>...</View>))}`$cq$, $cq$import { View, Text, ScrollView, StyleSheet } from "react-native";
+
+const MY_SONGS = [
+  { id: "s1", title: "Neon Tides", artist: "Luma" },
+  { id: "s2", title: "Paper Planes", artist: "The Driftwoods" },
+  { id: "s3", title: "Slow Orbit", artist: "Kiko" },
+  { id: "s4", title: "Rooftop Rain", artist: "Mara Vale" },
+];
+
+function PlaylistScreen({ songs }) {
+  return (
+    <View style={styles.screen}>
+      <Text testID="songCount" style={styles.header}>{songs.length} songs</Text>
+      <ScrollView>
+        {/* Map over songs here */}
+      </ScrollView>
+    </View>
+  );
+}
+
+export default function App() {
+  return <PlaylistScreen songs={MY_SONGS} />;
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 16 },
+  header: { fontSize: 20, fontWeight: "700", marginBottom: 8 },
+  row: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#e5e7eb" },
+  title: { fontSize: 16, fontWeight: "600" },
+  artist: { color: "#6b7280" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App shows four songs","value":"$$(tid(\"song\")).length === 4 && text($$(tid(\"songTitle\"))[2]) === \"Slow Orbit\" && text($$(tid(\"artist\"))[1]) === \"The Driftwoods\""},{"type":"expr","name":"Works with a different playlist","value":"(await render(PlaylistScreen, { songs: [{ id: \"a\", title: \"Moss\", artist: \"Fern\" }, { id: \"b\", title: \"Dune\", artist: \"Sol\" }] }), $$(tid(\"song\")).length === 2 && text($$(tid(\"songTitle\"))[1]) === \"Dune\" && text(tid(\"songCount\")) === \"2 songs\")"},{"type":"expr","name":"An empty playlist has no rows","value":"(await render(PlaylistScreen, { songs: [] }), $$(tid(\"song\")).length === 0)"},{"type":"code","name":"Uses map with a key","value":"/\\.map\\(/"},{"type":"code","name":"Uses song.id as the key","value":"/key=\\{\\s*song\\.id\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-flatlist$cq$, $cq$theory_practice$cq$, $cq$FlatList$cq$, $cq$A `ScrollView` draws **every** row at once. With 1,000 contacts that's slow and eats memory. `FlatList` only draws the rows near the screen and recycles them as you scroll, so it's the go-to for long or growing lists.
+
+```jsx
+const pets = [
+  { id: "1", name: "Biscuit", kind: "🐶" },
+  { id: "2", name: "Noodle", kind: "🐍" },
+];
+
+<FlatList
+  data={pets}
+  keyExtractor={(pet) => pet.id}
+  renderItem={({ item }) => (
+    <Text>{item.kind} {item.name}</Text>
+  )}
+/>
+```
+
+- `data`: the array.
+- `renderItem`: a function that draws one row. It receives an object, and the row's data is in **`item`** (that's why we destructure `({ item })`). There's also `index`.
+- `keyExtractor`: returns a unique string key for each item, replacing the `key` you wrote by hand with `map`.
+
+`FlatList` scrolls by itself, so don't put it inside a `ScrollView`.$cq$, $cq$Show a weather forecast with a `FlatList`:
+
+1. Render a `FlatList` with `testID="forecastList"` and `data={forecast}`.
+2. Use `keyExtractor` to return each day's `day` (it's unique).
+3. `renderItem` draws a `View` `testID="dayRow"` containing a `Text` `testID="dayName"` with the day and a `Text` `testID="temp"` with the icon, a space and the temperature plus `°`, e.g. `☀️ 24°`.$cq$, $cq$`renderItem={({ item }) => (<View testID="dayRow">...<Text testID="temp">{item.icon} {item.temp}°</Text></View>)}`$cq$, $cq$import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const forecast = [
+  { day: "Mon", icon: "☀️", temp: 24 },
+  { day: "Tue", icon: "⛅", temp: 21 },
+  { day: "Wed", icon: "🌧️", temp: 17 },
+  { day: "Thu", icon: "⛈️", temp: 15 },
+  { day: "Fri", icon: "🌤️", temp: 20 },
+];
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>5-day forecast</Text>
+      {/* Add the FlatList here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 16, backgroundColor: "#e0f2fe" },
+  title: { fontSize: 22, fontWeight: "700", marginBottom: 12 },
+  row: { flexDirection: "row", justifyContent: "space-between", backgroundColor: "white", padding: 14, borderRadius: 10, marginBottom: 8 },
+  day: { fontSize: 16, fontWeight: "600" },
+  temp: { fontSize: 16 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Five day rows are shown","value":"$$(tid(\"dayRow\")).length === 5"},{"type":"expr","name":"Rows show day and temperature","value":"text($$(tid(\"dayName\"))[0]) === \"Mon\" && text($$(tid(\"temp\"))[0]) === \"☀️ 24°\" && text($$(tid(\"dayName\"))[2]) === \"Wed\" && text($$(tid(\"temp\"))[2]) === \"🌧️ 17°\""},{"type":"expr","name":"The list has the forecastList testID","value":"$(tid(\"forecastList\")) !== null"},{"type":"code","name":"Uses FlatList","value":"/<FlatList\\b/"},{"type":"code","name":"Uses keyExtractor","value":"/keyExtractor=\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-flatlist-extras$cq$, $cq$theory_practice$cq$, $cq$FlatList Extras$cq$, $cq$`FlatList` has slots for the bits around your rows, so you don't have to build them yourself:
+
+```jsx
+<FlatList
+  data={tasks}
+  keyExtractor={(t) => t.id}
+  renderItem={({ item }) => <Text>{item.title}</Text>}
+  ListHeaderComponent={<Text style={styles.heading}>Today</Text>}
+  ItemSeparatorComponent={() => <View style={styles.line} />}
+  ListEmptyComponent={<Text>Nothing planned 🎉</Text>}
+/>
+```
+
+| Prop | Shown |
+|---|---|
+| `ListHeaderComponent` | once, above the first row (scrolls with the list) |
+| `ItemSeparatorComponent` | **between** rows, not before the first or after the last |
+| `ListEmptyComponent` | only when `data` is an empty array |
+| `ListFooterComponent` | once, below the last row |
+
+You can pass an element (`<Text>...</Text>`) or a component (`() => <View />`). With 3 rows you get 2 separators, so a separator is ideal for thin divider lines.$cq$, $cq$Finish `TrailList`, which gets a `trails` prop (array of `{ id, name, km }`):
+
+1. `ListHeaderComponent`: a `Text` with `testID="listHeader"` reading `Hiking trails`.
+2. `ItemSeparatorComponent`: a `View` with `testID="divider"` using `styles.divider`.
+3. `ListEmptyComponent`: a `Text` with `testID="empty"` reading `No trails nearby yet 🥾`.
+4. The rows (`testID="trail"`) are already done.$cq$, $cq$`ItemSeparatorComponent={() => <View testID="divider" style={styles.divider} />}` and `ListEmptyComponent={<Text testID="empty">...</Text>}`.$cq$, $cq$import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const NEARBY = [
+  { id: "t1", name: "Pine Ridge Loop", km: 5.2 },
+  { id: "t2", name: "Falls Overlook", km: 3.1 },
+  { id: "t3", name: "Cedar Creek Path", km: 8.4 },
+];
+
+function TrailList({ trails }) {
+  return (
+    <FlatList
+      data={trails}
+      keyExtractor={(trail) => trail.id}
+      renderItem={({ item }) => (
+        <Text testID="trail" style={styles.row}>⛰️ {item.name} · {item.km} km</Text>
+      )}
+      // Add the header, separator and empty components here
+    />
+  );
+}
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <TrailList trails={NEARBY} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 16 },
+  header: { fontSize: 22, fontWeight: "700", marginBottom: 8 },
+  row: { paddingVertical: 12, fontSize: 16 },
+  divider: { height: 1, backgroundColor: "#d1d5db" },
+  empty: { color: "#6b7280", textAlign: "center", marginTop: 24 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header is shown","value":"text(tid(\"listHeader\")) === \"Hiking trails\""},{"type":"expr","name":"Three trails have two dividers","value":"$$(tid(\"trail\")).length === 3 && $$(tid(\"divider\")).length === 2 && $(tid(\"empty\")) === null"},{"type":"expr","name":"An empty list shows the empty message","value":"(await render(TrailList, { trails: [] }), text(tid(\"empty\")) === \"No trails nearby yet 🥾\" && $$(tid(\"trail\")).length === 0)"},{"type":"code","name":"Uses ItemSeparatorComponent","value":"/ItemSeparatorComponent=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-list-selection$cq$, $cq$theory_practice$cq$, $cq$Selecting a Row$cq$, $cq$Lots of apps let you tap a row to pick it: a delivery slot, a payment card, a ringtone. The trick is to store **only the selected id** in state, then compare each row against it while rendering.
+
+```jsx
+const [selectedId, setSelectedId] = useState(null);
+
+renderItem={({ item }) => {
+  const isSelected = item.id === selectedId;
+  return (
+    <Pressable
+      onPress={() => setSelectedId(item.id)}
+      style={[styles.row, isSelected && styles.rowSelected]}
+    >
+      <Text>{item.label} {isSelected ? "✓" : ""}</Text>
+    </Pressable>
+  );
+}}
+```
+
+- `null` means nothing is picked yet.
+- The style array adds `styles.rowSelected` only for the matching row (`false` entries are ignored).
+- Since only one id is stored, picking a new row automatically un-highlights the old one.
+
+You can then use the id elsewhere, e.g. `items.find((i) => i.id === selectedId)`.$cq$, $cq$Let the user pick a ringtone:
+
+1. Add `selectedId` state starting as `null`.
+2. In `renderItem`, render a `Pressable` with `testID="tone"` for each ringtone. Pressing it selects that ringtone's id.
+3. The selected row uses `[styles.row, styles.selected]` (background `#ede9fe`); other rows use only `styles.row`.
+4. Inside, a `Text` shows the name, followed by ` ✓` only for the selected row (e.g. `Chime ✓`, otherwise just `Chime`).
+5. `Text` `testID="current"` shows `Ringtone: ` plus the selected name, or `Ringtone: none` when nothing is selected.$cq$, $cq$`const isSelected = item.id === selectedId;` and `const chosen = TONES.find((t) => t.id === selectedId);` then `chosen ? chosen.name : "none"`.$cq$, $cq$import { View, Text, FlatList, Pressable, StyleSheet } from "react-native";
+
+const TONES = [
+  { id: "r1", name: "Chime" },
+  { id: "r2", name: "Marimba" },
+  { id: "r3", name: "Retro Beep" },
+  { id: "r4", name: "Birdsong" },
+];
+
+export default function App() {
+  // Add selectedId state here
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="current" style={styles.current}>Ringtone: none</Text>
+      <FlatList
+        data={TONES}
+        keyExtractor={(tone) => tone.id}
+        renderItem={({ item }) => (
+          <Text style={styles.name}>{item.name}</Text>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 16 },
+  current: { fontSize: 18, fontWeight: "700", marginBottom: 12 },
+  row: { padding: 14, borderRadius: 10, marginBottom: 6, backgroundColor: "#f3f4f6" },
+  selected: { backgroundColor: "#ede9fe" },
+  name: { fontSize: 16 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Nothing is selected at first","value":"text(tid(\"current\")) === \"Ringtone: none\" && $$(tid(\"tone\")).length === 4 && text($$(tid(\"tone\"))[0]) === \"Chime\""},{"type":"expr","name":"Pressing a row selects it","value":"(await press($$(tid(\"tone\"))[1]), text(tid(\"current\")) === \"Ringtone: Marimba\" && text($$(tid(\"tone\"))[1]) === \"Marimba ✓\" && css($$(tid(\"tone\"))[1]).backgroundColor === \"rgb(237, 233, 254)\")"},{"type":"expr","name":"Only one row is selected at a time","value":"(await press($$(tid(\"tone\"))[1]), await press($$(tid(\"tone\"))[3]), text(tid(\"current\")) === \"Ringtone: Birdsong\" && text($$(tid(\"tone\"))[1]) === \"Marimba\" && css($$(tid(\"tone\"))[1]).backgroundColor === \"rgb(243, 244, 246)\" && css($$(tid(\"tone\"))[3]).backgroundColor === \"rgb(237, 233, 254)\")"},{"type":"code","name":"Uses a style array","value":"/style=\\{\\[\\s*styles\\.row/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-rn-lists$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Lists are the heart of most mobile apps. This challenge mixes a `FlatList`, its extra slots, a search input and row selection into one space-mission picker 🚀. Build it piece by piece and keep an eye on the **Preview**.$cq$, $cq$Build a mission picker from the `MISSIONS` array:
+
+1. A controlled `TextInput` `testID="search"` (placeholder `Search missions`). Show only missions whose name includes the search text, ignoring upper/lower case.
+2. A `FlatList` of the filtered missions with `keyExtractor` returning the id. Each row is a `Pressable` `testID="mission"` showing the name and, after ` · `, the crew count with ` crew`, e.g. `Luna Base · 4 crew`.
+3. `ListHeaderComponent`: a `Text` `testID="resultCount"` showing the number of matches, e.g. `3 missions`.
+4. `ListEmptyComponent`: a `Text` `testID="noResults"` reading `No missions found 🛰️`.
+5. Pressing a row selects it (store its id). The selected row uses `[styles.row, styles.selected]`. `Text` `testID="chosen"` shows `Chosen: ` plus the mission name, or `Chosen: none`.$cq$, $cq$`const shown = MISSIONS.filter((m) => m.name.toLowerCase().includes(search.toLowerCase()));` then `data={shown}` and `{shown.length} missions` in the header.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+const MISSIONS = [
+  { id: "m1", name: "Luna Base", crew: 4 },
+  { id: "m2", name: "Mars Relay", crew: 6 },
+  { id: "m3", name: "Europa Dive", crew: 3 },
+  { id: "m4", name: "Lunar Rover Test", crew: 2 },
+];
+
+export default function App() {
+  // Your state, filtering and FlatList here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🚀 Pick a mission</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 16, gap: 10, backgroundColor: "#0f172a" },
+  title: { fontSize: 22, fontWeight: "700", color: "white" },
+  input: { backgroundColor: "white", borderRadius: 8, padding: 10 },
+  count: { color: "#94a3b8", marginBottom: 6 },
+  row: { padding: 14, borderRadius: 10, marginBottom: 6, backgroundColor: "#1e293b" },
+  selected: { backgroundColor: "#4338ca" },
+  rowText: { color: "white", fontSize: 16 },
+  empty: { color: "#94a3b8", textAlign: "center", marginTop: 20 },
+  chosen: { color: "#fbbf24", fontSize: 16, fontWeight: "600" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"All four missions show at first","value":"$$(tid(\"mission\")).length === 4 && text(tid(\"resultCount\")) === \"4 missions\" && text($$(tid(\"mission\"))[0]) === \"Luna Base · 4 crew\" && text(tid(\"chosen\")) === \"Chosen: none\""},{"type":"expr","name":"Search filters ignoring case","value":"(await type(tid(\"search\"), \"LUN\"), $$(tid(\"mission\")).length === 2 && text(tid(\"resultCount\")) === \"2 missions\" && text($$(tid(\"mission\"))[1]) === \"Lunar Rover Test · 2 crew\")"},{"type":"expr","name":"No matches shows the empty message","value":"(await type(tid(\"search\"), \"Pluto\"), $$(tid(\"mission\")).length === 0 && text(tid(\"noResults\")) === \"No missions found 🛰️\")"},{"type":"expr","name":"Pressing a mission selects and highlights it","value":"(await press($$(tid(\"mission\"))[2]), text(tid(\"chosen\")) === \"Chosen: Europa Dive\" && css($$(tid(\"mission\"))[2]).backgroundColor === \"rgb(67, 56, 202)\" && css($$(tid(\"mission\"))[0]).backgroundColor === \"rgb(30, 41, 59)\")"},{"type":"code","name":"Uses FlatList","value":"/<FlatList\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$rn-project-habits$cq$, $cq$Project: Habit Tracker$cq$, $cq$## List data in state
+```jsx
+const [habits, setHabits] = useState([
+  { id: "h1", name: "Drink water", done: false },
+]);
+```
+Data that changes while the app runs lives in state.
+
+## Add (spread)
+```jsx
+const [nextId, setNextId] = useState(2);
+
+setHabits([...habits, { id: "h" + nextId, name, done: false }]);
+setNextId(nextId + 1);
+```
+Never `push` into state; make a new array.
+
+## Update one item (map)
+```jsx
+setHabits(habits.map((h) =>
+  h.id === id ? { ...h, done: !h.done } : h
+));
+```
+
+## Delete one item (filter)
+```jsx
+setHabits(habits.filter((h) => h.id !== id));
+```
+
+| Change | Array method |
+|---|---|
+| add | `[...list, item]` |
+| update | `list.map(...)` |
+| delete | `list.filter(...)` |
+
+## Done style and checkmark
+```jsx
+<View style={[styles.row, item.done && styles.rowDone]}>
+  <Text>{item.done ? "✓ " : ""}{item.name}</Text>
+</View>
+```
+
+## Buttons side by side, not nested
+```jsx
+<View style={styles.row}>
+  <Pressable style={{ flex: 1 }} onPress={() => toggle(item.id)}>
+    <Text>{item.name}</Text>
+  </Pressable>
+  <Pressable onPress={() => remove(item.id)}>
+    <Text>🗑️</Text>
+  </Pressable>
+</View>
+```
+
+## Computed values
+```jsx
+const doneCount = habits.filter((h) => h.done).length;
+const visible = hideDone ? habits.filter((h) => !h.done) : habits;
+
+<Text>{doneCount} of {habits.length} done</Text>
+<Switch value={hideDone} onValueChange={setHideDone} />
+<FlatList data={visible} ... />
+```
+Derive counts and filtered lists on each render instead of storing them in extra state.$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-habits-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Habit List$cq$, $cq$Let's build a **Habit Tracker** 🌟 over five steps: a list of daily habits you can add, tick off, delete and filter.
+
+Habits will change while the app runs, so they belong in **state** right from the start. Pass the starting array straight to `useState`:
+
+```jsx
+const [habits, setHabits] = useState(STARTER_HABITS);
+```
+
+Each habit is `{ id, name, done }`. Then show them with a `FlatList`. All the styles you'll need for the whole project are already in the `StyleSheet` at the bottom.$cq$, $cq$1. Add a `habits` state that starts as `STARTER_HABITS`.
+2. Below the title, render a `FlatList` with `data={habits}` and a `keyExtractor` that returns each habit's `id`.
+3. Each row is a `View` with `testID="habit"` and `style={styles.row}`, containing a `Text` with `testID="habitName"` and `style={styles.name}` showing the habit's name.$cq$, $cq$`renderItem={({ item }) => (<View testID="habit" style={styles.row}><Text testID="habitName" style={styles.name}>{item.name}</Text></View>)}`$cq$, $cq$import { useState } from "react";
+import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const STARTER_HABITS = [
+  { id: "h1", name: "Drink water", done: false },
+  { id: "h2", name: "Stretch for 10 min", done: false },
+  { id: "h3", name: "Read 20 pages", done: false },
+];
+
+export default function App() {
+  // Step 1: add the habits state here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌟 My Habits</Text>
+      {/* Step 1: add the FlatList here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, backgroundColor: "#f8fafc" },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 12 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  progress: { fontSize: 16, fontWeight: "600", color: "#334155" },
+  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  addRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  input: { flex: 1, borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "white" },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: "white", padding: 14, borderRadius: 12, marginBottom: 8 },
+  rowDone: { backgroundColor: "#dcfce7" },
+  toggle: { flex: 1 },
+  name: { fontSize: 17 },
+  delete: { fontSize: 18 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Three habits are listed","value":"$$(tid(\"habit\")).length === 3"},{"type":"expr","name":"Rows show the habit names","value":"text($$(tid(\"habitName\"))[0]) === \"Drink water\" && text($$(tid(\"habitName\"))[2]) === \"Read 20 pages\""},{"type":"code","name":"Habits are kept in state","value":"/useState\\(\\s*STARTER_HABITS\\s*\\)/"},{"type":"code","name":"Uses FlatList with keyExtractor","value":"/<FlatList[\\s\\S]*keyExtractor=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-habits-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add a Habit$cq$, $cq$New habits need a name and a unique id. A simple way to get ids is a counter in state: `"h" + nextId`, then bump it.
+
+```jsx
+setHabits([...habits, { id: "h" + nextId, name, done: false }]);
+setNextId(nextId + 1);
+```
+
+Never `push` into the state array: create a **new** array with the spread `[...habits, newOne]` so React notices the change. Then clear the input, just like the chat composer from the Text Input chapter.$cq$, $cq$1. Add states `newName` (starts `""`) and `nextId` (starts `4`).
+2. Above the list, add a `View` with `style={styles.addRow}` containing a `TextInput` (`testID="newHabit"`, `style={styles.input}`, placeholder `New habit`, controlled by `newName`) and a `Button` (`testID="addHabit"`, title `Add`).
+3. Write `addHabit`: trim the name; if it's empty do nothing. Otherwise append `{ id: "h" + nextId, name, done: false }`, add 1 to `nextId` and clear the input. Call it from the Button's `onPress` and the input's `onSubmitEditing`.$cq$, $cq$Start `addHabit` with `const name = newName.trim(); if (name === "") return;`$cq$, $cq$import { useState } from "react";
+import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const STARTER_HABITS = [
+  { id: "h1", name: "Drink water", done: false },
+  { id: "h2", name: "Stretch for 10 min", done: false },
+  { id: "h3", name: "Read 20 pages", done: false },
+];
+
+export default function App() {
+  const [habits, setHabits] = useState(STARTER_HABITS);
+  // Step 2: add newName and nextId state, and the addHabit function
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌟 My Habits</Text>
+      {/* Step 2: add the input row here */}
+      <FlatList
+        data={habits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View testID="habit" style={styles.row}>
+            <Text testID="habitName" style={styles.name}>{item.name}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, backgroundColor: "#f8fafc" },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 12 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  progress: { fontSize: 16, fontWeight: "600", color: "#334155" },
+  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  addRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  input: { flex: 1, borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "white" },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: "white", padding: 14, borderRadius: 12, marginBottom: 8 },
+  rowDone: { backgroundColor: "#dcfce7" },
+  toggle: { flex: 1 },
+  name: { fontSize: 17 },
+  delete: { fontSize: 18 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The input has the New habit placeholder","value":"$(tid(\"newHabit\")).getAttribute(\"placeholder\") === \"New habit\" && text(tid(\"addHabit\")) === \"Add\""},{"type":"expr","name":"Adding a habit appends it and clears the input","value":"(await type(tid(\"newHabit\"), \"Meditate\"), await press(tid(\"addHabit\")), $$(tid(\"habit\")).length === 4 && text($$(tid(\"habitName\"))[3]) === \"Meditate\" && $(tid(\"newHabit\")).value === \"\")"},{"type":"expr","name":"Two habits can be added in a row","value":"(await type(tid(\"newHabit\"), \"Walk the dog\"), await press(tid(\"addHabit\")), await type(tid(\"newHabit\"), \" Floss \"), await press(tid(\"addHabit\")), $$(tid(\"habit\")).length === 5 && $$(tid(\"habitName\"))[4].textContent === \"Floss\")"},{"type":"expr","name":"A blank name is ignored","value":"(await type(tid(\"newHabit\"), \"   \"), await press(tid(\"addHabit\")), $$(tid(\"habit\")).length === 3)"},{"type":"code","name":"Uses onSubmitEditing","value":"/onSubmitEditing=\\{/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-habits-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Tick Off a Habit$cq$, $cq$To change one habit, build a new array with `map`: copy the matching habit with its `done` flipped, keep the others as they are.
+
+```jsx
+setHabits(habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h)));
+```
+
+`{ ...h, done: !h.done }` makes a fresh object instead of changing the old one, which React needs to see the update. Then a style array like `[styles.row, item.done && styles.rowDone]` turns finished rows green.$cq$, $cq$1. Write `toggleHabit(id)` that flips `done` for the habit with that id, using `map`.
+2. In each row, wrap the name `Text` in a `Pressable` with `testID="toggle"` and `style={styles.toggle}` that calls `toggleHabit(item.id)`.
+3. The row `View` (`testID="habit"`) uses `[styles.row, item.done && styles.rowDone]`.
+4. The name `Text` shows `✓ ` before the name when done, e.g. `✓ Drink water`, and just the name otherwise.$cq$, $cq$`<Text testID="habitName" style={styles.name}>{item.done ? "✓ " : ""}{item.name}</Text>`$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, FlatList, StyleSheet } from "react-native";
+
+const STARTER_HABITS = [
+  { id: "h1", name: "Drink water", done: false },
+  { id: "h2", name: "Stretch for 10 min", done: false },
+  { id: "h3", name: "Read 20 pages", done: false },
+];
+
+export default function App() {
+  const [habits, setHabits] = useState(STARTER_HABITS);
+  const [newName, setNewName] = useState("");
+  const [nextId, setNextId] = useState(4);
+
+  function addHabit() {
+    const name = newName.trim();
+    if (name === "") return;
+    setHabits([...habits, { id: "h" + nextId, name, done: false }]);
+    setNextId(nextId + 1);
+    setNewName("");
+  }
+
+  // Step 3: write toggleHabit here, then make each row pressable
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌟 My Habits</Text>
+      <View style={styles.addRow}>
+        <TextInput
+          testID="newHabit"
+          style={styles.input}
+          placeholder="New habit"
+          value={newName}
+          onChangeText={setNewName}
+          onSubmitEditing={addHabit}
+        />
+        <Button testID="addHabit" title="Add" onPress={addHabit} />
+      </View>
+      <FlatList
+        data={habits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View testID="habit" style={styles.row}>
+            <Text testID="habitName" style={styles.name}>{item.name}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, backgroundColor: "#f8fafc" },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 12 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  progress: { fontSize: 16, fontWeight: "600", color: "#334155" },
+  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  addRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  input: { flex: 1, borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "white" },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: "white", padding: 14, borderRadius: 12, marginBottom: 8 },
+  rowDone: { backgroundColor: "#dcfce7" },
+  toggle: { flex: 1 },
+  name: { fontSize: 17 },
+  delete: { fontSize: 18 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Pressing a habit ticks it off","value":"(await press($$(tid(\"toggle\"))[0]), text($$(tid(\"habitName\"))[0]) === \"✓ Drink water\" && css($$(tid(\"habit\"))[0]).backgroundColor === \"rgb(220, 252, 231)\")"},{"type":"expr","name":"Other habits stay unticked","value":"(await press($$(tid(\"toggle\"))[1]), text($$(tid(\"habitName\"))[0]) === \"Drink water\" && text($$(tid(\"habitName\"))[1]) === \"✓ Stretch for 10 min\" && css($$(tid(\"habit\"))[0]).backgroundColor === \"rgb(255, 255, 255)\")"},{"type":"expr","name":"Pressing again unticks it","value":"(await press($$(tid(\"toggle\"))[2]), await press($$(tid(\"toggle\"))[2]), text($$(tid(\"habitName\"))[2]) === \"Read 20 pages\" && css($$(tid(\"habit\"))[2]).backgroundColor === \"rgb(255, 255, 255)\")"},{"type":"expr","name":"New habits can be ticked too","value":"(await type(tid(\"newHabit\"), \"Journal\"), await press(tid(\"addHabit\")), await press($$(tid(\"toggle\"))[3]), text($$(tid(\"habitName\"))[3]) === \"✓ Journal\")"},{"type":"code","name":"Uses map to update","value":"/habits\\.map\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-habits-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Delete a Habit$cq$, $cq$Removing an item is a job for `filter`: keep every habit **except** the one with the given id.
+
+```jsx
+setHabits(habits.filter((h) => h.id !== id));
+```
+
+Like `map`, `filter` returns a brand-new array, so React re-renders and the `FlatList` drops the row. Put the delete button **next to** the toggle `Pressable`, not inside it, so a tap on 🗑️ doesn't also tick the habit.$cq$, $cq$1. Write `deleteHabit(id)` that removes the habit with that id using `filter`.
+2. In each row, after the toggle `Pressable`, add a second `Pressable` with `testID="delete"` that calls `deleteHabit(item.id)`. Inside it, a `Text` with `style={styles.delete}` shows `🗑️`.$cq$, $cq$`<Pressable testID="delete" onPress={() => deleteHabit(item.id)}><Text style={styles.delete}>🗑️</Text></Pressable>`$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, FlatList, Pressable, StyleSheet } from "react-native";
+
+const STARTER_HABITS = [
+  { id: "h1", name: "Drink water", done: false },
+  { id: "h2", name: "Stretch for 10 min", done: false },
+  { id: "h3", name: "Read 20 pages", done: false },
+];
+
+export default function App() {
+  const [habits, setHabits] = useState(STARTER_HABITS);
+  const [newName, setNewName] = useState("");
+  const [nextId, setNextId] = useState(4);
+
+  function addHabit() {
+    const name = newName.trim();
+    if (name === "") return;
+    setHabits([...habits, { id: "h" + nextId, name, done: false }]);
+    setNextId(nextId + 1);
+    setNewName("");
+  }
+
+  function toggleHabit(id) {
+    setHabits(habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h)));
+  }
+
+  // Step 4: write deleteHabit here, then add a delete button to each row
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌟 My Habits</Text>
+      <View style={styles.addRow}>
+        <TextInput
+          testID="newHabit"
+          style={styles.input}
+          placeholder="New habit"
+          value={newName}
+          onChangeText={setNewName}
+          onSubmitEditing={addHabit}
+        />
+        <Button testID="addHabit" title="Add" onPress={addHabit} />
+      </View>
+      <FlatList
+        data={habits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View testID="habit" style={[styles.row, item.done && styles.rowDone]}>
+            <Pressable testID="toggle" style={styles.toggle} onPress={() => toggleHabit(item.id)}>
+              <Text testID="habitName" style={styles.name}>{item.done ? "✓ " : ""}{item.name}</Text>
+            </Pressable>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, backgroundColor: "#f8fafc" },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 12 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  progress: { fontSize: 16, fontWeight: "600", color: "#334155" },
+  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  addRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  input: { flex: 1, borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "white" },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: "white", padding: 14, borderRadius: 12, marginBottom: 8 },
+  rowDone: { backgroundColor: "#dcfce7" },
+  toggle: { flex: 1 },
+  name: { fontSize: 17 },
+  delete: { fontSize: 18 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Each row has a delete button","value":"$$(tid(\"delete\")).length === 3 && text($$(tid(\"delete\"))[0]) === \"🗑️\""},{"type":"expr","name":"Deleting removes only that habit","value":"(await press($$(tid(\"delete\"))[1]), $$(tid(\"habit\")).length === 2 && text($$(tid(\"habitName\"))[0]) === \"Drink water\" && text($$(tid(\"habitName\"))[1]) === \"Read 20 pages\")"},{"type":"expr","name":"Deleting doesn't tick the habit","value":"(await press($$(tid(\"delete\"))[2]), text($$(tid(\"habitName\"))[0]) === \"Drink water\" && text($$(tid(\"habitName\"))[1]) === \"Stretch for 10 min\")"},{"type":"expr","name":"All habits can be deleted, and new ones still added","value":"(await press($$(tid(\"delete\"))[0]), await press($$(tid(\"delete\"))[0]), await press($$(tid(\"delete\"))[0]), $$(tid(\"habit\")).length === 0 && (await type(tid(\"newHabit\"), \"Sleep by 11\"), await press(tid(\"addHabit\")), text(tid(\"habitName\")) === \"Sleep by 11\"))"},{"type":"code","name":"Uses filter to delete","value":"/habits\\.filter\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$rn-habits-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Progress and Filter$cq$, $cq$The finishing touch: a header that shows progress, and a `Switch` that hides finished habits. Neither needs new list state. Both are **computed** from `habits` on every render:
+
+```jsx
+const doneCount = habits.filter((h) => h.done).length;
+const visible = hideDone ? habits.filter((h) => !h.done) : habits;
+```
+
+Give the `FlatList` `data={visible}` but keep counting from the full `habits` array, so the progress stays correct even when rows are hidden. Your Habit Tracker is complete! 🎉$cq$, $cq$1. Add a `hideDone` state starting as `false`.
+2. Between the title and the input row, add a `View` with `style={styles.header}` containing:
+   - a `Text` `testID="progress"` (`style={styles.progress}`) reading e.g. `1 of 3 done` (done habits of all habits);
+   - a `View` with `style={styles.filterRow}` holding a `Text` `Hide done` and a `Switch` with `testID="hideDone"` controlled by `hideDone`.
+3. When `hideDone` is on, the `FlatList` shows only habits that are not done.$cq$, $cq$Compute `doneCount` and `visible` before `return`, then `<Text testID="progress">{doneCount} of {habits.length} done</Text>` and `data={visible}`.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Button, FlatList, Pressable, StyleSheet } from "react-native";
+
+const STARTER_HABITS = [
+  { id: "h1", name: "Drink water", done: false },
+  { id: "h2", name: "Stretch for 10 min", done: false },
+  { id: "h3", name: "Read 20 pages", done: false },
+];
+
+export default function App() {
+  const [habits, setHabits] = useState(STARTER_HABITS);
+  const [newName, setNewName] = useState("");
+  const [nextId, setNextId] = useState(4);
+
+  function addHabit() {
+    const name = newName.trim();
+    if (name === "") return;
+    setHabits([...habits, { id: "h" + nextId, name, done: false }]);
+    setNextId(nextId + 1);
+    setNewName("");
+  }
+
+  function toggleHabit(id) {
+    setHabits(habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h)));
+  }
+
+  function deleteHabit(id) {
+    setHabits(habits.filter((h) => h.id !== id));
+  }
+
+  // Step 5: add hideDone state, then compute doneCount and the visible habits
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🌟 My Habits</Text>
+      {/* Step 5: add the progress header with the Switch here */}
+      <View style={styles.addRow}>
+        <TextInput
+          testID="newHabit"
+          style={styles.input}
+          placeholder="New habit"
+          value={newName}
+          onChangeText={setNewName}
+          onSubmitEditing={addHabit}
+        />
+        <Button testID="addHabit" title="Add" onPress={addHabit} />
+      </View>
+      <FlatList
+        data={habits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View testID="habit" style={[styles.row, item.done && styles.rowDone]}>
+            <Pressable testID="toggle" style={styles.toggle} onPress={() => toggleHabit(item.id)}>
+              <Text testID="habitName" style={styles.name}>{item.done ? "✓ " : ""}{item.name}</Text>
+            </Pressable>
+            <Pressable testID="delete" onPress={() => deleteHabit(item.id)}>
+              <Text style={styles.delete}>🗑️</Text>
+            </Pressable>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, backgroundColor: "#f8fafc" },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 12 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  progress: { fontSize: 16, fontWeight: "600", color: "#334155" },
+  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  addRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  input: { flex: 1, borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "white" },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: "white", padding: 14, borderRadius: 12, marginBottom: 8 },
+  rowDone: { backgroundColor: "#dcfce7" },
+  toggle: { flex: 1 },
+  name: { fontSize: 17 },
+  delete: { fontSize: 18 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Progress starts at 0 of 3 done","value":"text(tid(\"progress\")) === \"0 of 3 done\""},{"type":"expr","name":"Ticking habits updates progress","value":"(await press($$(tid(\"toggle\"))[0]), await press($$(tid(\"toggle\"))[2]), text(tid(\"progress\")) === \"2 of 3 done\")"},{"type":"expr","name":"Adding and deleting update the total","value":"(await type(tid(\"newHabit\"), \"Call grandma\"), await press(tid(\"addHabit\")), await press($$(tid(\"toggle\"))[3]), await press($$(tid(\"delete\"))[0]), text(tid(\"progress\")) === \"1 of 3 done\")"},{"type":"expr","name":"Hide done hides finished habits but keeps the count","value":"(await press($$(tid(\"toggle\"))[1]), await click(tid(\"hideDone\") + \" input\"), $$(tid(\"habit\")).length === 2 && text($$(tid(\"habitName\"))[1]) === \"Read 20 pages\" && text(tid(\"progress\")) === \"1 of 3 done\")"},{"type":"expr","name":"Turning the Switch off shows them again","value":"(await press($$(tid(\"toggle\"))[1]), await click(tid(\"hideDone\") + \" input\"), await click(tid(\"hideDone\") + \" input\"), $$(tid(\"habit\")).length === 3 && text($$(tid(\"habitName\"))[1]) === \"✓ Stretch for 10 min\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$rn-screens$cq$, $cq$Screens and Modals$cq$, $cq$## Switch screens with state
+```jsx
+const [screen, setScreen] = useState("home");
+
+if (screen === "settings") {
+  return <SettingsScreen onBack={() => setScreen("home")} />;
+}
+return <HomeScreen onOpen={() => setScreen("settings")} />;
+```
+Real apps use **React Navigation** or **Expo Router**; the idea is the same.
+
+## Detail screen for a tapped item
+```jsx
+const [selectedId, setSelectedId] = useState(null);
+const selected = items.find((it) => it.id === selectedId);
+
+if (selected) {
+  return (
+    <View>
+      <Pressable onPress={() => setSelectedId(null)}>
+        <Text>‹ Back</Text>
+      </Pressable>
+      <Text>{selected.name}</Text>
+    </View>
+  );
+}
+```
+| State value | Shows |
+|---|---|
+| `null` | the list |
+| an id | the detail screen |
+
+## Modal
+```jsx
+<Modal visible={open} transparent animationType="slide">
+  <View style={styles.backdrop}>
+    <View style={styles.sheet}>
+      <Text>Saved!</Text>
+      <Pressable onPress={() => setOpen(false)}>
+        <Text>Close</Text>
+      </Pressable>
+    </View>
+  </View>
+</Modal>
+```
+| Prop | Meaning |
+|---|---|
+| `visible` | shown while `true` |
+| `transparent` | screen behind stays visible |
+| `animationType` | `"none"`, `"slide"` or `"fade"` |
+
+## Bottom tab bar
+```jsx
+<View style={{ flex: 1 }}>
+  <View style={{ flex: 1 }}>{/* content */}</View>
+  <View style={{ flexDirection: "row" }}>
+    <Pressable
+      style={[styles.tab, tab === "home" && styles.activeTab]}
+      onPress={() => setTab("home")}
+    >
+      <Text>Home</Text>
+    </Pressable>
+  </View>
+</View>
+```
+Content with `flex: 1` pushes the bar to the bottom; tabs with `flex: 1` share the width.$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-screen-state$cq$, $cq$theory_practice$cq$, $cq$Switching Screens with State$cq$, $cq$Phone apps are made of **screens**: a home screen, a settings screen, a detail screen. There's no URL bar and no links, so how do you move between them?
+
+The simplest way is one piece of state that remembers which screen is showing, and an `if` that picks what to return:
+
+```jsx
+const [screen, setScreen] = useState("home");
+
+if (screen === "profile") {
+  return (
+    <View>
+      <Text>Your profile</Text>
+      <Pressable onPress={() => setScreen("home")}>
+        <Text>Back</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+return (
+  <View>
+    <Text>Home</Text>
+    <Pressable onPress={() => setScreen("profile")}>
+      <Text>Open profile</Text>
+    </Pressable>
+  </View>
+);
+```
+
+Pressing a button changes `screen`, React re-renders, and a completely different screen appears. Real apps usually use a navigation library such as **React Navigation** or **Expo Router**, which adds headers, swipe-back gestures and history. You'll meet those later; under the hood the idea is the same: state decides which screen you see.$cq$, $cq$Give this music player a settings screen.
+
+1. Add a state value `screen` that starts as `"home"`.
+2. The home screen (`testID="homeScreen"`) already exists. Make its `Pressable` with `testID="toSettings"` set `screen` to `"settings"`.
+3. When `screen` is `"settings"`, return a different `View` with `testID="settingsScreen"` instead. It contains a `Text` saying `Settings` and a `Pressable` with `testID="toHome"` and the text `Back`, which sets `screen` back to `"home"`.$cq$, $cq$Put `if (screen === "settings") { return (...); }` before the home screen's `return`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the screen state here
+
+  // If screen is "settings", return the settings screen here
+
+  return (
+    <View testID="homeScreen" style={styles.screen}>
+      <Text style={styles.title}>🎵 Now Playing</Text>
+      <Text>Midnight Drive · Neon Owls</Text>
+      <Pressable testID="toSettings" style={styles.button}>
+        <Text style={styles.buttonText}>Settings</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 12 },
+  title: { fontSize: 24, fontWeight: "700" },
+  button: { backgroundColor: "#7c3aed", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The app starts on the home screen only","value":"$(tid(\"homeScreen\")) !== null && $(tid(\"settingsScreen\")) === null"},{"type":"expr","name":"Settings opens the settings screen instead","value":"(await press(tid(\"toSettings\")), $(tid(\"settingsScreen\")) !== null && $(tid(\"homeScreen\")) === null)"},{"type":"expr","name":"The settings screen says Settings","value":"(await press(tid(\"toSettings\")), text(tid(\"settingsScreen\")).startsWith(\"Settings\"))"},{"type":"expr","name":"Back returns to the home screen","value":"(await press(tid(\"toSettings\")), await press(tid(\"toHome\")), $(tid(\"homeScreen\")) !== null && $(tid(\"settingsScreen\")) === null)"},{"type":"code","name":"Uses a screen state","value":"/useState\\(\\s*[\"']home[\"']\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-screens$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-passing-data$cq$, $cq$theory_practice$cq$, $cq$Opening a Detail Screen$cq$, $cq$A very common mobile pattern: tap a row in a list and a **detail screen** opens for *that* item. Instead of a screen name, store **which item** was tapped. `null` means "no item chosen, show the list":
+
+```jsx
+const [selected, setSelected] = useState(null);
+
+if (selected) {
+  return (
+    <View>
+      <Pressable onPress={() => setSelected(null)}>
+        <Text>‹ Back</Text>
+      </Pressable>
+      <Text>{selected.title}</Text>
+    </View>
+  );
+}
+
+return (
+  <View>
+    {podcasts.map((p) => (
+      <Pressable key={p.id} onPress={() => setSelected(p)}>
+        <Text>{p.title}</Text>
+      </Pressable>
+    ))}
+  </View>
+);
+```
+
+Each row's `onPress` passes its own item to the setter, so the detail screen receives the right data. Setting the state back to `null` is your "back" button. Navigation libraries do the same thing by passing **params** to the next screen.$cq$, $cq$Finish this travel app.
+
+1. Add a state value `selected` that starts as `null`.
+2. Each trip row (`testID="tripRow"`) should set `selected` to its trip when pressed.
+3. When a trip is selected, return a detail screen `View` with `testID="detail"` instead of the list. It contains:
+   - a `Pressable` with `testID="back"` and the text `‹ Back` that sets `selected` back to `null`
+   - a `Text` with `testID="detailCity"` showing the trip's `emoji`, a space and its `city` (e.g. `🗼 Paris`)
+   - a `Text` with `testID="detailDays"` showing the number of days followed by ` days` (e.g. `4 days`)$cq$, $cq$`onPress={() => setSelected(trip)}` on each row, then `if (selected) { return (...); }` above the list's `return`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+const trips = [
+  { id: "t1", city: "Paris", emoji: "🗼", days: 4 },
+  { id: "t2", city: "Kyoto", emoji: "⛩️", days: 7 },
+  { id: "t3", city: "Reykjavik", emoji: "🌋", days: 3 },
+];
+
+export default function App() {
+  // Add the selected state here
+
+  // If a trip is selected, return the detail screen here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>My Trips</Text>
+      {trips.map((trip) => (
+        <Pressable key={trip.id} testID="tripRow" style={styles.row}>
+          <Text>{trip.emoji} {trip.city}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 10 },
+  title: { fontSize: 24, fontWeight: "700" },
+  row: { padding: 14, borderRadius: 10, backgroundColor: "#e0f2fe" },
+  back: { color: "#0284c7", fontWeight: "700" },
+  big: { fontSize: 28, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tapping Kyoto opens its detail screen","value":"(await press($$(tid(\"tripRow\"))[1]), text(tid(\"detailCity\")) === \"⛩️ Kyoto\" && text(tid(\"detailDays\")) === \"7 days\")"},{"type":"expr","name":"Tapping Reykjavik shows its own data","value":"(await press($$(tid(\"tripRow\"))[2]), text(tid(\"detailCity\")) === \"🌋 Reykjavik\" && text(tid(\"detailDays\")) === \"3 days\")"},{"type":"expr","name":"The list is hidden on the detail screen","value":"(await press($$(tid(\"tripRow\"))[0]), $(tid(\"detail\")) !== null && $$(tid(\"tripRow\")).length === 0)"},{"type":"expr","name":"Back returns to the list","value":"(await press($$(tid(\"tripRow\"))[0]), await press(tid(\"back\")), $(tid(\"detail\")) === null && $$(tid(\"tripRow\")).length === 3)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-screens$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-modal$cq$, $cq$theory_practice$cq$, $cq$Pop-Up Sheets with Modal$cq$, $cq$Sometimes you want a panel to slide up **over** the current screen: a confirmation, a filter sheet, a quick tip. React Native has a built-in `Modal` component for this. It shows its children on top of everything else while `visible` is `true`:
+
+```jsx
+const [open, setOpen] = useState(false);
+
+<Modal visible={open} transparent animationType="fade">
+  <View style={styles.backdrop}>
+    <View style={styles.sheet}>
+      <Text>Workout saved! 💪</Text>
+      <Pressable onPress={() => setOpen(false)}>
+        <Text>OK</Text>
+      </Pressable>
+    </View>
+  </View>
+</Modal>
+```
+
+- `visible` is controlled by state, just like showing and hiding anything else.
+- `transparent` keeps the screen underneath visible, so a dim `rgba(...)` backdrop looks like an overlay.
+- `animationType` can be `"none"` (the default), `"slide"` (up from the bottom) or `"fade"`.
+
+A modal never closes by itself: always give the user a button that sets the state back to `false`. Try it in the Preview and watch the sheet slide in.$cq$, $cq$Build a pet-care tip sheet.
+
+1. Add a state value `open` that starts as `false`.
+2. The `Pressable` with `testID="openTips"` (text `Feeding tips`) sets `open` to `true`.
+3. Add a `Modal` with `visible={open}`, `transparent` and `animationType="slide"`.
+4. Inside it, put a backdrop `View` (use `styles.backdrop`) containing a `View` with `testID="sheet"` (use `styles.sheet`). The sheet holds a `Text` saying `Feed your puppy twice a day 🐶` and a `Pressable` with `testID="closeTips"` and the text `Close`, which sets `open` back to `false`.$cq$, $cq$`<Modal visible={open} transparent animationType="slide">` wraps the backdrop and sheet. The close button calls `setOpen(false)`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, Modal, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the open state here
+
+  return (
+    <View style={styles.screen}>
+      <Pressable testID="openTips" style={styles.button}>
+        <Text style={styles.buttonText}>Feeding tips</Text>
+      </Pressable>
+      {/* Add the Modal here */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, justifyContent: "center", alignItems: "center" },
+  button: { backgroundColor: "#f97316", padding: 14, borderRadius: 12 },
+  buttonText: { color: "white", fontWeight: "700" },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 16, borderTopLeftRadius: 20, borderTopRightRadius: 20 },
+  close: { color: "#f97316", fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The sheet is hidden at first","value":"$(tid(\"sheet\")) === null"},{"type":"expr","name":"Pressing Feeding tips opens the sheet","value":"(await press(tid(\"openTips\")), text(tid(\"sheet\")).includes(\"Feed your puppy twice a day 🐶\"))"},{"type":"expr","name":"Close hides the sheet again","value":"(await press(tid(\"openTips\")), await press(tid(\"closeTips\")), !$(tid(\"sheet\")) || css(tid(\"sheet\")).pointerEvents === \"none\")"},{"type":"code","name":"The Modal is transparent and slides in","value":"/<Modal\\b(?=[^>]*\\btransparent\\b)(?=[^>]*animationType=[\"']slide[\"'])/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-screens$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-tab-bar$cq$, $cq$theory_practice$cq$, $cq$Building a Bottom Tab Bar$cq$, $cq$Many apps have a **tab bar** at the bottom of the screen: a row of buttons that swap the main content. You can build a simple one with what you already know: a `tab` state, a row of `Pressable`s, and a style array to highlight the active tab.
+
+```jsx
+const [tab, setTab] = useState("feed");
+
+<View style={styles.screen}>
+  <View style={styles.content}>
+    <Text>{tab === "feed" ? "Latest posts" : "Your messages"}</Text>
+  </View>
+  <View style={styles.tabBar}>
+    <Pressable
+      style={[styles.tab, tab === "feed" && styles.activeTab]}
+      onPress={() => setTab("feed")}
+    >
+      <Text>Feed</Text>
+    </Pressable>
+    {/* ...more tabs */}
+  </View>
+</View>
+```
+
+The layout trick: the screen has `flex: 1`, the content area has `flex: 1` so it takes all the free space, and that pushes the tab bar to the bottom. The tab bar uses `flexDirection: "row"`, and each tab gets `flex: 1` so they share the width equally. Navigation libraries offer ready-made tab bars, but they work just like this.$cq$, $cq$Finish the fitness app's tab bar.
+
+1. Add a state value `tab` that starts as `"today"`.
+2. The `Text` with `testID="content"` shows a different message per tab:
+   - `"today"` → `6,240 steps today`
+   - `"stats"` → `Best week: 52,000 steps`
+   - `"profile"` → `Runner since 2024`
+3. In the tab bar (`styles.tabBar`, already a row), make the three tabs (`testID="tab-today"`, `"tab-stats"`, `"tab-profile"`) set `tab` to `"today"`, `"stats"` and `"profile"` when pressed.
+4. Give the active tab the extra style `styles.activeTab` using a style array, e.g. `style={[styles.tab, tab === "today" && styles.activeTab]}`.$cq$, $cq$Make a small object `const messages = { today: "...", stats: "...", profile: "..." };` and show `messages[tab]`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Add the tab state here
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.content}>
+        <Text testID="content" style={styles.message}>6,240 steps today</Text>
+      </View>
+      <View style={styles.tabBar}>
+        {/* Wire up the tabs and highlight the active one */}
+        <Pressable testID="tab-today" style={styles.tab}>
+          <Text>🏃 Today</Text>
+        </Pressable>
+        <Pressable testID="tab-stats" style={styles.tab}>
+          <Text>📊 Stats</Text>
+        </Pressable>
+        <Pressable testID="tab-profile" style={styles.tab}>
+          <Text>👤 Profile</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  content: { flex: 1, justifyContent: "center", alignItems: "center" },
+  message: { fontSize: 22, fontWeight: "700" },
+  tabBar: { flexDirection: "row", borderTopWidth: 1, borderColor: "#e5e7eb" },
+  tab: { flex: 1, alignItems: "center", paddingVertical: 14 },
+  activeTab: { backgroundColor: "#dcfce7" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on the Today tab","value":"text(tid(\"content\")) === \"6,240 steps today\" && css(tid(\"tab-today\")).backgroundColor === \"rgb(220, 252, 231)\""},{"type":"expr","name":"The Stats tab shows the best week","value":"(await press(tid(\"tab-stats\")), text(tid(\"content\")) === \"Best week: 52,000 steps\")"},{"type":"expr","name":"The Profile tab shows the profile message","value":"(await press(tid(\"tab-profile\")), text(tid(\"content\")) === \"Runner since 2024\")"},{"type":"expr","name":"Only the pressed tab is highlighted","value":"(await press(tid(\"tab-stats\")), css(tid(\"tab-stats\")).backgroundColor === \"rgb(220, 252, 231)\" && css(tid(\"tab-today\")).backgroundColor !== \"rgb(220, 252, 231)\")"},{"type":"expr","name":"The tab bar is a row","value":"css(tid(\"tab-today\")).flexGrow === \"1\" && css($(tid(\"tab-today\")).parentElement).flexDirection === \"row\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-screens$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-rn-screens$cq$, $cq$mastery$cq$, $cq$Recap: Screens and Modals$cq$, $cq$Quick recap of this chapter:
+
+- A `screen` state plus an early `return` swaps whole screens.
+- Storing the tapped **item** (or `null`) gives you a detail screen with a back button.
+- `<Modal visible={open} transparent animationType="slide">` shows a sheet on top; a button sets the state back to `false` to close it.
+- A row of `Pressable`s with a style array makes a tab bar.
+
+Now combine screens, a modal and shared state in one small wallet app.$cq$, $cq$Build a pocket-money wallet with two screens and a modal. Keep three state values: `screen` (starts `"home"`), `balance` (starts `120`) and `addOpen` (starts `false`).
+
+**Home screen** (`View` with `testID="home"`):
+- a `Text` with `testID="balance"` showing `$` and the balance, e.g. `$120`
+- a `Pressable` with `testID="openAdd"` and text `Add money` that opens the modal
+- a `Pressable` with `testID="openHistory"` and text `History` that switches `screen` to `"history"`
+
+**Modal** (`transparent`, `animationType="slide"`, `visible={addOpen}`), containing a `View` with `testID="addSheet"` with:
+- a `Pressable` with `testID="add10"` and text `+ $10` that adds 10 to the balance **and** closes the modal
+- a `Pressable` with `testID="cancel"` and text `Cancel` that just closes the modal
+
+**History screen** (`View` with `testID="history"`, shown instead of home):
+- a `Text` saying `Current balance: $` and the balance, with `testID="summary"` (e.g. `Current balance: $130`)
+- a `Pressable` with `testID="back"` and text `‹ Back` that returns to `"home"`$cq$, $cq$The modal can live inside the home screen's `View`. In the `+ $10` handler call both `setBalance(balance + 10)` and `setAddOpen(false)`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, Modal, StyleSheet } from "react-native";
+
+export default function App() {
+  const [balance, setBalance] = useState(120);
+  // Add the screen and addOpen state here
+
+  // Return the history screen when screen is "history"
+
+  return (
+    <View testID="home" style={styles.screen}>
+      <Text style={styles.label}>Wallet 👛</Text>
+      <Text testID="balance" style={styles.balance}>${balance}</Text>
+      {/* Add the Add money and History buttons, and the Modal */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 12 },
+  label: { fontSize: 16, color: "#6b7280" },
+  balance: { fontSize: 40, fontWeight: "700" },
+  button: { backgroundColor: "#0f766e", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on home with $120 and no sheet","value":"text(tid(\"balance\")) === \"$120\" && $(tid(\"addSheet\")) === null"},{"type":"expr","name":"+ $10 adds money and closes the modal","value":"(await press(tid(\"openAdd\")), await press(tid(\"add10\")), text(tid(\"balance\")) === \"$130\" && (!$(tid(\"addSheet\")) || css(tid(\"addSheet\")).pointerEvents === \"none\"))"},{"type":"expr","name":"Cancel closes without adding","value":"(await press(tid(\"openAdd\")), await press(tid(\"cancel\")), text(tid(\"balance\")) === \"$120\" && (!$(tid(\"addSheet\")) || css(tid(\"addSheet\")).pointerEvents === \"none\"))"},{"type":"expr","name":"History shows the current balance","value":"(await press(tid(\"openAdd\")), await press(tid(\"add10\")), await press(tid(\"openHistory\")), $(tid(\"home\")) === null && text(tid(\"summary\")) === \"Current balance: $130\")"},{"type":"expr","name":"Back returns home","value":"(await press(tid(\"openHistory\")), await press(tid(\"back\")), $(tid(\"history\")) === null && text(tid(\"balance\")) === \"$120\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-screens$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$rn-effects$cq$, $cq$Effects and Platform$cq$, $cq$## useEffect
+```jsx
+import { useState, useEffect } from "react";
+
+useEffect(() => {
+  console.log("Track changed to " + track);
+}, [track]);
+```
+Runs **after** the screen is drawn.
+
+| Dependency array | Runs |
+|---|---|
+| `[track]` | first render + when `track` changes |
+| `[]` | once, after the first render |
+| none | after every render |
+
+## Timer with cleanup
+```jsx
+useEffect(() => {
+  if (!running) return;
+  const id = setInterval(() => {
+    setSeconds((s) => s + 1);
+  }, 1000);
+  return () => clearInterval(id);
+}, [running]);
+```
+- The returned function is the **cleanup**: it runs before the effect re-runs and when the component goes away.
+- Use an updater `(s) => s + 1` inside timers to avoid stale values.
+
+## Platform
+```jsx
+import { Platform } from "react-native";
+
+<Text>Running on {Platform.OS}</Text>
+
+const label = Platform.select({
+  ios: "Done",
+  android: "OK",
+  default: "Close",
+});
+
+const styles = StyleSheet.create({
+  header: { paddingTop: Platform.OS === "ios" ? 48 : 16 },
+});
+```
+| Where | `Platform.OS` |
+|---|---|
+| iPhone | `"ios"` |
+| Android | `"android"` |
+| CodeQuest Preview | `"web"` (so `select` uses `default`) |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-useeffect$cq$, $cq$theory_practice$cq$, $cq$Side Effects with useEffect$cq$, $cq$Rendering should only *describe* the screen. Work that reaches outside the component, like logging, saving, starting a timer or loading data, is a **side effect**, and it belongs in `useEffect`:
+
+```jsx
+import { useState, useEffect } from "react";
+
+const [song, setSong] = useState("Sunrise");
+
+useEffect(() => {
+  console.log("Playing " + song);
+}, [song]);
+```
+
+React runs the effect function **after** the screen has been drawn. The array at the end is the **dependency array**, and it decides *when* the effect runs again:
+
+| Dependency array | The effect runs... |
+|---|---|
+| `[song]` | after the first render, then whenever `song` changes |
+| `[]` | once, after the first render |
+| left out | after every render (rarely what you want) |
+
+So if some other state changes (say a `volume` slider), the effect above stays quiet. It only re-runs when one of its dependencies changes. Open the **Console** tab to watch effects fire.$cq$, $cq$In this plant app, log which plant is being viewed, but only when the plant changes.
+
+1. Import `useEffect` from `"react"`.
+2. Add an effect that runs `console.log("Now viewing " + plant)`, with `[plant]` as its dependency array.
+3. Remove the `console.log` from the component body: right now it runs on every render, even when you press `Like`.
+
+When the app opens the console should show `Now viewing Fern`. Pressing `testID="pick-cactus"` logs `Now viewing Cactus`, but pressing `testID="like"` must not log anything.$cq$, $cq$`useEffect(() => { console.log("Now viewing " + plant); }, [plant]);` goes right after the `useState` lines.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  const [plant, setPlant] = useState("Fern");
+  const [likes, setLikes] = useState(0);
+
+  // Move this into a useEffect that only runs when plant changes
+  console.log("Now viewing " + plant);
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="plant" style={styles.title}>🪴 {plant}</Text>
+      <Text testID="likes">{likes} likes</Text>
+      <View style={styles.row}>
+        <Pressable testID="pick-fern" style={styles.chip} onPress={() => setPlant("Fern")}>
+          <Text>Fern</Text>
+        </Pressable>
+        <Pressable testID="pick-cactus" style={styles.chip} onPress={() => setPlant("Cactus")}>
+          <Text>Cactus</Text>
+        </Pressable>
+        <Pressable testID="like" style={styles.chip} onPress={() => setLikes(likes + 1)}>
+          <Text>♥ Like</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 8 },
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, backgroundColor: "#dcfce7" },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses useEffect","value":"/useEffect\\(/"},{"type":"expr","name":"Logs Now viewing Fern when the app opens","value":"logs().join(\"|\") === \"Now viewing Fern\""},{"type":"expr","name":"Picking Cactus logs Now viewing Cactus","value":"(await press(tid(\"pick-cactus\")), logs().join(\"|\") === \"Now viewing Fern|Now viewing Cactus\")"},{"type":"expr","name":"Liking does not log again","value":"(await press(tid(\"like\")), await press(tid(\"like\")), text(tid(\"likes\")) === \"2 likes\" && logs().length === 1)"},{"type":"code","name":"The effect depends on plant","value":"/\\}\\s*,\\s*\\[\\s*plant\\s*\\]\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-timers$cq$, $cq$theory_practice$cq$, $cq$Timers and Cleanup$cq$, $cq$Countdowns, stopwatches and "resend code in 30s" labels all use a timer. Start it in a `useEffect` and **return a cleanup function** that stops it:
+
+```jsx
+const [seconds, setSeconds] = useState(0);
+const [running, setRunning] = useState(false);
+
+useEffect(() => {
+  if (!running) return;
+  const id = setInterval(() => {
+    setSeconds((s) => s + 1);
+  }, 1000);
+  return () => clearInterval(id);
+}, [running]);
+```
+
+How it works:
+
+- When `running` becomes `true`, the effect starts an interval that ticks every 1000 ms.
+- The **updater function** `(s) => s + 1` always gets the latest value, so the timer never uses a stale number.
+- When `running` changes again, or the screen goes away, React calls the cleanup first, and `clearInterval` stops the old timer. Without it, timers pile up and keep running in the background, draining the phone's battery.
+
+Press start in the Preview and watch the number change.$cq$, $cq$Build a workout rest timer that counts **down** from 10.
+
+1. Add a state value `running` that starts as `false`.
+2. `Start` (`testID="start"`) sets `running` to `true`; `Pause` (`testID="pause"`) sets it to `false`.
+3. Add a `useEffect` with `[running]` as dependencies. When `running` is `true`, start a `setInterval` that runs every `1000` ms and lowers `seconds` by 1 with an updater function, never going below `0`. Return a cleanup that calls `clearInterval`.
+
+The `Text` with `testID="time"` already shows the seconds followed by `s` (e.g. `10s`, then `9s`).$cq$, $cq$Inside the interval: `setSeconds((s) => (s > 0 ? s - 1 : 0));`. Don't forget `return () => clearInterval(id);`.$cq$, $cq$import { useState, useEffect } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  const [seconds, setSeconds] = useState(10);
+  // Add the running state here
+
+  // Add the timer effect here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.label}>Rest</Text>
+      <Text testID="time" style={styles.time}>{seconds}s</Text>
+      <View style={styles.row}>
+        <Pressable testID="start" style={styles.button}>
+          <Text style={styles.buttonText}>Start</Text>
+        </Pressable>
+        <Pressable testID="pause" style={styles.button}>
+          <Text style={styles.buttonText}>Pause</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
+  label: { fontSize: 18, color: "#6b7280" },
+  time: { fontSize: 64, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 12 },
+  button: { backgroundColor: "#ef4444", paddingVertical: 12, paddingHorizontal: 20, borderRadius: 10 },
+  buttonText: { color: "white", fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The timer waits until Start is pressed","value":"(await wait(1100), text(tid(\"time\")) === \"10s\")"},{"type":"expr","name":"After Start it counts down to 9s","value":"(await press(tid(\"start\")), await wait(1100), text(tid(\"time\")) === \"9s\")"},{"type":"expr","name":"Pause stops the countdown","value":"(await press(tid(\"start\")), await press(tid(\"pause\")), await wait(1100), text(tid(\"time\")) === \"10s\")"},{"type":"code","name":"Uses setInterval in an effect","value":"/useEffect\\([\\s\\S]*setInterval\\(/"},{"type":"code","name":"Cleans up with clearInterval","value":"/clearInterval\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-platform$cq$, $cq$theory_practice$cq$, $cq$iOS, Android and Platform$cq$, $cq$One React Native codebase runs on iPhone and Android, but sometimes you want small differences: a taller header under the iPhone notch, different wording, a shadow on iOS and `elevation` on Android. The `Platform` module tells you where the app is running:
+
+```jsx
+import { Platform, Text } from "react-native";
+
+<Text>You're on {Platform.OS}</Text>
+
+const backHint = Platform.select({
+  ios: "Swipe right to go back",
+  android: "Tap the back arrow",
+  default: "Use the back button",
+});
+```
+
+- `Platform.OS` is `"ios"`, `"android"` or `"web"`.
+- `Platform.select({...})` returns the value for the current platform, or `default` if there's no matching key.
+
+It works inside styles too: `paddingTop: Platform.OS === "ios" ? 48 : 16`.
+
+**In CodeQuest** the Preview runs on react-native-web, so `Platform.OS` is `"web"` and `Platform.select` picks `default`. On a real phone the same code would choose the `ios` or `android` value.$cq$, $cq$Make this weather screen platform-aware. Import `Platform` from `"react-native"`.
+
+1. The `Text` with `testID="os"` shows `Running on ` followed by `Platform.OS` (in the Preview: `Running on web`). Don't type the word `web` yourself.
+2. The `Text` with `testID="tip"` shows the result of `Platform.select` with these values:
+   - `ios`: `Pull down to refresh`
+   - `android`: `Swipe down to refresh`
+   - `default`: `Press R to refresh`
+3. In `styles.header` (the `View` with `testID="header"`), set `paddingTop` to `48` on iOS and `16` everywhere else, using `Platform.OS === "ios"`.$cq$, $cq$`const tip = Platform.select({ ios: "...", android: "...", default: "..." });` then `<Text testID="tip">{tip}</Text>`.$cq$, $cq$import { View, Text, StyleSheet } from "react-native";
+
+// Use Platform.select to pick the refresh tip here
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <View testID="header" style={styles.header}>
+        <Text style={styles.title}>⛅ Lisbon · 21°</Text>
+      </View>
+      <Text testID="os">Running on ...</Text>
+      <Text testID="tip">...</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, gap: 8 },
+  header: { paddingTop: 0, paddingHorizontal: 16, paddingBottom: 16, backgroundColor: "#38bdf8" },
+  title: { fontSize: 24, fontWeight: "700", color: "white" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows Running on web","value":"text(tid(\"os\")) === \"Running on web\""},{"type":"nocode","name":"Uses Platform.OS instead of typing web","value":"/Running on web/"},{"type":"expr","name":"The tip comes from the default value","value":"text(tid(\"tip\")) === \"Press R to refresh\""},{"type":"code","name":"Uses Platform.select with ios and android values","value":"/Platform\\.select\\(\\s*\\{[\\s\\S]*ios\\s*:[\\s\\S]*android\\s*:[\\s\\S]*default\\s*:/"},{"type":"expr","name":"The header has 16 top padding in the Preview","value":"css(tid(\"header\")).paddingTop === \"16px\""},{"type":"code","name":"paddingTop is 48 on iOS, 16 elsewhere","value":"/paddingTop:\\s*Platform\\.OS\\s*===\\s*[\"']ios[\"']\\s*\\?\\s*48\\s*:\\s*16/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rn-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-rn-effects$cq$, $cq$mastery$cq$, $cq$Recap: Effects and Platform$cq$, $cq$Quick recap:
+
+- `useEffect(fn, [deps])` runs after rendering, then again only when a dependency changes.
+- A timer starts inside an effect and is stopped by the **cleanup** it returns: `return () => clearInterval(id);`.
+- Updater functions like `setSeconds((s) => s + 1)` keep timers from using stale values.
+- `Platform.OS` and `Platform.select` adapt the app to iOS, Android or web (the Preview is `"web"`).
+
+Put it all together in a study focus timer.$cq$, $cq$Build a study stopwatch that counts **up**. Keep two state values: `seconds` (starts `0`) and `running` (starts `false`).
+
+1. The `Text` with `testID="elapsed"` shows the seconds followed by `s` (e.g. `0s`, `1s`).
+2. The `Pressable` with `testID="toggle"` switches `running` on and off. Its `Text` reads `Start` when stopped and `Pause` while running.
+3. The `Pressable` with `testID="reset"` (text `Reset`) stops the timer and sets `seconds` back to `0`.
+4. A `useEffect` with `[running]` as dependencies starts a `setInterval` every `1000` ms while running (adding 1 with an updater function) and cleans it up with `clearInterval`.
+5. The same effect also logs `Timer running` when `running` is `true` and `Timer paused` when it's `false`. (So the console shows `Timer paused` when the app opens.)
+6. The `Text` with `testID="footer"` shows `Focus mode on ` followed by `Platform.OS` (in the Preview: `Focus mode on web`).$cq$, $cq$Start the effect with `console.log(running ? "Timer running" : "Timer paused");`, then `if (!running) return;` before creating the interval.$cq$, $cq$import { useState, useEffect } from "react";
+import { View, Text, Pressable, StyleSheet, Platform } from "react-native";
+
+export default function App() {
+  // Add seconds and running state, and the timer effect
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.label}>📚 Focus session</Text>
+      <Text testID="elapsed" style={styles.time}>0s</Text>
+      <View style={styles.row}>
+        <Pressable testID="toggle" style={styles.button}>
+          <Text style={styles.buttonText}>Start</Text>
+        </Pressable>
+        <Pressable testID="reset" style={styles.button}>
+          <Text style={styles.buttonText}>Reset</Text>
+        </Pressable>
+      </View>
+      <Text testID="footer" style={styles.footer}>Focus mode on ...</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, justifyContent: "center", alignItems: "center", gap: 16 },
+  label: { fontSize: 18, color: "#6b7280" },
+  time: { fontSize: 56, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 12 },
+  button: { backgroundColor: "#4f46e5", paddingVertical: 12, paddingHorizontal: 20, borderRadius: 10 },
+  buttonText: { color: "white", fontWeight: "700" },
+  footer: { color: "#9ca3af" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Start counts up and the button says Pause","value":"(await press(tid(\"toggle\")), await wait(1100), text(tid(\"elapsed\")) === \"1s\" && text(tid(\"toggle\")) === \"Pause\")"},{"type":"expr","name":"Pressing twice pauses before any tick","value":"(await press(tid(\"toggle\")), await press(tid(\"toggle\")), await wait(1100), text(tid(\"elapsed\")) === \"0s\" && text(tid(\"toggle\")) === \"Start\")"},{"type":"expr","name":"The effect logs paused, then running","value":"(await press(tid(\"toggle\")), logs().join(\"|\") === \"Timer paused|Timer running\")"},{"type":"expr","name":"Reset stops and goes back to 0s","value":"(await press(tid(\"toggle\")), await press(tid(\"reset\")), await wait(1100), text(tid(\"elapsed\")) === \"0s\" && text(tid(\"toggle\")) === \"Start\")"},{"type":"expr","name":"Footer uses Platform.OS","value":"text(tid(\"footer\")) === \"Focus mode on web\" && !/Focus mode on web/.test(String(App))"},{"type":"code","name":"Cleans up the interval","value":"/clearInterval\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rn-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$rn-project-recipes$cq$, $cq$Project: Recipe Box$cq$, $cq$## List of cards
+```jsx
+<FlatList
+  data={matches}
+  keyExtractor={(item) => item.id}
+  ListEmptyComponent={<Text>No recipes found</Text>}
+  renderItem={({ item }) => (
+    <Pressable style={styles.card} onPress={() => setSelectedId(item.id)}>
+      <Text>{item.emoji} {item.name}</Text>
+    </Pressable>
+  )}
+/>
+```
+
+## Detail screen by id
+```jsx
+const selected = recipes.find((r) => r.id === selectedId);
+if (selected) {
+  return <View>{/* details + back button */}</View>;
+}
+```
+
+## Toggle an id in an array
+```jsx
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    setFavorites(favorites.filter((f) => f !== id));
+  } else {
+    setFavorites([...favorites, id]);
+  }
+}
+```
+
+## Case-insensitive search
+```jsx
+const matches = recipes.filter((r) =>
+  r.name.toLowerCase().includes(query.toLowerCase())
+);
+```
+Derive the filtered list on each render; don't store it in state.
+
+## One value per item with an object
+```jsx
+const [notes, setNotes] = useState({});
+
+setNotes({ ...notes, [selectedId]: draft });
+notes[selected.id];
+```
+| Pattern | State shape |
+|---|---|
+| Which screen / item | `selectedId` (or `null`) |
+| Favorites | array of ids |
+| Notes | object keyed by id |
+| Modal open | boolean |$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rn-recipes-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Recipe List$cq$, $cq$Time to build a **Recipe Box** app! Over five steps you'll add a list of recipe cards, a detail screen, favorites, search and personal notes.
+
+The data is ready: an array of recipes, each with an `id`, `name`, `emoji`, cooking time in `minutes` and a short `about` text. All the styles you'll need are already in the `StyleSheet` at the bottom.
+
+First, show the recipes as cards in a `FlatList`:
+
+```jsx
+<FlatList
+  data={recipes}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => <Text>{item.name}</Text>}
+/>
+```$cq$, $cq$Below the `Recipe Box` title, add a `FlatList` with `data={recipes}` and a `keyExtractor` that returns each recipe's `id`.
+
+Each item renders a card: a `View` with `testID="recipeCard"` and `style={styles.card}`, containing:
+- a `Text` with `testID="recipeName"` and `style={styles.cardName}` showing the emoji, a space and the name (e.g. `🥞 Fluffy Pancakes`)
+- a `Text` with `testID="recipeTime"` showing the minutes followed by ` min` (e.g. `20 min`)$cq$, $cq$`renderItem={({ item }) => (<View testID="recipeCard" style={styles.card}>...</View>)}`$cq$, $cq$import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const recipes = [
+  { id: "r1", name: "Fluffy Pancakes", emoji: "🥞", minutes: 20, about: "Whisk the batter, let it rest for 5 minutes, then cook on a hot pan." },
+  { id: "r2", name: "Tomato Soup", emoji: "🍅", minutes: 35, about: "Roast tomatoes and garlic, then blend them with warm stock." },
+  { id: "r3", name: "Veggie Tacos", emoji: "🌮", minutes: 25, about: "Fill warm tortillas with spiced beans, corn and fresh salsa." },
+  { id: "r4", name: "Berry Smoothie", emoji: "🍓", minutes: 5, about: "Blend frozen berries, a banana and yogurt until smooth." },
+];
+
+export default function App() {
+  return (
+    <View style={styles.screen}>
+      <Text testID="title" style={styles.title}>Recipe Box</Text>
+      {/* Step 1: render the recipes with a FlatList */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  card: { padding: 16, marginBottom: 10, borderRadius: 14, backgroundColor: "#fff7ed" },
+  cardName: { fontSize: 18, fontWeight: "700" },
+  heart: { color: "#e11d48", fontSize: 18 },
+  back: { color: "#ea580c", fontWeight: "700" },
+  button: { backgroundColor: "#ea580c", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#fdba74", borderRadius: 10, padding: 10 },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a FlatList with a keyExtractor","value":"/<FlatList\\b[\\s\\S]*keyExtractor=/"},{"type":"expr","name":"Shows four recipe cards","value":"$$(tid(\"recipeCard\")).length === 4"},{"type":"expr","name":"Cards show emoji and name","value":"text($$(tid(\"recipeName\"))[0]) === \"🥞 Fluffy Pancakes\" && text($$(tid(\"recipeName\"))[3]) === \"🍓 Berry Smoothie\""},{"type":"expr","name":"Cards show the cooking time","value":"text($$(tid(\"recipeTime\"))[1]) === \"35 min\" && text($$(tid(\"recipeTime\"))[3]) === \"5 min\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rn-recipes-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Detail Screen$cq$, $cq$Tapping a card should open that recipe. Store the tapped recipe's **id** in state, then look the recipe up with `find`:
+
+```jsx
+const [selectedId, setSelectedId] = useState(null);
+const selected = recipes.find((r) => r.id === selectedId);
+
+if (selected) {
+  return <View>{/* detail screen */}</View>;
+}
+```
+
+When nothing is selected, `find` returns `undefined` and the list shows as before. Storing the id (not a copy of the object) is a good habit: the recipe data stays in one place.$cq$, $cq$1. Import `useState` and `Pressable`, and add a state value `selectedId` that starts as `null`.
+2. Turn each card into a `Pressable` (keep `testID="recipeCard"` and `style={styles.card}`) that sets `selectedId` to the recipe's `id`.
+3. Find the selected recipe with `recipes.find(...)`. When there is one, return a `View` with `testID="detail"` and `style={styles.screen}` instead of the list, containing:
+   - a `Pressable` with `testID="back"` and a `Text` `‹ Back` (`style={styles.back}`) that sets `selectedId` back to `null`
+   - a `Text` with `testID="detailName"` (`style={styles.title}`) showing the emoji, a space and the name
+   - a `Text` with `testID="detailAbout"` showing the recipe's `about` text$cq$, $cq$`onPress={() => setSelectedId(item.id)}` on each card, and `const selected = recipes.find((r) => r.id === selectedId);`.$cq$, $cq$import { View, Text, FlatList, StyleSheet } from "react-native";
+
+const recipes = [
+  { id: "r1", name: "Fluffy Pancakes", emoji: "🥞", minutes: 20, about: "Whisk the batter, let it rest for 5 minutes, then cook on a hot pan." },
+  { id: "r2", name: "Tomato Soup", emoji: "🍅", minutes: 35, about: "Roast tomatoes and garlic, then blend them with warm stock." },
+  { id: "r3", name: "Veggie Tacos", emoji: "🌮", minutes: 25, about: "Fill warm tortillas with spiced beans, corn and fresh salsa." },
+  { id: "r4", name: "Berry Smoothie", emoji: "🍓", minutes: 5, about: "Blend frozen berries, a banana and yogurt until smooth." },
+];
+
+export default function App() {
+  // Step 2: add selectedId state and return a detail screen for the selected recipe
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="title" style={styles.title}>Recipe Box</Text>
+      <FlatList
+        data={recipes}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View testID="recipeCard" style={styles.card}>
+            <Text testID="recipeName" style={styles.cardName}>{item.emoji} {item.name}</Text>
+            <Text testID="recipeTime">{item.minutes} min</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  card: { padding: 16, marginBottom: 10, borderRadius: 14, backgroundColor: "#fff7ed" },
+  cardName: { fontSize: 18, fontWeight: "700" },
+  heart: { color: "#e11d48", fontSize: 18 },
+  back: { color: "#ea580c", fontWeight: "700" },
+  button: { backgroundColor: "#ea580c", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#fdba74", borderRadius: 10, padding: 10 },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tapping Tomato Soup opens its details","value":"(await press($$(tid(\"recipeCard\"))[1]), text(tid(\"detailName\")) === \"🍅 Tomato Soup\" && text(tid(\"detailAbout\")) === \"Roast tomatoes and garlic, then blend them with warm stock.\")"},{"type":"expr","name":"Tapping another card shows that recipe","value":"(await press($$(tid(\"recipeCard\"))[3]), text(tid(\"detailName\")) === \"🍓 Berry Smoothie\")"},{"type":"expr","name":"The list is hidden on the detail screen","value":"(await press($$(tid(\"recipeCard\"))[0]), $(tid(\"detail\")) !== null && $$(tid(\"recipeCard\")).length === 0)"},{"type":"expr","name":"Back returns to the list","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"back\")), $(tid(\"detail\")) === null && $$(tid(\"recipeCard\")).length === 4)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rn-recipes-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Favorites$cq$, $cq$Let cooks mark their favorite recipes. Keep an **array of favorite ids** in state. Toggling means: remove the id if it's there, otherwise add it, always creating a new array:
+
+```jsx
+const [saved, setSaved] = useState([]);
+
+function toggleSaved(id) {
+  if (saved.includes(id)) {
+    setSaved(saved.filter((s) => s !== id));
+  } else {
+    setSaved([...saved, id]);
+  }
+}
+```
+
+Because the state lives in `App`, both screens can read it: the detail screen shows the button, and the list shows a heart.$cq$, $cq$1. Add a state value `favorites` that starts as an empty array, and a function `toggleFavorite(id)` that adds or removes an id.
+2. On the detail screen, below the about text, add a `Pressable` with `testID="favorite"` and `style={styles.button}`. Its `Text` (`style={styles.buttonText}`) reads `♡ Favorite` when the recipe is not a favorite and `♥ Favorited` when it is. Pressing it calls `toggleFavorite` with the recipe's id.
+3. On each list card, after the time, show a `Text` with `testID="heart"` and `style={styles.heart}` containing `♥`, but only for favorite recipes.$cq$, $cq$`favorites.includes(selected.id) ? "♥ Favorited" : "♡ Favorite"` for the label, and `{favorites.includes(item.id) && <Text testID="heart" ...>♥</Text>}` on the card.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, FlatList, StyleSheet } from "react-native";
+
+const recipes = [
+  { id: "r1", name: "Fluffy Pancakes", emoji: "🥞", minutes: 20, about: "Whisk the batter, let it rest for 5 minutes, then cook on a hot pan." },
+  { id: "r2", name: "Tomato Soup", emoji: "🍅", minutes: 35, about: "Roast tomatoes and garlic, then blend them with warm stock." },
+  { id: "r3", name: "Veggie Tacos", emoji: "🌮", minutes: 25, about: "Fill warm tortillas with spiced beans, corn and fresh salsa." },
+  { id: "r4", name: "Berry Smoothie", emoji: "🍓", minutes: 5, about: "Blend frozen berries, a banana and yogurt until smooth." },
+];
+
+export default function App() {
+  const [selectedId, setSelectedId] = useState(null);
+  // Step 3: add favorites state and a toggleFavorite function
+  const selected = recipes.find((r) => r.id === selectedId);
+
+  if (selected) {
+    return (
+      <View testID="detail" style={styles.screen}>
+        <Pressable testID="back" onPress={() => setSelectedId(null)}>
+          <Text style={styles.back}>‹ Back</Text>
+        </Pressable>
+        <Text testID="detailName" style={styles.title}>{selected.emoji} {selected.name}</Text>
+        <Text testID="detailAbout">{selected.about}</Text>
+        {/* Step 3: add the favorite button here */}
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="title" style={styles.title}>Recipe Box</Text>
+      <FlatList
+        data={recipes}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Pressable testID="recipeCard" style={styles.card} onPress={() => setSelectedId(item.id)}>
+            <Text testID="recipeName" style={styles.cardName}>{item.emoji} {item.name}</Text>
+            <Text testID="recipeTime">{item.minutes} min</Text>
+            {/* Step 3: show a heart for favorites */}
+          </Pressable>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  card: { padding: 16, marginBottom: 10, borderRadius: 14, backgroundColor: "#fff7ed" },
+  cardName: { fontSize: 18, fontWeight: "700" },
+  heart: { color: "#e11d48", fontSize: 18 },
+  back: { color: "#ea580c", fontWeight: "700" },
+  button: { backgroundColor: "#ea580c", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#fdba74", borderRadius: 10, padding: 10 },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The button starts as ♡ Favorite","value":"(await press($$(tid(\"recipeCard\"))[0]), text(tid(\"favorite\")) === \"♡ Favorite\")"},{"type":"expr","name":"Pressing it shows ♥ Favorited","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"favorite\")), text(tid(\"favorite\")) === \"♥ Favorited\")"},{"type":"expr","name":"Pressing again removes the favorite","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"favorite\")), await press(tid(\"favorite\")), text(tid(\"favorite\")) === \"♡ Favorite\")"},{"type":"expr","name":"Only favorite cards show a heart","value":"(await press($$(tid(\"recipeCard\"))[2]), await press(tid(\"favorite\")), await press(tid(\"back\")), $$(tid(\"heart\")).length === 1 && text($$(tid(\"recipeCard\"))[2]).includes(\"♥\") && !text($$(tid(\"recipeCard\"))[0]).includes(\"♥\"))"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rn-recipes-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Search$cq$, $cq$With a growing recipe box, a search bar helps. Keep the search text in state and **derive** the visible list from it on every render; there's no need to store the filtered list in state:
+
+```jsx
+const matches = songs.filter((s) =>
+  s.title.toLowerCase().includes(query.toLowerCase())
+);
+```
+
+Lowercasing both sides makes the search case-insensitive, so `soup` finds `Tomato Soup`. An empty query matches everything. Give the `FlatList` a `ListEmptyComponent` so users see a friendly message instead of a blank screen when nothing matches.$cq$, $cq$1. Import `TextInput` and add a state value `query` that starts as `""`.
+2. Under the `Recipe Box` title, add a `TextInput` with `testID="search"`, `style={styles.input}`, the placeholder `Search recipes`, `value={query}` and `onChangeText={setQuery}`.
+3. Create `matches`: the recipes whose name contains the query, ignoring upper/lower case. Pass it to the `FlatList` as `data`.
+4. Add `ListEmptyComponent` to the `FlatList`: a `Text` with `testID="empty"` saying `No recipes found`.$cq$, $cq$`const matches = recipes.filter((r) => r.name.toLowerCase().includes(query.toLowerCase()));`$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, FlatList, StyleSheet } from "react-native";
+
+const recipes = [
+  { id: "r1", name: "Fluffy Pancakes", emoji: "🥞", minutes: 20, about: "Whisk the batter, let it rest for 5 minutes, then cook on a hot pan." },
+  { id: "r2", name: "Tomato Soup", emoji: "🍅", minutes: 35, about: "Roast tomatoes and garlic, then blend them with warm stock." },
+  { id: "r3", name: "Veggie Tacos", emoji: "🌮", minutes: 25, about: "Fill warm tortillas with spiced beans, corn and fresh salsa." },
+  { id: "r4", name: "Berry Smoothie", emoji: "🍓", minutes: 5, about: "Blend frozen berries, a banana and yogurt until smooth." },
+];
+
+export default function App() {
+  const [selectedId, setSelectedId] = useState(null);
+  const [favorites, setFavorites] = useState([]);
+  // Step 4: add query state and filter the recipes
+
+  function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+      setFavorites(favorites.filter((f) => f !== id));
+    } else {
+      setFavorites([...favorites, id]);
+    }
+  }
+
+  const selected = recipes.find((r) => r.id === selectedId);
+
+  if (selected) {
+    return (
+      <View testID="detail" style={styles.screen}>
+        <Pressable testID="back" onPress={() => setSelectedId(null)}>
+          <Text style={styles.back}>‹ Back</Text>
+        </Pressable>
+        <Text testID="detailName" style={styles.title}>{selected.emoji} {selected.name}</Text>
+        <Text testID="detailAbout">{selected.about}</Text>
+        <Pressable testID="favorite" style={styles.button} onPress={() => toggleFavorite(selected.id)}>
+          <Text style={styles.buttonText}>{favorites.includes(selected.id) ? "♥ Favorited" : "♡ Favorite"}</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="title" style={styles.title}>Recipe Box</Text>
+      {/* Step 4: add the search TextInput, filter the data and add an empty message */}
+      <FlatList
+        data={recipes}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Pressable testID="recipeCard" style={styles.card} onPress={() => setSelectedId(item.id)}>
+            <Text testID="recipeName" style={styles.cardName}>{item.emoji} {item.name}</Text>
+            <Text testID="recipeTime">{item.minutes} min</Text>
+            {favorites.includes(item.id) && <Text testID="heart" style={styles.heart}>♥</Text>}
+          </Pressable>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  card: { padding: 16, marginBottom: 10, borderRadius: 14, backgroundColor: "#fff7ed" },
+  cardName: { fontSize: 18, fontWeight: "700" },
+  heart: { color: "#e11d48", fontSize: 18 },
+  back: { color: "#ea580c", fontWeight: "700" },
+  button: { backgroundColor: "#ea580c", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#fdba74", borderRadius: 10, padding: 10 },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing soup shows only Tomato Soup","value":"(await type(tid(\"search\"), \"soup\"), $$(tid(\"recipeCard\")).length === 1 && text(tid(\"recipeName\")) === \"🍅 Tomato Soup\")"},{"type":"expr","name":"Search ignores upper and lower case","value":"(await type(tid(\"search\"), \"BERRY\"), $$(tid(\"recipeCard\")).length === 1 && text(tid(\"recipeName\")) === \"🍓 Berry Smoothie\")"},{"type":"expr","name":"No match shows No recipes found","value":"(await type(tid(\"search\"), \"lasagna\"), $$(tid(\"recipeCard\")).length === 0 && text(tid(\"empty\")) === \"No recipes found\")"},{"type":"expr","name":"All four show when the search is empty","value":"$$(tid(\"recipeCard\")).length === 4 && $(tid(\"empty\")) === null && $(tid(\"search\")).getAttribute(\"placeholder\") === \"Search recipes\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$rn-recipes-5$cq$, $cq$theory_practice$cq$, $cq$Step 5: Recipe Notes$cq$, $cq$Last step: let cooks jot down a personal note ("add extra garlic!") in a pop-up sheet. Store notes in an **object keyed by recipe id**, so each recipe keeps its own note:
+
+```jsx
+const [notes, setNotes] = useState({});
+
+setNotes({ ...notes, [recipeId]: "Use oat milk" });
+notes[recipeId]; // "Use oat milk"
+```
+
+`[recipeId]:` is a computed key: it uses the variable's value as the property name. The sheet itself is a `Modal` with a `TextInput` and a `Save` button that stores the draft and closes the modal.$cq$, $cq$1. Import `Modal`, and add three state values: `notes` (starts `{}`), `noteOpen` (starts `false`) and `draft` (starts `""`).
+2. Write `saveNote()`: store `draft` in `notes` under `selectedId`, clear `draft`, and close the modal.
+3. On the detail screen, below the favorite button:
+   - if the recipe has a note, show a `Text` with `testID="note"` reading `Note: ` followed by the note (e.g. `Note: Use oat milk`)
+   - a `Pressable` with `testID="addNote"`, `style={styles.button}` and the text `Add note` (`style={styles.buttonText}`) that opens the modal
+   - a `Modal` with `visible={noteOpen}`, `transparent` and `animationType="slide"`, containing a `View` with `style={styles.backdrop}`, and inside it a `View` with `testID="noteSheet"` and `style={styles.sheet}` holding a `TextInput` with `testID="noteInput"` (`value={draft}`, `onChangeText={setDraft}`, placeholder `Write a note`, `style={styles.input}`) and a `Pressable` with `testID="saveNote"` and the text `Save` that calls `saveNote`.$cq$, $cq$`setNotes({ ...notes, [selectedId]: draft });` and `{notes[selected.id] ? <Text testID="note">Note: {notes[selected.id]}</Text> : null}`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, FlatList, TextInput, StyleSheet } from "react-native";
+
+const recipes = [
+  { id: "r1", name: "Fluffy Pancakes", emoji: "🥞", minutes: 20, about: "Whisk the batter, let it rest for 5 minutes, then cook on a hot pan." },
+  { id: "r2", name: "Tomato Soup", emoji: "🍅", minutes: 35, about: "Roast tomatoes and garlic, then blend them with warm stock." },
+  { id: "r3", name: "Veggie Tacos", emoji: "🌮", minutes: 25, about: "Fill warm tortillas with spiced beans, corn and fresh salsa." },
+  { id: "r4", name: "Berry Smoothie", emoji: "🍓", minutes: 5, about: "Blend frozen berries, a banana and yogurt until smooth." },
+];
+
+export default function App() {
+  const [selectedId, setSelectedId] = useState(null);
+  const [favorites, setFavorites] = useState([]);
+  const [query, setQuery] = useState("");
+  // Step 5: add notes, noteOpen and draft state, and a saveNote function
+
+  function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+      setFavorites(favorites.filter((f) => f !== id));
+    } else {
+      setFavorites([...favorites, id]);
+    }
+  }
+
+  const selected = recipes.find((r) => r.id === selectedId);
+
+  if (selected) {
+    return (
+      <View testID="detail" style={styles.screen}>
+        <Pressable testID="back" onPress={() => setSelectedId(null)}>
+          <Text style={styles.back}>‹ Back</Text>
+        </Pressable>
+        <Text testID="detailName" style={styles.title}>{selected.emoji} {selected.name}</Text>
+        <Text testID="detailAbout">{selected.about}</Text>
+        <Pressable testID="favorite" style={styles.button} onPress={() => toggleFavorite(selected.id)}>
+          <Text style={styles.buttonText}>{favorites.includes(selected.id) ? "♥ Favorited" : "♡ Favorite"}</Text>
+        </Pressable>
+        {/* Step 5: show the note, an Add note button and the note Modal */}
+      </View>
+    );
+  }
+
+  const matches = recipes.filter((r) => r.name.toLowerCase().includes(query.toLowerCase()));
+
+  return (
+    <View style={styles.screen}>
+      <Text testID="title" style={styles.title}>Recipe Box</Text>
+      <TextInput
+        testID="search"
+        style={styles.input}
+        placeholder="Search recipes"
+        value={query}
+        onChangeText={setQuery}
+      />
+      <FlatList
+        data={matches}
+        keyExtractor={(item) => item.id}
+        ListEmptyComponent={<Text testID="empty">No recipes found</Text>}
+        renderItem={({ item }) => (
+          <Pressable testID="recipeCard" style={styles.card} onPress={() => setSelectedId(item.id)}>
+            <Text testID="recipeName" style={styles.cardName}>{item.emoji} {item.name}</Text>
+            <Text testID="recipeTime">{item.minutes} min</Text>
+            {favorites.includes(item.id) && <Text testID="heart" style={styles.heart}>♥</Text>}
+          </Pressable>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+  card: { padding: 16, marginBottom: 10, borderRadius: 14, backgroundColor: "#fff7ed" },
+  cardName: { fontSize: 18, fontWeight: "700" },
+  heart: { color: "#e11d48", fontSize: 18 },
+  back: { color: "#ea580c", fontWeight: "700" },
+  button: { backgroundColor: "#ea580c", padding: 12, borderRadius: 10, alignItems: "center" },
+  buttonText: { color: "white", fontWeight: "700" },
+  input: { borderWidth: 1, borderColor: "#fdba74", borderRadius: 10, padding: 10 },
+  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  sheet: { backgroundColor: "white", padding: 24, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Saving shows the note on the detail screen","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"addNote\")), await type(tid(\"noteInput\"), \"Use oat milk\"), await press(tid(\"saveNote\")), text(tid(\"note\")) === \"Note: Use oat milk\")"},{"type":"expr","name":"Save closes the note sheet","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"addNote\")), await type(tid(\"noteInput\"), \"Extra syrup\"), await press(tid(\"saveNote\")), !$(tid(\"noteSheet\")) || css(tid(\"noteSheet\")).pointerEvents === \"none\")"},{"type":"expr","name":"No note is shown before saving one","value":"(await press($$(tid(\"recipeCard\"))[1]), $(tid(\"note\")) === null && $(tid(\"noteSheet\")) === null)"},{"type":"expr","name":"Each recipe keeps its own note","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"addNote\")), await type(tid(\"noteInput\"), \"Add lemon zest\"), await press(tid(\"saveNote\")), await press(tid(\"back\")), await press($$(tid(\"recipeCard\"))[2]), $(tid(\"note\")) === null)"},{"type":"expr","name":"The note is still there after going back","value":"(await press($$(tid(\"recipeCard\"))[0]), await press(tid(\"addNote\")), await type(tid(\"noteInput\"), \"Add lemon zest\"), await press(tid(\"saveNote\")), await press(tid(\"back\")), await press($$(tid(\"recipeCard\"))[0]), text(tid(\"note\")) === \"Note: Add lemon zest\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$rn-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$rn-final$cq$, $cq$Final Challenges$cq$, $cq$## Update items in a state array
+```jsx
+setItems([...items, { id: String(nextId), name, done: false }]);
+setItems(items.map((it) => (it.id === id ? { ...it, done: !it.done } : it)));
+setItems(items.filter((it) => !it.done));
+```
+| Goal | Method |
+|---|---|
+| add | `[...items, newItem]` |
+| change one | `map` + spread |
+| remove some | `filter` |
+| count | `filter(...).length` |
+
+## Ignore empty input
+```jsx
+const name = text.trim();
+if (!name) return;
+```
+
+## Quiz flow
+```jsx
+const [index, setIndex] = useState(0);
+const [picked, setPicked] = useState(null);
+const [finished, setFinished] = useState(false);
+
+function next() {
+  setPicked(null);
+  if (index + 1 < questions.length) setIndex(index + 1);
+  else setFinished(true);
+}
+```
+
+## Numbers from a TextInput
+```jsx
+const amount = parseFloat(bill) || 0;
+const each = (amount * (1 + tip / 100)) / people;
+<Text>${each.toFixed(2)}</Text>
+```
+`TextInput` gives a **string**; `|| 0` turns `NaN` into `0`.
+
+## Selected button and minimum value
+```jsx
+<Pressable style={[styles.tip, tip === 15 && styles.tipSelected]} />
+setPeople(Math.max(1, people - 1));
+```$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-rn-shopping$cq$, $cq$mastery$cq$, $cq$Final: Shopping List$cq$, $cq$Time to show what you've learned! Build a complete shopping list screen from scratch: text input, a list in state, pressing rows to check them off, a derived counter and a cleanup button. Plan your state first, then build the screen piece by piece and test it in the Preview as you go. 🛒$cq$, $cq$Build the shopping list in `App`. Each item is an object like `{ id, name, done }` kept in a state array that starts empty.
+
+1. A `TextInput` with `testID="itemInput"` (placeholder `Add an item`) and a `Pressable` with `testID="addItem"` and the text `Add`. Pressing `Add` adds a new item (not done) with the trimmed input text to the **end** of the list and clears the input. If the input is empty or only spaces, nothing is added.
+2. A `FlatList` of the items. Each row is a `Pressable` with `testID="item"`. Its `Text` shows the name, prefixed with `✓ ` when the item is done (e.g. `Milk`, then `✓ Milk`). Pressing a row toggles its `done` value.
+3. A `Text` with `testID="count"` showing how many items are done out of the total: `0 of 0 checked`, `1 of 3 checked`, ...
+4. A `Pressable` with `testID="clearDone"` and the text `Clear checked` that removes every done item.
+
+Give each item a unique `id` (for example from a `nextId` counter kept in state) and use it in `keyExtractor`.$cq$, $cq$Toggle with `items.map((it) => (it.id === id ? { ...it, done: !it.done } : it))`, clear with `items.filter((it) => !it.done)`, count with `items.filter((it) => it.done).length`.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Pressable, FlatList, StyleSheet } from "react-native";
+
+export default function App() {
+  // Your shopping list goes here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🛒 Shopping List</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adding two items lists them in order and clears the input","value":"(await type(tid(\"itemInput\"), \"Milk\"), await press(tid(\"addItem\")), await type(tid(\"itemInput\"), \"Eggs\"), await press(tid(\"addItem\")), $$(tid(\"item\")).map((el) => text(el)).join(\",\") === \"Milk,Eggs\" && $(tid(\"itemInput\")).value === \"\" && text(tid(\"count\")) === \"0 of 2 checked\")"},{"type":"expr","name":"Empty or blank input adds nothing","value":"(await press(tid(\"addItem\")), await type(tid(\"itemInput\"), \"   \"), await press(tid(\"addItem\")), $$(tid(\"item\")).length === 0 && text(tid(\"count\")) === \"0 of 0 checked\")"},{"type":"expr","name":"Pressing a row checks it off and updates the count","value":"(await type(tid(\"itemInput\"), \"Bread\"), await press(tid(\"addItem\")), await type(tid(\"itemInput\"), \"Apples\"), await press(tid(\"addItem\")), await press($$(tid(\"item\"))[1]), text($$(tid(\"item\"))[1]) === \"✓ Apples\" && text($$(tid(\"item\"))[0]) === \"Bread\" && text(tid(\"count\")) === \"1 of 2 checked\")"},{"type":"expr","name":"Pressing a checked row unchecks it","value":"(await type(tid(\"itemInput\"), \"Tea\"), await press(tid(\"addItem\")), await press(tid(\"item\")), await press(tid(\"item\")), text(tid(\"item\")) === \"Tea\" && text(tid(\"count\")) === \"0 of 1 checked\")"},{"type":"expr","name":"Clear checked removes only done items","value":"(await type(tid(\"itemInput\"), \"Rice\"), await press(tid(\"addItem\")), await type(tid(\"itemInput\"), \"Beans\"), await press(tid(\"addItem\")), await press($$(tid(\"item\"))[0]), await press(tid(\"clearDone\")), $$(tid(\"item\")).map((el) => text(el)).join(\",\") === \"Beans\" && text(tid(\"count\")) === \"0 of 1 checked\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$rn-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-rn-quiz$cq$, $cq$mastery$cq$, $cq$Final: Space Quiz$cq$, $cq$Blast off with a little quiz app! 🚀 It has two "screens" (the questions and the result), answer buttons, feedback, a score and a restart button. The questions are ready in the `questions` array: each has the `question` text, three `options` and the index of the correct `answer`. Think about which state you need: the current question index, the score, the picked answer and whether the quiz is finished.$cq$, $cq$Build the quiz in `App`.
+
+**Question screen**
+- A `Text` with `testID="progress"` showing `Question 1 of 3` (then `2 of 3`, `3 of 3`).
+- A `Text` with `testID="question"` showing the current question.
+- One `Pressable` per option, each with `testID="option"`, showing the option text. Pressing an option records the answer: if it's the correct index, add 1 to the score. After an answer is picked, further option presses do nothing.
+- After an answer is picked, show a `Text` with `testID="feedback"`: `Correct!` or `Not quite!`, and a `Pressable` with `testID="next"` and the text `Next`. Neither is shown before answering.
+- `Next` moves to the next question (no answer picked yet). After the last question it shows the result screen.
+
+**Result screen** (shown instead of the question screen)
+- A `Text` with `testID="result"` showing `You scored ` + score + ` of 3` (e.g. `You scored 2 of 3`).
+- A `Pressable` with `testID="restart"` and the text `Play again` that resets everything back to question 1 with a score of 0.$cq$, $cq$Keep `index`, `score`, `picked` (`null` until an answer is chosen) and `finished` in state. In `next()`: if `index + 1 < questions.length`, go to the next index; otherwise set `finished` to `true`.$cq$, $cq$import { useState } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+
+const questions = [
+  { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter"], answer: 1 },
+  { question: "What is the closest star to Earth?", options: ["The Sun", "Sirius", "Polaris"], answer: 0 },
+  { question: "How many moons does Earth have?", options: ["Two", "None", "One"], answer: 2 },
+];
+
+export default function App() {
+  // Build the quiz here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🚀 Space Quiz</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 12 },
+  title: { fontSize: 26, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on question 1 with three options and no Next","value":"text(tid(\"progress\")) === \"Question 1 of 3\" && text(tid(\"question\")) === \"Which planet is known as the Red Planet?\" && $$(tid(\"option\")).length === 3 && $(tid(\"next\")) === null && $(tid(\"feedback\")) === null"},{"type":"expr","name":"Right and wrong answers get feedback","value":"(await press($$(tid(\"option\"))[1]), text(tid(\"feedback\")) === \"Correct!\") && (await press(tid(\"next\")), await press($$(tid(\"option\"))[2]), text(tid(\"feedback\")) === \"Not quite!\")"},{"type":"expr","name":"Next moves to question 2","value":"(await press($$(tid(\"option\"))[0]), await press(tid(\"next\")), text(tid(\"progress\")) === \"Question 2 of 3\" && text(tid(\"question\")) === \"What is the closest star to Earth?\" && $(tid(\"next\")) === null)"},{"type":"expr","name":"A perfect run scores 3 of 3, and extra presses don't count","value":"(await press($$(tid(\"option\"))[1]), await press($$(tid(\"option\"))[1]), await press(tid(\"next\")), await press($$(tid(\"option\"))[0]), await press(tid(\"next\")), await press($$(tid(\"option\"))[2]), await press(tid(\"next\")), text(tid(\"result\")) === \"You scored 3 of 3\" && $(tid(\"question\")) === null)"},{"type":"expr","name":"Changing your answer is not allowed and Play again restarts","value":"(await press($$(tid(\"option\"))[0]), await press($$(tid(\"option\"))[1]), await press(tid(\"next\")), await press($$(tid(\"option\"))[0]), await press(tid(\"next\")), await press($$(tid(\"option\"))[0]), await press(tid(\"next\")), text(tid(\"result\")) === \"You scored 1 of 3\") && (await press(tid(\"restart\")), text(tid(\"progress\")) === \"Question 1 of 3\" && $(tid(\"result\")) === null)"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$rn-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-rn-tip-calculator$cq$, $cq$mastery$cq$, $cq$Final: Tip Calculator$cq$, $cq$Your last challenge: a tip calculator for splitting the bill after a meal with friends. 🍽️ It combines a controlled `TextInput`, a row of option buttons with a selected style, a +/− counter with a minimum, and a value computed from state on every render. Remember that a `TextInput` always gives you a **string**, so turn it into a number before doing math, and handle input that isn't a number.$cq$, $cq$Build the calculator in `App`. Keep three state values: the bill text (starts `""`), the tip percent (starts `15`) and the number of people (starts `1`).
+
+1. A `TextInput` with `testID="bill"`, placeholder `Bill amount` and `keyboardType="decimal-pad"`, controlled by the bill text.
+2. Three tip buttons in a row (`flexDirection: "row"`): `Pressable`s with `testID="tip-10"`, `"tip-15"` and `"tip-20"`, showing `10%`, `15%` and `20%`. Pressing one selects that percent. Every tip button uses `styles.tip`; the selected one also gets `styles.tipSelected`, which must set `backgroundColor: "#0ea5e9"`.
+3. People: a `Pressable` with `testID="minus"` (text `−`), a `Text` with `testID="people"` showing the number, and a `Pressable` with `testID="plus"` (text `+`). The number never goes below `1`.
+4. A `Text` with `testID="perPerson"` showing `$` and the amount each person pays, with two decimals: `bill × (1 + tip / 100) ÷ people`, formatted with `toFixed(2)`. If the bill isn't a valid number, treat it as `0` (so it shows `$0.00`).$cq$, $cq$`const amount = parseFloat(bill) || 0;` then `const each = (amount * (1 + tip / 100)) / people;` and show `${each.toFixed(2)}`.$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+
+export default function App() {
+  // Build the tip calculator here
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>🍽️ Split the Bill</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, gap: 16 },
+  title: { fontSize: 26, fontWeight: "700" },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A $100 bill with the default 15% tip is $115.00","value":"(await type(tid(\"bill\"), \"100\"), text(tid(\"perPerson\")) === \"$115.00\" && text(tid(\"people\")) === \"1\")"},{"type":"expr","name":"20% tip split between 2 people","value":"(await type(tid(\"bill\"), \"100\"), await press(tid(\"tip-20\")), await press(tid(\"plus\")), text(tid(\"people\")) === \"2\" && text(tid(\"perPerson\")) === \"$60.00\")"},{"type":"expr","name":"Rounds to two decimals","value":"(await type(tid(\"bill\"), \"50\"), await press(tid(\"tip-10\")), await press(tid(\"plus\")), await press(tid(\"plus\")), text(tid(\"perPerson\")) === \"$18.33\")"},{"type":"expr","name":"People never go below 1 and a bad bill shows $0.00","value":"(await press(tid(\"minus\")), await type(tid(\"bill\"), \"abc\"), text(tid(\"people\")) === \"1\" && text(tid(\"perPerson\")) === \"$0.00\")"},{"type":"expr","name":"Only the selected tip button is highlighted","value":"css(tid(\"tip-15\")).backgroundColor === \"rgb(14, 165, 233)\" && (await press(tid(\"tip-20\")), css(tid(\"tip-20\")).backgroundColor === \"rgb(14, 165, 233)\" && css(tid(\"tip-15\")).backgroundColor !== \"rgb(14, 165, 233)\" && css($(tid(\"tip-10\")).parentElement).flexDirection === \"row\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$rn-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$react-native-apps$cq$, $cq$Building Real Apps$cq$, $cq$Expo, navigation libraries, device features, storage and fetching data from APIs.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$react-native-shipping$cq$, $cq$Polish and Ship$cq$, $cq$Animations, gestures, performance, testing and publishing to the app stores.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

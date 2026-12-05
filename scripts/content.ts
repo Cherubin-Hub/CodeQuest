@@ -2,6 +2,9 @@
 //   content/            → Software Engineer (JavaScript)  — also holds the missions
 //   content/python/     → Python
 //   content/sql/        → SQL (SQLite)
+//   content/react/      → React
+//   content/typescript/ → TypeScript
+//   content/react-native/ → React Native (react-native-web)
 // with course.json + lessons/*.md + cheatsheets/*.md inside.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -11,9 +14,9 @@ import type { LessonTest } from "../lib/runner/harness.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native"];
 
-export type Language = "javascript" | "python" | "sql";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native";
 
 export type Lesson = {
   slug: string;
@@ -41,7 +44,7 @@ export type Content = {
   missions: Mission[];
 };
 
-const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode", "result", "rows", "columns"]);
+const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode", "result", "rows", "columns", "typeok", "typeerror"]);
 
 export function parseLesson(slug: string, position: number, dir = ""): Lesson {
   const file = join(contentRoot, dir, "lessons", `${slug}.md`);

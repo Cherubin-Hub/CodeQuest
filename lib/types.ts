@@ -17,7 +17,7 @@ export type Profile = {
   current_path: string;
 };
 
-export type Language = "javascript" | "python" | "sql";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native";
 
 export type LessonKind = "theory_practice" | "mastery";
 export type LessonStatus = "completed" | "current" | "locked";

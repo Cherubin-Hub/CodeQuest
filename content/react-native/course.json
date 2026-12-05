@@ -1,0 +1,47 @@
+{
+  "path": {
+    "slug": "react-native",
+    "title": "React Native",
+    "description": "Build mobile app screens with React Native: core components, styling, flexbox, touch, input and lists."
+  },
+  "language": "react-native",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "react-native-fundamentals",
+      "title": "React Native Fundamentals",
+      "description": "Core components, StyleSheet and flexbox, touch, state, text input, lists and screens, with three small apps.",
+      "chapters": [
+        { "slug": "rn-introduction", "title": "Introduction", "lessons": ["rn-hello", "rn-core-components", "rn-text-rules"] },
+        { "slug": "rn-styling", "title": "Styling", "lessons": ["rn-stylesheet", "rn-style-arrays", "rn-units-colors", "rn-text-styles", "mastery-rn-styling"] },
+        { "slug": "rn-flexbox", "title": "Layout with Flexbox", "lessons": ["rn-flex-direction", "rn-justify-content", "rn-align-items", "rn-flex-sizing", "rn-gap-spacing", "recap-rn-flexbox"] },
+        { "slug": "rn-components", "title": "Components and Props", "lessons": ["rn-custom-components", "rn-props", "rn-children", "rn-style-props", "mastery-rn-components"] },
+        { "slug": "rn-images-scrolling", "title": "Images and Scrolling", "lessons": ["rn-image", "rn-scrollview", "rn-safe-area", "recap-rn-images-scrolling"] },
+        { "slug": "rn-project-profile", "title": "Project: Plant Profile", "lessons": ["rn-profile-1", "rn-profile-2", "rn-profile-3", "rn-profile-4"] },
+        { "slug": "rn-touch", "title": "Touch and Buttons", "lessons": ["rn-pressable", "rn-button", "rn-touchable-opacity", "rn-press-arguments", "recap-rn-touch"] },
+        { "slug": "rn-state", "title": "State", "lessons": ["rn-usestate", "rn-toggle", "rn-switch", "rn-multiple-state", "mastery-rn-state"] },
+        { "slug": "rn-input", "title": "Text Input", "lessons": ["rn-textinput", "rn-textinput-props", "rn-input-submit", "rn-validation", "recap-rn-input"] },
+        { "slug": "rn-lists", "title": "Lists", "lessons": ["rn-map-lists", "rn-flatlist", "rn-flatlist-extras", "rn-list-selection", "mastery-rn-lists"] },
+        { "slug": "rn-project-habits", "title": "Project: Habit Tracker", "lessons": ["rn-habits-1", "rn-habits-2", "rn-habits-3", "rn-habits-4", "rn-habits-5"] },
+        { "slug": "rn-screens", "title": "Screens and Modals", "lessons": ["rn-screen-state", "rn-passing-data", "rn-modal", "rn-tab-bar", "recap-rn-screens"] },
+        { "slug": "rn-effects", "title": "Effects and Platform", "lessons": ["rn-useeffect", "rn-timers", "rn-platform", "recap-rn-effects"] },
+        { "slug": "rn-project-recipes", "title": "Project: Recipe Box", "lessons": ["rn-recipes-1", "rn-recipes-2", "rn-recipes-3", "rn-recipes-4", "rn-recipes-5"] },
+        { "slug": "rn-final", "title": "Final Challenges", "lessons": ["final-rn-shopping", "final-rn-quiz", "final-rn-tip-calculator"] }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "react-native-apps",
+      "title": "Building Real Apps",
+      "description": "Expo, navigation libraries, device features, storage and fetching data from APIs.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "react-native-shipping",
+      "title": "Polish and Ship",
+      "description": "Animations, gestures, performance, testing and publishing to the app stores.",
+      "chapters": []
+    }
+  ]
+}

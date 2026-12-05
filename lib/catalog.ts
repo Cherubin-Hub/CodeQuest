@@ -37,6 +37,9 @@ export const JOURNEY_ICONS: Record<string, string> = {
   "software-engineer": "💻",
   python: "🐍",
   sql: "🗃️",
+  react: "⚛️",
+  typescript: "🔷",
+  "react-native": "📱",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -73,8 +76,8 @@ export const SECTIONS: CatalogSection[] = [
       { slug: "html", title: "HTML", badge: "<>", color: "#e34f26" },
       { slug: "css", title: "CSS", badge: "{}", color: "#2965f1" },
       { slug: "javascript", title: "JavaScript", badge: "JS", color: "#f7df1e", ink: "#1d1e20", available: true, journey: "software-engineer" },
-      { slug: "typescript", title: "TypeScript", badge: "TS", color: "#3178c6" },
-      { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb" },
+      { slug: "typescript", title: "TypeScript", badge: "TS", color: "#3178c6", available: true, journey: "typescript" },
+      { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb", available: true, journey: "react" },
       { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000" },
       { slug: "angular", title: "Angular", badge: "A", color: "#c3002f" },
       { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883" },
@@ -117,6 +120,7 @@ export const SECTIONS: CatalogSection[] = [
     title: "Mobile apps",
     blurb: "Build apps for iPhone and Android.",
     topics: [
+      { slug: "react-native", title: "React Native", badge: "RN", color: "#20232a", ink: "#61dafb", available: true, journey: "react-native" },
       { slug: "flutter", title: "Flutter", badge: "F", color: "#02569b", ink: "#54c5f8" },
       { slug: "dart", title: "Dart", badge: "D", color: "#0175c2" },
       { slug: "swift", title: "Swift", badge: "Sw", color: "#f05138" },

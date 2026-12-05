@@ -1,0 +1,48 @@
+{
+  "path": {
+    "slug": "react",
+    "title": "React",
+    "description": "Build interactive user interfaces with React components, props, state and effects."
+  },
+  "language": "react",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "react-fundamentals",
+      "title": "React Fundamentals",
+      "description": "Components, JSX, props, lists, events, state, forms and effects, with three small apps.",
+      "chapters": [
+        { "slug": "react-introduction", "title": "Introduction", "lessons": ["react-hello", "react-first-component", "react-jsx-rules"] },
+        { "slug": "react-jsx", "title": "JSX", "lessons": ["react-jsx-expressions", "react-jsx-attributes", "react-jsx-style", "react-jsx-self-closing", "mastery-react-jsx"] },
+        { "slug": "react-components", "title": "Components", "lessons": ["react-components-multiple", "react-components-nesting", "react-components-reuse", "recap-react-components"] },
+        { "slug": "react-props", "title": "Props", "lessons": ["react-props-intro", "react-props-destructuring", "react-props-defaults", "react-props-children", "react-props-values", "mastery-react-props"] },
+        { "slug": "react-conditional", "title": "Conditional Rendering", "lessons": ["react-conditional-ternary", "react-conditional-and", "react-conditional-return-null", "react-conditional-classes", "recap-react-conditional"] },
+        { "slug": "react-lists", "title": "Rendering Lists", "lessons": ["react-lists-map", "react-lists-keys", "react-lists-objects", "react-lists-filter", "mastery-react-lists"] },
+        { "slug": "react-project-pets", "title": "Project: Pet Adoption Board", "lessons": ["react-pets-1", "react-pets-2", "react-pets-3", "react-pets-4"] },
+        { "slug": "react-events", "title": "Events", "lessons": ["react-events-click", "react-events-handlers", "react-events-arguments", "react-events-object", "recap-react-events"] },
+        { "slug": "react-state", "title": "State", "lessons": ["react-state-intro", "react-state-counter", "react-state-toggle", "react-state-multiple", "react-state-updater", "mastery-react-state"] },
+        { "slug": "react-forms", "title": "Forms", "lessons": ["react-forms-input", "react-forms-checkbox", "react-forms-select", "react-forms-submit", "recap-react-forms"] },
+        { "slug": "react-state-collections", "title": "Objects and Arrays in State", "lessons": ["react-state-objects", "react-state-array-add", "react-state-array-remove", "react-state-array-update", "mastery-react-collections"] },
+        { "slug": "react-project-quests", "title": "Project: Quest Log", "lessons": ["react-quests-1", "react-quests-2", "react-quests-3", "react-quests-4", "react-quests-5"] },
+        { "slug": "react-sharing-state", "title": "Sharing State", "lessons": ["react-lifting-state", "react-callback-props", "react-derived-state", "recap-react-sharing"] },
+        { "slug": "react-effects", "title": "Effects and Refs", "lessons": ["react-effects-intro", "react-effects-deps", "react-effects-cleanup", "react-refs", "recap-react-effects"] },
+        { "slug": "react-project-shop", "title": "Project: Snack Shop", "lessons": ["react-shop-1", "react-shop-2", "react-shop-3", "react-shop-4", "react-shop-5"] },
+        { "slug": "react-final", "title": "Final Challenges", "lessons": ["final-react-scoreboard", "final-react-search", "final-react-wizard"] }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "react-hooks",
+      "title": "React Hooks in Depth",
+      "description": "useReducer, context, custom hooks, memoization and data fetching patterns.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "react-apps",
+      "title": "Building React Apps",
+      "description": "Routing, component architecture, testing and shipping a complete app.",
+      "chapters": []
+    }
+  ]
+}

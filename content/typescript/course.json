@@ -1,0 +1,48 @@
+{
+  "path": {
+    "slug": "typescript",
+    "title": "TypeScript",
+    "description": "Add types to your JavaScript and let the compiler catch bugs before your code ever runs."
+  },
+  "language": "typescript",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "typescript-fundamentals",
+      "title": "TypeScript Fundamentals",
+      "description": "Types, functions, objects, interfaces, unions, narrowing, generics and classes, with three projects.",
+      "chapters": [
+        { "slug": "ts-introduction", "title": "Introduction", "lessons": ["ts-hello", "ts-type-errors", "ts-inference"] },
+        { "slug": "ts-basic-types", "title": "Basic Types", "lessons": ["ts-primitive-types", "ts-array-types", "ts-tuples", "ts-any", "mastery-ts-basic-types"] },
+        { "slug": "ts-functions", "title": "Typed Functions", "lessons": ["ts-function-params", "ts-return-types", "ts-optional-params", "ts-function-types", "ts-void", "recap-ts-functions"] },
+        { "slug": "ts-objects", "title": "Object Types", "lessons": ["ts-object-types", "ts-type-aliases", "ts-optional-properties", "ts-readonly", "mastery-ts-objects"] },
+        { "slug": "ts-interfaces", "title": "Interfaces", "lessons": ["ts-interface-intro", "ts-interface-extends", "ts-intersections", "ts-index-signatures", "recap-ts-interfaces"] },
+        { "slug": "ts-project-cargo", "title": "Project: Cargo Manifest", "lessons": ["ts-cargo-1", "ts-cargo-2", "ts-cargo-3", "ts-cargo-4"] },
+        { "slug": "ts-unions", "title": "Unions and Literals", "lessons": ["ts-union-types", "ts-literal-types", "ts-narrowing-typeof", "ts-narrowing-in", "ts-null-checks", "mastery-ts-unions"] },
+        { "slug": "ts-narrowing", "title": "Narrowing in Depth", "lessons": ["ts-discriminated-unions", "ts-exhaustive-checks", "ts-type-guards", "ts-unknown", "recap-ts-narrowing"] },
+        { "slug": "ts-enums", "title": "Enums and Constants", "lessons": ["ts-enums", "ts-string-enums", "ts-as-const", "recap-ts-enums"] },
+        { "slug": "ts-project-cafe", "title": "Project: Café Orders", "lessons": ["ts-cafe-1", "ts-cafe-2", "ts-cafe-3", "ts-cafe-4", "ts-cafe-5"] },
+        { "slug": "ts-generics", "title": "Generics", "lessons": ["ts-generics-intro", "ts-generic-arrays", "ts-generic-types", "ts-generic-constraints", "ts-keyof", "mastery-ts-generics"] },
+        { "slug": "ts-utility-types", "title": "Utility Types", "lessons": ["ts-partial", "ts-pick-omit", "ts-record", "ts-readonly-required", "recap-ts-utility"] },
+        { "slug": "ts-classes", "title": "Classes", "lessons": ["ts-class-basics", "ts-access-modifiers", "ts-parameter-properties", "ts-implements", "recap-ts-classes"] },
+        { "slug": "ts-project-quests", "title": "Project: Quest Board", "lessons": ["ts-quests-1", "ts-quests-2", "ts-quests-3", "ts-quests-4", "ts-quests-5"] },
+        { "slug": "ts-safety", "title": "Assertions and Safety", "lessons": ["ts-assertions", "ts-non-null", "ts-satisfies", "recap-ts-safety"] },
+        { "slug": "ts-final", "title": "Final Challenges", "lessons": ["final-ts-inventory", "final-ts-events", "final-ts-store"] }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "typescript-in-practice",
+      "title": "TypeScript in Practice",
+      "description": "Async code and promises, modules, working with JSON and APIs, and typing real projects.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "typescript-advanced-types",
+      "title": "Advanced Types",
+      "description": "Mapped types, conditional types, template literal types and building your own utility types.",
+      "chapters": []
+    }
+  ]
+}
