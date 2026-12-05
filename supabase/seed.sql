@@ -23439,6 +23439,14030 @@ insert into public.courses (path_id, step, slug, title, description, language)
 select id, 3, $cq$react-native-shipping$cq$, $cq$Polish and Ship$cq$, $cq$Animations, gestures, performance, testing and publishing to the app stores.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
 
+insert into public.paths (slug, title, description) values ($cq$html-css$cq$, $cq$HTML & CSS$cq$, $cq$Build real web pages: HTML structure, links, images, tables and forms, then CSS styling, the box model, flexbox, grid, responsive design and animation.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$html-css-fundamentals$cq$, $cq$HTML & CSS Fundamentals$cq$, $cq$Structure pages with HTML, style them with CSS, lay them out with flexbox and grid, and make them responsive, with two small projects.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$hc-introduction$cq$, $cq$Introduction$cq$, $cq$## Tags and elements
+```html
+<h1>Moonbase Café</h1>
+<p>Coffee in zero gravity.</p>
+```
+An element = opening tag + content + closing tag (with `/`).
+
+## Nesting
+```html
+<body>
+  <h1>Orbit Records</h1>
+</body>
+```
+Close the inner element before the outer one.
+
+## Void elements
+| Tag | Does |
+|---|---|
+| `<br>` | Line break |
+| `<img>` | Image |
+| `<hr>` | Topic break line |
+
+No closing tag needed.
+
+## Comments
+```html
+<!-- Notes for you, hidden in the Preview -->
+```
+
+## The page skeleton
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Shown in the browser tab</title>
+  </head>
+  <body>
+    <h1>Visible content goes here</h1>
+  </body>
+</html>
+```
+| Part | Holds |
+|---|---|
+| `head` | Info about the page |
+| `body` | What visitors see |$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Web Page!$cq$, $cq$Every website you have ever visited is built from **HTML**. HTML describes *what* is on a page: a heading here, a paragraph there, a picture below. Your browser reads it and draws the page.
+
+HTML uses **tags** written in angle brackets. Most tags come in pairs, an opening tag and a closing tag with a `/`:
+
+```html
+<h1>Welcome to Moonbase Café</h1>
+<p>Fresh coffee, served in zero gravity.</p>
+```
+
+- `<h1>` is the main heading of the page, shown big and bold.
+- `<p>` is a paragraph of normal text.
+
+The text between the tags is what visitors see. Look at the **Preview** tab: it shows your page and updates as you type.$cq$, $cq$Add an `h1` heading that says `Hello, web!` above the paragraph.$cq$, $cq$Type `<h1>Hello, web!</h1>` on the line above the `<p>`.$cq$, $cq$<!-- Add your h1 heading on the next line -->
+
+<p>This is my very first web page.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The page has an h1 heading","value":"count(\"h1\") === 1"},{"type":"expr","name":"The heading says Hello, web!","value":"text(\"h1\") === \"Hello, web!\""},{"type":"expr","name":"The heading comes before the paragraph","value":"!!$(\"h1 + p\")"},{"type":"expr","name":"The paragraph is still there","value":"text(\"p\") === \"This is my very first web page.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-tags-elements$cq$, $cq$theory_practice$cq$, $cq$Tags and Elements$cq$, $cq$An **element** is an opening tag, its content and a closing tag, all together:
+
+```html
+<p>Fresh sourdough every morning.</p>
+```
+
+Elements can sit **inside** other elements. This is called nesting. The rule is simple: close the inner element before you close the outer one, like boxes packed inside boxes.
+
+Some elements have no content at all, so they have no closing tag. These are **void elements**. Two you will meet often are `<br>` (a line break) and `<img>` (an image).
+
+You can also leave notes for yourself with an **HTML comment**. The browser ignores everything between `<!--` and `-->`, so comments never appear in the Preview:
+
+```html
+<!-- Weekend hours change in summer -->
+<p>Mon to Fri: 7am to 6pm<br>Sat: 8am to 2pm</p>
+```
+
+Notice how the `<br>` splits the paragraph onto two lines in the Preview.$cq$, $cq$1. On the empty line above the paragraph, add an HTML comment that says `Opening hours`, written as `<!-- Opening hours -->`.
+2. Inside the paragraph, put a `<br>` right after `6pm` so `Sat: 8am to 2pm` moves to its own line.$cq$, $cq$A comment looks like `<!-- Opening hours -->`. The break goes between `6pm` and `Sat`: `6pm<br>Sat`.$cq$, $cq$<h1>Crumb and Co. Bakery</h1>
+<!-- Add your comment on the next line, then add a <br> inside the paragraph -->
+
+<p>Mon to Fri: 7am to 6pm Sat: 8am to 2pm</p>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"There is a comment that says Opening hours","value":"/<!--\\s*Opening hours\\s*-->/"},{"type":"expr","name":"The paragraph contains one line break","value":"count(\"p br\") === 1"},{"type":"code","name":"The break comes right after 6pm","value":"/6pm\\s*<br\\s*\\/?>\\s*Sat/i"},{"type":"expr","name":"The heading is unchanged","value":"text(\"h1\") === \"Crumb and Co. Bakery\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-document-structure$cq$, $cq$theory_practice$cq$, $cq$The Page Skeleton$cq$, $cq$A complete HTML page always follows the same basic skeleton:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Tidepool Aquarium</title>
+  </head>
+  <body>
+    <h1>Tidepool Aquarium</h1>
+    <p>Meet the octopus at noon.</p>
+  </body>
+</html>
+```
+
+- `<!DOCTYPE html>` tells the browser this is a modern HTML page.
+- `<html lang="en">` wraps everything. The `lang` attribute says which language the page is written in, which helps screen readers and translation tools. An **attribute** is extra information written inside an opening tag as `name="value"`.
+- `<head>` holds information *about* the page. `<meta charset="utf-8">` makes letters and symbols display correctly, and `<title>` is the text shown in the browser tab.
+- `<body>` holds everything visitors see.
+
+From the next lesson on, CodeQuest's Preview fills in this skeleton for you, so most lessons only show the body content.$cq$, $cq$Turn the starter into a complete page:
+
+1. Start with `<!DOCTYPE html>`.
+2. Add an `html` element with `lang="en"`.
+3. Inside it, add a `head` containing `<meta charset="utf-8">` and a `title` that says `Orbit Records`.
+4. Put the existing `h1` and `p` inside a `body`.$cq$, $cq$Copy the shape of the example in the theory, then swap in the title `Orbit Records` and move the heading and paragraph into the `body`.$cq$, $cq$<!-- Wrap this content in a full page skeleton -->
+<h1>Orbit Records</h1>
+<p>Vinyl from every corner of the galaxy.</p>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"The page starts with <!DOCTYPE html>","value":"/^\\s*<!DOCTYPE html>/i"},{"type":"expr","name":"The html element has lang=\"en\"","value":"attr(\"html\", \"lang\") === \"en\""},{"type":"code","name":"The head has <meta charset=\"utf-8\">","value":"/<meta\\s+charset=\"?utf-8\"?\\s*\\/?>/i"},{"type":"expr","name":"The browser tab title is Orbit Records","value":"doc.title === \"Orbit Records\""},{"type":"code","name":"The heading sits inside a body element","value":"/<body>[\\s\\S]*<h1>Orbit Records<\\/h1>[\\s\\S]*<\\/body>/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$hc-text$cq$, $cq$Text Content$cq$, $cq$## Headings as an outline
+```html
+<h1>Hiking Guide</h1>
+<h2>Easy trails</h2>
+<h3>Willow Loop</h3>
+```
+One `h1` per page. Go down one level at a time. Pick by meaning, not size.
+
+## Paragraphs, breaks and rules
+```html
+<p>Fern and Stone<br>3 Greenhouse Row</p>
+<hr>
+<p>Workshops on Sundays.</p>
+```
+| Tag | Use for |
+|---|---|
+| `<p>` | A paragraph |
+| `<br>` | Line break inside text (address, poem) |
+| `<hr>` | Change of topic |
+
+## Inline text meaning
+| Tag | Meaning |
+|---|---|
+| `<strong>` | Important |
+| `<em>` | Stressed |
+| `<mark>` | Highlighted |
+| `<small>` | Fine print |
+| `<code>` | Computer code |
+
+Prefer `strong`/`em` over `b`/`i`.
+
+## Lists
+```html
+<ul>
+  <li>Water bottle</li>
+  <li>Trail map</li>
+</ul>
+<ol start="3">
+  <li>Third step</li>
+</ol>
+```
+`ul` = bullets, `ol` = numbers. `reversed` counts down.
+
+## Nested lists
+```html
+<ul>
+  <li>Hot drinks
+    <ul>
+      <li>Chai latte</li>
+    </ul>
+  </li>
+</ul>
+```
+The inner list goes inside the `li`, before `</li>`.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-headings$cq$, $cq$theory_practice$cq$, $cq$Headings$cq$, $cq$HTML has six heading levels, from `<h1>` down to `<h6>`. Think of them as the outline of your page, like chapters and sub-chapters in a book:
+
+```html
+<h1>Lakeside Hiking Guide</h1>
+<h2>Easy trails</h2>
+<h3>Willow Loop</h3>
+<h3>Heron Path</h3>
+<h2>Hard trails</h2>
+<h3>Summit Ridge</h3>
+```
+
+A few good habits:
+
+- Use **one** `<h1>` per page for its main title.
+- Go down one level at a time: an `<h3>` belongs under an `<h2>`, not straight under the `<h1>`.
+- Pick a level for its **meaning**, never for its size. Search engines and screen readers use headings to understand and navigate the page. If you want a heading bigger or smaller, you will change that later with CSS.
+
+In the Preview, each level is shown a little smaller than the one above it.$cq$, $cq$Fix the outline of the museum guide:
+
+1. Keep `Riverside Science Museum` as the page's only `h1`.
+2. Change `Floor 1` and `Floor 2` into `h2` headings.
+3. Change `Dinosaur Hall` and `Space Gallery` into `h3` headings.
+
+Leave the paragraphs as they are.$cq$, $cq$Remember to change both the opening and the closing tag, for example `<h2>Floor 1</h2>`.$cq$, $cq$<!-- Fix the heading levels so they form a clear outline -->
+<h1>Riverside Science Museum</h1>
+<h1>Floor 1</h1>
+<h4>Dinosaur Hall</h4>
+<p>Stand under a full-size skeleton of a long-necked giant.</p>
+<h1>Floor 2</h1>
+<h4>Space Gallery</h4>
+<p>Peek inside a real capsule that splashed down in 1971.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There is exactly one h1: Riverside Science Museum","value":"count(\"h1\") === 1 && text(\"h1\") === \"Riverside Science Museum\""},{"type":"expr","name":"Floor 1 and Floor 2 are h2 headings","value":"$$(\"h2\").map((e) => e.textContent.trim()).join(\"|\") === \"Floor 1|Floor 2\""},{"type":"expr","name":"Dinosaur Hall and Space Gallery are h3 headings","value":"$$(\"h3\").map((e) => e.textContent.trim()).join(\"|\") === \"Dinosaur Hall|Space Gallery\""},{"type":"expr","name":"No h4, h5 or h6 headings are left","value":"count(\"h4, h5, h6\") === 0"},{"type":"expr","name":"Both paragraphs are still there","value":"count(\"p\") === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-paragraphs-breaks$cq$, $cq$theory_practice$cq$, $cq$Paragraphs and Breaks$cq$, $cq$Browsers ignore extra spaces and line breaks in your code. Pressing Enter inside a paragraph does **not** start a new line on the page. Instead, you choose the structure with tags:
+
+- `<p>` starts a new paragraph, with a little space above and below it.
+- `<br>` breaks the line *inside* one block of text. Use it where the line breaks are part of the content, such as an address or the lines of a poem.
+- `<hr>` marks a change of topic. The Preview shows it as a thin horizontal line.
+
+```html
+<p>Fern and Stone Plant Shop<br>
+3 Greenhouse Row<br>
+Bristol</p>
+<hr>
+<p>Watering workshops every Sunday.</p>
+```
+
+`<br>` and `<hr>` are void elements, so they have no closing tag. Avoid stacking several `<br>` tags just to add space between paragraphs: that is a job for CSS, which you will learn soon.$cq$, $cq$1. In the first paragraph, add a `<br>` after `Spoke and Chain Bikes` and another after `42 Gear Street`, so the address shows on three lines.
+2. Add an `<hr>` between the two paragraphs.$cq$, $cq$The address paragraph should end up as `Spoke and Chain Bikes<br>42 Gear Street<br>Portsmouth`, followed by `<hr>` on its own line.$cq$, $cq$<h2>Find us</h2>
+<p>Spoke and Chain Bikes 42 Gear Street Portsmouth</p>
+<!-- Add a horizontal rule between the paragraphs -->
+<p>Free tyre checks every Saturday morning.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The address paragraph has two line breaks","value":"count(\"p:first-of-type br\") === 2"},{"type":"code","name":"The breaks come after the shop name and the street","value":"/Bikes\\s*<br\\s*\\/?>\\s*42 Gear Street\\s*<br\\s*\\/?>\\s*Portsmouth/i"},{"type":"expr","name":"An hr sits between the two paragraphs","value":"!!$(\"p + hr + p\")"},{"type":"expr","name":"There are still two paragraphs","value":"count(\"p\") === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-bold-italic$cq$, $cq$theory_practice$cq$, $cq$Bold, Italic and More$cq$, $cq$Some words matter more than others. HTML has small **inline** elements that mark up words inside a sentence:
+
+| Tag | Meaning | Usually looks |
+|---|---|---|
+| `<strong>` | Important, serious or urgent | **bold** |
+| `<em>` | Stressed, said with emphasis | *italic* |
+| `<mark>` | Highlighted, relevant right now | yellow background |
+| `<small>` | Side notes and fine print | smaller text |
+| `<code>` | A piece of computer code | monospace font |
+
+```html
+<p>Lift-off is at <strong>exactly</strong> 9:00. Please <em>do</em> arrive early.</p>
+<p>Type <code>launch</code> to start. <small>Snacks not included.</small></p>
+```
+
+You may also see `<b>` and `<i>`. They only change how text looks and carry no meaning. Prefer `<strong>` and `<em>`, because screen readers and search engines understand them.$cq$, $cq$1. Wrap the word `not` in the first paragraph in `<strong>`.
+2. Wrap the word `gently` in the second paragraph in `<em>`.
+3. Wrap the whole text of the last paragraph, `Recipe from Grandma Ivy's notebook.`, in `<small>` (inside the `p`).
+
+Do not use `<b>` or `<i>`.$cq$, $cq$For example: `Do <strong>not</strong> open the oven door early.`$cq$, $cq$<h2>Blueberry Muffins</h2>
+<!-- Add strong, em and small to the paragraphs below -->
+<p>Bake at 180°C for 25 minutes. Do not open the oven door early.</p>
+<p>Fold in the berries gently so they stay whole.</p>
+<p>Recipe from Grandma Ivy's notebook.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The word not is in a strong element","value":"count(\"strong\") === 1 && text(\"strong\") === \"not\""},{"type":"expr","name":"The word gently is in an em element","value":"count(\"em\") === 1 && text(\"em\") === \"gently\""},{"type":"expr","name":"The last paragraph's text is in a small element","value":"text(\"p small\") === \"Recipe from Grandma Ivy's notebook.\""},{"type":"nocode","name":"No b or i tags are used","value":"/<(b|i)>/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-lists$cq$, $cq$theory_practice$cq$, $cq$Lists$cq$, $cq$Lists keep related items together. HTML has two main kinds:
+
+- `<ul>` is an **unordered** list, for items where order does not matter. The Preview shows bullet points.
+- `<ol>` is an **ordered** list, for steps or rankings. The Preview numbers the items for you.
+
+Each item goes in its own `<li>` (list item), and every `<li>` sits directly inside the list:
+
+```html
+<ul>
+  <li>Tennis racket</li>
+  <li>Spare grip</li>
+</ul>
+
+<ol>
+  <li>Warm up</li>
+  <li>Practise serves</li>
+  <li>Play a match</li>
+</ol>
+```
+
+Ordered lists have handy attributes: `<ol start="5">` begins counting at 5, and `<ol reversed>` counts down, which is perfect for a top-ten countdown.$cq$, $cq$1. Under the `Pack these` heading, add a `ul` with three items: `Water bottle`, `Trail map` and `Rain jacket`.
+2. Under the `Before you leave` heading, add an `ol` with three items: `Check the weather`, `Pack your bag` and `Tell a friend your route`.$cq$, $cq$Each item is wrapped like `<li>Water bottle</li>`, and all three go between `<ul>` and `</ul>`.$cq$, $cq$<h1>Day Hike Checklist</h1>
+<h2>Pack these</h2>
+<!-- Add an unordered list here -->
+
+<h2>Before you leave</h2>
+<!-- Add an ordered list here -->$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The ul has the three packing items","value":"$$(\"ul > li\").map((e) => e.textContent.trim()).join(\"|\") === \"Water bottle|Trail map|Rain jacket\""},{"type":"expr","name":"The ol has the three steps in order","value":"$$(\"ol > li\").map((e) => e.textContent.trim()).join(\"|\") === \"Check the weather|Pack your bag|Tell a friend your route\""},{"type":"expr","name":"The ul comes right after the first heading","value":"!!$(\"h2 + ul\")"},{"type":"expr","name":"The ol comes after the second heading","value":"!!$(\"ul ~ h2 + ol\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-nested-lists$cq$, $cq$theory_practice$cq$, $cq$Nested Lists$cq$, $cq$A list item can hold another whole list. This is called a **nested list**, and it is great for groups with sub-items, like a menu with sections.
+
+The inner list goes **inside** the `<li>`, after its text and before its closing `</li>`:
+
+```html
+<ul>
+  <li>Hot drinks
+    <ul>
+      <li>Flat white</li>
+      <li>Chai latte</li>
+    </ul>
+  </li>
+  <li>Cold drinks</li>
+</ul>
+```
+
+A common mistake is to close the `</li>` first and put the inner list between two items. Keep it inside, so the sub-items clearly belong to `Hot drinks`.
+
+In the Preview, nested items are indented and often get a different bullet style. You can nest `<ol>` and `<ul>` in any mix.$cq$, $cq$Add a nested `ul` inside each stage of the festival lineup:
+
+1. Inside the `Main Stage` item, add a `ul` with `The Velvet Comets` and `Neon Harbor`.
+2. Inside the `Acoustic Tent` item, add a `ul` with `Willow and Pine`.
+
+The outer list should still have exactly two items.$cq$, $cq$Put the new `<ul>` right after the text `Main Stage`, before that item's `</li>`.$cq$, $cq$<h1>Summer Sound Festival</h1>
+<ul>
+  <li>Main Stage
+    <!-- Add a nested list of bands here -->
+  </li>
+  <li>Acoustic Tent
+    <!-- And here -->
+  </li>
+</ul>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The outer list still has two items","value":"count(\"body > ul > li\") === 2"},{"type":"expr","name":"Each stage has a nested ul inside its li","value":"count(\"body > ul > li > ul\") === 2"},{"type":"expr","name":"Main Stage lists The Velvet Comets and Neon Harbor","value":"$$(\"body > ul > li:nth-child(1) > ul > li\").map((e) => e.textContent.trim()).join(\"|\") === \"The Velvet Comets|Neon Harbor\""},{"type":"expr","name":"Acoustic Tent lists Willow and Pine","value":"$$(\"body > ul > li:nth-child(2) > ul > li\").map((e) => e.textContent.trim()).join(\"|\") === \"Willow and Pine\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-hc-text$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put all your text skills together! You will build the page for a cosy book club using headings, paragraphs, emphasis, both kinds of list and a horizontal rule. Take it one piece at a time and keep an eye on the Preview.$cq$, $cq$Below the existing `h1`, build this page in order:
+
+1. An `h2` that says `This month`.
+2. A `p` that says `We are reading The Silent Orchard.` with the book title `The Silent Orchard` wrapped in `<em>`.
+3. An `h2` that says `Meeting agenda`, followed by an `ol` with `Welcome and snacks`, `Chapter chat` and `Pick the next book`.
+4. An `h2` that says `Bring along`, followed by a `ul` with `Your copy of the book` and `A favourite quote`.
+5. An `<hr>`, then a `p` whose text `Next meeting: first Friday of the month` is wrapped in `<small>`.$cq$, $cq$Work top to bottom. The last part looks like `<hr>` followed by `<p><small>...</small></p>`.$cq$, $cq$<h1>Moonlight Book Club</h1>
+<!-- Build the rest of the page below -->$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"One h1 and three h2 headings in the right order","value":"count(\"h1\") === 1 && $$(\"h2\").map((e) => e.textContent.trim()).join(\"|\") === \"This month|Meeting agenda|Bring along\""},{"type":"expr","name":"The book title is emphasised in the paragraph","value":"text(\"p em\") === \"The Silent Orchard\" && text(\"p\") === \"We are reading The Silent Orchard.\""},{"type":"expr","name":"The agenda is an ordered list with three items","value":"$$(\"ol > li\").map((e) => e.textContent.trim()).join(\"|\") === \"Welcome and snacks|Chapter chat|Pick the next book\""},{"type":"expr","name":"The bring-along list is an unordered list with two items","value":"$$(\"ul > li\").map((e) => e.textContent.trim()).join(\"|\") === \"Your copy of the book|A favourite quote\""},{"type":"expr","name":"An hr is followed by the small print paragraph","value":"!!$(\"hr + p > small\") && text(\"hr + p small\") === \"Next meeting: first Friday of the month\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$hc-links-images$cq$, $cq$Links and Images$cq$, $cq$## Links
+```html
+<a href="https://example.com/games">Browse our puzzle games</a>
+```
+Link text should make sense on its own. No "click here".
+
+## Link destinations
+```html
+<a href="https://example.com/ferries" target="_blank" rel="noopener">Ferry times</a>
+<a href="#food">Skip to local food</a>
+<a href="mailto:hello@example.com">Email us</a>
+
+<h2 id="food">Local food</h2>
+```
+| href / attribute | Does |
+|---|---|
+| `target="_blank"` | Opens a new tab (add `rel="noopener"`) |
+| `#id` | Jumps to the element with that `id` |
+| `mailto:` | Starts an email |
+
+## Images
+```html
+<img src="red-kite.jpg" alt="A red kite over a valley" width="200" height="120">
+```
+| Attribute | Purpose |
+|---|---|
+| `src` | Image address |
+| `alt` | Text description |
+| `width` / `height` | Size in pixels, reserves space |
+
+## Decorative images
+```html
+<img src="swirl.png" alt="">
+```
+Empty `alt=""` = skip it. Never leave `alt` out.
+
+## Figure and caption
+```html
+<figure>
+  <img src="lighthouse.jpg" alt="A white lighthouse at sunset">
+  <figcaption>Gull Rock Lighthouse</figcaption>
+</figure>
+```$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-links$cq$, $cq$theory_practice$cq$, $cq$Links$cq$, $cq$Links are what make the web a *web*. A link uses the `<a>` element (short for "anchor"), and its `href` attribute holds the address to go to:
+
+```html
+<p>New this week: <a href="https://example.com/puzzle-games">Browse our puzzle games</a></p>
+```
+
+The text between `<a>` and `</a>` is what visitors click. In the Preview, links show up blue and underlined.
+
+Write link text that makes sense **on its own**. Many people using screen readers jump from link to link, hearing only the link text. A list of "click here, click here, click here" tells them nothing, while "Browse our puzzle games" says exactly where the link goes. It also helps search engines understand your pages.
+
+A link sits inside other text, so it usually lives inside a paragraph or a list item.$cq$, $cq$The forecast page has a vague link. Change the paragraph so it reads `Rain is likely this weekend. Read the 7-day forecast`, where `Read the 7-day forecast` is a link to `https://example.com/forecast`. Remove the words `click here` completely.$cq$, $cq$The finished paragraph: `<p>Rain is likely this weekend. <a href="https://example.com/forecast">Read the 7-day forecast</a></p>`$cq$, $cq$<h1>Puddle Point Weather</h1>
+<!-- Give this link a real address and clear link text -->
+<p>Rain is likely this weekend. To see the 7-day forecast, <a href="">click here</a>.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The link goes to https://example.com/forecast","value":"count(\"a\") === 1 && attr(\"a\", \"href\") === \"https://example.com/forecast\""},{"type":"expr","name":"The link text is Read the 7-day forecast","value":"text(\"a\") === \"Read the 7-day forecast\""},{"type":"expr","name":"The link is inside the paragraph","value":"!!$(\"p > a\") && text(\"p\") === \"Rain is likely this weekend. Read the 7-day forecast\""},{"type":"nocode","name":"The words click here are gone","value":"/click here/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-link-targets$cq$, $cq$theory_practice$cq$, $cq$Where Links Go$cq$, $cq$Links can do more than open another page:
+
+```html
+<a href="https://example.com/ferries" target="_blank" rel="noopener">Ferry timetable</a>
+<a href="#food">Skip to local food</a>
+<a href="mailto:hello@example.com">Email us</a>
+
+<h2 id="food">Local food</h2>
+```
+
+- `target="_blank"` opens the link in a **new tab**. Always add `rel="noopener"` with it: this stops the new page from getting any control over yours. Use new tabs sparingly, since visitors can choose to open one themselves.
+- An `href` starting with `#` is a **jump link**. It scrolls to the element whose `id` attribute matches, on the same page. Each `id` must be unique on a page.
+- `mailto:` opens the visitor's email app with the address already filled in.$cq$, $cq$1. Give the `Packing tips` heading the attribute `id="packing"`.
+2. In the first paragraph, after `Short on time?`, add a link with the text `Jump to packing tips` and `href="#packing"`.
+3. Make the existing `Book a train` link open in a new tab with `target="_blank"` and `rel="noopener"`.
+4. In the last paragraph, add a link with the text `Email the guide` and `href="mailto:guide@example.com"`.$cq$, $cq$The heading becomes `<h2 id="packing">Packing tips</h2>`, and the jump link points at it with `href="#packing"`.$cq$, $cq$<h1>Lisbon in Three Days</h1>
+<!-- Task 2: add the jump link inside this paragraph -->
+<p>Short on time? </p>
+<p>Start your trip the easy way. <a href="https://example.com/trains">Book a train</a></p>
+<!-- Task 1: give this heading an id -->
+<h2>Packing tips</h2>
+<p>Bring comfy shoes: the city is built on seven hills.</p>
+<!-- Task 4: add the email link inside this paragraph -->
+<p>Questions? </p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The Packing tips heading has id=\"packing\"","value":"text(\"h2#packing\") === \"Packing tips\""},{"type":"expr","name":"A link with the text Jump to packing tips points to #packing","value":"text('a[href=\"#packing\"]') === \"Jump to packing tips\""},{"type":"expr","name":"The train link opens in a new tab with rel=\"noopener\"","value":"attr('a[href=\"https://example.com/trains\"]', \"target\") === \"_blank\" && /\\bnoopener\\b/.test(attr('a[href=\"https://example.com/trains\"]', \"rel\") || \"\")"},{"type":"expr","name":"A link with the text Email the guide uses mailto:guide@example.com","value":"text('a[href=\"mailto:guide@example.com\"]') === \"Email the guide\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-images$cq$, $cq$theory_practice$cq$, $cq$Images$cq$, $cq$The `<img>` element puts a picture on the page. It is a void element, so there is no closing tag. Two attributes do the work:
+
+```html
+<img src="red-kite.jpg" alt="A red kite gliding over a green valley">
+```
+
+- `src` (source) is the address of the image file.
+- `alt` (alternative text) describes the picture in words.
+
+Alt text matters a lot. Screen readers read it aloud to people who cannot see the image, and browsers show it when the image fails to load. Describe what is useful about the picture in a short sentence. There is no need to start with "image of", since screen readers already announce that it is an image.
+
+In CodeQuest lessons, images often point to a file name like `red-kite.jpg` that does not exist. That is fine: the Preview shows the alt text in its place, which is a nice way to check your description.$cq$, $cq$Below the heading, add an `img` with `src="monstera.jpg"` and `alt="A monstera plant in a white pot"`.$cq$, $cq$Write it as one tag: `<img src="..." alt="...">`, with no `</img>`.$cq$, $cq$<h2>Plant of the Week</h2>
+<!-- Add the image here -->
+
+<p>Big, glossy leaves and happy in a shady corner.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There is one image","value":"count(\"img\") === 1"},{"type":"expr","name":"The image src is monstera.jpg","value":"attr(\"img\", \"src\") === \"monstera.jpg\""},{"type":"expr","name":"The alt text is A monstera plant in a white pot","value":"attr(\"img\", \"alt\") === \"A monstera plant in a white pot\""},{"type":"expr","name":"The image sits between the heading and the paragraph","value":"!!$(\"h2 + img + p\")"},{"type":"nocode","name":"img has no closing tag","value":"/<\\/img>/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-image-size-alt$cq$, $cq$theory_practice$cq$, $cq$Image Size and Decorative Images$cq$, $cq$Add `width` and `height` attributes to tell the browser how big an image is, in pixels (just the number, no `px`):
+
+```html
+<img src="comet.png" alt="A comet with a long blue tail" width="200" height="120">
+```
+
+The browser can then save the right amount of space *before* the image arrives, so the text below does not jump around while the page loads.
+
+Some images are pure decoration, like a swirly divider line. Describing them would only add noise for screen reader users. For these, keep the `alt` attribute but leave it **empty**:
+
+```html
+<img src="swirl.png" alt="">
+```
+
+An empty `alt=""` means "skip this one". A *missing* `alt` is different: some screen readers then read out the file name instead, which is not helpful. So every image gets an `alt`, either a description or empty.$cq$, $cq$1. Give the planet image (the first `img`) `width="160"` and `height="160"`. Keep its alt text.
+2. The second `img` is just a decorative divider line. Change its alt text to empty: `alt=""`.$cq$, $cq$Add the two attributes inside the first `<img ...>` tag, and replace `Grey divider line` with nothing so it reads `alt=""`.$cq$, $cq$<h2>Planet Spotlight</h2>
+<!-- Add width and height to this image -->
+<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><circle cx='80' cy='80' r='48' fill='%23f59e0b'/><ellipse cx='80' cy='80' rx='74' ry='14' fill='none' stroke='%23fde68a' stroke-width='6'/></svg>" alt="A golden planet with a pale ring">
+<p>This gas giant has rings made of ice and dust.</p>
+<!-- This image is only decoration -->
+<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='12'><rect y='4' width='300' height='4' rx='2' fill='%2394a3b8'/></svg>" alt="Grey divider line">
+<p>Next week: a moon with active volcanoes.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The planet image is 160 wide","value":"attr(\"img\", \"width\") === \"160\""},{"type":"expr","name":"The planet image is 160 high","value":"attr(\"img\", \"height\") === \"160\""},{"type":"expr","name":"The planet keeps its alt text","value":"attr(\"img\", \"alt\") === \"A golden planet with a pale ring\""},{"type":"expr","name":"The divider image has an empty alt=\"\"","value":"count(\"img\") === 2 && $$(\"img\")[1].getAttribute(\"alt\") === \"\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-figure$cq$, $cq$theory_practice$cq$, $cq$Figures and Captions$cq$, $cq$When an image comes with a caption, wrap them together in a `<figure>`. The caption goes in a `<figcaption>`, either first or last inside the figure:
+
+```html
+<figure>
+  <img src="lighthouse.jpg" alt="A white lighthouse on a rocky point at sunset">
+  <figcaption>Gull Rock Lighthouse, still guiding ships after 150 years.</figcaption>
+</figure>
+```
+
+Why bother? The `<figure>` tells browsers and screen readers that the caption belongs to *this* image, not to the paragraph next to it. It also works for other things you refer to, like a diagram or a short code sample.
+
+The alt text and the caption do different jobs. The alt text replaces the picture for people who cannot see it, while the caption adds information that *everyone* reads, like a name, a date or a credit. In the Preview, figures are indented a little from the sides.$cq$, $cq$Wrap the compass image in a `figure`, and add a `figcaption` after the image (inside the figure) that says `Brass ship's compass, around 1820`.$cq$, $cq$The structure is `<figure>`, then the `<img ...>`, then `<figcaption>...</figcaption>`, then `</figure>`.$cq$, $cq$<h1>Harbour Maritime Museum</h1>
+<!-- Wrap the image in a figure and add a caption -->
+<img src="compass.jpg" alt="An old brass compass with a cracked glass face">
+<p>Found in the wreck of a merchant ship in 1962.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The image is inside a figure","value":"count(\"figure\") === 1 && !!$(\"figure > img\")"},{"type":"expr","name":"The figure has a figcaption after the image","value":"!!$(\"figure > img + figcaption\")"},{"type":"expr","name":"The caption says Brass ship's compass, around 1820","value":"text(\"figcaption\") === \"Brass ship's compass, around 1820\""},{"type":"expr","name":"The image keeps its src and alt","value":"attr(\"figure img\", \"src\") === \"compass.jpg\" && attr(\"figure img\", \"alt\") === \"An old brass compass with a cracked glass face\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-hc-links-images$cq$, $cq$mastery$cq$, $cq$Recap: Links and Images$cq$, $cq$You can now connect and illustrate pages. `<a href="...">` makes a link with clear, meaningful text. `target="_blank"` opens a new tab and always comes with `rel="noopener"`, `#id` jumps within the page and `mailto:` starts an email. `<img>` needs `src` and `alt`, plus `width` and `height` to keep space for it. Wrap a captioned image in `<figure>` with a `<figcaption>`.$cq$, $cq$Finish the café page:
+
+1. Wrap the image in a `figure`. Give the image `width="240"` and `height="160"`, and add a `figcaption` after it that says `Our famous cinnamon swirl`.
+2. In the first paragraph, add a link with the text `See the full menu` to `https://example.com/menu` that opens in a new tab (`target="_blank"` and `rel="noopener"`).
+3. In the last paragraph, add a link with the text `Book a table` to `mailto:tables@example.com`.$cq$, $cq$Start with the figure, then add the two links inside their paragraphs. Check that every `<a>` has an `href`.$cq$, $cq$<h1>The Copper Kettle Café</h1>
+<!-- Wrap this image in a figure with a caption, and set its size -->
+<img src="cinnamon-swirl.jpg" alt="A cinnamon swirl bun with white icing on a blue plate">
+<p>Freshly baked every morning. </p>
+<p>Planning a visit? </p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The image is in a figure with the caption Our famous cinnamon swirl","value":"!!$(\"figure > img\") && text(\"figure > figcaption\") === \"Our famous cinnamon swirl\""},{"type":"expr","name":"The image is 240 by 160 and keeps its alt text","value":"attr(\"img\", \"width\") === \"240\" && attr(\"img\", \"height\") === \"160\" && attr(\"img\", \"alt\") === \"A cinnamon swirl bun with white icing on a blue plate\""},{"type":"expr","name":"See the full menu links to https://example.com/menu","value":"text('a[href=\"https://example.com/menu\"]') === \"See the full menu\""},{"type":"expr","name":"The menu link opens in a new tab with rel=\"noopener\"","value":"attr('a[href=\"https://example.com/menu\"]', \"target\") === \"_blank\" && /\\bnoopener\\b/.test(attr('a[href=\"https://example.com/menu\"]', \"rel\") || \"\")"},{"type":"expr","name":"Book a table is a mailto:tables@example.com link","value":"text('a[href=\"mailto:tables@example.com\"]') === \"Book a table\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-links-images$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$hc-semantic$cq$, $cq$Semantic Structure$cq$, $cq$## Page landmarks
+```html
+<header>
+  <h1>Starlight Observatory</h1>
+  <nav>
+    <ul>
+      <li><a href="https://example.com/">Home</a></li>
+      <li><a href="https://example.com/shows">Sky shows</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h2>Tonight's sky</h2>
+</main>
+<footer>
+  <p>Open Friday nights</p>
+</footer>
+```
+| Element | Holds |
+|---|---|
+| `header` | Intro: site name, tagline |
+| `nav` | Main navigation links |
+| `main` | The page's own content (one per page) |
+| `footer` | Closing info: contact, copyright |
+
+## Inside main
+```html
+<article>
+  <h2>Rainy Day Pancakes</h2>
+  <section>
+    <h3>You will need</h3>
+  </section>
+</article>
+<aside>
+  <h3>Did you know?</h3>
+</aside>
+```
+| Element | Use for |
+|---|---|
+| `article` | Self-contained piece (post, recipe) |
+| `section` | Themed part with a heading |
+| `aside` | Related extras (tips, links) |
+
+## Generic containers
+```html
+<div class="card">
+  <p>Signed copy, <span class="price">£12</span></p>
+</div>
+```
+`div` groups blocks, `span` wraps words in a line. `class` labels them for CSS. Use only when nothing semantic fits.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-header-footer$cq$, $cq$theory_practice$cq$, $cq$Header and Footer$cq$, $cq$So far your pages have been a flat stack of headings and paragraphs. **Semantic** elements group that content into meaningful areas, so browsers, search engines and screen readers know what each part is for.
+
+Two of the most common areas:
+
+- `<header>` holds the introduction at the top: usually the site name or logo, maybe a tagline.
+- `<footer>` holds the closing details at the bottom: contact info, copyright, small links.
+
+```html
+<header>
+  <h1>Pinecone Puzzle Club</h1>
+  <p>Jigsaws, riddles and good company.</p>
+</header>
+
+<p>This week: a 2000-piece starry night.</p>
+
+<footer>
+  <p>Meets Thursdays at the library, room 4.</p>
+</footer>
+```
+
+These elements look plain in the Preview, as they add no style of their own. Their value is in the meaning, and they give you handy hooks for styling with CSS later. Screen reader users can even jump straight to them.$cq$, $cq$1. Wrap the `h1` and the tagline paragraph `Racing on the river since 1998.` in a `header`.
+2. Wrap the last paragraph, `Harbour Rowing Club, Dock Road`, in a `footer`.
+
+The news paragraph in the middle stays outside both.$cq$, $cq$Put `<header>` above the `h1` and `</header>` after the tagline. Do the same with `<footer>` around the last paragraph.$cq$, $cq$<!-- Group the top part in a header and the last part in a footer -->
+<h1>Harbour Rowing Club</h1>
+<p>Racing on the river since 1998.</p>
+
+<p>Beginner sessions start again on 3 March. All ages welcome!</p>
+
+<p>Harbour Rowing Club, Dock Road</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The h1 is inside a header","value":"count(\"header\") === 1 && text(\"header > h1\") === \"Harbour Rowing Club\""},{"type":"expr","name":"The tagline is inside the header","value":"text(\"header > p\") === \"Racing on the river since 1998.\""},{"type":"expr","name":"The last paragraph is inside a footer","value":"count(\"footer\") === 1 && text(\"footer > p\") === \"Harbour Rowing Club, Dock Road\""},{"type":"expr","name":"The news paragraph stays between them","value":"!!$(\"header + p + footer\") && text(\"header + p\") === \"Beginner sessions start again on 3 March. All ages welcome!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-semantic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-nav-main$cq$, $cq$theory_practice$cq$, $cq$Navigation and Main$cq$, $cq$Two more landmarks help visitors find their way around:
+
+- `<nav>` wraps the main links for moving around a site. The links usually go in a `<ul>`, because a menu really is a list of choices.
+- `<main>` wraps the main content of the page, the part that is unique to it. Use **one** `<main>` per page, and keep the header and footer outside it.
+
+```html
+<header>
+  <h1>Starlight Observatory</h1>
+  <nav>
+    <ul>
+      <li><a href="https://example.com/">Home</a></li>
+      <li><a href="https://example.com/shows">Sky shows</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Tonight's sky</h2>
+  <p>Jupiter rises at 9pm in the east.</p>
+</main>
+```
+
+Screen readers offer a shortcut to "skip to main content", which only works when there is a `<main>` to jump to. Not every group of links needs a `<nav>`: save it for the important ones.$cq$, $cq$1. Inside the `header`, wrap the list of links in a `nav` element.
+2. Wrap the `h2` and the paragraph below the header in a `main` element.$cq$, $cq$The `nav` goes around the whole `<ul>...</ul>`, inside the header. The `main` starts after `</header>`.$cq$, $cq$<header>
+  <h1>Pixel Forge Games</h1>
+  <!-- Wrap this list in a nav -->
+  <ul>
+    <li><a href="https://example.com/">Home</a></li>
+    <li><a href="https://example.com/games">Our games</a></li>
+    <li><a href="https://example.com/jobs">Jobs</a></li>
+  </ul>
+</header>
+
+<!-- Wrap the heading and paragraph in main -->
+<h2>Coming soon: Tiny Knights</h2>
+<p>A pocket-sized adventure with very brave, very small heroes.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The nav is inside the header","value":"count(\"nav\") === 1 && !!$(\"header > nav\")"},{"type":"expr","name":"The nav holds the list of three links","value":"count(\"nav > ul > li > a\") === 3"},{"type":"expr","name":"There is one main with the h2 and paragraph","value":"count(\"main\") === 1 && text(\"main > h2\") === \"Coming soon: Tiny Knights\" && !!$(\"main > p\")"},{"type":"expr","name":"The header is not inside main","value":"!$(\"main header\") && !$(\"main nav\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-semantic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-article-section$cq$, $cq$theory_practice$cq$, $cq$Article, Section and Aside$cq$, $cq$Inside `<main>`, three elements help you organise content:
+
+- `<article>` is a complete, self-contained piece that would still make sense on its own: a blog post, a recipe, a product review.
+- `<section>` is a themed part of something bigger, and it usually starts with a heading. A recipe might have one section for ingredients and one for the method.
+- `<aside>` holds content that is related but not essential, like a tip box or a "you might also like" list.
+
+```html
+<main>
+  <article>
+    <h2>Rainy Day Pancakes</h2>
+    <section>
+      <h3>You will need</h3>
+      <ul><li>Flour</li><li>Milk</li></ul>
+    </section>
+  </article>
+  <aside>
+    <h3>Did you know?</h3>
+    <p>Pancake races date back hundreds of years.</p>
+  </aside>
+</main>
+```
+
+A quick test: if you could share it as its own page, it is an article. If it is one part of a whole, it is a section.$cq$, $cq$Organise the recipe inside `main`:
+
+1. Wrap the `h2`, both `h3`s and both lists in one `article`.
+2. Inside the article, wrap the `Ingredients` heading and its `ul` in a `section`, and the `Method` heading and its `ol` in a second `section`.
+3. Wrap the `Baker's tip` heading and its paragraph in an `aside`, inside `main` but after the article.$cq$, $cq$The structure is `main > article > (h2, section, section)`, followed by `main > aside`.$cq$, $cq$<main>
+  <!-- Add an article, two sections and an aside -->
+  <h2>Lemon Drizzle Loaf</h2>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 lemons</li>
+    <li>200g self-raising flour</li>
+    <li>150g sugar</li>
+  </ul>
+  <h3>Method</h3>
+  <ol>
+    <li>Mix everything into a smooth batter.</li>
+    <li>Bake for 45 minutes.</li>
+    <li>Pour lemon syrup over the warm loaf.</li>
+  </ol>
+  <h3>Baker's tip</h3>
+  <p>Poke holes in the top so the syrup soaks right in.</p>
+</main>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"main contains one article with the recipe title","value":"count(\"main > article\") === 1 && text(\"article > h2\") === \"Lemon Drizzle Loaf\""},{"type":"expr","name":"The article has two sections: Ingredients and Method","value":"$$(\"article > section > h3\").map((e) => e.textContent.trim()).join(\"|\") === \"Ingredients|Method\""},{"type":"expr","name":"The ul and ol are inside their sections","value":"!!$(\"article > section > h3 + ul\") && !!$(\"article > section > h3 + ol\")"},{"type":"expr","name":"The tip is an aside after the article, inside main","value":"!!$(\"main > article + aside\") && text(\"aside > h3\") === \"Baker's tip\" && !$(\"article aside\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-semantic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-div-span$cq$, $cq$theory_practice$cq$, $cq$Div and Span$cq$, $cq$Sometimes you need to group things but no semantic element fits. That is what the two **generic** containers are for:
+
+- `<div>` groups block content, such as a heading with its paragraph. Each div starts on a new line.
+- `<span>` wraps a few words *inside* a line of text, without breaking the line.
+
+On their own they mean nothing and look like nothing. Their power comes from the `class` attribute, a label you choose that describes what the thing is:
+
+```html
+<div class="sticker">
+  <h3>Rare find</h3>
+  <p>Signed copy, <span class="price">£12</span></p>
+</div>
+```
+
+Soon you will use CSS to style everything with a certain class, for example making every `price` green. Several elements can share the same class.
+
+Reach for semantic elements first (`header`, `nav`, `article` and friends) and use `div` and `span` only when nothing else fits.$cq$, $cq$1. Wrap each day's `h3` and `p` in a `div` with `class="day"` (two divs in total).
+2. In each paragraph, wrap the temperature (`18°C` and `14°C`) in a `span` with `class="temp"`.$cq$, $cq$Monday becomes `<div class="day"><h3>Monday</h3><p>Sunny, <span class="temp">18°C</span></p></div>`. Do the same for Tuesday.$cq$, $cq$<h2>Weather This Week</h2>
+<!-- Group each day in a div and wrap each temperature in a span -->
+<h3>Monday</h3>
+<p>Sunny, <!-- wrap this: -->18°C</p>
+<h3>Tuesday</h3>
+<p>Light showers, <!-- wrap this: -->14°C</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There are two divs with class=\"day\"","value":"count(\"div.day\") === 2"},{"type":"expr","name":"Each day div holds an h3 and a p","value":"count(\"div.day > h3 + p\") === 2 && text(\"div.day:nth-of-type(2) > h3\") === \"Tuesday\""},{"type":"expr","name":"Both temperatures are in spans with class=\"temp\"","value":"$$(\"p > span.temp\").map((e) => e.textContent.trim()).join(\"|\") === \"18°C|14°C\""},{"type":"expr","name":"The paragraphs keep their text","value":"text(\"div.day p\") === \"Sunny, 18°C\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-semantic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-hc-semantic$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$A bike shop needs its home page tidied up. All the content is there, but it is one flat pile of elements. Use everything you learned in this chapter to give the page a clear, meaningful structure that screen readers and search engines will love.$cq$, $cq$Organise the page into these areas, in this order:
+
+1. A `header` containing the `h1` `Gearbox Bikes` and a `nav` that wraps the list of three links.
+2. A `main` containing:
+   - an `article` with the `h2` `Spring tune-up special` and its paragraph,
+   - then an `aside` with the `h3` `Opening hours` and its paragraph.
+3. A `footer` containing the paragraph `Gearbox Bikes, 9 Chain Lane`.
+
+Do not use any `div` elements: there is a semantic element for every part.$cq$, $cq$The outline is `header (h1, nav > ul)`, then `main (article, aside)`, then `footer (p)`.$cq$, $cq$<!-- Give this page a semantic structure -->
+<h1>Gearbox Bikes</h1>
+<ul>
+  <li><a href="https://example.com/bikes">Bikes</a></li>
+  <li><a href="https://example.com/repairs">Repairs</a></li>
+  <li><a href="https://example.com/contact">Contact</a></li>
+</ul>
+
+<h2>Spring tune-up special</h2>
+<p>Gears, brakes and tyres checked for half price all April.</p>
+
+<h3>Opening hours</h3>
+<p>Tuesday to Saturday, 9am to 5pm.</p>
+
+<p>Gearbox Bikes, 9 Chain Lane</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header holds the h1 and a nav with three links","value":"text(\"header > h1\") === \"Gearbox Bikes\" && count(\"header > nav > ul > li > a\") === 3"},{"type":"expr","name":"main holds an article with the special offer","value":"count(\"main\") === 1 && text(\"main > article > h2\") === \"Spring tune-up special\" && !!$(\"main > article > h2 + p\")"},{"type":"expr","name":"An aside with Opening hours follows the article","value":"!!$(\"main > article + aside\") && text(\"main > aside > h3\") === \"Opening hours\""},{"type":"expr","name":"The footer holds the address paragraph","value":"text(\"footer > p\") === \"Gearbox Bikes, 9 Chain Lane\""},{"type":"expr","name":"The areas come in order: header, main, footer","value":"!!$(\"body > header + main + footer\")"},{"type":"nocode","name":"No div elements are used","value":"/<div/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-semantic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$hc-tables-forms$cq$, $cq$Tables and Forms$cq$, $cq$## A table
+```html
+<table>
+  <caption>Opening Hours</caption>
+  <thead>
+    <tr>
+      <th scope="col">Day</th>
+      <th scope="col">Hours</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monday</td>
+      <td>9–5</td>
+    </tr>
+  </tbody>
+</table>
+```
+| Tag | Meaning |
+|---|---|
+| `tr` | table row |
+| `td` | data cell |
+| `th` | header cell (`scope="col"` or `scope="row"`) |
+| `caption` | table title, first inside `table` |
+
+Tables are for data, never for page layout.
+
+## Inputs
+```html
+<form>
+  <input type="text" name="city" placeholder="Where to?">
+  <input type="email" name="email" required>
+  <input type="number" name="guests">
+  <input type="password" name="secret">
+</form>
+```
+| Attribute | Does |
+|---|---|
+| `name` | what the value is called when sent |
+| `placeholder` | grey hint text |
+| `required` | can't be left empty |
+
+## Labels
+```html
+<label for="nickname">Nickname</label>
+<input type="text" id="nickname" name="nickname">
+
+<label><input type="checkbox" name="news"> Send me news</label>
+```
+`for` matches the input's `id`, or wrap the input inside the label.
+
+## More controls
+```html
+<select name="size">
+  <option value="s">Small</option>
+  <option value="l">Large</option>
+</select>
+<label><input type="radio" name="crust" value="thin"> Thin</label>
+<label><input type="radio" name="crust" value="deep"> Deep</label>
+<textarea name="notes"></textarea>
+<button type="submit">Send</button>
+```
+Radios in one group share a `name`; only one can be picked.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-tables$cq$, $cq$theory_practice$cq$, $cq$Building a Table$cq$, $cq$Some information naturally fits a grid: opening hours, scores, timetables. HTML has a **table** for exactly this kind of data.
+
+A table is built row by row:
+
+- `<table>` wraps the whole grid.
+- `<tr>` is a **t**able **r**ow.
+- `<td>` is a **t**able **d**ata cell inside a row.
+
+```html
+<table>
+  <tr>
+    <td>Saturday</td>
+    <td>Lemon tart</td>
+  </tr>
+  <tr>
+    <td>Sunday</td>
+    <td>Apple strudel</td>
+  </tr>
+</table>
+```
+
+Every row should have the same number of cells, so the columns line up. The browser works out the columns for you: the first `td` of each row lands in column one, the second in column two, and so on.
+
+Tables are for **data**, not for arranging a page's layout. Later you will learn CSS tools that do layout much better. In the Preview, the table has no borders yet, but you can still see the cells sitting in neat columns.$cq$, $cq$Finish the bakery's weekly specials table so it has **3 rows** in total, each with **2 `td` cells**:
+
+1. `Monday` and `Cinnamon roll` (already there)
+2. `Wednesday` and `Blueberry muffin`
+3. `Friday` and `Chocolate croissant`$cq$, $cq$Copy the existing `<tr>...</tr>` block twice and change the text inside each `<td>`.$cq$, $cq$<h2>Weekly Specials</h2>
+<table>
+  <tr>
+    <td>Monday</td>
+    <td>Cinnamon roll</td>
+  </tr>
+  <!-- Add two more rows here -->
+</table>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The table has 3 rows","value":"count(\"table tr\") === 3"},{"type":"expr","name":"Every row has 2 cells","value":"count(\"table tr\") > 0 && $$(\"table tr\").every(r => r.querySelectorAll(\"td\").length === 2)"},{"type":"expr","name":"The second row is Wednesday / Blueberry muffin","value":"text(\"tr:nth-child(2) td:first-child\") === \"Wednesday\" && text(\"tr:nth-child(2) td:last-child\") === \"Blueberry muffin\""},{"type":"expr","name":"The third row is Friday / Chocolate croissant","value":"text(\"tr:nth-child(3) td:first-child\") === \"Friday\" && text(\"tr:nth-child(3) td:last-child\") === \"Chocolate croissant\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-table-headers$cq$, $cq$theory_practice$cq$, $cq$Table Headers and Captions$cq$, $cq$A grid of plain cells works, but readers (and screen readers) need to know what each column *means*. HTML gives tables a few extra pieces:
+
+- `<caption>` is the table's title. It goes right after the opening `<table>` tag.
+- `<thead>` holds the header row, and `<tbody>` holds the data rows.
+- `<th>` is a **header cell**. Use it instead of `td` for labels. Add `scope="col"` when it labels a column (or `scope="row"` for a row).
+
+```html
+<table>
+  <caption>Club Ranking</caption>
+  <thead>
+    <tr>
+      <th scope="col">Player</th>
+      <th scope="col">Points</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rosa</td>
+      <td>42</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+In the Preview, header cells appear bold and centered, and the caption sits above the table. A screen reader can now announce "Points, 42" instead of just "42".$cq$, $cq$Improve the hiking club's table:
+
+1. Add a `caption` that says `Weekend Trails` as the first thing inside the `table`.
+2. Wrap the first row in a `thead` and turn its three cells (`Trail`, `Distance`, `Difficulty`) into `th` cells, each with `scope="col"`.
+3. Wrap the other two rows in a `tbody`.$cq$, $cq$Change `<td>Trail</td>` to `<th scope="col">Trail</th>`, and put `<thead>...</thead>` around that row and `<tbody>...</tbody>` around the rest.$cq$, $cq$<table>
+  <!-- Add a caption, a thead with th cells, and a tbody -->
+  <tr>
+    <td>Trail</td>
+    <td>Distance</td>
+    <td>Difficulty</td>
+  </tr>
+  <tr>
+    <td>Fern Gully Loop</td>
+    <td>5 km</td>
+    <td>Easy</td>
+  </tr>
+  <tr>
+    <td>Eagle Ridge</td>
+    <td>12 km</td>
+    <td>Hard</td>
+  </tr>
+</table>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The table has the caption Weekend Trails","value":"text(\"table > caption\") === \"Weekend Trails\""},{"type":"expr","name":"The thead has 3 th cells with scope=\"col\"","value":"count(\"thead th\") === 3 && $$(\"thead th\").every(th => th.getAttribute(\"scope\") === \"col\")"},{"type":"expr","name":"The headers are Trail, Distance and Difficulty","value":"text(\"thead th:nth-child(1)\") === \"Trail\" && text(\"thead th:nth-child(2)\") === \"Distance\" && text(\"thead th:nth-child(3)\") === \"Difficulty\""},{"type":"expr","name":"The tbody holds the 2 trail rows","value":"count(\"tbody tr\") === 2 && count(\"tbody th\") === 0 && text(\"tbody tr:first-child td:first-child\") === \"Fern Gully Loop\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-forms-inputs$cq$, $cq$theory_practice$cq$, $cq$Forms and Inputs$cq$, $cq$Forms let visitors send you information: a sign-up, a search, an order. Everything lives inside a `<form>` element, and each box people type into is an `<input>`, a void element with no closing tag.
+
+The `type` attribute decides what kind of box you get:
+
+| type | Good for |
+|---|---|
+| `text` | names, short answers |
+| `email` | email addresses (checks for an @) |
+| `number` | amounts, with little up/down arrows |
+| `password` | secrets, shown as dots |
+
+```html
+<form>
+  <input type="text" name="city" placeholder="Where to?">
+  <input type="number" name="nights" required>
+</form>
+```
+
+- `name` is the label the data gets when the form is sent.
+- `placeholder` shows grey hint text inside an empty box.
+- `required` means the form can't be sent while the box is empty.
+
+In CodeQuest's Preview, forms never actually send anything, so feel free to type and click around.$cq$, $cq$Inside the `form`, add three inputs for the book club sign-up:
+
+1. An input with `type="text"`, `name="reader"` and `placeholder="Your name"`.
+2. An input with `type="email"`, `name="email"` and the `required` attribute.
+3. An input with `type="number"` and `name="books"`.$cq$, $cq$Each one is a single tag, for example `<input type="email" name="email" required>`.$cq$, $cq$<h2>Join the Page Turners Book Club</h2>
+<form>
+  <!-- Add the three inputs here -->
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A text input named reader with the placeholder Your name","value":"attr(\"form input[name=reader]\", \"type\") === \"text\" && attr(\"form input[name=reader]\", \"placeholder\") === \"Your name\""},{"type":"expr","name":"A required email input named email","value":"attr(\"form input[name=email]\", \"type\") === \"email\" && $(\"form input[name=email]\").hasAttribute(\"required\")"},{"type":"expr","name":"A number input named books","value":"attr(\"form input[name=books]\", \"type\") === \"number\""},{"type":"expr","name":"The form has exactly 3 inputs","value":"count(\"form input\") === 3"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-labels$cq$, $cq$theory_practice$cq$, $cq$Labels for Inputs$cq$, $cq$A box with no label is a guessing game. Placeholder text disappears as soon as you start typing, so every input deserves a proper **label**.
+
+The `<label>` element connects to an input in two steps:
+
+1. Give the input a unique `id`.
+2. Set the label's `for` attribute to that same id.
+
+```html
+<label for="pickup-time">Pickup time</label>
+<input type="text" id="pickup-time" name="pickup">
+```
+
+Why bother?
+
+- Screen readers read the label aloud when the input gets focus.
+- Clicking the label text puts the cursor in the box. That bigger click target helps everyone, especially on phones.
+
+Try it in the Preview: click the word next to a box and watch the cursor jump in. Remember, `id` values must be unique on the page, while `name` is what the data is called when the form is sent.$cq$, $cq$Connect the two inputs to labels:
+
+1. Give the text input `id="guest-name"` and turn the text `Name` into a `label` with `for="guest-name"`.
+2. Give the email input `id="guest-email"` and turn the text `Email` into a `label` with `for="guest-email"`.$cq$, $cq$Write `<label for="guest-name">Name</label>` and add `id="guest-name"` to the matching `<input>`.$cq$, $cq$<h2>Café Moonbeam Newsletter</h2>
+<form>
+  <!-- Turn each word into a label and connect it to its input -->
+  Name
+  <input type="text" name="name">
+  Email
+  <input type="email" name="email">
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The form has 2 labels","value":"count(\"form label\") === 2"},{"type":"expr","name":"The Name label points to the text input","value":"text(\"label[for=guest-name]\") === \"Name\" && attr(\"#guest-name\", \"type\") === \"text\""},{"type":"expr","name":"The Email label points to the email input","value":"text(\"label[for=guest-email]\") === \"Email\" && attr(\"#guest-email\", \"type\") === \"email\""},{"type":"expr","name":"The inputs keep their names","value":"!!$(\"input#guest-name[name=name]\") && !!$(\"input#guest-email[name=email]\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-buttons-select$cq$, $cq$theory_practice$cq$, $cq$Buttons, Menus and Choices$cq$, $cq$Typing isn't the only way to answer a form. A few more elements cover the rest:
+
+- `<select>` is a dropdown. Each choice is an `<option>`, with a `value` that gets sent.
+- `<textarea>` is a big box for longer text. Unlike `input`, it has a closing tag.
+- `type="checkbox"` lets people tick any number of boxes.
+- `type="radio"` lets people pick **only one** from a group. Radios join a group by sharing the same `name`.
+- `<button type="submit">` sends the form.
+
+```html
+<select name="size">
+  <option value="small">Small</option>
+  <option value="large">Large</option>
+</select>
+<label><input type="radio" name="milk" value="oat"> Oat</label>
+<label><input type="radio" name="milk" value="dairy"> Dairy</label>
+<button type="submit">Order</button>
+```
+
+Wrapping an input *inside* a `label` is another way to connect them, with no `id` needed. In the Preview, click one radio and then the other: only one stays selected.$cq$, $cq$Finish the festival ticket form (keep the name field):
+
+1. A `select` with `name="day"` and three options: `Friday`, `Saturday`, `Sunday` (values `friday`, `saturday`, `sunday`).
+2. Two radio inputs with `name="ticket"`: one with `value="standard"`, one with `value="vip"`, each wrapped in a label (`Standard`, `VIP`).
+3. A `textarea` with `name="notes"`.
+4. A `button` with `type="submit"` that says `Book tickets`.$cq$, $cq$Both radios need the exact same `name="ticket"`. The button text goes between `<button type="submit">` and `</button>`.$cq$, $cq$<h2>Starlight Music Festival</h2>
+<form>
+  <label for="buyer">Your name</label>
+  <input type="text" id="buyer" name="buyer">
+  <!-- Add the select, the two radios, the textarea and the button -->
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A day select with Friday, Saturday and Sunday","value":"count(\"select[name=day] option\") === 3 && text(\"select[name=day] option:nth-child(1)\") === \"Friday\" && text(\"select[name=day] option:nth-child(3)\") === \"Sunday\" && attr(\"select[name=day] option:nth-child(2)\", \"value\") === \"saturday\""},{"type":"expr","name":"Two radios share the name ticket","value":"count(\"input[type=radio][name=ticket]\") === 2 && !!$(\"input[type=radio][value=standard]\") && !!$(\"input[type=radio][value=vip]\")"},{"type":"expr","name":"A textarea named notes","value":"!!$(\"form textarea[name=notes]\")"},{"type":"expr","name":"A submit button that says Book tickets","value":"attr(\"form button\", \"type\") === \"submit\" && text(\"form button\") === \"Book tickets\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-hc-tables-forms$cq$, $cq$mastery$cq$, $cq$Recap: Tables and Forms$cq$, $cq$Quick recap before CSS arrives:
+
+- Tables hold **data**: `table` > `tr` > `td`. Add a `caption`, put header cells (`th` with `scope="col"`) in a `thead`, and data rows in a `tbody`.
+- Forms collect answers: `input` types like `text` and `email`, plus `select`, `textarea` and `button type="submit"`.
+- Every input gets a `label`, linked with `for` and a matching `id`.$cq$, $cq$Finish the animal shelter page.
+
+**Table:**
+1. Add a `caption` that says `Pets Ready for Adoption`.
+2. In the `thead`, add one row with three `th` cells, each with `scope="col"`: `Name`, `Species`, `Age`.
+
+**Form:**
+3. Add a `label` with `for="visitor"` that says `Your name`, and a text input with `id="visitor"`, `name="visitor"` and `required`.
+4. Add a `button` with `type="submit"` that says `Arrange a visit`.$cq$, $cq$The caption goes first inside `<table>`. The header row is `<tr>` with three `<th scope="col">` cells inside `<thead>`.$cq$, $cq$<h2>Whisker Haven Shelter</h2>
+<table>
+  <!-- Add the caption here -->
+  <thead>
+    <!-- Add the header row here -->
+  </thead>
+  <tbody>
+    <tr>
+      <td>Biscuit</td>
+      <td>Dog</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Pepper</td>
+      <td>Cat</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+
+<form>
+  <!-- Add the label, the input and the button here -->
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The caption says Pets Ready for Adoption","value":"text(\"table > caption\") === \"Pets Ready for Adoption\""},{"type":"expr","name":"The thead has Name, Species and Age headers with scope=\"col\"","value":"count(\"thead th[scope=col]\") === 3 && text(\"thead th:nth-child(1)\") === \"Name\" && text(\"thead th:nth-child(2)\") === \"Species\" && text(\"thead th:nth-child(3)\") === \"Age\""},{"type":"expr","name":"The tbody still has the 2 pets","value":"count(\"tbody tr\") === 2"},{"type":"expr","name":"A Your name label linked to a required text input","value":"text(\"label[for=visitor]\") === \"Your name\" && attr(\"#visitor\", \"type\") === \"text\" && attr(\"#visitor\", \"name\") === \"visitor\" && $(\"#visitor\").hasAttribute(\"required\")"},{"type":"expr","name":"A submit button that says Arrange a visit","value":"attr(\"form button\", \"type\") === \"submit\" && text(\"form button\") === \"Arrange a visit\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-tables-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$hc-css-basics$cq$, $cq$CSS Basics$cq$, $cq$## A CSS rule
+```html
+<style>
+  h1 {
+    color: teal;
+  }
+</style>
+```
+`h1` is the **selector**; `color: teal;` is a **declaration** (property: value;).
+
+## Selectors
+```css
+p { }          /* every p */
+h1, h2 { }     /* every h1 and every h2 */
+.sale { }      /* class="sale" */
+#footer { }    /* id="footer" */
+```
+| Selector | Matches |
+|---|---|
+| `p` | all `p` elements |
+| `.name` | elements with that class |
+| `#name` | the one element with that id |
+| `a, b` | everything matching `a` or `b` |
+
+One element can have several classes: `class="card featured"`. Prefer classes over ids for styling.
+
+## Colors
+```css
+.banner {
+  color: white;
+  background-color: #1e3a8a;
+}
+```
+| Format | Example |
+|---|---|
+| Named | `tomato` |
+| Hex | `#ff6347` |
+| RGB | `rgb(255, 99, 71)` |
+
+Keep strong contrast between text and background.
+
+## Inline styles
+```html
+<p style="color: navy; background-color: lavender;">One-off note</p>
+```
+Works on one element only. A `<style>` block is usually better.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-style-tag$cq$, $cq$theory_practice$cq$, $cq$Your First CSS$cq$, $cq$So far, HTML has told the browser *what* is on the page. **CSS** (Cascading Style Sheets) tells it how things should *look*: colors, fonts, sizes and spacing.
+
+The simplest place to write CSS is a `<style>` element at the top of your page. Inside it you write **rules**:
+
+```css
+h2 {
+  color: purple;
+}
+```
+
+A rule has two parts:
+
+- The **selector** (`h2`) picks which elements to style. Here: every `h2` on the page.
+- The **declarations** go inside curly braces `{ }`. Each one is a **property**, a colon, a **value**, and a semicolon: `color: purple;`
+
+The `color` property sets the text color. You can put several rules in one `<style>` block, one after another.
+
+```html
+<style>
+  h2 {
+    color: purple;
+  }
+</style>
+
+<h2>Leafy Corner</h2>
+```
+
+Watch the Preview as you type: once the rule is complete, the text changes color. A missing brace or semicolon is the most common slip, so check those first if nothing happens.$cq$, $cq$Inside the `<style>` block, write two rules:
+
+1. A rule for `h1` that sets `color` to `teal`.
+2. A rule for `p` that sets `color` to `gray`.$cq$, $cq$The first rule looks like `h1 { color: teal; }`. Write the `p` rule the same way below it.$cq$, $cq$<style>
+  /* Write your rules here */
+</style>
+
+<h1>Leafy Corner Plant Shop</h1>
+<p>Happy houseplants, delivered to your door.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There is a rule for h1","value":"rule(\"h1\")"},{"type":"expr","name":"The h1 color is teal","value":"color(css(\"h1\", \"color\")) === \"#008080\""},{"type":"expr","name":"The p color is gray","value":"color(css(\"p\", \"color\")) === \"#808080\""},{"type":"expr","name":"The heading and paragraph are unchanged","value":"text(\"h1\") === \"Leafy Corner Plant Shop\" && text(\"p\") === \"Happy houseplants, delivered to your door.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-selectors$cq$, $cq$theory_practice$cq$, $cq$Type Selectors and Selector Lists$cq$, $cq$The selector decides *which* elements a rule touches. The simplest kind is a **type selector**: just the tag name. `li` styles every list item, `h2` every second-level heading, wherever they are on the page.
+
+When several kinds of elements should look the same, you don't need to repeat yourself. Separate selectors with commas to make a **selector list**:
+
+```css
+h3, h4 {
+  color: darkslateblue;
+}
+
+blockquote {
+  color: sienna;
+}
+```
+
+The first rule styles every `h3` *and* every `h4`. That's handy: if you later change your mind about the color, there is only one place to edit.
+
+Two small details:
+
+- The comma matters. `h3, h4` means "h3 and h4", while `h3 h4` (just a space) means something completely different that you'll meet later.
+- Each rule can list as many selectors as you like: `h1, h2, h3 { ... }`.
+
+In the Preview, check that every matching element changed, not just the first one.$cq$, $cq$Style the space museum page:
+
+1. Write **one** rule with the selector list `h1, h2` that sets `color` to `midnightblue`.
+2. Write a rule for `li` that sets `color` to `slategray`.$cq$, $cq$Start the first rule with `h1, h2 {`, then add `color: midnightblue;` and close the brace.$cq$, $cq$<style>
+  /* Write your two rules here */
+</style>
+
+<h1>Orbit Hall Space Museum</h1>
+<h2>Today's Exhibits</h2>
+<ul>
+  <li>Moon rock collection</li>
+  <li>Retro rocket engines</li>
+  <li>Life on a space station</li>
+</ul>
+<h2>Planetarium Shows</h2>
+<p>Shows start every hour.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"h1 is midnightblue","value":"color(css(\"h1\", \"color\")) === \"#191970\""},{"type":"expr","name":"h2 is midnightblue","value":"color(css(\"h2\", \"color\")) === \"#191970\""},{"type":"code","name":"h1 and h2 share one rule with a selector list","value":"/h1\\s*,\\s*h2\\s*\\{|h2\\s*,\\s*h1\\s*\\{/"},{"type":"expr","name":"li is slategray","value":"color(css(\"li\", \"color\")) === \"#708090\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-classes-ids$cq$, $cq$theory_practice$cq$, $cq$Classes and IDs$cq$, $cq$Type selectors style *every* element of a kind. To style just some of them, give those elements a label.
+
+- A **class** is a reusable label: `class="win"`. In CSS, select it with a dot: `.win`. Many elements can share a class, and one element can have several classes separated by spaces: `class="win home"`.
+- An **id** is a one-of-a-kind name: `id="next-match"`. In CSS, select it with a hash: `#next-match`. Each id may appear only once per page.
+
+```css
+.sold-out {
+  color: gray;
+}
+
+#todays-pick {
+  color: crimson;
+}
+```
+
+```html
+<li class="sold-out">Rye loaf</li>
+<p id="todays-pick">Try the fig scone!</p>
+```
+
+For styling, **prefer classes**. They can be reused, and they are easier to override later. Save ids for things that truly appear once, like a jump-link target.$cq$, $cq$The sports club page already has a `.home` rule. Now:
+
+1. Give the first and third `li` the class `win`. The third one should have **both** classes: `class="win home"`.
+2. Write a rule for `.win` that sets `color` to `green`.
+3. Give the `p` the id `next-match`, and write a rule for `#next-match` that sets `color` to `darkorange`.$cq$, $cq$Classes go in the HTML tag (`<li class="win">`), and the CSS selector starts with a dot (`.win { ... }`).$cq$, $cq$<style>
+  .home {
+    font-style: italic;
+  }
+
+  /* Add the .win and #next-match rules here */
+</style>
+
+<h2>Riverside Rovers: Results</h2>
+<ul>
+  <li>Rovers 3 – 1 Hawks</li>
+  <li>Rovers 0 – 2 Falcons</li>
+  <li>Rovers 4 – 0 Otters</li>
+</ul>
+<p>Next match: Saturday at 3 pm</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The first and third li have the class win","value":"count(\"li.win\") === 2 && !!$(\"li:nth-child(1).win\") && !!$(\"li:nth-child(3).win\")"},{"type":"expr","name":"The third li also has the class home","value":"!!$(\"li:nth-child(3).win.home\")"},{"type":"expr","name":".win is green","value":"color(css(\".win\", \"color\")) === \"#008000\""},{"type":"expr","name":"The p has the id next-match and is darkorange","value":"!!$(\"p#next-match\") && color(css(\"#next-match\", \"color\")) === \"#ff8c00\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-colors$cq$, $cq$theory_practice$cq$, $cq$Colors and Backgrounds$cq$, $cq$Two properties do most of the coloring work:
+
+- `color` sets the **text** color.
+- `background-color` fills the element's background.
+
+CSS understands colors written several ways:
+
+| Format | Example | Notes |
+|---|---|---|
+| Named | `tomato` | about 140 handy names |
+| Hex | `#ff6347` | red, green, blue as two hex digits each |
+| RGB | `rgb(255, 99, 71)` | red, green, blue from 0 to 255 |
+
+All three examples above are the very same color. Hex is the most common in real projects, because design tools hand you hex codes.
+
+```css
+.badge {
+  background-color: #2e1065;
+  color: #fde68a;
+}
+```
+
+**Contrast tip:** text must be easy to read against its background. Pair dark text with a light background or light text with a dark one. Pale yellow on white might look pretty, but many people won't be able to read it. In the Preview, squint at your page: if a word fades away, boost the contrast.$cq$, $cq$Color the weather card:
+
+1. A rule for `body` that sets `background-color` to `#f0f8ff`.
+2. A rule for `.forecast` that sets `background-color` to `#1e3a8a` and `color` to `white`.
+3. A rule for `.temp` that sets `color` to `rgb(250, 204, 21)`.$cq$, $cq$A rule can have more than one declaration: put `background-color: #1e3a8a;` and `color: white;` on separate lines inside `.forecast { }`.$cq$, $cq$<style>
+  /* Write your color rules here */
+</style>
+
+<div class="forecast">
+  <h2>Harbor Town Weather</h2>
+  <p class="temp">22°C and sunny</p>
+  <p>Light breeze from the west.</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"body background is #f0f8ff","value":"color(css(\"body\", \"background-color\")) === \"#f0f8ff\""},{"type":"expr","name":".forecast background is #1e3a8a","value":"color(css(\".forecast\", \"background-color\")) === \"#1e3a8a\""},{"type":"expr","name":".forecast text is white","value":"color(css(\".forecast\", \"color\")) === \"#ffffff\""},{"type":"expr","name":".temp is rgb(250, 204, 21)","value":"color(css(\".temp\", \"color\")) === \"#facc15\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-inline-styles$cq$, $cq$theory_practice$cq$, $cq$Inline Styles$cq$, $cq$There is one more place CSS can live: directly on an element, in a `style` attribute. This is called an **inline style**.
+
+```html
+<p style="color: navy; background-color: lavender;">Doors open at 7 pm</p>
+```
+
+There's no selector and no braces, just declarations separated by semicolons. The style applies to that one element only.
+
+Inline styles are quick, but in most cases a `<style>` block is better:
+
+- **Reuse:** a class rule can style fifty elements; an inline style must be copied fifty times.
+- **Tidiness:** your HTML stays about content, and all the looks live in one place.
+- **Easy changes:** inline styles beat most rules in a `<style>` block, so they're hard to override later.
+
+So when are they OK? For a quick experiment, or a true one-off. You'll also spot them in emails and in code written by tools. It's good to recognize them, even if you rarely write them.$cq$, $cq$The bakery wants its one-day sale message to stand out. Without adding a `<style>` block, give the paragraph with class `sale` a `style` attribute that sets:
+
+- `color` to `crimson`
+- `background-color` to `lemonchiffon`
+
+Keep its text exactly as it is.$cq$, $cq$Add `style="color: crimson; background-color: lemonchiffon;"` inside the opening `<p>` tag.$cq$, $cq$<h2>Golden Crust Bakery</h2>
+<!-- Add a style attribute to the paragraph below -->
+<p class="sale">Today only: two sourdough loaves for the price of one!</p>
+<p>Open 7 am to 4 pm.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The sale text is crimson","value":"color(inline(\".sale\", \"color\")) === \"#dc143c\""},{"type":"expr","name":"The sale background is lemonchiffon","value":"color(inline(\".sale\", \"background-color\")) === \"#fffacd\""},{"type":"expr","name":"The sale text is unchanged","value":"text(\".sale\") === \"Today only: two sourdough loaves for the price of one!\""},{"type":"nocode","name":"No style block this time","value":"/<style/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-hc-css-basics$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put your CSS basics to work! The Pixel Palace arcade needs a dark, glowing leaderboard. You'll combine type selectors, a selector list, classes, an id and colors, all from a single `<style>` block with no inline styles.$cq$, $cq$Style the leaderboard:
+
+1. In the HTML, give each of the three `span` elements the class `score`, and give the **first** `li` the id `champion`.
+2. A rule for `body`: `background-color` `#111827` and `color` `#f9fafb`.
+3. One rule for the selector list `h1, h2`: `color` `#facc15`.
+4. A rule for `.score`: `color` `#4ade80`.
+5. A rule for `#champion`: `background-color` `#7c3aed`.$cq$, $cq$Add `class="score"` to each `<span>` and `id="champion"` to the first `<li>`, then write four rules in the `<style>` block.$cq$, $cq$<style>
+  /* Write your rules here */
+</style>
+
+<h1>Pixel Palace</h1>
+<h2>High Scores</h2>
+<ol>
+  <li>NOVA <span>98,400</span></li>
+  <li>ZIGGY <span>87,150</span></li>
+  <li>BLIP <span>65,020</span></li>
+</ol>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"body has the dark background and light text","value":"color(css(\"body\", \"background-color\")) === \"#111827\" && color(css(\"body\", \"color\")) === \"#f9fafb\""},{"type":"expr","name":"h1 and h2 are #facc15 from one selector list","value":"color(css(\"h1\", \"color\")) === \"#facc15\" && color(css(\"h2\", \"color\")) === \"#facc15\" && /h1\\s*,\\s*h2\\s*\\{|h2\\s*,\\s*h1\\s*\\{/.test(doc.querySelector(\"style\").textContent)"},{"type":"expr","name":"All three spans have the class score, colored #4ade80","value":"count(\"span.score\") === 3 && color(css(\".score\", \"color\")) === \"#4ade80\""},{"type":"expr","name":"The first li is #champion with a #7c3aed background","value":"!!$(\"li:first-child#champion\") && color(css(\"#champion\", \"background-color\")) === \"#7c3aed\""},{"type":"nocode","name":"No inline styles","value":"/style\\s*=/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-css-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$hc-text-styling$cq$, $cq$Text Styling$cq$, $cq$## Fonts
+```css
+body {
+  font-family: Verdana, Arial, sans-serif;
+}
+
+h1 {
+  font-family: "Courier New", monospace;
+}
+```
+End every stack with a generic family: `serif`, `sans-serif`, `monospace`, `cursive`. Quote names with spaces.
+
+## Size and weight
+```css
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+```
+| Value | Meaning |
+|---|---|
+| `16px` | fixed pixels |
+| `1rem` | browser base size (usually 16px) |
+| `400` | normal weight |
+| `700` | bold |
+
+## Alignment, lines and case
+```css
+h1 { text-align: center; }
+a { text-decoration: none; }
+.old { text-decoration: line-through; }
+.label { text-transform: uppercase; }
+```
+| Property | Values |
+|---|---|
+| `text-align` | `left`, `center`, `right`, `justify` |
+| `text-decoration` | `none`, `underline`, `line-through` |
+| `text-transform` | `uppercase`, `lowercase`, `capitalize` |
+
+## Spacing
+```css
+p {
+  line-height: 1.6;
+}
+
+h2 {
+  letter-spacing: 2px;
+}
+```
+Write `line-height` without a unit. Use `letter-spacing` lightly, on short text.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-font-family$cq$, $cq$theory_practice$cq$, $cq$Choosing Fonts$cq$, $cq$The `font-family` property picks the typeface. Since you can't be sure which fonts a visitor has installed, you give a **font stack**: a comma-separated list of choices. The browser uses the first one it finds.
+
+```css
+body {
+  font-family: Tahoma, Helvetica, sans-serif;
+}
+
+h1 {
+  font-family: "Courier New", monospace;
+}
+```
+
+Always end the stack with a **generic family**, a style every browser has:
+
+| Generic | Looks like |
+|---|---|
+| `serif` | letters with little feet, bookish |
+| `sans-serif` | clean, no feet |
+| `monospace` | every letter the same width, like code |
+| `cursive` | handwriting-style |
+
+Font names with spaces go in quotes, like `"Courier New"`. Generic names are keywords, so they never get quotes.
+
+A common trick is to set the font on `body`: everything inside inherits it, so the whole page changes at once. In the Preview, compare how the heading and paragraphs look after your change.$cq$, $cq$Give the recipe card its fonts:
+
+1. A rule for `body` with `font-family` set to `Verdana, Arial, sans-serif`.
+2. A rule for `h1` with `font-family` set to `"Palatino Linotype", Georgia, serif` (keep the quotes around the first name).$cq$, $cq$Write `font-family: "Palatino Linotype", Georgia, serif;` inside the `h1` rule. The quotes go only around the name with a space.$cq$, $cq$<style>
+  /* Write your font rules here */
+</style>
+
+<h1>Grandma Lu's Dumplings</h1>
+<p>Makes 24 dumplings. Prep time: 45 minutes.</p>
+<ol>
+  <li>Mix the flour and warm water.</li>
+  <li>Rest the dough for 30 minutes.</li>
+  <li>Fill, fold and steam.</li>
+</ol>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"body uses Verdana first","value":"hasFont(css(\"body\", \"font-family\"), \"Verdana\") && /^[\"']?verdana/.test(css(\"body\", \"font-family\"))"},{"type":"expr","name":"body's stack ends with sans-serif","value":"hasFont(css(\"body\", \"font-family\"), \"Arial\") && /sans-serif$/.test(css(\"body\", \"font-family\"))"},{"type":"expr","name":"h1 uses Palatino Linotype with a serif fallback","value":"hasFont(css(\"h1\", \"font-family\"), \"Palatino Linotype\") && hasFont(css(\"h1\", \"font-family\"), \"Georgia\") && /(^|, )serif$/.test(css(\"h1\", \"font-family\"))"},{"type":"code","name":"The multi-word font name is quoted","value":"/[\"']Palatino Linotype[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-font-size-weight$cq$, $cq$theory_practice$cq$, $cq$Font Size and Weight$cq$, $cq$Two properties control how big and how heavy text is.
+
+**`font-size`** takes a length. The two you'll use most:
+
+- `px` (pixels): a fixed size, like `18px`.
+- `rem`: relative to the browser's base font size, usually 16px. So `1rem` is 16px and `2rem` is 32px. If a visitor sets their browser to bigger text, `rem` sizes grow with it, which makes `rem` the friendlier choice.
+
+**`font-weight`** sets thickness. You can use keywords (`normal`, `bold`) or numbers from `100` (thin) to `900` (extra heavy). `400` equals normal and `700` equals bold. Not every font has every weight, so the browser picks the closest one it has.
+
+```css
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.fine-print {
+  font-size: 12px;
+  font-weight: 300;
+}
+```
+
+In the Preview, check that headings still look more important than body text: size and weight build the page's visual hierarchy.$cq$, $cq$Style the festival line-up:
+
+1. A rule for `h1` that sets `font-size` to `2.5rem`.
+2. A rule for `.headliner` that sets `font-size` to `1.5rem` and `font-weight` to `700`.
+3. A rule for `.note` that sets `font-size` to `14px` and `font-weight` to `300`.$cq$, $cq$Each rule gets its own braces. `.headliner` needs two declarations: `font-size: 1.5rem;` and `font-weight: 700;`.$cq$, $cq$<style>
+  /* Write your rules here */
+</style>
+
+<h1>Sunset Sounds Festival</h1>
+<p class="headliner">Headliner: The Velvet Comets</p>
+<ul>
+  <li>Paper Lanterns</li>
+  <li>DJ Marmalade</li>
+  <li>The Brass Foxes</li>
+</ul>
+<p class="note">Line-up may change. Bring sunscreen.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"h1 is 2.5rem","value":"css(\"h1\", \"font-size\") === \"2.5rem\""},{"type":"expr","name":".headliner is 1.5rem","value":"css(\".headliner\", \"font-size\") === \"1.5rem\""},{"type":"expr","name":".headliner is weight 700","value":"css(\".headliner\", \"font-weight\") === \"700\" || css(\".headliner\", \"font-weight\") === \"bold\""},{"type":"expr","name":".note is 14px with weight 300","value":"css(\".note\", \"font-size\") === \"14px\" && css(\".note\", \"font-weight\") === \"300\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-text-align-decoration$cq$, $cq$theory_practice$cq$, $cq$Alignment, Lines and Capitals$cq$, $cq$Three more text properties you'll reach for all the time:
+
+**`text-align`** lines text up inside its box: `left` (the default for English), `center`, `right` or `justify`.
+
+**`text-decoration`** adds or removes lines:
+
+- `underline` draws a line under the text.
+- `line-through` crosses it out, nice for an old price.
+- `none` removes lines. Links are underlined by default, and `text-decoration: none` is how designers take that away.
+
+**`text-transform`** changes letter case on screen without touching your HTML: `uppercase`, `lowercase` or `capitalize` (first letter of each word).
+
+```css
+.ribbon {
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.expired {
+  text-decoration: line-through;
+}
+```
+
+One caution: if you remove the underline from links, make sure they still stand out some other way (a color, for example), or visitors won't know they can click. Check the Preview: the HTML text stays the same, only its look changes.$cq$, $cq$Style the bike shop page:
+
+1. A rule for `h1` that sets `text-align` to `center`.
+2. A rule for `a` that sets `text-decoration` to `none`.
+3. A rule for `.tag` that sets `text-transform` to `uppercase`.
+4. A rule for `.old-price` that sets `text-decoration` to `line-through`.$cq$, $cq$Four small rules, one declaration each, for example `.tag { text-transform: uppercase; }`.$cq$, $cq$<style>
+  /* Write your four rules here */
+</style>
+
+<h1>Spoke &amp; Sprocket Bikes</h1>
+<p class="tag">Spring sale</p>
+<p>City cruiser: <span class="old-price">$480</span> $399</p>
+<p><a href="https://example.com/bikes">Browse all bikes</a></p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"h1 is centered","value":"css(\"h1\", \"text-align\") === \"center\""},{"type":"expr","name":"Links have no underline","value":"css(\"a\", \"text-decoration\") === \"none\""},{"type":"expr","name":".tag is uppercase","value":"css(\".tag\", \"text-transform\") === \"uppercase\""},{"type":"expr","name":".old-price is crossed out","value":"css(\".old-price\", \"text-decoration\") === \"line-through\""},{"type":"expr","name":"The tag text in the HTML is unchanged","value":"text(\".tag\") === \"Spring sale\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-line-height-spacing$cq$, $cq$theory_practice$cq$, $cq$Line Height and Letter Spacing$cq$, $cq$Good typography is often about the space *around* letters, not the letters themselves.
+
+**`line-height`** sets the distance between lines of text. Cramped lines are tiring to read; a bit of air makes paragraphs comfortable. The best way to write it is a plain number with **no unit**, like `1.6`. That means "1.6 times this element's font size", so the spacing stays right even if the font size changes.
+
+**`letter-spacing`** adds space between the letters. Small values go a long way: `1px` or `0.05em` (an `em` is the current font size). It looks great on short headings and uppercase labels, but keep it away from long paragraphs.
+
+```css
+.story {
+  line-height: 1.7;
+}
+
+.kicker {
+  letter-spacing: 3px;
+}
+```
+
+In the Preview, compare the paragraph before and after: the words are the same, but the text suddenly feels lighter and easier to follow.$cq$, $cq$Make the travel blog easier to read:
+
+1. A rule for `p` that sets `line-height` to `1.6` (no unit).
+2. A rule for `h1` that sets `letter-spacing` to `2px`.
+3. A rule for `.kicker` that sets `letter-spacing` to `0.1em`.$cq$, $cq$Write `line-height: 1.6;` exactly like that, just the number, inside the `p` rule.$cq$, $cq$<style>
+  /* Write your spacing rules here */
+</style>
+
+<p class="kicker">Travel diary</p>
+<h1>Three Days in Lisbon</h1>
+<p>We rode the old yellow tram up the hill, ate custard tarts still warm from the oven, and watched the sunset paint the rooftops orange. By the third evening, the city's steep streets felt like home.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"p has a unitless line-height of 1.6","value":"css(\"p\", \"line-height\") === \"1.6\""},{"type":"expr","name":"h1 letter-spacing is 2px","value":"css(\"h1\", \"letter-spacing\") === \"2px\""},{"type":"expr","name":".kicker letter-spacing is 0.1em","value":"css(\".kicker\", \"letter-spacing\") === \"0.1em\" || css(\".kicker\", \"letter-spacing\") === \".1em\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-text-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-hc-text-styling$cq$, $cq$mastery$cq$, $cq$Recap: Text Styling$cq$, $cq$Your text toolkit so far:
+
+- `font-family` with a font stack ending in a generic family; quote multi-word names.
+- `font-size` in `px` or `rem`, and `font-weight` as `bold` or a number like `700`.
+- `text-align`, `text-decoration` and `text-transform` for alignment, lines and case.
+- A unitless `line-height` and a light touch of `letter-spacing`.
+
+Now combine them on one page.$cq$, $cq$Style the book club newsletter:
+
+1. `body`: `font-family` `Georgia, serif` and `line-height` `1.5`.
+2. `h1`: `font-size` `2rem`, `text-align` `center` and `letter-spacing` `1px`.
+3. `.month`: `text-transform` `uppercase` and `font-weight` `700`.
+4. `a`: `text-decoration` `none`.$cq$, $cq$That's four rules. `h1` gets three declarations, one per line.$cq$, $cq$<style>
+  /* Write your rules here */
+</style>
+
+<h1>The Dog-Eared Pages</h1>
+<p class="month">November pick</p>
+<p>This month we're reading a cozy mystery set in a lighthouse. Grab a copy, a warm drink and a blanket, and join us on the last Thursday of the month.</p>
+<p><a href="https://example.com/book-club">Reserve your seat</a></p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"body uses Georgia with a serif fallback and line-height 1.5","value":"hasFont(css(\"body\", \"font-family\"), \"Georgia\") && hasFont(css(\"body\", \"font-family\"), \"serif\") && css(\"body\", \"line-height\") === \"1.5\""},{"type":"expr","name":"h1 is 2rem and centered","value":"css(\"h1\", \"font-size\") === \"2rem\" && css(\"h1\", \"text-align\") === \"center\""},{"type":"expr","name":"h1 letter-spacing is 1px","value":"css(\"h1\", \"letter-spacing\") === \"1px\""},{"type":"expr","name":".month is uppercase and weight 700","value":"css(\".month\", \"text-transform\") === \"uppercase\" && (css(\".month\", \"font-weight\") === \"700\" || css(\".month\", \"font-weight\") === \"bold\")"},{"type":"expr","name":"Links have no underline","value":"css(\"a\", \"text-decoration\") === \"none\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-text-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$hc-box-model$cq$, $cq$The Box Model$cq$, $cq$## The four layers
+```css
+.box {
+  padding: 16px;
+  border: 2px solid gray;
+  margin: 24px;
+}
+```
+Content → padding (inside) → border → margin (outside).
+
+## Block and inline
+| `display` | Behaves like |
+|---|---|
+| `block` | own line, full width (`div`, `p`, `h1`) |
+| `inline` | inside a line of text (`span`, `a`) |
+| `inline-block` | in the line, but takes padding like a box |
+
+## Padding and margin values
+| Value | Sides |
+|---|---|
+| `10px` | all four |
+| `10px 20px` | top/bottom, left/right |
+| `5px 10px 15px 20px` | top, right, bottom, left |
+
+Single sides: `padding-left`, `margin-top`, and so on.
+
+## Centering a box
+```css
+.page {
+  width: 600px;
+  margin: 0 auto;
+}
+```
+
+## Borders and corners
+```css
+.card {
+  border: 2px dashed tomato;
+  border-radius: 12px;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+```
+Border order: width, style, color. `50%` on a square makes a circle.
+
+## Width and box-sizing
+```css
+* {
+  box-sizing: border-box;
+}
+
+.panel {
+  width: 100%;
+  max-width: 480px;
+}
+```
+`border-box` makes `width` include padding and border.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-box-model-intro$cq$, $cq$theory_practice$cq$, $cq$Everything Is a Box$cq$, $cq$To the browser, every element is a rectangle. This is the **box model**, and each box has four layers, from the inside out:
+
+1. **Content:** the text or image itself.
+2. **Padding:** space *inside* the box, between the content and the border.
+3. **Border:** a line around the padding.
+4. **Margin:** space *outside* the border that pushes other boxes away.
+
+```css
+.note {
+  padding: 12px;
+  border: 2px solid orange;
+  margin: 20px;
+}
+```
+
+Boxes also come in two main flavors, set by the `display` property:
+
+- **Block** elements (`div`, `p`, `h1`, `ul`) start on a new line and stretch across the full width.
+- **Inline** elements (`span`, `a`, `strong`) sit inside a line of text, only as wide as their content.
+
+You can switch them: `display: block` makes a `span` start on its own line, and `display: inline-block` keeps an element in the line but lets it take padding like a box. In the Preview, look for the gap between the border and the text (padding) and the space outside it (margin).$cq$, $cq$Style the plant care card:
+
+1. A rule for `.card` with `padding` `16px`, `border` `3px solid seagreen` and `margin` `24px`.
+2. A rule for `.label` (it's a `span`) that sets `display` to `block`, so it gets its own line.$cq$, $cq$Write the border exactly as `border: 3px solid seagreen;`. You'll learn more about borders soon.$cq$, $cq$<style>
+  /* Write your rules here */
+</style>
+
+<div class="card">
+  <span class="label">Plant of the week</span>
+  <h2>Snake Plant</h2>
+  <p>Water every two to three weeks. Happy in low light.</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".card padding is 16px","value":"css(\".card\", \"padding\") === \"16px\""},{"type":"expr","name":".card border is 3px solid seagreen","value":"css(\".card\", \"border\") === \"3px solid seagreen\""},{"type":"expr","name":".card margin is 24px","value":"css(\".card\", \"margin\") === \"24px\""},{"type":"expr","name":".label is display: block","value":"css(\".label\", \"display\") === \"block\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-padding$cq$, $cq$theory_practice$cq$, $cq$Padding$cq$, $cq$**Padding** is the breathing room inside a box. It sits between the content and the border, and the background color fills it too, so padding makes colored boxes look roomy instead of cramped.
+
+The `padding` shorthand takes one, two or four values:
+
+| Value | Meaning |
+|---|---|
+| `padding: 10px` | all four sides |
+| `padding: 10px 20px` | top and bottom, then left and right |
+| `padding: 5px 10px 15px 20px` | top, right, bottom, left (clockwise) |
+
+To set just one side, use the long-hand properties: `padding-top`, `padding-right`, `padding-bottom`, `padding-left`.
+
+```css
+.pill {
+  padding: 6px 14px;
+}
+
+.quote {
+  padding-left: 24px;
+}
+```
+
+A trick for remembering the four-value order: start at the top and go clockwise, like the hands of a clock. In the Preview, the background grows around the text as you add padding.$cq$, $cq$Give the café menu some room:
+
+1. A rule for `.menu-item` with `padding` `12px 24px` (two values).
+2. A rule for `.special` with `padding` `8px 16px 8px 32px` (four values).
+3. A rule for `.notice` with `padding-left` `20px`.$cq$, $cq$Write the values in the exact order given, separated by spaces: `padding: 12px 24px;`.$cq$, $cq$<style>
+  .menu-item,
+  .special {
+    background-color: #fef3c7;
+  }
+
+  /* Add your padding rules here */
+</style>
+
+<h2>Copper Kettle Café</h2>
+<p class="menu-item">Flat white – $4</p>
+<p class="menu-item">Chai latte – $4.50</p>
+<p class="special">Chef's special: pumpkin soup – $7</p>
+<p class="notice">We close early on Sundays.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".menu-item padding is 12px 24px","value":"css(\".menu-item\", \"padding\") === \"12px 24px\""},{"type":"expr","name":".special padding is 8px 16px 8px 32px","value":"css(\".special\", \"padding\") === \"8px 16px 8px 32px\""},{"type":"expr","name":".notice padding-left is 20px","value":"css(\".notice\", \"padding-left\") === \"20px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-margin$cq$, $cq$theory_practice$cq$, $cq$Margin$cq$, $cq$**Margin** is space *outside* a box's border. It pushes neighboring boxes away, so it's how you control the gaps between elements. Margin is always transparent: the background color does not fill it.
+
+It works just like padding: `margin` takes one, two or four values, and there are long-hand versions such as `margin-top` and `margin-bottom`.
+
+Headings and paragraphs come with some margin built in. Setting `margin-top: 0` on a heading removes the gap above it.
+
+One famous trick: **centering a block**. Give the box a `width`, then set the left and right margins to `auto`. The browser splits the leftover space equally on both sides:
+
+```css
+.poster {
+  width: 400px;
+  margin: 0 auto;
+}
+```
+
+`0 auto` means "no margin top and bottom, automatic left and right". Without a width, a block already fills the whole line, so there's no leftover space to split. In the Preview, the `.page` box should sit in the middle once you're done (widen the panel if it looks full width).$cq$, $cq$Lay out the museum page:
+
+1. A rule for `.page` with `width` `600px` and `margin` `0 auto`.
+2. A rule for `h1` with `margin-top` `0`.
+3. In the existing `.exhibit` rule, add `margin-bottom` `24px`.$cq$, $cq$Centering needs both declarations in `.page`: `width: 600px;` and `margin: 0 auto;`.$cq$, $cq$<style>
+  .exhibit {
+    background-color: #ede9fe;
+    /* Add margin-bottom here */
+  }
+
+  /* Add the .page and h1 rules here */
+</style>
+
+<div class="page">
+  <h1>Hall of Clocks</h1>
+  <div class="exhibit">A tower clock from 1802, still ticking.</div>
+  <div class="exhibit">A pocket watch that crossed the Atlantic.</div>
+  <div class="exhibit">The world's slowest cuckoo clock.</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".page is 600px wide","value":"css(\".page\", \"width\") === \"600px\""},{"type":"expr","name":".page is centered with margin: 0 auto","value":"css(\".page\", \"margin\") === \"0 auto\" || css(\".page\", \"margin\") === \"0px auto\""},{"type":"expr","name":"h1 has no top margin","value":"css(\"h1\", \"margin-top\") === \"0\" || css(\"h1\", \"margin-top\") === \"0px\""},{"type":"expr","name":".exhibit margin-bottom is 24px","value":"css(\".exhibit\", \"margin-bottom\") === \"24px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-borders-radius$cq$, $cq$theory_practice$cq$, $cq$Borders and Rounded Corners$cq$, $cq$The `border` shorthand takes three values: **width**, **style** and **color**.
+
+```css
+.coupon {
+  border: 2px dashed tomato;
+}
+```
+
+Common styles are `solid`, `dashed` and `dotted`. The style is the one value you can't skip: without it, no border appears. Like padding and margin, each side has its own property too, such as `border-bottom: 1px solid gray`.
+
+**`border-radius`** rounds the corners. It works even with no border at all, rounding the background instead.
+
+```css
+.sticker {
+  border-radius: 8px;
+}
+
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+```
+
+A radius of `50%` on a square box (equal width and height) turns it into a **circle**. That's how round profile pictures are made. In the Preview, try different radius values and watch the corners soften.$cq$, $cq$Style the pet profile:
+
+1. A rule for `.pet-card` with `border` `2px solid #f59e0b` and `border-radius` `12px`.
+2. A rule for `.avatar` with `border-radius` `50%`, making the square image round.
+3. A rule for `.nickname` with `border-bottom` `3px dotted purple`.$cq$, $cq$The shorthand order is width, style, color: `border: 2px solid #f59e0b;`.$cq$, $cq$<style>
+  .pet-card {
+    padding: 16px;
+  }
+
+  /* Add your border rules here */
+</style>
+
+<div class="pet-card">
+  <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='96' height='96' fill='%23fbbf24'/><circle cx='48' cy='52' r='26' fill='%2392400e'/></svg>" alt="Drawing of Mango the hamster" width="96" height="96">
+  <h2>Mango</h2>
+  <p>Also known as <span class="nickname">Little Fluff</span>. Loves sunflower seeds.</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".pet-card border is 2px solid #f59e0b","value":"css(\".pet-card\", \"border\") === \"2px solid #f59e0b\""},{"type":"expr","name":".pet-card corners are rounded 12px","value":"css(\".pet-card\", \"border-radius\") === \"12px\""},{"type":"expr","name":".avatar is a circle","value":"css(\".avatar\", \"border-radius\") === \"50%\""},{"type":"expr","name":".nickname has a 3px dotted purple bottom border","value":"css(\".nickname\", \"border-bottom\") === \"3px dotted purple\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-width-box-sizing$cq$, $cq$theory_practice$cq$, $cq$Width and Box Sizing$cq$, $cq$`width` sets how wide a box is, and `max-width` sets a limit it can't grow past. Together they make flexible boxes: `width: 100%` fills the space available, while `max-width: 500px` stops it from getting too wide on a big screen.
+
+There's a surprise waiting, though. By default, `width` only measures the **content**. Padding and border are added *on top*: a box with `width: 300px`, `padding: 20px` and a `2px` border is really 344px wide!
+
+The fix is `box-sizing: border-box`. Now `width` includes padding and border, so 300px means 300px. It's so useful that most developers apply it to every element using the **universal selector** `*`, which matches everything:
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+.banner {
+  width: 100%;
+  max-width: 720px;
+}
+```
+
+Put the `*` rule at the very top of your CSS. In the Preview, shrink and widen the panel: the panel box stretches, but never past its maximum width.$cq$, $cq$Fix the sizing on the hiking sign-up panel:
+
+1. A rule for `*` that sets `box-sizing` to `border-box`.
+2. A rule for `.panel` with `width` `100%`, `max-width` `480px` and `padding` `24px`.$cq$, $cq$The universal selector is just an asterisk: `* { box-sizing: border-box; }`.$cq$, $cq$<style>
+  /* Add the universal box-sizing rule here */
+
+  .panel {
+    border: 2px solid #15803d;
+    /* Add width, max-width and padding here */
+  }
+</style>
+
+<div class="panel">
+  <h2>Summit Seekers</h2>
+  <p>Sunrise hike to Pine Peak, Saturday at 5 am. Bring a headlamp and a warm jacket.</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Every element uses box-sizing: border-box","value":"css(\"*\", \"box-sizing\") === \"border-box\""},{"type":"expr","name":".panel width is 100%","value":"css(\".panel\", \"width\") === \"100%\""},{"type":"expr","name":".panel max-width is 480px","value":"css(\".panel\", \"max-width\") === \"480px\""},{"type":"expr","name":".panel padding is 24px","value":"css(\".panel\", \"padding\") === \"24px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-hc-box-model$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$You know every layer of the box now: content, padding, border and margin. Time to build something with them! Turn this plain text into a neat concert ticket, centered on the page, with a dashed edge and a pill-shaped seat badge.$cq$, $cq$Style the ticket:
+
+1. A rule for `*` with `box-sizing` `border-box`.
+2. A rule for `.ticket` with `max-width` `360px`, `margin` `0 auto`, `padding` `20px`, `border` `2px dashed #6366f1` and `border-radius` `16px`.
+3. In the existing `.seat` rule (it styles a `span`), add `display` `inline-block`, `padding` `4px 12px` and `border-radius` `999px`.$cq$, $cq$`margin: 0 auto` together with `max-width` centers the ticket. A huge `border-radius` like `999px` gives pill-shaped ends.$cq$, $cq$<style>
+  /* Write the * and .ticket rules here */
+
+  .seat {
+    background-color: #e0e7ff;
+    /* Add the seat badge declarations here */
+  }
+</style>
+
+<div class="ticket">
+  <h2>The Midnight Owls – Live</h2>
+  <p>Friday, 8 pm · Riverside Hall</p>
+  <p>Seat: <span class="seat">Row C, 14</span></p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Every element uses box-sizing: border-box","value":"css(\"*\", \"box-sizing\") === \"border-box\""},{"type":"expr","name":".ticket is at most 360px wide and centered","value":"css(\".ticket\", \"max-width\") === \"360px\" && (css(\".ticket\", \"margin\") === \"0 auto\" || css(\".ticket\", \"margin\") === \"0px auto\")"},{"type":"expr","name":".ticket has 20px padding","value":"css(\".ticket\", \"padding\") === \"20px\""},{"type":"expr","name":".ticket has a 2px dashed #6366f1 border with 16px corners","value":"css(\".ticket\", \"border\") === \"2px dashed #6366f1\" && css(\".ticket\", \"border-radius\") === \"16px\""},{"type":"expr","name":".seat is an inline-block pill","value":"css(\".seat\", \"display\") === \"inline-block\" && css(\".seat\", \"padding\") === \"4px 12px\" && css(\".seat\", \"border-radius\") === \"999px\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-box-model$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$hc-project-card$cq$, $cq$Project: Profile Card$cq$, $cq$## Card markup
+```html
+<article class="card">
+  <img class="avatar" src="avatar.png" alt="Avatar of Rosa" width="96" height="96">
+  <h2>Rosa Delgado</h2>
+  <p class="role">Pastry chef</p>
+  <ul class="links">
+    <li><a href="https://example.com/recipes">Recipes</a></li>
+  </ul>
+</article>
+```
+Structure first, CSS second.
+
+## The card box
+```css
+.card {
+  max-width: 320px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #fff7ed;
+  border-radius: 16px;
+}
+```
+`margin: ... auto` centers a box only when it has a width or max-width.
+
+## Type set once on body
+```css
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #431407;
+  text-align: center;
+}
+```
+Children inherit font and color from `body`.
+
+## Links as pill buttons
+```css
+.links {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: #c2410c;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+a:hover {
+  background-color: #9a3412;
+}
+```
+| Declaration | Effect |
+|---|---|
+| `list-style: none` | hides the bullets |
+| `border-radius: 999px` | fully round ends |
+| `a:hover` | applies only while the mouse is over the link |$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-card-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: The Markup$cq$, $cq$Time for a project! Over four steps you will build a **profile card** for Rosa, a pastry chef at the Sugar Comet Bakery. People will see her picture, her name, her job and a few links.
+
+Every good page starts with clean HTML, so this step is all structure, no CSS yet. The card is an `article` (it makes sense on its own), and inside it goes:
+
+```html
+<article class="card">
+  <img class="avatar" src="..." alt="..." width="96" height="96">
+  <h2>Name</h2>
+  <p class="role">Job title</p>
+  <ul class="links">...</ul>
+</article>
+```
+
+The avatar is already there. It is a tiny SVG picture written right inside `src`, so it works without the internet. In the Preview it looks plain for now; that changes in the next steps.$cq$, $cq$Finish Rosa's card. Below the `img`, inside the `article`, add:
+
+1. An `h2` with the text `Rosa Delgado`.
+2. A `p` with `class="role"` and the text `Pastry chef at Sugar Comet Bakery`.
+3. A `ul` with `class="links"` holding three `li` items, each with one link:
+   - `Recipes` linking to `https://example.com/recipes`
+   - `Baking classes` linking to `https://example.com/classes`
+   - `Contact` linking to `https://example.com/contact`$cq$, $cq$Each list item looks like `<li><a href="https://example.com/recipes">Recipes</a></li>`.$cq$, $cq$<article class="card">
+  <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><circle cx='48' cy='48' r='48' fill='%23fb923c'/><circle cx='48' cy='38' r='16' fill='%23fff7ed'/><rect x='22' y='60' width='52' height='26' rx='13' fill='%23fff7ed'/></svg>" alt="Avatar of Rosa Delgado" width="96" height="96">
+  <!-- Add the h2, the role paragraph and the list of links here -->
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The card has an h2 that says Rosa Delgado","value":"text(\".card h2\") === \"Rosa Delgado\""},{"type":"expr","name":"The role paragraph has the right text","value":"text(\".card p.role\") === \"Pastry chef at Sugar Comet Bakery\""},{"type":"expr","name":"The ul.links list has three items, each with a link","value":"count(\".card ul.links > li\") === 3 && count(\".card ul.links > li > a\") === 3"},{"type":"expr","name":"The links have the right text and addresses","value":"text(\".links li:nth-child(1) a\") === \"Recipes\" && attr(\".links li:nth-child(1) a\", \"href\") === \"https://example.com/recipes\" && text(\".links li:nth-child(2) a\") === \"Baking classes\" && attr(\".links li:nth-child(2) a\", \"href\") === \"https://example.com/classes\" && text(\".links li:nth-child(3) a\") === \"Contact\" && attr(\".links li:nth-child(3) a\", \"href\") === \"https://example.com/contact\""},{"type":"expr","name":"The avatar image is still first in the card","value":"!!$(\".card > img.avatar + h2\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-card$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-card-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: The Card Box$cq$, $cq$Right now Rosa's card is just content floating on a white page. Let's turn it into a real **card**: a soft-colored box with breathing room inside and rounded corners.
+
+Everything you need comes from the box model chapter:
+
+```css
+.card {
+  max-width: 320px;   /* never wider than this */
+  margin: 40px auto;  /* space above/below, centered sideways */
+  padding: 24px;      /* room between the edge and the content */
+}
+```
+
+`margin: ... auto` only centers a box that has a width or max-width, which is why both go together. Watch the Preview: the card should shrink to a neat column in the middle of the page.$cq$, $cq$In the `<style>` block, write a rule for `.card` with these five declarations:
+
+- `max-width: 320px`
+- `margin: 40px auto`
+- `padding: 24px`
+- `background-color: #fff7ed`
+- `border-radius: 16px`$cq$, $cq$Put all five declarations inside `.card { ... }`, one per line, each ending with `;`.$cq$, $cq$<style>
+  /* Step 2: style the .card box here */
+</style>
+
+<article class="card">
+  <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><circle cx='48' cy='48' r='48' fill='%23fb923c'/><circle cx='48' cy='38' r='16' fill='%23fff7ed'/><rect x='22' y='60' width='52' height='26' rx='13' fill='%23fff7ed'/></svg>" alt="Avatar of Rosa Delgado" width="96" height="96">
+  <h2>Rosa Delgado</h2>
+  <p class="role">Pastry chef at Sugar Comet Bakery</p>
+  <ul class="links">
+    <li><a href="https://example.com/recipes">Recipes</a></li>
+    <li><a href="https://example.com/classes">Baking classes</a></li>
+    <li><a href="https://example.com/contact">Contact</a></li>
+  </ul>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".card has max-width: 320px","value":"css(\".card\", \"max-width\") === \"320px\""},{"type":"expr","name":".card is centered with margin: 40px auto","value":"css(\".card\", \"margin\") === \"40px auto\""},{"type":"expr","name":".card has padding: 24px","value":"css(\".card\", \"padding\") === \"24px\""},{"type":"expr","name":".card has the #fff7ed background","value":"color(css(\".card\", \"background-color\")) === \"#fff7ed\""},{"type":"expr","name":".card has border-radius: 16px","value":"css(\".card\", \"border-radius\") === \"16px\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-card$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-card-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Typography and Colors$cq$, $cq$The box looks good, so now give the card some personality with **type and color**. A warm font, a bakery-orange name and centered text will make it feel like Rosa's.
+
+Setting the font and text color on `body` is a handy trick: every element inside inherits them, so you write them once.
+
+```css
+body {
+  font-family: Verdana, sans-serif;
+  text-align: center;
+}
+```
+
+Then smaller rules adjust single pieces, like the name or the job title. In the Preview, the avatar, name and links should all line up down the middle of the card.$cq$, $cq$Below the `.card` rule, add three new rules:
+
+1. `body` with `font-family: "Trebuchet MS", Arial, sans-serif`, `color: #431407` and `text-align: center`.
+2. `h2` with `font-size: 1.75rem` and `color: #c2410c`.
+3. `.role` with `font-size: 0.95rem` and `color: #9a3412`.$cq$, $cq$`"Trebuchet MS"` needs quotes because the name has a space in it.$cq$, $cq$<style>
+  .card {
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 24px;
+    background-color: #fff7ed;
+    border-radius: 16px;
+  }
+
+  /* Step 3: add the body, h2 and .role rules here */
+</style>
+
+<article class="card">
+  <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><circle cx='48' cy='48' r='48' fill='%23fb923c'/><circle cx='48' cy='38' r='16' fill='%23fff7ed'/><rect x='22' y='60' width='52' height='26' rx='13' fill='%23fff7ed'/></svg>" alt="Avatar of Rosa Delgado" width="96" height="96">
+  <h2>Rosa Delgado</h2>
+  <p class="role">Pastry chef at Sugar Comet Bakery</p>
+  <ul class="links">
+    <li><a href="https://example.com/recipes">Recipes</a></li>
+    <li><a href="https://example.com/classes">Baking classes</a></li>
+    <li><a href="https://example.com/contact">Contact</a></li>
+  </ul>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"body uses the Trebuchet MS font stack ending in sans-serif","value":"hasFont(css(\"body\", \"font-family\"), \"Trebuchet MS\") && hasFont(css(\"body\", \"font-family\"), \"sans-serif\")"},{"type":"expr","name":"body has color #431407 and centered text","value":"color(css(\"body\", \"color\")) === \"#431407\" && css(\"body\", \"text-align\") === \"center\""},{"type":"expr","name":"h2 has font-size 1.75rem and color #c2410c","value":"css(\"h2\", \"font-size\") === \"1.75rem\" && color(css(\"h2\", \"color\")) === \"#c2410c\""},{"type":"expr","name":".role has font-size 0.95rem and color #9a3412","value":"css(\".role\", \"font-size\") === \"0.95rem\" && color(css(\".role\", \"color\")) === \"#9a3412\""},{"type":"expr","name":"The .card box styles are still there","value":"css(\".card\", \"padding\") === \"24px\" && css(\".card\", \"max-width\") === \"320px\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-card$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-card-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Link Buttons$cq$, $cq$Last step: turn the plain links into chunky **pill buttons**. First hide the bullets with `list-style: none` and drop the list's built-in left padding. Then give each link padding, a background, no underline and a huge `border-radius` for round ends.
+
+One brand-new trick: `:hover`. Adding it to a selector makes a rule that only applies while the mouse is over the element.
+
+```css
+a:hover {
+  background-color: #1d4ed8;
+}
+```
+
+Move your mouse over a button in the Preview to see it change. You will learn more selectors like this in the next chapter.$cq$, $cq$Below the `.role` rule, add four rules:
+
+1. `.links` with `list-style: none` and `padding: 0`.
+2. `li` with `margin-bottom: 10px`.
+3. `a` with `display: inline-block`, `padding: 8px 20px`, `background-color: #c2410c`, `color: #ffffff`, `text-decoration: none` and `border-radius: 999px`.
+4. `a:hover` with `background-color: #9a3412`.$cq$, $cq$`display: inline-block` lets the padding on the links push the buttons apart properly.$cq$, $cq$<style>
+  .card {
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 24px;
+    background-color: #fff7ed;
+    border-radius: 16px;
+  }
+
+  body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #431407;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    color: #c2410c;
+  }
+
+  .role {
+    font-size: 0.95rem;
+    color: #9a3412;
+  }
+
+  /* Step 4: style the list and turn the links into buttons */
+</style>
+
+<article class="card">
+  <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><circle cx='48' cy='48' r='48' fill='%23fb923c'/><circle cx='48' cy='38' r='16' fill='%23fff7ed'/><rect x='22' y='60' width='52' height='26' rx='13' fill='%23fff7ed'/></svg>" alt="Avatar of Rosa Delgado" width="96" height="96">
+  <h2>Rosa Delgado</h2>
+  <p class="role">Pastry chef at Sugar Comet Bakery</p>
+  <ul class="links">
+    <li><a href="https://example.com/recipes">Recipes</a></li>
+    <li><a href="https://example.com/classes">Baking classes</a></li>
+    <li><a href="https://example.com/contact">Contact</a></li>
+  </ul>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".links has no bullets and no padding","value":"css(\".links\", \"list-style\") === \"none\" && (css(\".links\", \"padding\") === \"0\" || css(\".links\", \"padding\") === \"0px\")"},{"type":"expr","name":"li has margin-bottom: 10px","value":"css(\"li\", \"margin-bottom\") === \"10px\""},{"type":"expr","name":"Links are inline-block pills with padding 8px 20px and border-radius 999px","value":"css(\"a\", \"display\") === \"inline-block\" && css(\"a\", \"padding\") === \"8px 20px\" && css(\"a\", \"border-radius\") === \"999px\""},{"type":"expr","name":"Links have a #c2410c background, white text and no underline","value":"color(css(\"a\", \"background-color\")) === \"#c2410c\" && color(css(\"a\", \"color\")) === \"#ffffff\" && css(\"a\", \"text-decoration\") === \"none\""},{"type":"expr","name":"a:hover changes the background to #9a3412","value":"color(css(\"a:hover\", \"background-color\")) === \"#9a3412\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-card$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$hc-selectors$cq$, $cq$Selectors Deep Dive$cq$, $cq$## Combinators
+```css
+.menu a { }      /* any a inside .menu */
+.menu > a { }    /* a directly inside .menu */
+h2 + p { }       /* the p right after an h2 */
+```
+| Symbol | Means |
+|---|---|
+| space | somewhere inside |
+| `>` | directly inside (child) |
+| `+` | right after (adjacent sibling) |
+
+## Pseudo-classes
+```css
+a:hover { color: #6d28d9; }
+input:focus { outline: 3px solid #6d28d9; }
+li:first-child { font-weight: bold; }
+li:last-child { border-bottom: none; }
+tr:nth-child(odd) { background-color: #f8fafc; }
+```
+One colon, no space before it. `:nth-child(even)` picks 2, 4, 6...
+
+## Pseudo-elements
+```css
+.tip::before {
+  content: "Tip: ";
+}
+
+.temp::after {
+  content: "°C";
+}
+
+.intro::first-letter {
+  font-size: 2rem;
+}
+```
+Two colons. `::before` and `::after` need `content`. Keep important text in the HTML.
+
+## Specificity
+| Selector | Strength |
+|---|---|
+| `p` | type: weakest |
+| `.note`, `:hover` | class: stronger |
+| `#news` | id: strongest |
+
+```css
+#dates p { color: gray; }         /* id + type */
+#dates .sold-out { color: red; }  /* id + class: wins */
+```
+Same strength? The later rule wins. Avoid `!important`; use a more specific selector.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-combinators$cq$, $cq$theory_practice$cq$, $cq$Combinators$cq$, $cq$So far each selector picked elements by tag, class or id. **Combinators** pick elements by *where they sit* compared to other elements.
+
+| Selector | Picks |
+|---|---|
+| `.menu a` | every `a` anywhere inside `.menu` (descendant) |
+| `.menu > a` | only `a` elements that are direct children of `.menu` |
+| `h2 + p` | the `p` that comes right after an `h2` (adjacent sibling) |
+
+```css
+.exhibit p {
+  color: #334155;
+}
+
+h2 + p {
+  font-size: 1.25rem;
+}
+```
+
+A space means "somewhere inside", `>` means "directly inside", and `+` means "right next to, after". Combinators let you style things without adding a class to every single element. In the Preview, only the paragraph straight after the heading grows bigger.$cq$, $cq$Write three rules in the `<style>` block:
+
+1. Descendant: `.exhibit p` with `color: #334155`.
+2. Child: `.facts > li` with `font-weight: bold`.
+3. Adjacent sibling: `h2 + p` with `font-size: 1.25rem`.
+
+Don't add any classes to the HTML.$cq$, $cq$Write the selectors exactly as shown, for example `.facts > li { font-weight: bold; }`.$cq$, $cq$<style>
+  /* Write your three rules here */
+</style>
+
+<section class="exhibit">
+  <h2>Hall of Meteorites</h2>
+  <p>Hold a rock that fell from space long before the dinosaurs.</p>
+  <p>Open every day from 10:00 to 17:00.</p>
+  <ul class="facts">
+    <li>Heaviest piece: 60 kg</li>
+    <li>Oldest piece: 4.5 billion years</li>
+  </ul>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".exhibit p has color #334155","value":"color(css(\".exhibit p\", \"color\")) === \"#334155\""},{"type":"expr","name":".facts > li is bold","value":"css(\".facts > li\", \"font-weight\") === \"bold\" || css(\".facts > li\", \"font-weight\") === \"700\""},{"type":"expr","name":"h2 + p has font-size 1.25rem","value":"css(\"h2 + p\", \"font-size\") === \"1.25rem\""},{"type":"expr","name":"No new classes were added to the HTML","value":"count(\"[class]\") === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-selectors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-pseudo-classes$cq$, $cq$theory_practice$cq$, $cq$Pseudo-classes$cq$, $cq$A **pseudo-class** is a word after a colon that picks elements by their *state* or *position*. You met `:hover` in the profile card. Here are more:
+
+| Pseudo-class | Picks |
+|---|---|
+| `a:hover` | a link while the mouse is over it |
+| `input:focus` | the field you are typing in (or reached with Tab) |
+| `li:first-child` | an `li` that is the first child of its parent |
+| `li:last-child` | an `li` that is the last child |
+| `li:nth-child(odd)` | the 1st, 3rd, 5th... items (`even` works too) |
+
+```css
+tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+```
+
+Striped rows like this make long lists easier to read. In the Preview, hover over the button to check your `:hover` rule. Tip: always keep a visible `:focus` style so keyboard users can see where they are.$cq$, $cq$Style the book club page with three rules:
+
+1. `li:nth-child(odd)` with `background-color: #ede9fe`.
+2. `li:first-child` with `font-weight: bold`.
+3. `.join:hover` with `color: #6d28d9`.$cq$, $cq$No space before the colon: `li:first-child`, not `li :first-child`.$cq$, $cq$<style>
+  .join {
+    color: #1f2937;
+  }
+
+  /* Add your pseudo-class rules here */
+</style>
+
+<h2>Paper Owls Book Club: This Season</h2>
+<ul>
+  <li>The Clockmaker's Garden (our pick of the month)</li>
+  <li>Salt and Starlight</li>
+  <li>A Map for Lost Kites</li>
+  <li>The Quiet Volcano</li>
+  <li>Letters from the Ninth Floor</li>
+</ul>
+<a class="join" href="https://example.com/join">Join the club</a>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Odd list items get a #ede9fe background","value":"color(css(\"li:nth-child(odd)\", \"background-color\")) === \"#ede9fe\""},{"type":"expr","name":"The first list item is bold","value":"css(\"li:first-child\", \"font-weight\") === \"bold\" || css(\"li:first-child\", \"font-weight\") === \"700\""},{"type":"expr","name":".join:hover changes the color to #6d28d9","value":"color(css(\".join:hover\", \"color\")) === \"#6d28d9\""},{"type":"expr","name":"The normal .join color is unchanged","value":"color(css(\".join\", \"color\")) === \"#1f2937\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-selectors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-pseudo-elements$cq$, $cq$theory_practice$cq$, $cq$Pseudo-elements$cq$, $cq$A **pseudo-element** (two colons) styles a *part* of an element, or adds a little extra piece that isn't in the HTML.
+
+- `::before` and `::after` insert content at the start or end of an element. They need a `content` property, even if it's empty (`content: ""`).
+- `::first-letter` styles just the first letter of a block of text, like a storybook.
+
+```css
+.price::before {
+  content: "From ";
+}
+
+.story::first-letter {
+  font-size: 2rem;
+}
+```
+
+With `<p class="price">€12</p>`, the Preview shows **From €12**, but the HTML still only says `€12`. Use this for decoration and small labels; anything important should be real text in the HTML.$cq$, $cq$Write three rules for the weather page:
+
+1. `.tip::before` with `content: "Tip: "` and `font-weight: bold`.
+2. `.temp::after` with `content: "°C"`.
+3. `.intro::first-letter` with `font-size: 2rem` and `color: #0284c7`.
+
+Don't change the HTML.$cq$, $cq$Keep the space inside the quotes: `content: "Tip: ";`.$cq$, $cq$<style>
+  /* Add your pseudo-element rules here */
+</style>
+
+<h2>Harbor Town Weather</h2>
+<p class="intro">Sunny spells this morning, with a cool breeze off the sea by lunchtime.</p>
+<p>High today: <span class="temp">19</span></p>
+<p class="tip">Pack a light jacket for the evening ferry.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".tip::before adds \"Tip: \" in bold","value":"/^[\"']Tip: [\"']$/.test(css(\".tip::before\", \"content\") || \"\") && (css(\".tip::before\", \"font-weight\") === \"bold\" || css(\".tip::before\", \"font-weight\") === \"700\")"},{"type":"expr","name":".temp::after adds \"°C\"","value":"/^[\"']°C[\"']$/.test(css(\".temp::after\", \"content\") || \"\")"},{"type":"expr","name":".intro::first-letter is 2rem and #0284c7","value":"css(\".intro::first-letter\", \"font-size\") === \"2rem\" && color(css(\".intro::first-letter\", \"color\")) === \"#0284c7\""},{"type":"expr","name":"The HTML text is unchanged","value":"text(\".tip\") === \"Pack a light jacket for the evening ferry.\" && text(\".temp\") === \"19\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-selectors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-specificity$cq$, $cq$theory_practice$cq$, $cq$Specificity$cq$, $cq$When two rules set the same property on the same element, which one wins? CSS decides with **specificity**, a score for each selector:
+
+| Selector part | Strength |
+|---|---|
+| type, like `p` | weakest |
+| class, like `.sold-out` (also `:hover`) | stronger |
+| id, like `#dates` | strongest |
+
+Count the parts: `#dates p` has an id, so it beats `.sold-out`, which only has a class. When two selectors score the same, the rule written **later** wins.
+
+```css
+#menu a { color: gray; }        /* id + type */
+#menu .special { color: red; }  /* id + class: wins */
+```
+
+You may see `!important` used to force a win. Avoid it: it breaks the normal rules and leads to more `!important` later. Make the selector a bit more specific instead.$cq$, $cq$The sold-out date should be red, but `#dates p` beats `.sold-out`, so someone added `!important`. Fix it properly:
+
+1. Remove `!important` from the rule.
+2. Change that rule's selector from `.sold-out` to `#dates .sold-out` (keep `color: #dc2626`).
+
+Leave the `#dates p` rule as it is.$cq$, $cq$`#dates .sold-out` has an id and a class, which beats an id and a type.$cq$, $cq$<style>
+  #dates p {
+    color: #475569;
+  }
+
+  .sold-out {
+    color: #dc2626 !important;
+  }
+</style>
+
+<section id="dates">
+  <h2>Northern Echo: Tour Dates</h2>
+  <p>12 March, Lisbon</p>
+  <p class="sold-out">15 March, Porto (sold out)</p>
+  <p>18 March, Seville</p>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"!important is gone","value":"/!\\s*important/i"},{"type":"expr","name":"#dates .sold-out sets color #dc2626","value":"color(css(\"#dates .sold-out\", \"color\")) === \"#dc2626\" && !important(\"#dates .sold-out\", \"color\")"},{"type":"expr","name":"The old .sold-out selector was replaced","value":"!rule(\".sold-out\")"},{"type":"expr","name":"The #dates p rule is unchanged","value":"color(css(\"#dates p\", \"color\")) === \"#475569\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-selectors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-hc-selectors$cq$, $cq$mastery$cq$, $cq$Recap: Selectors Deep Dive$cq$, $cq$You can now aim CSS with real precision:
+
+- **Combinators**: `.a b` (inside), `.a > b` (directly inside), `h2 + p` (right after).
+- **Pseudo-classes**: `:hover`, `:focus`, `:first-child`, `:last-child`, `:nth-child(odd)`.
+- **Pseudo-elements**: `::before` / `::after` with `content`, and `::first-letter`.
+- **Specificity**: type < class < id; on a tie the later rule wins. Reach for a more specific selector, not `!important`.
+
+Let's put them all to work on a bike shop page.$cq$, $cq$Write four rules for the Spoke & Chain page, without `!important` and without changing the HTML:
+
+1. `h2 + p` with `color: #64748b`.
+2. `.services > li:nth-child(odd)` with `background-color: #ecfeff`.
+3. `.price::before` with `content: "$"`.
+4. `.book:hover` with `background-color: #0e7490`.$cq$, $cq$Rule 2 mixes a child combinator and a pseudo-class: `.services > li:nth-child(odd) { ... }`.$cq$, $cq$<style>
+  .book {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #0891b2;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  /* Add your four rules here */
+</style>
+
+<section class="shop">
+  <h2>Spoke &amp; Chain Repairs</h2>
+  <p>Quick fixes while you wait, with free coffee.</p>
+  <ul class="services">
+    <li>Flat tire fix <span class="price">8</span></li>
+    <li>Brake tune-up <span class="price">15</span></li>
+    <li>Gear adjustment <span class="price">20</span></li>
+    <li>Full service <span class="price">45</span></li>
+  </ul>
+  <a class="book" href="https://example.com/book">Book a repair</a>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"h2 + p has color #64748b","value":"color(css(\"h2 + p\", \"color\")) === \"#64748b\""},{"type":"expr","name":"Odd service items get a #ecfeff background","value":"color(css(\".services > li:nth-child(odd)\", \"background-color\")) === \"#ecfeff\""},{"type":"expr","name":".price::before adds a $ sign","value":"/^[\"']\\$[\"']$/.test(css(\".price::before\", \"content\") || \"\")"},{"type":"expr","name":".book:hover darkens the background to #0e7490","value":"color(css(\".book:hover\", \"background-color\")) === \"#0e7490\""},{"type":"nocode","name":"No !important","value":"/!\\s*important/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-selectors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$hc-flexbox$cq$, $cq$Flexbox$cq$, $cq$## Flex container
+```css
+.row {
+  display: flex;
+  flex-direction: row;
+}
+```
+`display: flex` goes on the parent; its direct children become flex items.
+
+| `flex-direction` | Items flow |
+|---|---|
+| `row` (default) | left to right |
+| `column` | top to bottom |
+| `row-reverse` | right to left |
+| `column-reverse` | bottom to top |
+
+## Main axis: justify-content
+| Value | Result |
+|---|---|
+| `flex-start` | packed at the start |
+| `center` | packed in the middle |
+| `flex-end` | packed at the end |
+| `space-between` | edges touch, equal gaps between |
+| `space-around` | equal space around each item |
+| `space-evenly` | all gaps equal |
+
+## Cross axis: align-items
+| Value | Result |
+|---|---|
+| `stretch` (default) | fill the height |
+| `flex-start` | top |
+| `center` | vertical middle |
+| `flex-end` | bottom |
+| `baseline` | text lines up |
+
+## Wrap and gap
+```css
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+```
+`gap` only adds space between items. `gap: 24px 8px` sets row gap, then column gap.
+
+## Growing and shrinking
+```css
+.sidebar {
+  flex: 0 0 200px;
+}
+
+.content {
+  flex: 1;
+}
+```
+`flex: grow shrink basis`. `flex: 1` takes the leftover space.
+
+## Nav bar pattern
+```css
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+```$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-flex-container$cq$, $cq$theory_practice$cq$, $cq$Flex Containers$cq$, $cq$**Flexbox** is a layout tool for lining things up in a row or a column. You switch it on for a *parent* with `display: flex`. That parent becomes a **flex container**, and its direct children become **flex items**.
+
+```css
+.crew {
+  display: flex;
+}
+```
+
+By default the items sit side by side in a **row**, even block elements like `div`. To stack them top to bottom instead, change the direction:
+
+```css
+.checklist {
+  display: flex;
+  flex-direction: column;
+}
+```
+
+`flex-direction` can be `row` (default), `column`, `row-reverse` or `column-reverse`. The direction you choose is called the **main axis**; the next lessons line items up along it. In the Preview, the crew badges should form a row and the checklist a neat column.$cq$, $cq$Write two rules:
+
+1. `.crew` with `display: flex`.
+2. `.checklist` with `display: flex` and `flex-direction: column`.$cq$, $cq$Flex goes on the parent: `.crew`, not the `span` elements inside it.$cq$, $cq$<style>
+  .crew span,
+  .checklist span {
+    padding: 8px 12px;
+    margin: 4px;
+    background-color: #e0e7ff;
+    border-radius: 8px;
+  }
+
+  /* Write your .crew and .checklist rules here */
+</style>
+
+<h2>Mission Orion-7</h2>
+<div class="crew">
+  <span>Captain Ade</span>
+  <span>Pilot Mei</span>
+  <span>Engineer Lars</span>
+</div>
+
+<h3>Launch checklist</h3>
+<div class="checklist">
+  <span>Fuel tanks full</span>
+  <span>Helmets sealed</span>
+  <span>Snacks on board</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".crew is a flex container","value":"css(\".crew\", \"display\") === \"flex\""},{"type":"expr","name":".checklist is a flex container","value":"css(\".checklist\", \"display\") === \"flex\""},{"type":"expr","name":".checklist stacks its items in a column","value":"css(\".checklist\", \"flex-direction\") === \"column\""},{"type":"expr","name":"Both groups still have three items","value":"count(\".crew > span\") === 3 && count(\".checklist > span\") === 3"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-justify-content$cq$, $cq$theory_practice$cq$, $cq$Justify Content$cq$, $cq$Once a container is flex, `justify-content` decides how items are spread out along the **main axis** (left to right in a row).
+
+| Value | What happens |
+|---|---|
+| `flex-start` | items bunch up at the start (default) |
+| `center` | items gather in the middle |
+| `flex-end` | items bunch up at the end |
+| `space-between` | first and last touch the edges, equal gaps between |
+| `space-around` | equal space around each item |
+| `space-evenly` | perfectly equal gaps everywhere |
+
+```css
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+}
+```
+
+`justify-content` only does something when there is spare room in the container. Try the different values on the scoreboard and watch the Preview: the team names slide around.$cq$, $cq$1. In the existing `.scoreboard` rule, add `display: flex` and `justify-content: space-between`.
+2. Write a new `.actions` rule with `display: flex` and `justify-content: flex-end`.$cq$, $cq$Both rules need `display: flex` first, or `justify-content` has nothing to work on.$cq$, $cq$<style>
+  .scoreboard {
+    padding: 12px;
+    background-color: #ecfccb;
+  }
+
+  /* Make .scoreboard spread out and push .actions to the right */
+</style>
+
+<h2>Riverside Rovers vs. Hilltop Hawks</h2>
+<div class="scoreboard">
+  <span>Rovers 3</span>
+  <span>Half time</span>
+  <span>Hawks 2</span>
+</div>
+
+<div class="actions">
+  <a href="https://example.com/highlights">Highlights</a>
+  <a href="https://example.com/tickets">Tickets</a>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".scoreboard is a flex container","value":"css(\".scoreboard\", \"display\") === \"flex\""},{"type":"expr","name":".scoreboard uses space-between","value":"css(\".scoreboard\", \"justify-content\") === \"space-between\""},{"type":"expr","name":".actions is a flex container","value":"css(\".actions\", \"display\") === \"flex\""},{"type":"expr","name":".actions pushes its links to the end","value":"css(\".actions\", \"justify-content\") === \"flex-end\" || css(\".actions\", \"justify-content\") === \"end\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-align-items$cq$, $cq$theory_practice$cq$, $cq$Align Items$cq$, $cq$`justify-content` works along the main axis. Its partner, `align-items`, works on the **cross axis**: up and down when the direction is `row`.
+
+| Value | What happens |
+|---|---|
+| `stretch` | items grow to fill the container's height (default) |
+| `flex-start` | items stick to the top |
+| `center` | items sit in the vertical middle |
+| `flex-end` | items sink to the bottom |
+| `baseline` | the text in each item lines up |
+
+```css
+.banner {
+  display: flex;
+  height: 120px;
+  align-items: center;
+}
+```
+
+Vertical centering used to be famously tricky in CSS. With flexbox it's two lines! You only see a difference when the container is taller than its items, which is why the banner here has a fixed height. Check the Preview: the plant icon and the text should line up through the middle.$cq$, $cq$1. In the `.banner` rule, add `display: flex` and `align-items: center` (keep `height: 120px`).
+2. Write a `.tags` rule with `display: flex` and `align-items: flex-start`.$cq$, $cq$Add the two new declarations below `height: 120px;` inside `.banner { ... }`.$cq$, $cq$<style>
+  .banner {
+    height: 120px;
+    background-color: #dcfce7;
+  }
+
+  .tags span {
+    padding: 6px 10px;
+    margin-right: 6px;
+    background-color: #bbf7d0;
+  }
+
+  /* Add display and align-items to .banner, then write .tags */
+</style>
+
+<div class="banner">
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><circle cx='30' cy='30' r='30' fill='%2316a34a'/></svg>" alt="" width="60" height="60">
+  <h2>The Fern Corner Plant Shop</h2>
+</div>
+
+<div class="tags">
+  <span>Easy care</span>
+  <span>Pet friendly<br>(cats and dogs)</span>
+  <span>Low light</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".banner is a flex container","value":"css(\".banner\", \"display\") === \"flex\""},{"type":"expr","name":".banner centers its items vertically","value":"css(\".banner\", \"align-items\") === \"center\""},{"type":"expr","name":".banner keeps height: 120px","value":"css(\".banner\", \"height\") === \"120px\""},{"type":"expr","name":".tags is flex with align-items: flex-start","value":"css(\".tags\", \"display\") === \"flex\" && (css(\".tags\", \"align-items\") === \"flex-start\" || css(\".tags\", \"align-items\") === \"start\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-flex-wrap-gap$cq$, $cq$theory_practice$cq$, $cq$Wrapping and Gaps$cq$, $cq$By default, flex items all squeeze onto **one line**, even if they get uncomfortably narrow. `flex-wrap: wrap` lets them flow onto a new line when they run out of room, like words in a paragraph.
+
+To space items apart, use `gap` on the container instead of margins on every item:
+
+```css
+.postcards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+```
+
+`gap` only adds space *between* items, never around the outside edge, so there is no extra margin to clean up. Two values set the row gap and the column gap separately: `gap: 24px 8px`.
+
+Make the Preview narrower or wider and watch the postcards rearrange themselves into new rows.$cq$, $cq$1. Write a `.postcards` rule with `display: flex`, `flex-wrap: wrap` and `gap: 16px`.
+2. Write a `.chips` rule with `display: flex` and `gap: 8px`.
+
+Don't add margins to the items.$cq$, $cq$All of these go on the containers (`.postcards`, `.chips`), not on the `div` or `span` items.$cq$, $cq$<style>
+  .postcards div {
+    width: 140px;
+    padding: 24px 12px;
+    background-color: #fef3c7;
+    border-radius: 8px;
+  }
+
+  .chips span {
+    padding: 4px 10px;
+    background-color: #e0f2fe;
+    border-radius: 999px;
+  }
+
+  /* Write your .postcards and .chips rules here */
+</style>
+
+<h2>Postcards from the Trip</h2>
+<div class="postcards">
+  <div>Kyoto</div>
+  <div>Reykjavik</div>
+  <div>Cape Town</div>
+  <div>Valparaíso</div>
+  <div>Hanoi</div>
+  <div>Tallinn</div>
+</div>
+
+<h3>Packed</h3>
+<div class="chips">
+  <span>Passport</span>
+  <span>Camera</span>
+  <span>Rain jacket</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".postcards is a flex container","value":"css(\".postcards\", \"display\") === \"flex\""},{"type":"expr","name":".postcards wraps onto new lines","value":"css(\".postcards\", \"flex-wrap\") === \"wrap\""},{"type":"expr","name":".postcards has gap: 16px","value":"css(\".postcards\", \"gap\") === \"16px\""},{"type":"expr","name":".chips is flex with gap: 8px","value":"css(\".chips\", \"display\") === \"flex\" && css(\".chips\", \"gap\") === \"8px\""},{"type":"expr","name":"No margins were added to the items","value":"css(\".postcards div\", \"margin\") === undefined && css(\".chips span\", \"margin\") === undefined"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$hc-flex-grow$cq$, $cq$theory_practice$cq$, $cq$Growing and Shrinking$cq$, $cq$Flex items can also decide **how much space they take**. Three properties control it:
+
+- `flex-grow`: how much of the leftover space an item takes (0 means none).
+- `flex-shrink`: whether it may get smaller when space runs out (0 means never).
+- `flex-basis`: its starting size before growing or shrinking.
+
+The `flex` shorthand sets all three at once: `flex: grow shrink basis`. Two patterns cover most layouts:
+
+```css
+.sidebar {
+  flex: 0 0 200px;  /* always exactly 200px */
+}
+
+.content {
+  flex: 1;          /* take all the remaining space */
+}
+```
+
+This is the classic **sidebar + content** layout. In the Preview, resize the panel: the sidebar keeps its width while the content stretches and squeezes.$cq$, $cq$1. Write a `.layout` rule with `display: flex` and `gap: 24px`.
+2. In the existing `.sidebar` rule, add `flex: 0 0 200px`.
+3. Write a `.content` rule with `flex: 1`.$cq$, $cq$Use the `flex` shorthand exactly as written: three values for the sidebar, one for the content.$cq$, $cq$<style>
+  .sidebar {
+    background-color: #f1f5f9;
+    padding: 12px;
+  }
+
+  /* Write the .layout rule, add flex to .sidebar, and write .content */
+</style>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h3>Trails</h3>
+    <ul>
+      <li><a href="#ridge">Ridge Loop</a></li>
+      <li><a href="#falls">Falls Path</a></li>
+    </ul>
+  </nav>
+  <main class="content">
+    <h2 id="ridge">Ridge Loop</h2>
+    <p>A 9 km climb with wide views over the valley. Start early to catch the sunrise from the top.</p>
+  </main>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".layout is a flex container","value":"css(\".layout\", \"display\") === \"flex\""},{"type":"expr","name":".layout has gap: 24px","value":"css(\".layout\", \"gap\") === \"24px\""},{"type":"expr","name":".sidebar uses flex: 0 0 200px","value":"css(\".sidebar\", \"flex\") === \"0 0 200px\""},{"type":"expr","name":".content uses flex: 1","value":"css(\".content\", \"flex\") === \"1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-hc-flexbox$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Almost every website has one: a **navigation bar** with the logo on the left and the links on the right. With flexbox it takes just a few rules, and now you know all of them.
+
+You'll need two flex containers: the bar itself (to push the logo and the menu apart) and the list of links (to line them up in a row). Show off what you learned!$cq$, $cq$Style the Pixel Pantry top bar:
+
+1. `.topbar`: `display: flex`, `justify-content: space-between`, `align-items: center`, `padding: 12px 24px` and `background-color: #1e1b4b`.
+2. `.nav-links`: `display: flex`, `gap: 20px`, `list-style: none`, `margin: 0` and `padding: 0`.
+3. `.topbar a`: `color: #ffffff` and `text-decoration: none`.$cq$, $cq$`.topbar` spreads out the logo and the `nav`; `.nav-links` lines up the `li` items inside the `nav`.$cq$, $cq$<style>
+  .logo {
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+
+  /* Build the nav bar here */
+</style>
+
+<header class="topbar">
+  <a class="logo" href="#home">Pixel Pantry</a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#games">Games</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#forum">Forum</a></li>
+    </ul>
+  </nav>
+</header>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".topbar is flex with space-between and centered items","value":"css(\".topbar\", \"display\") === \"flex\" && css(\".topbar\", \"justify-content\") === \"space-between\" && css(\".topbar\", \"align-items\") === \"center\""},{"type":"expr","name":".topbar has padding 12px 24px and a #1e1b4b background","value":"css(\".topbar\", \"padding\") === \"12px 24px\" && color(css(\".topbar\", \"background-color\")) === \"#1e1b4b\""},{"type":"expr","name":".nav-links is flex with gap: 20px","value":"css(\".nav-links\", \"display\") === \"flex\" && css(\".nav-links\", \"gap\") === \"20px\""},{"type":"expr","name":".nav-links has no bullets, margin or padding","value":"css(\".nav-links\", \"list-style\") === \"none\" && [\"0\", \"0px\"].includes(css(\".nav-links\", \"margin\")) && [\"0\", \"0px\"].includes(css(\".nav-links\", \"padding\"))"},{"type":"expr","name":".topbar a links are white with no underline","value":"color(css(\".topbar a\", \"color\")) === \"#ffffff\" && css(\".topbar a\", \"text-decoration\") === \"none\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$hc-grid$cq$, $cq$CSS Grid$cq$, $cq$## Grid container
+```css
+.menu {
+  display: grid;
+  grid-template-columns: 140px 240px 80px;
+}
+```
+Children fill the cells left to right, then wrap to a new row.
+
+## fr and repeat()
+```css
+.split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+```
+| Value | Means |
+|---|---|
+| `1fr` | one share of the free space |
+| `2fr 1fr` | first column twice as wide |
+| `repeat(3, 1fr)` | `1fr 1fr 1fr` |
+
+## Gap and spanning
+```css
+.board {
+  gap: 12px;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+```
+Column lines are numbered from 1; `-1` is the last line.
+
+## Template areas
+```css
+.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar content"
+    "footer footer";
+}
+
+aside {
+  grid-area: sidebar;
+}
+```
+One string per row, one word per column. Repeat a name to span.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-grid-columns$cq$, $cq$theory_practice$cq$, $cq$Grid Columns$cq$, $cq$Flexbox handles one direction at a time. **CSS Grid** handles rows *and* columns together, which is perfect for tables of cards, galleries and whole page layouts.
+
+Turn a parent into a grid with `display: grid`, then describe its columns with `grid-template-columns`. Each value is one column's width:
+
+```css
+.timetable {
+  display: grid;
+  grid-template-columns: 100px 300px;
+}
+```
+
+That makes two columns, 100px and 300px wide. The children fill the cells **left to right**, starting a new row when the current one is full, so you never write rows by hand. In the Preview, the café menu below should snap into three tidy columns: dish, description and price.$cq$, $cq$Write a `.menu` rule with:
+
+- `display: grid`
+- `grid-template-columns: 140px 240px 80px`$cq$, $cq$Separate the three widths with spaces, not commas.$cq$, $cq$<style>
+  .menu span {
+    padding: 6px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Write your .menu rule here */
+</style>
+
+<h2>Little Fox Café</h2>
+<div class="menu">
+  <span>Flat white</span>
+  <span>Double shot, silky milk</span>
+  <span>$4</span>
+  <span>Cinnamon bun</span>
+  <span>Baked this morning</span>
+  <span>$3</span>
+  <span>Berry smoothie</span>
+  <span>Banana, berries, oat milk</span>
+  <span>$5</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".menu is a grid container","value":"css(\".menu\", \"display\") === \"grid\""},{"type":"expr","name":".menu has columns 140px 240px 80px","value":"css(\".menu\", \"grid-template-columns\") === \"140px 240px 80px\""},{"type":"expr","name":"The menu still has nine cells","value":"count(\".menu > span\") === 9"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-grid-fr-repeat$cq$, $cq$theory_practice$cq$, $cq$Fractions and repeat()$cq$, $cq$Fixed pixel columns don't adapt to the screen. Grid has a special unit for that: **`fr`**, short for *fraction of the free space*.
+
+```css
+.split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+```
+
+Here the space is cut into 3 shares: the first column gets 2, the second gets 1. Make the Preview wider and both columns grow, always keeping that 2 to 1 ratio.
+
+When several columns are the same, `repeat()` saves typing. `repeat(4, 1fr)` means `1fr 1fr 1fr 1fr`: four equal columns.
+
+```css
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+```$cq$, $cq$1. Write a `.pets` rule with `display: grid` and `grid-template-columns: repeat(3, 1fr)`.
+2. Write a `.split` rule with `display: grid` and `grid-template-columns: 2fr 1fr`.$cq$, $cq$Inside `repeat()`, the count comes first, then a comma, then the size.$cq$, $cq$<style>
+  .pets div {
+    padding: 16px;
+    background-color: #fce7f3;
+  }
+
+  /* Write your .pets and .split rules here */
+</style>
+
+<h2>Waggle &amp; Purr Rescue: Ready for a Home</h2>
+<div class="pets">
+  <div>Biscuit, beagle, 3 years</div>
+  <div>Nova, black cat, 1 year</div>
+  <div>Pepper, rabbit, 2 years</div>
+</div>
+
+<div class="split">
+  <p>Every pet is vaccinated, microchipped and very ready for cuddles.</p>
+  <p><a href="https://example.com/visit">Book a visit</a></p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".pets is a grid container","value":"css(\".pets\", \"display\") === \"grid\""},{"type":"expr","name":".pets has three equal columns with repeat(3, 1fr)","value":"css(\".pets\", \"grid-template-columns\") === \"repeat(3, 1fr)\" || css(\".pets\", \"grid-template-columns\") === \"1fr 1fr 1fr\""},{"type":"expr","name":".split is a grid container","value":"css(\".split\", \"display\") === \"grid\""},{"type":"expr","name":".split has columns 2fr 1fr","value":"css(\".split\", \"grid-template-columns\") === \"2fr 1fr\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-grid-gap-span$cq$, $cq$theory_practice$cq$, $cq$Gaps and Spanning$cq$, $cq$Just like in flexbox, `gap` puts space between grid cells, both between rows and between columns.
+
+Items can also cover **more than one column** with `grid-column`:
+
+```css
+.headliner {
+  grid-column: span 2;    /* two columns wide */
+}
+
+.banner {
+  grid-column: 1 / -1;    /* from the first line to the last */
+}
+```
+
+Grid columns are separated by numbered **lines**: the left edge is line 1, and `-1` always means the very last line. So `1 / -1` stretches an item across the full width, however many columns there are.
+
+In the Preview, the headliner should take up two cells of the festival lineup and the banner should run across the whole board.$cq$, $cq$1. Write a `.lineup` rule with `display: grid`, `grid-template-columns: repeat(4, 1fr)` and `gap: 12px`.
+2. Write a `.headliner` rule with `grid-column: span 2`.
+3. Write a `.banner` rule with `grid-column: 1 / -1`.$cq$, $cq$`grid-column` goes on the items (`.headliner`, `.banner`), not on the grid container.$cq$, $cq$<style>
+  .lineup div {
+    padding: 16px;
+    background-color: #312e81;
+    color: #ffffff;
+    border-radius: 8px;
+  }
+
+  /* Write your .lineup, .headliner and .banner rules here */
+</style>
+
+<h2>Sunset Valley Music Festival</h2>
+<div class="lineup">
+  <div class="banner">Saturday, Main Stage</div>
+  <div class="headliner">The Velvet Comets</div>
+  <div>Paper Tigers</div>
+  <div>Moss &amp; Moon</div>
+  <div>DJ Pelican</div>
+  <div>Brass Attic</div>
+  <div>Lumen</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".lineup is a grid with four equal columns","value":"css(\".lineup\", \"display\") === \"grid\" && (css(\".lineup\", \"grid-template-columns\") === \"repeat(4, 1fr)\" || css(\".lineup\", \"grid-template-columns\") === \"1fr 1fr 1fr 1fr\")"},{"type":"expr","name":".lineup has gap: 12px","value":"css(\".lineup\", \"gap\") === \"12px\""},{"type":"expr","name":".headliner spans two columns","value":"css(\".headliner\", \"grid-column\") === \"span 2\""},{"type":"expr","name":".banner stretches from line 1 to -1","value":"(css(\".banner\", \"grid-column\") || \"\").replace(/\\s/g, \"\") === \"1/-1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-grid-areas$cq$, $cq$theory_practice$cq$, $cq$Grid Template Areas$cq$, $cq$For whole page layouts, Grid lets you literally **draw the layout with words**. First name each item's area with `grid-area`, then arrange the names in `grid-template-areas`, one quoted string per row:
+
+```css
+.page {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  grid-template-areas:
+    "top  top"
+    "menu body";
+}
+
+.title { grid-area: top; }
+.links { grid-area: menu; }
+.story { grid-area: body; }
+```
+
+Each string is a row and each word is a column. Repeating a name (`"top top"`) makes that area span both columns. Every row must have the same number of words. In the Preview, the museum page should show a full-width header, a sidebar next to the main content, and a full-width footer.$cq$, $cq$1. Write a `.page` rule with `display: grid`, `grid-template-columns: 200px 1fr` and `grid-template-areas: "header header" "sidebar content" "footer footer"`.
+2. Give each element its area with `grid-area`: `header` gets `header`, `aside` gets `sidebar`, `main` gets `content`, and `footer` gets `footer`.$cq$, $cq$Write the four area rules with the type selectors `header`, `aside`, `main` and `footer`, for example `aside { grid-area: sidebar; }`.$cq$, $cq$<style>
+  .page > * {
+    padding: 12px;
+    background-color: #f5f5f4;
+  }
+
+  /* Write the .page rule and the four grid-area rules here */
+</style>
+
+<div class="page">
+  <header>The Glass Whale Museum</header>
+  <aside>Floor plan<br>Opening hours<br>Tickets</aside>
+  <main>This month: a 20-meter whale skeleton made entirely of recycled glass bottles.</main>
+  <footer>Open Tuesday to Sunday</footer>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".page is a grid with columns 200px 1fr","value":"css(\".page\", \"display\") === \"grid\" && css(\".page\", \"grid-template-columns\") === \"200px 1fr\""},{"type":"expr","name":".page has the three rows of areas","value":"(css(\".page\", \"grid-template-areas\") || \"\").replace(/'/g, '\"') === '\"header header\" \"sidebar content\" \"footer footer\"'"},{"type":"expr","name":"header and footer use their areas","value":"css(\"header\", \"grid-area\") === \"header\" && css(\"footer\", \"grid-area\") === \"footer\""},{"type":"expr","name":"aside is the sidebar and main is the content","value":"css(\"aside\", \"grid-area\") === \"sidebar\" && css(\"main\", \"grid-area\") === \"content\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-hc-grid$cq$, $cq$mastery$cq$, $cq$Recap: CSS Grid$cq$, $cq$Grid in a nutshell:
+
+- `display: grid` + `grid-template-columns` sets up the columns (`px`, `fr`, `repeat(3, 1fr)`).
+- `gap` adds space between cells.
+- `grid-column: span 2` or `1 / -1` makes an item wider.
+- `grid-template-areas` + `grid-area` draws a layout with names.
+
+A grid item can be a grid itself. Let's build a weather dashboard with a grid inside a grid.$cq$, $cq$1. `.dashboard`: `display: grid`, `grid-template-columns: 1fr 2fr`, `grid-template-areas: "title title" "today week"` and `gap: 16px`.
+2. `.title` gets `grid-area: title`, `.today` gets `grid-area: today`, `.week` gets `grid-area: week`.
+3. `.days`: `display: grid`, `grid-template-columns: repeat(5, 1fr)` and `gap: 8px`.$cq$, $cq$`.days` sits inside `.week`, so it is a second, smaller grid inside the big one.$cq$, $cq$<style>
+  .today,
+  .week {
+    padding: 12px;
+    background-color: #e0f2fe;
+    border-radius: 12px;
+  }
+
+  /* Build the dashboard grid here */
+</style>
+
+<div class="dashboard">
+  <h1 class="title">Cloudberry Weather</h1>
+  <section class="today">
+    <h2>Today</h2>
+    <p>Light rain, 14°C</p>
+  </section>
+  <section class="week">
+    <h2>This week</h2>
+    <div class="days">
+      <span>Mon 15°</span>
+      <span>Tue 17°</span>
+      <span>Wed 12°</span>
+      <span>Thu 13°</span>
+      <span>Fri 18°</span>
+    </div>
+  </section>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".dashboard is a grid with columns 1fr 2fr and gap 16px","value":"css(\".dashboard\", \"display\") === \"grid\" && css(\".dashboard\", \"grid-template-columns\") === \"1fr 2fr\" && css(\".dashboard\", \"gap\") === \"16px\""},{"type":"expr","name":".dashboard has the areas \"title title\" \"today week\"","value":"(css(\".dashboard\", \"grid-template-areas\") || \"\").replace(/'/g, '\"') === '\"title title\" \"today week\"'"},{"type":"expr","name":".title, .today and .week use their grid areas","value":"css(\".title\", \"grid-area\") === \"title\" && css(\".today\", \"grid-area\") === \"today\" && css(\".week\", \"grid-area\") === \"week\""},{"type":"expr","name":".days is a grid of five equal columns","value":"css(\".days\", \"display\") === \"grid\" && (css(\".days\", \"grid-template-columns\") === \"repeat(5, 1fr)\" || css(\".days\", \"grid-template-columns\") === \"1fr 1fr 1fr 1fr 1fr\")"},{"type":"expr","name":".days has gap: 8px","value":"css(\".days\", \"gap\") === \"8px\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$hc-responsive$cq$, $cq$Responsive Design$cq$, $cq$## Relative units
+```css
+.banner {
+  height: 40vh;
+}
+
+.story {
+  width: 90%;
+  max-width: 40rem;
+}
+```
+| Unit | Relative to |
+|---|---|
+| `%` | the parent's size |
+| `rem` | the root font size (usually 16px) |
+| `em` | the element's own font size |
+| `vw` / `vh` | 1% of the window width / height |
+
+## Media query (max-width)
+```css
+.cards {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+```
+Rules inside switch on when the window is 600px or narrower. Put them after the base rules.
+
+## Responsive images
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+```
+| `object-fit` | Result |
+|---|---|
+| `cover` | fills the box, trims the edges |
+| `contain` | whole image fits, may leave space |
+
+## Mobile first
+```css
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .shelf {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+```
+Base styles for phones, `min-width` queries add layout for wider screens.
+
+## Viewport meta tag
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+Goes in the `head`. Stops phones from shrinking the page to tiny text.$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-relative-units$cq$, $cq$theory_practice$cq$, $cq$Relative Units$cq$, $cq$So far most sizes have been in `px`, which never change. Screens do change: a phone is narrow, a laptop is wide. **Relative units** grow and shrink with something else:
+
+| Unit | Relative to |
+|---|---|
+| `%` | the parent element's size |
+| `rem` | the root font size (usually 16px) |
+| `em` | the element's own font size |
+| `vw` / `vh` | 1% of the browser window's width / height |
+
+```css
+.banner {
+  height: 40vh;      /* 40% of the window height */
+}
+
+.story {
+  width: 90%;        /* never wider than its parent */
+  max-width: 40rem;  /* but stops growing at about 640px */
+}
+```
+
+Long lines of text are tiring to read. A `max-width` in `rem` keeps paragraphs at a comfortable length, while `width: 90%` lets them shrink on small screens. Drag the Preview narrower and wider to watch the box adapt.$cq$, $cq$Style the weather page with relative units:
+
+1. Give `.hero` a `height` of `50vh`.
+2. Give `.forecast` a `width` of `90%` and a `max-width` of `40rem`.
+3. Give `.forecast p` a `font-size` of `1.125rem`.$cq$, $cq$Write three rules: `.hero { ... }`, `.forecast { ... }` and `.forecast p { ... }`.$cq$, $cq$<style>
+  .hero {
+    background-color: #bae6fd;
+    /* Step 1: height in vh */
+  }
+
+  /* Step 2: .forecast width and max-width */
+
+  /* Step 3: .forecast p font size in rem */
+</style>
+
+<section class="hero">
+  <h1>Breezy Hill Weather</h1>
+</section>
+<section class="forecast">
+  <p>Tomorrow starts foggy, clears by ten, and ends with a gentle westerly breeze. Perfect for drying laundry or flying a kite on the hill.</p>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".hero is 50vh tall","value":"css(\".hero\", \"height\") === \"50vh\""},{"type":"expr","name":".forecast has width 90%","value":"css(\".forecast\", \"width\") === \"90%\""},{"type":"expr","name":".forecast has max-width 40rem","value":"css(\".forecast\", \"max-width\") === \"40rem\""},{"type":"expr","name":".forecast p uses font-size 1.125rem","value":"css(\".forecast p\", \"font-size\") === \"1.125rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-media-queries$cq$, $cq$theory_practice$cq$, $cq$Media Queries$cq$, $cq$A three-column grid looks great on a laptop, but on a phone each column becomes a skinny strip. A **media query** lets you apply extra CSS only when a condition is true, such as "the window is 600px wide or less":
+
+```css
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 600px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+The rules inside `@media (...) { }` are normal CSS rules, just wrapped in an extra pair of braces. On wide screens they are ignored. Once the window is 600px or narrower, they switch on and override the earlier values, so the menu becomes a single column.
+
+Put media queries **after** the base rules, so they win when both apply. Make the Preview narrow to see the change happen.$cq$, $cq$The festival lineup has three columns. Below the existing rules, add `@media (max-width: 600px)` containing two rules:
+
+1. `.lineup` with `grid-template-columns: 1fr;`
+2. `h1` with `font-size: 1.5rem;`
+
+Keep the existing base rules unchanged.$cq$, $cq$Write `@media (max-width: 600px) { ... }` and put both rules inside its braces.$cq$, $cq$<style>
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .lineup {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .act {
+    background-color: #fde68a;
+    padding: 16px;
+  }
+
+  /* Add your media query here */
+</style>
+
+<h1>Lakeside Sound Festival</h1>
+<div class="lineup">
+  <div class="act">The Paper Lanterns</div>
+  <div class="act">Midnight Ferry</div>
+  <div class="act">DJ Pinecone</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There is a max-width: 600px media query","value":"mediaRules().some(m => m.includes(\"max-width: 600px\"))"},{"type":"expr","name":"On small screens .lineup has one column","value":"css(\".lineup\", \"grid-template-columns\", \"max-width: 600px\") === \"1fr\""},{"type":"expr","name":"On small screens h1 is 1.5rem","value":"css(\"h1\", \"font-size\", \"max-width: 600px\") === \"1.5rem\""},{"type":"expr","name":"The base styles still use three columns and 2.5rem","value":"css(\".lineup\", \"grid-template-columns\") === \"repeat(3, 1fr)\" && css(\"h1\", \"font-size\") === \"2.5rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-responsive-images$cq$, $cq$theory_practice$cq$, $cq$Responsive Images$cq$, $cq$An image with `width="800"` stays 800px wide even on a 360px phone screen, so it spills off the side. Two declarations fix that for every image on the page:
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+- `max-width: 100%` means "never wider than your container". Big images shrink, small ones keep their size.
+- `height: auto` keeps the proportions, so the picture doesn't get squashed.
+
+Sometimes you want images in an exact box, like square thumbnails. Forcing a width and height can stretch the picture. `object-fit: cover` fills the box and trims the edges instead:
+
+```css
+.avatar {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+```
+
+`object-fit: contain` does the opposite: the whole image fits inside the box, leaving empty space if needed. Shrink the Preview to see the big banner scale down.$cq$, $cq$1. Write an `img` rule with `max-width: 100%;` and `height: auto;`.
+2. Write a `.thumb` rule with `width: 120px;`, `height: 120px;` and `object-fit: cover;`.$cq$, $cq$Two separate rules: `img { ... }` and `.thumb { ... }`. The `.thumb` rule comes after the `img` rule.$cq$, $cq$<style>
+  /* Step 1: make every img shrink to fit */
+
+  /* Step 2: square thumbnails with .thumb */
+</style>
+
+<h1>Spoke &amp; Chain Bike Shop</h1>
+<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='300'><rect width='900' height='300' fill='%230ea5e9'/><circle cx='300' cy='200' r='70' fill='none' stroke='white' stroke-width='12'/><circle cx='600' cy='200' r='70' fill='none' stroke='white' stroke-width='12'/></svg>" alt="Blue banner with two bicycle wheels" width="900" height="300">
+<h2>This week's picks</h2>
+<img class="thumb" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%23f97316'/></svg>" alt="Orange city bike" width="200" height="120">
+<img class="thumb" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%2322c55e'/></svg>" alt="Green mountain bike" width="200" height="120">$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"img has max-width: 100%","value":"css(\"img\", \"max-width\") === \"100%\""},{"type":"expr","name":"img has height: auto","value":"css(\"img\", \"height\") === \"auto\""},{"type":"expr","name":".thumb is 120px by 120px","value":"css(\".thumb\", \"width\") === \"120px\" && css(\".thumb\", \"height\") === \"120px\""},{"type":"expr","name":".thumb uses object-fit: cover","value":"css(\".thumb\", \"object-fit\") === \"cover\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-mobile-first$cq$, $cq$theory_practice$cq$, $cq$Mobile First$cq$, $cq$Most visitors browse on phones, so many designers start there. **Mobile first** means:
+
+1. Write the base styles for a small screen (usually one simple column).
+2. Add `@media (min-width: ...)` queries that switch on extra layout as the screen gets **wider**.
+
+```css
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .shelf {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+```
+
+`min-width: 768px` means "768px wide or more", roughly a tablet.
+
+One more piece belongs in the `<head>`: the **viewport meta tag**. Without it, phones pretend to be a wide desktop and shrink the whole page down to tiny text:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+This lesson uses a full document so you can see where the tag goes.$cq$, $cq$1. In the `head`, below the `meta charset` tag, add `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+2. Keep the base `.menu` rule (one column). After it, add `@media (min-width: 768px)` containing a `.menu` rule with `grid-template-columns: repeat(2, 1fr);`.$cq$, $cq$The media query goes inside the `<style>` block, after the `.menu` rule: `@media (min-width: 768px) { .menu { ... } }`.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Step 1: add the viewport meta tag here -->
+  <title>Rise &amp; Shine Bakery</title>
+  <style>
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .item {
+      background-color: #fef3c7;
+      padding: 12px;
+    }
+
+    /* Step 2: two columns from 768px and up */
+  </style>
+</head>
+<body>
+  <h1>Rise &amp; Shine Bakery</h1>
+  <div class="menu">
+    <div class="item">Cinnamon swirl</div>
+    <div class="item">Seeded rye loaf</div>
+    <div class="item">Blueberry scone</div>
+    <div class="item">Almond croissant</div>
+  </div>
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The head has a viewport meta tag","value":"!!$(\"head meta[name=viewport]\")"},{"type":"expr","name":"The viewport uses width=device-width and initial-scale=1","value":"/width=device-width/.test(attr(\"meta[name=viewport]\", \"content\") || \"\") && /initial-scale=1/.test(attr(\"meta[name=viewport]\", \"content\") || \"\")"},{"type":"expr","name":"The base .menu is still one column","value":"css(\".menu\", \"grid-template-columns\") === \"1fr\""},{"type":"expr","name":"From 768px up, .menu has two columns","value":"css(\".menu\", \"grid-template-columns\", \"min-width: 768px\") === \"repeat(2, 1fr)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-hc-responsive$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put the whole chapter together! The Ridgeline Hiking Club wants its trail page to look good on a phone in a backpack **and** on a big screen at the club house. You'll use relative units, responsive images and a mobile-first media query. Build it step by step and check the Preview at different widths as you go.$cq$, $cq$Write these rules in the `<style>` block, mobile first:
+
+1. `img`: `max-width: 100%;` and `height: auto;`
+2. `.page`: `max-width: 60rem;`, `margin: 0 auto;` and `padding: 1rem;`
+3. `.trails`: `display: grid;`, `grid-template-columns: 1fr;` and `gap: 1rem;`
+4. After those, `@media (min-width: 700px)` containing:
+   - `.trails` with `grid-template-columns: repeat(3, 1fr);`
+   - `h1` with `font-size: 2.5rem;`$cq$, $cq$Base rules first (they are the phone layout), then one `@media (min-width: 700px) { ... }` block holding the two wider-screen rules.$cq$, $cq$<style>
+  /* Your mobile-first CSS goes here */
+</style>
+
+<div class="page">
+  <h1>Ridgeline Hiking Club</h1>
+  <div class="trails">
+    <article class="trail">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='600' height='360' fill='%2386efac'/><polygon points='0,360 220,120 420,360' fill='%23166534'/></svg>" alt="Green hills with a dark peak" width="600" height="360">
+      <h2>Fern Gully Loop</h2>
+      <p>4 km, easy, great for a lazy Sunday.</p>
+    </article>
+    <article class="trail">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='600' height='360' fill='%23bae6fd'/><polygon points='100,360 330,60 560,360' fill='%2364748b'/></svg>" alt="Grey mountain under a pale sky" width="600" height="360">
+      <h2>Eagle Crag Climb</h2>
+      <p>11 km, hard, bring extra water.</p>
+    </article>
+    <article class="trail">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='600' height='360' fill='%23fde68a'/><rect y='250' width='600' height='110' fill='%230ea5e9'/></svg>" alt="Sunny beach and blue water" width="600" height="360">
+      <h2>Cove Path</h2>
+      <p>7 km, medium, ends at a quiet beach.</p>
+    </article>
+  </div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Images shrink to fit (max-width 100%, height auto)","value":"css(\"img\", \"max-width\") === \"100%\" && css(\"img\", \"height\") === \"auto\""},{"type":"expr","name":".page has max-width 60rem, margin 0 auto and padding 1rem","value":"css(\".page\", \"max-width\") === \"60rem\" && css(\".page\", \"margin\") === \"0 auto\" && css(\".page\", \"padding\") === \"1rem\""},{"type":"expr","name":".trails is a one-column grid with a 1rem gap","value":"css(\".trails\", \"display\") === \"grid\" && css(\".trails\", \"grid-template-columns\") === \"1fr\" && css(\".trails\", \"gap\") === \"1rem\""},{"type":"expr","name":"From 700px up, .trails has three columns","value":"css(\".trails\", \"grid-template-columns\", \"min-width: 700px\") === \"repeat(3, 1fr)\""},{"type":"expr","name":"From 700px up, h1 is 2.5rem","value":"css(\"h1\", \"font-size\", \"min-width: 700px\") === \"2.5rem\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$hc-polish$cq$, $cq$Variables, Transitions and Animation$cq$, $cq$## CSS variables
+```css
+:root {
+  --sunset: #f97316;
+}
+
+.ticket {
+  background-color: var(--sunset);
+}
+```
+Names start with `--`. Change the value once, every `var(...)` updates.
+
+## Transitions
+```css
+.order {
+  background-color: #0f766e;
+  transition: background-color 0.4s ease;
+}
+
+.order:hover,
+.order:focus {
+  background-color: #134e4a;
+}
+```
+| Part | Examples |
+|---|---|
+| property | `background-color`, `transform`, `all` |
+| duration | `0.3s`, `300ms` |
+| easing | `ease`, `linear`, `ease-in-out` |
+
+Put the `transition` on the normal rule, not the hover rule.
+
+## Transforms
+```css
+.sticker {
+  transform: rotate(-6deg);
+}
+
+.photo:hover {
+  transform: scale(1.08);
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+}
+```
+| Function | Effect |
+|---|---|
+| `translateX()` / `translateY()` | move |
+| `scale()` | resize (1 = normal) |
+| `rotate()` | turn, in `deg` |
+
+## Keyframe animations
+```css
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+.buoy {
+  animation: bob 2s ease-in-out infinite alternate;
+}
+```
+Shorthand order: name, duration, easing, repeat count, direction.
+
+## Reduced motion
+```css
+@media (prefers-reduced-motion: reduce) {
+  .buoy {
+    animation: none;
+  }
+}
+```$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-css-variables$cq$, $cq$theory_practice$cq$, $cq$CSS Variables$cq$, $cq$Imagine your brand green appears in ten rules, and then the boss picks a new green. With **CSS variables** (officially *custom properties*) you store a value once and reuse it everywhere.
+
+Declare variables inside `:root`, which means "the whole page". Their names always start with two dashes:
+
+```css
+:root {
+  --sunset: #f97316;
+  --night: #1e1b4b;
+}
+```
+
+Use one with `var(...)`:
+
+```css
+.ticket {
+  background-color: var(--sunset);
+  color: var(--night);
+}
+```
+
+Now changing `--sunset` in one place recolors every rule that uses it. Variables also make your CSS easier to read, because `var(--sunset)` says *why* that color is there. Try changing a variable's value and watch the Preview update everywhere at once.$cq$, $cq$1. Add a `:root` rule that declares `--leaf: #2f855a;` and `--soil: #7b4b2a;`.
+2. Change `.badge` so its `background-color` is `var(--leaf)`.
+3. Change `h1` so its `color` is `var(--soil)`.$cq$, $cq$Replace the hex values in `.badge` and `h1` with `var(--leaf)` and `var(--soil)`.$cq$, $cq$<style>
+  /* Step 1: declare --leaf and --soil in :root */
+
+  h1 {
+    color: #7b4b2a;
+  }
+
+  .badge {
+    background-color: #2f855a;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+</style>
+
+<h1>The Potting Shed</h1>
+<p>Monstera cuttings <span class="badge">New</span></p>
+<p>Snake plant <span class="badge">Easy care</span></p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":":root declares --leaf as #2f855a","value":"color(cssVar(\"--leaf\")) === \"#2f855a\""},{"type":"expr","name":":root declares --soil as #7b4b2a","value":"color(cssVar(\"--soil\")) === \"#7b4b2a\""},{"type":"expr","name":".badge background uses var(--leaf)","value":"css(\".badge\", \"background-color\") === \"var(--leaf)\""},{"type":"expr","name":"h1 color uses var(--soil)","value":"css(\"h1\", \"color\") === \"var(--soil)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-polish$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-hover-transitions$cq$, $cq$theory_practice$cq$, $cq$Hover Transitions$cq$, $cq$A `:hover` rule changes a style instantly, which can feel jumpy. A **transition** makes the browser glide from the old value to the new one.
+
+Put the `transition` on the **normal** rule (not the hover rule), so it plays both when the mouse arrives and when it leaves:
+
+```css
+.order {
+  background-color: #0f766e;
+  transition: background-color 0.4s ease;
+}
+
+.order:hover,
+.order:focus {
+  background-color: #134e4a;
+}
+```
+
+The shorthand reads: *which property*, *how long*, *what easing*.
+
+- Duration: `0.4s` (seconds) or `400ms` (milliseconds).
+- Easing: `ease`, `linear`, `ease-in`, `ease-out`, `ease-in-out`.
+
+Adding `:focus` next to `:hover` gives keyboard users (who press Tab to move between links and buttons) the same feedback. Hover over the button in the Preview to see the smooth change.$cq$, $cq$1. In the `.play` rule, add `transition: background-color 0.3s ease;`.
+2. Add one rule for the selector list `.play:hover, .play:focus` that sets `background-color` to `#44337a`.$cq$, $cq$The transition goes inside `.play { ... }`. The new rule starts with `.play:hover, .play:focus {`.$cq$, $cq$<style>
+  .play {
+    background-color: #6b46c1;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    /* Step 1: add the transition here */
+  }
+
+  /* Step 2: hover and focus rule */
+</style>
+
+<h1>Pixel Pals Arcade</h1>
+<p>Your next favourite retro game is one click away.</p>
+<a class="play" href="https://example.com/play">Play now</a>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".play has transition: background-color 0.3s ease","value":"css(\".play\", \"transition\") === \"background-color 0.3s ease\" || css(\".play\", \"transition\") === \"background-color 300ms ease\""},{"type":"expr","name":".play:hover sets background-color #44337a","value":"color(css(\".play:hover\", \"background-color\")) === \"#44337a\""},{"type":"expr","name":".play:focus sets background-color #44337a","value":"color(css(\".play:focus\", \"background-color\")) === \"#44337a\""},{"type":"expr","name":"The normal .play background is still #6b46c1","value":"color(css(\".play\", \"background-color\")) === \"#6b46c1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-polish$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-transforms$cq$, $cq$theory_practice$cq$, $cq$Transforms$cq$, $cq$The `transform` property moves, resizes or turns an element **without** pushing its neighbours around. Three functions cover most needs:
+
+| Function | Effect |
+|---|---|
+| `translateX(20px)` / `translateY(-4px)` | slide right / up |
+| `scale(1.1)` | grow to 110% (below 1 shrinks) |
+| `rotate(10deg)` | turn clockwise (negative turns the other way) |
+
+```css
+.sticker {
+  transform: rotate(-6deg);
+}
+
+.photo:hover {
+  transform: scale(1.08);
+}
+```
+
+You can combine several in one value, separated by spaces: `transform: translateY(-4px) scale(1.05);`.
+
+Transforms pair nicely with transitions: add `transition: transform 0.2s ease;` to the normal rule and the hover effect glides instead of snapping. Hover over the planets and the button in the Preview once you're done.$cq$, $cq$1. Give `.ticket` a `transform` of `rotate(-5deg)`.
+2. Add a `.planet:hover` rule with `transform: scale(1.1);`.
+3. Add a `.launch:hover` rule with `transform: translateY(-4px);`.$cq$, $cq$Each one is a `transform` declaration: `rotate(...)`, `scale(...)` and `translateY(...)`.$cq$, $cq$<style>
+  .ticket {
+    display: inline-block;
+    background-color: #facc15;
+    padding: 8px 16px;
+    /* Step 1: tilt the ticket */
+  }
+
+  .planet {
+    transition: transform 0.2s ease;
+  }
+
+  .launch {
+    display: inline-block;
+    background-color: #1e3a8a;
+    color: white;
+    padding: 10px 20px;
+    transition: transform 0.2s ease;
+  }
+
+  /* Step 2: .planet:hover */
+
+  /* Step 3: .launch:hover */
+</style>
+
+<h1>Starlight Space Museum</h1>
+<p class="ticket">Free entry on Fridays</p>
+<p>
+  <img class="planet" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='36' fill='%23f97316'/></svg>" alt="Orange planet" width="80" height="80">
+  <img class="planet" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='36' fill='%233b82f6'/></svg>" alt="Blue planet" width="80" height="80">
+</p>
+<a class="launch" href="https://example.com/tickets">Book a visit</a>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".ticket is rotated -5deg","value":"css(\".ticket\", \"transform\") === \"rotate(-5deg)\""},{"type":"expr","name":".planet:hover scales to 1.1","value":"css(\".planet:hover\", \"transform\") === \"scale(1.1)\""},{"type":"expr","name":".launch:hover moves up 4px","value":"css(\".launch:hover\", \"transform\") === \"translatey(-4px)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-polish$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-keyframes$cq$, $cq$theory_practice$cq$, $cq$Keyframe Animations$cq$, $cq$Transitions need a trigger, like hover. An **animation** can run by itself, and loop. It has two parts.
+
+First, describe the motion with `@keyframes` and a name. `from` is the start, `to` is the end:
+
+```css
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+```
+
+Then attach it to an element with the `animation` shorthand: *name*, *duration*, *easing*, *how many times*, *direction*:
+
+```css
+.buoy {
+  animation: bob 2s ease-in-out infinite alternate;
+}
+```
+
+`infinite` repeats forever and `alternate` plays it forwards, then backwards, so it never jumps.
+
+Some people feel sick from moving screens and ask their device to reduce motion. Respect that with a media query that switches the animation off:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .buoy {
+    animation: none;
+  }
+}
+```$cq$, $cq$1. Create `@keyframes drift` that goes `from` `transform: translateX(0);` `to` `transform: translateX(40px);`.
+2. Give `.cloud` the declaration `animation: drift 3s ease-in-out infinite alternate;`.
+3. Add `@media (prefers-reduced-motion: reduce)` containing a `.cloud` rule with `animation: none;`.$cq$, $cq$The `@keyframes drift { ... }` block holds `from { ... }` and `to { ... }`. The reduced-motion query goes last.$cq$, $cq$<style>
+  /* Step 1: @keyframes drift */
+
+  .cloud {
+    display: inline-block;
+    font-size: 3rem;
+    /* Step 2: animation */
+  }
+
+  /* Step 3: reduced motion */
+</style>
+
+<h1>Today in Puddleton</h1>
+<p class="cloud">☁</p>
+<p>Light breeze, a few clouds, no rain expected.</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"@keyframes drift exists","value":"keyframes(\"drift\")"},{"type":"code","name":"drift ends at translateX(40px)","value":"/@keyframes\\s+drift\\s*\\{[\\s\\S]*translateX\\(\\s*40px\\s*\\)/i"},{"type":"expr","name":".cloud uses animation: drift 3s ease-in-out infinite alternate","value":"css(\".cloud\", \"animation\") === \"drift 3s ease-in-out infinite alternate\""},{"type":"expr","name":"Reduced motion turns the animation off","value":"css(\".cloud\", \"animation\", \"prefers-reduced-motion: reduce\") === \"none\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$hc-polish$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-hc-polish$cq$, $cq$mastery$cq$, $cq$Recap: Variables, Transitions and Animation$cq$, $cq$You can now add real polish to a page:
+
+- **Variables** store a value once in `:root` (`--accent: ...`) and reuse it with `var(--accent)`.
+- **Transitions** go on the normal rule and smooth out changes, like `transition: transform 0.2s ease;`.
+- **Transforms** move, scale or rotate without disturbing the layout.
+- **Keyframes** describe an animation that plays by itself, attached with `animation`.
+
+Let's combine them on a book club sign-up card.$cq$, $cq$1. Add `:root` with `--accent: #d97706;`.
+2. In `.join`, set `background-color: var(--accent);` and `transition: transform 0.2s ease;`.
+3. Add a `.join:hover` rule with `transform: scale(1.05);`.
+4. Create `@keyframes fade-in` going `from` `opacity: 0;` `to` `opacity: 1;`.
+5. Give `.card` the declaration `animation: fade-in 0.6s ease-out;`.$cq$, $cq$Five small pieces: `:root`, two declarations in `.join`, a `.join:hover` rule, a `@keyframes fade-in` block and one `animation` line in `.card`.$cq$, $cq$<style>
+  /* Step 1: :root variable */
+
+  .card {
+    max-width: 22rem;
+    padding: 24px;
+    border-radius: 12px;
+    background-color: #fffbeb;
+    /* Step 5: animation */
+  }
+
+  .join {
+    display: inline-block;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    /* Step 2: background and transition */
+  }
+
+  /* Step 3: .join:hover */
+
+  /* Step 4: @keyframes fade-in */
+</style>
+
+<div class="card">
+  <h2>Paperback Owls Book Club</h2>
+  <p>This month: a mystery set on a night train. We meet Thursday at the library.</p>
+  <a class="join" href="https://example.com/join">Save my seat</a>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":":root declares --accent as #d97706","value":"color(cssVar(\"--accent\")) === \"#d97706\""},{"type":"expr","name":".join uses var(--accent) and a 0.2s transform transition","value":"css(\".join\", \"background-color\") === \"var(--accent)\" && (css(\".join\", \"transition\") === \"transform 0.2s ease\" || css(\".join\", \"transition\") === \"transform 200ms ease\")"},{"type":"expr","name":".join:hover scales to 1.05","value":"css(\".join:hover\", \"transform\") === \"scale(1.05)\""},{"type":"expr","name":"@keyframes fade-in exists","value":"keyframes(\"fade-in\")"},{"type":"expr","name":".card uses animation: fade-in 0.6s ease-out","value":"css(\".card\", \"animation\") === \"fade-in 0.6s ease-out\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$hc-polish$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$hc-project-landing$cq$, $cq$Project: Landing Page$cq$, $cq$## Landing page skeleton
+```html
+<header>
+  <a class="logo" href="#top">Brand</a>
+  <nav>...</nav>
+</header>
+<main>
+  <section class="hero" id="top">...</section>
+  <section class="features" id="features">...</section>
+</main>
+<footer id="buy">...</footer>
+```
+
+## Centered hero with flexbox
+```css
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+```
+
+## Pill button
+```css
+.cta {
+  background-color: var(--brand);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+```
+
+## Card grid
+```css
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+}
+```
+
+## Stack on small screens
+```css
+@media (max-width: 700px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+```
+| Step | Focus |
+|---|---|
+| 1 | semantic HTML |
+| 2 | hero with flexbox |
+| 3 | features grid |
+| 4 | media query, variables, hover |$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$hc-landing-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Semantic Skeleton$cq$, $cq$In this project you'll build a landing page for **Pebble**, a pocket-sized weather station that sits on your window sill. A landing page has one job: explain a product quickly and invite the visitor to act.
+
+We start with clean, semantic HTML. The `header` with its `nav` is already there. You'll add a `main` holding two `section`s, a **hero** (the big welcome area at the top) and a **features** area with three cards, followed by a `footer`. No styling yet: good structure first, looks later.$cq$, $cq$Below the `header`, add:
+
+1. A `main` element.
+2. Inside `main`, a `section` with `class="hero"` and `id="top"` containing:
+   - an `h1`: `Your window, now a weather station`
+   - a `p`: `Pebble measures temperature, wind and rain from your window sill.`
+   - an `a` with `class="cta"` and `href="#buy"`: `Pre-order Pebble`
+3. Still inside `main`, after the hero, a `section` with `class="features"` and `id="features"` containing:
+   - an `h2`: `Why Pebble?`
+   - a `div` with `class="feature-grid"` holding three `article` elements with `class="card"`. Each card has an `h3` and a `p`. The `h3` texts, in order: `Tiny`, `Solar powered`, `Always honest`. The paragraphs can say anything you like.
+4. After `main`, a `footer` with `id="buy"` containing a `p`: `Pebble ships in spring 2027.`$cq$, $cq$The order inside `body` is: `header`, then `main` (hero section, features section), then `footer`.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pebble Weather Station</title>
+  <style>
+    /* Styles arrive in Step 2 */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Pebble</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#buy">Pre-order</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- Step 1: add main (hero and features sections) and the footer below -->
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"There is one main with a hero section and a features section","value":"count(\"main\") === 1 && !!$(\"main > section.hero#top\") && !!$(\"main > section.features#features\") && !!$(\"section.hero + section.features\")"},{"type":"expr","name":"The hero has the heading, paragraph and call-to-action link","value":"text(\".hero h1\") === \"Your window, now a weather station\" && text(\".hero p\") === \"Pebble measures temperature, wind and rain from your window sill.\" && attr(\".hero a.cta\", \"href\") === \"#buy\" && text(\".hero a.cta\") === \"Pre-order Pebble\""},{"type":"expr","name":"The features section has the h2 and three cards","value":"text(\".features h2\") === \"Why Pebble?\" && count(\".features .feature-grid > article.card\") === 3 && count(\".card > h3\") === 3 && count(\".card > p\") === 3"},{"type":"expr","name":"The card headings are Tiny, Solar powered, Always honest","value":"$$(\".card h3\").map(h => h.textContent.trim()).join(\"|\") === \"Tiny|Solar powered|Always honest\""},{"type":"expr","name":"A footer with id buy follows main","value":"!!$(\"main + footer#buy\") && text(\"footer p\") === \"Pebble ships in spring 2027.\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-landing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$hc-landing-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Hero with Flexbox$cq$, $cq$The hero is the first thing visitors see, so it should be big, centered and calm. Flexbox makes centering easy: turn the hero into a flex container, stack its children with `flex-direction: column`, and center them both ways with `align-items` and `justify-content`. A `min-height` in `vh` gives it room to breathe on any screen.
+
+The call-to-action link becomes a pill-shaped button: padding, a strong background, rounded corners and no underline.$cq$, $cq$In the `<style>` block, write:
+
+1. `.hero` with `display: flex;`, `flex-direction: column;`, `align-items: center;`, `justify-content: center;`, `min-height: 60vh;`, `text-align: center;` and `background-color: #e0f2fe;`
+2. `.hero h1` with `font-size: 3rem;`
+3. `.cta` with `background-color: #0369a1;`, `color: white;`, `padding: 12px 24px;`, `border-radius: 999px;` and `text-decoration: none;`$cq$, $cq$Three rules: `.hero`, `.hero h1` and `.cta`. The HTML doesn't change in this step.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pebble Weather Station</title>
+  <style>
+    /* Step 2: style .hero, .hero h1 and the .cta button */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Pebble</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#buy">Pre-order</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <h1>Your window, now a weather station</h1>
+      <p>Pebble measures temperature, wind and rain from your window sill.</p>
+      <a class="cta" href="#buy">Pre-order Pebble</a>
+    </section>
+    <section class="features" id="features">
+      <h2>Why Pebble?</h2>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Tiny</h3>
+          <p>Smaller than a coffee mug and lighter than an apple.</p>
+        </article>
+        <article class="card">
+          <h3>Solar powered</h3>
+          <p>A little panel on top keeps it running all year.</p>
+        </article>
+        <article class="card">
+          <h3>Always honest</h3>
+          <p>Readings come from your own window, not a city miles away.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer id="buy">
+    <p>Pebble ships in spring 2027.</p>
+  </footer>
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".hero is a column flex container","value":"css(\".hero\", \"display\") === \"flex\" && css(\".hero\", \"flex-direction\") === \"column\""},{"type":"expr","name":".hero centers its content","value":"css(\".hero\", \"align-items\") === \"center\" && css(\".hero\", \"justify-content\") === \"center\" && css(\".hero\", \"text-align\") === \"center\""},{"type":"expr","name":".hero has min-height 60vh and background #e0f2fe","value":"css(\".hero\", \"min-height\") === \"60vh\" && color(css(\".hero\", \"background-color\")) === \"#e0f2fe\""},{"type":"expr","name":".hero h1 is 3rem","value":"css(\".hero h1\", \"font-size\") === \"3rem\""},{"type":"expr","name":".cta is a pill button","value":"color(css(\".cta\", \"background-color\")) === \"#0369a1\" && color(css(\".cta\", \"color\")) === \"#ffffff\" && css(\".cta\", \"padding\") === \"12px 24px\" && css(\".cta\", \"border-radius\") === \"999px\" && css(\".cta\", \"text-decoration\") === \"none\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-landing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$hc-landing-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Features Grid$cq$, $cq$Three feature cards side by side is a classic landing-page pattern. CSS Grid handles it in two lines: `repeat(3, 1fr)` makes three equal columns and `gap` spaces them out, with no margins to juggle.
+
+Then give each card its own look: a white background, a thin border, rounded corners and some padding so the text doesn't touch the edges. Some padding on the whole section keeps the grid away from the screen edges too.$cq$, $cq$Below the existing rules, write:
+
+1. `.features` with `padding: 48px 24px;`
+2. `.feature-grid` with `display: grid;`, `grid-template-columns: repeat(3, 1fr);` and `gap: 24px;`
+3. `.card` with `background-color: #ffffff;`, `border: 1px solid #cbd5e1;`, `border-radius: 12px;` and `padding: 20px;`$cq$, $cq$Add three new rules after `.cta`. Keep the Step 2 rules as they are.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pebble Weather Station</title>
+  <style>
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      background-color: #e0f2fe;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .cta {
+      background-color: #0369a1;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* Step 3: style .features, .feature-grid and .card */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Pebble</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#buy">Pre-order</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <h1>Your window, now a weather station</h1>
+      <p>Pebble measures temperature, wind and rain from your window sill.</p>
+      <a class="cta" href="#buy">Pre-order Pebble</a>
+    </section>
+    <section class="features" id="features">
+      <h2>Why Pebble?</h2>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Tiny</h3>
+          <p>Smaller than a coffee mug and lighter than an apple.</p>
+        </article>
+        <article class="card">
+          <h3>Solar powered</h3>
+          <p>A little panel on top keeps it running all year.</p>
+        </article>
+        <article class="card">
+          <h3>Always honest</h3>
+          <p>Readings come from your own window, not a city miles away.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer id="buy">
+    <p>Pebble ships in spring 2027.</p>
+  </footer>
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":".features has padding 48px 24px","value":"css(\".features\", \"padding\") === \"48px 24px\""},{"type":"expr","name":".feature-grid is a three-column grid with a 24px gap","value":"css(\".feature-grid\", \"display\") === \"grid\" && css(\".feature-grid\", \"grid-template-columns\") === \"repeat(3, 1fr)\" && css(\".feature-grid\", \"gap\") === \"24px\""},{"type":"expr","name":".card has a white background and a 1px solid #cbd5e1 border","value":"color(css(\".card\", \"background-color\")) === \"#ffffff\" && /^1px solid /.test(css(\".card\", \"border\") || \"\") && color((css(\".card\", \"border\") || \"\").replace(\"1px solid \", \"\")) === \"#cbd5e1\""},{"type":"expr","name":".card has border-radius 12px and padding 20px","value":"css(\".card\", \"border-radius\") === \"12px\" && css(\".card\", \"padding\") === \"20px\""},{"type":"expr","name":"The Step 2 hero styles are still there","value":"css(\".hero\", \"display\") === \"flex\" && css(\".hero h1\", \"font-size\") === \"3rem\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-landing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$hc-landing-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Responsive and Polish$cq$, $cq$Last step! Three cards in a row are too cramped on a phone, so a media query stacks them into one column on small screens and shrinks the big heading.
+
+Then the finishing touches: move the brand colors into CSS variables, so a future rebrand is a two-line change, and give the button a smooth hover with a transition. Narrow the Preview to check the stacked layout, then hover the button.$cq$, $cq$1. At the top of the `<style>` block, add `:root` with `--brand: #0369a1;` and `--sky: #e0f2fe;`.
+2. Change the `background-color` of `.hero` to `var(--sky)` and of `.cta` to `var(--brand)`.
+3. In `.cta`, add `transition: background-color 0.3s ease;`.
+4. Add a `.cta:hover` rule with `background-color: #075985;`.
+5. At the end, add `@media (max-width: 700px)` containing `.feature-grid` with `grid-template-columns: 1fr;` and `.hero h1` with `font-size: 2rem;`.$cq$, $cq$The variables replace the two hex colors you wrote earlier. The media query goes after every other rule so it wins on small screens.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pebble Weather Station</title>
+  <style>
+    /* Step 4: add the :root brand variables here */
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      background-color: #e0f2fe;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .cta {
+      background-color: #0369a1;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .features {
+      padding: 48px 24px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Step 4: add .cta:hover and the media query here */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Pebble</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#buy">Pre-order</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <h1>Your window, now a weather station</h1>
+      <p>Pebble measures temperature, wind and rain from your window sill.</p>
+      <a class="cta" href="#buy">Pre-order Pebble</a>
+    </section>
+    <section class="features" id="features">
+      <h2>Why Pebble?</h2>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Tiny</h3>
+          <p>Smaller than a coffee mug and lighter than an apple.</p>
+        </article>
+        <article class="card">
+          <h3>Solar powered</h3>
+          <p>A little panel on top keeps it running all year.</p>
+        </article>
+        <article class="card">
+          <h3>Always honest</h3>
+          <p>Readings come from your own window, not a city miles away.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer id="buy">
+    <p>Pebble ships in spring 2027.</p>
+  </footer>
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":":root declares --brand #0369a1 and --sky #e0f2fe","value":"color(cssVar(\"--brand\")) === \"#0369a1\" && color(cssVar(\"--sky\")) === \"#e0f2fe\""},{"type":"expr","name":".hero uses var(--sky) and .cta uses var(--brand)","value":"css(\".hero\", \"background-color\") === \"var(--sky)\" && css(\".cta\", \"background-color\") === \"var(--brand)\""},{"type":"expr","name":".cta has a background-color transition and a #075985 hover","value":"(css(\".cta\", \"transition\") === \"background-color 0.3s ease\" || css(\".cta\", \"transition\") === \"background-color 300ms ease\") && color(css(\".cta:hover\", \"background-color\")) === \"#075985\""},{"type":"expr","name":"Below 700px the feature grid has one column","value":"css(\".feature-grid\", \"grid-template-columns\", \"max-width: 700px\") === \"1fr\" && css(\".feature-grid\", \"grid-template-columns\") === \"repeat(3, 1fr)\""},{"type":"expr","name":"Below 700px the hero heading is 2rem","value":"css(\".hero h1\", \"font-size\", \"max-width: 700px\") === \"2rem\" && css(\".hero h1\", \"font-size\") === \"3rem\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$hc-project-landing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$hc-final$cq$, $cq$Final Challenges$cq$, $cq$## Readable article
+```css
+body {
+  font-family: Georgia, serif;
+}
+
+article {
+  max-width: 40rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+```
+
+## Quotes and figures
+```html
+<blockquote>
+  <p>Good bread can't be rushed.</p>
+</blockquote>
+
+<figure>
+  <img src="loaf.jpg" alt="A round sourdough loaf">
+  <figcaption>Saturday's bake</figcaption>
+</figure>
+```
+
+## Side-by-side plans
+```css
+.plans {
+  display: flex;
+  gap: 24px;
+}
+
+.plan {
+  flex: 1;
+}
+
+.featured {
+  border-color: #f97316;
+  transform: scale(1.05);
+}
+```
+
+## Responsive gallery
+```css
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+@media (max-width: 800px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+```
+
+## Hover zoom
+```css
+figure {
+  transition: transform 0.3s ease;
+}
+
+figure:hover {
+  transform: scale(1.03);
+}
+```
+| Need | Reach for |
+|---|---|
+| one row of cards | flexbox |
+| rows and columns | grid |
+| smaller screens | `@media` |
+| smooth change | `transition` |$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-hc-blog-post$cq$, $cq$mastery$cq$, $cq$Final: Blog Post$cq$, $cq$Welcome to the finals! Your first challenge is a complete blog post for **Crumb Notes**, a home baker's diary. It's all about clear, semantic structure and comfortable reading.
+
+One new element: `<blockquote>` marks a quotation taken from someone else, like a tip from a friend. Browsers indent it a little.
+
+```html
+<blockquote>
+  <p>Be patient. Good bread can't be rushed.</p>
+</blockquote>
+```
+
+Everything else you already know. Take it one piece at a time and check the Preview as you go.$cq$, $cq$Build the page inside `body`:
+
+1. A `header` containing a `p` with `class="blog-name"`: `Crumb Notes`.
+2. A `main` containing one `article` with, in this order:
+   - an `h1`: `My first sourdough starter`
+   - two `h2` headings: `Day one: flour and water` and `Day three: bubbles!`, each followed by at least one `p`
+   - a `figure` with an `img` (any `src`, an `alt` that isn't empty) and a `figcaption`
+   - a `blockquote` with any quote
+   - a `ul` with at least three `li` items
+3. A `footer` after `main`, containing a `p` with any text.
+
+Then, in the `<style>` block:
+
+4. `body` with `font-family: Georgia, serif;`
+5. `article` with `max-width: 40rem;`, `margin: 0 auto;` and `line-height: 1.6;`
+6. `img` with `max-width: 100%;` and `height: auto;`$cq$, $cq$Build the HTML first (header, main with the article, footer), then add the three CSS rules.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb Notes</title>
+  <style>
+    /* Your CSS goes here */
+  </style>
+</head>
+<body>
+  <!-- Build the header, main (with the article) and footer here -->
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"header, main and footer are in place","value":"text(\"header p.blog-name\") === \"Crumb Notes\" && count(\"main > article\") === 1 && !!$(\"header + main\") && !!$(\"main + footer\") && count(\"footer p\") >= 1"},{"type":"expr","name":"The article has the h1 and both h2 headings","value":"text(\"article h1\") === \"My first sourdough starter\" && count(\"article h2\") === 2 && text(\"article h2:nth-of-type(1)\") === \"Day one: flour and water\" && text(\"article h2:nth-of-type(2)\") === \"Day three: bubbles!\" && $$(\"article h2\").every(h => !!h.nextElementSibling && h.nextElementSibling.tagName === \"P\")"},{"type":"expr","name":"The article has a figure with an alt image and caption, a blockquote and a list","value":"!!$(\"article figure img\") && (attr(\"article figure img\", \"alt\") || \"\").trim() !== \"\" && !!$(\"article figure figcaption\") && text(\"article blockquote\") !== \"\" && count(\"article ul li\") >= 3"},{"type":"expr","name":"body uses Georgia, serif","value":"hasFont(css(\"body\", \"font-family\"), \"Georgia\") && hasFont(css(\"body\", \"font-family\"), \"serif\")"},{"type":"expr","name":"article and img are styled for reading","value":"css(\"article\", \"max-width\") === \"40rem\" && css(\"article\", \"margin\") === \"0 auto\" && css(\"article\", \"line-height\") === \"1.6\" && css(\"img\", \"max-width\") === \"100%\" && css(\"img\", \"height\") === \"auto\""}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$hc-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-hc-pricing-table$cq$, $cq$mastery$cq$, $cq$Final: Pricing Table$cq$, $cq$**Basecamp Climbing Gym** needs a pricing section. Visitors should compare three plans at a glance, and the plan the gym recommends should stand out. The markup for the plans is ready; your job is the layout and the polish: put the plans side by side, style them as cards, highlight the middle one and make the buttons react to the mouse.$cq$, $cq$1. In the HTML, add the class `featured` to the **second** `article` (so it has `class="plan featured"`).
+
+In the `<style>` block:
+
+2. `.plans` with `display: flex;` and `gap: 24px;` (or, if you prefer Grid, `display: grid;` with `grid-template-columns: repeat(3, 1fr);` and `gap: 24px;`).
+3. `.plan` with `flex: 1;`, `border: 2px solid #d1d5db;`, `border-radius: 16px;` and `padding: 24px;`.
+4. `.featured` with `border-color: #f97316;` and `transform: scale(1.05);`.
+5. In `.button`, add `transition: background-color 0.2s ease;`, then add a `.button:hover` rule with `background-color: #c2410c;`.$cq$, $cq$Put `.featured` after `.plan`, so its `border-color` wins over the grey border.$cq$, $cq$<style>
+  .button {
+    display: inline-block;
+    background-color: #f97316;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    /* Step 5: add the transition here */
+  }
+
+  /* Steps 2 to 5: .plans, .plan, .featured and .button:hover */
+</style>
+
+<h1>Basecamp Climbing Gym</h1>
+<div class="plans">
+  <article class="plan">
+    <h2>Day Pass</h2>
+    <p class="price">$15</p>
+    <ul>
+      <li>One full day of climbing</li>
+      <li>Shoe rental included</li>
+    </ul>
+    <a class="button" href="https://example.com/day-pass">Choose Day Pass</a>
+  </article>
+  <article class="plan">
+    <h2>Monthly</h2>
+    <p class="price">$60</p>
+    <ul>
+      <li>Unlimited visits</li>
+      <li>Two guest passes</li>
+      <li>Free intro class</li>
+    </ul>
+    <a class="button" href="https://example.com/monthly">Choose Monthly</a>
+  </article>
+  <article class="plan">
+    <h2>Annual</h2>
+    <p class="price">$600</p>
+    <ul>
+      <li>Unlimited visits</li>
+      <li>Ten guest passes</li>
+      <li>Members-only route nights</li>
+    </ul>
+    <a class="button" href="https://example.com/annual">Choose Annual</a>
+  </article>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Only the second plan has the featured class","value":"count(\".plan.featured\") === 1 && $$(\".plans > .plan\")[1].classList.contains(\"featured\")"},{"type":"expr","name":".plans lays the plans out side by side with a 24px gap","value":"(css(\".plans\", \"display\") === \"flex\" || (css(\".plans\", \"display\") === \"grid\" && css(\".plans\", \"grid-template-columns\") === \"repeat(3, 1fr)\")) && css(\".plans\", \"gap\") === \"24px\""},{"type":"expr","name":".plan has a 2px solid #d1d5db border, 16px radius and 24px padding","value":"/^2px solid /.test(css(\".plan\", \"border\") || \"\") && color((css(\".plan\", \"border\") || \"\").replace(\"2px solid \", \"\")) === \"#d1d5db\" && css(\".plan\", \"border-radius\") === \"16px\" && css(\".plan\", \"padding\") === \"24px\""},{"type":"expr","name":".featured has an orange border and scale(1.05)","value":"color(css(\".featured\", \"border-color\")) === \"#f97316\" && css(\".featured\", \"transform\") === \"scale(1.05)\""},{"type":"expr","name":".button has a transition and a #c2410c hover","value":"(css(\".button\", \"transition\") === \"background-color 0.2s ease\" || css(\".button\", \"transition\") === \"background-color 200ms ease\") && color(css(\".button:hover\", \"background-color\")) === \"#c2410c\""}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$hc-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-hc-photo-gallery$cq$, $cq$mastery$cq$, $cq$Final: Photo Gallery$cq$, $cq$Last challenge! The **Night Owls Astronomy Club** wants to show off its members' best sky photos. Build a responsive gallery: four photos in a row on big screens, two on smaller ones, each with a caption and a gentle zoom when you hover over it. Three photos are in place; you'll add the fourth and write the CSS. Resize the Preview and hover the photos to test your work.$cq$, $cq$1. Inside `.gallery`, after the third `figure`, add a fourth `figure` with an `img` whose `alt` is `Green aurora over a lake` (any `src`) and a `figcaption` with the text `Aurora, March`.
+
+In the `<style>` block:
+
+2. `.gallery` with `display: grid;`, `grid-template-columns: repeat(4, 1fr);` and `gap: 16px;`
+3. `.gallery img` with `width: 100%;`, `height: 180px;` and `object-fit: cover;`
+4. `figure` with `margin: 0;` and `transition: transform 0.3s ease;`, plus a `figure:hover` rule with `transform: scale(1.03);`
+5. At the end, `@media (max-width: 800px)` containing `.gallery` with `grid-template-columns: repeat(2, 1fr);`$cq$, $cq$Copy one of the existing figures for step 1 and change its `alt` and caption. The media query goes after all the other rules.$cq$, $cq$<style>
+  /* Your gallery CSS goes here */
+</style>
+
+<h1>Night Owls Astronomy Club</h1>
+<div class="gallery">
+  <figure>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='300' height='200' fill='%23111827'/><circle cx='150' cy='100' r='50' fill='%23e5e7eb'/></svg>" alt="Full moon on a black sky" width="300" height="200">
+    <figcaption>Full moon, January</figcaption>
+  </figure>
+  <figure>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='300' height='200' fill='%231e1b4b'/><circle cx='60' cy='50' r='3' fill='white'/><circle cx='200' cy='80' r='2' fill='white'/><circle cx='120' cy='150' r='3' fill='white'/><circle cx='250' cy='30' r='2' fill='white'/></svg>" alt="Scattered stars on a dark blue sky" width="300" height="200">
+    <figcaption>Winter stars</figcaption>
+  </figure>
+  <figure>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='300' height='200' fill='%230f172a'/><circle cx='150' cy='100' r='40' fill='%23f59e0b'/><ellipse cx='150' cy='100' rx='75' ry='14' fill='none' stroke='%23fde68a' stroke-width='5'/></svg>" alt="Saturn and its rings" width="300" height="200">
+    <figcaption>Saturn through the club telescope</figcaption>
+  </figure>
+  <!-- Step 1: add the fourth figure here -->
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The gallery has a fourth figure with the aurora photo and caption","value":"count(\".gallery > figure\") === 4 && attr(\".gallery > figure:nth-child(4) img\", \"alt\") === \"Green aurora over a lake\" && text(\".gallery > figure:nth-child(4) figcaption\") === \"Aurora, March\""},{"type":"expr","name":".gallery is a four-column grid with a 16px gap","value":"css(\".gallery\", \"display\") === \"grid\" && css(\".gallery\", \"grid-template-columns\") === \"repeat(4, 1fr)\" && css(\".gallery\", \"gap\") === \"16px\""},{"type":"expr","name":".gallery img fills a 180px tall box with object-fit cover","value":"css(\".gallery img\", \"width\") === \"100%\" && css(\".gallery img\", \"height\") === \"180px\" && css(\".gallery img\", \"object-fit\") === \"cover\""},{"type":"expr","name":"figure has margin 0, a transform transition and scales to 1.03 on hover","value":"css(\"figure\", \"margin\") === \"0\" && (css(\"figure\", \"transition\") === \"transform 0.3s ease\" || css(\"figure\", \"transition\") === \"transform 300ms ease\") && css(\"figure:hover\", \"transform\") === \"scale(1.03)\""},{"type":"expr","name":"Below 800px the gallery has two columns","value":"css(\".gallery\", \"grid-template-columns\", \"max-width: 800px\") === \"repeat(2, 1fr)\""}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$hc-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$html-css-layouts$cq$, $cq$Modern Layouts$cq$, $cq$Advanced grid and flexbox patterns, container queries, accessibility and design systems.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$html-css-projects$cq$, $cq$Portfolio Projects$cq$, $cq$Build and publish a multi-page portfolio, a blog theme and a product site.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$nodejs$cq$, $cq$Node.js$cq$, $cq$Run JavaScript outside the browser: modules, files, async code and events, then HTTP servers, Express, middleware and REST APIs.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$nodejs-fundamentals$cq$, $cq$Node.js Fundamentals$cq$, $cq$Modules, the file system, async code and events, then servers with http and Express, middleware and a REST API that saves its data.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$nd-introduction$cq$, $cq$Introduction$cq$, $cq$## Run a program
+```bash
+node index.js
+node index.js Maple 8
+```
+Node runs the file from top to bottom. Extra words become command-line arguments.
+
+## Printing
+```js
+console.log("Lamps lit:", 3);
+console.log(`Only ${cakes} left`);
+console.log("%s has %d muffins", "Tray A", 12);
+```
+```
+Lamps lit: 3
+Only 6 left
+Tray A has 12 muffins
+```
+Several values are separated by a space.
+
+## Errors and same-line output
+```js
+console.error("Something broke");
+console.warn("Running low");
+process.stdout.write("Loading");
+console.log("... done");
+```
+| Call | Goes to | Adds a newline? |
+|---|---|---|
+| `console.log` | stdout | Yes |
+| `console.error` / `console.warn` | stderr | Yes |
+| `process.stdout.write` | stdout | No |
+
+## Command-line arguments
+```js
+const [city, nights] = process.argv.slice(2);
+const count = Number(nights);
+```
+Index 0 is `node`, index 1 is your file. Arguments are always strings.
+
+## Environment variables
+```js
+const currency = process.env.CURRENCY ?? "EUR";
+```
+A missing variable is `undefined`, so give it a fallback.
+
+## Exit codes
+```js
+process.exitCode = 1;
+process.exit(1);
+```
+| Code | Meaning |
+|---|---|
+| `0` | success (the default) |
+| `1` or more | something went wrong |
+
+`process.exitCode` lets the program finish first; `process.exit()` stops immediately.
+
+## About the machine
+```js
+console.log(process.platform);
+console.log(process.version);
+```
+```
+linux
+v24.11.0
+```$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Node.js!$cq$, $cq$JavaScript started life inside web browsers. **Node.js** lets the same language run on a computer or a server, with no browser at all. Developers use it to build web servers, command-line tools and scripts that work with files.
+
+A Node program is a plain `.js` file. You run it from a terminal:
+
+```bash
+node index.js
+```
+
+Node reads the file from top to bottom and runs every line. Anything you pass to `console.log()` is printed in the terminal:
+
+```js
+console.log("Lighthouse keeper reporting for duty");
+console.log("Lamps lit:", 3);
+```
+
+```
+Lighthouse keeper reporting for duty
+Lamps lit: 3
+```
+
+In CodeQuest, **Run** does the same as `node index.js`: your program's output appears in the **Console** tab.$cq$, $cq$Add a second line to `index.js` that prints `Node is running!` under the greeting.$cq$, $cq$Copy the first line and change the text inside the quotes to `Node is running!`.$cq$, $cq$console.log("Hello from the server side!");
+// Print the second message on the next line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints both lines","value":"Hello from the server side!\\nNode is running!"},{"type":"code","name":"You used console.log twice","value":"/console\\.log\\([\\s\\S]*console\\.log\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-console$cq$, $cq$theory_practice$cq$, $cq$Printing with console$cq$, $cq$`console.log()` is your window into a running Node program. It accepts **several values** at once and puts a space between them, so you rarely need to glue strings together yourself. For mixing text and values, **template literals** (backticks with `${...}`) read naturally:
+
+```js
+const cakes = 6;
+console.log("Cakes in the window:", cakes);
+console.log(`Only ${cakes} left, hurry!`);
+```
+
+A few more tools are worth knowing:
+
+- `console.error()` and `console.warn()` are for problems. In a real terminal they go to a separate stream (stderr), so tools can tell errors apart from normal output.
+- Placeholders: `%s` is replaced by a string and `%d` by a number, in order.
+- `process.stdout.write()` prints text **without** adding a newline, handy for building one line in pieces.
+
+```js
+console.log("%s has %d muffins", "Tray A", 12);
+process.stdout.write("Baking");
+process.stdout.write("...");
+console.log(" ready!");
+```
+
+```
+Tray A has 12 muffins
+Baking... ready!
+```$cq$, $cq$The bakery's opening script uses three variables: `bakery`, `loaves` and `flavour`. Make the program print exactly these five lines:
+
+```
+Welcome to Crumb & Co!
+Loaves today: 24
+Rye: 24 loaves
+Warning: oven 2 is running hot
+Opening doors... done
+```
+
+1. Line 1: use a template literal containing `${bakery}`.
+2. Line 2: pass two values to `console.log`: `"Loaves today:"` and `loaves`.
+3. Line 3: use `console.log("%s: %d loaves", flavour, loaves)`.
+4. Line 4: print it with `console.warn`.
+5. Line 5: call `process.stdout.write("Opening doors...")`, then `console.log(" done")`.$cq$, $cq$`process.stdout.write` does not end the line, so the next `console.log` continues on the same line.$cq$, $cq$const bakery = "Crumb & Co";
+const loaves = 24;
+const flavour = "Rye";
+
+console.log("Welcome!");
+// Print the five lines described in the task$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints all five lines","value":"Welcome to Crumb & Co!\\nLoaves today: 24\\nRye: 24 loaves\\nWarning: oven 2 is running hot\\nOpening doors... done"},{"type":"code","name":"You used a template literal with ${bakery}","value":"/`[^`]*\\$\\{bakery\\}[^`]*`/"},{"type":"code","name":"You used the %s and %d placeholders","value":"/%s[\\s\\S]*%d/"},{"type":"code","name":"You used console.warn","value":"/console\\.warn\\(/"},{"type":"code","name":"You used process.stdout.write","value":"/process\\.stdout\\.write\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-process$cq$, $cq$theory_practice$cq$, $cq$The process object$cq$, $cq$Every Node program can reach a global object called `process`. It describes the program that is running right now.
+
+- `process.argv` is an array of the command-line words. The first two are the path to `node` and to your file, so the words you typed after the file name start at index 2.
+- `process.env` holds **environment variables**, settings passed in from outside. A missing one is `undefined`, so give it a fallback with `??`.
+- The **exit code** tells the terminal how things went: `0` means success, any other number (usually `1`) means something went wrong. `process.exit(1)` stops the program on the spot; `process.exitCode = 1` lets it finish what it is doing and then exit with that code.
+- `process.platform` and `process.version` tell you the operating system and Node version.
+
+```bash
+node trip.js Oslo 4
+```
+
+```js
+const [city, nights] = process.argv.slice(2);
+const currency = process.env.CURRENCY ?? "EUR";
+console.log(`${nights} nights in ${city}, paid in ${currency}`);
+if (Number(nights) > 30) {
+  console.error("That is a very long holiday!");
+  process.exitCode = 1;
+}
+```
+
+```
+4 nights in Oslo, paid in EUR
+```
+
+In CodeQuest, a lesson's command-line words come from the read-only `.argv` tab.$cq$, $cq$The bike rental desk runs this program as `node index.js Maple 8` (see the `.argv` tab).
+
+1. First print `Running Node <version> on <platform>` using `process.version` and `process.platform`.
+2. Read the two arguments from `process.argv.slice(2)`: the station name and the number of bikes.
+3. Print `Station: Maple` and then `Bikes requested: 8` (use the argument values, not fixed text).
+4. Create `const limit = Number(process.env.BIKE_LIMIT ?? 5);`.
+5. If the number of bikes is greater than `limit`, print `Sorry, the limit is 5 bikes per rental` with `console.error` (use `limit` in the message) and set `process.exitCode = 1`.$cq$, $cq$Arguments are strings: wrap the bike count in `Number(...)` before comparing. `process.exitCode = 1` makes the program finish with code 1.$cq$, $cq$console.log("Bike rental desk");
+// 1. Print the Node version and platform
+// 2. Read the station and the bike count from process.argv
+// 3. Check the bike count against the limit$cq$, $cq$==> .argv <==
+Maple 8$cq$, $cq$[{"type":"expr","name":"The first line shows the Node version and platform","value":"$logs()[0] === `Running Node ${process.version} on ${process.platform}`"},{"type":"expr","name":"The station and bike count come from the arguments","value":"$logs()[1] === \"Station: Maple\" && $logs()[2] === \"Bikes requested: 8\""},{"type":"includes","name":"The limit error is printed","value":"Sorry, the limit is 5 bikes per rental"},{"type":"expr","name":"The program exits with code 1","value":"($exit() ?? process.exitCode) === 1"},{"type":"code","name":"You read process.argv and process.env","value":"/process\\.argv[\\s\\S]*process\\.env|process\\.env[\\s\\S]*process\\.argv/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$nd-modules$cq$, $cq$Modules$cq$, $cq$## CommonJS
+```js
+// greenhouse.js
+function waterNeeded(plants) { return plants * 250; }
+module.exports = { waterNeeded };
+
+// index.js
+const { waterNeeded } = require("./greenhouse.js");
+```
+`exports.waterNeeded = waterNeeded;` adds one export at a time.
+
+## ES modules
+```js
+// rooms.js
+export const OPENING_HOUR = 9;
+export function isOpen(hour) { return hour >= OPENING_HOUR; }
+export default function roomName(n) { return `Room ${n}`; }
+
+// index.js
+import roomName, { OPENING_HOUR, isOpen } from "./rooms.js";
+```
+| Export | Import |
+|---|---|
+| `export const x` (named) | `import { x } from "./file.js"` |
+| `export default fn` | `import anyName from "./file.js"` |
+
+Relative imports need the `.js` extension.
+
+## Built-in modules
+```js
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+```
+| `os` member | Gives you |
+|---|---|
+| `os.platform()` | `"linux"`, `"darwin"`, `"win32"` |
+| `os.cpus().length` | number of CPU cores |
+| `os.EOL` | line ending for this system |
+
+## Loading JSON
+```js
+import fs from "node:fs";
+const menu = JSON.parse(fs.readFileSync("data/menu.json", "utf8"));
+```
+```js
+const menu = require("./menu.json");
+```
+The second form works in CommonJS files.
+
+## Module scope
+```js
+// tickets.js
+let sold = 0;
+export function sell() { return ++sold; }
+```
+- Top-level variables stay private unless exported.
+- A module runs **once**; every importer shares the same copy.
+
+## Where am I?
+| Module type | Folder of this file | This file |
+|---|---|---|
+| ES module | `import.meta.dirname` | `import.meta.filename` |
+| CommonJS | `__dirname` | `__filename` |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-commonjs$cq$, $cq$theory_practice$cq$, $cq$CommonJS modules$cq$, $cq$As a program grows, you split it into several files called **modules**. Node's original module system is **CommonJS**. It has two halves:
+
+- A file **shares** values by putting them on `module.exports`.
+- Another file **loads** them with `require("./file.js")`, which returns whatever was exported.
+
+```js
+// greenhouse.js
+function waterNeeded(plants) {
+  return plants * 250;
+}
+module.exports = { waterNeeded };
+```
+
+```js
+// index.js
+const { waterNeeded } = require("./greenhouse.js");
+console.log(`${waterNeeded(4)} ml today`);
+```
+
+```
+1000 ml today
+```
+
+The path starts with `./`, meaning "next to this file". Without it, Node looks for a built-in module or an installed package instead.
+
+Anything you do not export stays private to its file. You can also add exports one at a time with `exports.waterNeeded = waterNeeded;`, which does the same job for single values. You will meet CommonJS in many existing projects, so it is worth recognising.$cq$, $cq$The plant shop's code is split across two files.
+
+1. In `plants.js`, export `SHOP_NAME` and `formatPlant` using `module.exports`.
+2. In `index.js`, load them with `require("./plants.js")`.
+3. Print the shop name, then the result of `formatPlant("Fern", 12)` and `formatPlant("Cactus", 7.5)`, so the output is:
+
+```
+Leafy Corner
+Fern - 12.00 euros
+Cactus - 7.50 euros
+```$cq$, $cq$End `plants.js` with `module.exports = { SHOP_NAME, formatPlant };` and destructure the same names from `require(...)` in `index.js`.$cq$, $cq$==> index.js <==
+// Load SHOP_NAME and formatPlant from plants.js, then print the three lines
+
+==> plants.js <==
+const SHOP_NAME = "Leafy Corner";
+
+function formatPlant(name, price) {
+  return `${name} - ${price.toFixed(2)} euros`;
+}
+
+// Export SHOP_NAME and formatPlant here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints the shop and two plants","value":"Leafy Corner\\nFern - 12.00 euros\\nCactus - 7.50 euros"},{"type":"expr","name":"plants.js exports formatPlant","value":"typeof $exports(\"plants.js\").formatPlant === \"function\" && $exports(\"plants.js\").formatPlant(\"Ivy\", 4) === \"Ivy - 4.00 euros\""},{"type":"code","name":"index.js uses require","value":"/require\\(\\s*[\"']\\.\\/plants(\\.js)?[\"']\\s*\\)/"},{"type":"code","name":"plants.js uses module.exports or exports","value":"/module\\.exports|exports\\.\\w+\\s*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-esm$cq$, $cq$theory_practice$cq$, $cq$ES modules$cq$, $cq$Modern JavaScript has its own module syntax, **ES modules**, and Node supports it fully. Instead of `module.exports` and `require`, you use `export` and `import`.
+
+There are two kinds of export:
+
+- **Named exports**: put `export` in front of a declaration. Import them inside braces, using the same names.
+- **One default export** per file: `export default`. Import it without braces, under any name you like.
+
+```js
+// rooms.js
+export const OPENING_HOUR = 9;
+export function isOpen(hour) {
+  return hour >= OPENING_HOUR;
+}
+export default function roomName(n) {
+  return `Reading Room ${n}`;
+}
+```
+
+```js
+// index.js
+import roomName, { OPENING_HOUR, isOpen } from "./rooms.js";
+console.log(roomName(2), OPENING_HOUR, isOpen(8));
+```
+
+```
+Reading Room 2 9 false
+```
+
+In Node, relative imports must include the **file extension**: write `"./rooms.js"`, not `"./rooms"`. Node 24 notices the `import`/`export` keywords and treats the file as an ES module automatically. From now on, CodeQuest lessons use ES modules.$cq$, $cq$The library's helpers live in `books.js`.
+
+1. In `books.js`, make `MAX_LOANS` and `canBorrow` **named** exports, and `shelfLabel` the **default** export.
+2. In `index.js`, import all three with a single `import` line from `"./books.js"`.
+3. Print these four lines:
+
+```
+B4: The Quiet Orchard
+Loan limit: 3
+true
+false
+```
+
+Line 1 is `shelfLabel("The Quiet Orchard", "B4")`, line 2 uses `MAX_LOANS` in a template literal, and lines 3 and 4 are `canBorrow(2)` and `canBorrow(3)`.$cq$, $cq$`import shelfLabel, { MAX_LOANS, canBorrow } from "./books.js";` brings in the default first, then the named exports in braces.$cq$, $cq$==> index.js <==
+// Import shelfLabel (default), MAX_LOANS and canBorrow from books.js
+// Then print the four lines
+
+==> books.js <==
+const MAX_LOANS = 3;
+
+function canBorrow(currentLoans) {
+  return currentLoans < MAX_LOANS;
+}
+
+function shelfLabel(title, shelf) {
+  return `${shelf}: ${title}`;
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints the four lines","value":"B4: The Quiet Orchard\\nLoan limit: 3\\ntrue\\nfalse"},{"type":"expr","name":"shelfLabel is the default export","value":"$exports(\"books.js\").default(\"Maps\", \"A1\") === \"A1: Maps\""},{"type":"expr","name":"MAX_LOANS and canBorrow are named exports","value":"$exports(\"books.js\").MAX_LOANS === 3 && $exports(\"books.js\").canBorrow(0) === true"},{"type":"code","name":"index.js imports from \"./books.js\"","value":"/import\\s+\\w+\\s*,\\s*\\{[^}]*\\}\\s*from\\s*[\"']\\.\\/books\\.js[\"']/"},{"type":"nocode","name":"You used import instead of require","value":"/require\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-builtin-modules$cq$, $cq$theory_practice$cq$, $cq$Built-in modules$cq$, $cq$Node ships with a toolbox of **built-in modules**: `fs` for files, `path` for file paths, `http` for servers, `os` for facts about the computer, and more. Nothing needs installing, you just import them.
+
+Write built-in names with the **`node:` prefix**. It makes it obvious the module comes with Node, and it can never be confused with a package someone installed.
+
+```js
+import os from "node:os";
+
+console.log(os.platform());
+console.log(os.cpus().length);
+console.log(os.homedir());
+```
+
+A few useful members of `os`:
+
+| Member | Gives you |
+|---|---|
+| `os.platform()` | `"linux"`, `"darwin"` (macOS) or `"win32"` |
+| `os.cpus()` | an array with one entry per CPU core |
+| `os.EOL` | the line ending: `"\n"`, or `"\r\n"` on Windows |
+| `os.homedir()` | the user's home folder |
+
+`os.EOL` is handy when you build text that will be saved to a file, because each system expects its own line ending.
+
+CodeQuest runs your code on a small virtual Linux machine with 4 cores, so expect `linux` and `4` here.$cq$, $cq$Write a status report for the space station's computer.
+
+1. Import `os` from `"node:os"`.
+2. Print `Station computer: <platform>` using `os.platform()`.
+3. Print `CPU cores: <n>` using `os.cpus().length`.
+4. Join the array `["Oxygen: OK", "Power: OK"]` with `os.EOL` and print the result with one `console.log`.
+
+In CodeQuest the output is:
+
+```
+Station computer: linux
+CPU cores: 4
+Oxygen: OK
+Power: OK
+```$cq$, $cq$`checks.join(os.EOL)` turns the array into one string with a line break between items.$cq$, $cq$const checks = ["Oxygen: OK", "Power: OK"];
+
+// Import os, then print the platform, the core count and the joined checks$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The platform line is correct","value":"$logs()[0] === \"Station computer: \" + require(\"node:os\").platform()"},{"type":"expr","name":"The core count line is correct","value":"$logs()[1] === \"CPU cores: \" + require(\"node:os\").cpus().length"},{"type":"expr","name":"The checks are printed on two lines","value":"$logs()[2] === \"Oxygen: OK\" && $logs()[3] === \"Power: OK\""},{"type":"code","name":"You imported os with the node: prefix","value":"/from\\s*[\"']node:os[\"']/"},{"type":"code","name":"You used os.EOL","value":"/os\\.EOL/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-json-modules$cq$, $cq$theory_practice$cq$, $cq$Loading JSON data$cq$, $cq$Programs often keep data in **JSON** files. Node gives you a few ways to load one.
+
+In a **CommonJS** file, `require` understands JSON directly:
+
+```js
+const menu = require("./menu.json");
+```
+
+In an **ES module**, the most flexible way is to read the file as text with the `fs` module and turn it into JavaScript values with `JSON.parse`:
+
+```js
+import fs from "node:fs";
+
+const text = fs.readFileSync("data/menu.json", "utf8");
+const menu = JSON.parse(text);
+console.log(menu[0].dish);
+```
+
+`readFileSync` returns the file's contents, and `"utf8"` asks for a string rather than raw bytes. The path is relative to the folder you run `node` from. (You will learn much more about `fs` in the next chapter.)
+
+You may also see `import menu from "./menu.json" with { type: "json" };`. It works in modern Node, but reading with `fs` lets you choose the file at runtime and reload it later, so we will use that approach.$cq$, $cq$The coffee roaster keeps its beans in `data/beans.json` (read-only tab).
+
+1. Import `fs` from `"node:fs"`.
+2. Read the file with `fs.readFileSync("data/beans.json", "utf8")` and parse it into a variable called `beans`.
+3. Print `Loaded 3 beans` (use `beans.length`).
+4. For each bean with `stock` greater than 0, print `<name> (<origin>): <stock> bags`.
+
+Expected output:
+
+```
+Loaded 3 beans
+Highland Dawn (Ethiopia): 12 bags
+Cloud Terrace (Colombia): 7 bags
+```$cq$, $cq$`beans.filter((b) => b.stock > 0)` gives the beans in stock; loop over them with `for...of`.$cq$, $cq$// Load the beans from data/beans.json instead of using an empty array
+const beans = [];
+
+console.log(`Loaded ${beans.length} beans`);
+// Print the beans that are in stock$cq$, $cq$==> data/beans.json <==
+[
+  { "name": "Highland Dawn", "origin": "Ethiopia", "roast": "light", "stock": 12 },
+  { "name": "Ember Road", "origin": "Brazil", "roast": "dark", "stock": 0 },
+  { "name": "Cloud Terrace", "origin": "Colombia", "roast": "medium", "stock": 7 }
+]$cq$, $cq$[{"type":"output","name":"The program prints the count and the beans in stock","value":"Loaded 3 beans\\nHighland Dawn (Ethiopia): 12 bags\\nCloud Terrace (Colombia): 7 bags"},{"type":"expr","name":"beans holds the parsed array","value":"Array.isArray(beans) && beans.length === 3 && beans[1].name === \"Ember Road\""},{"type":"code","name":"You parsed the file with JSON.parse","value":"/JSON\\.parse\\(/"},{"type":"code","name":"You read the file with fs","value":"/readFileSync\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-module-scope$cq$, $cq$theory_practice$cq$, $cq$Module scope and caching$cq$, $cq$Each module has its **own scope**. A variable declared at the top of `counter.js` is not visible in `index.js` unless it is exported. That keeps files from accidentally overwriting each other's variables, and lets a module hide its internal state behind functions.
+
+A module's code also **runs only once**. The first `import` runs the file; later imports, from any file, get the same cached module. So a value inside it is shared by everyone who imports it:
+
+```js
+// tickets.js
+let sold = 0;
+console.log("Ticket desk open");
+export function sell() {
+  sold += 1;
+  return sold;
+}
+```
+
+If both `index.js` and `shop.js` import `tickets.js`, "Ticket desk open" prints once and both files add to the same `sold`.
+
+Modules also know **where they live**. In an ES module, `import.meta.dirname` is the folder of the current file (`__dirname` is the CommonJS equivalent). It is useful for finding files next to your code, whatever folder `node` was started from.$cq$, $cq$The museum counts visitors across modules.
+
+1. `counter.js` keeps `visitors` private. Finish `addVisitor()` (add 1 and return the new total) and export a `getCount()` function that returns `visitors`. Do **not** export `visitors` itself.
+2. In `gallery.js`, finish `enterGallery(name)`: call `addVisitor()` and print `<name> entered (visitor #<n>)`.
+3. In `index.js`, print `Museum folder: ` followed by `import.meta.dirname`, then call `enterGallery("Ada")` and `enterGallery("Grace")`, then print `Total visitors: ` and the result of `getCount()`.
+
+Expected output (note "Counter ready" appears once):
+
+```
+Counter ready
+Museum folder: /app
+Ada entered (visitor #1)
+Grace entered (visitor #2)
+Total visitors: 2
+```$cq$, $cq$Imports run before the rest of `index.js`, which is why "Counter ready" comes first. Import `getCount` from `"./counter.js"` in `index.js`.$cq$, $cq$==> index.js <==
+import { enterGallery } from "./gallery.js";
+
+// Print the museum folder, let Ada and Grace in, then print the total
+
+==> counter.js <==
+let visitors = 0;
+console.log("Counter ready");
+
+export function addVisitor() {
+  // Add one visitor and return the new total
+}
+
+// Export a getCount function
+
+==> gallery.js <==
+import { addVisitor } from "./counter.js";
+
+export function enterGallery(name) {
+  // Count the visitor and print the message
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints the five lines","value":"Counter ready\\nMuseum folder: /app\\nAda entered (visitor #1)\\nGrace entered (visitor #2)\\nTotal visitors: 2"},{"type":"expr","name":"counter.js ran only once","value":"$logs().filter((l) => l === \"Counter ready\").length === 1"},{"type":"expr","name":"visitors stays private and getCount is exported","value":"$exports(\"counter.js\").visitors === undefined && typeof $exports(\"counter.js\").getCount === \"function\""},{"type":"code","name":"You used import.meta.dirname","value":"/import\\.meta\\.dirname/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-nd-modules$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put modules to work! Moonfield Fest needs a program that prints the day's lineup in running order. You will write your own module with named and default exports, load JSON data with `fs`, use a built-in module, and find out where your code lives. Everything you need was covered in this chapter.$cq$, $cq$The lineup is in `data/lineup.json` (read-only). Build the program across two files.
+
+**`festival.js`** (ES module):
+- named export `FESTIVAL` with the value `"Moonfield Fest"`
+- named export `formatAct(act)` returning `"<HH>:00 <stage> - <name>"`, where the hour has two digits (`9` becomes `"09"`), e.g. `"09:00 Main - Static Bloom"`
+- default export `byStart(acts)` returning a **new** array sorted by `start`, earliest first (do not change the original array)
+
+**`index.js`**:
+1. Import `fs` and `os` with the `node:` prefix, and your exports from `"./festival.js"`.
+2. Read and parse `data/lineup.json`.
+3. Print `Moonfield Fest lineup (3 acts)` using `FESTIVAL` and the array length.
+4. Print the sorted, formatted acts with **one** `console.log`, joined by `os.EOL`.
+5. Print `Generated in ` followed by `import.meta.dirname`.
+
+Expected output:
+
+```
+Moonfield Fest lineup (3 acts)
+09:00 Main - Static Bloom
+18:00 Grove - Copper Kites
+21:00 Main - The Night Owls
+Generated in /app
+```$cq$, $cq$`String(act.start).padStart(2, "0")` pads the hour. `[...acts].sort((a, b) => a.start - b.start)` sorts a copy.$cq$, $cq$==> index.js <==
+// 1. Import fs, os and your festival.js exports
+// 2. Load data/lineup.json
+// 3. Print the header, the sorted acts and the folder
+
+==> festival.js <==
+export const FESTIVAL = "Moonfield Fest";
+
+export function formatAct(act) {
+  // "09:00 Main - Static Bloom"
+}
+
+// Default export: byStart(acts)$cq$, $cq$==> data/lineup.json <==
+[
+  { "name": "The Night Owls", "stage": "Main", "start": 21 },
+  { "name": "Copper Kites", "stage": "Grove", "start": 18 },
+  { "name": "Static Bloom", "stage": "Main", "start": 9 }
+]$cq$, $cq$[{"type":"output","name":"The program prints the lineup","value":"Moonfield Fest lineup (3 acts)\\n09:00 Main - Static Bloom\\n18:00 Grove - Copper Kites\\n21:00 Main - The Night Owls\\nGenerated in /app"},{"type":"expr","name":"formatAct pads the hour","value":"$exports(\"festival.js\").formatAct({ name: \"Echo\", stage: \"Tent\", start: 7 }) === \"07:00 Tent - Echo\""},{"type":"expr","name":"The default export sorts a copy","value":"(() => { const list = [{ start: 5 }, { start: 2 }]; const sorted = $exports(\"festival.js\").default(list); return sorted[0].start === 2 && list[0].start === 5; })()"},{"type":"code","name":"You imported fs and os with the node: prefix","value":"/[\"']node:fs[\"'][\\s\\S]*[\"']node:os[\"']|[\"']node:os[\"'][\\s\\S]*[\"']node:fs[\"']/"},{"type":"code","name":"You joined the acts with os.EOL","value":"/os\\.EOL/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$nd-path-fs$cq$, $cq$Files and Paths$cq$, $cq$## Paths
+```js
+import path from "node:path";
+
+path.join("albums", "winter", "snow.jpg");
+path.resolve("albums");
+path.parse("albums/summer/lake.jpg").name;
+```
+| Call on `"albums/summer/lake.jpg"` | Result |
+|---|---|
+| `path.basename(p)` | `"lake.jpg"` |
+| `path.extname(p)` | `".jpg"` |
+| `path.dirname(p)` | `"albums/summer"` |
+| `path.parse(p).name` | `"lake"` |
+
+`path.resolve` returns an absolute path from the working folder.
+
+## Reading files
+```js
+import fs from "node:fs";
+
+const bytes = fs.readFileSync("notes.txt");
+const text = fs.readFileSync("notes.txt", "utf8");
+const lines = text.trim().split("\n");
+```
+| Call | Returns |
+|---|---|
+| `readFileSync(p)` | a Buffer (raw bytes) |
+| `readFileSync(p, "utf8")` | a string |
+
+## Writing files
+```js
+fs.writeFileSync("greeting.txt", "Good morning!\n");
+fs.appendFileSync("visits.log", "Visitor at gate A\n");
+fs.writeFileSync("pantry.json", JSON.stringify(data, null, 2));
+```
+`writeFileSync` replaces the file; `appendFileSync` adds to the end. Add `"\n"` yourself.
+
+## Handling errors
+```js
+try {
+  const text = fs.readFileSync("menu.txt", "utf8");
+} catch (err) {
+  if (err.code === "ENOENT") console.log("No menu yet");
+  else throw err;
+}
+
+if (fs.existsSync("archive")) { /* ... */ }
+```
+| `err.code` | Meaning |
+|---|---|
+| `ENOENT` | no such file or folder |
+| `EISDIR` | it is a folder, not a file |
+| `EEXIST` | it already exists |
+
+## Folders
+```js
+fs.mkdirSync("garden/seeds/spring", { recursive: true });
+fs.readdirSync("garden");
+fs.statSync("garden").isDirectory();
+
+for (const entry of fs.readdirSync("garden", { withFileTypes: true })) {
+  console.log(entry.name, entry.isDirectory());
+}
+```
+`recursive: true` creates missing parents and does not fail if the folder exists.$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-path$cq$, $cq$theory_practice$cq$, $cq$Working with paths$cq$, $cq$File paths look like simple strings, but gluing them together by hand goes wrong quickly: doubled slashes, missing slashes, and Windows using `\` where Linux and macOS use `/`. The built-in **`path`** module does it correctly on every system.
+
+```js
+import path from "node:path";
+
+const photo = "albums/summer/lake.jpg";
+path.basename(photo);         // "lake.jpg"
+path.extname(photo);          // ".jpg"
+path.dirname(photo);          // "albums/summer"
+path.join("albums", "winter", "snow.jpg"); // "albums/winter/snow.jpg"
+path.resolve("albums");       // "/app/albums" (an absolute path)
+```
+
+`path.join` combines pieces with the right separator. `path.resolve` turns a path into an **absolute** one, starting from the current working folder (`/app` in CodeQuest).
+
+`path.parse` splits a path into all its parts at once:
+
+```js
+path.parse("albums/summer/lake.jpg");
+```
+
+```
+{ root: '', dir: 'albums/summer', base: 'lake.jpg', ext: '.jpg', name: 'lake' }
+```$cq$, $cq$The hiking club stores trail maps in folders. Using `path` (imported from `"node:path"`) and the `trailFile` variable, print exactly:
+
+```
+File: ridge-loop.gpx
+Type: .gpx
+Folder: maps/alpine
+Trail name: ridge-loop
+Next map: maps/coastal/cliff-walk.gpx
+Full path: /app/maps/alpine/ridge-loop.gpx
+```
+
+- Lines 1 to 3: `path.basename`, `path.extname` and `path.dirname` of `trailFile`.
+- Line 4: the `name` property of `path.parse(trailFile)`.
+- Line 5: `path.join("maps", "coastal", "cliff-walk.gpx")`.
+- Line 6: `path.resolve(trailFile)`.$cq$, $cq$`path.parse(trailFile).name` is the file name without its extension.$cq$, $cq$import path from "node:path";
+
+const trailFile = "maps/alpine/ridge-loop.gpx";
+
+console.log(`File: ${trailFile}`);
+// Print the other five lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints all six lines","value":"File: ridge-loop.gpx\\nType: .gpx\\nFolder: maps/alpine\\nTrail name: ridge-loop\\nNext map: maps/coastal/cliff-walk.gpx\\nFull path: /app/maps/alpine/ridge-loop.gpx"},{"type":"code","name":"You used path.parse","value":"/path\\.parse\\(/"},{"type":"code","name":"You used path.join","value":"/path\\.join\\(/"},{"type":"code","name":"You used path.resolve","value":"/path\\.resolve\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-read-files$cq$, $cq$theory_practice$cq$, $cq$Reading files$cq$, $cq$`fs.readFileSync(path)` reads a whole file and returns its contents. What you get back depends on whether you pass an **encoding**:
+
+```js
+import fs from "node:fs";
+
+const raw = fs.readFileSync("shopping.txt");
+console.log(raw);         // <Buffer 65 67 67 73 0a ...>
+console.log(raw.length);  // number of bytes
+
+const text = fs.readFileSync("shopping.txt", "utf8");
+console.log(text);        // the readable text
+```
+
+Without an encoding you get a **Buffer**: the raw bytes. That is what you want for images or for counting bytes. With `"utf8"` Node decodes the bytes into a normal string.
+
+Text files usually hold one item per line. Split the string on `"\n"` to get an array of lines. Calling `.trim()` first removes the final newline, so you do not end up with an empty last line:
+
+```js
+const items = text.trim().split("\n");
+console.log(`${items.length} things to buy`);
+```
+
+The `Sync` in the name means the program waits until the file is read before moving on. That keeps scripts simple; you will meet the non-blocking versions later.$cq$, $cq$The weather station logs one reading per line in `readings.txt` (read-only): a day and a temperature separated by a comma.
+
+1. Read the file **without** an encoding and print `Bytes: <n>` using the Buffer's `length`.
+2. Read it again with `"utf8"`, trim it and split it into lines.
+3. Print `Readings: 4` (the number of lines).
+4. Print `Average: 15.5`, the average temperature.
+5. Print `Warmest day: Thu at 19 degrees` for the highest reading.
+
+So the last three lines are:
+
+```
+Readings: 4
+Average: 15.5
+Warmest day: Thu at 19 degrees
+```$cq$, $cq$`line.split(",")` gives `["Mon", "14"]`; turn the temperature into a number with `Number(...)`.$cq$, $cq$import fs from "node:fs";
+
+// 1. Print the size in bytes
+// 2. Read the text and split it into lines
+// 3. Print the count, the average and the warmest day$cq$, $cq$==> readings.txt <==
+Mon,14
+Tue,17
+Wed,12
+Thu,19$cq$, $cq$[{"type":"expr","name":"The first line shows the size in bytes","value":"$logs()[0] === \"Bytes: \" + require(\"node:fs\").readFileSync(\"readings.txt\").length"},{"type":"expr","name":"The count, average and warmest day are correct","value":"$logs().slice(1).join(\"\\n\") === \"Readings: 4\\nAverage: 15.5\\nWarmest day: Thu at 19 degrees\""},{"type":"code","name":"You read the file as utf8 text","value":"/readFileSync\\([^)]*[\"']utf-?8[\"']/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-write-files$cq$, $cq$theory_practice$cq$, $cq$Writing files$cq$, $cq$Writing is the mirror image of reading.
+
+- `fs.writeFileSync(path, text)` creates the file, or **replaces** everything in it if it already exists.
+- `fs.appendFileSync(path, text)` adds text to the **end** of a file, creating it if needed. Perfect for logs.
+
+```js
+import fs from "node:fs";
+
+fs.writeFileSync("greeting.txt", "Good morning!\n");
+fs.appendFileSync("visits.log", "Visitor at gate A\n");
+fs.appendFileSync("visits.log", "Visitor at gate B\n");
+```
+
+Remember to add `"\n"` yourself: neither function adds line breaks.
+
+To save structured data, convert it to JSON first. `JSON.stringify(value, null, 2)` produces nicely indented JSON that people can read and edit:
+
+```js
+const shelf = [{ jar: "Honey", count: 4 }];
+fs.writeFileSync("pantry.json", JSON.stringify(shelf, null, 2));
+```
+
+```json
+[
+  {
+    "jar": "Honey",
+    "count": 4
+  }
+]
+```
+
+The `null` means "keep every property" and `2` is the number of spaces per indent level. Later, `JSON.parse` turns the file back into the same array.$cq$, $cq$The pet shelter wants its records on disk.
+
+1. Write the `pets` array to `adoptions.json` using `JSON.stringify(pets, null, 2)`.
+2. For every pet whose `adopted` is `true`, append the line `<name> was adopted` plus `"\n"` to `log.txt` with `fs.appendFileSync`.
+3. Print `Saved 3 pets, 2 adopted` (count them from the array).
+
+Afterwards `log.txt` must contain exactly:
+
+```
+Biscuit was adopted
+Pepper was adopted
+```$cq$, $cq$`pets.filter((p) => p.adopted)` gives the adopted pets; loop over them and append one line each.$cq$, $cq$import fs from "node:fs";
+
+const pets = [
+  { name: "Biscuit", species: "dog", adopted: true },
+  { name: "Pepper", species: "cat", adopted: true },
+  { name: "Noodle", species: "rabbit", adopted: false },
+];
+
+// 1. Save pets to adoptions.json
+// 2. Append a line to log.txt for each adopted pet
+// 3. Print the summary$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"adoptions.json holds the pets as indented JSON","value":"$file(\"adoptions.json\") === JSON.stringify(pets, null, 2)"},{"type":"expr","name":"log.txt lists the adopted pets","value":"$file(\"log.txt\") === \"Biscuit was adopted\\nPepper was adopted\\n\""},{"type":"output","name":"The summary is printed","value":"Saved 3 pets, 2 adopted"},{"type":"code","name":"You used appendFileSync","value":"/appendFileSync\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-fs-errors$cq$, $cq$theory_practice$cq$, $cq$Handling file errors$cq$, $cq$Files go missing, names get mistyped, folders get moved. When `readFileSync` cannot find a file it **throws** an error, and an uncaught error crashes your program:
+
+```
+Error: ENOENT: no such file or directory, open 'menu.txt'
+```
+
+Wrap risky file work in `try...catch`. Every file-system error has a `code` property that tells you what went wrong, so you can handle the cases you expect and let the rest crash loudly:
+
+```js
+import fs from "node:fs";
+
+try {
+  const text = fs.readFileSync("menu.txt", "utf8");
+  console.log(text);
+} catch (err) {
+  if (err.code === "ENOENT") {
+    console.log("No menu yet, using today's specials");
+  } else {
+    throw err;
+  }
+}
+```
+
+| Code | Meaning |
+|---|---|
+| `ENOENT` | no such file or folder |
+| `EISDIR` | expected a file but found a folder |
+| `EEXIST` | it already exists |
+
+If you only need to know whether something is there, `fs.existsSync(path)` returns `true` or `false` without throwing.$cq$, $cq$The board game club stores score sheets in the `scores` folder, but only `scores/tuesday.txt` exists so far.
+
+1. Finish `loadSheet(night)`: read `scores/<night>.txt` as utf8 inside `try...catch`. If the error's `code` is `"ENOENT"`, print `No sheet for <night> yet` and return an empty string `""`. Re-throw any other error.
+2. The given code prints how many players each sheet has. Keep it.
+3. At the end, use `fs.existsSync` to check for the folder `scores/archive`; if it does not exist, print `Archive folder missing`.
+
+Expected output:
+
+```
+tuesday: 2 players
+No sheet for friday yet
+friday: 0 players
+Archive folder missing
+```$cq$, $cq$Put the `readFileSync` call in `try { return ... }` and check `err.code` inside `catch (err) { ... }`.$cq$, $cq$import fs from "node:fs";
+
+function loadSheet(night) {
+  // Handle a missing file here
+  return fs.readFileSync(`scores/${night}.txt`, "utf8");
+}
+
+for (const night of ["tuesday", "friday"]) {
+  const text = loadSheet(night);
+  const players = text ? text.trim().split("\n").length : 0;
+  console.log(`${night}: ${players} players`);
+}
+
+// Check for the scores/archive folder$cq$, $cq$==> scores/tuesday.txt <==
+Mira 42
+Jonas 37$cq$, $cq$[{"type":"output","name":"The program handles the missing sheet","value":"tuesday: 2 players\\nNo sheet for friday yet\\nfriday: 0 players\\nArchive folder missing"},{"type":"expr","name":"loadSheet returns \"\" for a missing night","value":"loadSheet(\"sunday\") === \"\" && $logs().includes(\"No sheet for sunday yet\")"},{"type":"code","name":"You checked the error's code","value":"/\\.code\\s*===?\\s*[\"']ENOENT[\"']/"},{"type":"code","name":"You used existsSync","value":"/existsSync\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-directories$cq$, $cq$theory_practice$cq$, $cq$Working with folders$cq$, $cq$The `fs` module handles folders too.
+
+- `fs.mkdirSync(path, { recursive: true })` creates a folder **and any missing parent folders**. With `recursive` it also does nothing (instead of throwing `EEXIST`) when the folder is already there.
+- `fs.readdirSync(path)` returns the names inside a folder, as an array of strings.
+- `fs.statSync(path)` returns details about a file or folder, such as `.isDirectory()`, `.isFile()` and `.size`.
+
+When you need to know which entries are folders, ask `readdirSync` for **Dirent** objects with `withFileTypes: true`. Each one has a `name` and its own `isDirectory()` method, so you do not need a separate `statSync` call per entry:
+
+```js
+import fs from "node:fs";
+
+fs.mkdirSync("garden/seeds/spring", { recursive: true });
+
+for (const entry of fs.readdirSync("garden", { withFileTypes: true })) {
+  const kind = entry.isDirectory() ? "folder" : "file";
+  console.log(`${entry.name} is a ${kind}`);
+}
+```
+
+```
+seeds is a folder
+```
+
+Entries come back in alphabetical order here; on a real disk the order can vary, so sort the array if order matters.$cq$, $cq$The sports club keeps its files in the `club` folder (see the read-only tabs).
+
+1. Create the folder `club/reports/2026` with `mkdirSync` and `{ recursive: true }`.
+2. List `club` with `readdirSync` and `{ withFileTypes: true }`. For each entry print `[dir] <name>` for folders or `[file] <name>` for files.
+3. Print `Teams: <n>`, the number of entries in `club/teams`.
+4. Print `reports is a folder: <true/false>` using `fs.statSync("club/reports").isDirectory()`.
+
+Expected output:
+
+```
+[file] notes.txt
+[dir] photos
+[dir] reports
+[dir] teams
+Teams: 2
+reports is a folder: true
+```$cq$, $cq$Create the folder **before** listing `club`, otherwise `reports` will not appear.$cq$, $cq$import fs from "node:fs";
+
+// 1. Create club/reports/2026
+// 2. List club with file types
+// 3. Count the teams
+// 4. Check that reports is a folder$cq$, $cq$==> club/notes.txt <==
+Training moves to the east field on Saturdays.
+
+==> club/teams/hockey.txt <==
+Captain: Priya
+
+==> club/teams/rowing.txt <==
+Captain: Tomas
+
+==> club/photos/captions.txt <==
+Spring cup final, 3-2 win.$cq$, $cq$[{"type":"output","name":"The program lists the club folder","value":"[file] notes.txt\\n[dir] photos\\n[dir] reports\\n[dir] teams\\nTeams: 2\\nreports is a folder: true"},{"type":"expr","name":"club/reports/2026 was created","value":"require(\"node:fs\").statSync(\"club/reports/2026\").isDirectory()"},{"type":"code","name":"You used withFileTypes","value":"/withFileTypes:\\s*true/"},{"type":"code","name":"You created the folders recursively","value":"/recursive:\\s*true/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-nd-path-fs$cq$, $cq$mastery$cq$, $cq$Recap: Files and Paths$cq$, $cq$You can now steer around the file system: `path` builds and takes apart paths safely, `readFileSync` reads text or raw bytes, `writeFileSync` and `appendFileSync` save data, `try...catch` with `err.code` handles missing files, and `mkdirSync`, `readdirSync` and `statSync` manage folders. Let's combine them to build an index for a recipe box.$cq$, $cq$The `recipes` folder holds recipe files (read-only). Each `.txt` file lists one ingredient per line.
+
+1. List `recipes` and keep only files whose `path.extname` is `".txt"` (skip `README.md`).
+2. For each one, read it and count its ingredients (lines). Print `<name>: <n> ingredients`, where `<name>` is the file name without extension (use `path.parse`).
+3. Create the folder `output` with `{ recursive: true }`.
+4. Write an array of `{ name, ingredients }` objects to `output/index.json` using `JSON.stringify(list, null, 2)`. Build the path with `path.join("output", "index.json")`.
+5. Print `Indexed 2 recipes into output/index.json`.
+
+Expected output:
+
+```
+pancakes: 4 ingredients
+tomato-soup: 3 ingredients
+Indexed 2 recipes into output/index.json
+```$cq$, $cq$Use `path.join("recipes", file)` to read each recipe, and `.trim().split("\n").length` to count lines.$cq$, $cq$import fs from "node:fs";
+import path from "node:path";
+
+const list = [];
+
+// 1. Find the .txt recipes
+// 2. Count and print the ingredients
+// 3. Create the output folder
+// 4. Save output/index.json
+// 5. Print the summary$cq$, $cq$==> recipes/pancakes.txt <==
+flour
+milk
+eggs
+butter
+
+==> recipes/tomato-soup.txt <==
+tomatoes
+onion
+stock
+
+==> recipes/README.md <==
+One ingredient per line, please.$cq$, $cq$[{"type":"output","name":"The program prints each recipe and the summary","value":"pancakes: 4 ingredients\\ntomato-soup: 3 ingredients\\nIndexed 2 recipes into output/index.json"},{"type":"expr","name":"output/index.json holds the index","value":"JSON.stringify(JSON.parse($file(\"output/index.json\"))) === '[{\"name\":\"pancakes\",\"ingredients\":4},{\"name\":\"tomato-soup\",\"ingredients\":3}]'"},{"type":"expr","name":"The JSON is indented with 2 spaces","value":"$file(\"output/index.json\").includes('\\n  {\\n    \"name\"')"},{"type":"code","name":"You used path.extname and path.parse","value":"/path\\.extname\\([\\s\\S]*path\\.parse\\(|path\\.parse\\([\\s\\S]*path\\.extname\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-path-fs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$nd-async$cq$, $cq$Asynchronous Node$cq$, $cq$## Event loop order
+```js
+setTimeout(() => console.log("4 timer"), 100);
+setImmediate(() => console.log("3 immediate"));
+process.nextTick(() => console.log("2 tick"));
+console.log("1 sync");
+```
+| Runs | What |
+|---|---|
+| 1st | Synchronous code |
+| 2nd | `process.nextTick` |
+| 3rd | Promise callbacks |
+| 4th | `setImmediate` |
+| 5th | Timers, earliest due first |
+
+## Error-first callbacks
+```js
+import fs from "node:fs";
+
+fs.readFile("menu.txt", "utf8", (err, text) => {
+  if (err) {
+    console.log(err.code);
+    return;
+  }
+  console.log(text);
+});
+```
+
+## Promises
+```js
+import { readFile } from "node:fs/promises";
+
+readFile("menu.json", "utf8")
+  .then((text) => JSON.parse(text))
+  .then((menu) => console.log(menu.length))
+  .catch((err) => console.log(err.code));
+```
+
+## async / await
+```js
+import { setTimeout as wait } from "node:timers/promises";
+
+async function load(file) {
+  try {
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch (err) {
+    return [];
+  }
+}
+
+await wait(1000);
+const menu = await load("menu.json");
+```
+Top-level `await` works in ES modules.
+
+## Run work in parallel
+```js
+const [a, b] = await Promise.all([load("a.json"), load("b.json")]);
+
+const results = await Promise.allSettled(files.map(load));
+results.forEach((r) => console.log(r.status));
+```
+| Method | If one fails |
+|---|---|
+| `Promise.all` | Rejects right away |
+| `Promise.allSettled` | Waits for all, reports each |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-event-loop$cq$, $cq$theory_practice$cq$, $cq$The Event Loop$cq$, $cq$Node runs your program on a single thread. It never sits and waits: slow jobs (timers, files, network) are handed off, and their callbacks are queued for later. The **event loop** picks those callbacks up once your top-level code has finished.
+
+The order is always the same:
+
+1. All synchronous code, top to bottom
+2. `process.nextTick()` callbacks
+3. Promise callbacks (`.then`)
+4. `setImmediate()` callbacks
+5. Timers (`setTimeout`), earliest due first
+
+```js
+setTimeout(() => console.log("Timer: kettle boiled"), 500);
+setImmediate(() => console.log("Immediate: mugs out"));
+process.nextTick(() => console.log("Tick: lid on"));
+console.log("Sync: filling the kettle");
+```
+
+```
+Sync: filling the kettle
+Tick: lid on
+Immediate: mugs out
+Timer: kettle boiled
+```
+
+Source order doesn't decide who goes first; the queue does. CodeQuest runs timers on a simulated clock, so a 5-second timer finishes instantly but still lands in exactly the spot real Node would give it.$cq$, $cq$The bakery program in `index.js` already has a 3000 ms timer and a synchronous `console.log`. **Without moving those lines**, add three callbacks where the comment is:
+
+- `process.nextTick` that prints `Tick: count the till`
+- `setImmediate` that prints `Immediate: stack the trays`
+- `setTimeout` with a delay of `1000` that prints `Timer: croissants done`
+
+The program should then print:
+
+```
+Bakery opens
+Tick: count the till
+Immediate: stack the trays
+Timer: croissants done
+Timer: sourdough done
+```$cq$, $cq$Each one takes a callback: `process.nextTick(() => console.log("..."))`. The 1000 ms timer fires before the 3000 ms one.$cq$, $cq$setTimeout(() => console.log("Timer: sourdough done"), 3000);
+
+// Add your nextTick, setImmediate and setTimeout callbacks here
+
+console.log("Bakery opens");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Everything prints in event-loop order","value":"Bakery opens\\nTick: count the till\\nImmediate: stack the trays\\nTimer: croissants done\\nTimer: sourdough done"},{"type":"code","name":"You used process.nextTick","value":"/process\\.nextTick\\(/"},{"type":"code","name":"You used setImmediate","value":"/setImmediate\\(/"},{"type":"code","name":"You added a 1000 ms timer","value":"/setTimeout\\([\\s\\S]*1000\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-callbacks$cq$, $cq$theory_practice$cq$, $cq$Error-First Callbacks$cq$, $cq$Before promises existed, Node's async functions reported back through a **callback**: a function you pass in, which Node calls when the work is done. Node's convention is the **error-first callback**: the first argument is an error (or `null` if all went well), and the result comes second.
+
+```js
+import fs from "node:fs";
+
+fs.readFile("orders.txt", "utf8", (err, text) => {
+  if (err) {
+    console.log("No luck:", err.code);
+    return;
+  }
+  console.log("Orders file has", text.length, "characters");
+});
+
+console.log("Asked for the file...");
+```
+
+```
+Asked for the file...
+Orders file has 58 characters
+```
+
+Notice the last line printed *first*. `fs.readFile` doesn't block: it starts the read, your code carries on, and the callback runs later from the event loop. Always check `err` before touching the result, and `return` early so the success code never runs with missing data.$cq$, $cq$A coffee roaster keeps one bean per line in `beans.txt`. In `index.js`, write a function `countLines(file)` that uses **`fs.readFile`** (the callback version, not `readFileSync`) with `"utf8"`:
+
+- On error, print `<file> failed: <err.code>`, e.g. `roasts.txt failed: ENOENT`
+- On success, print `<file>: <n> lines`, where `n` is the number of lines after trimming the text, e.g. `beans.txt: 4 lines`
+
+Then call `countLines("beans.txt")` and `countLines("roasts.txt")` (that file doesn't exist), and **after** both calls print `Reading files...`. That line should come out first.$cq$, $cq$Inside the callback: `if (err) { console.log(...); return; }`, then `text.trim().split("\n").length`.$cq$, $cq$import fs from "node:fs";
+
+function countLines(file) {
+  // Read the file with fs.readFile and an error-first callback
+}
+
+countLines("beans.txt");
+countLines("roasts.txt");
+console.log("Reading files...");$cq$, $cq$==> beans.txt <==
+Ethiopia Guji
+Colombia Huila
+Kenya Nyeri
+Guatemala Antigua$cq$, $cq$[{"type":"expr","name":"Reading files... prints first","value":"$logs()[0] === \"Reading files...\""},{"type":"includes","name":"beans.txt has 4 lines","value":"beans.txt: 4 lines"},{"type":"includes","name":"The missing file reports ENOENT","value":"roasts.txt failed: ENOENT"},{"type":"code","name":"You used the callback version of fs.readFile","value":"/fs\\.readFile\\(/"},{"type":"nocode","name":"You didn't use readFileSync","value":"/readFileSync/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-promises$cq$, $cq$theory_practice$cq$, $cq$Promises with fs/promises$cq$, $cq$Nesting callbacks gets messy fast. A **promise** is an object standing in for a value that will arrive later. It either *fulfils* with a result or *rejects* with an error.
+
+Node ships promise versions of the file functions in `node:fs/promises`. They take the same arguments, minus the callback:
+
+```js
+import { readFile } from "node:fs/promises";
+
+readFile("tickets.json", "utf8")
+  .then((text) => JSON.parse(text))
+  .then((tickets) => console.log("Tickets sold:", tickets.length))
+  .catch((err) => console.log("Something went wrong:", err.code));
+```
+
+- `.then(fn)` runs when the promise fulfils. Whatever `fn` returns is passed to the next `.then`, so steps line up in a flat chain.
+- `.catch(fn)` runs if **any** step before it fails, whether the file is missing or the JSON is broken.
+
+A function can return a promise chain too, and its caller adds its own `.then` and `.catch`.$cq$, $cq$The plant shop keeps its stock in `plants.json`. In `index.js`:
+
+1. Write a function `loadPlants(file)` that **returns** a promise: read the file with `readFile` from `node:fs/promises` (with `"utf8"`) and use `.then` to turn the text into an array with `JSON.parse`.
+2. Call `loadPlants("plants.json")` and, in a `.then`, print `Loaded <n> plants` followed by one line per plant: `<name>: $<price>`.
+3. Add a `.catch` that prints `Could not load plants: <err.code>`.
+
+Expected output:
+
+```
+Loaded 3 plants
+Fern: $12
+Snake Plant: $18
+Pothos: $9
+```
+
+Use `.then`/`.catch` here, not `await` (that's next lesson).$cq$, $cq$`return readFile(file, "utf8").then((text) => JSON.parse(text));` To print a dollar sign before a value in a template literal, write `$${plant.price}`.$cq$, $cq$import { readFile } from "node:fs/promises";
+
+function loadPlants(file) {
+  // Return a promise that resolves to the parsed array
+}
+
+// Call loadPlants("plants.json") with .then and .catch$cq$, $cq$==> plants.json <==
+[
+  { "name": "Fern", "price": 12 },
+  { "name": "Snake Plant", "price": 18 },
+  { "name": "Pothos", "price": 9 }
+]$cq$, $cq$[{"type":"output","name":"The plants are listed","value":"Loaded 3 plants\\nFern: $12\\nSnake Plant: $18\\nPothos: $9"},{"type":"expr","name":"loadPlants returns a promise","value":"typeof loadPlants === \"function\" && typeof loadPlants(\"plants.json\")?.then === \"function\""},{"type":"code","name":"You used .then and .catch","value":"/\\.then\\([\\s\\S]*\\.catch\\(/"},{"type":"nocode","name":"You didn't use await yet","value":"/\\bawait\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-async-await$cq$, $cq$theory_practice$cq$, $cq$Async and Await$cq$, $cq$`async`/`await` lets promise code read like normal top-to-bottom code. Inside an `async` function, `await` pauses that function until the promise settles, then hands you the value. If the promise rejects, `await` **throws**, so ordinary `try`/`catch` handles errors.
+
+```js
+import { readFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
+
+async function loadTrail(file) {
+  try {
+    const text = await readFile(file, "utf8");
+    return JSON.parse(text);
+  } catch (err) {
+    console.log(`Skipping ${file}: ${err.code}`);
+    return null;
+  }
+}
+
+await wait(1500);
+const trail = await loadTrail("ridge-loop.json");
+```
+
+Two Node treats here:
+
+- **Top-level `await`**: in an ES module you can `await` right at the top of the file, no wrapper function needed.
+- **`node:timers/promises`** has a `setTimeout` that returns a promise, perfect for pausing. Renaming it to `wait` keeps it apart from the global `setTimeout`.
+
+An `async` function always returns a promise, even when you `return` a plain value.$cq$, $cq$A weather station saves hourly readings in `readings.json`. In `index.js`:
+
+1. Write `async function loadReadings(file)` that awaits `readFile(file, "utf8")` and returns the parsed array. Wrap it in `try`/`catch`: on error print `No readings in <file>` and return an empty array `[]`.
+2. At the top level, print `Contacting station...`, then `await wait(2000)` (the promise `setTimeout` from `node:timers/promises`, imported as `wait`).
+3. Load `readings.json` and print `Average temperature: <avg>` (the mean of every `temp`).
+4. Load `backup.json` (it doesn't exist) and print `Backup readings: <count>`.
+
+Expected output:
+
+```
+Contacting station...
+Average temperature: 14.5
+No readings in backup.json
+Backup readings: 0
+```
+
+Use `await`, not `.then`.$cq$, $cq$Average: `readings.reduce((sum, r) => sum + r.temp, 0) / readings.length`.$cq$, $cq$import { readFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
+
+// Write async function loadReadings(file) here
+
+console.log("Contacting station...");
+// Wait 2000 ms, then load both files and print the results$cq$, $cq$==> readings.json <==
+[
+  { "hour": 6, "temp": 12 },
+  { "hour": 9, "temp": 15.5 },
+  { "hour": 12, "temp": 13 },
+  { "hour": 15, "temp": 17.5 }
+]$cq$, $cq$[{"type":"output","name":"The station report prints","value":"Contacting station...\\nAverage temperature: 14.5\\nNo readings in backup.json\\nBackup readings: 0"},{"type":"expr","name":"loadReadings is an async function","value":"typeof loadReadings === \"function\" && typeof loadReadings(\"readings.json\")?.then === \"function\""},{"type":"code","name":"You awaited wait(2000)","value":"/await\\s+wait\\(\\s*2000\\s*\\)/"},{"type":"code","name":"You used try/catch","value":"/try\\s*\\{[\\s\\S]*catch/"},{"type":"nocode","name":"You used await instead of .then","value":"/\\.then\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-promise-all$cq$, $cq$theory_practice$cq$, $cq$Parallel Work with Promise.all$cq$, $cq$`await` one after another runs jobs **in sequence**: three 1-second jobs take 3 seconds. When the jobs don't depend on each other, start them all at once and wait for the group.
+
+`Promise.all` takes an array of promises and resolves to an array of results, in the **same order** you passed them in:
+
+```js
+import { setTimeout as wait } from "node:timers/promises";
+
+const [tea, toast, eggs] = await Promise.all([
+  wait(1000, "tea"),
+  wait(1000, "toast"),
+  wait(1000, "eggs"),
+]);
+console.log(tea, toast, eggs); // after 1 second, not 3
+```
+
+The catch: if **any** promise rejects, `Promise.all` rejects straight away and you lose the other results.
+
+`Promise.allSettled` waits for every promise, whatever happens, and gives you one report each:
+
+```js
+{ status: "fulfilled", value: ... }
+{ status: "rejected", reason: err }
+```
+
+Use `all` when you need everything to succeed, `allSettled` when partial results are still useful.$cq$, $cq$A music festival keeps each stage's line-up in its own JSON file. In `index.js`:
+
+1. Write `async function loadStage(file)` that reads the file (`readFile` from `node:fs/promises`, `"utf8"`) and returns the parsed array of acts.
+2. Use **`Promise.all`** to load `main.json` and `forest.json` together, then print `Acts confirmed: <total>` (acts across both stages).
+3. Use **`Promise.allSettled`** on the three files `main.json`, `forest.json` and `lake.json` (missing), then print one line per file, in that order:
+   - `<file>: fulfilled`
+   - `<file>: rejected (<reason.code>)`
+
+Expected output:
+
+```
+Acts confirmed: 5
+main.json: fulfilled
+forest.json: fulfilled
+lake.json: rejected (ENOENT)
+```$cq$, $cq$`const results = await Promise.allSettled(files.map(loadStage));` then loop with `results.forEach((r, i) => ...)` and use `files[i]` for the name.$cq$, $cq$import { readFile } from "node:fs/promises";
+
+async function loadStage(file) {
+  // Read and parse the file
+}
+
+// 1. Promise.all for main.json and forest.json
+
+// 2. Promise.allSettled for all three files
+const files = ["main.json", "forest.json", "lake.json"];$cq$, $cq$==> main.json <==
+["The Tidewalkers", "Neon Orchard", "Paper Comets"]
+
+==> forest.json <==
+["Moss Choir", "Little Lanterns"]$cq$, $cq$[{"type":"output","name":"The festival report prints","value":"Acts confirmed: 5\\nmain.json: fulfilled\\nforest.json: fulfilled\\nlake.json: rejected (ENOENT)"},{"type":"code","name":"You used Promise.all","value":"/Promise\\.all\\(/"},{"type":"code","name":"You used Promise.allSettled","value":"/Promise\\.allSettled\\(/"},{"type":"expr","name":"loadStage is an async function","value":"typeof loadStage === \"function\" && typeof loadStage(\"forest.json\")?.then === \"function\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-nd-async$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put the whole chapter to work! A city bike-rental service wants a morning report on its docking stations. Some stations answer quickly, one is offline, and nobody wants to wait for them one at a time.
+
+You'll combine `async` functions, `await`, a simulated network delay from `node:timers/promises`, `Promise.allSettled` to check every station in parallel, and the promise version of `writeFile` to save a summary. No `...Sync` functions allowed: this report runs fully asynchronously.$cq$, $cq$`docks.txt` lists one station name per line. Each online station has a file `docks/<name>.json` like `{ "bikes": 7, "capacity": 12 }`. In `index.js`:
+
+1. Write `async function checkDock(name)` that first does `await wait(100)` (pretend network ping), then reads `docks/<name>.json` and returns `{ name, bikes }`.
+2. Read `docks.txt` with `readFile` from `node:fs/promises` and split it into names (trim the text first).
+3. Check **all** stations in parallel with `Promise.allSettled`.
+4. Print one line per station, in file order: `<name>: <bikes> bikes`, or `<name>: offline` if its check failed.
+5. Print `Total bikes: <sum>` (online stations only).
+6. Save `summary.json` with `writeFile`, formatted with `JSON.stringify(summary, null, 2)`, where `summary` is `{ "online": <count>, "offline": <count>, "totalBikes": <sum> }`. Then print `Summary saved`.
+
+Expected output:
+
+```
+north: 7 bikes
+harbor: 11 bikes
+airport: offline
+park: 4 bikes
+Total bikes: 22
+Summary saved
+```$cq$, $cq$Keep the names array and the settled results side by side: `results.forEach((r, i) => ...)` with `names[i]`. Count online and offline as you loop.$cq$, $cq$import { readFile, writeFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
+
+async function checkDock(name) {
+  // Wait 100 ms, then read docks/<name>.json and return { name, bikes }
+}
+
+// Read docks.txt, check every station in parallel, print the report and save summary.json$cq$, $cq$==> docks.txt <==
+north
+harbor
+airport
+park
+
+==> docks/north.json <==
+{ "bikes": 7, "capacity": 12 }
+
+==> docks/harbor.json <==
+{ "bikes": 11, "capacity": 16 }
+
+==> docks/park.json <==
+{ "bikes": 4, "capacity": 10 }$cq$, $cq$[{"type":"output","name":"The dock report prints","value":"north: 7 bikes\\nharbor: 11 bikes\\nairport: offline\\npark: 4 bikes\\nTotal bikes: 22\\nSummary saved"},{"type":"expr","name":"summary.json has the right numbers","value":"(() => { const s = JSON.parse($file(\"summary.json\")); return s.online === 3 && s.offline === 1 && s.totalBikes === 22; })()"},{"type":"expr","name":"checkDock is an async function","value":"typeof checkDock === \"function\" && typeof checkDock(\"park\")?.then === \"function\""},{"type":"code","name":"You checked the stations with Promise.allSettled","value":"/Promise\\.allSettled\\(/"},{"type":"nocode","name":"No ...Sync functions","value":"/Sync\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$nd-events$cq$, $cq$Events$cq$, $cq$## Create, listen, emit
+```js
+import { EventEmitter } from "node:events";
+
+const shop = new EventEmitter();
+shop.on("sale", (item, price) => console.log(item, price));
+shop.emit("sale", "Fern", 12);
+```
+`emit` calls every listener right away, in the order they were added.
+
+## Listener tools
+| Method | Does |
+|---|---|
+| `on(name, fn)` | Listen every time |
+| `once(name, fn)` | Listen one time only |
+| `off(name, fn)` | Remove a listener (same function) |
+| `listenerCount(name)` | How many listeners |
+
+```js
+function log(msg) { console.log(msg); }
+shop.on("note", log);
+shop.off("note", log);
+```
+
+## Your own emitter
+```js
+class Oven extends EventEmitter {
+  constructor() {
+    super();
+    this.loaves = 0;
+  }
+
+  bake() {
+    this.loaves += 1;
+    this.emit("baked", this.loaves);
+  }
+}
+```
+Call `super()` before using `this`.
+
+## The error event
+```js
+oven.on("error", (err) => console.log(err.message));
+oven.emit("error", new Error("Too hot"));
+```
+| `error` listener? | Result |
+|---|---|
+| Yes | Listener runs, program continues |
+| No | Error is thrown, program crashes |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-event-emitter$cq$, $cq$theory_practice$cq$, $cq$EventEmitter Basics$cq$, $cq$Much of Node is built around **events**: something happens, and any code that cares gets told. Servers emit `request`, streams emit `data`, the process emits `exit`. They all use the same tool: `EventEmitter` from `node:events`.
+
+An emitter keeps a list of **listeners** for each event name:
+
+- `emitter.on(name, fn)` adds a listener
+- `emitter.emit(name, ...args)` calls every listener for that name, in the order they were added, passing along the extra arguments
+
+```js
+import { EventEmitter } from "node:events";
+
+const museum = new EventEmitter();
+
+museum.on("visitor", (name, ticket) => {
+  console.log(`Welcome, ${name}! (${ticket} ticket)`);
+});
+
+museum.emit("visitor", "Rosa", "family");
+museum.emit("visitor", "Dev", "student");
+```
+
+```
+Welcome, Rosa! (family ticket)
+Welcome, Dev! (student ticket)
+```
+
+`emit` runs the listeners **right away**, synchronously, before the next line of your code. The code that emits doesn't need to know who is listening, which keeps the parts of a program loosely connected.$cq$, $cq$In `index.js`, create an emitter called `shelter` and give it **two** listeners for the `adopted` event. Both receive `(petName, family)`:
+
+1. The first prints `<petName> went home with the <family> family`.
+2. The second adds 1 to the existing `adoptions` variable.
+
+Then emit `adopted` twice: first with `"Biscuit", "Okafor"`, then with `"Juniper", "Lindqvist"`. Finally print `Adoptions today: <adoptions>`.
+
+Expected output:
+
+```
+Biscuit went home with the Okafor family
+Juniper went home with the Lindqvist family
+Adoptions today: 2
+```$cq$, $cq$`shelter.on("adopted", (petName, family) => { ... });` twice, then `shelter.emit("adopted", "Biscuit", "Okafor");`.$cq$, $cq$import { EventEmitter } from "node:events";
+
+let adoptions = 0;
+
+// Create the shelter emitter, add two "adopted" listeners and emit twice
+
+console.log(`Adoptions today: ${adoptions}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The adoptions are announced and counted","value":"Biscuit went home with the Okafor family\\nJuniper went home with the Lindqvist family\\nAdoptions today: 2"},{"type":"expr","name":"shelter has two adopted listeners","value":"typeof shelter !== \"undefined\" && typeof shelter.emit === \"function\" && shelter.listenerCount(\"adopted\") === 2"},{"type":"expr","name":"adoptions is 2","value":"adoptions === 2"},{"type":"code","name":"You emitted the event","value":"/\\.emit\\(\\s*[\"']adopted[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-once-off$cq$, $cq$theory_practice$cq$, $cq$once, off and listenerCount$cq$, $cq$Listeners added with `on` stay forever. Sometimes you want less:
+
+- `emitter.once(name, fn)` runs `fn` the **first** time the event fires, then removes it automatically.
+- `emitter.off(name, fn)` removes a listener you added earlier (`removeListener` is the older name for the same thing). You must pass the **same function**, so give it a name instead of writing an inline arrow.
+- `emitter.listenerCount(name)` tells you how many listeners an event has right now.
+
+```js
+import { EventEmitter } from "node:events";
+
+const club = new EventEmitter();
+
+club.once("goal", (player) => console.log(`First goal of the season: ${player}!`));
+
+function cheer(player) {
+  console.log(`Goal by ${player}`);
+}
+club.on("goal", cheer);
+
+club.emit("goal", "Mara");
+club.off("goal", cheer);
+club.emit("goal", "Leo");
+
+console.log(club.listenerCount("goal"));
+```
+
+```
+First goal of the season: Mara!
+Goal by Mara
+0
+```
+
+The second goal prints nothing: the `once` listener already removed itself and `cheer` was switched off. Cleaning up listeners you no longer need prevents duplicate messages and memory leaks.$cq$, $cq$In `index.js` a space station emitter called `station` is ready. Add the listeners where the comments say:
+
+1. A **`once`** listener for `docked` that prints `First arrival: <ship>`.
+2. A named function `logAlert(level)` that prints `Alert: <level>`, added with `station.on("alert", logAlert)`.
+3. After the first alert is emitted, remove `logAlert` with **`off`** (the comment shows where).
+
+At the end the program prints the number of `alert` listeners. Expected output:
+
+```
+First arrival: Kestrel
+Alert: low oxygen
+Alert listeners: 0
+```$cq$, $cq$`station.once("docked", (ship) => ...)` and `station.off("alert", logAlert);`. Inline arrows can't be removed with `off`, so `logAlert` must be a named function.$cq$, $cq$import { EventEmitter } from "node:events";
+
+const station = new EventEmitter();
+
+// 1. once listener for "docked"
+
+// 2. logAlert function + on("alert", logAlert)
+
+station.emit("docked", "Kestrel");
+station.emit("docked", "Halley");
+
+station.emit("alert", "low oxygen");
+// 3. Remove logAlert here
+station.emit("alert", "solar flare");
+
+console.log(`Alert listeners: ${station.listenerCount("alert")}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Only the right messages print","value":"First arrival: Kestrel\\nAlert: low oxygen\\nAlert listeners: 0"},{"type":"code","name":"You used once","value":"/\\.once\\(\\s*[\"']docked[\"']/"},{"type":"code","name":"You removed the listener with off","value":"/\\.(off|removeListener)\\(\\s*[\"']alert[\"']\\s*,\\s*logAlert\\s*\\)/"},{"type":"expr","name":"logAlert is a function","value":"typeof logAlert === \"function\" && station.listenerCount(\"docked\") === 0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-custom-emitter$cq$, $cq$theory_practice$cq$, $cq$Your Own Emitter Class$cq$, $cq$Real Node objects such as servers and streams *are* emitters: their classes extend `EventEmitter`. You can do the same, so your objects get `on`, `once`, `emit` and friends for free, and their methods can announce what happened.
+
+```js
+import { EventEmitter } from "node:events";
+
+export class Greenhouse extends EventEmitter {
+  constructor() {
+    super();
+    this.trays = 0;
+  }
+
+  plant(seed) {
+    this.trays += 1;
+    this.emit("planted", seed, this.trays);
+  }
+}
+```
+
+```js
+const house = new Greenhouse();
+house.on("planted", (seed, trays) => console.log(`${seed} sown, trays used: ${trays}`));
+house.plant("Basil");
+```
+
+```
+Basil sown, trays used: 1
+```
+
+Two rules:
+
+- Call **`super()`** first in the constructor, before you touch `this`. It sets up the emitter's listener lists.
+- Inside methods, use **`this.emit(...)`**: the object emits on itself.
+
+The class does the work and reports events; the code using it decides what to do about them.$cq$, $cq$`index.js` is finished: it listens to a library desk and calls its methods. Your job is `desk.js`. Create and export a class `LibraryDesk` that **extends `EventEmitter`**:
+
+- The constructor calls `super()` and sets `this.onLoan = []`.
+- `checkOut(title, member)` pushes `title` onto `this.onLoan`, then emits `checkout` with `title, member`.
+- `returnBook(title)` removes `title` from `this.onLoan`, then emits `return` with `title`.
+
+When it works, running the program prints:
+
+```
+Checked out: The Salt Road (to Priya)
+Checked out: Moss and Stone (to Theo)
+Returned: The Salt Road
+Books on loan: 1
+```$cq$, $cq$`export class LibraryDesk extends EventEmitter { ... }`. To remove a title: `this.onLoan = this.onLoan.filter((t) => t !== title);`.$cq$, $cq$==> index.js <==
+import { LibraryDesk } from "./desk.js";
+
+const desk = new LibraryDesk();
+
+desk.on("checkout", (title, member) => console.log(`Checked out: ${title} (to ${member})`));
+desk.on("return", (title) => console.log(`Returned: ${title}`));
+
+desk.checkOut("The Salt Road", "Priya");
+desk.checkOut("Moss and Stone", "Theo");
+desk.returnBook("The Salt Road");
+
+console.log(`Books on loan: ${desk.onLoan.length}`);
+
+==> desk.js <==
+import { EventEmitter } from "node:events";
+
+// Create and export the LibraryDesk class here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The desk reports every event","value":"Checked out: The Salt Road (to Priya)\\nChecked out: Moss and Stone (to Theo)\\nReturned: The Salt Road\\nBooks on loan: 1"},{"type":"code","name":"LibraryDesk extends EventEmitter","value":"/class\\s+LibraryDesk\\s+extends\\s+EventEmitter/"},{"type":"code","name":"The methods use this.emit","value":"/this\\.emit\\(/"},{"type":"expr","name":"A new desk starts empty and can listen","value":"(() => { const d = new ($exports(\"desk.js\").LibraryDesk)(); return d.onLoan.length === 0 && typeof d.on === \"function\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-error-events$cq$, $cq$theory_practice$cq$, $cq$The error Event$cq$, $cq$One event name is special: **`error`**. Emitters use it to report problems, and Node treats it differently from every other event.
+
+If you emit `error` and **nobody is listening**, Node throws the error and your program crashes:
+
+```js
+import { EventEmitter } from "node:events";
+
+const kiln = new EventEmitter();
+kiln.emit("error", new Error("Kiln too hot"));
+console.log("Never printed");
+```
+
+```
+Error: Kiln too hot
+```
+
+With a listener, the error is just another event and the program keeps going:
+
+```js
+kiln.on("error", (err) => {
+  console.log(`Kiln warning: ${err.message}`);
+});
+kiln.emit("error", new Error("Kiln too hot"));
+console.log("Still running");
+```
+
+```
+Kiln warning: Kiln too hot
+Still running
+```
+
+Good habits:
+
+- Always emit a real `Error` object, so the listener gets a `message` (and a stack trace for debugging).
+- Add an `error` listener to any emitter that might fail, such as servers, file streams or your own classes. Forgetting it is one of the most common reasons a Node program suddenly stops.$cq$, $cq$The coffee roaster in `index.js` emits `error` when a batch is too heavy, but nothing listens for it, so the program crashes on batch `B2`. Fix it:
+
+1. Add an **`error` listener** to `roaster` that prints `Roaster problem: <err.message>` and adds 1 to `problems`.
+2. Leave the class and the loop as they are.
+
+Expected output:
+
+```
+Roasted batch A1
+Roaster problem: Batch B2 is too heavy (7 kg)
+Roasted batch C3
+Problems: 1
+```$cq$, $cq$`roaster.on("error", (err) => { ... });` must be added **before** the loop starts roasting.$cq$, $cq$import { EventEmitter } from "node:events";
+
+class Roaster extends EventEmitter {
+  roast(batch) {
+    if (batch.kg > 5) {
+      this.emit("error", new Error(`Batch ${batch.id} is too heavy (${batch.kg} kg)`));
+      return;
+    }
+    this.emit("roasted", batch.id);
+  }
+}
+
+const roaster = new Roaster();
+let problems = 0;
+
+roaster.on("roasted", (id) => console.log(`Roasted batch ${id}`));
+// Add the error listener here
+
+const batches = [
+  { id: "A1", kg: 4 },
+  { id: "B2", kg: 7 },
+  { id: "C3", kg: 3 },
+];
+for (const batch of batches) {
+  roaster.roast(batch);
+}
+
+console.log(`Problems: ${problems}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Every batch is handled without crashing","value":"Roasted batch A1\\nRoaster problem: Batch B2 is too heavy (7 kg)\\nRoasted batch C3\\nProblems: 1"},{"type":"exitcode","name":"The program ends normally (exit code 0)","value":"0"},{"type":"expr","name":"roaster has one error listener","value":"roaster.listenerCount(\"error\") === 1"},{"type":"expr","name":"problems counted 1","value":"problems === 1"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-nd-events$cq$, $cq$mastery$cq$, $cq$Recap: Events$cq$, $cq$You now speak Node's event language:
+
+- `new EventEmitter()`, `on(name, fn)` and `emit(name, ...args)` connect code that reacts to code that announces.
+- `once` listens a single time, `off` removes a named listener, `listenerCount` counts them.
+- `class X extends EventEmitter` with `super()` and `this.emit(...)` turns your own objects into emitters.
+- Always listen for `error`, or one bad moment crashes the whole program.
+
+Let's combine them at a board-game café.$cq$, $cq$In `index.js`, write a class `GameTable` that **extends `EventEmitter`**:
+
+- `constructor(seats)` calls `super()`, stores `this.seats = seats` and `this.players = []`.
+- `join(name)`:
+  - If the table is already full, emit `error` with `new Error("Table is full, sorry <name>")` and stop.
+  - Otherwise push `name` onto `this.players`, emit `join` with `name, this.players.length`, and if the table is now full, emit `full`.
+
+Then create `const table = new GameTable(3)` and add listeners:
+
+- `on("join")` prints `<name> sat down (<count>/3)`
+- **`once("full")`** prints `Table full, let's play!`
+- `on("error")` prints `Error: <err.message>`
+
+Finally call `table.join` for `Ada`, `Bo`, `Cy` and `Dee`. Expected output:
+
+```
+Ada sat down (1/3)
+Bo sat down (2/3)
+Cy sat down (3/3)
+Table full, let's play!
+Error: Table is full, sorry Dee
+```$cq$, $cq$Check `this.players.length === this.seats` at the start of `join` for the error, and again after pushing for `full`.$cq$, $cq$import { EventEmitter } from "node:events";
+
+// Write the GameTable class here
+
+// Create the table, add the listeners and seat four players$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The café table fills up","value":"Ada sat down (1/3)\\nBo sat down (2/3)\\nCy sat down (3/3)\\nTable full, let's play!\\nError: Table is full, sorry Dee"},{"type":"code","name":"GameTable extends EventEmitter","value":"/class\\s+GameTable\\s+extends\\s+EventEmitter/"},{"type":"code","name":"You used once for the full event","value":"/\\.once\\(\\s*[\"']full[\"']/"},{"type":"expr","name":"Three players are seated and the once listener is gone","value":"table.players.length === 3 && table.listenerCount(\"full\") === 0"},{"type":"expr","name":"table has an error listener","value":"table.listenerCount(\"error\") === 1"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$nd-project-cli$cq$, $cq$Project: Notes CLI$cq$, $cq$## Read the command
+```bash
+node index.js add buy oat milk
+```
+```js
+const [command, ...rest] = process.argv.slice(2);
+const text = rest.join(" ");
+```
+
+## Fail politely
+```js
+console.log("Usage: node index.js <add|list|remove> [text]");
+process.exitCode = 1;
+```
+| Exit code | Means |
+|---|---|
+| `0` | Success |
+| `1` | Something went wrong |
+
+## Load and save a JSON file
+```js
+import fs from "node:fs";
+
+function loadNotes() {
+  if (!fs.existsSync("notes.json")) return [];
+  return JSON.parse(fs.readFileSync("notes.json", "utf8"));
+}
+
+function saveNotes(notes) {
+  fs.writeFileSync("notes.json", JSON.stringify(notes, null, 2));
+}
+```
+
+## Numbered list
+```js
+notes.forEach((note, i) => console.log(`${i + 1}. ${note}`));
+```
+
+## Validate and remove
+```js
+const n = Number(rest[0]);
+if (!Number.isInteger(n) || n < 1 || n > notes.length) {
+  console.log(`There is no note #${rest[0]}.`);
+  process.exitCode = 1;
+} else {
+  const [removed] = notes.splice(n - 1, 1);
+  saveNotes(notes);
+}
+```
+User numbers start at 1, array indexes at 0.$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-cli-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Reading the Command$cq$, $cq$Welcome to your first Node project: a **Notes CLI**, a tiny command-line app for jotting things down. Over four steps it will learn these commands:
+
+```bash
+node index.js add buy oat milk
+node index.js list
+node index.js remove 2
+```
+
+Everything after `node index.js` arrives in `process.argv.slice(2)`. The first word is the **command**, the rest are its arguments:
+
+```js
+const [command, ...rest] = ["add", "buy", "oat", "milk"];
+// command → "add", rest → ["buy", "oat", "milk"]
+```
+
+Good CLIs explain themselves. With no command (or an unknown one) the program prints a usage line and finishes with **exit code 1**, so scripts can tell it failed. Setting `process.exitCode = 1` does that while still letting the program end normally.
+
+All the logic lives in a `run(args)` function, so it's easy to test with any arguments.$cq$, $cq$Fill in `run(args)` in `index.js`:
+
+1. Take the command from `args[0]`.
+2. If there is **no command**: print the `USAGE` text and set `process.exitCode = 1`.
+3. If the command is `add`, `list` or `remove`: print `Coming soon: <command>`.
+4. Any other command: print `Unknown command: <command>`, then the `USAGE` text, and set `process.exitCode = 1`.
+
+This step runs as plain `node index.js` (no arguments), so the program should print:
+
+```
+Usage: node index.js <add|list|remove> [text]
+```$cq$, $cq$`const [command] = args;` then `if (!command) { ... return; }`. An array helps: `["add", "list", "remove"].includes(command)`.$cq$, $cq$const USAGE = "Usage: node index.js <add|list|remove> [text]";
+
+function run(args) {
+  // Step 1: read the command and print usage when it's missing or unknown
+}
+
+run(process.argv.slice(2));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"With no command, the usage line prints","value":"Usage: node index.js <add|list|remove> [text]"},{"type":"exitcode","name":"The exit code is 1","value":"1"},{"type":"expr","name":"Known commands say they're coming soon","value":"(run([\"list\"]), $logs().at(-1) === \"Coming soon: list\")"},{"type":"expr","name":"Unknown commands are reported with usage","value":"(run([\"fly\"]), $logs().slice(-2).join(\"\\n\") === \"Unknown command: fly\\nUsage: node index.js <add|list|remove> [text]\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-cli-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Adding Notes$cq$, $cq$Time to save something! Notes live in `notes.json` as a simple array of strings:
+
+```json
+["buy oat milk", "water the ferns"]
+```
+
+Two small helpers keep the file handling in one place:
+
+- `loadNotes()` returns `[]` when the file doesn't exist yet (check with `fs.existsSync`), otherwise the parsed array.
+- `saveNotes(notes)` writes the array back with `JSON.stringify(notes, null, 2)`.
+
+A note's text can be several words. The shell splits them into separate arguments, so glue them back together:
+
+```js
+const [command, ...rest] = ["add", "feed", "the", "cat"];
+const text = rest.join(" "); // "feed the cat"
+```
+
+Sync file functions are a fine choice here: a CLI does one job and exits, so there's nothing else to keep waiting.$cq$, $cq$Add `import fs from "node:fs";` at the top and a `NOTES_FILE` constant set to `"notes.json"`. Then:
+
+1. Write `loadNotes()` and `saveNotes(notes)` as described in the theory.
+2. Handle the `add` command in `run(args)`: join the remaining arguments with spaces.
+   - If the text is empty, print `Please give the note some text.` and set `process.exitCode = 1`.
+   - Otherwise load the notes, push the text, save, and print `Added note #<n>: <text>`, where `n` is the new number of notes.
+3. `list` and `remove` keep printing `Coming soon: <command>`.
+
+This step runs as `node index.js add buy oat milk` with no `notes.json` yet, so it should print:
+
+```
+Added note #1: buy oat milk
+```$cq$, $cq$`const [command, ...rest] = args;` and `const text = rest.join(" ").trim();`. In `loadNotes`, `if (!fs.existsSync(NOTES_FILE)) return [];`.$cq$, $cq$const USAGE = "Usage: node index.js <add|list|remove> [text]";
+
+// Step 2: import fs, add NOTES_FILE, loadNotes() and saveNotes(notes)
+
+function run(args) {
+  const [command] = args;
+
+  if (!command) {
+    console.log(USAGE);
+    process.exitCode = 1;
+    return;
+  }
+
+  // Step 2: handle the add command here
+
+  if (["add", "list", "remove"].includes(command)) {
+    console.log(`Coming soon: ${command}`);
+  } else {
+    console.log(`Unknown command: ${command}`);
+    console.log(USAGE);
+    process.exitCode = 1;
+  }
+}
+
+run(process.argv.slice(2));$cq$, $cq$==> .argv <==
+add buy oat milk$cq$, $cq$[{"type":"output","name":"The note is added","value":"Added note #1: buy oat milk"},{"type":"expr","name":"notes.json holds the note","value":"JSON.stringify(JSON.parse($file(\"notes.json\"))) === '[\"buy oat milk\"]'"},{"type":"expr","name":"A second add appends to the file","value":"(run([\"add\", \"water\", \"the\", \"ferns\"]), JSON.parse($file(\"notes.json\"))[1] === \"water the ferns\" && $logs().at(-1) === \"Added note #2: water the ferns\")"},{"type":"expr","name":"add with no text explains what's missing","value":"(run([\"add\"]), $logs().at(-1) === \"Please give the note some text.\" && process.exitCode === 1)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-cli-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Listing Notes$cq$, $cq$Saved notes aren't much use if you can't see them. The `list` command prints them **numbered from 1**, because people count from 1, not 0:
+
+```js
+["sharpen pencils", "call the vet"].forEach((note, i) => {
+  console.log(`${i + 1}. ${note}`);
+});
+```
+
+```
+1. sharpen pencils
+2. call the vet
+```
+
+Those numbers matter: in the next step, `remove 2` will use them to pick a note.
+
+Think about the empty case too. A blank screen leaves people wondering whether the command worked at all. A friendly message that also says what to do next is much better. Running `list` with nothing saved isn't an error, so the exit code stays 0.$cq$, $cq$Handle the `list` command in `run(args)`:
+
+- Load the notes with `loadNotes()`.
+- If there are none, print `No notes yet. Add one with: node index.js add <text>`.
+- Otherwise print `Your notes:` and then one line per note: `<number>. <text>`, starting at 1.
+
+`remove` still prints `Coming soon: remove`.
+
+This step starts with three saved notes and runs as `node index.js list`, so it should print:
+
+```
+Your notes:
+1. buy oat milk
+2. water the ferns
+3. return library books
+```$cq$, $cq$Add `if (command === "list") { ... return; }` next to the `add` block, and use `forEach((note, i) => ...)` with `i + 1`.$cq$, $cq$import fs from "node:fs";
+
+const USAGE = "Usage: node index.js <add|list|remove> [text]";
+const NOTES_FILE = "notes.json";
+
+function loadNotes() {
+  if (!fs.existsSync(NOTES_FILE)) return [];
+  return JSON.parse(fs.readFileSync(NOTES_FILE, "utf8"));
+}
+
+function saveNotes(notes) {
+  fs.writeFileSync(NOTES_FILE, JSON.stringify(notes, null, 2));
+}
+
+function run(args) {
+  const [command, ...rest] = args;
+
+  if (!command) {
+    console.log(USAGE);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (command === "add") {
+    const text = rest.join(" ").trim();
+    if (!text) {
+      console.log("Please give the note some text.");
+      process.exitCode = 1;
+      return;
+    }
+    const notes = loadNotes();
+    notes.push(text);
+    saveNotes(notes);
+    console.log(`Added note #${notes.length}: ${text}`);
+    return;
+  }
+
+  // Step 3: handle the list command here
+
+  if (["list", "remove"].includes(command)) {
+    console.log(`Coming soon: ${command}`);
+  } else {
+    console.log(`Unknown command: ${command}`);
+    console.log(USAGE);
+    process.exitCode = 1;
+  }
+}
+
+run(process.argv.slice(2));$cq$, $cq$==> .argv <==
+list
+
+==> notes.json <==
+[
+  "buy oat milk",
+  "water the ferns",
+  "return library books"
+]$cq$, $cq$[{"type":"output","name":"The notes are listed with numbers","value":"Your notes:\\n1. buy oat milk\\n2. water the ferns\\n3. return library books"},{"type":"exitcode","name":"list ends with exit code 0","value":"0"},{"type":"expr","name":"A newly added note shows up as number 4","value":"(run([\"add\", \"oil\", \"the\", \"bike\"]), run([\"list\"]), $logs().at(-1) === \"4. oil the bike\")"},{"type":"expr","name":"An empty list prints the friendly message","value":"typeof saveNotes === \"function\" && (saveNotes([]), run([\"list\"]), $logs().at(-1) === \"No notes yet. Add one with: node index.js add <text>\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-cli-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Removing Notes$cq$, $cq$The last command, `remove <n>`, deletes a note by the number `list` shows. It's the riskiest command, so check the input before changing anything:
+
+```js
+const n = Number("2");    // 2
+Number("two");            // NaN
+Number.isInteger(2.5);    // false
+```
+
+- Not a whole number (or missing)? Explain how to use the command.
+- A number, but no such note? Say so, and say how many notes there are.
+
+Only when the input passes both checks do you touch the file. `splice` removes the item and hands it back, which is handy for the confirmation message:
+
+```js
+const shelf = ["atlas", "cookbook", "diary"];
+const [removed] = shelf.splice(1, 1); // "cookbook"
+```
+
+Remember the user's numbers start at 1 while array indexes start at 0: note `n` lives at index `n - 1`. Every error message should end with exit code 1.$cq$, $cq$Handle the `remove` command in `run(args)`:
+
+1. Turn `rest[0]` into a number. If it isn't an integer, print `Please give a note number, e.g. node index.js remove 2` and set `process.exitCode = 1`.
+2. Load the notes. If the number is below 1 or above the number of notes, print `There is no note #<n>. You have <count> notes.` and set `process.exitCode = 1`.
+3. Otherwise remove that note, save, and print `Removed note #<n>: <text>`.
+
+This step starts with three saved notes and runs as `node index.js remove 2`, so it should print:
+
+```
+Removed note #2: water the ferns
+```$cq$, $cq$`const n = Number(rest[0]); if (!Number.isInteger(n)) { ... }` then `const [removed] = notes.splice(n - 1, 1);`.$cq$, $cq$import fs from "node:fs";
+
+const USAGE = "Usage: node index.js <add|list|remove> [text]";
+const NOTES_FILE = "notes.json";
+
+function loadNotes() {
+  if (!fs.existsSync(NOTES_FILE)) return [];
+  return JSON.parse(fs.readFileSync(NOTES_FILE, "utf8"));
+}
+
+function saveNotes(notes) {
+  fs.writeFileSync(NOTES_FILE, JSON.stringify(notes, null, 2));
+}
+
+function run(args) {
+  const [command, ...rest] = args;
+
+  if (!command) {
+    console.log(USAGE);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (command === "add") {
+    const text = rest.join(" ").trim();
+    if (!text) {
+      console.log("Please give the note some text.");
+      process.exitCode = 1;
+      return;
+    }
+    const notes = loadNotes();
+    notes.push(text);
+    saveNotes(notes);
+    console.log(`Added note #${notes.length}: ${text}`);
+    return;
+  }
+
+  if (command === "list") {
+    const notes = loadNotes();
+    if (notes.length === 0) {
+      console.log("No notes yet. Add one with: node index.js add <text>");
+      return;
+    }
+    console.log("Your notes:");
+    notes.forEach((note, i) => console.log(`${i + 1}. ${note}`));
+    return;
+  }
+
+  if (command === "remove") {
+    // Step 4: validate the number, remove the note and save
+    console.log(`Coming soon: ${command}`);
+  } else {
+    console.log(`Unknown command: ${command}`);
+    console.log(USAGE);
+    process.exitCode = 1;
+  }
+}
+
+run(process.argv.slice(2));$cq$, $cq$==> .argv <==
+remove 2
+
+==> notes.json <==
+[
+  "buy oat milk",
+  "water the ferns",
+  "return library books"
+]$cq$, $cq$[{"type":"output","name":"Note 2 is removed","value":"Removed note #2: water the ferns"},{"type":"exitcode","name":"A successful remove ends with exit code 0","value":"0"},{"type":"expr","name":"notes.json no longer has the note","value":"JSON.stringify(JSON.parse($file(\"notes.json\"))) === '[\"buy oat milk\",\"return library books\"]'"},{"type":"expr","name":"A number that's too big is explained","value":"(run([\"remove\", \"9\"]), $logs().at(-1) === \"There is no note #9. You have 2 notes.\" && process.exitCode === 1)"},{"type":"expr","name":"A missing or non-numeric number is explained","value":"(process.exitCode = 0, run([\"remove\", \"abc\"]), run([\"remove\"]), $logs().slice(-2).every((l) => l === \"Please give a note number, e.g. node index.js remove 2\") && process.exitCode === 1)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$nd-http$cq$, $cq$HTTP Servers$cq$, $cq$## A server with node:http
+```js
+import http from "node:http";
+
+const server = http.createServer((req, res) => {
+  res.end("Hello, visitor");
+});
+
+server.listen(3000, () => {
+  console.log("Listening on port 3000");
+});
+```
+The function runs once per request. `res.end()` sends the reply and finishes it.
+
+## Routing on method and path
+```js
+const url = new URL(req.url, "http://localhost");
+
+if (req.method === "GET" && url.pathname === "/menu") {
+  res.end("Soup of the day");
+}
+url.searchParams.get("size"); // "?size=large" → "large", missing → null
+```
+
+## Status codes and headers
+```js
+res.statusCode = 404;
+res.setHeader("Content-Type", "text/plain; charset=utf-8");
+res.end("Not here");
+
+res.writeHead(201, { "Content-Type": "text/plain" });
+res.end("Created");
+```
+| Code | Meaning |
+|---|---|
+| `200` | OK (default) |
+| `201` | Created |
+| `400` | Bad request |
+| `401` | Not signed in |
+| `403` | Forbidden |
+| `404` | Not found |
+| `500` | Server error |
+
+## Sending JSON
+```js
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
+
+sendJson(res, 200, { open: true });
+sendJson(res, 404, { error: "Not found" });
+```
+
+## Reading a request body
+```js
+let body = "";
+req.on("data", (chunk) => {
+  body += chunk;
+});
+req.on("end", () => {
+  try {
+    const data = JSON.parse(body);
+    sendJson(res, 201, data);
+  } catch {
+    sendJson(res, 400, { error: "Invalid JSON" });
+  }
+});
+```
+Use the body only inside the `"end"` handler.
+
+## Always reply
+Every request must end with `res.end()`. A branch that forgets to reply leaves the visitor waiting forever.$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-http-server$cq$, $cq$theory_practice$cq$, $cq$Your First Web Server$cq$, $cq$A web server is a program that waits for **requests** and sends back **responses**. Node has one built in: the `node:http` module.
+
+`http.createServer()` takes a function that runs once for every request. It receives two objects:
+
+- `req` (the request): what the visitor asked for
+- `res` (the response): what you send back
+
+Calling `res.end(text)` sends the text and finishes the response. Then `server.listen(port, callback)` starts waiting for visitors on that port. The callback runs once the server is ready, which is a good moment to print a message.
+
+```js
+import http from "node:http";
+
+const server = http.createServer((req, res) => {
+  res.end("Welcome to the greenhouse");
+});
+
+server.listen(3000, () => {
+  console.log("Greenhouse server is up");
+});
+```
+
+On your own computer you could now open `http://localhost:3000` in a browser. In CodeQuest, the tests play the browser: they send requests to your server and read the replies.
+
+A server keeps running until you stop it, so the program doesn't end by itself like the scripts you wrote before.$cq$, $cq$Build a server for a bakery in `index.js`:
+
+1. Every request gets the response text `Fresh bread is ready!` (use `res.end`).
+2. Listen on port `3000`.
+3. When the server is ready, print `Bakery server on http://localhost:3000`.$cq$, $cq$Call `res.end("Fresh bread is ready!")` inside the request function, then `server.listen(3000, () => { ... })` with a `console.log` inside.$cq$, $cq$import http from "node:http";
+
+const server = http.createServer((req, res) => {
+  // Send the reply here
+});
+
+// Start listening on port 3000 and print the ready message$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The ready message is printed","value":"Bakery server on http://localhost:3000"},{"type":"expr","name":"GET / gets the bread message","value":"(await $req(\"GET\", \"/\")).body === \"Fresh bread is ready!\""},{"type":"expr","name":"Any other path gets the same reply","value":"(await $req(\"GET\", \"/rolls\")).body === \"Fresh bread is ready!\""},{"type":"code","name":"You used http.createServer","value":"/createServer\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-routing-urls$cq$, $cq$theory_practice$cq$, $cq$Routing by URL and Method$cq$, $cq$Your server gets every request in the same function, so you decide what to send by looking at the request:
+
+- `req.method`: the HTTP method, like `"GET"` or `"POST"`
+- `req.url`: the path plus any query string, like `"/menu?day=friday"`
+
+To split the path from the query, turn `req.url` into a `URL` object. It needs a base address because `req.url` is only the part after the host:
+
+```js
+const url = new URL(req.url, "http://localhost");
+
+url.pathname;                  // "/menu"
+url.searchParams.get("day");   // "friday"
+url.searchParams.get("size");  // null (not in the URL)
+```
+
+Then branch with `if` statements. Choosing a reply based on the path is called **routing**:
+
+```js
+if (req.method === "GET" && url.pathname === "/menu") {
+  res.end("Soup and toast");
+} else {
+  res.end("Nothing here");
+}
+```
+
+`searchParams.get()` also decodes the text for you, so `?day=next%20week` gives `"next week"`.$cq$, $cq$Write a library server in `index.js` that listens on port `3000` and prints `Library server ready` when it starts.
+
+1. If the method is not `GET`, reply `Only GET requests, please`.
+2. `GET /` replies `Welcome to the Maple Street Library`.
+3. `GET /hours` replies `Open 9 to 5`.
+4. `GET /search?title=...` replies `Searching for: <title>`. With no `title`, reply `Searching for: everything`.
+5. Any other path replies `Page not found` (you'll set a proper status code in the next lesson).$cq$, $cq$Check `req.method !== "GET"` first. For the search, `url.searchParams.get("title") ?? "everything"` gives the fallback.$cq$, $cq$import http from "node:http";
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  // Add the method check and the other routes
+  if (url.pathname === "/") {
+    res.end("Welcome to the Maple Street Library");
+  } else {
+    res.end("Page not found");
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Library server ready");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /hours replies with the opening hours","value":"(await $req(\"GET\", \"/hours\")).body === \"Open 9 to 5\""},{"type":"expr","name":"GET /search reads the title","value":"(await $req(\"GET\", \"/search?title=Tide%20Tables\")).body === \"Searching for: Tide Tables\""},{"type":"expr","name":"GET /search without a title searches everything","value":"(await $req(\"GET\", \"/search\")).body === \"Searching for: everything\""},{"type":"expr","name":"Unknown paths reply Page not found","value":"(await $req(\"GET\", \"/basement\")).body === \"Page not found\""},{"type":"expr","name":"Other methods are refused","value":"(await $req(\"POST\", \"/hours\")).body === \"Only GET requests, please\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-status-headers$cq$, $cq$theory_practice$cq$, $cq$Status Codes and Headers$cq$, $cq$Every response carries a **status code** and some **headers** before the body. The status code tells the client how things went; headers describe the response.
+
+| Code | Meaning |
+|---|---|
+| `200` | OK (the default) |
+| `201` | Created |
+| `400` | Bad request |
+| `403` | Forbidden |
+| `404` | Not found |
+| `500` | Server error |
+
+You can set them one at a time before calling `res.end()`:
+
+```js
+res.statusCode = 404;
+res.setHeader("Content-Type", "text/plain; charset=utf-8");
+res.end("That shelf is empty");
+```
+
+Or all at once with `res.writeHead(status, headers)`:
+
+```js
+res.writeHead(200, {
+  "Content-Type": "text/html; charset=utf-8",
+  "X-Greenhouse": "Fern Room",
+});
+res.end("<h1>Ferns</h1>");
+```
+
+`Content-Type` tells the client what kind of body it's getting, so a browser knows whether to show plain text or render HTML. Header names are not case-sensitive, and names starting with `X-` are a common way to add your own.$cq$, $cq$Build a bike rental server in `index.js` on port `3000` (print `Bike rentals open` when it starts). Every response must have the headers `Content-Type: text/plain; charset=utf-8` and `X-Rental-Shop: Spokes`.
+
+1. `GET /bikes` → status `200`, body `3 bikes available`
+2. `GET /bikes/admin` → status `403`, body `Staff only`
+3. Anything else → status `404`, body `No such page`$cq$, $cq$Set both headers at the top of the request function with `res.setHeader`, then set `res.statusCode` in each branch.$cq$, $cq$import http from "node:http";
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  // Set the two headers for every response
+
+  if (url.pathname === "/bikes") {
+    res.end("3 bikes available");
+  } else {
+    res.end("No such page");
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Bike rentals open");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /bikes is 200 with the bike count","value":"(async () => { const r = await $req(\"GET\", \"/bikes\"); return r.status === 200 && r.body === \"3 bikes available\"; })()"},{"type":"expr","name":"Responses are plain text","value":"(await $req(\"GET\", \"/bikes\")).headers[\"content-type\"] === \"text/plain; charset=utf-8\""},{"type":"expr","name":"Responses carry X-Rental-Shop","value":"(await $req(\"GET\", \"/anything\")).headers[\"x-rental-shop\"] === \"Spokes\""},{"type":"expr","name":"GET /bikes/admin is 403 Staff only","value":"(async () => { const r = await $req(\"GET\", \"/bikes/admin\"); return r.status === 403 && r.body === \"Staff only\"; })()"},{"type":"expr","name":"Unknown paths are 404","value":"(async () => { const r = await $req(\"GET\", \"/helmets\"); return r.status === 404 && r.body === \"No such page\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-json-responses$cq$, $cq$theory_practice$cq$, $cq$Sending JSON$cq$, $cq$Most servers don't send sentences; they send **data** that other programs read. The usual format is JSON.
+
+`res.end()` only accepts text, so turn your data into a JSON string with `JSON.stringify()` and set the `Content-Type` to `application/json` so the client knows how to read it:
+
+```js
+const shelf = { genre: "Mystery", books: 42 };
+
+res.writeHead(200, { "Content-Type": "application/json" });
+res.end(JSON.stringify(shelf));
+```
+
+The client receives:
+
+```json
+{"genre":"Mystery","books":42}
+```
+
+Because every JSON route repeats the same three steps (status, header, stringify), it's worth wrapping them in a small helper:
+
+```js
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
+
+sendJson(res, 200, shelf);
+```
+
+Errors can be JSON too, like `{ "error": "Not found" }`. That way the client always gets the same kind of response and can show a helpful message.$cq$, $cq$Finish the weather station server in `index.js` (port `3000`).
+
+1. Complete `sendJson(res, status, data)`: it already sends `data` as JSON; make it also set the status code and `Content-Type: application/json`.
+2. `GET /readings` → `200` with the whole `readings` array (already done).
+3. `GET /readings/warmest` → `200` with the single reading that has the highest `tempC`.
+4. Anything else → `404` with `{ "error": "Not found" }`.$cq$, $cq$To find the warmest, sort a copy: `[...readings].sort((a, b) => b.tempC - a.tempC)[0]`, or loop and keep the biggest.$cq$, $cq$import http from "node:http";
+
+const readings = [
+  { station: "Harbor", tempC: 14, windKph: 22 },
+  { station: "Ridge", tempC: 6, windKph: 41 },
+  { station: "Valley", tempC: 17, windKph: 8 },
+];
+
+function sendJson(res, status, data) {
+  // Set the status code and the Content-Type header first
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  if (url.pathname === "/readings") {
+    sendJson(res, 200, readings);
+  } else {
+    // Add the /readings/warmest route above this one
+    sendJson(res, 404, { error: "Not found" });
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Weather station online");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /readings returns all three readings","value":"(await $req(\"GET\", \"/readings\")).json().length === 3"},{"type":"expr","name":"The Content-Type is application/json","value":"(await $req(\"GET\", \"/readings\")).headers[\"content-type\"].startsWith(\"application/json\")"},{"type":"expr","name":"GET /readings/warmest returns Valley","value":"(async () => { const r = await $req(\"GET\", \"/readings/warmest\"); return r.status === 200 && r.json().station === \"Valley\"; })()"},{"type":"expr","name":"Unknown paths get a 404 JSON error","value":"(async () => { const r = await $req(\"GET\", \"/radar\"); return r.status === 404 && r.json().error === \"Not found\"; })()"},{"type":"code","name":"You used JSON.stringify","value":"/JSON\\.stringify\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-request-body$cq$, $cq$theory_practice$cq$, $cq$Reading the Request Body$cq$, $cq$A `POST` request usually carries data in its **body**, for example a JSON form. With `node:http` the body doesn't arrive all at once: it streams in as chunks. `req` is an event emitter, so you listen for two events:
+
+- `"data"` fires for each chunk
+- `"end"` fires when the whole body has arrived
+
+```js
+let body = "";
+
+req.on("data", (chunk) => {
+  body += chunk;
+});
+
+req.on("end", () => {
+  const order = JSON.parse(body);
+  res.end(`Got an order for ${order.cups} cups`);
+});
+```
+
+Only use the body inside the `"end"` handler; before that it's incomplete.
+
+Clients can send broken JSON, and `JSON.parse` throws on it. Wrap it in `try`/`catch` and reply with `400 Bad Request` instead of letting the server crash:
+
+```js
+try {
+  const order = JSON.parse(body);
+  // ... handle the order
+} catch {
+  res.statusCode = 400;
+  res.end("That wasn't valid JSON");
+}
+```$cq$, $cq$Finish the pet shelter server in `index.js` (port `3000`). `sendJson` is ready to use.
+
+1. `POST /adoptions` with a JSON body like `{ "pet": "Biscuit", "adopter": "Ana" }`:
+   - read the body with `data`/`end` events and parse it
+   - push `{ pet, adopter }` into the `adoptions` array
+   - reply `201` with `{ "message": "Ana is adopting Biscuit!" }` (using the names sent)
+2. If the body isn't valid JSON, reply `400` with `{ "error": "Invalid JSON" }`.
+3. `GET /adoptions` replies `200` with the `adoptions` array (already done).$cq$, $cq$Inside `req.on("end", ...)`, put `JSON.parse(body)` in a `try` block and call `sendJson(res, 400, ...)` in the `catch`.$cq$, $cq$import http from "node:http";
+
+const adoptions = [];
+
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  if (req.method === "GET" && url.pathname === "/adoptions") {
+    sendJson(res, 200, adoptions);
+  } else if (req.method === "POST" && url.pathname === "/adoptions") {
+    // Replace this line: collect the body, parse it, save the adoption and reply 201
+    sendJson(res, 501, { error: "Not built yet" });
+  } else {
+    sendJson(res, 404, { error: "Not found" });
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Shelter server listening");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST /adoptions replies 201 with the message","value":"(async () => { const r = await $req(\"POST\", \"/adoptions\", { body: { pet: \"Biscuit\", adopter: \"Ana\" } }); return r.status === 201 && r.json().message === \"Ana is adopting Biscuit!\"; })()"},{"type":"expr","name":"New adoptions show up in GET /adoptions","value":"(async () => { await $req(\"POST\", \"/adoptions\", { body: { pet: \"Mochi\", adopter: \"Leo\" } }); return (await $req(\"GET\", \"/adoptions\")).json().some((a) => a.pet === \"Mochi\" && a.adopter === \"Leo\"); })()"},{"type":"expr","name":"Broken JSON gets a 400 error","value":"(async () => { const r = await $req(\"POST\", \"/adoptions\", { body: \"{oops\", headers: { \"content-type\": \"application/json\" } }); return r.status === 400 && r.json().error === \"Invalid JSON\"; })()"},{"type":"code","name":"You listened for the data event","value":"/\\.on\\(\\s*[\"']data[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-nd-http$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$The Moonrise Music Festival needs a lineup API, and you're building it with nothing but `node:http`. This one pulls together everything from the chapter: routing on method and path, query strings, status codes, JSON responses and reading a request body. Take it one route at a time and run often.$cq$, $cq$In `index.js`, build a server on port `3000` that prints `Festival API on port 3000` when it starts. Every response is JSON (`Content-Type: application/json`). Use the `acts` array from the starter.
+
+1. `GET /acts` → `200` with all acts. With `?stage=North`, only acts on that stage.
+2. `GET /acts/<id>` (for example `/acts/2`) → `200` with that act, or `404` with `{ "error": "Act not found" }`.
+3. `POST /acts` with a JSON body `{ "name": "...", "stage": "..." }` → add the act with `id` one higher than the largest existing id and reply `201` with the new act. If `name` or `stage` is missing (or the JSON is broken), reply `400` with `{ "error": "name and stage are required" }`.
+4. Anything else → `404` with `{ "error": "Not found" }`.$cq$, $cq$For `/acts/2`, check `url.pathname.startsWith("/acts/")` and use `Number(url.pathname.split("/")[2])`. Use `Math.max(...acts.map((a) => a.id)) + 1` for the next id.$cq$, $cq$import http from "node:http";
+
+const acts = [
+  { id: 1, name: "The Lanterns", stage: "North" },
+  { id: 2, name: "Echo Fox", stage: "South" },
+  { id: 3, name: "Paper Comets", stage: "North" },
+];
+
+const server = http.createServer((req, res) => {
+  // Route the requests here (replace this placeholder reply)
+  res.end("Coming soon");
+});
+
+server.listen(3000, () => {
+  console.log("Festival API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /acts lists all acts as JSON","value":"(async () => { const r = await $req(\"GET\", \"/acts\"); return r.json().length === 3 && r.headers[\"content-type\"].startsWith(\"application/json\"); })()"},{"type":"expr","name":"GET /acts?stage=North filters by stage","value":"(async () => { const list = (await $req(\"GET\", \"/acts?stage=North\")).json(); return list.length === 2 && list.every((a) => a.stage === \"North\"); })()"},{"type":"expr","name":"GET /acts/2 finds Echo Fox and /acts/99 is 404","value":"(async () => { const a = await $req(\"GET\", \"/acts/2\"); const b = await $req(\"GET\", \"/acts/99\"); return a.json().name === \"Echo Fox\" && b.status === 404 && b.json().error === \"Act not found\"; })()"},{"type":"expr","name":"POST /acts adds an act with the next id","value":"(async () => { const r = await $req(\"POST\", \"/acts\", { body: { name: \"Velvet Tide\", stage: \"South\" } }); return r.status === 201 && r.json().id === 4 && (await $req(\"GET\", \"/acts/4\")).json().name === \"Velvet Tide\"; })()"},{"type":"expr","name":"Missing fields get 400 and unknown paths 404","value":"(async () => { const a = await $req(\"POST\", \"/acts\", { body: { name: \"No Stage\" } }); const b = await $req(\"GET\", \"/tickets\"); return a.status === 400 && a.json().error === \"name and stage are required\" && b.status === 404 && b.json().error === \"Not found\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$nd-express$cq$, $cq$Express Basics$cq$, $cq$## Install and start
+```bash
+npm install express
+```
+```js
+import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send("Welcome!");
+});
+
+app.listen(3000, () => {
+  console.log("Ready on port 3000");
+});
+```
+Unregistered paths get an automatic `404` (`Cannot GET /path`).
+
+## Sending replies
+| Method | Sends |
+|---|---|
+| `res.send(text)` | Text or HTML |
+| `res.json(data)` | JSON with the right header |
+| `res.status(201)` | Sets the status (chainable) |
+| `res.sendStatus(204)` | Status only |
+
+```js
+res.status(404).json({ error: "Not found" });
+```
+
+## Route parameters
+```js
+app.get("/rooms/:id", (req, res) => {
+  const id = Number(req.params.id); // params are strings
+  const room = rooms.find((r) => r.id === id);
+  if (!room) {
+    return res.status(404).json({ error: "Room not found" });
+  }
+  res.json(room);
+});
+```
+
+## Query strings
+```js
+// GET /books?author=Okafor&max=3
+const { author, max } = req.query; // strings or undefined
+let results = books;
+if (author) results = results.filter((b) => b.author === author);
+if (max) results = results.slice(0, Number(max));
+res.json(results);
+```
+
+## JSON bodies
+```js
+app.use(express.json());
+
+app.post("/rsvps", (req, res) => {
+  const rsvp = { id: rsvps.length + 1, guest: req.body.guest };
+  rsvps.push(rsvp);
+  res.status(201).json(rsvp);
+});
+```
+
+## Routers in their own file
+```js
+// routes/rooms.js
+import express from "express";
+const router = express.Router();
+router.get("/", (req, res) => res.json(rooms));
+router.get("/:id", (req, res) => { /* ... */ });
+export default router;
+```
+```js
+// index.js
+import roomsRouter from "./routes/rooms.js";
+app.use("/api/rooms", roomsRouter);
+```
+`GET /api/rooms/2` reaches the router's `/:id` route.$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-express-intro$cq$, $cq$theory_practice$cq$, $cq$Meet Express$cq$, $cq$With `node:http`, every route meant another `if`, and you set headers and status codes by hand. **Express** is the most popular Node package for web servers, and it takes care of that busywork.
+
+CodeQuest has Express ready for you. On your own computer, you'd add it to a project first:
+
+```bash
+npm install express
+```
+
+An Express app registers one handler per route. `app.get(path, handler)` answers `GET` requests for that path, and `res.send()` sends the reply (it sets the `Content-Type` for you):
+
+```js
+import express from "express";
+
+const app = express();
+
+app.get("/exhibits", (req, res) => {
+  res.send("Fossils, Maps, Clocks");
+});
+
+app.listen(3000, () => {
+  console.log("Museum guide ready");
+});
+```
+
+The handler gets the same `req` and `res` you know, with extra helpers added. Paths you didn't register get an automatic `404` with the text `Cannot GET /path`, so you don't need a catch-all `else` anymore.$cq$, $cq$Build the coffee roaster's site with Express in `index.js`:
+
+1. `GET /` replies `Welcome to Ember Roasters`.
+2. `GET /beans` replies `Today: Ethiopia, Colombia, Sumatra`.
+3. Listen on port `3000` and print `Roastery open on port 3000` when ready.
+
+Other paths should get Express's automatic 404.$cq$, $cq$Add a second `app.get("/beans", (req, res) => { ... })`, then call `app.listen(3000, () => console.log(...))`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send("Welcome to Ember Roasters");
+});
+
+// Add the /beans route
+
+// Start the server on port 3000$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The ready message is printed","value":"Roastery open on port 3000"},{"type":"expr","name":"GET / welcomes visitors","value":"(await $req(\"GET\", \"/\")).body === \"Welcome to Ember Roasters\""},{"type":"expr","name":"GET /beans lists the beans","value":"(await $req(\"GET\", \"/beans\")).body === \"Today: Ethiopia, Colombia, Sumatra\""},{"type":"expr","name":"Unknown paths get a 404","value":"(await $req(\"GET\", \"/tea\")).status === 404"},{"type":"code","name":"You imported express","value":"/from\\s+[\"']express[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-route-params$cq$, $cq$theory_practice$cq$, $cq$Route Parameters$cq$, $cq$An online shop can't write a separate route for every product. Instead, part of the path becomes a **route parameter**: a name starting with `:` that matches whatever is in that spot.
+
+```js
+app.get("/rooms/:roomId", (req, res) => {
+  res.send(`You picked room ${req.params.roomId}`);
+});
+```
+
+A request to `/rooms/7` fills `req.params` with `{ roomId: "7" }`. A path can have several parameters, like `/rooms/:roomId/seats/:seat`.
+
+Parameters are always **strings**. If your data uses number ids, convert first, or `===` will never match:
+
+```js
+const id = Number(req.params.roomId);
+const room = rooms.find((r) => r.id === id);
+```
+
+When nothing matches, answer with `404`. In Express, `res.status(code)` sets the status and returns `res`, so you can chain it, and `res.json(data)` sends JSON with the right header:
+
+```js
+if (!room) {
+  return res.status(404).json({ error: "Room not found" });
+}
+res.json(room);
+```
+
+The `return` stops the handler so it doesn't try to send a second reply.$cq$, $cq$In `index.js`, add two routes to the plant shop (port `3000`):
+
+1. `GET /plants/:id` → the plant with that id as JSON, or `404` with `{ "error": "Plant not found" }`.
+2. `GET /plants/:id/water` → the text `Water <name> every <waterDays> days`, for example `Water Snake Plant every 14 days`. Unknown id: `404` with `{ "error": "Plant not found" }`.$cq$, $cq$Convert with `Number(req.params.id)` before comparing to `p.id`. A small `findPlant(req)` helper avoids repeating the lookup.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const plants = [
+  { id: 1, name: "Fiddle Leaf Fig", waterDays: 7 },
+  { id: 2, name: "Snake Plant", waterDays: 14 },
+  { id: 3, name: "Boston Fern", waterDays: 3 },
+];
+
+app.get("/plants", (req, res) => {
+  res.json(plants);
+});
+
+// Add GET /plants/:id and GET /plants/:id/water
+
+app.listen(3000, () => {
+  console.log("Plant shop on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /plants/2 returns the Snake Plant","value":"(async () => { const p = (await $req(\"GET\", \"/plants/2\")).json(); return p.id === 2 && p.name === \"Snake Plant\"; })()"},{"type":"expr","name":"An unknown id is a 404 with an error","value":"(async () => { const r = await $req(\"GET\", \"/plants/99\"); return r.status === 404 && r.json().error === \"Plant not found\"; })()"},{"type":"expr","name":"GET /plants/3/water gives watering advice","value":"(await $req(\"GET\", \"/plants/3/water\")).body === \"Water Boston Fern every 3 days\""},{"type":"code","name":"You read req.params","value":"/req\\.params/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-query-strings$cq$, $cq$theory_practice$cq$, $cq$Query Strings$cq$, $cq$Route parameters pick **one** thing; query strings **tune** a request: filter, sort, search. Express parses the part after `?` into `req.query` for you:
+
+```js
+// GET /books?author=Okafor&max=3
+app.get("/books", (req, res) => {
+  req.query.author;  // "Okafor"
+  req.query.max;     // "3" (a string!)
+  req.query.year;    // undefined (not sent)
+});
+```
+
+Two things to remember:
+
+1. Every value is a **string**, so convert numbers with `Number()`.
+2. Any key can be missing, so give it a sensible default or skip that filter.
+
+A common pattern is to start with the full list and narrow it down one filter at a time:
+
+```js
+let results = books;
+if (req.query.author) {
+  results = results.filter((b) => b.author === req.query.author);
+}
+if (req.query.max) {
+  results = results.slice(0, Number(req.query.max));
+}
+res.json(results);
+```
+
+With no query at all, the client simply gets everything.$cq$, $cq$In `index.js`, make `GET /trails` (port `3000`) support two optional filters and reply with the matching trails as JSON:
+
+- `difficulty`: keep only trails with that exact difficulty, e.g. `/trails?difficulty=easy`
+- `maxKm`: keep only trails with `km` less than or equal to that number, e.g. `/trails?maxKm=8`
+
+Both can be used together. With no query, return all trails.$cq$, $cq$Start with `let results = trails;` and add one `if` per filter. Compare `t.km <= Number(req.query.maxKm)`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const trails = [
+  { name: "Fern Gully Loop", km: 4, difficulty: "easy" },
+  { name: "Cedar Ridge", km: 12, difficulty: "hard" },
+  { name: "Lakeshore Path", km: 7, difficulty: "easy" },
+  { name: "Falcon Climb", km: 9, difficulty: "hard" },
+  { name: "Meadow Wander", km: 6, difficulty: "moderate" },
+];
+
+app.get("/trails", (req, res) => {
+  // Filter by req.query.difficulty and req.query.maxKm
+  res.json(trails);
+});
+
+app.listen(3000, () => {
+  console.log("Trail finder on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"With no query, all 5 trails come back","value":"(await $req(\"GET\", \"/trails\")).json().length === 5"},{"type":"expr","name":"?difficulty=easy keeps the 2 easy trails","value":"(async () => { const list = (await $req(\"GET\", \"/trails?difficulty=easy\")).json(); return list.length === 2 && list.every((t) => t.difficulty === \"easy\"); })()"},{"type":"expr","name":"?maxKm=8 keeps trails of 8 km or less","value":"(async () => { const list = (await $req(\"GET\", \"/trails?maxKm=8\")).json(); return list.length === 3 && list.every((t) => t.km <= 8); })()"},{"type":"expr","name":"Both filters work together","value":"(async () => { const list = (await $req(\"GET\", \"/trails?difficulty=easy&maxKm=5\")).json(); return list.length === 1 && list[0].name === \"Fern Gully Loop\"; })()"},{"type":"code","name":"You read req.query","value":"/req\\.query/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-express-json$cq$, $cq$theory_practice$cq$, $cq$Receiving JSON in Express$cq$, $cq$Remember collecting `data` chunks and calling `JSON.parse` by hand? Express does it in one line. `express.json()` reads JSON request bodies and puts the parsed object on `req.body`:
+
+```js
+const app = express();
+app.use(express.json());
+```
+
+`app.use()` runs it for every request, so add it before your routes. Now a `POST` handler can read the data directly:
+
+```js
+app.post("/rsvps", (req, res) => {
+  const rsvp = { id: rsvps.length + 1, guest: req.body.guest };
+  rsvps.push(rsvp);
+  res.status(201).json(rsvp);
+});
+```
+
+`201 Created` is the status that says "I made something new". Replying with the new item (including its `id`) lets the client know exactly what was saved.
+
+Without `app.use(express.json())`, `req.body` is `undefined` and reading `req.body.guest` crashes the handler, so this line is the first thing to check when a `POST` route misbehaves.$cq$, $cq$In `index.js`, let members add games to the board game club (port `3000`):
+
+1. Turn on JSON body parsing with `express.json()`.
+2. `POST /games` with a body like `{ "title": "Azul", "players": 4 }` creates `{ id, title, players }`, where `id` is `games.length + 1`, pushes it into `games` and replies `201` with the new game as JSON.
+3. `GET /games` already lists all games.$cq$, $cq$Add `app.use(express.json());` right after `const app = express();`, then `app.post("/games", ...)` that ends with `res.status(201).json(game)`.$cq$, $cq$import express from "express";
+
+const app = express();
+// Turn on JSON body parsing here
+
+const games = [
+  { id: 1, title: "Carcassonne", players: 5 },
+  { id: 2, title: "Codenames", players: 8 },
+];
+
+app.get("/games", (req, res) => {
+  res.json(games);
+});
+
+// Add POST /games
+
+app.listen(3000, () => {
+  console.log("Game club on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST /games replies 201 with the new game","value":"(async () => { const r = await $req(\"POST\", \"/games\", { body: { title: \"Azul\", players: 4 } }); const g = r.json(); return r.status === 201 && g.id === 3 && g.title === \"Azul\" && g.players === 4; })()"},{"type":"expr","name":"The new game appears in GET /games","value":"(async () => { await $req(\"POST\", \"/games\", { body: { title: \"Wingspan\", players: 5 } }); return (await $req(\"GET\", \"/games\")).json().some((g) => g.title === \"Wingspan\"); })()"},{"type":"code","name":"You used express.json()","value":"/express\\.json\\(\\)/"},{"type":"code","name":"You set the 201 status","value":"/status\\(\\s*201\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-express-router$cq$, $cq$theory_practice$cq$, $cq$Splitting Routes with Router$cq$, $cq$As an app grows, one file full of routes gets hard to read. `express.Router()` creates a mini app that holds a group of related routes, which you can keep in its own file:
+
+```js
+// routes/rooms.js
+import express from "express";
+
+const router = express.Router();
+
+router.get("/", (req, res) => {
+  res.json(["Lobby", "Garden"]);
+});
+
+router.get("/:name", (req, res) => {
+  res.send(`Visiting the ${req.params.name}`);
+});
+
+export default router;
+```
+
+Notice the paths inside the router are short: `/` and `/:name`. The full path comes from where you **mount** it in `index.js`:
+
+```js
+import roomsRouter from "./routes/rooms.js";
+
+app.use("/api/rooms", roomsRouter);
+```
+
+Now `GET /api/rooms` reaches the router's `/` route, and `GET /api/rooms/Garden` reaches `/:name`. Moving the whole group somewhere else only means changing one line.$cq$, $cq$The space station app has two files.
+
+In `routes/crew.js`:
+1. Add `GET /:name` → the crew member with that exact `name` as JSON, or `404` with `{ "error": "Crew member not found" }`. (`GET /` is already done, and the file already exports the router.)
+
+In `index.js`:
+2. Import the router from `./routes/crew.js` and mount it at `/api/crew`.
+
+Keep `GET /status` working.$cq$, $cq$In `index.js`: `import crewRouter from "./routes/crew.js";` then `app.use("/api/crew", crewRouter);`.$cq$, $cq$==> index.js <==
+import express from "express";
+
+const app = express();
+
+// Import and mount the crew router at /api/crew
+
+app.get("/status", (req, res) => {
+  res.send("All systems nominal");
+});
+
+app.listen(3000, () => {
+  console.log("Station control on port 3000");
+});
+
+==> routes/crew.js <==
+import express from "express";
+
+const router = express.Router();
+
+const crew = [
+  { name: "Kai", role: "Pilot" },
+  { name: "Noor", role: "Engineer" },
+  { name: "Tamsin", role: "Botanist" },
+];
+
+router.get("/", (req, res) => {
+  res.json(crew);
+});
+
+// Add GET /:name
+
+export default router;$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /api/crew lists the crew","value":"(await $req(\"GET\", \"/api/crew\")).json().length === 3"},{"type":"expr","name":"GET /api/crew/Noor finds the engineer","value":"(await $req(\"GET\", \"/api/crew/Noor\")).json().role === \"Engineer\""},{"type":"expr","name":"An unknown name is a 404","value":"(async () => { const r = await $req(\"GET\", \"/api/crew/Zed\"); return r.status === 404 && r.json().error === \"Crew member not found\"; })()"},{"type":"expr","name":"GET /status still works","value":"(await $req(\"GET\", \"/status\")).body === \"All systems nominal\""},{"type":"code","name":"You mounted the router at /api/crew","value":"/app\\.use\\(\\s*[\"']\\/api\\/crew[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-nd-express$cq$, $cq$mastery$cq$, $cq$Recap: Express Basics$cq$, $cq$Time to put Express to work. In this chapter you learned to:
+
+- answer routes with `app.get()` and `res.send()`
+- read route parameters from `req.params` (and convert them with `Number()`)
+- filter with optional `req.query` values
+- accept JSON with `express.json()` and reply `201` with `res.status(201).json()`
+- group routes in an `express.Router()` and mount them with `app.use()`
+
+The city museum needs an exhibits API that uses all of it.$cq$, $cq$Build the museum API across two files (server on port `3000`).
+
+In `routes/exhibits.js`, the router (exported as default) handles:
+1. `GET /` → all exhibits as JSON; with `?room=...`, only exhibits in that room.
+2. `GET /:id` → the exhibit with that id, or `404` with `{ "error": "Exhibit not found" }`.
+3. `POST /` with `{ "title": "...", "room": "..." }` → create `{ id, title, room }` with `id` = `exhibits.length + 1`, reply `201` with it.
+
+In `index.js`:
+4. Turn on `express.json()` and mount the router at `/api/exhibits`.$cq$, $cq$`app.use(express.json())` must come before `app.use("/api/exhibits", exhibitsRouter)` so `req.body` is ready inside the router.$cq$, $cq$==> index.js <==
+import express from "express";
+
+const app = express();
+
+// Turn on JSON parsing and mount the exhibits router at /api/exhibits
+
+app.listen(3000, () => {
+  console.log("Museum API on port 3000");
+});
+
+==> routes/exhibits.js <==
+import express from "express";
+
+const router = express.Router();
+
+const exhibits = [
+  { id: 1, title: "Clockwork Birds", room: "East" },
+  { id: 2, title: "Lost Maps", room: "West" },
+  { id: 3, title: "Glass Insects", room: "East" },
+];
+
+// Add the three routes
+
+export default router;$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /api/exhibits lists all exhibits","value":"(await $req(\"GET\", \"/api/exhibits\")).json().length === 3"},{"type":"expr","name":"?room=East filters by room","value":"(async () => { const list = (await $req(\"GET\", \"/api/exhibits?room=East\")).json(); return list.length === 2 && list.every((e) => e.room === \"East\"); })()"},{"type":"expr","name":"GET /api/exhibits/2 finds Lost Maps, /99 is 404","value":"(async () => { const a = await $req(\"GET\", \"/api/exhibits/2\"); const b = await $req(\"GET\", \"/api/exhibits/99\"); return a.json().title === \"Lost Maps\" && b.status === 404 && b.json().error === \"Exhibit not found\"; })()"},{"type":"expr","name":"POST /api/exhibits creates an exhibit","value":"(async () => { const r = await $req(\"POST\", \"/api/exhibits\", { body: { title: \"Moon Rocks\", room: \"North\" } }); return r.status === 201 && r.json().id === 4 && (await $req(\"GET\", \"/api/exhibits/4\")).json().title === \"Moon Rocks\"; })()"},{"type":"code","name":"You used express.Router()","value":"/express\\.Router\\(\\)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-express$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$nd-middleware$cq$, $cq$Middleware$cq$, $cq$## A middleware function
+```js
+function logger(req, res, next) {
+  console.log(`${req.method} ${req.path}`);
+  next();
+}
+
+app.use(logger); // runs for every request
+```
+Each middleware must either reply or call `next()`.
+
+## Order matters
+```js
+app.use(logger);           // 1. every request
+app.use(express.json());   // 2. parse bodies
+app.get("/items", ...);    // 3. routes
+app.use(notFound);         // 4. nothing matched
+app.use(errorHandler);     // 5. errors, always last
+```
+
+## Route-level middleware
+```js
+function requireTicket(req, res, next) {
+  if (!req.get("x-ticket")) {
+    return res.status(401).json({ error: "Ticket required" });
+  }
+  next();
+}
+
+app.get("/backstage", requireTicket, (req, res) => {
+  res.send("Welcome backstage");
+});
+```
+`req.get(name)` reads a request header.
+
+## Validation
+```js
+function validateBooking(body) {
+  if (typeof body.name !== "string" || body.name.trim() === "") {
+    return "name is required";
+  }
+  if (!Number.isInteger(body.nights) || body.nights < 1) {
+    return "nights must be at least 1";
+  }
+  return null;
+}
+
+const error = validateBooking(req.body);
+if (error) return res.status(400).json({ error });
+```
+
+## Throwing errors with a status
+```js
+const err = new Error("Ticket not found");
+err.status = 404;
+throw err; // async handlers that reject work too
+```
+
+## 404 catch-all and error handler
+```js
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+app.use((err, req, res, next) => {
+  const status = err.status ?? 500;
+  if (status === 500) console.error(err.message);
+  res.status(status).json({
+    error: status === 500 ? "Something went wrong" : err.message,
+  });
+});
+```
+| Parameters | Kind |
+|---|---|
+| `(req, res, next)` | Normal middleware |
+| `(err, req, res, next)` | Error handler |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-middleware-intro$cq$, $cq$theory_practice$cq$, $cq$What Is Middleware?$cq$, $cq$In Express, a request passes through a line of functions before a route answers it. Each function in that line is **middleware**. You've already used one: `express.json()`.
+
+A middleware function gets three arguments: `req`, `res` and `next`. It can look at the request, change it, or reply early. When it's done, it calls `next()` to hand the request to the next function in line:
+
+```js
+function stamp(req, res, next) {
+  req.arrivedAt = "morning shift";
+  next();
+}
+
+app.use(stamp);
+
+app.get("/tickets", (req, res) => {
+  res.send(`Sold during the ${req.arrivedAt}`);
+});
+```
+
+`app.use(fn)` runs the middleware for **every** request, whatever the path or method.
+
+If a middleware neither replies nor calls `next()`, the request just hangs: the visitor waits forever. So every middleware must do one or the other.
+
+A classic first middleware is a **logger** that prints each request as it arrives, using `req.method` and `req.path`. It's the quickest way to see what your server is actually receiving.$cq$, $cq$In `index.js`, add a request logger to the recipe box server (port `3000`):
+
+1. Write a function named `logger(req, res, next)` that prints `[log] <METHOD> <path>`, for example `[log] GET /recipes`, then calls `next()`.
+2. Register it with `app.use(logger)` before the routes.
+
+Every request should be logged, even ones for paths that don't exist.$cq$, $cq$Inside `logger`, print a template literal built from `req.method` and `req.path` (starting with `[log] `), then call `next();`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+// Write the logger middleware and register it here
+
+app.get("/recipes", (req, res) => {
+  res.json(["Lemon Drizzle", "Mushroom Risotto", "Tomato Soup"]);
+});
+
+app.listen(3000, () => {
+  console.log("Recipe box on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"logger is a function","value":"typeof logger === \"function\""},{"type":"expr","name":"GET /recipes is logged","value":"(async () => { await $req(\"GET\", \"/recipes\"); return $logs().includes(\"[log] GET /recipes\"); })()"},{"type":"expr","name":"The route still answers after the logger","value":"(async () => { const r = await $req(\"GET\", \"/recipes\"); return r.status === 200 && r.json().length === 3; })()"},{"type":"expr","name":"Unknown paths are logged too","value":"(async () => { await $req(\"POST\", \"/pantry\"); return $logs().includes(\"[log] POST /pantry\"); })()"},{"type":"code","name":"You called next()","value":"/next\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-middleware-order$cq$, $cq$theory_practice$cq$, $cq$Middleware Order$cq$, $cq$Express runs middleware and routes **in the order you register them**. Once a route sends a reply, the line stops, so anything registered after it never runs for that request:
+
+```js
+app.get("/menu", (req, res) => res.send("Pancakes"));
+app.use(addFooter); // too late for /menu: the reply was already sent
+```
+
+Put middleware that every request needs (logging, headers, `express.json()`) at the top.
+
+Middleware can also be attached to **one route** only. List it between the path and the handler, and it runs just for that route:
+
+```js
+function requireTicket(req, res, next) {
+  if (!req.get("x-ticket")) {
+    return res.status(401).json({ error: "Ticket required" });
+  }
+  next();
+}
+
+app.get("/backstage", requireTicket, (req, res) => {
+  res.send("Welcome backstage");
+});
+```
+
+`req.get(name)` reads a request header. When the ticket is missing, the middleware replies `401 Unauthorized` and **doesn't** call `next()`, so the handler never runs. With a ticket, `next()` passes control to the handler. You can chain several: `app.get(path, check1, check2, handler)`.$cq$, $cq$The sports club server in `index.js` has two problems to fix:
+
+1. The middleware that sets the header `X-Club: Riverside Rowing` is registered after the routes, so no response gets it. Move it so **every** response has the header.
+2. Finish `requireMember`: if the request has no `x-member-card` header, reply `401` with `{ "error": "Members only" }`; otherwise call `next()`. Use it as route-level middleware on `GET /locker-room` only.
+
+`GET /schedule` stays public.$cq$, $cq$Move the `app.use(...)` block above `app.get("/schedule", ...)`. Then write `app.get("/locker-room", requireMember, (req, res) => { ... })`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+function requireMember(req, res, next) {
+  // Reply 401 when the x-member-card header is missing, otherwise call next()
+  next();
+}
+
+app.get("/schedule", (req, res) => {
+  res.json(["Mon 6am: Sculling", "Wed 7pm: Ergs", "Sat 8am: Regatta prep"]);
+});
+
+app.get("/locker-room", (req, res) => {
+  res.send("Welcome to the locker room");
+});
+
+app.use((req, res, next) => {
+  res.set("X-Club", "Riverside Rowing");
+  next();
+});
+
+app.listen(3000, () => {
+  console.log("Rowing club on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /schedule is public and has X-Club","value":"(async () => { const r = await $req(\"GET\", \"/schedule\"); return r.status === 200 && r.headers[\"x-club\"] === \"Riverside Rowing\"; })()"},{"type":"expr","name":"The locker room without a card is 401","value":"(async () => { const r = await $req(\"GET\", \"/locker-room\"); return r.status === 401 && r.json().error === \"Members only\"; })()"},{"type":"expr","name":"The locker room with a card lets you in","value":"(async () => { const r = await $req(\"GET\", \"/locker-room\", { headers: { \"x-member-card\": \"RR-1042\" } }); return r.status === 200 && r.body === \"Welcome to the locker room\"; })()"},{"type":"code","name":"requireMember is used on the /locker-room route","value":"/app\\.get\\(\\s*[\"']\\/locker-room[\"']\\s*,\\s*requireMember/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-validation$cq$, $cq$theory_practice$cq$, $cq$Validating Input$cq$, $cq$Never trust what a client sends. A `POST` body might be missing fields, have the wrong types, or hold numbers that make no sense. If you save it anyway, bad data spreads through your app.
+
+**Validation** means checking the body before using it. When something is wrong, reply `400 Bad Request` with a clear message so the client can fix it.
+
+Keeping the checks in their own function makes them easy to test and reuse. Have it return an error message, or `null` when everything is fine:
+
+```js
+function validateBooking(body) {
+  if (typeof body.name !== "string" || body.name.trim() === "") {
+    return "name is required";
+  }
+  if (!Number.isInteger(body.nights) || body.nights < 1) {
+    return "nights must be a whole number of at least 1";
+  }
+  return null;
+}
+
+app.post("/bookings", (req, res) => {
+  const error = validateBooking(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+  // ... save the booking
+});
+```
+
+`Number.isInteger()` rejects strings like `"3"`, decimals like `2.5` and missing values in one go. `{ error }` is shorthand for `{ error: error }`.$cq$, $cq$In `index.js`, protect the bakery's `POST /orders` route (port `3000`):
+
+1. Write `validateOrder(body)` that returns:
+   - `"item is required"` if `item` is not a non-empty string
+   - `"quantity must be a whole number from 1 to 12"` if `quantity` is not an integer between 1 and 12
+   - `null` if the order is valid
+2. In `POST /orders`, reply `400` with `{ "error": <message> }` when validation fails. Valid orders are saved and get `201` with `{ id, item, quantity }` (that part is already written).$cq$, $cq$Check the item first, then the quantity: `!Number.isInteger(q) || q < 1 || q > 12`.$cq$, $cq$import express from "express";
+
+const app = express();
+app.use(express.json());
+
+const orders = [];
+
+function validateOrder(body) {
+  // Return an error message, or null when the order is fine
+  return null;
+}
+
+app.post("/orders", (req, res) => {
+  // Reply 400 when validateOrder finds a problem
+  const order = { id: orders.length + 1, item: req.body.item, quantity: req.body.quantity };
+  orders.push(order);
+  res.status(201).json(order);
+});
+
+app.listen(3000, () => {
+  console.log("Bakery orders on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"validateOrder returns the right messages","value":"validateOrder({ item: \"Croissant\", quantity: 3 }) === null && validateOrder({ quantity: 2 }) === \"item is required\" && validateOrder({ item: \"Bagel\", quantity: 2.5 }) === \"quantity must be a whole number from 1 to 12\""},{"type":"expr","name":"A missing item gets 400","value":"(async () => { const r = await $req(\"POST\", \"/orders\", { body: { item: \"  \", quantity: 2 } }); return r.status === 400 && r.json().error === \"item is required\"; })()"},{"type":"expr","name":"Too many items gets 400","value":"(async () => { const r = await $req(\"POST\", \"/orders\", { body: { item: \"Scone\", quantity: 20 } }); return r.status === 400 && r.json().error === \"quantity must be a whole number from 1 to 12\"; })()"},{"type":"expr","name":"A valid order gets 201","value":"(async () => { const r = await $req(\"POST\", \"/orders\", { body: { item: \"Croissant\", quantity: 6 } }); return r.status === 201 && r.json().item === \"Croissant\" && r.json().quantity === 6; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-error-handling$cq$, $cq$theory_practice$cq$, $cq$Error-Handling Middleware$cq$, $cq$Things go wrong: a record is missing, a sensor stops answering. Instead of handling every failure inside every route, Express lets you **throw** and catch it all in one place.
+
+Error-handling middleware is recognised by having **four** parameters, `(err, req, res, next)`, even if you don't use `next`. Register it **last**:
+
+```js
+app.use((err, req, res, next) => {
+  const status = err.status ?? 500;
+  res.status(status).json({ error: err.message });
+});
+```
+
+Anything thrown in a route lands there. Attach a `status` to the error to choose the response code:
+
+```js
+const err = new Error("Ticket not found");
+err.status = 404;
+throw err;
+```
+
+Since Express 5, `async` handlers are covered too: if an awaited promise rejects, the error goes to your handler automatically.
+
+For server bugs (status 500), don't show the raw message to visitors: log it with `console.error` and send something generic instead.
+
+Finally, a plain middleware placed after all routes catches requests that matched nothing, so you can replace the default `Cannot GET` page with JSON:
+
+```js
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+```$cq$, $cq$The aquarium server in `index.js` already throws errors. Add the two missing pieces at the end (before `app.listen`):
+
+1. A 404 catch-all that replies `404` with `{ "error": "Route not found" }`.
+2. An error handler `(err, req, res, next)`:
+   - if `err.status` is set, reply with that status and `{ "error": err.message }`
+   - otherwise reply `500` with `{ "error": "Something went wrong" }` and print the real message with `console.error(err.message)`$cq$, $cq$Use `const status = err.status ?? 500;`, then pick the message with `status === 500 ? "Something went wrong" : err.message`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const tanks = [
+  { id: 1, name: "Coral Reef", tempC: 24, sensorOnline: true },
+  { id: 2, name: "Kelp Forest", tempC: 13, sensorOnline: true },
+  { id: 3, name: "Jelly Lagoon", tempC: 18, sensorOnline: false },
+];
+
+async function readSensor(tank) {
+  if (!tank.sensorOnline) {
+    throw new Error("Sensor offline");
+  }
+  return { tank: tank.name, tempC: tank.tempC };
+}
+
+function findTank(id) {
+  const tank = tanks.find((t) => t.id === Number(id));
+  if (!tank) {
+    const err = new Error("Tank not found");
+    err.status = 404;
+    throw err;
+  }
+  return tank;
+}
+
+app.get("/tanks/:id", (req, res) => {
+  res.json(findTank(req.params.id));
+});
+
+app.get("/tanks/:id/temperature", async (req, res) => {
+  const reading = await readSensor(findTank(req.params.id));
+  res.json(reading);
+});
+
+// Add the 404 catch-all and the error handler here
+
+app.listen(3000, () => {
+  console.log("Aquarium monitor on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"An unknown tank is a 404 JSON error","value":"(async () => { const r = await $req(\"GET\", \"/tanks/9\"); return r.status === 404 && r.json().error === \"Tank not found\"; })()"},{"type":"expr","name":"A failing sensor is a 500 with a safe message","value":"(async () => { const r = await $req(\"GET\", \"/tanks/3/temperature\"); return r.status === 500 && r.json().error === \"Something went wrong\" && $logs().includes(\"Sensor offline\"); })()"},{"type":"expr","name":"Unknown routes get a JSON 404","value":"(async () => { const r = await $req(\"GET\", \"/gift-shop\"); return r.status === 404 && r.json().error === \"Route not found\"; })()"},{"type":"expr","name":"Working routes still answer","value":"(await $req(\"GET\", \"/tanks/1/temperature\")).json().tempC === 24"},{"type":"code","name":"You wrote a 4-argument error handler","value":"/\\(\\s*err\\s*,\\s*req\\s*,\\s*res\\s*,\\s*next\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-nd-middleware$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$The Willow Lane community garden is handing out plots, and the sign-up server needs a proper middleware pipeline: a logger, a key check, validation, and tidy JSON errors. Everything from this chapter, in one app. Think carefully about the **order** you register things in.$cq$, $cq$Build the garden server in `index.js` (port `3000`). Every reply is JSON unless stated.
+
+1. A `logger` middleware for all requests that prints `<METHOD> <path>`, e.g. `GET /plots`.
+2. JSON body parsing with `express.json()`.
+3. `GET /plots` → all plots.
+4. `GET /plots/:id` → that plot, or throw an error with status `404` and message `Plot not found`.
+5. `POST /plots` is protected by a route-level `requireKey` middleware: the header `x-garden-key` must equal `sunflower`, otherwise reply `401` with `{ "error": "Missing or wrong key" }`. Then validate the body: `gardener` and `crop` must both be non-empty strings, otherwise `400` with `{ "error": "gardener and crop are required" }`. Valid plots get `id` = `plots.length + 1` and a `201` reply with `{ id, gardener, crop }`.
+6. A 404 catch-all: `{ "error": "Route not found" }`.
+7. An error handler: use `err.status` and `err.message` when there's a status, otherwise `500` with `{ "error": "Something went wrong" }`.$cq$, $cq$Order: logger, `express.json()`, routes, 404 catch-all, error handler. The route is `app.post("/plots", requireKey, (req, res) => { ... })`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const plots = [
+  { id: 1, gardener: "Priya", crop: "Tomatoes" },
+  { id: 2, gardener: "Owen", crop: "Pumpkins" },
+];
+
+// Build the middleware pipeline and routes
+
+app.listen(3000, () => {
+  console.log("Garden sign-ups on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /plots works and is logged","value":"(async () => { const r = await $req(\"GET\", \"/plots\"); return r.json().length === 2 && $logs().includes(\"GET /plots\"); })()"},{"type":"expr","name":"POST /plots without the key is 401","value":"(async () => { const r = await $req(\"POST\", \"/plots\", { body: { gardener: \"Mia\", crop: \"Beans\" } }); return r.status === 401 && r.json().error === \"Missing or wrong key\"; })()"},{"type":"expr","name":"A missing crop is 400","value":"(async () => { const r = await $req(\"POST\", \"/plots\", { body: { gardener: \"Mia\" }, headers: { \"x-garden-key\": \"sunflower\" } }); return r.status === 400 && r.json().error === \"gardener and crop are required\"; })()"},{"type":"expr","name":"A valid plot is created with 201","value":"(async () => { const r = await $req(\"POST\", \"/plots\", { body: { gardener: \"Mia\", crop: \"Beans\" }, headers: { \"x-garden-key\": \"sunflower\" } }); return r.status === 201 && r.json().id === 3 && (await $req(\"GET\", \"/plots/3\")).json().crop === \"Beans\"; })()"},{"type":"expr","name":"Missing plots and routes get JSON 404s","value":"(async () => { const a = await $req(\"GET\", \"/plots/99\"); const b = await $req(\"GET\", \"/greenhouse\"); return a.status === 404 && a.json().error === \"Plot not found\" && b.status === 404 && b.json().error === \"Route not found\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$nd-rest-api$cq$, $cq$Building a REST API$cq$, $cq$## The five REST routes
+| Route | Success | Problem |
+|---|---|---|
+| `GET /items` | 200 + list | |
+| `GET /items/:id` | 200 + item | 404 |
+| `POST /items` | 201 + new item | 400 |
+| `PUT` / `PATCH /items/:id` | 200 + item | 404 / 400 |
+| `DELETE /items/:id` | 204, empty | 404 |
+
+## Read one (or 404)
+```js
+app.get("/items/:id", (req, res) => {
+  const item = items.find((i) => i.id === Number(req.params.id));
+  if (!item) {
+    return res.status(404).json({ error: "Item not found" });
+  }
+  res.json(item);
+});
+```
+`req.params.id` is a string: convert it with `Number()`.
+
+## Create with a new id
+```js
+let nextId = 4;
+
+app.post("/items", (req, res) => {
+  if (!req.body.name) {
+    return res.status(400).json({ error: "name is required" });
+  }
+  const item = { id: nextId++, name: req.body.name };
+  items.push(item);
+  res.status(201).json(item);
+});
+```
+
+## PUT vs PATCH
+```js
+item.name = req.body.name;      // PUT: set every field
+item.price = req.body.price;
+
+Object.assign(item, req.body);  // PATCH: only the fields sent
+```
+
+## Delete
+```js
+const index = items.findIndex((i) => i.id === Number(req.params.id));
+if (index === -1) {
+  return res.status(404).json({ error: "Item not found" });
+}
+items.splice(index, 1);
+res.sendStatus(204);
+```
+
+## Filter, sort, paginate
+```js
+let results = items;
+if (req.query.type) results = results.filter((i) => i.type === req.query.type);
+if (req.query.sort === "name") results = results.toSorted((a, b) => a.name.localeCompare(b.name));
+const limit = Number(req.query.limit) || 10;
+const page = Number(req.query.page) || 1;
+const start = (page - 1) * limit;
+res.json({ total: results.length, page, items: results.slice(start, start + limit) });
+```
+| Request | Means |
+|---|---|
+| `?type=tea` | filter |
+| `?sort=name` | sort |
+| `?limit=5&page=2` | items 6 to 10 |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-crud-read$cq$, $cq$theory_practice$cq$, $cq$Reading Resources$cq$, $cq$A **REST API** organises data as *resources*, each with its own URL. The same handful of routes appears in almost every API, so clients can guess how yours works:
+
+| Method | Path | Meaning |
+|---|---|---|
+| GET | `/bikes` | list every bike |
+| GET | `/bikes/:id` | one bike |
+
+Reading is the "R" in **CRUD** (Create, Read, Update, Delete). For now the data lives in an array in memory. To fetch one item, turn the route parameter into a number and search with `find()`. When nothing matches, answer with **404** and a small JSON error, so clients always get JSON back:
+
+```js
+app.get("/lanterns/:id", (req, res) => {
+  const lantern = lanterns.find((l) => l.id === Number(req.params.id));
+  if (!lantern) {
+    return res.status(404).json({ error: "Lantern not found" });
+  }
+  res.json(lantern);
+});
+```
+
+The `return` matters: it stops the handler so it never tries to send a second response.$cq$, $cq$The bike rental shop keeps its fleet in the `bikes` array.
+
+1. Add `GET /bikes` that responds with the whole `bikes` array as JSON.
+2. Add `GET /bikes/:id` that responds with the matching bike as JSON.
+3. If no bike has that id, respond with status `404` and the JSON `{ "error": "Bike not found" }`.$cq$, $cq$Use `bikes.find((b) => b.id === Number(req.params.id))` and `return res.status(404).json(...)` when it comes back `undefined`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const bikes = [
+  { id: 1, model: "Trail Hopper", type: "mountain" },
+  { id: 2, model: "City Glide", type: "city" },
+  { id: 3, model: "Swift Arrow", type: "road" },
+];
+
+// Add GET /bikes and GET /bikes/:id here
+
+app.listen(3000, () => {
+  console.log("Bike rental API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /bikes returns all 3 bikes","value":"(await $req(\"GET\", \"/bikes\")).json().length === 3"},{"type":"expr","name":"GET /bikes/2 returns City Glide","value":"(await $req(\"GET\", \"/bikes/2\")).json().model === \"City Glide\""},{"type":"expr","name":"An unknown id gets status 404","value":"(await $req(\"GET\", \"/bikes/42\")).status === 404"},{"type":"expr","name":"The 404 body is { error: \"Bike not found\" }","value":"(await $req(\"GET\", \"/bikes/42\")).json().error === \"Bike not found\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-crud-create$cq$, $cq$theory_practice$cq$, $cq$Creating Resources$cq$, $cq$Creating is the "C" in CRUD. The client sends `POST /collection` with a JSON body, and the server:
+
+1. checks the body has what it needs (400 if not),
+2. gives the new item an **id** the client did not choose,
+3. stores it and answers **201 Created** with the full new item.
+
+A simple way to hand out ids is a counter that only ever goes up. Even if items are later deleted, an id is never reused:
+
+```js
+let nextId = 4;
+
+app.post("/kites", (req, res) => {
+  const { colour } = req.body;
+  if (!colour) {
+    return res.status(400).json({ error: "colour is required" });
+  }
+  const kite = { id: nextId++, colour };
+  kites.push(kite);
+  res.status(201).json(kite);
+});
+```
+
+`nextId++` uses the current value, then adds one for next time. Sending the new item back saves the client a second request just to learn its id.$cq$, $cq$The pet shelter API already lists its animals. Add `POST /pets`:
+
+1. Read `name` and `species` from the JSON body (`express.json()` is already set up).
+2. If `name` is missing or empty, respond with status `400` and `{ "error": "name is required" }`.
+3. Otherwise create `{ id, name, species }` using `nextId` (then increase it), push it into `pets`, and respond with status `201` and the new pet as JSON.$cq$, $cq$`const pet = { id: nextId++, name, species };` then `pets.push(pet)` and `res.status(201).json(pet)`.$cq$, $cq$import express from "express";
+
+const app = express();
+app.use(express.json());
+
+const pets = [
+  { id: 1, name: "Biscuit", species: "dog" },
+  { id: 2, name: "Pebble", species: "tortoise" },
+];
+let nextId = 3;
+
+app.get("/pets", (req, res) => {
+  res.json(pets);
+});
+
+// Add POST /pets here
+
+app.listen(3000, () => {
+  console.log("Shelter API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST /pets answers 201 with the new pet and id 3","value":"(async () => { const r = await $req(\"POST\", \"/pets\", { body: { name: \"Mochi\", species: \"cat\" } }); return r.status === 201 && r.json().id === 3 && r.json().name === \"Mochi\" && r.json().species === \"cat\"; })()"},{"type":"expr","name":"A pet without a name gets 400 and the error message","value":"(async () => { const r = await $req(\"POST\", \"/pets\", { body: { species: \"rabbit\" } }); return r.status === 400 && r.json().error === \"name is required\"; })()"},{"type":"expr","name":"New pets show up in GET /pets with increasing ids","value":"(async () => { const r = await $req(\"POST\", \"/pets\", { body: { name: \"Clover\", species: \"rabbit\" } }); const list = (await $req(\"GET\", \"/pets\")).json(); return r.json().id === 4 && list.some((p) => p.name === \"Clover\"); })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-crud-update$cq$, $cq$theory_practice$cq$, $cq$Updating Resources$cq$, $cq$Updating is the "U" in CRUD, and REST offers two flavours:
+
+| Method | Body | Effect |
+|---|---|---|
+| PUT | the whole item | replaces every field |
+| PATCH | only some fields | changes just those fields |
+
+Both start the same way: find the item, and answer **404** if it does not exist. Then PUT overwrites the fields while keeping the id, and PATCH merges the body into the existing object with `Object.assign()`:
+
+```js
+app.patch("/telescopes/:id", (req, res) => {
+  const scope = telescopes.find((t) => t.id === Number(req.params.id));
+  if (!scope) {
+    return res.status(404).json({ error: "Telescope not found" });
+  }
+  Object.assign(scope, req.body);
+  res.json(scope);
+});
+```
+
+If the body is `{ "zoom": 80 }`, only `zoom` changes; the rest stays as it was. Because `find()` returns the object stored in the array, changing `scope` changes the array too. Both routes answer **200** with the updated item.$cq$, $cq$The plant shop needs two update routes for `/plants/:id`:
+
+1. `PUT /plants/:id`: set the plant's `name` and `price` from the body (keep its `id`) and respond with the updated plant.
+2. `PATCH /plants/:id`: change only the fields sent in the body and respond with the updated plant.
+3. Both routes respond with status `404` and `{ "error": "Plant not found" }` when the id does not exist.$cq$, $cq$Write a small `findPlant(req)` helper so both routes can share the lookup. In PUT assign `plant.name = req.body.name` and `plant.price = req.body.price`.$cq$, $cq$import express from "express";
+
+const app = express();
+app.use(express.json());
+
+const plants = [
+  { id: 1, name: "Fern", price: 12 },
+  { id: 2, name: "Snake Plant", price: 18 },
+  { id: 3, name: "Cactus", price: 7 },
+];
+
+app.get("/plants/:id", (req, res) => {
+  const plant = plants.find((p) => p.id === Number(req.params.id));
+  if (!plant) {
+    return res.status(404).json({ error: "Plant not found" });
+  }
+  res.json(plant);
+});
+
+// Add PUT /plants/:id and PATCH /plants/:id here
+
+app.listen(3000, () => {
+  console.log("Plant shop API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"PATCH /plants/1 changes only the price","value":"(async () => { const p = (await $req(\"PATCH\", \"/plants/1\", { body: { price: 15 } })).json(); return p.id === 1 && p.name === \"Fern\" && p.price === 15; })()"},{"type":"expr","name":"PUT /plants/2 replaces name and price","value":"(async () => { const p = (await $req(\"PUT\", \"/plants/2\", { body: { name: \"Monstera\", price: 30 } })).json(); return p.id === 2 && p.name === \"Monstera\" && p.price === 30; })()"},{"type":"expr","name":"The change is saved: GET /plants/2 shows the new name","value":"(await $req(\"GET\", \"/plants/2\")).json().name === \"Monstera\""},{"type":"expr","name":"PUT and PATCH on a missing plant answer 404","value":"(async () => { const a = await $req(\"PUT\", \"/plants/99\", { body: { name: \"X\", price: 1 } }); const b = await $req(\"PATCH\", \"/plants/99\", { body: { price: 1 } }); return a.status === 404 && b.status === 404 && b.json().error === \"Plant not found\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-crud-delete$cq$, $cq$theory_practice$cq$, $cq$Deleting Resources$cq$, $cq$The "D" in CRUD is `DELETE /collection/:id`. To remove an item from an array, find its **position** with `findIndex()` (it returns `-1` when nothing matches), then cut it out with `splice()`:
+
+```js
+app.delete("/tickets/:id", (req, res) => {
+  const index = tickets.findIndex((t) => t.id === Number(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ error: "Ticket not found" });
+  }
+  tickets.splice(index, 1);
+  res.sendStatus(204);
+});
+```
+
+After a successful delete there is nothing useful left to send, so the usual answer is **204 No Content**: "done, and the body is empty on purpose". `res.sendStatus(204)` sets the status and ends the response in one call.
+
+| Situation | Status |
+|---|---|
+| deleted | 204 |
+| no such id | 404 + JSON error |
+
+Clients that get a 204 know the item is gone and can remove it from their own screen.$cq$, $cq$The library API lists its books. Add `DELETE /books/:id`:
+
+1. If no book has that id, respond with status `404` and `{ "error": "Book not found" }`.
+2. Otherwise remove the book from the `books` array and respond with status `204` using `res.sendStatus(204)`.$cq$, $cq$`const index = books.findIndex((b) => b.id === Number(req.params.id));` then `books.splice(index, 1);`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const books = [
+  { id: 1, title: "The Salt Road", author: "Ines Varga" },
+  { id: 2, title: "Winter Orchard", author: "Tomas Reed" },
+  { id: 3, title: "Clockwork Tides", author: "Ama Owusu" },
+];
+
+app.get("/books", (req, res) => {
+  res.json(books);
+});
+
+// Add DELETE /books/:id here
+
+app.listen(3000, () => {
+  console.log("Library API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"DELETE /books/2 answers 204","value":"(await $req(\"DELETE\", \"/books/2\")).status === 204"},{"type":"expr","name":"Book 2 is gone from GET /books","value":"(async () => { const list = (await $req(\"GET\", \"/books\")).json(); return list.length === 2 && !list.some((b) => b.id === 2); })()"},{"type":"expr","name":"Deleting a missing book answers 404 with the error","value":"(async () => { const r = await $req(\"DELETE\", \"/books/2\"); return r.status === 404 && r.json().error === \"Book not found\"; })()"},{"type":"code","name":"You used res.sendStatus(204)","value":"/sendStatus\\(\\s*204\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nd-filtering$cq$, $cq$theory_practice$cq$, $cq$Filtering, Sorting and Pages$cq$, $cq$A list route gets more useful when clients can shape the results with the **query string**. Each option is just one more step on the array:
+
+```js
+app.get("/exhibits", (req, res) => {
+  let results = exhibits;
+  if (req.query.room) {
+    results = results.filter((e) => e.room === req.query.room);
+  }
+  if (req.query.sort === "year") {
+    results = results.toSorted((a, b) => a.year - b.year);
+  }
+  const limit = Number(req.query.limit) || 5;
+  const page = Number(req.query.page) || 1;
+  const start = (page - 1) * limit;
+  res.json({ total: results.length, page, items: results.slice(start, start + limit) });
+});
+```
+
+- **Filter** first, so the other steps work on fewer items.
+- **Sort** with `toSorted()`, which returns a new array and leaves the original order alone.
+- **Paginate** last with `slice()`. Page 2 with a limit of 5 starts at index 5.
+
+Query values are always strings, so convert numbers with `Number()` and fall back to a default with `||`. Returning `total` lets a client work out how many pages exist.$cq$, $cq$Build `GET /acts` for the music festival line-up:
+
+1. `?stage=` keeps only acts whose `stage` equals the value (no `stage` means all acts).
+2. `?sort=name` sorts the results by `name` alphabetically (use `a.name.localeCompare(b.name)`); otherwise keep the original order.
+3. `?limit=` (default `3`) and `?page=` (default `1`) pick one page of results.
+4. Respond with JSON `{ "total": <count after filtering>, "page": <page number>, "acts": [ ...this page... ] }`.$cq$, $cq$Filter, then sort, then compute `start = (page - 1) * limit` and `results.slice(start, start + limit)`.$cq$, $cq$import express from "express";
+
+const app = express();
+
+const acts = [
+  { name: "Velvet Static", stage: "Main" },
+  { name: "Copper Owls", stage: "Forest" },
+  { name: "Neon Harbor", stage: "Main" },
+  { name: "Bramble & Bell", stage: "Forest" },
+  { name: "Atlas Drift", stage: "Main" },
+  { name: "Quiet Comets", stage: "Tent" },
+];
+
+app.get("/acts", (req, res) => {
+  // Filter by stage, sort by name, then return one page
+  res.json(acts);
+});
+
+app.listen(3000, () => {
+  console.log("Festival API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /acts returns total 6, page 1 and the first 3 acts","value":"(async () => { const d = (await $req(\"GET\", \"/acts\")).json(); return d.total === 6 && d.page === 1 && d.acts.length === 3 && d.acts[0].name === \"Velvet Static\"; })()"},{"type":"expr","name":"?stage=Main keeps only the 3 Main stage acts","value":"(async () => { const d = (await $req(\"GET\", \"/acts?stage=Main\")).json(); return d.total === 3 && d.acts.every((a) => a.stage === \"Main\"); })()"},{"type":"expr","name":"?sort=name puts Atlas Drift first","value":"(await $req(\"GET\", \"/acts?sort=name\")).json().acts[0].name === \"Atlas Drift\""},{"type":"expr","name":"?limit=2&page=2 returns the 3rd and 4th acts","value":"(async () => { const d = (await $req(\"GET\", \"/acts?limit=2&page=2\")).json(); return d.page === 2 && d.acts.length === 2 && d.acts[0].name === \"Neon Harbor\" && d.acts[1].name === \"Bramble & Bell\"; })()"},{"type":"expr","name":"All options combine","value":"(async () => { const d = (await $req(\"GET\", \"/acts?stage=Main&sort=name&limit=1&page=2\")).json(); return d.total === 3 && d.acts.length === 1 && d.acts[0].name === \"Neon Harbor\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-nd-rest-api$cq$, $cq$mastery$cq$, $cq$Recap: Building a REST API$cq$, $cq$A REST API gives each resource two URLs and uses the HTTP method to say what should happen:
+
+| Route | Success | Missing |
+|---|---|---|
+| `GET /things` (+ query options) | 200 list | |
+| `GET /things/:id` | 200 item | 404 |
+| `POST /things` | 201 new item (400 if invalid) | |
+| `PATCH /things/:id` | 200 updated item | 404 |
+| `DELETE /things/:id` | 204 | 404 |
+
+Errors are always JSON like `{ "error": "..." }`, so clients can handle every answer the same way.$cq$, $cq$Build a full API for a board game café's `games` collection:
+
+1. `GET /games` returns the array. With `?players=N`, keep only games where `minPlayers <= N <= maxPlayers` (convert with `Number()`).
+2. `GET /games/:id` returns one game, or `404` with `{ "error": "Game not found" }`.
+3. `POST /games` needs a non-empty `title`; otherwise `400` with `{ "error": "title is required" }`. Create `{ id, title, minPlayers, maxPlayers }` using `nextId` and respond `201` with it.
+4. `PATCH /games/:id` merges the body into the game and returns it (`404` with the same error if missing).
+5. `DELETE /games/:id` removes the game and responds `204` (`404` with the same error if missing).$cq$, $cq$Write one `findGame(id)` helper. For the players filter: `games.filter((g) => g.minPlayers <= n && n <= g.maxPlayers)`.$cq$, $cq$import express from "express";
+
+const app = express();
+app.use(express.json());
+
+const games = [
+  { id: 1, title: "Harbor Lights", minPlayers: 2, maxPlayers: 4 },
+  { id: 2, title: "Moss & Stone", minPlayers: 1, maxPlayers: 2 },
+  { id: 3, title: "Sky Caravan", minPlayers: 3, maxPlayers: 6 },
+];
+let nextId = 4;
+
+// Build the five routes here
+
+app.listen(3000, () => {
+  console.log("Game café API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /games?players=2 returns the 2 games for two players","value":"(async () => { const list = (await $req(\"GET\", \"/games?players=2\")).json(); return list.length === 2 && list.every((g) => g.minPlayers <= 2 && g.maxPlayers >= 2); })()"},{"type":"expr","name":"GET /games/3 works and /games/9 answers 404","value":"(async () => { const a = await $req(\"GET\", \"/games/3\"); const b = await $req(\"GET\", \"/games/9\"); return a.json().title === \"Sky Caravan\" && b.status === 404 && b.json().error === \"Game not found\"; })()"},{"type":"expr","name":"POST validates the title, then creates game 4 with 201","value":"(async () => { const bad = await $req(\"POST\", \"/games\", { body: { minPlayers: 2 } }); const ok = await $req(\"POST\", \"/games\", { body: { title: \"Lantern Rush\", minPlayers: 2, maxPlayers: 5 } }); return bad.status === 400 && bad.json().error === \"title is required\" && ok.status === 201 && ok.json().id === 4; })()"},{"type":"expr","name":"PATCH /games/1 updates only the fields sent","value":"(async () => { const g = (await $req(\"PATCH\", \"/games/1\", { body: { maxPlayers: 5 } })).json(); return g.title === \"Harbor Lights\" && g.maxPlayers === 5; })()"},{"type":"expr","name":"DELETE /games/2 answers 204, then 404 the second time","value":"(async () => { const a = await $req(\"DELETE\", \"/games/2\"); const b = await $req(\"DELETE\", \"/games/2\"); return a.status === 204 && b.status === 404; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-rest-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$nd-persistence$cq$, $cq$Saving Data$cq$, $cq$## A sync JSON store
+```js
+// store.js
+import fs from "node:fs";
+
+const FILE = "data/items.json";
+
+export function loadItems() {
+  return JSON.parse(fs.readFileSync(FILE, "utf8"));
+}
+
+export function saveItems(items) {
+  fs.writeFileSync(FILE, JSON.stringify(items, null, 2));
+}
+```
+
+## An async JSON store
+```js
+import fs from "node:fs/promises";
+
+export async function loadItems() {
+  return JSON.parse(await fs.readFile(FILE, "utf8"));
+}
+
+export async function saveItems(items) {
+  await fs.writeFile(FILE, JSON.stringify(items, null, 2));
+}
+```
+
+## Async route handlers
+```js
+app.post("/items", async (req, res) => {
+  const items = await loadItems();
+  items.push(req.body);
+  await saveItems(items);
+  res.status(201).json(req.body);
+});
+```
+In Express 5, an error thrown in an async handler goes to the error handler.
+
+## When the file is missing
+```js
+try {
+  return JSON.parse(await fs.readFile(FILE, "utf8"));
+} catch (err) {
+  if (err.code === "ENOENT") return [];
+  throw err;
+}
+```
+
+## The next id
+```js
+const id = Math.max(0, ...items.map((i) => i.id)) + 1;
+```
+
+## .env and a config module
+```bash
+PORT=4000
+APP_NAME=Greenhouse
+```
+```js
+// config.js
+process.loadEnvFile();
+
+export const config = {
+  port: Number(process.env.PORT) || 3000,
+  name: process.env.APP_NAME ?? "My app",
+};
+```
+| Fact | Detail |
+|---|---|
+| Values from `.env` | always strings |
+| Missing variable | `undefined` |
+| `.env` in git | no, keep it out |
+
+## fetch (built into Node)
+```js
+const res = await fetch("http://localhost:3000/items");
+const items = await res.json();
+
+const created = await fetch("http://localhost:3000/items", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ name: "Kettle" }),
+});
+console.log(created.status);
+```$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-json-store$cq$, $cq$theory_practice$cq$, $cq$A JSON File Store$cq$, $cq$An array in memory is wiped every time the server restarts. The simplest fix is to keep the data in a **JSON file** and move the file code into its own module, a *store*:
+
+```js
+// store.js
+import fs from "node:fs";
+
+const FILE = "data/maps.json";
+
+export function loadMaps() {
+  return JSON.parse(fs.readFileSync(FILE, "utf8"));
+}
+
+export function saveMaps(maps) {
+  fs.writeFileSync(FILE, JSON.stringify(maps, null, 2));
+}
+```
+
+The routes no longer care *how* data is kept. They call `loadMaps()`, change the array, and call `saveMaps()`:
+
+```js
+const maps = loadMaps();
+maps.push(newMap);
+saveMaps(maps);
+```
+
+Later you could swap the file for a real database by rewriting only `store.js`. The sync functions are fine for a small learning project; the next lesson makes them asynchronous.$cq$, $cq$The coffee roaster keeps its beans in `data/beans.json` (already in the folder).
+
+1. In `store.js`, export `loadBeans()` (read and parse `data/beans.json`) and `saveBeans(beans)` (write it back with `JSON.stringify(beans, null, 2)`). Use `node:fs`.
+2. In `index.js`, `GET /beans` responds with `loadBeans()`.
+3. `POST /beans` loads the beans, adds `{ id, name, origin }` where `id` is the highest existing id plus 1, saves, and responds `201` with the new bean.$cq$, $cq$Highest id: `Math.max(0, ...beans.map((b) => b.id)) + 1`.$cq$, $cq$==> index.js <==
+import express from "express";
+import { loadBeans, saveBeans } from "./store.js";
+
+const app = express();
+app.use(express.json());
+
+// Add GET /beans and POST /beans here
+
+app.listen(3000, () => {
+  console.log("Roastery API on port 3000");
+});
+
+==> store.js <==
+import fs from "node:fs";
+
+const FILE = "data/beans.json";
+
+export function loadBeans() {
+  // Read and parse the file
+}
+
+export function saveBeans(beans) {
+  // Write the beans back to the file
+}$cq$, $cq$==> data/beans.json <==
+[
+  { "id": 1, "name": "Morning Ember", "origin": "Ethiopia" },
+  { "id": 2, "name": "Cocoa Ridge", "origin": "Colombia" }
+]$cq$, $cq$[{"type":"expr","name":"loadBeans() returns the 2 beans from the file","value":"$exports(\"store.js\").loadBeans().length === 2"},{"type":"expr","name":"GET /beans responds with the beans","value":"(await $req(\"GET\", \"/beans\")).json()[1].name === \"Cocoa Ridge\""},{"type":"expr","name":"POST /beans answers 201 with id 3","value":"(async () => { const r = await $req(\"POST\", \"/beans\", { body: { name: \"Dusk Velvet\", origin: \"Kenya\" } }); return r.status === 201 && r.json().id === 3 && r.json().origin === \"Kenya\"; })()"},{"type":"expr","name":"The new bean is saved in data/beans.json","value":"JSON.parse($file(\"data/beans.json\")).some((b) => b.name === \"Dusk Velvet\")"},{"type":"expr","name":"The file is pretty-printed with 2 spaces","value":"$file(\"data/beans.json\").includes(\"\\n    \\\"name\\\": \\\"Dusk Velvet\\\"\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-persistence$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-async-store$cq$, $cq$theory_practice$cq$, $cq$An Async File Store$cq$, $cq$`readFileSync` makes the whole server wait while the disk works. With one visitor nobody notices; with hundreds, every request queues behind the file. The fix is the promise-based API from `node:fs/promises`, used inside **async** route handlers:
+
+```js
+import fs from "node:fs/promises";
+
+async function loadStops() {
+  const text = await fs.readFile("data/stops.json", "utf8");
+  return JSON.parse(text);
+}
+
+app.get("/stops", async (req, res) => {
+  const stops = await loadStops();
+  res.json(stops);
+});
+```
+
+While one request waits for the disk, Node is free to serve others. Remember that an `async` function always returns a promise, so every caller needs `await`, including the store's own helpers.
+
+A bonus of Express 5: if an async handler throws (for example the file is broken JSON), the error goes to Express's error handling instead of crashing the server.$cq$, $cq$The hiking club stores its trails in `data/trails.json`. Use `node:fs/promises` (no `readFileSync` or `writeFileSync`).
+
+1. In `store.js`, export async `loadTrails()` and `saveTrails(trails)` (write with `JSON.stringify(trails, null, 2)`).
+2. `GET /trails` responds with the trails from the file.
+3. `POST /trails` adds `{ id, name, km }` with `id` = highest id + 1, saves, and responds `201` with the new trail.$cq$, $cq$Make the handlers `async (req, res) => { ... }` and put `await` in front of `loadTrails()` and `saveTrails(...)`.$cq$, $cq$==> index.js <==
+import express from "express";
+import { loadTrails, saveTrails } from "./store.js";
+
+const app = express();
+app.use(express.json());
+
+// Add async GET /trails and POST /trails here
+
+app.listen(3000, () => {
+  console.log("Trails API on port 3000");
+});
+
+==> store.js <==
+import fs from "node:fs/promises";
+
+const FILE = "data/trails.json";
+
+// Export async loadTrails() and saveTrails(trails)$cq$, $cq$==> data/trails.json <==
+[
+  { "id": 1, "name": "Pinecrest Loop", "km": 6.5 },
+  { "id": 2, "name": "Eagle Ridge", "km": 12 },
+  { "id": 3, "name": "Willow Creek", "km": 4 }
+]$cq$, $cq$[{"type":"expr","name":"GET /trails responds with the 3 trails","value":"(await $req(\"GET\", \"/trails\")).json().length === 3"},{"type":"expr","name":"POST /trails answers 201 with id 4","value":"(async () => { const r = await $req(\"POST\", \"/trails\", { body: { name: \"Foxglove Path\", km: 8 } }); return r.status === 201 && r.json().id === 4; })()"},{"type":"expr","name":"The new trail is written to data/trails.json","value":"JSON.parse($file(\"data/trails.json\")).some((t) => t.name === \"Foxglove Path\")"},{"type":"expr","name":"loadTrails() returns a promise","value":"typeof $exports(\"store.js\").loadTrails().then === \"function\""},{"type":"nocode","name":"You did not use the sync file functions","value":"/readFileSync|writeFileSync/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-persistence$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-env-config$cq$, $cq$theory_practice$cq$, $cq$Configuration with .env$cq$, $cq$Port numbers, file paths and secret keys change between your laptop and a real server, so they should not be hard-coded. The convention is a **`.env`** file of `NAME=value` lines that is kept out of version control:
+
+```bash
+PORT=8080
+GREENHOUSE=North Wing
+```
+
+Node can read it by itself: `process.loadEnvFile()` loads `.env` from the working folder into `process.env`. Every value arrives as a **string**, and a missing variable is `undefined`, so a small **config module** converts types and supplies fallbacks in one place:
+
+```js
+// config.js
+process.loadEnvFile();
+
+export const config = {
+  port: Number(process.env.PORT) || 3000,
+  greenhouse: process.env.GREENHOUSE ?? "Main",
+};
+```
+
+The rest of the app imports `config` and never touches `process.env` directly. Real deployments usually set the variables on the server instead of in a file, and the code works the same either way.$cq$, $cq$The weather station reads its settings from `.env` (already in the folder).
+
+1. In `config.js`, call `process.loadEnvFile()` and export `config` with:
+   - `port`: `Number(process.env.PORT)`, falling back to `3000`
+   - `station`: `process.env.STATION_NAME`, falling back to `"Unnamed station"`
+   - `units`: `process.env.UNITS`, falling back to `"celsius"`
+2. In `index.js`, `GET /info` responds with JSON `{ "station": ..., "units": ... }` from `config`.
+3. Listen on `config.port` and log `Weather station listening on port <port>`.$cq$, $cq$`.env` has no `UNITS` line, so `process.env.UNITS ?? "celsius"` gives the fallback.$cq$, $cq$==> index.js <==
+import express from "express";
+
+const app = express();
+
+app.get("/info", (req, res) => {
+  res.json({ station: "Unnamed station", units: "celsius" });
+});
+
+app.listen(3000, () => {
+  console.log("Weather station listening on port 3000");
+});
+
+==> config.js <==
+// Load .env and export the config object$cq$, $cq$==> .env <==
+PORT=4000
+STATION_NAME=Ridge Top$cq$, $cq$[{"type":"output","name":"The server logs the port from .env","value":"Weather station listening on port 4000"},{"type":"expr","name":"config.port is the number 4000","value":"$exports(\"config.js\").config.port === 4000"},{"type":"expr","name":"GET /info on port 4000 uses STATION_NAME and the units fallback","value":"(async () => { const d = (await $req(\"GET\", \"/info\", { port: 4000 })).json(); return d.station === \"Ridge Top\" && d.units === \"celsius\"; })()"},{"type":"code","name":"You used process.loadEnvFile()","value":"/process\\.loadEnvFile\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-persistence$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-fetch-api$cq$, $cq$theory_practice$cq$, $cq$Calling an API with fetch$cq$, $cq$Servers are not only called by browsers: scripts, other servers and tests call them too. Modern Node has **`fetch` built in**, the same function browsers have, so there is nothing to install.
+
+`fetch(url, options)` returns a promise of a response. Read the body with `await res.json()` (or `res.text()`), and check `res.status`. To send JSON, set the method, a `content-type` header and a string body:
+
+```js
+const res = await fetch("http://localhost:3000/orders", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ cake: "lemon" }),
+});
+console.log(res.status);
+console.log(await res.json());
+```
+
+A handy way to try your own API is to call it from the `listen` callback, which runs once the server is ready to take requests. Make the callback `async` so you can use `await` inside it.
+
+In CodeQuest there is no internet, so `fetch` can only reach servers your program started on `localhost`.$cq$, $cq$The space station API has `GET /crew` and `POST /crew`. In the `listen` callback (make it `async`), use `fetch` to:
+
+1. `GET http://localhost:3000/crew` and print `Crew on board: <number of crew members>`.
+2. `POST http://localhost:3000/crew` with the JSON body `{ "name": "Ravi" }` (set the `content-type` header to `application/json`) and print `Added: <name> (<status>)` using the response's `name` and status.
+3. Fetch `/crew` again and print `Crew on board: <count>`.
+
+Expected output after the first log line:
+```
+Crew on board: 2
+Added: Ravi (201)
+Crew on board: 3
+```$cq$, $cq$`const crew = await (await fetch("http://localhost:3000/crew")).json();` gives you the array.$cq$, $cq$import express from "express";
+
+const app = express();
+app.use(express.json());
+
+const crew = [{ name: "Juno" }, { name: "Okafor" }];
+
+app.get("/crew", (req, res) => {
+  res.json(crew);
+});
+
+app.post("/crew", (req, res) => {
+  const member = { name: req.body.name };
+  crew.push(member);
+  res.status(201).json(member);
+});
+
+app.listen(3000, () => {
+  console.log("Station API on port 3000");
+  // Use fetch to call your own API here
+});$cq$, $cq$$cq$, $cq$[{"type":"output","name":"The program prints the three results in order","value":"Station API on port 3000\\nCrew on board: 2\\nAdded: Ravi (201)\\nCrew on board: 3"},{"type":"code","name":"You used fetch","value":"/fetch\\(/"},{"type":"code","name":"You sent a JSON content-type header","value":"/content-type[\"']?\\s*:\\s*[\"']application\\/json/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nd-persistence$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-nd-persistence$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to make an API that remembers! You will combine the whole chapter: settings from `.env`, an async file store, and routes that load, change and save data. This is the shape of most small real-world backends, so take your time and test each route as you go.$cq$, $cq$The city museum's exhibit API is configured by `.env` (`PORT` and `DATA_FILE`).
+
+1. `config.js`: call `process.loadEnvFile()` and export `config` with `port` (number, fallback `3000`) and `dataFile` (fallback `"exhibits.json"`).
+2. `store.js`: export async `loadExhibits()` and `saveExhibits(list)` that read/write `config.dataFile` with `node:fs/promises` (save with `JSON.stringify(list, null, 2)`).
+3. `index.js` routes (all handlers `async`):
+   - `GET /exhibits` responds with the list.
+   - `POST /exhibits` needs a non-empty `title`, else `400` with `{ "error": "title is required" }`. Add `{ id, title, room }` (`id` = highest id + 1), save, respond `201` with it.
+   - `DELETE /exhibits/:id` removes and saves, responding `204`, or `404` with `{ "error": "Exhibit not found" }`.
+4. Listen on `config.port` and log `Museum API listening on port <port>`.$cq$, $cq$Every route starts with `const list = await loadExhibits();`. Routes that change the list end with `await saveExhibits(list);` before responding.$cq$, $cq$==> index.js <==
+import express from "express";
+
+const app = express();
+app.use(express.json());
+
+// Import config and the store, then add the three routes
+
+app.listen(3000, () => {
+  console.log("Museum API listening on port 3000");
+});
+
+==> config.js <==
+// Load .env and export config
+
+==> store.js <==
+// Export async loadExhibits() and saveExhibits(list)$cq$, $cq$==> .env <==
+PORT=5050
+DATA_FILE=data/exhibits.json
+
+==> data/exhibits.json <==
+[
+  { "id": 1, "title": "Bronze Age Tools", "room": "A" },
+  { "id": 2, "title": "Ocean Maps", "room": "B" },
+  { "id": 3, "title": "Clocks of Prague", "room": "B" }
+]$cq$, $cq$[{"type":"output","name":"The server logs the port from .env","value":"Museum API listening on port 5050"},{"type":"expr","name":"GET /exhibits on port 5050 returns 3 exhibits","value":"(await $req(\"GET\", \"/exhibits\", { port: 5050 })).json().length === 3"},{"type":"expr","name":"POST /exhibits creates exhibit 4 and saves it to the file","value":"(async () => { const r = await $req(\"POST\", \"/exhibits\", { body: { title: \"Glass Insects\", room: \"C\" } }); return r.status === 201 && r.json().id === 4 && JSON.parse($file(\"data/exhibits.json\")).length === 4; })()"},{"type":"expr","name":"POST without a title answers 400","value":"(async () => { const r = await $req(\"POST\", \"/exhibits\", { body: { room: \"C\" } }); return r.status === 400 && r.json().error === \"title is required\"; })()"},{"type":"expr","name":"DELETE /exhibits/2 answers 204 and saves; a missing id answers 404","value":"(async () => { const a = await $req(\"DELETE\", \"/exhibits/2\"); const b = await $req(\"DELETE\", \"/exhibits/2\"); const saved = JSON.parse($file(\"data/exhibits.json\")); return a.status === 204 && b.status === 404 && b.json().error === \"Exhibit not found\" && !saved.some((e) => e.id === 2); })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nd-persistence$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$nd-project-api$cq$, $cq$Project: Recipe API$cq$, $cq$## Load data at startup
+```js
+import fs from "node:fs";
+
+const DATA_FILE = "data/recipes.json";
+const recipes = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+```
+Reading once before `app.listen` is fine: no requests are waiting yet.
+
+## Save after a change
+```js
+function saveRecipes() {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(recipes, null, 2));
+}
+```
+
+## Validate types, not just presence
+```js
+if (typeof title !== "string" || !title || typeof minutes !== "number" || minutes <= 0) {
+  return res.status(400).json({ error: "title and minutes are required" });
+}
+const safeTags = Array.isArray(tags) ? tags : [];
+```
+
+## Optional filters
+```js
+let results = recipes;
+if (req.query.tag) {
+  results = results.filter((r) => r.tags.includes(req.query.tag));
+}
+if (req.query.maxMinutes) {
+  results = results.filter((r) => r.minutes <= Number(req.query.maxMinutes));
+}
+res.json(results);
+```
+
+## The end of the app
+```js
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+app.use((err, req, res, next) => {
+  const status = err.status || 500;
+  res.status(status).json({ error: status < 500 ? "Invalid request body" : "Something went wrong" });
+});
+```
+| Order | What |
+|---|---|
+| 1 | `express.json()` and other middleware |
+| 2 | routes |
+| 3 | 404 catch-all |
+| 4 | error handler (4 parameters) |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nd-api-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Serve the Recipes$cq$, $cq$Welcome to your next project: a **Recipe API** for a family recipe box! Over four steps you will build an Express server that lists recipes, accepts new ones, filters them and handles errors properly.
+
+The recipes already live in `data/recipes.json`. Each one looks like this:
+
+```json
+{ "id": 2, "title": "Green Pea Soup", "minutes": 25, "tags": ["vegetarian", "soup"] }
+```
+
+The server reads the file **once at startup** into an array, then answers requests from memory, which is quick. Reading it with `readFileSync` before `app.listen` is fine: nobody is waiting yet. Start with the two read routes every REST API has.$cq$, $cq$1. Read `data/recipes.json` once at startup (with `node:fs`) and parse it into a `recipes` array.
+2. `GET /recipes` responds with the whole array.
+3. `GET /recipes/:id` responds with that recipe, or status `404` and `{ "error": "Recipe not found" }`.$cq$, $cq$`const recipes = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));` near the top, then the same `find()` + 404 pattern as in the REST chapter.$cq$, $cq$import express from "express";
+import fs from "node:fs";
+
+const DATA_FILE = "data/recipes.json";
+// Step 1: read DATA_FILE into a recipes array
+
+const app = express();
+app.use(express.json());
+
+// Step 1: add GET /recipes and GET /recipes/:id
+
+app.listen(3000, () => {
+  console.log("Recipe API ready on port 3000");
+});$cq$, $cq$==> data/recipes.json <==
+[
+  { "id": 1, "title": "Lemon Drizzle Cake", "minutes": 55, "tags": ["dessert", "baking"] },
+  { "id": 2, "title": "Green Pea Soup", "minutes": 25, "tags": ["vegetarian", "soup"] },
+  { "id": 3, "title": "Chili Bean Tacos", "minutes": 30, "tags": ["vegetarian", "dinner"] },
+  { "id": 4, "title": "Overnight Oats", "minutes": 5, "tags": ["breakfast", "vegetarian"] }
+]$cq$, $cq$[{"type":"expr","name":"recipes holds the 4 recipes from the file","value":"Array.isArray(recipes) && recipes.length === 4"},{"type":"expr","name":"GET /recipes returns all 4 recipes","value":"(await $req(\"GET\", \"/recipes\")).json().length === 4"},{"type":"expr","name":"GET /recipes/3 returns Chili Bean Tacos","value":"(await $req(\"GET\", \"/recipes/3\")).json().title === \"Chili Bean Tacos\""},{"type":"expr","name":"GET /recipes/50 answers 404 with the error","value":"(async () => { const r = await $req(\"GET\", \"/recipes/50\"); return r.status === 404 && r.json().error === \"Recipe not found\"; })()"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nd-api-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add and Save Recipes$cq$, $cq$Now cooks can share their own recipes. A new recipe must be checked before it is trusted, then saved so it survives a restart.
+
+A good habit is a tiny `saveRecipes()` helper that writes the whole array back to the file. The setup file is a normal file in the folder, so your program is allowed to overwrite it:
+
+```js
+function saveRecipes() {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(recipes, null, 2));
+}
+```
+
+For validation, check the **type** as well as presence: `typeof minutes === "number"` rejects `"twenty"`, and `minutes > 0` rejects zero. Optional fields get a safe default, like an empty `tags` array.$cq$, $cq$Add `POST /recipes`:
+
+1. `title` must be a non-empty string and `minutes` a number greater than 0. Otherwise respond `400` with `{ "error": "title and minutes are required" }`.
+2. `tags` is optional: use it if it is an array, otherwise `[]`.
+3. Create `{ id, title, minutes, tags }` with `id` = highest id + 1, push it, save the array to `data/recipes.json` with `JSON.stringify(recipes, null, 2)`, and respond `201` with the new recipe.$cq$, $cq$`if (typeof title !== "string" || !title || typeof minutes !== "number" || minutes <= 0) { ... }` and `Array.isArray(tags) ? tags : []`.$cq$, $cq$import express from "express";
+import fs from "node:fs";
+
+const DATA_FILE = "data/recipes.json";
+const recipes = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+
+const app = express();
+app.use(express.json());
+
+app.get("/recipes", (req, res) => {
+  res.json(recipes);
+});
+
+app.get("/recipes/:id", (req, res) => {
+  const recipe = recipes.find((r) => r.id === Number(req.params.id));
+  if (!recipe) {
+    return res.status(404).json({ error: "Recipe not found" });
+  }
+  res.json(recipe);
+});
+
+// Step 2: add a saveRecipes() helper and POST /recipes
+
+app.listen(3000, () => {
+  console.log("Recipe API ready on port 3000");
+});$cq$, $cq$==> data/recipes.json <==
+[
+  { "id": 1, "title": "Lemon Drizzle Cake", "minutes": 55, "tags": ["dessert", "baking"] },
+  { "id": 2, "title": "Green Pea Soup", "minutes": 25, "tags": ["vegetarian", "soup"] },
+  { "id": 3, "title": "Chili Bean Tacos", "minutes": 30, "tags": ["vegetarian", "dinner"] },
+  { "id": 4, "title": "Overnight Oats", "minutes": 5, "tags": ["breakfast", "vegetarian"] }
+]$cq$, $cq$[{"type":"expr","name":"POST /recipes answers 201 with id 5 and default tags","value":"(async () => { const r = await $req(\"POST\", \"/recipes\", { body: { title: \"Garlic Flatbread\", minutes: 20 } }); const d = r.json(); return r.status === 201 && d.id === 5 && d.minutes === 20 && Array.isArray(d.tags) && d.tags.length === 0; })()"},{"type":"expr","name":"The new recipe is saved to data/recipes.json","value":"JSON.parse($file(\"data/recipes.json\")).some((r) => r.title === \"Garlic Flatbread\")"},{"type":"expr","name":"Missing or invalid minutes answers 400","value":"(async () => { const a = await $req(\"POST\", \"/recipes\", { body: { title: \"Toast\" } }); const b = await $req(\"POST\", \"/recipes\", { body: { title: \"Toast\", minutes: \"ten\" } }); return a.status === 400 && b.status === 400 && a.json().error === \"title and minutes are required\"; })()"},{"type":"expr","name":"An empty title answers 400","value":"(await $req(\"POST\", \"/recipes\", { body: { title: \"\", minutes: 10 } })).status === 400"},{"type":"expr","name":"GET /recipes still works and lists the new recipe","value":"(await $req(\"GET\", \"/recipes\")).json().length === 5"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nd-api-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Filter by Tag and Time$cq$, $cq$A recipe box gets hard to browse as it grows. Hungry cooks want questions like "something vegetarian in under 30 minutes?". Two query options on `GET /recipes` answer that:
+
+```
+GET /recipes?tag=vegetarian&maxMinutes=30
+```
+
+Start from the full array and apply each filter only when its option is present. `includes()` checks whether a recipe's `tags` array has the tag, and `maxMinutes` must be turned into a number before comparing:
+
+```js
+if (req.query.tag) {
+  results = results.filter((r) => r.tags.includes(req.query.tag));
+}
+```
+
+With no options, the route behaves exactly as before.$cq$, $cq$Update `GET /recipes`:
+
+1. `?tag=` keeps only recipes whose `tags` array includes that tag.
+2. `?maxMinutes=` keeps only recipes with `minutes` less than or equal to that number.
+3. Both can be used together. With neither, respond with every recipe as before.$cq$, $cq$`let results = recipes;` then two `if` blocks, then `res.json(results)`. Use `Number(req.query.maxMinutes)`.$cq$, $cq$import express from "express";
+import fs from "node:fs";
+
+const DATA_FILE = "data/recipes.json";
+const recipes = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+
+const app = express();
+app.use(express.json());
+
+app.get("/recipes", (req, res) => {
+  // Step 3: filter by ?tag= and ?maxMinutes=
+  res.json(recipes);
+});
+
+app.get("/recipes/:id", (req, res) => {
+  const recipe = recipes.find((r) => r.id === Number(req.params.id));
+  if (!recipe) {
+    return res.status(404).json({ error: "Recipe not found" });
+  }
+  res.json(recipe);
+});
+
+function saveRecipes() {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(recipes, null, 2));
+}
+
+app.post("/recipes", (req, res) => {
+  const { title, minutes, tags } = req.body;
+  if (typeof title !== "string" || !title || typeof minutes !== "number" || minutes <= 0) {
+    return res.status(400).json({ error: "title and minutes are required" });
+  }
+  const recipe = {
+    id: Math.max(0, ...recipes.map((r) => r.id)) + 1,
+    title,
+    minutes,
+    tags: Array.isArray(tags) ? tags : [],
+  };
+  recipes.push(recipe);
+  saveRecipes();
+  res.status(201).json(recipe);
+});
+
+app.listen(3000, () => {
+  console.log("Recipe API ready on port 3000");
+});$cq$, $cq$==> data/recipes.json <==
+[
+  { "id": 1, "title": "Lemon Drizzle Cake", "minutes": 55, "tags": ["dessert", "baking"] },
+  { "id": 2, "title": "Green Pea Soup", "minutes": 25, "tags": ["vegetarian", "soup"] },
+  { "id": 3, "title": "Chili Bean Tacos", "minutes": 30, "tags": ["vegetarian", "dinner"] },
+  { "id": 4, "title": "Overnight Oats", "minutes": 5, "tags": ["breakfast", "vegetarian"] }
+]$cq$, $cq$[{"type":"expr","name":"?tag=vegetarian returns the 3 vegetarian recipes","value":"(async () => { const list = (await $req(\"GET\", \"/recipes?tag=vegetarian\")).json(); return list.length === 3 && list.every((r) => r.tags.includes(\"vegetarian\")); })()"},{"type":"expr","name":"?maxMinutes=30 returns the 3 recipes of 30 minutes or less","value":"(async () => { const list = (await $req(\"GET\", \"/recipes?maxMinutes=30\")).json(); return list.length === 3 && list.every((r) => r.minutes <= 30); })()"},{"type":"expr","name":"?tag=vegetarian&maxMinutes=25 returns soup and oats","value":"(async () => { const list = (await $req(\"GET\", \"/recipes?tag=vegetarian&maxMinutes=25\")).json(); return list.length === 2 && list.map((r) => r.id).join(\",\") === \"2,4\"; })()"},{"type":"expr","name":"With no options all 4 recipes come back","value":"(await $req(\"GET\", \"/recipes\")).json().length === 4"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nd-api-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Delete and Handle Errors$cq$, $cq$The last step makes the API complete and polite. Three additions:
+
+- **DELETE** a recipe (204, or 404 if it does not exist), saving the file afterwards.
+- A **404 catch-all**: `app.use()` with no path, placed after every route, so unknown URLs get JSON instead of Express's HTML page.
+- An **error handler** with four parameters, placed last. Errors such as a broken JSON body arrive here with `err.status` set (400); anything without a status is a real bug (500):
+
+```js
+app.use((err, req, res, next) => {
+  const status = err.status || 500;
+  res.status(status).json({ error: status === 500 ? "Oops" : "Bad input" });
+});
+```
+
+Order is everything: routes first, then the catch-all, then the error handler.$cq$, $cq$1. `DELETE /recipes/:id` removes the recipe, saves the file and responds `204`; if it does not exist, `404` with `{ "error": "Recipe not found" }`.
+2. After all routes, add a catch-all that responds `404` with `{ "error": "Route not found" }`.
+3. Last, add error middleware: status is `err.status` or `500`. Respond with `{ "error": "Invalid request body" }` for statuses below 500, and `{ "error": "Something went wrong" }` for 500.$cq$, $cq$The error handler must have exactly four parameters `(err, req, res, next)` so Express recognises it.$cq$, $cq$import express from "express";
+import fs from "node:fs";
+
+const DATA_FILE = "data/recipes.json";
+const recipes = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+
+const app = express();
+app.use(express.json());
+
+app.get("/recipes", (req, res) => {
+  let results = recipes;
+  if (req.query.tag) {
+    results = results.filter((r) => r.tags.includes(req.query.tag));
+  }
+  if (req.query.maxMinutes) {
+    const max = Number(req.query.maxMinutes);
+    results = results.filter((r) => r.minutes <= max);
+  }
+  res.json(results);
+});
+
+app.get("/recipes/:id", (req, res) => {
+  const recipe = recipes.find((r) => r.id === Number(req.params.id));
+  if (!recipe) {
+    return res.status(404).json({ error: "Recipe not found" });
+  }
+  res.json(recipe);
+});
+
+function saveRecipes() {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(recipes, null, 2));
+}
+
+app.post("/recipes", (req, res) => {
+  const { title, minutes, tags } = req.body;
+  if (typeof title !== "string" || !title || typeof minutes !== "number" || minutes <= 0) {
+    return res.status(400).json({ error: "title and minutes are required" });
+  }
+  const recipe = {
+    id: Math.max(0, ...recipes.map((r) => r.id)) + 1,
+    title,
+    minutes,
+    tags: Array.isArray(tags) ? tags : [],
+  };
+  recipes.push(recipe);
+  saveRecipes();
+  res.status(201).json(recipe);
+});
+
+// Step 4: add DELETE /recipes/:id, a 404 catch-all and an error handler
+
+app.listen(3000, () => {
+  console.log("Recipe API ready on port 3000");
+});$cq$, $cq$==> data/recipes.json <==
+[
+  { "id": 1, "title": "Lemon Drizzle Cake", "minutes": 55, "tags": ["dessert", "baking"] },
+  { "id": 2, "title": "Green Pea Soup", "minutes": 25, "tags": ["vegetarian", "soup"] },
+  { "id": 3, "title": "Chili Bean Tacos", "minutes": 30, "tags": ["vegetarian", "dinner"] },
+  { "id": 4, "title": "Overnight Oats", "minutes": 5, "tags": ["breakfast", "vegetarian"] }
+]$cq$, $cq$[{"type":"expr","name":"DELETE /recipes/1 answers 204 and updates the file","value":"(async () => { const r = await $req(\"DELETE\", \"/recipes/1\"); return r.status === 204 && !JSON.parse($file(\"data/recipes.json\")).some((x) => x.id === 1); })()"},{"type":"expr","name":"Deleting a missing recipe answers 404","value":"(async () => { const r = await $req(\"DELETE\", \"/recipes/1\"); return r.status === 404 && r.json().error === \"Recipe not found\"; })()"},{"type":"expr","name":"An unknown route answers 404 JSON","value":"(async () => { const r = await $req(\"GET\", \"/menu/today\"); return r.status === 404 && r.json().error === \"Route not found\"; })()"},{"type":"expr","name":"Broken JSON in a POST answers 400 with the error handler's message","value":"(async () => { const r = await $req(\"POST\", \"/recipes\", { body: \"{ title: oops\", headers: { \"content-type\": \"application/json\" } }); return r.status === 400 && r.json().error === \"Invalid request body\"; })()"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nd-project-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$nd-final$cq$, $cq$Final Challenges$cq$, $cq$## Read lines from a file
+```js
+import fs from "node:fs";
+
+const lines = fs
+  .readFileSync("logs/app.log", "utf8")
+  .split("\n")
+  .filter((line) => line.trim() !== "");
+```
+
+## Split a line into parts
+```js
+const [time, level, ...words] = "08:15 WARN Flour stock low".split(" ");
+const message = words.join(" ");
+```
+```
+WARN
+Flour stock low
+```
+
+## Count things
+```js
+const counts = { INFO: 0, WARN: 0, ERROR: 0 };
+counts[level] = (counts[level] ?? 0) + 1;
+
+for (const [key, value] of Object.entries(counts)) {
+  console.log(`${key}: ${value}`);
+}
+```
+
+## Validate a URL
+```js
+function isValidUrl(text) {
+  try {
+    const { protocol } = new URL(text);
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+```
+
+## Short codes and a Map
+```js
+import { randomUUID } from "node:crypto";
+
+const links = new Map();
+const code = randomUUID().slice(0, 6);
+links.set(code, { url, visits: 0 });
+links.get(code);
+```
+
+## Redirect
+```js
+res.redirect(link.url);        // 302 Found
+res.redirect(301, link.url);   // permanent
+```
+
+## Allowed values
+```js
+const STATUSES = ["todo", "doing", "done"];
+if (!STATUSES.includes(req.body.status)) {
+  return res.status(400).json({ error: "status must be todo, doing or done" });
+}
+```
+
+## Status code summary
+| Code | When |
+|---|---|
+| 200 | read or update worked |
+| 201 | created |
+| 204 | deleted, no body |
+| 302 | redirect |
+| 400 | bad input |
+| 404 | not found |
+| 500 | server bug |$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-nd-log-analyzer$cq$, $cq$mastery$cq$, $cq$Final: Log Analyzer$cq$, $cq$The bakery's ovens and mixers write a log file all night long, and the head baker wants a quick morning summary. Build a script that reads the log, counts each level, writes a JSON report and prints a short summary. Files, strings, arrays and JSON: everything you have practised comes together here.$cq$, $cq$`logs/bakery.log` has one entry per line in the form `<timestamp> <LEVEL> <message>`, for example `2026-11-02T08:15:40Z WARN Flour stock low`. Some lines are blank: skip them.
+
+1. Read the file (any `node:fs` API) and keep the non-blank lines.
+2. Count the lines per level, starting from `{ INFO: 0, WARN: 0, ERROR: 0 }`.
+3. Collect the **message** of every `ERROR` line (everything after the level, spaces included).
+4. Write `report.json` as `JSON.stringify(report, null, 2)` where `report` is `{ "total": <entries>, "levels": { "INFO": n, "WARN": n, "ERROR": n }, "errors": [ ...messages ] }`.
+5. Print exactly:
+```
+Analyzed 8 log lines
+INFO: 4
+WARN: 2
+ERROR: 2
+Report saved to report.json
+```
+(the numbers come from your counts).$cq$, $cq$`const [time, level, ...words] = line.split(" ");` then `words.join(" ")` is the message.$cq$, $cq$import fs from "node:fs";
+
+const LOG_FILE = "logs/bakery.log";
+
+// Read the log, count the levels, write report.json and print the summary$cq$, $cq$==> logs/bakery.log <==
+2026-11-02T04:00:01Z INFO Oven preheated to 220C
+2026-11-02T04:03:12Z INFO First batch of sourdough started
+2026-11-02T04:15:40Z WARN Flour stock low
+
+2026-11-02T04:20:05Z ERROR Mixer motor stalled
+2026-11-02T04:21:00Z INFO Mixer restarted
+2026-11-02T04:45:33Z WARN Oven temperature drifting
+
+2026-11-02T05:02:10Z ERROR Proofing cabinet door left open
+2026-11-02T05:10:00Z INFO Batch complete$cq$, $cq$[{"type":"output","name":"The summary is printed exactly","value":"Analyzed 8 log lines\\nINFO: 4\\nWARN: 2\\nERROR: 2\\nReport saved to report.json"},{"type":"expr","name":"report.json has the total and the level counts","value":"(() => { const r = JSON.parse($file(\"report.json\")); return r.total === 8 && r.levels.INFO === 4 && r.levels.WARN === 2 && r.levels.ERROR === 2; })()"},{"type":"expr","name":"report.json lists both error messages in full","value":"(() => { const e = JSON.parse($file(\"report.json\")).errors; return e.length === 2 && e[0] === \"Mixer motor stalled\" && e[1] === \"Proofing cabinet door left open\"; })()"},{"type":"expr","name":"report.json is pretty-printed with 2 spaces","value":"$file(\"report.json\").includes(\"\\n  \\\"total\\\": 8\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nd-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-nd-url-shortener$cq$, $cq$mastery$cq$, $cq$Final: URL Shortener$cq$, $cq$The sports club keeps sharing long links to fixtures, maps and sign-up forms. Build them a tiny link shortener with Express: post a long URL, get a short code back, and every visit to the code redirects to the real page and counts the click. Routing, params, validation, status codes and redirects all play a part.$cq$, $cq$Store links in memory in the `links` Map (`code` → `{ url, visits }`).
+
+1. `POST /links` with JSON `{ "url": "..." }`. The url is valid only if `new URL(url)` does not throw **and** its `protocol` is `"http:"` or `"https:"`. If not valid (or missing), respond `400` with `{ "error": "A valid http(s) url is required" }`.
+2. For a valid url, make a 6-character code with `randomUUID().slice(0, 6)`, store `{ url, visits: 0 }` and respond `201` with `{ "code": ..., "url": ... }`.
+3. `GET /:code` adds 1 to `visits` and redirects (302) to the stored url with `res.redirect(url)`.
+4. `GET /stats/:code` responds with `{ "code": ..., "url": ..., "visits": ... }`.
+5. Unknown codes on both GET routes respond `404` with `{ "error": "Link not found" }`.$cq$, $cq$Wrap `new URL(url)` in `try { ... } catch { ... }` inside a small `isValidUrl(url)` helper that returns `true` or `false`.$cq$, $cq$import express from "express";
+import { randomUUID } from "node:crypto";
+
+const app = express();
+app.use(express.json());
+
+const links = new Map();
+
+// Build POST /links, GET /stats/:code and GET /:code
+
+app.listen(3000, () => {
+  console.log("Shortener running on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST /links answers 201 with a 6-character code","value":"(async () => { const r = await $req(\"POST\", \"/links\", { body: { url: \"https://club.example/fixtures\" } }); const d = r.json(); return r.status === 201 && typeof d.code === \"string\" && d.code.length === 6 && d.url === \"https://club.example/fixtures\"; })()"},{"type":"expr","name":"Invalid or missing urls answer 400","value":"(async () => { const a = await $req(\"POST\", \"/links\", { body: { url: \"not a link\" } }); const b = await $req(\"POST\", \"/links\", { body: { url: \"ftp://files.example/map\" } }); const c = await $req(\"POST\", \"/links\", { body: {} }); return [a, b, c].every((r) => r.status === 400) && a.json().error === \"A valid http(s) url is required\"; })()"},{"type":"expr","name":"GET /:code redirects with 302 to the stored url","value":"(async () => { const { code } = (await $req(\"POST\", \"/links\", { body: { url: \"https://club.example/map\" } })).json(); const r = await $req(\"GET\", \"/\" + code); return r.status === 302 && r.headers.location === \"https://club.example/map\"; })()"},{"type":"expr","name":"/stats/:code counts every visit","value":"(async () => { const { code } = (await $req(\"POST\", \"/links\", { body: { url: \"https://club.example/join\" } })).json(); await $req(\"GET\", \"/\" + code); await $req(\"GET\", \"/\" + code); const s = (await $req(\"GET\", \"/stats/\" + code)).json(); return s.code === code && s.url === \"https://club.example/join\" && s.visits === 2; })()"},{"type":"expr","name":"Unknown codes answer 404 on both routes","value":"(async () => { const a = await $req(\"GET\", \"/zzzzzz\"); const b = await $req(\"GET\", \"/stats/zzzzzz\"); return a.status === 404 && b.status === 404 && a.json().error === \"Link not found\"; })()"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nd-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-nd-task-board-api$cq$, $cq$mastery$cq$, $cq$Final: Task Board API$cq$, $cq$Last challenge! The robotics club wants a task board for their build season: cards that move from "todo" to "doing" to "done". Build the complete backend: CRUD routes, validation, a 404 catch-all, error middleware, and a JSON file so nothing is lost when the server restarts.$cq$, $cq$Keep the tasks in `tasks.json` using `node:fs/promises`. The file does not exist at first.
+
+1. `loadTasks()` returns the parsed file, or `[]` if reading fails with `err.code === "ENOENT"` (rethrow other errors). `saveTasks(tasks)` writes `JSON.stringify(tasks, null, 2)`. Save after every change.
+2. `GET /tasks` returns all tasks; with `?status=`, only tasks with that status.
+3. `POST /tasks` needs a non-empty `title` (else `400` `{ "error": "title is required" }`). Create `{ id, title, status: "todo" }` (`id` = highest id + 1, starting at 1) and respond `201`.
+4. `PATCH /tasks/:id` with `{ "status": ... }`: missing task → `404` `{ "error": "Task not found" }`; status not `"todo"`, `"doing"` or `"done"` → `400` `{ "error": "status must be todo, doing or done" }`; otherwise update, save and return the task.
+5. `DELETE /tasks/:id` → `204`, or `404` with the same error.
+6. Unknown routes → `404` `{ "error": "Route not found" }`. Error middleware: status `err.status || 500`, body `{ "error": "Invalid JSON" }` when the status is 400, otherwise `{ "error": "Something went wrong" }`.$cq$, $cq$Make every handler `async` and start it with `const tasks = await loadTasks();`. Keep the allowed statuses in an array and use `.includes()`.$cq$, $cq$import express from "express";
+import fs from "node:fs/promises";
+
+const FILE = "tasks.json";
+const STATUSES = ["todo", "doing", "done"];
+
+const app = express();
+app.use(express.json());
+
+async function loadTasks() {
+  // Return the tasks, or [] if the file does not exist yet
+}
+
+async function saveTasks(tasks) {
+  // Write the tasks to FILE
+}
+
+// Routes, the 404 catch-all and the error handler go here
+
+app.listen(3000, () => {
+  console.log("Task board API on port 3000");
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /tasks starts empty, POST creates task 1 and saves tasks.json","value":"(async () => { const empty = (await $req(\"GET\", \"/tasks\")).json(); const r = await $req(\"POST\", \"/tasks\", { body: { title: \"Wire the gripper\" } }); const d = r.json(); const saved = JSON.parse($file(\"tasks.json\") ?? \"[]\"); return Array.isArray(empty) && empty.length === 0 && r.status === 201 && d.id === 1 && d.status === \"todo\" && saved.length === 1; })()"},{"type":"expr","name":"POST without a title answers 400","value":"(async () => { const r = await $req(\"POST\", \"/tasks\", { body: { title: \"\" } }); return r.status === 400 && r.json().error === \"title is required\"; })()"},{"type":"expr","name":"PATCH validates the status, saves it and answers 404 for missing tasks","value":"(async () => { await $req(\"POST\", \"/tasks\", { body: { title: \"Test the battery\" } }); const ok = await $req(\"PATCH\", \"/tasks/2\", { body: { status: \"doing\" } }); const bad = await $req(\"PATCH\", \"/tasks/2\", { body: { status: \"sleeping\" } }); const missing = await $req(\"PATCH\", \"/tasks/99\", { body: { status: \"done\" } }); const doing = (await $req(\"GET\", \"/tasks?status=doing\")).json(); return ok.json().status === \"doing\" && bad.status === 400 && bad.json().error === \"status must be todo, doing or done\" && missing.status === 404 && doing.length === 1 && JSON.parse($file(\"tasks.json\")).find((t) => t.id === 2).status === \"doing\"; })()"},{"type":"expr","name":"DELETE answers 204 and removes the task from tasks.json","value":"(async () => { const a = await $req(\"DELETE\", \"/tasks/1\"); const b = await $req(\"DELETE\", \"/tasks/1\"); return a.status === 204 && b.status === 404 && !JSON.parse($file(\"tasks.json\")).some((t) => t.id === 1); })()"},{"type":"expr","name":"Unknown routes and broken JSON get JSON errors","value":"(async () => { const a = await $req(\"GET\", \"/boards\"); const b = await $req(\"POST\", \"/tasks\", { body: \"{ title:\", headers: { \"content-type\": \"application/json\" } }); return a.status === 404 && a.json().error === \"Route not found\" && b.status === 400 && b.json().error === \"Invalid JSON\"; })()"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nd-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$nodejs-advanced$cq$, $cq$Advanced Node.js$cq$, $cq$Streams, testing with node:test, authentication, databases and background jobs.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$nodejs-projects$cq$, $cq$Backend Projects$cq$, $cq$Build and deploy a chat server, a file uploader and a full API with users.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.paths (slug, title, description) values ($cq$nextjs$cq$, $cq$Next.js$cq$, $cq$Build full-stack React apps with the App Router: file-based routes, layouts, Server and Client Components, data fetching, Server Actions and route handlers.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 1, $cq$nextjs-fundamentals$cq$, $cq$Next.js Fundamentals$cq$, $cq$Routes, layouts and metadata, Server and Client Components, data fetching, navigation, styling, Server Actions, route handlers, cookies and proxy.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$nx-introduction$cq$, $cq$Introduction$cq$, $cq$## The home page
+```jsx
+// app/page.jsx  →  shown at /
+export default function Home() {
+  return <h1>Moonlight Bakery</h1>;
+}
+```
+A page is the **default export** of a `page.jsx` file inside `app/`.
+
+## JSX in a page
+```jsx
+const shelves = [
+  { id: 1, title: "Dune" },
+  { id: 2, title: "Emma" },
+];
+
+function Footer() {
+  return <footer>Open till 8pm</footer>;
+}
+
+export default function Home() {
+  return (
+    <main>
+      <h1>{shelves.length} books</h1>
+      <ul>
+        {shelves.map((b) => (
+          <li key={b.id}>{b.title}</li>
+        ))}
+      </ul>
+      <Footer />
+    </main>
+  );
+}
+```
+| Syntax | Use |
+|---|---|
+| `{value}` | Insert a JavaScript value |
+| `list.map(...)` | One element per item |
+| `key={item.id}` | Unique key on each list element |
+| `<Footer />` | Use a helper component |
+
+## Project folders
+```text
+app/          routes (page.jsx, layout.jsx, ...)
+components/   reusable UI
+lib/          data and helpers
+public/       static files (images, icons)
+```
+Only `app/` creates URLs.
+
+## Importing with @/
+```jsx
+// components/Badge.jsx
+export default function Badge({ text }) {
+  return <span>{text}</span>;
+}
+
+// app/page.jsx
+import Badge from "@/components/Badge";
+```
+`@/` starts the path at the project root.$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Next.js!$cq$, $cq$**Next.js** is a framework built on top of React. React gives you components; Next.js adds the rest of a real website: pages with their own URLs, layouts, data loading and server code.
+
+In Next.js, the **files you create become pages**. Everything lives in a folder called `app`, and the file `app/page.jsx` is the home page, shown at `/`.
+
+A page is a React component that is the file's **default export**:
+
+```jsx
+export default function Home() {
+  return (
+    <main>
+      <h1>Moonlight Bakery</h1>
+      <p>Fresh bread every night.</p>
+    </main>
+  );
+}
+```
+
+Press **Run** and look at the **Preview** tab: it works like a small browser, with an address bar showing `localhost:3000/`, the address a Next.js app has on your own computer.$cq$, $cq$Finish the home page in `app/page.jsx`: inside `<main>`, add an `h1` that says `Welcome to my Next.js app` above the paragraph.$cq$, $cq$Put `<h1>Welcome to my Next.js app</h1>` on the line just after `<main>`.$cq$, $cq$export default function Home() {
+  return (
+    <main>
+      {/* Add your h1 here */}
+      <p>This page lives at app/page.jsx.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The page has an h1","value":"$$(\"h1\").length === 1"},{"type":"expr","name":"The heading says Welcome to my Next.js app","value":"$text(\"h1\") === \"Welcome to my Next.js app\""},{"type":"expr","name":"The heading comes before the paragraph","value":"!!$(\"main > h1 + p\")"},{"type":"expr","name":"The home page is shown at /","value":"$path() === \"/\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-jsx-pages$cq$, $cq$theory_practice$cq$, $cq$JSX in a Page$cq$, $cq$A Next.js page is an ordinary React component, so everything you know about **JSX** works here too:
+
+- Curly braces `{ }` drop a JavaScript value into the markup.
+- `array.map()` turns a list of data into a list of elements. Each element needs a unique `key`.
+- You can write small helper components in the same file and use them like tags.
+
+```jsx
+// app/page.jsx
+const flavours = [
+  { id: 1, name: "Pistachio" },
+  { id: 2, name: "Lemon Sorbet" },
+];
+
+function Sign() {
+  return <p>Two scoops for the price of one!</p>;
+}
+
+export default function Home() {
+  return (
+    <main>
+      <h1>{flavours.length} flavours today</h1>
+      <ul>
+        {flavours.map((f) => (
+          <li key={f.id}>{f.name}</li>
+        ))}
+      </ul>
+      <Sign />
+    </main>
+  );
+}
+```
+
+Only the **default export** is the page. Helper components like `Sign` are just functions the page uses.$cq$, $cq$The Meeple Corner board game café needs its home page in `app/page.jsx`:
+
+1. Make the `h1` show the `cafeName` variable using curly braces (it should read `Meeple Corner`).
+2. Inside the `ul`, use `games.map()` to render one `li` per game with `key={game.id}`. Each `li` shows the name and players like this: `Azul (2-4 players)`.
+3. Add a component called `OpeningTimes` in the same file that returns `<footer>Open daily from 10:00</footer>`, and render it below the list.$cq$, $cq$Write `<li key={game.id}>{game.name} ({game.players} players)</li>` inside the map, and use `<OpeningTimes />` after `</ul>`.$cq$, $cq$const cafeName = "Meeple Corner";
+
+const games = [
+  { id: 1, name: "Azul", players: "2-4" },
+  { id: 2, name: "Carcassonne", players: "2-5" },
+  { id: 3, name: "Codenames", players: "4-8" },
+  { id: 4, name: "Patchwork", players: "2" },
+];
+
+// Add the OpeningTimes component here
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome</h1>
+      <ul>
+        {/* One li per game */}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The heading shows the café name","value":"$text(\"h1\") === \"Meeple Corner\""},{"type":"expr","name":"There is one li per game","value":"$$(\"ul li\").length === 4"},{"type":"expr","name":"Each li shows the name and players","value":"$text(\"li\") === \"Azul (2-4 players)\" && $text(\"li:last-child\") === \"Patchwork (2 players)\""},{"type":"expr","name":"OpeningTimes renders a footer below the list","value":"$text(\"ul + footer\") === \"Open daily from 10:00\""},{"type":"code","name":"The list items use game.id as key","value":"/key=\\{\\s*game\\.id\\s*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-project-structure$cq$, $cq$theory_practice$cq$, $cq$Project Structure$cq$, $cq$A Next.js project is more than one file. These are the folders you will meet most often:
+
+```text
+my-shop/
+├── app/            routes: page.jsx, layout.jsx, ...
+│   └── page.jsx
+├── components/     reusable UI pieces
+│   └── PriceTag.jsx
+├── lib/            data and helper functions
+└── public/         static files such as images
+```
+
+Only `app/` creates pages. A file in `components/` or `lib/` never becomes a URL on its own, so it is a safe home for shared code. (The name `components` is a convention, not a rule.)
+
+To use a component from another file, **export** it there and **import** it where you need it. The `@/` prefix means "start at the project root", so the import path stays the same no matter how deep the importing file is:
+
+```jsx
+// app/page.jsx
+import PriceTag from "@/components/PriceTag";
+
+export default function Home() {
+  return <PriceTag amount={12} />;
+}
+```
+
+New projects made with `create-next-app` set up `@/` for you. In the editor, each file gets its own tab, and **New file** adds another.$cq$, $cq$The Fernwood Plant Shop is splitting its home page into components.
+
+1. Use **New file** to create `components/SiteHeader.jsx`. Its default export `SiteHeader` returns `<header><h1>Fernwood Plant Shop</h1></header>`.
+2. In `app/page.jsx`, import `SiteHeader` and `PlantCard` with `@/components/...` paths.
+3. Inside `<main>`, render `<SiteHeader />` first, then two plant cards: `name="Boston Fern"` with `price={14}`, and `name="Snake Plant"` with `price={22}`.$cq$, $cq$Start `app/page.jsx` with `import SiteHeader from "@/components/SiteHeader";` and the same pattern for `PlantCard`.$cq$, $cq$==> app/page.jsx <==
+// Import SiteHeader and PlantCard here
+
+export default function Home() {
+  return (
+    <main>
+      {/* SiteHeader, then two PlantCards */}
+    </main>
+  );
+}
+
+==> components/PlantCard.jsx <==
+export default function PlantCard({ name, price }) {
+  return (
+    <article className="card">
+      <h2>{name}</h2>
+      <p>${price}</p>
+    </article>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"components/SiteHeader.jsx exports a component","value":"typeof $exports(\"components/SiteHeader.jsx\").default === \"function\""},{"type":"expr","name":"The header comes first and shows the shop name","value":"$text(\"main > header:first-child h1\") === \"Fernwood Plant Shop\""},{"type":"expr","name":"Two plant cards are shown","value":"$$(\"article.card\").length === 2 && $text(\"article.card:last-child h2\") === \"Snake Plant\""},{"type":"expr","name":"The cards show the prices","value":"$$(\"article.card p\").map((p) => p.textContent).join(\",\") === \"$14,$22\""},{"type":"code","name":"Components are imported with @/ paths","value":"/from\\s+[\"']@\\/components\\/SiteHeader[\"'][\\s\\S]*from\\s+[\"']@\\/components\\/PlantCard[\"']|from\\s+[\"']@\\/components\\/PlantCard[\"'][\\s\\S]*from\\s+[\"']@\\/components\\/SiteHeader[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$nx-routing$cq$, $cq$Routing$cq$, $cq$## Folders are URLs
+```text
+app/page.jsx                  →  /
+app/about/page.jsx            →  /about
+app/shop/plants/page.jsx      →  /shop/plants
+```
+A folder needs its own `page.jsx` to be a route. Anything else shows the 404 page.
+
+## Link
+```jsx
+import Link from "next/link";
+
+<nav>
+  <Link href="/">Home</Link>
+  <Link href="/menu">Menu</Link>
+</nav>
+```
+| Tag | Use for |
+|---|---|
+| `<Link>` | Pages inside your app (no full reload) |
+| `<a>` | Other websites |
+
+## Dynamic segment
+```jsx
+// app/pets/[slug]/page.jsx  →  /pets/biscuit
+export default async function PetPage({ params }) {
+  const { slug } = await params;
+  const pet = await getPet(slug);
+  if (!pet) return <h1>Pet not found</h1>;
+  return <h1>{pet.name}</h1>;
+}
+```
+`params` is a Promise: make the page `async` and `await` it.
+
+## Catch-all segments
+| Folder | Matches | `params` |
+|---|---|---|
+| `docs/[id]` | `/docs/a` | `{ id: "a" }` |
+| `docs/[...parts]` | `/docs/a`, `/docs/a/b` | `{ parts: ["a", "b"] }` |
+| `docs/[[...parts]]` | `/docs`, `/docs/a`, `/docs/a/b` | `{}` or `{ parts: [...] }` |
+
+## Route groups and private folders
+```text
+app/(shop)/cart/page.jsx      →  /cart
+app/_components/Card.jsx      →  not a route
+```
+| Folder | Effect |
+|---|---|
+| `(name)` | Left out of the URL, groups related routes |
+| `_name` | Ignored by the router, for colocated files |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-pages-routes$cq$, $cq$theory_practice$cq$, $cq$Pages and Routes$cq$, $cq$In the App Router, **folders become URLs**. Make a folder inside `app`, put a `page.jsx` in it, and you have a new route:
+
+```text
+app/
+├── page.jsx            →  /
+├── menu/
+│   └── page.jsx        →  /menu
+└── contact/
+    └── page.jsx        →  /contact
+```
+
+The folder name is the URL segment, and the file must be called exactly `page.jsx` (or `.js`, `.tsx`). The component name inside does not matter, but the page must be the **default export**:
+
+```jsx
+// app/menu/page.jsx
+export default function MenuPage() {
+  return <h1>Today's Menu</h1>;
+}
+```
+
+A folder **without** a `page.jsx` is not a route, so visiting its URL shows the 404 page. URLs that don't match any folder show it too.
+
+To try it here, click **New file** and type the full path, such as `app/menu/page.jsx`. Then type a path in the Preview address bar to visit your page.$cq$, $cq$Willow Lane Library already has a home page. Add two more pages:
+
+1. Create `app/hours/page.jsx`. It renders an `h1` with `Opening Hours` and a `p` with `Monday to Saturday, 9am to 6pm`.
+2. Create `app/events/page.jsx`. It renders an `h1` with `Events`.$cq$, $cq$Click **New file**, type `app/hours/page.jsx`, then write `export default function HoursPage() { ... }`.$cq$, $cq$export default function Home() {
+  return (
+    <main>
+      <h1>Willow Lane Library</h1>
+      <p>Borrow up to 10 books at a time.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"/hours shows the Opening Hours heading","value":"(await $visit(\"/hours\"), $text(\"h1\") === \"Opening Hours\")"},{"type":"expr","name":"/hours shows the times","value":"(await $visit(\"/hours\"), $text(\"p\") === \"Monday to Saturday, 9am to 6pm\")"},{"type":"expr","name":"/events shows the Events heading","value":"(await $visit(\"/events\"), $text(\"h1\") === \"Events\")"},{"type":"expr","name":"The home page still works at /","value":"$path() === \"/\" && $text(\"h1\") === \"Willow Lane Library\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-nested-routes$cq$, $cq$theory_practice$cq$, $cq$Nested Routes$cq$, $cq$Folders can go inside folders, and the URL follows the same path. Each folder adds one **segment** to the address:
+
+```text
+app/
+└── bikes/
+    ├── page.jsx            →  /bikes
+    └── mountain/
+        └── page.jsx        →  /bikes/mountain
+```
+
+Each level needs its own `page.jsx` if you want that address to show something. If `app/bikes/page.jsx` were missing, `/bikes/mountain` would still work, but `/bikes` would show the 404 page.
+
+```jsx
+// app/bikes/mountain/page.jsx
+export default function MountainBikes() {
+  return <h1>Mountain Bikes</h1>;
+}
+```
+
+Nesting keeps related pages together, and it makes your URLs easy to read: someone looking at `/bikes/mountain` can guess what the page is about.$cq$, $cq$Spoke & Pedal Bike Rentals has a `/bikes` page. Add two pages under it:
+
+1. Create `app/bikes/electric/page.jsx` with an `h1` that says `Electric Bikes` and a `ul` with three `li` items: `City Glide`, `Hill Climber`, `Long Ranger`.
+2. Create `app/bikes/kids/page.jsx` with an `h1` that says `Bikes for Kids`.$cq$, $cq$The folder path is the URL: `app/bikes/electric/page.jsx` is shown at `/bikes/electric`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Spoke & Pedal</h1>
+      <p>Rent a bike by the hour or the day.</p>
+    </main>
+  );
+}
+
+==> app/bikes/page.jsx <==
+export default function BikesPage() {
+  return (
+    <main>
+      <h1>All Bikes</h1>
+      <p>Choose a category: electric or kids.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"/bikes/electric shows its heading","value":"(await $visit(\"/bikes/electric\"), $text(\"h1\") === \"Electric Bikes\")"},{"type":"expr","name":"/bikes/electric lists three bikes","value":"(await $visit(\"/bikes/electric\"), $$(\"li\").map((li) => li.textContent).join(\",\") === \"City Glide,Hill Climber,Long Ranger\")"},{"type":"expr","name":"/bikes/kids shows its heading","value":"(await $visit(\"/bikes/kids\"), $text(\"h1\") === \"Bikes for Kids\")"},{"type":"expr","name":"/bikes still shows All Bikes","value":"(await $visit(\"/bikes\"), $text(\"h1\") === \"All Bikes\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-link$cq$, $cq$theory_practice$cq$, $cq$Linking Pages$cq$, $cq$To move between your own pages, use the **`Link`** component from `next/link` instead of a plain `<a>` tag:
+
+```jsx
+// components/Menu.jsx
+import Link from "next/link";
+
+export default function Menu() {
+  return (
+    <nav>
+      <Link href="/">Home</Link>
+      <Link href="/flavours">Flavours</Link>
+    </nav>
+  );
+}
+```
+
+`Link` still renders an `<a>` in the HTML, so it looks the same and works with the keyboard. The difference is what happens on click:
+
+| | Plain `<a>` | `<Link>` |
+|---|---|---|
+| Loads a whole new document | Yes | No |
+| Swaps only the page content | No | Yes |
+| Prefetches the next page (production) | No | Yes |
+
+That makes moving around feel instant. Keep plain `<a>` for links to other websites; `Link` is for routes inside your app.$cq$, $cq$Ember & Oak Coffee has three pages that all use the `NavBar` component, but its links are plain `<a>` tags and one is missing.
+
+In `components/NavBar.jsx`:
+
+1. Import `Link` from `next/link`.
+2. Replace both `<a>` tags with `<Link>`.
+3. Add a third link to `/brew-guides` with the text `Brew Guides`.
+
+There should be no plain `<a>` tags left.$cq$, $cq$`<Link href="/beans">Beans</Link>` looks just like an `<a>`, but needs `import Link from "next/link";` at the top.$cq$, $cq$==> components/NavBar.jsx <==
+export default function NavBar() {
+  return (
+    <nav>
+      <a href="/">Home</a>
+      <a href="/beans">Beans</a>
+    </nav>
+  );
+}
+
+==> app/page.jsx <==
+import NavBar from "@/components/NavBar";
+
+export default function Home() {
+  return (
+    <main>
+      <NavBar />
+      <h1>Ember & Oak Coffee</h1>
+      <p>Small-batch roasts, delivered weekly.</p>
+    </main>
+  );
+}
+
+==> app/beans/page.jsx <==
+import NavBar from "@/components/NavBar";
+
+export default function BeansPage() {
+  return (
+    <main>
+      <NavBar />
+      <h1>Our Beans</h1>
+      <p>Ethiopia, Colombia and Guatemala.</p>
+    </main>
+  );
+}
+
+==> app/brew-guides/page.jsx <==
+import NavBar from "@/components/NavBar";
+
+export default function BrewGuidesPage() {
+  return (
+    <main>
+      <NavBar />
+      <h1>Brew Guides</h1>
+      <p>Pour-over, French press and AeroPress.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clicking Beans opens /beans","value":"(await $click(\"nav a[href='/beans']\"), $path() === \"/beans\" && $text(\"h1\") === \"Our Beans\")"},{"type":"expr","name":"The nav has a Brew Guides link that works","value":"(await $click(\"nav a[href='/brew-guides']\"), $path() === \"/brew-guides\" && $text(\"h1\") === \"Brew Guides\")"},{"type":"expr","name":"Home links back to /","value":"(await $visit(\"/beans\"), await $click(\"nav a[href='/']\"), $path() === \"/\" && $text(\"h1\") === \"Ember & Oak Coffee\")"},{"type":"code","name":"Link is imported from next/link","value":"/import\\s+Link\\s+from\\s+[\"']next\\/link[\"']/"},{"type":"nocode","name":"No plain <a> tags are left","value":"/<a[\\s>]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-dynamic-routes$cq$, $cq$theory_practice$cq$, $cq$Dynamic Routes$cq$, $cq$A shelter with 200 pets shouldn't need 200 folders. Wrap a folder name in **square brackets** and one page handles every value in that spot:
+
+```text
+app/pets/[slug]/page.jsx   →  /pets/biscuit, /pets/clover, ...
+```
+
+The page receives a `params` prop. In Next.js 16, `params` is a **Promise**, so make the component `async` and `await` it. The key matches the folder name:
+
+```jsx
+// app/pets/[slug]/page.jsx
+import { getPet } from "@/lib/data";
+
+export default async function PetPage({ params }) {
+  const { slug } = await params;     // "/pets/biscuit" → "biscuit"
+  const pet = await getPet(slug);
+  return <h1>{pet.name}</h1>;
+}
+```
+
+Pages are Server Components by default, so they can be `async` and load data before rendering. Here `lib/data.js` stands in for a database. Because any value fits the brackets, always plan for the case where nothing is found.$cq$, $cq$Finish the pet profile page in `app/pets/[slug]/page.jsx` for Paws Haven:
+
+1. Make `PetPage` an `async` function and get `slug` with `await params`.
+2. Load the pet with `await getPet(slug)` (already imported).
+3. If no pet is found, return `<h1>Pet not found</h1>`.
+4. Otherwise render an `h1` with the pet's `name` and a `p` like `Dog, 3 years old` (the `species`, a comma, then the `age`).$cq$, $cq$`const { slug } = await params;` then `if (!pet) return <h1>Pet not found</h1>;` before the main `return`.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+import { pets } from "@/lib/data";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Paws Haven</h1>
+      <ul>
+        {pets.map((pet) => (
+          <li key={pet.slug}>
+            <Link href={`/pets/${pet.slug}`}>{pet.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/pets/[slug]/page.jsx <==
+import { getPet } from "@/lib/data";
+
+export default function PetPage({ params }) {
+  // Read the slug, load the pet and show it
+  return <h1>Pet profile</h1>;
+}$cq$, $cq$==> lib/data.js <==
+export const pets = [
+  { slug: "biscuit", name: "Biscuit", species: "Dog", age: 3 },
+  { slug: "clover", name: "Clover", species: "Rabbit", age: 1 },
+  { slug: "pepper", name: "Pepper", species: "Cat", age: 7 },
+];
+
+export async function getPet(slug) {
+  return pets.find((p) => p.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"/pets/biscuit shows Biscuit","value":"(await $visit(\"/pets/biscuit\"), $text(\"h1\") === \"Biscuit\")"},{"type":"expr","name":"The profile shows species and age","value":"(await $visit(\"/pets/biscuit\"), $text(\"p\") === \"Dog, 3 years old\")"},{"type":"expr","name":"Clicking a pet on the home page opens its profile","value":"(await $click(\"a[href='/pets/pepper']\"), $path() === \"/pets/pepper\" && $text(\"h1\") === \"Pepper\" && $text(\"p\") === \"Cat, 7 years old\")"},{"type":"expr","name":"An unknown pet shows Pet not found","value":"(await $visit(\"/pets/rex\"), $text(\"h1\") === \"Pet not found\")"},{"type":"code","name":"The page awaits params","value":"/await\\s+params/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nx-catch-all$cq$, $cq$theory_practice$cq$, $cq$Catch-all Routes$cq$, $cq$A `[slug]` folder matches exactly **one** segment. Sometimes you want a page that accepts any depth, like `/trails/alps` and `/trails/alps/switzerland/zermatt`. Add three dots for a **catch-all** segment:
+
+```text
+app/trails/[...region]/page.jsx
+```
+
+Now `region` is an **array** of all the remaining segments:
+
+| URL | `region` |
+|---|---|
+| `/trails/alps` | `["alps"]` |
+| `/trails/alps/switzerland` | `["alps", "switzerland"]` |
+| `/trails` | no match (404) |
+
+```jsx
+// app/trails/[...region]/page.jsx
+export default async function TrailsPage({ params }) {
+  const { region } = await params;
+  return <p>You are {region.length} levels deep.</p>;
+}
+```
+
+Want `/trails` itself to match too? Use double brackets, `[[...region]]`, an **optional** catch-all. Then `region` is `undefined` when there are no extra segments.$cq$, $cq$Build a breadcrumb page for Trailhead Guides. Create `app/trails/[...region]/page.jsx` with an `async` default export that awaits `params` and renders:
+
+1. An `h1` with the text `Trail map`.
+2. An `ol` with one `li` per item in `region`, showing the segment text (use the segment itself as the `key`).
+3. A `p` with `Depth: ` followed by the number of segments, e.g. `Depth: 3`.$cq$, $cq$`{region.map((part) => <li key={part}>{part}</li>)}` and `<p>Depth: {region.length}</p>`.$cq$, $cq$import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Trailhead Guides</h1>
+      <nav>
+        <Link href="/trails/alps/switzerland/zermatt">Zermatt</Link>
+        <Link href="/trails/rockies">The Rockies</Link>
+      </nav>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A deep URL shows one li per segment","value":"(await $click(\"a[href='/trails/alps/switzerland/zermatt']\"), $text(\"h1\") === \"Trail map\" && $$(\"ol li\").map((li) => li.textContent).join(\"/\") === \"alps/switzerland/zermatt\")"},{"type":"expr","name":"The depth is shown","value":"(await $visit(\"/trails/alps/switzerland/zermatt\"), $text(\"p\") === \"Depth: 3\")"},{"type":"expr","name":"A single segment also works","value":"(await $visit(\"/trails/rockies\"), $$(\"ol li\").length === 1 && $text(\"p\") === \"Depth: 1\")"},{"type":"expr","name":"/trails on its own is still a 404","value":"(await $visit(\"/trails\"), $text().includes(\"This page could not be found\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$nx-route-groups-private$cq$, $cq$theory_practice$cq$, $cq$Route Groups and Private Folders$cq$, $cq$Two special folder names help you organize `app/` without changing your URLs.
+
+**Route groups**: a folder name in parentheses is left out of the URL. Use it to keep related pages together (later you'll see groups can also share a layout):
+
+```text
+app/(visit)/tickets/page.jsx     →  /tickets
+app/(visit)/map/page.jsx         →  /map
+```
+
+**Private folders**: a folder that starts with an underscore is ignored by the router, along with everything inside it. It's a handy spot for components that belong to one part of the app:
+
+```text
+app/_components/Banner.jsx       →  never a route
+```
+
+```jsx
+// app/(visit)/tickets/page.jsx
+import Banner from "@/app/_components/Banner";
+```
+
+Be careful not to create two pages with the same URL, such as `app/(visit)/map/page.jsx` and `app/map/page.jsx`. Next.js reports that as an error.$cq$, $cq$Harbor Museum wants its visitor pages grouped together.
+
+1. Create `app/_components/Banner.jsx`. Its default export `Banner` returns `<p className="banner">Free entry on Sundays</p>`.
+2. Create `app/(visit)/tickets/page.jsx` with an `h1` that says `Tickets`, followed by `<Banner />`.
+3. Create `app/(visit)/directions/page.jsx` with an `h1` that says `Getting Here`, followed by `<Banner />`.
+
+Import the banner with `@/app/_components/Banner`.$cq$, $cq$The group folder's name includes the parentheses: click **New file** and type `app/(visit)/tickets/page.jsx`.$cq$, $cq$import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Harbor Museum</h1>
+      <nav>
+        <Link href="/tickets">Tickets</Link>
+        <Link href="/directions">Getting Here</Link>
+      </nav>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The pages live in the (visit) group","value":"typeof $exports(\"app/(visit)/tickets/page.jsx\").default === \"function\" && typeof $exports(\"app/(visit)/directions/page.jsx\").default === \"function\""},{"type":"expr","name":"/tickets shows the heading and banner","value":"(await $click(\"a[href='/tickets']\"), $path() === \"/tickets\" && $text(\"h1\") === \"Tickets\" && $text(\"h1 + .banner\") === \"Free entry on Sundays\")"},{"type":"expr","name":"/directions shows the heading and banner","value":"(await $visit(\"/directions\"), $text(\"h1\") === \"Getting Here\" && $text(\".banner\") === \"Free entry on Sundays\")"},{"type":"expr","name":"Banner lives in app/_components","value":"typeof $exports(\"app/_components/Banner.jsx\").default === \"function\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$mastery-nx-routing$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put the whole Routing chapter to work! The Riverside Sound festival needs a small site: a lineup page, a page for every artist, and an FAQ page tucked into a route group. You'll use nested folders, `Link`, a dynamic `[slug]` segment with `await params`, and a private folder for a shared component.
+
+The artist data is ready in `lib/data.js`. Plan your folders first, then fill in the pages one at a time and check each one in the Preview as you go.$cq$, $cq$Build these files (the home page already links to `/lineup` and `/faq`):
+
+1. `app/_components/BackLink.jsx`: default export `BackLink`, a `Link` to `/` with the text `Back to home`.
+2. `app/lineup/page.jsx`: an `h1` with `Lineup` and a `ul` with one `li` per artist from `await getArtists()`. Each `li` holds a `Link` to `/lineup/<slug>` showing the artist's `name`.
+3. `app/lineup/[slug]/page.jsx`: an `async` page that awaits `params` and loads the artist with `await getArtist(slug)`. Render an `h1` with the artist's `name`, a `p` with `Stage: ` and the `stage` (e.g. `Stage: Lakeside`), and `<BackLink />`. If no artist is found, render just `<h1>Artist not found</h1>`.
+4. `app/(info)/faq/page.jsx`: shown at `/faq`, with an `h1` that says `FAQ` and `<BackLink />`.$cq$, $cq$Import the shared link with `import BackLink from "@/app/_components/BackLink";`. The artist link's `href` is `` `/lineup/${artist.slug}` ``.$cq$, $cq$import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Riverside Sound</h1>
+      <nav>
+        <Link href="/lineup">Lineup</Link>
+        <Link href="/faq">FAQ</Link>
+      </nav>
+    </main>
+  );
+}$cq$, $cq$==> lib/data.js <==
+const artists = [
+  { slug: "nova-tide", name: "Nova Tide", stage: "Lakeside" },
+  { slug: "the-paper-kites", name: "The Paper Kites", stage: "Main Stage" },
+  { slug: "dj-marmalade", name: "DJ Marmalade", stage: "The Barn" },
+  { slug: "copper-owls", name: "Copper Owls", stage: "Main Stage" },
+];
+
+export async function getArtists() {
+  return artists;
+}
+
+export async function getArtist(slug) {
+  return artists.find((a) => a.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The lineup lists every artist with a link","value":"(await $click(\"a[href='/lineup']\"), $path() === \"/lineup\" && $text(\"h1\") === \"Lineup\" && $$(\"ul li a\").length === 4 && $text(\"li a\") === \"Nova Tide\")"},{"type":"expr","name":"Clicking an artist opens their page","value":"(await $visit(\"/lineup\"), await $click(\"a[href='/lineup/dj-marmalade']\"), $path() === \"/lineup/dj-marmalade\" && $text(\"h1\") === \"DJ Marmalade\" && $text(\"p\") === \"Stage: The Barn\")"},{"type":"expr","name":"An unknown artist shows Artist not found","value":"(await $visit(\"/lineup/nobody\"), $text(\"h1\") === \"Artist not found\")"},{"type":"expr","name":"/faq comes from the (info) group and links home","value":"typeof $exports(\"app/(info)/faq/page.jsx\").default === \"function\" && (await $visit(\"/faq\"), $text(\"h1\") === \"FAQ\" && $text(\"a[href='/']\") === \"Back to home\")"},{"type":"expr","name":"BackLink works from an artist page","value":"typeof $exports(\"app/_components/BackLink.jsx\").default === \"function\" && (await $visit(\"/lineup/nova-tide\"), await $click(\"a[href='/']\"), $path() === \"/\" && $text(\"h1\") === \"Riverside Sound\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$nx-layouts$cq$, $cq$Layouts and Metadata$cq$, $cq$## Root layout
+```jsx
+// app/layout.jsx  (required in a real project)
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>Starlight Cinema</header>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+Only the root layout renders `<html>` and `<body>`.
+
+## Nested layout
+```jsx
+// app/shop/layout.jsx  wraps /shop and everything below it
+export default function ShopLayout({ children }) {
+  return (
+    <div className="shop">
+      <aside>Categories</aside>
+      {children}
+    </div>
+  );
+}
+```
+Layouts nest (root → shop → page) and stay in place while you move between their pages.
+
+## Static metadata
+```jsx
+// app/layout.jsx
+export const metadata = {
+  title: { template: "%s | Lumen Studio", default: "Lumen Studio" },
+  description: "Photography and prints.",
+};
+
+// app/gallery/page.jsx  →  "Gallery | Lumen Studio"
+export const metadata = { title: "Gallery" };
+```
+| Title option | Meaning |
+|---|---|
+| `"Gallery"` | Plain title (fills a parent template) |
+| `template` | Pattern for child pages, `%s` = their title |
+| `default` | Used when a child sets no title |
+| `absolute` | Ignores any parent template |
+
+## generateMetadata
+```jsx
+// app/boats/[slug]/page.jsx
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const boat = await getBoat(slug);
+  return { title: boat ? boat.name : "Boat not found" };
+}
+```
+Export `metadata` **or** `generateMetadata`, not both.
+
+## Not found
+```jsx
+import { notFound } from "next/navigation";
+
+if (!book) notFound();   // stops rendering, 404 status
+```
+```jsx
+// app/not-found.jsx  also used for unmatched URLs
+export default function NotFound() {
+  return <h1>That page wandered off</h1>;
+}
+```$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-root-layout$cq$, $cq$theory_practice$cq$, $cq$The Root Layout$cq$, $cq$So far every page repeated its own header. A **layout** fixes that: it is UI shared by many pages. The most important one is the **root layout**, `app/layout.jsx`, which wraps every page of your app.
+
+A layout receives the current page as its `children` prop and decides where it goes:
+
+```jsx
+// app/layout.jsx
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>Starlight Cinema</header>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+The root layout is the only place that renders the `<html>` and `<body>` tags, so pages never include them. In a real Next.js project the root layout is **required** and must contain both tags. (CodeQuest's preview quietly adds a plain one when it's missing, which is why earlier lessons worked without it.)
+
+When you move between pages, only `children` changes. The header stays where it is.$cq$, $cq$Skyline Weather has two pages. Create `app/layout.jsx` with a default export `RootLayout({ children })` that returns:
+
+1. `<html lang="en">` containing `<body>`.
+2. Inside the body, a `header` with a `p` that has `className="logo"` and the text `Skyline Weather`, followed by a `nav` with two links made with `Link`: `/` (text `Today`) and `/forecast` (text `Forecast`).
+3. After the header, a `main` that renders `{children}`.$cq$, $cq$Put `<main>{children}</main>` right after `</header>`, and import `Link` from `next/link` at the top.$cq$, $cq$==> app/page.jsx <==
+export default function TodayPage() {
+  return (
+    <section>
+      <h1>Today</h1>
+      <p>Sunny, 21°C</p>
+    </section>
+  );
+}
+
+==> app/forecast/page.jsx <==
+export default function ForecastPage() {
+  return (
+    <section>
+      <h1>7-Day Forecast</h1>
+      <p>Rain arriving on Thursday.</p>
+    </section>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header shows the logo on the home page","value":"$text(\"header .logo\") === \"Skyline Weather\""},{"type":"expr","name":"The page is rendered inside main","value":"$text(\"main h1\") === \"Today\" && !!$(\"header + main\")"},{"type":"expr","name":"The html tag has lang=\"en\"","value":"$html() && $html().lang === \"en\""},{"type":"expr","name":"The nav links to /forecast and the header stays","value":"(await $click(\"header nav a[href='/forecast']\"), $path() === \"/forecast\" && $text(\"main h1\") === \"7-Day Forecast\" && $text(\"header .logo\") === \"Skyline Weather\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-nested-layouts$cq$, $cq$theory_practice$cq$, $cq$Nested Layouts$cq$, $cq$Any folder in `app` can have its own `layout.jsx`. It wraps the `page.jsx` in that folder **and every page below it**, and nothing else:
+
+```text
+app/
+├── layout.jsx           wraps everything
+├── page.jsx             /
+└── shop/
+    ├── layout.jsx       wraps only /shop/...
+    ├── page.jsx         /shop
+    └── mugs/page.jsx    /shop/mugs
+```
+
+Layouts nest like boxes: for `/shop/mugs` you get root layout → shop layout → page. A nested layout doesn't need `<html>` or `<body>`, because the root layout already has them:
+
+```jsx
+// app/shop/layout.jsx
+export default function ShopLayout({ children }) {
+  return (
+    <div className="shop">
+      <p>Free shipping over $50</p>
+      {children}
+    </div>
+  );
+}
+```
+
+Layouts also **persist**: when you move from `/shop` to `/shop/mugs`, the shop layout isn't rebuilt, only the page inside it changes. That keeps navigation fast.$cq$, $cq$Northside Sports Club wants a sidebar on its team pages only. Create `app/teams/layout.jsx` with a default export `TeamsLayout({ children })` that returns:
+
+1. A `section` with `className="teams"`.
+2. Inside it, an `aside` with an `h2` that says `Our Teams` and a `nav` with `Link`s to `/teams/football` (text `Football`) and `/teams/netball` (text `Netball`).
+3. After the aside, a `div` that renders `{children}`.$cq$, $cq$The layout goes in the same folder as `app/teams/page.jsx`. Remember `import Link from "next/link";`.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Northside Sports Club</Link>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome to Northside</h1>
+      <Link href="/teams">See our teams</Link>
+    </main>
+  );
+}
+
+==> app/teams/page.jsx <==
+export default function TeamsPage() {
+  return <h1>Pick a team</h1>;
+}
+
+==> app/teams/football/page.jsx <==
+export default function FootballPage() {
+  return <h1>Football</h1>;
+}
+
+==> app/teams/netball/page.jsx <==
+export default function NetballPage() {
+  return <h1>Netball</h1>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"/teams shows the sidebar and the page","value":"(await $visit(\"/teams\"), $text(\"section.teams aside h2\") === \"Our Teams\" && $text(\"section.teams aside + div h1\") === \"Pick a team\")"},{"type":"expr","name":"The sidebar links switch teams","value":"(await $visit(\"/teams\"), await $click(\"aside a[href='/teams/netball']\"), $path() === \"/teams/netball\" && $text(\"h1\") === \"Netball\" && !!$(\"aside\"))"},{"type":"expr","name":"Deeper pages are wrapped by both layouts","value":"(await $visit(\"/teams/football\"), !!$(\"header + section.teams\") && $text(\"section.teams div h1\") === \"Football\")"},{"type":"expr","name":"The home page has no sidebar","value":"!$(\"aside\") && $text(\"h1\") === \"Welcome to Northside\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-metadata$cq$, $cq$theory_practice$cq$, $cq$Page Metadata$cq$, $cq$The text in a browser tab and the summary search engines show come from **metadata**. In Next.js you never write `<head>` or `<title>` yourself. Instead, export a `metadata` object from a layout or a page:
+
+```jsx
+// app/gallery/page.jsx
+export const metadata = {
+  title: "Gallery",
+  description: "Photos from our latest exhibition.",
+};
+```
+
+To brand every title, give the root layout a **title template**. `%s` is replaced by each child page's title, and `default` is used when a page sets no title:
+
+```jsx
+// app/layout.jsx
+export const metadata = {
+  title: {
+    template: "%s | Lumen Studio",
+    default: "Lumen Studio",
+  },
+};
+```
+
+Now `/gallery` gets the tab title `Gallery | Lumen Studio`.
+
+Good to know: the template applies to pages in **child folders**. The home page `app/page.jsx` sits in the same folder as the root layout, so it usually shows the `default` title. Also, `metadata` works only in Server Components (pages and layouts are, by default).$cq$, $cq$Golden Crust Bakery needs proper tab titles.
+
+1. In `app/layout.jsx`, export `metadata` with a `title` object (`template: "%s | Golden Crust"`, `default: "Golden Crust Bakery"`) and `description: "Sourdough and pastries baked fresh every morning."`.
+2. In `app/menu/page.jsx`, export `metadata` with `title: "Menu"`.
+3. In `app/about/page.jsx`, export `metadata` with `title: "Our Story"` and `description: "Three generations of bakers since 1962."`.$cq$, $cq$Write `export const metadata = { ... };` above the default export in each file.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+// Export the site metadata here
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <nav>
+          <Link href="/">Home</Link>
+          <Link href="/menu">Menu</Link>
+          <Link href="/about">Our Story</Link>
+        </nav>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+export default function Home() {
+  return <h1>Golden Crust Bakery</h1>;
+}
+
+==> app/menu/page.jsx <==
+export default function MenuPage() {
+  return (
+    <main>
+      <h1>Menu</h1>
+      <p>Country loaf, cinnamon knots, almond croissants.</p>
+    </main>
+  );
+}
+
+==> app/about/page.jsx <==
+export default function AboutPage() {
+  return (
+    <main>
+      <h1>Our Story</h1>
+      <p>It all started with one oven and a family recipe.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The home page uses the default title","value":"$meta().title === \"Golden Crust Bakery\""},{"type":"expr","name":"The site has a description","value":"$meta().description === \"Sourdough and pastries baked fresh every morning.\""},{"type":"expr","name":"/menu uses the template","value":"(await $click(\"nav a[href='/menu']\"), $meta().title === \"Menu | Golden Crust\")"},{"type":"expr","name":"/about has its own title and description","value":"(await $visit(\"/about\"), $meta().title === \"Our Story | Golden Crust\" && $meta().description === \"Three generations of bakers since 1962.\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-generate-metadata$cq$, $cq$theory_practice$cq$, $cq$Dynamic Metadata$cq$, $cq$A fixed `metadata` object can't know which item a dynamic page is showing. For that, export an async **`generateMetadata`** function instead. It gets the same `params` Promise as the page and returns a metadata object:
+
+```jsx
+// app/boats/[slug]/page.jsx
+import { getBoat } from "@/lib/data";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const boat = await getBoat(slug);
+  if (!boat) return { title: "Boat not found" };
+  return { title: boat.name, description: boat.summary };
+}
+
+export default async function BoatPage({ params }) {
+  // ...the page loads the same boat
+}
+```
+
+The title template from your root layout still applies, so `Sea Breeze` becomes `Sea Breeze | Harbour Hire`.
+
+Yes, the boat is loaded twice: once for the metadata and once for the page. With real data you'd wrap the loader in React's `cache()` so the work happens only once per request. A file exports either `metadata` or `generateMetadata`, never both.$cq$, $cq$Station Kepler shows a page for each module, but every tab just says `Station Kepler`. In `app/modules/[slug]/page.jsx`, add an exported `async` function `generateMetadata({ params })` that:
+
+1. Awaits `params` and loads the module with `await getModule(slug)`.
+2. Returns `{ title: "Unknown module" }` when no module is found.
+3. Otherwise returns `title` set to the module's `name` and `description` set to its `summary`.$cq$, $cq$Copy the first two lines of `ModulePage` into `generateMetadata`, then return an object instead of JSX.$cq$, $cq$==> app/modules/[slug]/page.jsx <==
+import { getModule } from "@/lib/data";
+
+// Add generateMetadata here
+
+export default async function ModulePage({ params }) {
+  const { slug } = await params;
+  const mod = await getModule(slug);
+
+  if (!mod) return <h1>Unknown module</h1>;
+
+  return (
+    <article>
+      <h1>{mod.name}</h1>
+      <p>{mod.summary}</p>
+      <p>Crew on duty: {mod.crew}</p>
+    </article>
+  );
+}
+
+==> app/layout.jsx <==
+import Link from "next/link";
+
+export const metadata = {
+  title: {
+    template: "%s | Station Kepler",
+    default: "Station Kepler",
+  },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Station Kepler</Link>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getModules } from "@/lib/data";
+
+export default async function Home() {
+  const modules = await getModules();
+
+  return (
+    <main>
+      <h1>Station modules</h1>
+      <ul>
+        {modules.map((m) => (
+          <li key={m.slug}>
+            <Link href={`/modules/${m.slug}`}>{m.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/data.js <==
+const modules = [
+  { slug: "hydroponics", name: "Hydroponics Bay", crew: 4, summary: "Where the station grows its lettuce and tomatoes." },
+  { slug: "observatory", name: "Observatory Dome", crew: 2, summary: "A glass dome with the best view of Earth." },
+  { slug: "dock", name: "Docking Ring", crew: 6, summary: "Supply ships arrive here every 30 days." },
+];
+
+export async function getModules() {
+  return modules;
+}
+
+export async function getModule(slug) {
+  return modules.find((m) => m.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"A module page gets its own title","value":"(await $visit(\"/modules/hydroponics\"), $meta().title === \"Hydroponics Bay | Station Kepler\")"},{"type":"expr","name":"The description comes from the summary","value":"(await $visit(\"/modules/hydroponics\"), $meta().description === \"Where the station grows its lettuce and tomatoes.\")"},{"type":"expr","name":"The title follows navigation","value":"(await $click(\"a[href='/modules/observatory']\"), $meta().title === \"Observatory Dome | Station Kepler\")"},{"type":"expr","name":"An unknown module gets a fallback title","value":"(await $visit(\"/modules/kitchen\"), $meta().title === \"Unknown module | Station Kepler\")"},{"type":"code","name":"generateMetadata is an exported async function","value":"/export\\s+async\\s+function\\s+generateMetadata/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nx-not-found$cq$, $cq$theory_practice$cq$, $cq$Not Found Pages$cq$, $cq$When a dynamic page can't find its item, returning a little "not found" heading works, but the browser still gets a normal success response. Next.js has a better tool: call **`notFound()`** from `next/navigation`.
+
+```jsx
+// app/books/[id]/page.jsx
+import { notFound } from "next/navigation";
+import { getBook } from "@/lib/data";
+
+export default async function BookPage({ params }) {
+  const { id } = await params;
+  const book = await getBook(id);
+  if (!book) notFound();     // stops here
+  return <h1>{book.title}</h1>;
+}
+```
+
+`notFound()` throws, so nothing after it runs. Next.js sends a **404** status and shows the nearest **`not-found.jsx`** file:
+
+```jsx
+// app/not-found.jsx
+export default function NotFound() {
+  return <h1>That page wandered off</h1>;
+}
+```
+
+The root `app/not-found.jsx` also handles URLs that match no route at all. It renders inside your root layout, so the header stays visible. Without one, Next.js shows its plain default 404 page.$cq$, $cq$Tidepool Aquarium needs a friendly 404 page.
+
+1. In `app/animals/[slug]/page.jsx`, import `notFound` from `next/navigation` and call `notFound()` when no animal is found (instead of returning the `Animal not found` heading).
+2. Create `app/not-found.jsx` with a default export `NotFound` that renders an `h1` with `Lost at sea`, a `p` with `We could not find that page.`, and a `Link` to `/` with the text `Back to the aquarium`.$cq$, $cq$Replace the `return <h1>Animal not found</h1>;` line with `notFound();`.$cq$, $cq$==> app/animals/[slug]/page.jsx <==
+import { getAnimal } from "@/lib/data";
+
+export default async function AnimalPage({ params }) {
+  const { slug } = await params;
+  const animal = await getAnimal(slug);
+
+  if (!animal) return <h1>Animal not found</h1>;
+
+  return (
+    <article>
+      <h1>{animal.name}</h1>
+      <p>Find it in the {animal.tank} tank.</p>
+    </article>
+  );
+}
+
+==> app/layout.jsx <==
+import Link from "next/link";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Tidepool Aquarium</Link>
+        </header>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getAnimals } from "@/lib/data";
+
+export default async function Home() {
+  const animals = await getAnimals();
+
+  return (
+    <>
+      <h1>Meet the animals</h1>
+      <ul>
+        {animals.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/animals/${a.slug}`}>{a.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}$cq$, $cq$==> lib/data.js <==
+const animals = [
+  { slug: "octopus", name: "Giant Pacific Octopus", tank: "Kelp Forest" },
+  { slug: "seahorse", name: "Lined Seahorse", tank: "Seagrass Meadow" },
+  { slug: "ray", name: "Cownose Ray", tank: "Open Ocean" },
+];
+
+export async function getAnimals() {
+  return animals;
+}
+
+export async function getAnimal(slug) {
+  return animals.find((a) => a.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"An unknown animal shows the custom 404 page","value":"(await $visit(\"/animals/kraken\"), $text(\"main h1\") === \"Lost at sea\" && $text(\"main p\") === \"We could not find that page.\")"},{"type":"expr","name":"The 404 page links back home","value":"(await $visit(\"/animals/kraken\"), await $click(\"main a[href='/']\"), $path() === \"/\" && $text(\"h1\") === \"Meet the animals\")"},{"type":"expr","name":"Unmatched URLs use it too","value":"(await $visit(\"/gift-shop/opening-times\"), $text(\"main h1\") === \"Lost at sea\" && $text(\"header\") === \"Tidepool Aquarium\")"},{"type":"expr","name":"Known animals still work","value":"(await $visit(\"/animals/octopus\"), $text(\"h1\") === \"Giant Pacific Octopus\")"},{"type":"code","name":"The page calls notFound()","value":"/notFound\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-nx-layouts$cq$, $cq$mastery$cq$, $cq$Recap: Layouts and Metadata$cq$, $cq$Quick recap of this chapter:
+
+- `app/layout.jsx` is the **root layout**: it renders `<html>` and `<body>` and wraps every page through `children`.
+- A `layout.jsx` in any folder wraps only the pages in that folder and below.
+- `export const metadata` sets titles and descriptions. A `title.template` in the root layout brands child pages.
+- `generateMetadata({ params })` builds metadata for dynamic pages.
+- `notFound()` shows the nearest `not-found.jsx` with a 404 status.$cq$, $cq$Velvet Tea House has its pages, but no layouts, metadata or 404 page yet.
+
+1. Create `app/layout.jsx`: `<html lang="en">` and `<body>` with a `header` containing `Link`s to `/` (text `Velvet Tea House`) and `/teas` (text `Our Teas`), then `{children}`. Export `metadata` with `title: { template: "%s | Velvet Tea", default: "Velvet Tea House" }`.
+2. Create `app/teas/layout.jsx`: a `div` containing `<p className="note">All teas are loose leaf.</p>` followed by `{children}`.
+3. In `app/teas/page.jsx`, export `metadata` with `title: "All Teas"`.
+4. In `app/teas/[slug]/page.jsx`, add `generateMetadata` that returns the tea's `name` as `title` (or `{ title: "Tea not found" }` when missing), and call `notFound()` in the page when the tea is missing.
+5. Create `app/not-found.jsx` with an `h1` that says `Nothing brewing here`.$cq$, $cq$`notFound` comes from `next/navigation`. The root layout is the only file with `<html>` and `<body>`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome to Velvet Tea House</h1>
+      <p>Pull up a chair and pour yourself a cup.</p>
+    </main>
+  );
+}
+
+==> app/teas/page.jsx <==
+import Link from "next/link";
+import { getTeas } from "@/lib/data";
+
+export default async function TeasPage() {
+  const teas = await getTeas();
+
+  return (
+    <main>
+      <h1>Our Teas</h1>
+      <ul>
+        {teas.map((tea) => (
+          <li key={tea.slug}>
+            <Link href={`/teas/${tea.slug}`}>{tea.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/teas/[slug]/page.jsx <==
+import { getTea } from "@/lib/data";
+
+export default async function TeaPage({ params }) {
+  const { slug } = await params;
+  const tea = await getTea(slug);
+
+  return (
+    <main>
+      <h1>{tea.name}</h1>
+      <p>Grown in {tea.origin}.</p>
+    </main>
+  );
+}$cq$, $cq$==> lib/data.js <==
+const teas = [
+  { slug: "sencha", name: "Sencha", origin: "Japan" },
+  { slug: "darjeeling", name: "Darjeeling", origin: "India" },
+  { slug: "rooibos", name: "Rooibos", origin: "South Africa" },
+];
+
+export async function getTeas() {
+  return teas;
+}
+
+export async function getTea(slug) {
+  return teas.find((t) => t.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The root layout sets lang, header and default title","value":"$html() && $html().lang === \"en\" && !!$(\"header a[href='/teas']\") && $meta().title === \"Velvet Tea House\" && !$(\".note\")"},{"type":"expr","name":"/teas is wrapped by the teas layout and has a title","value":"(await $click(\"header a[href='/teas']\"), $path() === \"/teas\" && $text(\".note\") === \"All teas are loose leaf.\" && $meta().title === \"All Teas | Velvet Tea\")"},{"type":"expr","name":"A tea page gets its name as title","value":"(await $visit(\"/teas\"), await $click(\"a[href='/teas/sencha']\"), $text(\"h1\") === \"Sencha\" && $meta().title === \"Sencha | Velvet Tea\")"},{"type":"expr","name":"An unknown tea shows the 404 page inside the root layout","value":"(await $visit(\"/teas/espresso\"), $text(\"h1\") === \"Nothing brewing here\" && !!$(\"header\"))"},{"type":"code","name":"The tea page calls notFound()","value":"/notFound\\(\\)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-layouts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$nx-server-client$cq$, $cq$Server and Client Components$cq$, $cq$## Server Components (the default)
+```jsx
+// app/page.jsx
+import { getCrew } from "@/lib/station";
+
+export default async function Home() {
+  const crew = await getCrew();
+  console.log("Loaded", crew.length);
+  return <p>{crew.length} crew on board</p>;
+}
+```
+Run on the server only, may be `async`, read data directly. Logs go to the terminal (`[server]` in CodeQuest).
+
+## Client Components
+```jsx
+// components/Counter.jsx
+"use client";
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [n, setN] = useState(0);
+  return <button onClick={() => setN(n + 1)}>Clicked {n}</button>;
+}
+```
+`"use client"` must be the first line. Needed for state, effects, event handlers and browser APIs.
+
+| Need | Server | Client |
+|---|---|---|
+| `await` data, secrets, databases | Yes | No |
+| `useState`, `useEffect` | No | Yes |
+| `onClick`, `onChange` | No | Yes |
+| `async` component | Yes | No |
+| Ships JavaScript to the browser | No | Yes |
+
+## Server data into a Client Component
+```jsx
+// app/page.jsx (server)
+const lineup = await getLineup();
+return <ActPicker names={lineup.map((act) => act.name)} />;
+```
+Pass only the fields the Client Component uses.
+
+## Server content inside a Client Component
+```jsx
+<Expander title="East Wing">
+  <ExhibitList />
+</Expander>
+```
+The client wrapper receives server-rendered JSX as `children` and decides when to show it.
+
+## Props that can cross the boundary
+| Value | Allowed? |
+|---|---|
+| strings, numbers, booleans, `null` | Yes |
+| arrays and plain objects | Yes |
+| JSX / `children` | Yes |
+| Server Actions | Yes |
+| regular functions | No |
+
+## Keep the client part small
+```jsx
+// app/page.jsx stays a Server Component
+<li>
+  {bike.name}
+  <ReserveButton bikeName={bike.name} />
+</li>
+```
+Move only the interactive leaf into a `"use client"` file.$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-server-components$cq$, $cq$theory_practice$cq$, $cq$Server Components$cq$, $cq$Every component you have written in `app/` so far was a **Server Component**. That is the default in the App Router: unless a file says otherwise, its components run **on the server**, and only the finished HTML travels to the browser. Their code never ships in the JavaScript bundle.
+
+Because they run on the server, Server Components can be `async` and simply `await` their data, straight from a database, a file or (here) a module:
+
+```jsx
+// app/page.jsx
+import { getMenu } from "@/lib/menu";
+
+export default async function Home() {
+  const dishes = await getMenu();
+  console.log("Menu has", dishes.length, "dishes");
+  return <p>{dishes.length} dishes tonight</p>;
+}
+```
+
+A `console.log` in a Server Component prints in the **terminal** running `next dev`, not in the browser console. CodeQuest shows it in the Console tab with a `[server]` prefix so you can tell the two apart.
+
+The trade-off: no `useState`, no effects and no `onClick` here. Those need the browser, which is the next lesson.$cq$, $cq$The space station Kepler needs a crew page. In `app/page.jsx`:
+
+1. Make `Home` an `async` function and get the crew with `const crew = await getCrew();` (already imported from `@/lib/station`).
+2. Log `Loading crew list` with `console.log`.
+3. Below the `h1`, render a `ul` with one `li` per crew member (use `member.id` as the key). Each `li` reads `name (role)`, for example `Ada Okafor (Commander)`.$cq$, $cq$`export default async function Home() { const crew = await getCrew(); ... }` then `crew.map((member) => <li key={member.id}>{member.name} ({member.role})</li>)`.$cq$, $cq$import { getCrew } from "@/lib/station";
+
+export default function Home() {
+  // Load the crew here
+
+  return (
+    <main>
+      <h1>Orbital Station Kepler</h1>
+      {/* Render the crew list here */}
+    </main>
+  );
+}$cq$, $cq$==> lib/station.js <==
+const crew = [
+  { id: 1, name: "Ada Okafor", role: "Commander" },
+  { id: 2, name: "Luis Moreno", role: "Engineer" },
+  { id: 3, name: "Mei Tanaka", role: "Botanist" },
+  { id: 4, name: "Sam Reyes", role: "Medic" },
+];
+
+export async function getCrew() {
+  return crew;
+}$cq$, $cq$[{"type":"expr","name":"The page lists all 4 crew members","value":"$$(\"ul li\").length === 4"},{"type":"expr","name":"Each item reads name (role)","value":"$text(\"li:first-child\") === \"Ada Okafor (Commander)\" && $text(\"li:last-child\") === \"Sam Reyes (Medic)\""},{"type":"expr","name":"The log is printed on the server","value":"$logs().includes(\"[server] Loading crew list\")"},{"type":"code","name":"The page awaits getCrew()","value":"/await\\s+getCrew\\(\\)/"},{"type":"expr","name":"The heading is still there","value":"$text(\"h1\") === \"Orbital Station Kepler\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-use-client$cq$, $cq$theory_practice$cq$, $cq$Client Components with "use client"$cq$, $cq$Server Components can't react to clicks or remember anything between renders. For that you need a **Client Component**: a component whose JavaScript is also sent to the browser, so hooks like `useState` and handlers like `onClick` work.
+
+You opt in by writing the `"use client"` directive as the **very first line** of the file, before any imports:
+
+```jsx
+// components/LikeButton.jsx
+"use client";
+
+import { useState } from "react";
+
+export default function LikeButton() {
+  const [likes, setLikes] = useState(0);
+  return <button onClick={() => setLikes(likes + 1)}>Likes: {likes}</button>;
+}
+```
+
+A Server Component can import and render it like any other component: `<LikeButton />`. Next.js still renders Client Components to HTML on the server for the first paint, then the browser "hydrates" them so they become interactive.
+
+Keep the directive in small, interactive files. Your pages stay Server Components, so most of your UI ships no extra JavaScript. If you forget the directive, Next.js stops with an error telling you the component uses a hook and must be a Client Component.$cq$, $cq$The board game café's score keeper crashes. Fix `components/ScoreCounter.jsx`:
+
+1. Add the `"use client"` directive at the top of the file.
+2. Give the button an `onClick` that adds 1 to `score`, so the paragraph goes `Score: 0`, `Score: 1`, `Score: 2`...
+
+Leave `app/page.jsx` as a Server Component (no directive there).$cq$, $cq$First line: `"use client";`. Then `<button onClick={() => setScore(score + 1)}>+1 point</button>`.$cq$, $cq$==> app/page.jsx <==
+import ScoreCounter from "@/components/ScoreCounter";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Board Game Night</h1>
+      <ScoreCounter />
+    </main>
+  );
+}
+
+==> components/ScoreCounter.jsx <==
+import { useState } from "react";
+
+export default function ScoreCounter() {
+  const [score, setScore] = useState(0);
+
+  return (
+    <section>
+      <h2>Meeple Points</h2>
+      <p>Score: {score}</p>
+      {/* Add an onClick that adds 1 to score */}
+      <button>+1 point</button>
+    </section>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ScoreCounter is a Client Component","value":"$isClient(\"components/ScoreCounter.jsx\")"},{"type":"expr","name":"The score starts at 0","value":"$text(\"p\") === \"Score: 0\""},{"type":"expr","name":"One click shows Score: 1","value":"(await $click(\"button\"), $text(\"p\") === \"Score: 1\")"},{"type":"expr","name":"Three clicks show Score: 3","value":"(await $click(\"button\"), await $click(\"button\"), await $click(\"button\"), $text(\"p\") === \"Score: 3\")"},{"type":"expr","name":"The page stays a Server Component","value":"!$isClient(\"app/page.jsx\") && $text(\"h1\") === \"Board Game Night\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-composition$cq$, $cq$theory_practice$cq$, $cq$Passing Server Data to Client Components$cq$, $cq$Most real screens need both worlds: data loaded on the server **and** a bit of interactivity in the browser. The usual pattern is to let the Server Component fetch, then hand the results to a Client Component through **props**:
+
+```jsx
+// app/page.jsx (Server Component)
+import { getFlavors } from "@/lib/icecream";
+import FlavorVote from "@/components/FlavorVote";
+
+export default async function Home() {
+  const flavors = await getFlavors();
+  return <FlavorVote names={flavors.map((f) => f.name)} />;
+}
+```
+
+`FlavorVote` is a `"use client"` file that keeps its own state, such as which flavour got the vote. The data loading stays on the server, close to where the data lives, and the browser only receives what it needs to display.
+
+Props that cross from server to client are sent over the network, so pass just the fields the Client Component uses (here, a list of names) instead of whole records full of things it will never show.$cq$, $cq$The music festival's act picker is ready in `components/ActPicker.jsx`. It's a Client Component that takes a `names` prop (an array of strings).
+
+In `app/page.jsx`:
+
+1. Make `Home` `async` and load the acts with `const lineup = await getLineup();`.
+2. Pass only the act names to the picker: `names={lineup.map((act) => act.name)}`.
+
+Clicking an act's button should then show `Your pick: <name>`.$cq$, $cq$Replace `names={[]}` with `names={lineup.map((act) => act.name)}` after awaiting `getLineup()` at the top of `Home`.$cq$, $cq$==> app/page.jsx <==
+import { getLineup } from "@/lib/festival";
+import ActPicker from "@/components/ActPicker";
+
+export default function Home() {
+  // Load the lineup here
+
+  return (
+    <main>
+      <h1>Sunfield Festival</h1>
+      <ActPicker names={[]} />
+    </main>
+  );
+}
+
+==> components/ActPicker.jsx <==
+"use client";
+
+import { useState } from "react";
+
+export default function ActPicker({ names }) {
+  const [pick, setPick] = useState(null);
+
+  return (
+    <section>
+      <div>
+        {names.map((name) => (
+          <button key={name} onClick={() => setPick(name)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <p className="pick">{pick ? "Your pick: " + pick : "Pick an act"}</p>
+    </section>
+  );
+}$cq$, $cq$==> lib/festival.js <==
+const lineup = [
+  { id: 1, name: "The Velvet Owls", stage: "Main", startsAt: "18:00" },
+  { id: 2, name: "Neon Harbor", stage: "Forest", startsAt: "19:30" },
+  { id: 3, name: "Paper Comets", stage: "Main", startsAt: "21:00" },
+  { id: 4, name: "Lumen Drift", stage: "Tent", startsAt: "22:15" },
+];
+
+export async function getLineup() {
+  return lineup;
+}$cq$, $cq$[{"type":"expr","name":"There is one button per act","value":"$$(\"button\").length === 4 && $text(\"button\") === \"The Velvet Owls\""},{"type":"expr","name":"Clicking an act shows it as your pick","value":"(await $click($$(\"button\")[1]), $text(\".pick\") === \"Your pick: Neon Harbor\")"},{"type":"code","name":"The page awaits getLineup()","value":"/await\\s+getLineup\\(\\)/"},{"type":"code","name":"Only the names are passed (lineup.map)","value":"/lineup\\.map\\(/"},{"type":"expr","name":"The page is still a Server Component","value":"!$isClient(\"app/page.jsx\") && $isClient(\"components/ActPicker.jsx\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-children-pattern$cq$, $cq$theory_practice$cq$, $cq$Server Content Inside Client Components$cq$, $cq$Once a file has `"use client"`, everything it **imports** becomes client code too. So how do you put server-rendered content inside an interactive wrapper, like a collapsible panel?
+
+Pass it as `children`. The Client Component doesn't import the content, it just receives a slot to fill:
+
+```jsx
+// components/Drawer.jsx
+"use client";
+import { useState } from "react";
+
+export default function Drawer({ children }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setOpen(!open)}>Toggle</button>
+      {open && children}
+    </div>
+  );
+}
+```
+
+```jsx
+// app/page.jsx (Server Component)
+<Drawer>
+  <ToppingList /> {/* rendered on the server */}
+</Drawer>
+```
+
+The Server Component decides what goes inside and renders it on the server; the Drawer only decides **whether** to show it. This keeps data loading and heavy markup on the server while the toggle runs in the browser. Context providers (like a theme provider) use exactly this trick.$cq$, $cq$The museum's East Wing list should fold away. Finish `components/Expander.jsx`:
+
+1. Add state `open` that starts as `false`.
+2. Add a `button` under the `h2` that toggles `open`. Its text is `Show` when closed and `Hide` when open.
+3. Render `children` only when `open` is true.
+
+Then in `app/page.jsx`, wrap the `ul` in `<Expander title="East Wing">...</Expander>` (replace the plain `h2`). The page must stay a Server Component.$cq$, $cq$`const [open, setOpen] = useState(false);`, then `<button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</button>` and `{open && children}`.$cq$, $cq$==> app/page.jsx <==
+import { getExhibits } from "@/lib/museum";
+import Expander from "@/components/Expander";
+
+export default async function Home() {
+  const exhibits = await getExhibits();
+
+  return (
+    <main>
+      <h1>Harbour Museum</h1>
+      {/* Wrap the list in <Expander title="East Wing"> */}
+      <h2>East Wing</h2>
+      <ul>
+        {exhibits.map((exhibit) => (
+          <li key={exhibit.id}>{exhibit.name}</li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> components/Expander.jsx <==
+"use client";
+
+import { useState } from "react";
+
+export default function Expander({ title, children }) {
+  // Add the open state here
+
+  return (
+    <section>
+      <h2>{title}</h2>
+      {/* Add the Show / Hide button and show children only when open */}
+    </section>
+  );
+}$cq$, $cq$==> lib/museum.js <==
+const exhibits = [
+  { id: 1, name: "Bronze Age Tools" },
+  { id: 2, name: "Clockwork Birds" },
+  { id: 3, name: "Maps of the Old Harbour" },
+];
+
+export async function getExhibits() {
+  console.log("Fetching exhibits");
+  return exhibits;
+}$cq$, $cq$[{"type":"expr","name":"The list starts hidden behind a Show button","value":"$$(\"li\").length === 0 && $text(\"button\") === \"Show\" && $text(\"h2\") === \"East Wing\""},{"type":"expr","name":"Clicking Show reveals the 3 exhibits","value":"(await $click(\"button\"), $$(\"li\").length === 3 && $text(\"button\") === \"Hide\")"},{"type":"expr","name":"Clicking again hides them","value":"(await $click(\"button\"), await $click(\"button\"), $$(\"li\").length === 0 && $text(\"button\") === \"Show\")"},{"type":"expr","name":"The exhibits are still loaded on the server","value":"!$isClient(\"app/page.jsx\") && $logs().includes(\"[server] Fetching exhibits\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nx-boundary-rules$cq$, $cq$theory_practice$cq$, $cq$Rules of the Server-Client Boundary$cq$, $cq$When a Server Component renders a Client Component, its props are **serialized**: turned into data, sent to the browser and rebuilt there. That sets a few rules:
+
+| Prop value | Allowed across the boundary? |
+|---|---|
+| strings, numbers, booleans, `null` | Yes |
+| arrays and plain objects of those | Yes |
+| JSX (including `children`) | Yes |
+| a regular function, like `() => alert("hi")` | No |
+| a Server Action (`"use server"`) | Yes |
+
+A function is code, not data, so it can't make the trip. Writing `onClick` on a tag inside a Server Component fails for the same reason.
+
+The fix is almost always the same: **move the interactive bit into a small Client Component** that owns its handler and state, and pass it plain data:
+
+```jsx
+// app/page.jsx (Server Component)
+<FollowButton artist="Neon Harbor" />
+```
+
+```jsx
+// components/FollowButton.jsx
+"use client";
+import { useState } from "react";
+
+export default function FollowButton({ artist }) {
+  const [following, setFollowing] = useState(false);
+  return <button onClick={() => setFollowing(true)}>{following ? "Following " + artist : "Follow"}</button>;
+}
+```
+
+The page stays on the server; only the tiny button ships JavaScript.$cq$, $cq$The bike rental page crashes because `app/page.jsx` passes a function (`onReserve`) to a Client Component. Fix it:
+
+1. In `app/page.jsx`, remove the `onReserve` function and pass the plain string instead: `<ReserveButton bikeName={bike.name} />`.
+2. In `components/ReserveButton.jsx`, take a `bikeName` prop and keep a `reserved` state (starts `false`). On click, set it to `true` and run `console.log("Reserved " + bikeName)`.
+3. The button text is `Reserve` before the click and `Reserved` after.
+
+Keep `app/page.jsx` a Server Component.$cq$, $cq$`const [reserved, setReserved] = useState(false);` and `onClick={() => { setReserved(true); console.log("Reserved " + bikeName); }}`.$cq$, $cq$==> app/page.jsx <==
+import { getBikes } from "@/lib/bikes";
+import ReserveButton from "@/components/ReserveButton";
+
+export default async function Home() {
+  const bikes = await getBikes();
+
+  return (
+    <main>
+      <h1>Spoke & Pedal Rentals</h1>
+      <ul>
+        {bikes.map((bike) => (
+          <li key={bike.id}>
+            {bike.name}: ${bike.pricePerHour}/hour
+            <ReserveButton onReserve={() => console.log("Reserved " + bike.name)} />
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> components/ReserveButton.jsx <==
+"use client";
+
+import { useState } from "react";
+
+export default function ReserveButton({ onReserve }) {
+  return <button onClick={onReserve}>Reserve</button>;
+}$cq$, $cq$==> lib/bikes.js <==
+const bikes = [
+  { id: "b1", name: "City Cruiser", pricePerHour: 6 },
+  { id: "b2", name: "Trail Blazer", pricePerHour: 9 },
+  { id: "b3", name: "Cargo Hauler", pricePerHour: 11 },
+];
+
+export async function getBikes() {
+  return bikes;
+}$cq$, $cq$[{"type":"expr","name":"Every bike has a Reserve button","value":"$$(\"button\").length === 3 && $$(\"button\").every((b) => b.textContent === \"Reserve\")"},{"type":"expr","name":"Clicking a button changes only that one to Reserved","value":"(await $click($$(\"button\")[0]), $text($$(\"button\")[0]) === \"Reserved\" && $text($$(\"button\")[1]) === \"Reserve\")"},{"type":"expr","name":"The click logs in the browser, not on the server","value":"(await $click($$(\"button\")[1]), $logs().includes(\"Reserved Trail Blazer\"))"},{"type":"nocode","name":"No function is passed as onReserve","value":"/onReserve=/"},{"type":"expr","name":"The page is still a Server Component","value":"!$isClient(\"app/page.jsx\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-nx-server-client$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put the whole chapter together! You'll build a coffee roaster's shop page where the server loads the coffees, small Client Components handle the clicks, and server-rendered tasting notes sit inside an interactive wrapper.
+
+Remember the plan that keeps pages fast:
+
+- Pages and data loading stay as **Server Components** (async, `[server]` logs).
+- Interactivity lives in small `"use client"` leaves.
+- Pass **plain data** (strings, numbers) as props, never functions.
+- To put server content inside a Client Component, pass it as `children`.$cq$, $cq$Build the Ember & Bean shop:
+
+1. `app/page.jsx` (Server Component): make it `async`, `await getCoffees()`, log `Loading coffees`, and render the `h1` `Ember & Bean Roasters` followed by one `<article key={coffee.id}>` per coffee containing:
+   - an `h2` with the coffee's name,
+   - `<BagCounter price={coffee.price} />`,
+   - `<TastingNotes>` wrapping `<p className="notes">{coffee.notes}</p>`.
+2. `components/BagCounter.jsx` (Client Component): a `qty` state starting at `0`. Render `<p className="qty">Bags: {qty}</p>`, `<p className="total">Total: ${qty * price}</p>` and `<button className="add">Add bag</button>` that adds 1.
+3. `components/TastingNotes.jsx` (Client Component): an `open` state starting `false`, a `<button className="toggle">` reading `Show notes` / `Hide notes`, and `children` rendered only when open.$cq$, $cq$Both component files start with `"use client";`. In the page, only `price` (a number) and JSX children cross into the Client Components.$cq$, $cq$==> app/page.jsx <==
+import { getCoffees } from "@/lib/coffees";
+import BagCounter from "@/components/BagCounter";
+import TastingNotes from "@/components/TastingNotes";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Ember & Bean Roasters</h1>
+      {/* One article per coffee */}
+    </main>
+  );
+}
+
+==> components/BagCounter.jsx <==
+export default function BagCounter({ price }) {
+  return <div>{/* qty, total and the Add bag button */}</div>;
+}
+
+==> components/TastingNotes.jsx <==
+export default function TastingNotes({ children }) {
+  return <div>{/* Show notes / Hide notes button and the children */}</div>;
+}$cq$, $cq$==> lib/coffees.js <==
+const coffees = [
+  { id: 1, name: "Highland Sunrise", price: 14, notes: "Honey, orange peel and black tea." },
+  { id: 2, name: "Midnight Ember", price: 16, notes: "Dark chocolate, smoke and molasses." },
+  { id: 3, name: "Rainforest Bloom", price: 15, notes: "Jasmine, peach and a bright finish." },
+];
+
+export async function getCoffees() {
+  return coffees;
+}$cq$, $cq$[{"type":"expr","name":"The server renders one article per coffee","value":"$$(\"article\").length === 3 && $text(\"article h2\") === \"Highland Sunrise\" && $logs().includes(\"[server] Loading coffees\")"},{"type":"expr","name":"Add bag updates only its own coffee","value":"(await $click($$(\"button.add\")[1]), await $click($$(\"button.add\")[1]), $text($$(\".qty\")[1]) === \"Bags: 2\" && $text($$(\".total\")[1]) === \"Total: $32\" && $text($$(\".qty\")[0]) === \"Bags: 0\")"},{"type":"expr","name":"Tasting notes start hidden and toggle open","value":"$$(\".notes\").length === 0 && (await $click($$(\"button.toggle\")[2]), $text(\".notes\") === \"Jasmine, peach and a bright finish.\" && $text($$(\"button.toggle\")[2]) === \"Hide notes\")"},{"type":"expr","name":"Only the two small components use \"use client\"","value":"$isClient(\"components/BagCounter.jsx\") && $isClient(\"components/TastingNotes.jsx\") && !$isClient(\"app/page.jsx\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-server-client$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$nx-data$cq$, $cq$Fetching Data$cq$, $cq$## Async pages
+```jsx
+// app/books/[id]/page.jsx
+import { notFound } from "next/navigation";
+import { getBook } from "@/lib/books";
+
+export default async function BookPage({ params }) {
+  const { id } = await params;
+  const book = await getBook(id);
+  if (!book) notFound();
+  return <h1>{book.title}</h1>;
+}
+```
+No effects, no loading flags: await the data, return JSX.
+
+## searchParams
+```jsx
+// app/page.jsx  ->  /?level=easy
+export default async function Home({ searchParams }) {
+  const { level } = await searchParams;
+  const trails = await getTrails();
+  const shown = level ? trails.filter((t) => t.level === level) : trails;
+  // ...
+}
+```
+```jsx
+<Link href="/?level=easy">Easy</Link>
+```
+| URL | `await searchParams` |
+|---|---|
+| `/` | `{}` |
+| `/?level=easy` | `{ level: "easy" }` |
+| `/?tag=a&tag=b` | `{ tag: ["a", "b"] }` |
+
+## loading.jsx
+```text
+app/
+  forecast/
+    loading.jsx
+    page.jsx
+```
+```jsx
+export default function Loading() {
+  return <p>Checking the skies...</p>;
+}
+```
+Shown instantly while the page in the same folder (or below) loads. Layouts stay visible.
+
+## error.jsx
+```jsx
+"use client";
+
+export default function Error({ error, reset }) {
+  return (
+    <div>
+      <h2>Something went wrong</h2>
+      <p>{error.message}</p>
+      <button onClick={() => reset()}>Try again</button>
+    </div>
+  );
+}
+```
+Must be a Client Component. Replaces the page (not the layouts above it) when rendering throws. In production, server error messages are hidden.
+
+## Parallel requests
+```jsx
+const [club, fixtures] = await Promise.all([getClub(), getFixtures()]);
+```
+| Style | Time taken |
+|---|---|
+| `await a(); await b();` | a + b |
+| `await Promise.all([a(), b()])` | the slower of a and b |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-async-pages$cq$, $cq$theory_practice$cq$, $cq$Async Pages$cq$, $cq$In the App Router, fetching data doesn't need special functions or effects. A page is a Server Component, so it can be an `async` function that **awaits its data and returns JSX**. Next.js waits for the promise, then sends finished HTML.
+
+A typical pair is a **list page** and a **detail page**, both reading from the same data module:
+
+```jsx
+// app/games/[id]/page.jsx
+import { notFound } from "next/navigation";
+import { getGame } from "@/lib/games";
+
+export default async function GamePage({ params }) {
+  const { id } = await params;
+  const game = await getGame(id);
+  if (!game) notFound();
+
+  return <h1>{game.title}</h1>;
+}
+```
+
+Notice there are two `await`s: one for `params` (a Promise in Next.js 16) and one for the data. No `useEffect`, no loading flags, no API route in between. In a real app, `getGame` might query a database with an ORM or call `fetch`; the page code looks the same.
+
+The list page links to each detail page with `next/link`, so moving between them is a fast client-side navigation.$cq$, $cq$Build the Riverside Library catalogue using `getBooks()` and `getBook(id)` from `@/lib/books`:
+
+1. `app/page.jsx`: make it `async`, await `getBooks()`, and render a `ul` with one `li` per book containing a `Link` to `/books/<id>` whose text is the book title.
+2. Create `app/books/[id]/page.jsx`: await `params`, load the book with `getBook(id)`, and call `notFound()` when it's missing. Render an `h1` with the title and `<p className="author">by <author></p>`, for example `by Ines Calder`.$cq$, $cq$The detail page starts with `const { id } = await params;` then `const book = await getBook(id);`. Import `notFound` from `next/navigation`.$cq$, $cq$import Link from "next/link";
+import { getBooks } from "@/lib/books";
+
+export default function Home() {
+  // Load the books here
+
+  return (
+    <main>
+      <h1>Riverside Library</h1>
+      {/* One li with a Link per book */}
+    </main>
+  );
+}$cq$, $cq$==> lib/books.js <==
+const books = [
+  { id: "1", title: "The Lighthouse Keeper's Atlas", author: "Ines Calder" },
+  { id: "2", title: "Gardens Under Glass", author: "Tobias Wren" },
+  { id: "3", title: "A Short History of Kites", author: "Priya Natarajan" },
+  { id: "4", title: "Night Trains of the North", author: "Olle Berg" },
+];
+
+export async function getBooks() {
+  return books;
+}
+
+export async function getBook(id) {
+  return books.find((book) => book.id === id) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The home page links to all 4 books","value":"$$(\"li a\").length === 4 && $text(\"li a\") === \"The Lighthouse Keeper's Atlas\""},{"type":"expr","name":"Clicking a book opens its page","value":"(await $click(\"a[href='/books/2']\"), $path() === \"/books/2\" && $text(\"h1\") === \"Gardens Under Glass\")"},{"type":"expr","name":"The detail page shows the author","value":"(await $visit(\"/books/3\"), $text(\".author\") === \"by Priya Natarajan\")"},{"type":"expr","name":"An unknown book shows the 404 page","value":"(await $visit(\"/books/99\"), $text().includes(\"This page could not be found\"))"},{"type":"code","name":"The detail page awaits params","value":"/await\\s+params/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-search-params$cq$, $cq$theory_practice$cq$, $cq$Filtering with searchParams$cq$, $cq$The part of a URL after `?` is the **query string**: in `/shop?color=red&size=m`, `color` is `red` and `size` is `m`. It's perfect for filters and sorting, because the state lives in the URL: it can be bookmarked, shared and reloaded.
+
+A page receives it through the `searchParams` prop. Like `params`, it's a **Promise** in Next.js 16, so await it:
+
+```jsx
+// app/page.jsx
+export default async function Home({ searchParams }) {
+  const { genre } = await searchParams;   // "/?genre=jazz" -> "jazz"
+  const albums = await getAlbums();
+  const shown = genre ? albums.filter((a) => a.genre === genre) : albums;
+  // ...
+}
+```
+
+A missing key is `undefined`, so `/` shows everything. (A key repeated in the URL, like `?tag=a&tag=b`, arrives as an array.)
+
+To change the filter, just link to a URL with a different query: `<Link href="/?genre=jazz">Jazz</Link>`. The page renders again on the server with the new value. Reading `searchParams` makes the page render on every request, which is what you want for filters.$cq$, $cq$Add a difficulty filter to the trail finder in `app/page.jsx`:
+
+1. Await `searchParams` and read `level` from it.
+2. Show only trails whose `level` matches; show all trails when there is no `level`.
+3. Change the `h2` to `Showing: <level> trails`, or `Showing: all trails` without a filter (e.g. `Showing: easy trails`).
+4. Add a `nav` above the list with three Links: `All` → `/`, `Easy` → `/?level=easy`, `Hard` → `/?level=hard`.$cq$, $cq$`const { level } = await searchParams;` then `const shown = level ? trails.filter((t) => t.level === level) : trails;` and `Showing: {level ?? "all"} trails`.$cq$, $cq$import Link from "next/link";
+import { getTrails } from "@/lib/trails";
+
+export default async function Home() {
+  const trails = await getTrails();
+  // Read the level filter from searchParams
+
+  return (
+    <main>
+      <h1>Trail Finder</h1>
+      {/* Add the nav with All, Easy and Hard links */}
+      <h2>Showing: all trails</h2>
+      <ul>
+        {trails.map((trail) => (
+          <li key={trail.id}>
+            {trail.name} ({trail.km} km)
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/trails.js <==
+const trails = [
+  { id: 1, name: "Fern Gully Loop", level: "easy", km: 4 },
+  { id: 2, name: "Eagle Ridge", level: "hard", km: 14 },
+  { id: 3, name: "Lakeside Stroll", level: "easy", km: 3 },
+  { id: 4, name: "Granite Stairs", level: "hard", km: 9 },
+  { id: 5, name: "Old Mill Path", level: "medium", km: 7 },
+];
+
+export async function getTrails() {
+  return trails;
+}$cq$, $cq$[{"type":"expr","name":"Without a filter all 5 trails show","value":"$$(\"li\").length === 5 && $text(\"h2\") === \"Showing: all trails\""},{"type":"expr","name":"/?level=easy shows only the easy trails","value":"(await $visit(\"/?level=easy\"), $$(\"li\").length === 2 && $text(\"h2\") === \"Showing: easy trails\" && $text(\"li\") === \"Fern Gully Loop (4 km)\")"},{"type":"expr","name":"The Hard link filters the list","value":"(await $click(\"nav a[href='/?level=hard']\"), $url() === \"/?level=hard\" && $$(\"li\").length === 2 && $text(\"h2\") === \"Showing: hard trails\")"},{"type":"expr","name":"The All link goes back to every trail","value":"(await $visit(\"/?level=hard\"), await $click(\"nav a[href='/']\"), $$(\"li\").length === 5)"},{"type":"code","name":"The page awaits searchParams","value":"/await\\s+searchParams/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-loading-ui$cq$, $cq$theory_practice$cq$, $cq$Loading UI with loading.jsx$cq$, $cq$Some data takes a moment. While an async page is still waiting, what does the visitor see? Without help, the old page just sits there and the click feels broken.
+
+Add a `loading.jsx` file next to a `page.jsx`, and Next.js shows it **instantly** while that page is being prepared, then swaps in the real page when it's ready:
+
+```text
+app/
+  page.jsx
+  tides/
+    loading.jsx   <- shown while tides/page.jsx loads
+    page.jsx
+```
+
+```jsx
+// app/tides/loading.jsx
+export default function Loading() {
+  return <p>Reading the tide tables...</p>;
+}
+```
+
+Behind the scenes, Next.js wraps the page in a React `<Suspense>` boundary and uses your component as its fallback. Layouts above it stay on screen, so headers and navigation don't flicker. A `loading.jsx` covers its folder's page and everything nested below it.
+
+A loading component is a normal Server Component with no props. Skeletons, spinners or a short friendly message all work; the point is to show something meaningful right away.$cq$, $cq$The forecast page waits about 200 ms for its data. Create `app/forecast/loading.jsx` that default-exports a component rendering exactly:
+
+```jsx
+<p className="loading">Checking the skies...</p>
+```
+
+Don't change the pages.$cq$, $cq$Use the **New file** button, name it `app/forecast/loading.jsx`, and export a component that returns that paragraph.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Breezy Weather</h1>
+      <Link href="/forecast">See the 5-day forecast</Link>
+    </main>
+  );
+}
+
+==> app/forecast/page.jsx <==
+import { getForecast } from "@/lib/weather";
+
+export default async function ForecastPage() {
+  const days = await getForecast();
+
+  return (
+    <main>
+      <h1>5-day forecast</h1>
+      <ul>
+        {days.map((d) => (
+          <li key={d.day}>
+            {d.day}: {d.sky}, {d.high}°C
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/weather.js <==
+const days = [
+  { day: "Mon", sky: "Sunny", high: 24 },
+  { day: "Tue", sky: "Cloudy", high: 19 },
+  { day: "Wed", sky: "Rain", high: 16 },
+  { day: "Thu", sky: "Windy", high: 18 },
+  { day: "Fri", sky: "Sunny", high: 23 },
+];
+
+export async function getForecast() {
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  return days;
+}$cq$, $cq$[{"type":"expr","name":"The loading message shows while the forecast loads","value":"($click(\"a[href='/forecast']\"), await $wait(120), $text(\".loading\") === \"Checking the skies...\")"},{"type":"expr","name":"The forecast replaces the loading message when ready","value":"(await $click(\"a[href='/forecast']\"), $$(\".loading\").length === 0 && $$(\"li\").length === 5 && $text(\"h1\") === \"5-day forecast\")"},{"type":"expr","name":"Visiting the forecast directly also works","value":"(await $visit(\"/forecast\"), $text(\"li\") === \"Mon: Sunny, 24°C\")"},{"type":"expr","name":"loading.jsx default-exports a component","value":"typeof $exports(\"app/forecast/loading.jsx\").default === \"function\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-error-ui$cq$, $cq$theory_practice$cq$, $cq$Error UI with error.jsx$cq$, $cq$Data sources fail: a database restarts, a service times out. If a page throws while rendering, you don't want the whole site to vanish. Put an `error.jsx` file in the route's folder and Next.js shows it **instead of that page**, while the layouts above it stay on screen.
+
+`error.jsx` wraps the page in a React error boundary, and error boundaries only exist in the browser, so the file **must start with `"use client"`**:
+
+```jsx
+// app/orders/error.jsx
+"use client";
+
+export default function OrdersError({ error, reset }) {
+  return (
+    <div>
+      <h2>We couldn't load your orders</h2>
+      <p>{error.message}</p>
+      <button onClick={() => reset()}>Retry</button>
+    </div>
+  );
+}
+```
+
+It receives the thrown `error` and a `reset` function that clears the error and renders the segment again. (Recent Next.js versions also pass `retry()`, which re-fetches the data first; CodeQuest's preview provides `reset`.)
+
+One safety detail: in development you see the real `error.message`, but in production Next.js replaces messages from Server Components with a generic one plus an `error.digest` id, so secrets in error text never reach visitors.$cq$, $cq$The adoption list at `/adopt` is down for maintenance, so its page throws. Create `app/adopt/error.jsx`:
+
+1. Start the file with `"use client"`.
+2. Default-export a component that receives `{ error, reset }` and renders an `h2` reading `Something went wrong`, a `<p className="message">` showing `error.message`, and a `button` reading `Try again` that calls `reset()` when clicked.$cq$, $cq$`export default function AdoptError({ error, reset }) { return (<div><h2>Something went wrong</h2><p className="message">{error.message}</p><button onClick={() => reset()}>Try again</button></div>); }`$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Paws & Whiskers Shelter</Link>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Find your new best friend</h1>
+      <Link href="/adopt">See who is waiting for a home</Link>
+    </main>
+  );
+}
+
+==> app/adopt/page.jsx <==
+import { getAdoptablePets } from "@/lib/pets";
+
+export default async function AdoptPage() {
+  const pets = await getAdoptablePets();
+
+  return (
+    <main>
+      <h1>Ready for adoption</h1>
+      <ul>
+        {pets.map((pet) => (
+          <li key={pet.id}>{pet.name}</li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/pets.js <==
+export async function getAdoptablePets() {
+  throw new Error("The adoption list is offline for maintenance.");
+}$cq$, $cq$[{"type":"expr","name":"/adopt shows the error UI instead of crashing","value":"(await $click(\"a[href='/adopt']\"), $text(\"h2\") === \"Something went wrong\" && $text(\"button\") === \"Try again\")"},{"type":"expr","name":"The error message is displayed","value":"(await $visit(\"/adopt\"), $text(\".message\") === \"The adoption list is offline for maintenance.\")"},{"type":"expr","name":"The root layout's header stays on screen","value":"(await $visit(\"/adopt\"), $text(\"header a\") === \"Paws & Whiskers Shelter\")"},{"type":"expr","name":"error.jsx is a Client Component","value":"$isClient(\"app/adopt/error.jsx\")"},{"type":"code","name":"The button calls reset()","value":"/reset\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nx-parallel-data$cq$, $cq$theory_practice$cq$, $cq$Loading Data in Parallel$cq$, $cq$When a page needs two independent pieces of data, the obvious code waits for them **one after the other**:
+
+```jsx
+const station = await getStation();   // 300 ms...
+const readings = await getReadings(); // ...then another 300 ms
+```
+
+That's a **waterfall**: the second request can't start until the first one finishes, so the page takes the sum of both times. If neither call needs the other's result, start them together and wait for both with `Promise.all`:
+
+```jsx
+// app/page.jsx
+export default async function Home() {
+  const [station, readings] = await Promise.all([getStation(), getReadings()]);
+  return <h1>{station.name}: {readings.length} readings</h1>;
+}
+```
+
+Both functions are called right away, and `Promise.all` resolves when the slower one is done, so the page takes about as long as the slowest call instead of the total. The results come back in the same order as the array, which makes destructuring easy.
+
+One catch: if any promise rejects, `Promise.all` rejects too, and the nearest `error.jsx` takes over. Use waterfalls only when one call really needs data from another.$cq$, $cq$The sports club page loads its club info and fixtures one after the other. In `app/page.jsx`, replace the two separate `await` lines with a single `Promise.all` so `getClub()` and `getFixtures()` run at the same time:
+
+```jsx
+const [club, fixtures] = await Promise.all([getClub(), getFixtures()]);
+```
+
+Keep the rendered output the same.$cq$, $cq$Delete both `await` lines and use the line from the task instead. Watch the Console: both "start" lines should appear before either "done" line.$cq$, $cq$import { getClub, getFixtures } from "@/lib/club";
+
+export default async function Home() {
+  const club = await getClub();
+  const fixtures = await getFixtures();
+
+  return (
+    <main>
+      <h1>{club.name}</h1>
+      <p>Founded in {club.founded}</p>
+      <h2>Upcoming races</h2>
+      <ul>
+        {fixtures.map((race) => (
+          <li key={race.id}>
+            {race.date}: vs {race.opponent}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/club.js <==
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function getClub() {
+  console.log("club: start");
+  await wait(120);
+  console.log("club: done");
+  return { name: "Riverside Rowing Club", founded: 1921 };
+}
+
+export async function getFixtures() {
+  console.log("fixtures: start");
+  await wait(120);
+  console.log("fixtures: done");
+  return [
+    { id: 1, opponent: "Harbour Oars", date: "12 Apr" },
+    { id: 2, opponent: "Millpond RC", date: "26 Apr" },
+    { id: 3, opponent: "Kingsbridge Crew", date: "10 May" },
+  ];
+}$cq$, $cq$[{"type":"expr","name":"Both requests start before either finishes","value":"$logs().indexOf(\"[server] fixtures: start\") !== -1 && $logs().indexOf(\"[server] fixtures: start\") < $logs().indexOf(\"[server] club: done\")"},{"type":"code","name":"The page uses Promise.all","value":"/Promise\\.all\\(\\s*\\[\\s*getClub\\(\\)\\s*,\\s*getFixtures\\(\\)\\s*\\]\\s*\\)/"},{"type":"expr","name":"The club name and founding year still show","value":"$text(\"h1\") === \"Riverside Rowing Club\" && $text(\"p\") === \"Founded in 1921\""},{"type":"expr","name":"All 3 fixtures are listed","value":"$$(\"li\").length === 3 && $text(\"li\") === \"12 Apr: vs Harbour Oars\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-nx-data$cq$, $cq$mastery$cq$, $cq$Recap: Fetching Data$cq$, $cq$You can now load data the App Router way:
+
+- Async Server Component pages simply `await` their data.
+- `searchParams` (a Promise) turns the query string into filters, and Links with `?key=value` change them.
+- `loading.jsx` appears instantly while a slow page loads.
+- `error.jsx` (a Client Component) catches failures and offers `reset`.
+- `Promise.all` runs independent requests side by side.
+
+Let's combine the main pieces in one bakery page.$cq$, $cq$Build the Crumb & Co. bakery menu:
+
+1. `app/page.jsx`: await `searchParams` and read `category`. Load both pieces of data at once with `const [bakery, breads] = await Promise.all([getBakery(), getBreads(category)]);`.
+2. Render an `h1` with `bakery.name`, then a `nav` with Links `All` → `/`, `Sourdough` → `/?category=sourdough` and `Sweet` → `/?category=sweet`, then a `ul` with one `li` per bread showing its `name`.
+3. Create `app/loading.jsx` rendering `<p className="loading">Warming up the ovens...</p>`.$cq$, $cq$`getBreads(undefined)` returns every bread, so you can pass `category` straight through.$cq$, $cq$import Link from "next/link";
+import { getBakery, getBreads } from "@/lib/bakery";
+
+export default async function Home() {
+  const bakery = await getBakery();
+  // Read the category and load the breads (in parallel with the bakery)
+
+  return (
+    <main>
+      <h1>{bakery.name}</h1>
+      {/* nav with All, Sourdough and Sweet links, then the bread list */}
+    </main>
+  );
+}$cq$, $cq$==> lib/bakery.js <==
+const breads = [
+  { id: 1, name: "Country Sourdough", category: "sourdough" },
+  { id: 2, name: "Rye Sourdough", category: "sourdough" },
+  { id: 3, name: "Cinnamon Knot", category: "sweet" },
+  { id: 4, name: "Cardamom Bun", category: "sweet" },
+  { id: 5, name: "Seeded Baguette", category: "classic" },
+];
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function getBakery() {
+  await wait(150);
+  return { name: "Crumb & Co.", opens: "7:00" };
+}
+
+export async function getBreads(category) {
+  await wait(150);
+  return category ? breads.filter((bread) => bread.category === category) : breads;
+}$cq$, $cq$[{"type":"expr","name":"The menu shows the bakery name and all 5 breads","value":"$text(\"h1\") === \"Crumb & Co.\" && $$(\"li\").length === 5"},{"type":"expr","name":"The Sweet link filters the breads","value":"(await $click(\"nav a[href='/?category=sweet']\"), $url() === \"/?category=sweet\" && $$(\"li\").length === 2 && $text(\"li\") === \"Cinnamon Knot\")"},{"type":"expr","name":"The loading message shows while the menu loads","value":"($visit(\"/?category=sourdough\"), await $wait(90), $text(\".loading\") === \"Warming up the ovens...\")"},{"type":"code","name":"Both calls run in parallel with Promise.all","value":"/Promise\\.all\\(/"},{"type":"code","name":"The page awaits searchParams","value":"/await\\s+searchParams/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$nx-project-blog$cq$, $cq$Project: Recipe Blog$cq$, $cq$## Project files
+```text
+app/
+  layout.jsx              header + title template
+  page.jsx                recipe list + ?tag= filter
+  recipes/
+    [slug]/
+      page.jsx            one recipe + generateMetadata
+      not-found.jsx       unknown recipes
+lib/
+  recipes.js              getRecipes(tag), getRecipe(slug)
+```
+
+## Recipe list with Links
+```jsx
+const recipes = await getRecipes(tag);
+
+<ul>
+  {recipes.map((recipe) => (
+    <li key={recipe.slug}>
+      <Link href={"/recipes/" + recipe.slug}>{recipe.title}</Link>
+    </li>
+  ))}
+</ul>
+```
+
+## Dynamic page + metadata
+```jsx
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  return { title: recipe ? recipe.title : "Recipe not found" };
+}
+
+export default async function RecipePage({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  if (!recipe) notFound();
+  return <h1>{recipe.title}</h1>;
+}
+```
+
+## Title template
+```jsx
+// app/layout.jsx
+export const metadata = {
+  title: { default: "Sunday Spoon", template: "%s | Sunday Spoon" },
+};
+```
+```text
+home page (no title)         -> Sunday Spoon
+title: "Green Shakshuka"     -> Green Shakshuka | Sunday Spoon
+```
+
+## Tag filter
+```jsx
+export default async function Home({ searchParams }) {
+  const { tag } = await searchParams;
+  const recipes = await getRecipes(tag);
+  // ...
+}
+```
+```jsx
+<Link href="/?tag=dinner">Dinner</Link>
+```$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-blog-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: The Recipe List$cq$, $cq$Welcome to your first Next.js project! Over four steps you'll build **Sunday Spoon**, a small recipe blog:
+
+1. a home page listing every recipe,
+2. a page for each recipe with its own browser title,
+3. a shared header and a title template,
+4. a friendly 404 and a tag filter.
+
+The recipes live in `lib/recipes.js` (read-only), which plays the role of a database. It exports `getRecipes(tag)` and `getRecipe(slug)`, both async.
+
+Today's step is the home page: an async Server Component that awaits the recipes and links each one to its future page at `/recipes/<slug>` with `next/link`.$cq$, $cq$In `app/page.jsx`:
+
+1. Make `Home` `async` and load the recipes with `const recipes = await getRecipes();`.
+2. Below the `h1`, render a `ul` with one `li` per recipe (key: `recipe.slug`).
+3. Inside each `li`, put a `Link` to `/recipes/<slug>` whose text is the recipe's `title`, followed by `<span>{recipe.minutes} min</span>`.$cq$, $cq$`<Link href={"/recipes/" + recipe.slug}>{recipe.title}</Link> <span>{recipe.minutes} min</span>` inside `recipes.map(...)`.$cq$, $cq$import Link from "next/link";
+import { getRecipes } from "@/lib/recipes";
+
+export default function Home() {
+  // Step 1: load the recipes
+
+  return (
+    <main>
+      <h1>Sunday Spoon</h1>
+      {/* Step 1: list the recipes with Links */}
+    </main>
+  );
+}$cq$, $cq$==> lib/recipes.js <==
+const recipes = [
+  { slug: "lemon-pancakes", title: "Lemon Ricotta Pancakes", tag: "breakfast", minutes: 25, intro: "Fluffy, bright and ready before the coffee is." },
+  { slug: "green-shakshuka", title: "Green Shakshuka", tag: "breakfast", minutes: 30, intro: "Eggs baked in a pan of spinach, leeks and herbs." },
+  { slug: "miso-noodles", title: "Miso Butter Noodles", tag: "dinner", minutes: 20, intro: "Silky noodles with a salty, nutty sauce." },
+  { slug: "chickpea-curry", title: "Chickpea Coconut Curry", tag: "dinner", minutes: 40, intro: "A mild, creamy curry that tastes better the next day." },
+  { slug: "berry-crumble", title: "Berry Oat Crumble", tag: "dessert", minutes: 45, intro: "Jammy berries under a crunchy oat topping." },
+];
+
+export async function getRecipes(tag) {
+  return tag ? recipes.filter((recipe) => recipe.tag === tag) : recipes;
+}
+
+export async function getRecipe(slug) {
+  return recipes.find((recipe) => recipe.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"All 5 recipes are listed","value":"$$(\"ul li\").length === 5"},{"type":"expr","name":"Each recipe links to /recipes/<slug>","value":"$$(\"li a\").length === 5 && $(\"li a\").getAttribute(\"href\") === \"/recipes/lemon-pancakes\" && $text(\"li a\") === \"Lemon Ricotta Pancakes\""},{"type":"expr","name":"The cooking time is shown","value":"$text(\"li span\") === \"25 min\" && $text(\"li:last-child span\") === \"45 min\""},{"type":"code","name":"The links use next/link","value":"/from\\s+[\"']next\\/link[\"']/"},{"type":"code","name":"The page awaits getRecipes()","value":"/await\\s+getRecipes\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-blog$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-blog-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Recipe Pages$cq$, $cq$The home page links to `/recipes/lemon-pancakes` and friends, but those pages don't exist yet. One dynamic route handles them all: the folder `app/recipes/[slug]/` matches any slug, and the page reads it from `params`.
+
+Each recipe also deserves its own browser tab title. Because the title depends on the URL, use `generateMetadata` instead of a fixed `metadata` object. It receives the same `params` Promise as the page:
+
+```jsx
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  return { title: recipe.title };
+}
+```
+
+Calling `getRecipe` twice (here and in the page) is fine: it's a quick data lookup.$cq$, $cq$Finish `app/recipes/[slug]/page.jsx`:
+
+1. Export an async `generateMetadata` that returns `{ title: recipe.title }`.
+2. Make the page `async`: await `params`, load the recipe with `getRecipe(slug)`, and render inside `<main>`:
+   - an `h1` with the recipe's `title`,
+   - `<p className="intro">` with its `intro`,
+   - `<p className="meta">Ready in {recipe.minutes} minutes</p>`,
+   - a `Link` to `/` reading `All recipes`.$cq$, $cq$Start both functions with `const { slug } = await params;` and `const recipe = await getRecipe(slug);`.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+import { getRecipes } from "@/lib/recipes";
+
+export default async function Home() {
+  const recipes = await getRecipes();
+
+  return (
+    <main>
+      <h1>Sunday Spoon</h1>
+      <ul>
+        {recipes.map((recipe) => (
+          <li key={recipe.slug}>
+            <Link href={"/recipes/" + recipe.slug}>{recipe.title}</Link> <span>{recipe.minutes} min</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/recipes/[slug]/page.jsx <==
+import Link from "next/link";
+import { getRecipe } from "@/lib/recipes";
+
+// Step 2: export generateMetadata and show the recipe
+
+export default function RecipePage() {
+  return <main></main>;
+}$cq$, $cq$==> lib/recipes.js <==
+const recipes = [
+  { slug: "lemon-pancakes", title: "Lemon Ricotta Pancakes", tag: "breakfast", minutes: 25, intro: "Fluffy, bright and ready before the coffee is." },
+  { slug: "green-shakshuka", title: "Green Shakshuka", tag: "breakfast", minutes: 30, intro: "Eggs baked in a pan of spinach, leeks and herbs." },
+  { slug: "miso-noodles", title: "Miso Butter Noodles", tag: "dinner", minutes: 20, intro: "Silky noodles with a salty, nutty sauce." },
+  { slug: "chickpea-curry", title: "Chickpea Coconut Curry", tag: "dinner", minutes: 40, intro: "A mild, creamy curry that tastes better the next day." },
+  { slug: "berry-crumble", title: "Berry Oat Crumble", tag: "dessert", minutes: 45, intro: "Jammy berries under a crunchy oat topping." },
+];
+
+export async function getRecipes(tag) {
+  return tag ? recipes.filter((recipe) => recipe.tag === tag) : recipes;
+}
+
+export async function getRecipe(slug) {
+  return recipes.find((recipe) => recipe.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"Clicking a recipe opens its page","value":"(await $click(\"a[href='/recipes/miso-noodles']\"), $path() === \"/recipes/miso-noodles\" && $text(\"h1\") === \"Miso Butter Noodles\")"},{"type":"expr","name":"The recipe page shows the intro and time","value":"(await $visit(\"/recipes/berry-crumble\"), $text(\".intro\") === \"Jammy berries under a crunchy oat topping.\" && $text(\".meta\") === \"Ready in 45 minutes\")"},{"type":"expr","name":"The browser title is the recipe title","value":"(await $visit(\"/recipes/green-shakshuka\"), $meta().title === \"Green Shakshuka\")"},{"type":"expr","name":"All recipes leads back home","value":"(await $visit(\"/recipes/lemon-pancakes\"), await $click(\"main a[href='/']\"), $path() === \"/\" && $$(\"li\").length === 5)"},{"type":"code","name":"generateMetadata is exported","value":"/export\\s+async\\s+function\\s+generateMetadata/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-blog$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-blog-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Header and Title Template$cq$, $cq$Sunday Spoon works, but every page stands alone: there's no shared header, and tab titles don't mention the blog.
+
+Both fixes live in the **root layout**, `app/layout.jsx`. It wraps every page, so a header placed there appears everywhere and stays put while you navigate. Its `metadata` can also set a **title template**:
+
+```jsx
+export const metadata = {
+  title: { default: "Sunday Spoon", template: "%s | Sunday Spoon" },
+};
+```
+
+Pages without their own title get the `default`. Pages that set a title (like your recipe pages via `generateMetadata`) have it dropped into `%s`, so `Green Shakshuka` becomes `Green Shakshuka | Sunday Spoon`, with no change to the recipe page itself.$cq$, $cq$Complete `app/layout.jsx`:
+
+1. Export `metadata` with `title: { default: "Sunday Spoon", template: "%s | Sunday Spoon" }` and `description: "Easy home cooking, one recipe at a time."`.
+2. Return `<html lang="en">` with a `<body>` that contains a `header` and then `{children}`.
+3. Inside the `header`, add a `nav` with a `Link` to `/` reading `Sunday Spoon`.$cq$, $cq$`<html lang="en"><body><header><nav><Link href="/">Sunday Spoon</Link></nav></header>{children}</body></html>`$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+// Step 3: export metadata with a title template, and add the html/body structure and header
+
+export default function RootLayout({ children }) {
+  return children;
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getRecipes } from "@/lib/recipes";
+
+export default async function Home() {
+  const recipes = await getRecipes();
+
+  return (
+    <main>
+      <h1>Sunday Spoon</h1>
+      <ul>
+        {recipes.map((recipe) => (
+          <li key={recipe.slug}>
+            <Link href={"/recipes/" + recipe.slug}>{recipe.title}</Link> <span>{recipe.minutes} min</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/recipes/[slug]/page.jsx <==
+import Link from "next/link";
+import { getRecipe } from "@/lib/recipes";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  return { title: recipe.title };
+}
+
+export default async function RecipePage({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+
+  return (
+    <main>
+      <h1>{recipe.title}</h1>
+      <p className="intro">{recipe.intro}</p>
+      <p className="meta">Ready in {recipe.minutes} minutes</p>
+      <Link href="/">All recipes</Link>
+    </main>
+  );
+}$cq$, $cq$==> lib/recipes.js <==
+const recipes = [
+  { slug: "lemon-pancakes", title: "Lemon Ricotta Pancakes", tag: "breakfast", minutes: 25, intro: "Fluffy, bright and ready before the coffee is." },
+  { slug: "green-shakshuka", title: "Green Shakshuka", tag: "breakfast", minutes: 30, intro: "Eggs baked in a pan of spinach, leeks and herbs." },
+  { slug: "miso-noodles", title: "Miso Butter Noodles", tag: "dinner", minutes: 20, intro: "Silky noodles with a salty, nutty sauce." },
+  { slug: "chickpea-curry", title: "Chickpea Coconut Curry", tag: "dinner", minutes: 40, intro: "A mild, creamy curry that tastes better the next day." },
+  { slug: "berry-crumble", title: "Berry Oat Crumble", tag: "dessert", minutes: 45, intro: "Jammy berries under a crunchy oat topping." },
+];
+
+export async function getRecipes(tag) {
+  return tag ? recipes.filter((recipe) => recipe.tag === tag) : recipes;
+}
+
+export async function getRecipe(slug) {
+  return recipes.find((recipe) => recipe.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The home page title is Sunday Spoon","value":"$meta().title === \"Sunday Spoon\" && $meta().description === \"Easy home cooking, one recipe at a time.\""},{"type":"expr","name":"Recipe titles use the template","value":"(await $visit(\"/recipes/chickpea-curry\"), $meta().title === \"Chickpea Coconut Curry | Sunday Spoon\")"},{"type":"expr","name":"The header appears on recipe pages and links home","value":"(await $visit(\"/recipes/miso-noodles\"), await $click(\"header nav a[href='/']\"), $path() === \"/\" && $$(\"li\").length === 5)"},{"type":"expr","name":"The html element has lang=\"en\"","value":"$html() && $html().lang === \"en\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-blog$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-blog-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: 404 Page and Tag Filter$cq$, $cq$Two finishing touches for Sunday Spoon.
+
+**Unknown recipes.** Right now `/recipes/toast` crashes, because `getRecipe` returns `null`. Call `notFound()` from `next/navigation` when the recipe is missing, and add a `not-found.jsx` beside the page to show a friendly message (the header from the layout stays). `generateMetadata` should cope with `null` too.
+
+**Filtering by tag.** The home page can read `?tag=dinner` from `searchParams` (a Promise) and pass it to `getRecipes(tag)`, which already filters for you:
+
+```jsx
+export default async function Home({ searchParams }) {
+  const { tag } = await searchParams;
+  const recipes = await getRecipes(tag);
+  // ...
+}
+```
+
+Links like `/?tag=dessert` switch the filter, and the URL stays shareable.$cq$, $cq$1. In `app/recipes/[slug]/page.jsx`: call `notFound()` in the page when the recipe is missing, and make `generateMetadata` return `{ title: "Recipe not found" }` in that case.
+2. Create `app/recipes/[slug]/not-found.jsx` rendering an `h1` `Recipe not found` and a `Link` to `/` reading `Back to all recipes`.
+3. In `app/page.jsx`: await `searchParams`, read `tag` and call `getRecipes(tag)`. Above the `ul`, add `<nav className="tags">` with Links `All` → `/`, `Breakfast` → `/?tag=breakfast`, `Dinner` → `/?tag=dinner`, `Dessert` → `/?tag=dessert`.$cq$, $cq$`import { notFound } from "next/navigation";` then `if (!recipe) notFound();` right after loading the recipe in the page.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+export const metadata = {
+  title: { default: "Sunday Spoon", template: "%s | Sunday Spoon" },
+  description: "Easy home cooking, one recipe at a time.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <nav>
+            <Link href="/">Sunday Spoon</Link>
+          </nav>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getRecipes } from "@/lib/recipes";
+
+export default async function Home() {
+  // Step 4: read the tag from searchParams and pass it to getRecipes
+  const recipes = await getRecipes();
+
+  return (
+    <main>
+      <h1>Sunday Spoon</h1>
+      {/* Step 4: add the tag links */}
+      <ul>
+        {recipes.map((recipe) => (
+          <li key={recipe.slug}>
+            <Link href={"/recipes/" + recipe.slug}>{recipe.title}</Link> <span>{recipe.minutes} min</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/recipes/[slug]/page.jsx <==
+import Link from "next/link";
+import { getRecipe } from "@/lib/recipes";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  // Step 4: handle a missing recipe
+  return { title: recipe.title };
+}
+
+export default async function RecipePage({ params }) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+  // Step 4: call notFound() when the recipe is missing
+
+  return (
+    <main>
+      <h1>{recipe.title}</h1>
+      <p className="intro">{recipe.intro}</p>
+      <p className="meta">Ready in {recipe.minutes} minutes</p>
+      <Link href="/">All recipes</Link>
+    </main>
+  );
+}$cq$, $cq$==> lib/recipes.js <==
+const recipes = [
+  { slug: "lemon-pancakes", title: "Lemon Ricotta Pancakes", tag: "breakfast", minutes: 25, intro: "Fluffy, bright and ready before the coffee is." },
+  { slug: "green-shakshuka", title: "Green Shakshuka", tag: "breakfast", minutes: 30, intro: "Eggs baked in a pan of spinach, leeks and herbs." },
+  { slug: "miso-noodles", title: "Miso Butter Noodles", tag: "dinner", minutes: 20, intro: "Silky noodles with a salty, nutty sauce." },
+  { slug: "chickpea-curry", title: "Chickpea Coconut Curry", tag: "dinner", minutes: 40, intro: "A mild, creamy curry that tastes better the next day." },
+  { slug: "berry-crumble", title: "Berry Oat Crumble", tag: "dessert", minutes: 45, intro: "Jammy berries under a crunchy oat topping." },
+];
+
+export async function getRecipes(tag) {
+  return tag ? recipes.filter((recipe) => recipe.tag === tag) : recipes;
+}
+
+export async function getRecipe(slug) {
+  return recipes.find((recipe) => recipe.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"An unknown recipe shows the custom 404 page","value":"(await $visit(\"/recipes/toast\"), $text(\"h1\") === \"Recipe not found\" && $text(\"header a\") === \"Sunday Spoon\")"},{"type":"expr","name":"The 404 page has a proper title and a way back","value":"(await $visit(\"/recipes/toast\"), $meta().title === \"Recipe not found | Sunday Spoon\" && (await $click(\"main a[href='/']\"), $path() === \"/\"))"},{"type":"expr","name":"?tag=dinner shows only dinner recipes","value":"(await $visit(\"/?tag=dinner\"), $$(\"ul li\").length === 2 && $text(\"li a\") === \"Miso Butter Noodles\")"},{"type":"expr","name":"The tag links switch the filter","value":"(await $click(\"nav.tags a[href='/?tag=dessert']\"), $url() === \"/?tag=dessert\" && $$(\"ul li\").length === 1 && (await $click(\"nav.tags a[href='/']\"), $$(\"ul li\").length === 5))"},{"type":"code","name":"The page awaits searchParams","value":"/await\\s+searchParams/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-blog$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$nx-navigation$cq$, $cq$Navigation$cq$, $cq$## Navigate from code
+```jsx
+"use client";
+import { useRouter } from "next/navigation";
+
+export default function NextStepButton() {
+  const router = useRouter();
+  return <button onClick={() => router.push("/checkout")}>Continue</button>;
+}
+```
+| Method | Effect |
+|---|---|
+| `router.push(url)` | Go to `url`, add a history entry |
+| `router.replace(url)` | Go to `url`, replace the current entry |
+| `router.back()` | Previous page |
+| `router.refresh()` | Re-render with fresh server data |
+
+Import from `next/navigation`, never `next/router`.
+
+## Current path
+```jsx
+"use client";
+import { usePathname } from "next/navigation";
+
+const pathname = usePathname();
+const isActive = pathname === "/menu";
+<Link href="/menu" aria-current={isActive ? "page" : undefined}>Menu</Link>
+```
+| URL | `usePathname()` |
+|---|---|
+| `/shop?sort=price` | `"/shop"` |
+| `/` | `"/"` |
+
+## Read and write the query string
+```jsx
+"use client";
+import { useRouter, useSearchParams } from "next/navigation";
+
+const router = useRouter();
+const searchParams = useSearchParams();
+const term = searchParams.get("q") ?? "";
+router.replace(`/?q=${encodeURIComponent("blue tea")}`);
+```
+`get()` returns `null` when the key is missing. On prerendered pages, wrap the component in `<Suspense>`.
+
+## Redirect on the server
+```jsx
+import { redirect } from "next/navigation";
+
+export default function OldPage() {
+  redirect("/new-page");
+}
+```
+| Function | Status |
+|---|---|
+| `redirect(url)` | 307 (temporary) |
+| `permanentRedirect(url)` | 308 (permanent) |
+
+`redirect` throws, so code after it doesn't run. Keep it outside `try` blocks.
+
+## Which tool?
+| Situation | Use |
+|---|---|
+| A normal clickable link | `<Link>` |
+| Navigate after a click or event | `useRouter()` |
+| Highlight the active link | `usePathname()` |
+| Filters and search in the URL | `useSearchParams()` + `router.replace()` |
+| A moved page or missing permission | `redirect()` |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-use-router$cq$, $cq$theory_practice$cq$, $cq$Navigating from Code with useRouter$cq$, $cq$`<Link>` is perfect when the user clicks a link. But sometimes you want to move to another page **from your own code**: after a button click, when a timer ends, or once a choice is made.
+
+For that, Next.js gives Client Components the `useRouter` hook from `next/navigation`:
+
+```jsx
+// components/StartTourButton.jsx
+"use client";
+import { useRouter } from "next/navigation";
+
+export default function StartTourButton() {
+  const router = useRouter();
+  return <button onClick={() => router.push("/tour/step-1")}>Start the tour</button>;
+}
+```
+
+The router object has a few handy methods:
+
+| Method | What it does |
+|---|---|
+| `router.push("/path")` | Go to a page and add it to the history |
+| `router.replace("/path")` | Go to a page, replacing the current history entry |
+| `router.back()` | Go back one page, like the browser's back button |
+| `router.refresh()` | Re-render the current page with fresh server data |
+
+Because it's a hook used with click handlers, `useRouter` only works in files that start with `"use client"`. Watch the import: it's `next/navigation`. The old `next/router` belongs to the Pages Router and doesn't work in the `app` folder.
+
+Rule of thumb: use `<Link>` for ordinary links, and `useRouter` when navigation happens as a result of code.$cq$, $cq$Pedal & Go rents out bikes. Make the two buttons work:
+
+1. In `components/RentButton.jsx`, turn the file into a Client Component, get the router with `useRouter()` from `next/navigation`, and make the **Rent this bike** button call `router.push("/rentals/confirm")` when clicked.
+2. In `components/BackButton.jsx`, also a Client Component, make the **Go back** button call `router.back()` when clicked.
+
+Both pages already exist: the home page at `/` and the confirm page at `/rentals/confirm`.$cq$, $cq$Start each file with `"use client";`, then inside the component write `const router = useRouter();` and add `onClick={() => router.push("/rentals/confirm")}` (or `router.back()`) to the button.$cq$, $cq$==> components/RentButton.jsx <==
+// Make this a Client Component and navigate with useRouter
+
+export default function RentButton() {
+  return <button>Rent this bike</button>;
+}
+
+==> components/BackButton.jsx <==
+// Make this a Client Component and go back with useRouter
+
+export default function BackButton() {
+  return <button>Go back</button>;
+}
+
+==> app/page.jsx <==
+import RentButton from "@/components/RentButton";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Pedal & Go</h1>
+      <p>City cruiser: 12 euros per day.</p>
+      <RentButton />
+    </main>
+  );
+}
+
+==> app/rentals/confirm/page.jsx <==
+import BackButton from "@/components/BackButton";
+
+export default function ConfirmPage() {
+  return (
+    <main>
+      <h1>Confirm your rental</h1>
+      <p>Pick up your bike at the Riverside station.</p>
+      <BackButton />
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clicking Rent this bike opens /rentals/confirm","value":"(await $click(\"button\"), $path() === \"/rentals/confirm\" && $text(\"h1\") === \"Confirm your rental\")"},{"type":"expr","name":"Go back returns to the home page","value":"(await $click(\"button\"), await $click(\"button\"), $path() === \"/\" && $text(\"h1\") === \"Pedal & Go\")"},{"type":"expr","name":"Both buttons are Client Components","value":"$isClient(\"components/RentButton.jsx\") && $isClient(\"components/BackButton.jsx\")"},{"type":"code","name":"useRouter is imported from next/navigation","value":"/import\\s*\\{\\s*useRouter\\s*\\}\\s*from\\s*[\"']next\\/navigation[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-use-pathname$cq$, $cq$theory_practice$cq$, $cq$Highlighting the Active Link with usePathname$cq$, $cq$A good menu shows visitors where they are. To do that, a component needs to know the **current URL path**, and `usePathname()` from `next/navigation` tells you exactly that:
+
+| URL in the address bar | `usePathname()` returns |
+|---|---|
+| `localhost:3000/` | `"/"` |
+| `localhost:3000/exhibits` | `"/exhibits"` |
+| `localhost:3000/exhibits?room=2` | `"/exhibits"` (no query) |
+
+Compare it with each link's `href` to mark the active one:
+
+```jsx
+// components/TrailMenu.jsx
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export default function TrailMenu() {
+  const pathname = usePathname();
+  const isMap = pathname === "/map";
+  return (
+    <Link href="/map" className={isMap ? "active" : ""} aria-current={isMap ? "page" : undefined}>
+      Trail map
+    </Link>
+  );
+}
+```
+
+`className` lets your CSS style the active link, and `aria-current="page"` tells screen readers which page is open. Passing `undefined` leaves the attribute out completely.
+
+Like every hook, `usePathname` needs a Client Component. Put the menu in the root layout and it stays on screen while the highlight follows you from page to page.$cq$, $cq$The City Museum menu lives in `components/NavLinks.jsx` and is shown by the root layout. Make it highlight the current page:
+
+1. Make `components/NavLinks.jsx` a Client Component and read the path with `usePathname()` from `next/navigation`.
+2. For each link, it's active when the path equals its `href` exactly.
+3. The active link gets `className="active"` and `aria-current="page"`. Other links get an empty `className` (`""`) and no `aria-current` attribute (use `undefined`).
+
+Keep the three links as they are: `/` (Home), `/exhibits` (Exhibits) and `/visit` (Plan a visit).$cq$, $cq$Inside the `map`, write `const isActive = pathname === link.href;` and use `className={isActive ? "active" : ""}` and `aria-current={isActive ? "page" : undefined}` on the `Link`.$cq$, $cq$==> components/NavLinks.jsx <==
+import Link from "next/link";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/exhibits", label: "Exhibits" },
+  { href: "/visit", label: "Plan a visit" },
+];
+
+export default function NavLinks() {
+  return (
+    <nav>
+      {links.map((link) => (
+        <Link key={link.href} href={link.href}>
+          {link.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+==> app/layout.jsx <==
+import NavLinks from "@/components/NavLinks";
+
+export const metadata = { title: "City Museum" };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <NavLinks />
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+export default function Home() {
+  return <h1>City Museum</h1>;
+}
+
+==> app/exhibits/page.jsx <==
+export default function ExhibitsPage() {
+  return <h1>Current Exhibits</h1>;
+}
+
+==> app/visit/page.jsx <==
+export default function VisitPage() {
+  return <h1>Plan Your Visit</h1>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"On / only the Home link is active","value":"$$(\"nav a.active\").length === 1 && $(\"nav a.active\").getAttribute(\"href\") === \"/\""},{"type":"expr","name":"After clicking Exhibits, that link is active with aria-current=\"page\"","value":"(await $click(\"nav a[href='/exhibits']\"), $$(\"nav a.active\").length === 1 && $(\"nav a[href='/exhibits']\").className === \"active\" && $(\"nav a[href='/exhibits']\").getAttribute(\"aria-current\") === \"page\")"},{"type":"expr","name":"Inactive links have no aria-current","value":"(await $visit(\"/visit\"), $$(\"nav a[aria-current]\").length === 1 && !$(\"nav a[href='/']\").hasAttribute(\"aria-current\"))"},{"type":"expr","name":"NavLinks is a Client Component","value":"$isClient(\"components/NavLinks.jsx\")"},{"type":"code","name":"usePathname comes from next/navigation","value":"/import\\s*\\{[^}]*usePathname[^}]*\\}\\s*from\\s*[\"']next\\/navigation[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-use-search-params$cq$, $cq$theory_practice$cq$, $cq$Search Boxes with useSearchParams$cq$, $cq$Earlier you filtered a page with `searchParams` in a Server Component. Now let's build the other half: a **search box that writes to the URL** as you type. Keeping the search in the URL means visitors can bookmark or share it.
+
+In a Client Component, `useSearchParams()` reads the current query string, and `router.replace()` swaps in a new URL without adding a history entry for every keystroke:
+
+```jsx
+// components/RecipeSearch.jsx
+"use client";
+import { useRouter, useSearchParams } from "next/navigation";
+
+export default function RecipeSearch() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  function handleChange(e) {
+    const term = e.target.value;
+    router.replace(term ? `/?find=${encodeURIComponent(term)}` : "/");
+  }
+
+  return <input name="find" defaultValue={searchParams.get("find") ?? ""} onChange={handleChange} />;
+}
+```
+
+`searchParams.get("find")` returns the value, or `null` when it's missing. `encodeURIComponent` keeps spaces and symbols safe in the URL.
+
+When the URL changes, the server page re-renders with the new `searchParams`, so the filtering itself can stay on the server. Good to know: on pages that are prerendered, wrap a component that uses `useSearchParams` in `<Suspense>`.$cq$, $cq$Paws Haven lists its pets on the home page, and `app/page.jsx` already filters them by the `q` search param. Finish the search box in `components/PetSearch.jsx`:
+
+1. Make it a Client Component that uses `useRouter` and `useSearchParams` from `next/navigation`.
+2. The input (`name="q"`) shows the current `q` value as its `defaultValue` (or `""` when there is none).
+3. On every change, call `router.replace` with `/?q=` plus the typed text (encoded with `encodeURIComponent`), or with `/` when the input is empty.$cq$, $cq$In the change handler, read `e.target.value` and pass ``term ? `/?q=${encodeURIComponent(term)}` : "/"`` to `router.replace`. On the input, set `defaultValue={searchParams.get("q") ?? ""}`.$cq$, $cq$==> components/PetSearch.jsx <==
+// Make this a Client Component that keeps the search in the URL
+
+export default function PetSearch() {
+  return <input name="q" placeholder="Search pets" />;
+}
+
+==> app/page.jsx <==
+import PetSearch from "@/components/PetSearch";
+import { findPets } from "@/lib/pets";
+
+export default async function Home({ searchParams }) {
+  const { q = "" } = await searchParams;
+  const results = await findPets(q);
+  return (
+    <main>
+      <h1>Paws Haven</h1>
+      <PetSearch />
+      <ul>
+        {results.map((pet) => (
+          <li key={pet.id}>
+            {pet.name} ({pet.type})
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/pets.js <==
+export const pets = [
+  { id: 1, name: "Biscuit", type: "dog" },
+  { id: 2, name: "Luna", type: "cat" },
+  { id: 3, name: "Pepper", type: "rabbit" },
+  { id: 4, name: "Lulu", type: "cat" },
+];
+
+export async function findPets(query) {
+  const q = query.trim().toLowerCase();
+  return pets.filter((pet) => pet.name.toLowerCase().includes(q));
+}$cq$, $cq$[{"type":"expr","name":"Typing lu changes the URL to /?q=lu","value":"(await $type(\"input[name=q]\", \"lu\"), $url() === \"/?q=lu\")"},{"type":"expr","name":"Typing filters the list","value":"(await $type(\"input[name=q]\", \"pep\"), $$(\"li\").length === 1 && $text(\"li\") === \"Pepper (rabbit)\")"},{"type":"expr","name":"Clearing the input goes back to /","value":"(await $type(\"input[name=q]\", \"lu\"), await $type(\"input[name=q]\", \"\"), $url() === \"/\" && $$(\"li\").length === 4)"},{"type":"expr","name":"The input shows the q value from the URL","value":"(await $visit(\"/?q=Biscuit\"), $(\"input[name=q]\").value === \"Biscuit\")"},{"type":"expr","name":"PetSearch is a Client Component","value":"$isClient(\"components/PetSearch.jsx\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-redirect$cq$, $cq$theory_practice$cq$, $cq$Sending Visitors Elsewhere with redirect$cq$, $cq$Websites change. A page moves, a product gets a new name, but old links are still out there. Instead of showing a 404, you can **redirect** visitors to the right place.
+
+In a Server Component, call `redirect()` from `next/navigation`:
+
+```jsx
+// app/opening-hours/page.jsx
+import { redirect } from "next/navigation";
+
+export default function OldHoursPage() {
+  redirect("/visit");
+}
+```
+
+Anyone who opens `/opening-hours` lands on `/visit`. The address bar updates too.
+
+You can also redirect based on data, for example when a record has moved:
+
+```jsx
+const board = await getBoardGame(slug);
+if (board.movedTo) {
+  redirect(`/games/${board.movedTo}`);
+}
+```
+
+A few things to know:
+
+- `redirect()` works by **throwing** a special signal that Next.js catches, so code after it never runs. Don't call it inside a `try` block, or your `catch` would grab that signal.
+- By default it answers with a temporary **307** redirect. For a move that's forever, there's also `permanentRedirect()` (308).
+- It works in Server Components, Server Actions and route handlers. In Client Components, use `useRouter` for clicks instead.$cq$, $cq$Ember Roasters renamed some pages. Add two redirects:
+
+1. Create `app/old-menu/page.jsx`. Its page component calls `redirect("/menu")`, so `/old-menu` sends visitors to the menu.
+2. In `app/beans/[slug]/page.jsx`, some beans have a `renamedTo` field. When the bean has one, call `redirect` to `/beans/` followed by that new slug, before rendering anything. (For example `/beans/sunrise-blend` goes to `/beans/morning-blend`.)
+
+Import `redirect` from `next/navigation` in both files.$cq$, $cq$In the bean page, after `getBean(slug)`, add an `if (bean.renamedTo)` check that calls ``redirect(`/beans/${bean.renamedTo}`)``.$cq$, $cq$==> app/menu/page.jsx <==
+import Link from "next/link";
+
+export default function MenuPage() {
+  return (
+    <main>
+      <h1>Our Menu</h1>
+      <ul>
+        <li><Link href="/beans/morning-blend">Morning Blend</Link></li>
+        <li><Link href="/beans/dark-ember">Dark Ember</Link></li>
+      </ul>
+    </main>
+  );
+}
+
+==> app/beans/[slug]/page.jsx <==
+import { notFound } from "next/navigation";
+import { getBean } from "@/lib/beans";
+
+export default async function BeanPage({ params }) {
+  const { slug } = await params;
+  const bean = await getBean(slug);
+  if (!bean) notFound();
+  // Redirect renamed beans here
+
+  return (
+    <main>
+      <h1>{bean.name}</h1>
+      <p>Origin: {bean.origin}</p>
+    </main>
+  );
+}$cq$, $cq$==> lib/beans.js <==
+export const beans = [
+  { slug: "morning-blend", name: "Morning Blend", origin: "Brazil and Ethiopia" },
+  { slug: "sunrise-blend", name: "Sunrise Blend", renamedTo: "morning-blend" },
+  { slug: "dark-ember", name: "Dark Ember", origin: "Sumatra" },
+];
+
+export async function getBean(slug) {
+  return beans.find((bean) => bean.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"/old-menu redirects to /menu","value":"(await $visit(\"/old-menu\"), $path() === \"/menu\" && $text(\"h1\") === \"Our Menu\")"},{"type":"expr","name":"/beans/sunrise-blend redirects to /beans/morning-blend","value":"(await $visit(\"/beans/sunrise-blend\"), $path() === \"/beans/morning-blend\" && $text(\"h1\") === \"Morning Blend\")"},{"type":"expr","name":"Beans that weren't renamed still show normally","value":"(await $visit(\"/beans/dark-ember\"), $path() === \"/beans/dark-ember\" && $text(\"p\") === \"Origin: Sumatra\")"},{"type":"code","name":"redirect is imported from next/navigation","value":"/import\\s*\\{[^}]*\\bredirect\\b[^}]*\\}\\s*from\\s*[\"']next\\/navigation[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-nx-navigation$cq$, $cq$mastery$cq$, $cq$Recap: Navigation$cq$, $cq$You now have four navigation tools besides `<Link>`:
+
+- `useRouter()` moves from code: `push`, `replace`, `back`, `refresh`.
+- `usePathname()` returns the current path, perfect for highlighting the active menu item.
+- `useSearchParams()` reads the query string, and `router.replace()` writes a new one.
+- `redirect()` in a Server Component sends visitors to another URL before the page renders.
+
+The three hooks come from `next/navigation` and need `"use client"`. `redirect` works on the server.$cq$, $cq$Build the navigation for Summit Trails:
+
+1. `components/Nav.jsx`: a Client Component. Use `usePathname()` so the link whose `href` equals the current path gets `aria-current="page"` (others get `undefined`). Links: `/` (Home) and `/trails` (Trails).
+2. `components/LevelPicker.jsx`: a Client Component with a `<select name="level">`. Its `value` comes from the `level` search param (use `"all"` when missing). On change, call `router.replace("/trails?level=" + value)`, or `router.replace("/trails")` when the value is `"all"`.
+3. Create `app/hikes/page.jsx` that redirects to `/trails` with `redirect()`.
+
+The trails page already filters by `level`.$cq$, $cq$In LevelPicker: `const level = searchParams.get("level") ?? "all";` then `<select name="level" value={level} onChange={(e) => ...}>`.$cq$, $cq$==> components/Nav.jsx <==
+import Link from "next/link";
+
+export default function Nav() {
+  return (
+    <nav>
+      <Link href="/">Home</Link>
+      <Link href="/trails">Trails</Link>
+    </nav>
+  );
+}
+
+==> components/LevelPicker.jsx <==
+export default function LevelPicker() {
+  return (
+    <select name="level">
+      <option value="all">All levels</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  );
+}
+
+==> app/layout.jsx <==
+import Nav from "@/components/Nav";
+
+export const metadata = { title: "Summit Trails" };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <Nav />
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+export default function Home() {
+  return <h1>Summit Trails</h1>;
+}
+
+==> app/trails/page.jsx <==
+import LevelPicker from "@/components/LevelPicker";
+import { getTrails } from "@/lib/trails";
+
+export default async function TrailsPage({ searchParams }) {
+  const { level } = await searchParams;
+  const list = await getTrails(level);
+  return (
+    <main>
+      <h1>All Trails</h1>
+      <LevelPicker />
+      <ul>
+        {list.map((trail) => (
+          <li key={trail.id}>{trail.name}</li>
+        ))}
+      </ul>
+    </main>
+  );
+}$cq$, $cq$==> lib/trails.js <==
+export const trails = [
+  { id: 1, name: "Fern Gully Loop", level: "easy" },
+  { id: 2, name: "Eagle Ridge", level: "hard" },
+  { id: 3, name: "Lakeside Path", level: "easy" },
+  { id: 4, name: "Granite Staircase", level: "hard" },
+  { id: 5, name: "Misty Falls", level: "medium" },
+];
+
+export async function getTrails(level) {
+  if (!level || level === "all") return trails;
+  return trails.filter((trail) => trail.level === level);
+}$cq$, $cq$[{"type":"expr","name":"/hikes redirects to /trails, and the Trails link is marked as current","value":"(await $visit(\"/hikes\"), $path() === \"/trails\" && $(\"nav a[href='/trails']\").getAttribute(\"aria-current\") === \"page\" && !$(\"nav a[href='/']\").hasAttribute(\"aria-current\"))"},{"type":"expr","name":"Choosing Easy changes the URL to /trails?level=easy","value":"(await $visit(\"/trails\"), await $type(\"select[name=level]\", \"easy\"), $url() === \"/trails?level=easy\" && $$(\"li\").length === 2)"},{"type":"expr","name":"Choosing All levels goes back to /trails","value":"(await $visit(\"/trails?level=hard\"), await $type(\"select[name=level]\", \"all\"), $url() === \"/trails\" && $$(\"li\").length === 5)"},{"type":"expr","name":"The select shows the level from the URL","value":"(await $visit(\"/trails?level=medium\"), $(\"select[name=level]\").value === \"medium\")"},{"type":"expr","name":"Nav and LevelPicker are Client Components","value":"$isClient(\"components/Nav.jsx\") && $isClient(\"components/LevelPicker.jsx\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$nx-styling$cq$, $cq$Styling$cq$, $cq$## Global CSS
+```css
+/* app/globals.css */
+body {
+  margin: 0;
+  background-color: #fdf6ec;
+}
+```
+```jsx
+// app/layout.jsx
+import "./globals.css";
+```
+Import once in the root layout; the rules apply to every page. Use `className`, not `class`.
+
+## CSS Modules
+```css
+/* components/Badge.module.css */
+.badge {
+  border-radius: 999px;
+}
+```
+```jsx
+// components/Badge.jsx
+import styles from "./Badge.module.css";
+
+export default function Badge({ text }) {
+  return <span className={styles.badge}>{text}</span>;
+}
+```
+| File | Scope |
+|---|---|
+| `globals.css` | Whole site |
+| `Name.module.css` | Only where imported (class names made unique) |
+
+## Fonts
+```jsx
+// app/layout.jsx
+import { Inter, Roboto_Mono } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
+const mono = Roboto_Mono({ subsets: ["latin"] });
+
+<body className={inter.className}>...</body>
+<code className={mono.className}>npm run dev</code>
+```
+| Returned key | Use |
+|---|---|
+| `className` | Put on an element |
+| `style` | Inline style alternative |
+| `variable` | CSS variable name (pass `variable` option) |
+
+Call font functions at the top level of a file. Spaces in names become `_`.
+
+## Images
+```jsx
+import Image from "next/image";
+
+<Image src="/images/kayak.jpg" alt="A red kayak on a lake" width={600} height={400} />
+```
+| Prop | Note |
+|---|---|
+| `src` | `/...` = file in `public/` |
+| `alt` | Required, describes the image |
+| `width` / `height` | Required for string `src` (or use `fill`) |
+| `preload` | Load the main hero image early (`priority` is deprecated) |
+
+## Folder layout
+```text
+public/
+  images/kayak.jpg      → /images/kayak.jpg
+app/
+  globals.css
+  layout.jsx
+components/
+  Badge.jsx
+  Badge.module.css
+```$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-global-css$cq$, $cq$theory_practice$cq$, $cq$Global Styles with globals.css$cq$, $cq$Time to make things pretty! The simplest way to style a Next.js app is a **global stylesheet**: a plain CSS file whose rules apply to every page.
+
+By convention it's called `app/globals.css`, and you **import it in the root layout**. Since every page sits inside that layout, every page gets the styles:
+
+```css
+/* app/globals.css */
+body {
+  margin: 0;
+  background-color: #f0f7ff;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+```
+
+```jsx
+// app/layout.jsx
+import "./globals.css";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Notice the import has **no name**: `import "./globals.css";` just loads the file. Then you use the classes with React's `className` attribute (not `class`): `<span className="badge">New</span>`.
+
+Global CSS is great for base styles like fonts, colours and resets. Because every rule is shared, keep it small: a `.title` class defined here affects every `.title` on the site. In the next lesson you'll meet a way to keep component styles separate.$cq$, $cq$Give the Crumb & Co. bakery its first stylesheet:
+
+1. In `app/globals.css`, add a `body` rule with `background-color: #fff8f0;` and a `.banner` rule with `background-color: #7c2d12;` and `color: white;`.
+2. In `app/layout.jsx`, import the stylesheet with `import "./globals.css";`.
+3. Still in the layout, give the `<header>` the class name `banner`.$cq$, $cq$Add `import "./globals.css";` as the first line of the layout, and change `<header>` to `<header className="banner">`.$cq$, $cq$==> app/globals.css <==
+/* Add the body and .banner rules here */
+
+==> app/layout.jsx <==
+export const metadata = { title: "Crumb & Co." };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <strong>Crumb & Co.</strong>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Fresh from the oven</h1>
+      <p>Sourdough, croissants and cinnamon knots, baked every morning.</p>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header has the banner class","value":"!!$(\"header.banner\")"},{"type":"expr","name":"The banner style is applied to the header","value":"(() => { const h = $(\"header\"); const c = h.ownerDocument.defaultView.getComputedStyle(h).backgroundColor; return c === \"rgb(124, 45, 18)\" || c === \"#7c2d12\"; })()"},{"type":"code","name":"The layout imports ./globals.css","value":"/==> app\\/layout\\.jsx <==[\\s\\S]*import\\s+[\"']\\.\\/globals\\.css[\"']/"},{"type":"code","name":"globals.css has a body rule with the background colour","value":"/body\\s*\\{[^}]*background-color:\\s*#fff8f0/i"},{"type":"code","name":"globals.css has a .banner rule","value":"/\\.banner\\s*\\{[^}]*color:\\s*white/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-css-modules$cq$, $cq$theory_practice$cq$, $cq$Scoped Styles with CSS Modules$cq$, $cq$Global CSS has a catch: if two components both use a class called `.title`, their styles clash. **CSS Modules** solve this by giving each component its own private stylesheet.
+
+A CSS Module is any file ending in `.module.css`. You import it **with a name**, and every class in it becomes a property on that object:
+
+```css
+/* components/TicketCard.module.css */
+.ticket {
+  border: 2px dashed #6d28d9;
+  padding: 12px;
+}
+.seat {
+  font-weight: bold;
+}
+```
+
+```jsx
+// components/TicketCard.jsx
+import styles from "./TicketCard.module.css";
+
+export default function TicketCard({ seat }) {
+  return (
+    <div className={styles.ticket}>
+      Seat <span className={styles.seat}>{seat}</span>
+    </div>
+  );
+}
+```
+
+When Next.js builds your app, it renames each class to something unique, like `TicketCard_ticket__x7Qa2`, so `.ticket` in this file can never collide with a `.ticket` somewhere else. (The CodeQuest preview keeps the names as you wrote them, which makes them easy to spot.)
+
+Keep the module next to its component and name them alike: `TicketCard.jsx` and `TicketCard.module.css`. Write class names in camelCase, such as `.priceTag`, so `styles.priceTag` reads naturally.$cq$, $cq$Style the plant cards at Fernwood with a CSS Module:
+
+1. Create `components/PlantCard.module.css` with a `.card` class (`border: 1px solid #16a34a;` and `padding: 12px;`) and a `.price` class (`color: #15803d;`).
+2. In `components/PlantCard.jsx`, import it as `styles` from `"./PlantCard.module.css"`.
+3. Give the `<article>` `className={styles.card}` and the price `<span>` `className={styles.price}`.$cq$, $cq$Use the **New file** button to create `components/PlantCard.module.css`, then add `import styles from "./PlantCard.module.css";` at the top of the component.$cq$, $cq$==> components/PlantCard.jsx <==
+// Import the CSS Module and use its classes
+
+export default function PlantCard({ plant }) {
+  return (
+    <article>
+      <h2>{plant.name}</h2>
+      <span>{plant.price} euros</span>
+    </article>
+  );
+}
+
+==> app/page.jsx <==
+import PlantCard from "@/components/PlantCard";
+import { plants } from "@/lib/plants";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Fernwood Plant Shop</h1>
+      {plants.map((plant) => (
+        <PlantCard key={plant.id} plant={plant} />
+      ))}
+    </main>
+  );
+}$cq$, $cq$==> lib/plants.js <==
+export const plants = [
+  { id: 1, name: "Boston Fern", price: 14 },
+  { id: 2, name: "Snake Plant", price: 22 },
+  { id: 3, name: "Pothos", price: 9 },
+];$cq$, $cq$[{"type":"expr","name":"Every card has the card class","value":"$$(\"article.card\").length === 3"},{"type":"expr","name":"Every price has the price class","value":"$$(\"article span.price\").length === 3"},{"type":"expr","name":"The module's styles are applied","value":"(() => { const s = $(\"span.price\"); return s.ownerDocument.defaultView.getComputedStyle(s).color === \"rgb(21, 128, 61)\"; })()"},{"type":"code","name":"PlantCard imports styles from the CSS Module","value":"/import\\s+styles\\s+from\\s+[\"']\\.\\/PlantCard\\.module\\.css[\"']/"},{"type":"code","name":"Classes come from the styles object","value":"/className=\\{styles\\.card\\}[\\s\\S]*className=\\{styles\\.price\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-next-font$cq$, $cq$theory_practice$cq$, $cq$Fonts with next/font$cq$, $cq$Loading web fonts the usual way (a `<link>` to a font service) can make text jump when the font finally arrives. `next/font` fixes this: it downloads the font files **when you build**, serves them from your own site and sizes the fallback font to match, so there's no layout shift and no request to Google from your visitors' browsers.
+
+Import a font by name from `next/font/google`, call it once at the **top level** of a file, and use its `className`:
+
+```jsx
+// app/layout.jsx
+import { Lora } from "next/font/google";
+
+const lora = Lora({ subsets: ["latin"] });
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className={lora.className}>{children}</body>
+    </html>
+  );
+}
+```
+
+- Font names with spaces use underscores: `Roboto_Mono`, `Space_Grotesk`.
+- `subsets` picks which characters to include; `["latin"]` covers English.
+- The returned object has `className` (apply the font), `style` (an inline style alternative) and `variable` (for CSS variables).
+
+Putting the class on `<body>` in the root layout sets the font for the whole site. You can call a second font and put its `className` on just one element, like a heading or a timetable.$cq$, $cq$Give the Riverbank Music Festival site its fonts:
+
+1. In `app/layout.jsx`, import `Inter` from `next/font/google`, create `const inter = Inter({ subsets: ["latin"] });` at the top level, and put `className={inter.className}` on `<body>`.
+2. In `app/page.jsx`, import `Roboto_Mono` from `next/font/google`, create `const mono = Roboto_Mono({ subsets: ["latin"] });` and put `className={mono.className}` on the `<ul>` with the timetable.$cq$, $cq$Call the font functions outside the components, right after the imports. Then use `{inter.className}` on `<body>` and `{mono.className}` on `<ul>`.$cq$, $cq$==> app/layout.jsx <==
+// Load Inter here and use it on <body>
+
+export const metadata = { title: "Riverbank Music Festival" };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+// Load Roboto_Mono here and use it on the <ul>
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Riverbank Music Festival</h1>
+      <ul>
+        <li>18:00 Velvet Lanterns</li>
+        <li>19:30 Moss and Marrow</li>
+        <li>21:00 Neon Herons</li>
+      </ul>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The body gets a font class","value":"$html().querySelector('[data-cq=\"body\"]').className !== \"\""},{"type":"expr","name":"The timetable uses a different font class than the body","value":"$(\"ul\").className !== \"\" && $(\"ul\").className !== $html().querySelector('[data-cq=\"body\"]').className"},{"type":"code","name":"Inter is loaded with the latin subset","value":"/import\\s*\\{\\s*Inter\\s*\\}\\s*from\\s*[\"']next\\/font\\/google[\"'][\\s\\S]*Inter\\(\\{\\s*subsets:\\s*\\[\\s*[\"']latin[\"']\\s*\\]\\s*\\}\\)/"},{"type":"code","name":"Roboto_Mono is loaded from next/font/google","value":"/import\\s*\\{\\s*Roboto_Mono\\s*\\}\\s*from\\s*[\"']next\\/font\\/google[\"']/"},{"type":"code","name":"The body uses inter.className","value":"/<body\\s+className=\\{inter\\.className\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-next-image$cq$, $cq$theory_practice$cq$, $cq$Pictures with next/image$cq$, $cq$Images are often the heaviest part of a page. The `Image` component from `next/image` is a smarter `<img>`: it serves resized, modern-format versions, **lazy-loads** pictures until they scroll into view, and reserves their space so the page doesn't jump.
+
+Files you want to serve as they are, like pictures, go in the **`public/` folder** at the project root. A file at `public/images/telescope.jpg` is available at the URL `/images/telescope.jpg`:
+
+```jsx
+// app/page.jsx
+import Image from "next/image";
+
+export default function Home() {
+  return (
+    <Image
+      src="/images/telescope.jpg"
+      alt="A brass telescope pointing at the night sky"
+      width={400}
+      height={300}
+    />
+  );
+}
+```
+
+Three props matter most:
+
+| Prop | Why |
+|---|---|
+| `src` | The path from `public/` (starting with `/`) or an allowed remote URL |
+| `alt` | Describes the picture for screen readers and when it can't load. Required |
+| `width` and `height` | The size in pixels, so space is reserved. Required for string `src` (or use `fill`) |
+
+For the main picture at the top of a page, add `preload` so it loads right away. (The `priority` prop from older versions is deprecated in Next.js 16.) The CodeQuest preview has no real image files, so you'll see the alt text instead of a picture.$cq$, $cq$The Dice & Dine board game café wants box covers on its game cards. In `components/GameCard.jsx`:
+
+1. Import `Image` from `next/image`.
+2. Above the game name, render an `<Image>` with `src` set to `/games/` + the game's `slug` + `.jpg` (for example `/games/mosaic-gardens.jpg`), `alt` set to the game's name followed by ` box cover` (for example `Mosaic Gardens box cover`), `width={200}` and `height={200}`.$cq$, $cq$``<Image src={`/games/${game.slug}.jpg`} alt={`${game.name} box cover`} width={200} height={200} />``$cq$, $cq$==> components/GameCard.jsx <==
+// Add the box cover with next/image
+
+export default function GameCard({ game }) {
+  return (
+    <article>
+      <h2>{game.name}</h2>
+      <p>Players: {game.players}</p>
+    </article>
+  );
+}
+
+==> app/page.jsx <==
+import GameCard from "@/components/GameCard";
+import { games } from "@/lib/games";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Dice & Dine</h1>
+      {games.map((game) => (
+        <GameCard key={game.slug} game={game} />
+      ))}
+    </main>
+  );
+}$cq$, $cq$==> lib/games.js <==
+export const games = [
+  { slug: "mosaic-gardens", name: "Mosaic Gardens", players: "2-4" },
+  { slug: "rocket-relay", name: "Rocket Relay", players: "3-6" },
+  { slug: "owl-detectives", name: "Owl Detectives", players: "2-5" },
+];$cq$, $cq$[{"type":"expr","name":"Each card shows an image above the name","value":"$$(\"article > img + h2\").length === 3"},{"type":"expr","name":"The images have the right alt text","value":"$$(\"article img\").map((img) => img.alt).join(\"|\") === \"Mosaic Gardens box cover|Rocket Relay box cover|Owl Detectives box cover\""},{"type":"expr","name":"The images point to the game's cover file","value":"$(\"article img\").getAttribute(\"src\").includes(\"mosaic-gardens.jpg\")"},{"type":"expr","name":"The images are 200 by 200","value":"$$(\"article img\").every((img) => img.getAttribute(\"width\") === \"200\" && img.getAttribute(\"height\") === \"200\")"},{"type":"code","name":"Image is imported from next/image","value":"/import\\s+Image\\s+from\\s+[\"']next\\/image[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-nx-styling$cq$, $cq$mastery$cq$, $cq$Recap: Styling$cq$, $cq$Here's your styling toolbox:
+
+- **Global CSS**: `app/globals.css`, imported once in the root layout with `import "./globals.css";`. For site-wide basics.
+- **CSS Modules**: `Name.module.css`, imported as `styles`, used as `className={styles.box}`. Class names are made unique per file.
+- **next/font**: `const font = Inter({ subsets: ["latin"] });` at the top level, then `className={font.className}`.
+- **next/image**: `<Image src="/..." alt="..." width={...} height={...} />` with files from `public/`.$cq$, $cq$Style the SkyCast weather app using all four tools:
+
+1. `app/globals.css`: add a `body` rule with `background-color: #e0f2fe;`. Import it in `app/layout.jsx`.
+2. In `app/layout.jsx`, load `Nunito` from `next/font/google` with `subsets: ["latin"]` and put its `className` on `<body>`.
+3. Create `components/ForecastCard.module.css` with a `.card` class (`border: 1px solid #0284c7;`) and a `.temp` class (`font-size: 2rem;`). In `components/ForecastCard.jsx`, import it as `styles`, give the `<article>` `styles.card` and the temperature `<p>` `styles.temp`.
+4. In `ForecastCard.jsx`, add an `Image` from `next/image` as the first thing inside the `<article>`: `src` is `/icons/` + the day's `icon` + `.png`, `alt` is the day's `summary`, `width={64}` and `height={64}`.$cq$, $cq$The icon for a sunny day is `/icons/sun.png`. Use ``src={`/icons/${day.icon}.png`}`` and `alt={day.summary}`.$cq$, $cq$==> app/globals.css <==
+/* Add the body rule */
+
+==> app/layout.jsx <==
+export const metadata = { title: "SkyCast" };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+==> components/ForecastCard.jsx <==
+export default function ForecastCard({ day }) {
+  return (
+    <article>
+      <h2>{day.day}</h2>
+      <p>{day.temp}°C</p>
+    </article>
+  );
+}
+
+==> app/page.jsx <==
+import ForecastCard from "@/components/ForecastCard";
+import { forecast } from "@/lib/forecast";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>SkyCast</h1>
+      {forecast.map((day) => (
+        <ForecastCard key={day.day} day={day} />
+      ))}
+    </main>
+  );
+}$cq$, $cq$==> lib/forecast.js <==
+export const forecast = [
+  { day: "Monday", icon: "sun", summary: "Sunny and warm", temp: 24 },
+  { day: "Tuesday", icon: "cloud", summary: "Cloudy with light wind", temp: 19 },
+  { day: "Wednesday", icon: "rain", summary: "Showers all afternoon", temp: 15 },
+];$cq$, $cq$[{"type":"expr","name":"Cards use the CSS Module classes","value":"$$(\"article.card\").length === 3 && $$(\"article p.temp\").length === 3"},{"type":"expr","name":"Each card starts with a 64px weather icon","value":"$$(\"article > img:first-child\").length === 3 && $(\"article img\").alt === \"Sunny and warm\" && $(\"article img\").getAttribute(\"src\").includes(\"sun.png\") && $(\"article img\").getAttribute(\"width\") === \"64\""},{"type":"expr","name":"The body has a font class","value":"$html().querySelector('[data-cq=\"body\"]').className !== \"\""},{"type":"code","name":"The layout imports globals.css and Nunito","value":"/^(?=[\\s\\S]*import\\s+[\"']\\.\\/globals\\.css[\"'])(?=[\\s\\S]*import\\s*\\{\\s*Nunito\\s*\\}\\s*from\\s*[\"']next\\/font\\/google[\"'])/"},{"type":"code","name":"globals.css sets the body background","value":"/body\\s*\\{[^}]*background-color:\\s*#e0f2fe/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-styling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$nx-actions$cq$, $cq$Server Actions$cq$, $cq$## An actions file
+```js
+// app/actions.js
+"use server";
+
+export async function saveNote(formData) {
+  const text = String(formData.get("text") ?? "").trim();
+  console.log("Saving", text);
+}
+```
+Every export of a `"use server"` file must be an `async` function.
+
+## Use it in a form
+```jsx
+import { saveNote } from "./actions";
+
+<form action={saveNote}>
+  <input name="text" required />
+  <button type="submit">Save</button>
+</form>
+```
+
+## Reading FormData
+| Code | Result |
+|---|---|
+| `formData.get("text")` | String, or `null` if missing |
+| `String(formData.get("x") ?? "").trim()` | Safe trimmed string |
+| `Number(formData.get("qty"))` | A number (check it!) |
+
+`required` helps in the browser, but always validate again on the server.
+
+## Refresh the page after a change
+```js
+"use server";
+import { revalidatePath } from "next/cache";
+import { addNote } from "@/lib/notes";
+
+export async function createNote(formData) {
+  await addNote(String(formData.get("text")));
+  revalidatePath("/notes");
+}
+```
+Pass the path of the page that shows the changed data. Call `redirect("/x")` (from `next/navigation`) after it to go somewhere else.
+
+## Inline action
+```jsx
+export default async function Page() {
+  async function remove(formData) {
+    "use server";
+    console.log("Removing", formData.get("id"));
+  }
+  return <form action={remove}>...</form>;
+}
+```
+Only in Server Components. Client Components import actions from a `"use server"` file.
+
+## Messages and pending state
+```jsx
+"use client";
+import { useActionState } from "react";
+import { submitNote } from "@/app/actions";
+
+const [state, formAction, pending] = useActionState(submitNote, { message: "" });
+
+<form action={formAction}>
+  <button disabled={pending}>{pending ? "Saving..." : "Save"}</button>
+  <p>{state.message}</p>
+</form>
+```
+With `useActionState`, the action signature becomes `(prevState, formData)` and its return value is the new `state`.
+
+| Value | Meaning |
+|---|---|
+| `state` | Last returned value (or the initial state) |
+| `formAction` | Put on `<form action>` |
+| `pending` | `true` while running |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-first-action$cq$, $cq$theory_practice$cq$, $cq$Your First Server Action$cq$, $cq$So far your pages only **show** things. To let visitors **send** something, like signing up or posting a review, you need code that runs on the server when a form is submitted. In Next.js that's a **Server Action**.
+
+Put actions in a file that starts with `"use server"`. Every export in that file must be an `async` function:
+
+```js
+// app/actions.js
+"use server";
+
+export async function ringBell() {
+  console.log("Someone rang the shop bell");
+}
+```
+
+Then pass the action to a form's `action` prop:
+
+```jsx
+// app/page.jsx
+import { ringBell } from "./actions";
+
+export default function Home() {
+  return (
+    <form action={ringBell}>
+      <button type="submit">Ring the bell</button>
+    </form>
+  );
+}
+```
+
+When the button is pressed, Next.js sends a request to the server and runs `ringBell` there. You don't write any `fetch` code or API route yourself. The `console.log` happens on the server, so in CodeQuest it shows up in the Console with a `[server]` prefix (in a real project it appears in the terminal, not the browser).
+
+`"use server"` marks code that can be **called from the browser**, so treat it like a public endpoint.$cq$, $cq$Orbit Station 7 is recruiting crew. Wire up the sign-up button:
+
+1. Turn `app/actions.js` into a Server Actions file with `"use server"` at the top.
+2. In it, export an async function `signUp` that logs exactly `New crew member signed up`.
+3. In `app/page.jsx`, import `signUp` from `./actions` and pass it to the form's `action` prop.$cq$, $cq$`app/actions.js` needs `"use server";` on its first line, then `export async function signUp() { console.log("New crew member signed up"); }`.$cq$, $cq$==> app/actions.js <==
+// Add "use server" and export the signUp action
+
+==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Join Orbit Station 7</h1>
+      <p>Zero gravity, great views, freeze-dried pizza on Fridays.</p>
+      <form>
+        <button type="submit">Sign me up</button>
+      </form>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting the form logs on the server","value":"(await $submit(\"form\"), $logs().includes(\"[server] New crew member signed up\"))"},{"type":"expr","name":"actions.js exports a signUp function","value":"typeof $exports(\"app/actions.js\").signUp === \"function\""},{"type":"code","name":"actions.js starts with \"use server\"","value":"/==> app\\/actions\\.js <==\\s*[\"']use server[\"']/"},{"type":"code","name":"The form uses the signUp action","value":"/<form\\s+action=\\{signUp\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-form-data$cq$, $cq$theory_practice$cq$, $cq$Reading Form Fields with FormData$cq$, $cq$When a form calls a Server Action, the action receives one argument: a **`FormData`** object holding everything the visitor typed. Read a field with `formData.get("name")`, using the input's `name` attribute:
+
+```jsx
+// app/page.jsx
+<form action={bookTable}>
+  <input name="guest" required />
+  <input name="seats" type="number" required />
+  <button type="submit">Book</button>
+</form>
+```
+
+```js
+// app/actions.js
+"use server";
+
+export async function bookTable(formData) {
+  const guest = String(formData.get("guest") ?? "").trim();
+  const seats = Number(formData.get("seats"));
+  if (!guest || seats < 1) {
+    console.log("Booking rejected");
+    return;
+  }
+  console.log(`Table for ${seats}, name: ${guest}`);
+}
+```
+
+Two layers of checking work together:
+
+- **In the browser**, `required` and `type="email"` stop most empty or broken submissions before they're sent.
+- **On the server**, always check again. Anyone can send a request without your form, and `"  "` (just spaces) passes `required`. `.trim()` removes spaces at both ends, so an all-space value becomes `""`.
+
+`formData.get` returns a string (or `null` if the field is missing), so convert numbers yourself with `Number()`.$cq$, $cq$The Harbour Rowing Club needs a join form. The form in `app/page.jsx` has inputs `name` and `email`.
+
+1. Make both inputs `required`, and give the email input `type="email"`.
+2. In `app/actions.js`, make `joinClub` take `formData`, read `name` and `email`, and `.trim()` both.
+3. If either is empty after trimming, log `Missing name or email` and stop.
+4. Otherwise log `Welcome, NAME! (EMAIL)`, for example `Welcome, Ada! (ada@rowing.test)`.$cq$, $cq$`const name = String(formData.get("name") ?? "").trim();` does the reading and trimming in one line. Use a template literal for the welcome message.$cq$, $cq$==> app/actions.js <==
+"use server";
+
+export async function joinClub() {
+  // Read name and email from formData, validate, then log
+}
+
+==> app/page.jsx <==
+import { joinClub } from "./actions";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Harbour Rowing Club</h1>
+      <form action={joinClub}>
+        <label>
+          Name <input name="name" />
+        </label>
+        <label>
+          Email <input name="email" />
+        </label>
+        <button type="submit">Join</button>
+      </form>
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A valid sign-up logs the trimmed welcome","value":"(await $type(\"input[name=name]\", \"  Ada  \"), await $type(\"input[name=email]\", \"ada@rowing.test\"), await $submit(\"form\"), $logs().includes(\"[server] Welcome, Ada! (ada@rowing.test)\"))"},{"type":"expr","name":"A name of only spaces is rejected on the server","value":"(await $type(\"input[name=name]\", \"   \"), await $type(\"input[name=email]\", \"sam@rowing.test\"), await $submit(\"form\"), $logs().includes(\"[server] Missing name or email\") && !$logs().some((l) => l.includes(\"Welcome\")))"},{"type":"expr","name":"Both inputs are required","value":"$(\"input[name=name]\").required && $(\"input[name=email]\").required"},{"type":"expr","name":"The email input has type=\"email\"","value":"$(\"input[name=email]\").type === \"email\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-revalidate$cq$, $cq$theory_practice$cq$, $cq$Updating the Page with revalidatePath$cq$, $cq$Logging is nice, but usually an action **changes data**: it adds a review, saves an order, deletes a task. Afterwards the page should show the new data. That's what `revalidatePath` from `next/cache` is for.
+
+```js
+// app/actions.js
+"use server";
+import { revalidatePath } from "next/cache";
+import { addSighting } from "@/lib/birds";
+
+export async function reportBird(formData) {
+  const species = String(formData.get("species") ?? "").trim();
+  if (!species) return;
+  await addSighting(species);
+  revalidatePath("/");
+}
+```
+
+`revalidatePath("/")` tells Next.js: "the data shown at `/` is out of date". Next.js throws away its saved copy of that page, renders it again on the server with fresh data, and sends the result back with the action's response. The visitor sees the new item appear, with no page reload and no client-side state.
+
+Without it, the data is saved, but the visitor keeps looking at the old list until they reload the page.
+
+Pass the path of the page that displays the changed data. If your list lives at `/guestbook`, call `revalidatePath("/guestbook")`. In this lesson, `lib/books.js` plays the role of a database.$cq$, $cq$Readers at Willow Lane Library can suggest books. Finish `app/actions.js`:
+
+1. Export an async `suggestBook(formData)` action that reads the `title` field and trims it.
+2. If the title is empty, return without doing anything.
+3. Otherwise, call `await addBook(title)` (from `@/lib/books`) and then `revalidatePath("/")` (from `next/cache`).
+
+The page and form in `app/page.jsx` are ready and already use `suggestBook`.$cq$, $cq$Import with `import { revalidatePath } from "next/cache";` and call `revalidatePath("/");` after `await addBook(title);`.$cq$, $cq$==> app/actions.js <==
+"use server";
+import { addBook } from "@/lib/books";
+
+export async function suggestBook(formData) {
+  // Read and trim the title, add the book, then revalidate "/"
+}
+
+==> app/page.jsx <==
+import { getBooks } from "@/lib/books";
+import { suggestBook } from "./actions";
+
+export default async function Home() {
+  const books = await getBooks();
+  return (
+    <main>
+      <h1>Suggested Books</h1>
+      <ul>
+        {books.map((book) => (
+          <li key={book.id}>{book.title}</li>
+        ))}
+      </ul>
+      <form action={suggestBook}>
+        <input name="title" placeholder="Book title" />
+        <button type="submit">Suggest</button>
+      </form>
+    </main>
+  );
+}$cq$, $cq$==> lib/books.js <==
+const books = [
+  { id: 1, title: "The Lighthouse Keeper's Garden" },
+  { id: 2, title: "Maps of Forgotten Rivers" },
+  { id: 3, title: "A Year of Small Soups" },
+];
+
+export async function getBooks() {
+  return books;
+}
+
+export async function addBook(title) {
+  books.push({ id: books.length + 1, title });
+}$cq$, $cq$[{"type":"expr","name":"A suggested book appears at the end of the list","value":"(await $type(\"input[name=title]\", \"The Clockmaker's Cat\"), await $submit(\"form\"), $$(\"li\").length === 4 && $text(\"li:last-child\") === \"The Clockmaker's Cat\")"},{"type":"expr","name":"The title is trimmed","value":"(await $type(\"input[name=title]\", \"   Moonlit Orchards  \"), await $submit(\"form\"), $text(\"li:last-child\") === \"Moonlit Orchards\")"},{"type":"expr","name":"An empty title adds nothing","value":"(await $type(\"input[name=title]\", \"   \"), await $submit(\"form\"), $$(\"li\").length === 3)"},{"type":"code","name":"The action calls revalidatePath(\"/\")","value":"/revalidatePath\\(\\s*[\"']\\/[\"']\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-inline-actions$cq$, $cq$theory_practice$cq$, $cq$Inline Server Actions$cq$, $cq$A separate `actions.js` file is great when several pages share an action. But if an action belongs to just one page, you can write it **right inside the Server Component**. Put `"use server"` as the first line of the function body:
+
+```jsx
+// app/page.jsx
+import { revalidatePath } from "next/cache";
+import { getVotes, addVote } from "@/lib/votes";
+
+export default async function PollPage() {
+  const votes = await getVotes();
+
+  async function vote(formData) {
+    "use server";
+    await addVote(String(formData.get("flavour")));
+    revalidatePath("/");
+  }
+
+  return (
+    <form action={vote}>
+      <p>Votes so far: {votes.length}</p>
+      <button name="flavour" value="mint">Mint</button>
+    </form>
+  );
+}
+```
+
+Even though `vote` sits in the page's code, it still runs **only on the server**, exactly like an action from a `"use server"` file.
+
+Two rules:
+
+- Inline actions only work in **Server Components**. A `"use client"` file can't define them; it has to import them from a `"use server"` file.
+- The function must be `async`.
+
+Bonus: a button's `name` and `value` are sent in the `FormData` too, as in the example above.$cq$, $cq$Sunny Paws Shelter keeps a list of volunteer dog walkers. In `app/page.jsx`:
+
+1. Inside the `Home` component, define an inline async Server Action called `signUpWalker(formData)` with `"use server"` as its first line.
+2. It reads the `walker` field and trims it. If the result is empty, return.
+3. Otherwise call `await addWalker(name)` and `revalidatePath("/")`.
+4. Pass `signUpWalker` to the form's `action` prop.
+
+Don't create a separate actions file.$cq$, $cq$Write `async function signUpWalker(formData) { "use server"; ... }` above the `return`, and import `revalidatePath` from `next/cache`.$cq$, $cq$import { getWalkers, addWalker } from "@/lib/walkers";
+
+export default async function Home() {
+  const walkers = await getWalkers();
+
+  // Define the inline signUpWalker action here
+
+  return (
+    <main>
+      <h1>Sunny Paws Dog Walkers</h1>
+      <ul>
+        {walkers.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+      <form>
+        <input name="walker" placeholder="Your name" />
+        <button type="submit">I can walk dogs</button>
+      </form>
+    </main>
+  );
+}$cq$, $cq$==> lib/walkers.js <==
+const walkers = ["Priya", "Tom"];
+
+export async function getWalkers() {
+  return walkers;
+}
+
+export async function addWalker(name) {
+  walkers.push(name);
+}$cq$, $cq$[{"type":"expr","name":"Signing up adds the name to the list","value":"(await $type(\"input[name=walker]\", \"Mina\"), await $submit(\"form\"), $$(\"li\").length === 3 && $text(\"li:last-child\") === \"Mina\")"},{"type":"expr","name":"Names are trimmed and empty names ignored","value":"(await $type(\"input[name=walker]\", \"  Jo  \"), await $submit(\"form\"), await $type(\"input[name=walker]\", \"  \"), await $submit(\"form\"), $$(\"li\").length === 3 && $text(\"li:last-child\") === \"Jo\")"},{"type":"code","name":"signUpWalker is an inline action with \"use server\"","value":"/async\\s+function\\s+signUpWalker\\s*\\(\\s*formData\\s*\\)\\s*\\{\\s*[\"']use server[\"']/"},{"type":"code","name":"The form uses signUpWalker","value":"/<form\\s+action=\\{signUpWalker\\}/"},{"type":"nocode","name":"No separate actions file","value":"/==> app\\/actions\\.js <==/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$nx-use-action-state$cq$, $cq$theory_practice$cq$, $cq$Feedback with useActionState$cq$, $cq$A form should tell people what happened: "Thanks!", "That name is too short", or "Sending...". React's `useActionState` hook connects a Server Action to a Client Component so it can show exactly that.
+
+```jsx
+// components/RsvpForm.jsx
+"use client";
+import { useActionState } from "react";
+import { rsvp } from "@/app/actions";
+
+export default function RsvpForm() {
+  const [state, formAction, pending] = useActionState(rsvp, { message: "" });
+  return (
+    <form action={formAction}>
+      <input name="guest" />
+      <button disabled={pending}>{pending ? "Saving..." : "RSVP"}</button>
+      <p>{state.message}</p>
+    </form>
+  );
+}
+```
+
+You give it the action and an **initial state**, and get back three things:
+
+| Value | Meaning |
+|---|---|
+| `state` | Whatever the action returned last time (the initial state at first) |
+| `formAction` | A wrapped action to put on the form |
+| `pending` | `true` while the action is running |
+
+There's one change to the action: it now receives the **previous state first**, then the form data. Whatever it returns becomes the new `state`:
+
+```js
+// app/actions.js
+"use server";
+
+export async function rsvp(prevState, formData) {
+  const guest = String(formData.get("guest") ?? "").trim();
+  if (!guest) return { message: "Please add your name." };
+  return { message: `See you there, ${guest}!` };
+}
+```
+
+Note the import: `useActionState` comes from `react`, not from `next`.$cq$, $cq$Copper Kettle Roasters is hosting a coffee tasting.
+
+1. In `app/actions.js`, change `rsvp` to take `(prevState, formData)`. Read and trim the `name` field. If it's shorter than 2 characters, return `{ message: "Please tell us your name." }`. Otherwise return `{ message: "See you at the tasting, NAME!" }` with the trimmed name.
+2. In `components/TastingForm.jsx` (a Client Component), call `useActionState(rsvp, { message: "" })`, put `formAction` on the form, and show `state.message` inside the `<p role="status">`.
+3. The button is disabled while `pending`, and its text is `Sending...` while pending and `Count me in` otherwise.$cq$, $cq$`const [state, formAction, pending] = useActionState(rsvp, { message: "" });` then `<form action={formAction}>` and `<p role="status">{state.message}</p>`.$cq$, $cq$==> app/actions.js <==
+"use server";
+
+export async function rsvp(formData) {
+  console.log("RSVP received");
+}
+
+==> components/TastingForm.jsx <==
+"use client";
+import { rsvp } from "@/app/actions";
+
+export default function TastingForm() {
+  return (
+    <form action={rsvp}>
+      <input name="name" placeholder="Your name" />
+      <button type="submit">Count me in</button>
+      <p role="status"></p>
+    </form>
+  );
+}
+
+==> app/page.jsx <==
+import TastingForm from "@/components/TastingForm";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Copper Kettle Roasters Tasting Night</h1>
+      <p>Five single-origin coffees, one evening.</p>
+      <TastingForm />
+    </main>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"A valid name shows the thank-you message","value":"(await $type(\"input[name=name]\", \"  Noor \"), await $submit(\"form\"), $text(\"[role=status]\") === \"See you at the tasting, Noor!\")"},{"type":"expr","name":"A too-short name shows an error","value":"(await $type(\"input[name=name]\", \"J\"), await $submit(\"form\"), $text(\"[role=status]\") === \"Please tell us your name.\")"},{"type":"expr","name":"The button says Count me in and is enabled when idle","value":"(await $type(\"input[name=name]\", \"Kai\"), await $submit(\"form\"), $text(\"button\") === \"Count me in\" && !$(\"button\").disabled)"},{"type":"expr","name":"The message starts empty","value":"$text(\"[role=status]\") === \"\" && $isClient(\"components/TastingForm.jsx\")"},{"type":"code","name":"useActionState comes from react","value":"/import\\s*\\{[^}]*useActionState[^}]*\\}\\s*from\\s*[\"']react[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-nx-actions$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Supplies are running low on Orbit Station 7, and the crew needs a way to request more. Time to combine everything from this chapter: a `"use server"` actions file, `FormData` validation, `revalidatePath` to refresh the list, and `useActionState` for friendly feedback. You've got this, commander!$cq$, $cq$Build the supply request board:
+
+1. **`app/actions.js`** (`"use server"`): export `requestSupply(prevState, formData)`.
+   - Read `item` (trimmed) and `quantity` (convert with `Number`).
+   - If `item` is empty, return `{ error: "Name the item you need.", message: "" }`.
+   - If `quantity` is not a whole number from 1 to 10, return `{ error: "Quantity must be between 1 and 10.", message: "" }` (`Number.isInteger` helps).
+   - Otherwise `await addRequest(item, quantity)` from `@/lib/supplies`, call `revalidatePath("/")` and return `{ error: "", message: "Requested QUANTITY x ITEM" }`, for example `Requested 3 x Oxygen canisters`.
+2. **`components/SupplyForm.jsx`** (Client Component): use `useActionState(requestSupply, { error: "", message: "" })`. Inputs `name="item"` and `name="quantity"` (type `number`). Show `state.error` in `<p className="error">` and `state.message` in `<p className="success">`, each only when not empty. Disable the button while pending.
+3. **`app/page.jsx`**: the heading `h2` reads `Requests (N)` where N is the number of requests, and each request is an `li` with the text `QUANTITY x ITEM`.$cq$, $cq$In the page, `const requests = await getRequests();` then `<h2>Requests ({requests.length})</h2>`. In the form, `{state.error && <p className="error">{state.error}</p>}`.$cq$, $cq$==> app/actions.js <==
+"use server";
+
+// Export requestSupply(prevState, formData) here
+
+==> components/SupplyForm.jsx <==
+"use client";
+
+export default function SupplyForm() {
+  return (
+    <form>
+      <input name="item" placeholder="Item" />
+      <input name="quantity" type="number" placeholder="Quantity" />
+      <button type="submit">Request</button>
+    </form>
+  );
+}
+
+==> app/page.jsx <==
+import SupplyForm from "@/components/SupplyForm";
+
+export default async function Home() {
+  return (
+    <main>
+      <h1>Orbit Station 7 Supplies</h1>
+      <SupplyForm />
+      {/* Show the heading and the list of requests here */}
+    </main>
+  );
+}$cq$, $cq$==> lib/supplies.js <==
+const requests = [
+  { id: 1, item: "Water filters", quantity: 4 },
+  { id: 2, item: "Freeze-dried pizza", quantity: 10 },
+];
+
+export async function getRequests() {
+  return requests;
+}
+
+export async function addRequest(item, quantity) {
+  requests.push({ id: requests.length + 1, item, quantity });
+}$cq$, $cq$[{"type":"expr","name":"The page lists the existing requests","value":"$text(\"h2\") === \"Requests (2)\" && $$(\"li\").length === 2 && $text(\"li\") === \"4 x Water filters\""},{"type":"expr","name":"A valid request is added, counted and confirmed","value":"(await $type(\"input[name=item]\", \" Oxygen canisters \"), await $type(\"input[name=quantity]\", \"3\"), await $submit(\"form\"), $text(\"h2\") === \"Requests (3)\" && $text(\"li:last-child\") === \"3 x Oxygen canisters\" && $text(\"p.success\") === \"Requested 3 x Oxygen canisters\" && !$(\"p.error\"))"},{"type":"expr","name":"A missing item shows an error and adds nothing","value":"(await $type(\"input[name=quantity]\", \"2\"), await $submit(\"form\"), $text(\"p.error\") === \"Name the item you need.\" && $$(\"li\").length === 2)"},{"type":"expr","name":"A quantity over 10 is rejected","value":"(await $type(\"input[name=item]\", \"Socks\"), await $type(\"input[name=quantity]\", \"25\"), await $submit(\"form\"), $text(\"p.error\") === \"Quantity must be between 1 and 10.\" && $text(\"h2\") === \"Requests (2)\")"},{"type":"expr","name":"SupplyForm is a Client Component","value":"$isClient(\"components/SupplyForm.jsx\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-actions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$nx-route-handlers$cq$, $cq$Route Handlers$cq$, $cq$## A route handler
+```js
+// app/api/bikes/route.js  →  /api/bikes
+import { NextResponse } from "next/server";
+import { bikes } from "@/lib/bikes";
+
+export async function GET() {
+  return NextResponse.json(bikes);
+}
+```
+Export one function per HTTP method. Always return a `Response`.
+
+| Rule | Meaning |
+|---|---|
+| `route.js` + `page.jsx` in one folder | Not allowed |
+| Method not exported | `405 Method Not Allowed` |
+| `NextResponse.json(data)` | JSON body + `Content-Type: application/json` |
+
+## Reading a JSON body
+```js
+export async function POST(request) {
+  const body = await request.json();
+  const title = (body.title || "").trim();
+  if (!title) {
+    return NextResponse.json({ error: "Title is required" }, { status: 400 });
+  }
+  return NextResponse.json({ title }, { status: 201 });
+}
+```
+
+## Status codes
+| Code | When |
+|---|---|
+| `200` | OK (the default) |
+| `201` | Something new was created |
+| `400` | The request data is wrong |
+| `404` | Nothing matches |
+| `405` | Method not supported |
+
+## Query strings
+```js
+// /api/games?players=4
+export async function GET(request) {
+  const players = request.nextUrl.searchParams.get("players");
+  // null when the URL has no ?players=
+}
+```
+
+## Dynamic handlers
+```js
+// app/api/trails/[id]/route.js  →  /api/trails/lake-walk
+export async function GET(request, { params }) {
+  const { id } = await params;
+}
+```
+`params` is a Promise: await it.
+
+## Fetching from a Client Component
+```jsx
+"use client";
+useEffect(() => {
+  fetch("/api/roasts")
+    .then((res) => res.json())
+    .then((data) => setRoasts(data));
+}, []);
+```
+Server Components don't need this: they read the data source directly.$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-get-handler$cq$, $cq$theory_practice$cq$, $cq$Your First Route Handler$cq$, $cq$Pages send HTML to people. Sometimes you want to send **data** instead, for a mobile app, a partner site, or your own client code. In Next.js you do that with a **route handler**: a file called `route.js` inside `app`.
+
+The folder path becomes the URL, just like pages. By convention, data endpoints live under `app/api/`. Inside the file you export a function **named after the HTTP method** it answers:
+
+```js
+// app/api/flavors/route.js
+import { NextResponse } from "next/server";
+
+const flavors = ["Lemon", "Mango", "Pistachio"];
+
+export async function GET() {
+  return NextResponse.json(flavors);
+}
+```
+
+A request for `/api/flavors` now gets the array back as JSON. `NextResponse.json(data)` turns the value into a JSON body and sets the `Content-Type: application/json` header for you. A handler must always **return a Response**.
+
+Two rules to remember: a folder can't have both a `page.jsx` and a `route.js`, and a method you didn't export (say, `POST`) answers with **405 Method Not Allowed**.$cq$, $cq$The bike rental shop wants an API for its fleet. The data is ready in `lib/bikes.js`.
+
+1. Click **New file** and create `app/api/bikes/route.js`.
+2. Import `NextResponse` from `next/server` and `bikes` from `@/lib/bikes`.
+3. Export an async function `GET` that returns `NextResponse.json(bikes)`.
+
+The tests call `/api/bikes` for you and check the JSON that comes back.$cq$, $cq$The file needs one import line per module, then `export async function GET() { return NextResponse.json(bikes); }`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Spokes Bike Rental</h1>
+      <p>Our fleet data will be available at /api/bikes.</p>
+    </main>
+  );
+}$cq$, $cq$==> lib/bikes.js <==
+export const bikes = [
+  { id: 1, name: "City Cruiser", type: "city", pricePerHour: 6 },
+  { id: 2, name: "Trail Hopper", type: "mountain", pricePerHour: 9 },
+  { id: 3, name: "Cargo Mule", type: "cargo", pricePerHour: 11 },
+];$cq$, $cq$[{"type":"expr","name":"GET /api/bikes answers with status 200","value":"(await $fetch(\"/api/bikes\")).status === 200"},{"type":"expr","name":"The response contains all 3 bikes","value":"(await $fetch(\"/api/bikes\")).json?.length === 3"},{"type":"expr","name":"The first bike is the City Cruiser","value":"(await $fetch(\"/api/bikes\")).json?.[0]?.name === \"City Cruiser\""},{"type":"expr","name":"The response is sent as JSON","value":"((await $fetch(\"/api/bikes\")).headers[\"content-type\"] || \"\").includes(\"application/json\")"},{"type":"code","name":"The handler uses NextResponse.json","value":"/NextResponse\\.json\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-route-handlers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-post-handler$cq$, $cq$theory_practice$cq$, $cq$Receiving Data with POST$cq$, $cq$A `GET` handler hands data out. To **receive** data, export a `POST` function from the same `route.js`. Its first argument is the incoming `request`, and `await request.json()` reads the JSON body the caller sent.
+
+Never trust that body. Check it first, and answer with a fitting **status code**: `400 Bad Request` when the data is wrong, `201 Created` when something new was stored. `NextResponse.json` takes the status as a second argument:
+
+```js
+// app/api/orders/route.js
+import { NextResponse } from "next/server";
+import { orders } from "@/lib/orders";
+
+export async function POST(request) {
+  const body = await request.json();
+  if (!body.cake) {
+    return NextResponse.json({ error: "Pick a cake" }, { status: 400 });
+  }
+  const order = { id: orders.length + 1, cake: body.cake };
+  orders.push(order);
+  return NextResponse.json(order, { status: 201 });
+}
+```
+
+Notice the early `return` for bad data: the code below it only runs when the body passed the check.$cq$, $cq$Readers of the Oakleaf Library can suggest new books. `GET` already lists the suggestions from `lib/library.js`. In `app/api/suggestions/route.js`, add an async `POST(request)` handler that:
+
+1. Reads the body with `await request.json()`.
+2. If `title` is missing or only spaces, returns `{ error: "Title is required" }` with status **400**.
+3. Otherwise creates `{ id: suggestions.length + 1, title }` (with the title trimmed), pushes it into `suggestions`, and returns it with status **201**.$cq$, $cq$Use `const title = (body.title || "").trim();` and then `if (!title) { return NextResponse.json({ error: "Title is required" }, { status: 400 }); }`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Oakleaf Library</h1>
+      <p>Send book ideas to /api/suggestions.</p>
+    </main>
+  );
+}
+
+==> app/api/suggestions/route.js <==
+import { NextResponse } from "next/server";
+import { suggestions } from "@/lib/library";
+
+export async function GET() {
+  return NextResponse.json(suggestions);
+}
+
+// Add the POST handler here$cq$, $cq$==> lib/library.js <==
+export const suggestions = [
+  { id: 1, title: "The Hobbit" },
+  { id: 2, title: "Matilda" },
+];$cq$, $cq$[{"type":"expr","name":"A valid suggestion answers with status 201","value":"(await $fetch(\"/api/suggestions\", { method: \"POST\", body: JSON.stringify({ title: \"Dune\" }) })).status === 201"},{"type":"expr","name":"The new suggestion comes back with id 3 and the trimmed title","value":"((r) => r.json?.id === 3 && r.json?.title === \"Dune\")(await $fetch(\"/api/suggestions\", { method: \"POST\", body: JSON.stringify({ title: \"  Dune \" }) }))"},{"type":"expr","name":"After a POST, GET lists 3 suggestions","value":"(await $fetch(\"/api/suggestions\", { method: \"POST\", body: JSON.stringify({ title: \"Dune\" }) }), (await $fetch(\"/api/suggestions\")).json?.length === 3)"},{"type":"expr","name":"A blank title gets status 400 and an error message","value":"((r) => r.status === 400 && r.json?.error === \"Title is required\")(await $fetch(\"/api/suggestions\", { method: \"POST\", body: JSON.stringify({ title: \"   \" }) }))"},{"type":"expr","name":"A body without a title is rejected too","value":"(await $fetch(\"/api/suggestions\", { method: \"POST\", body: JSON.stringify({}) })).status === 400"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-route-handlers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-dynamic-handlers$cq$, $cq$theory_practice$cq$, $cq$Dynamic Route Handlers$cq$, $cq$Square-bracket folders work for route handlers too. A handler in `app/api/stations/[code]/route.js` answers `/api/stations/a1`, `/api/stations/b7`, and so on.
+
+The value from the URL arrives in the handler's **second argument**, as a `params` Promise, exactly like in pages. Await it before you use it:
+
+```js
+// app/api/stations/[code]/route.js
+import { NextResponse } from "next/server";
+import { stations } from "@/lib/stations";
+
+export async function GET(request, { params }) {
+  const { code } = await params;
+  const station = stations.find((s) => s.code === code);
+  if (!station) {
+    return NextResponse.json({ error: "No such station" }, { status: 404 });
+  }
+  return NextResponse.json(station);
+}
+```
+
+When nothing matches, answer with **404 Not Found** and a small error object. Callers can then check `response.status` instead of guessing why the data is empty.
+
+The list endpoint (`app/api/stations/route.js`) and the detail endpoint (`app/api/stations/[code]/route.js`) live side by side, each in its own folder. A request for `/api/stations` hits the first, while `/api/stations/a1` hits the second.$cq$, $cq$The hiking club already has `GET /api/trails` for the whole list. Add a detail endpoint:
+
+1. Create `app/api/trails/[id]/route.js`.
+2. Export `GET(request, { params })` that awaits `params` to get `id`.
+3. Find the trail in `trails` (from `@/lib/trails`) whose `id` matches.
+4. Return the trail as JSON, or `{ error: "Trail not found" }` with status **404** when there is none.$cq$, $cq$Start with `const { id } = await params;` and use `trails.find((t) => t.id === id)`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Summit Hiking Club</h1>
+      <p>Trail data lives under /api/trails.</p>
+    </main>
+  );
+}
+
+==> app/api/trails/route.js <==
+import { NextResponse } from "next/server";
+import { trails } from "@/lib/trails";
+
+export async function GET() {
+  return NextResponse.json(trails);
+}$cq$, $cq$==> lib/trails.js <==
+export const trails = [
+  { id: "ridge-loop", name: "Ridge Loop", km: 11, level: "hard" },
+  { id: "lake-walk", name: "Lake Walk", km: 4, level: "easy" },
+  { id: "pine-path", name: "Pine Path", km: 7, level: "medium" },
+];$cq$, $cq$[{"type":"expr","name":"/api/trails/ridge-loop returns the Ridge Loop","value":"((r) => r.status === 200 && r.json?.name === \"Ridge Loop\")(await $fetch(\"/api/trails/ridge-loop\"))"},{"type":"expr","name":"/api/trails/lake-walk returns a 4 km trail","value":"(await $fetch(\"/api/trails/lake-walk\")).json?.km === 4"},{"type":"expr","name":"An unknown trail gets status 404 with an error","value":"((r) => r.status === 404 && r.json?.error === \"Trail not found\")(await $fetch(\"/api/trails/volcano\"))"},{"type":"expr","name":"The list endpoint still returns 3 trails","value":"(await $fetch(\"/api/trails\")).json?.length === 3"},{"type":"code","name":"The handler awaits params","value":"/await\\s+(ctx\\.|context\\.)?params/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-route-handlers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-client-fetch$cq$, $cq$theory_practice$cq$, $cq$Fetching Your API from the Client$cq$, $cq$A Server Component can read data straight from its source, so it never needs to call your own API. Route handlers shine when **browser code** needs data, for example a widget that loads after the page appears or refreshes when the user clicks.
+
+In a Client Component you call `fetch("/api/...")` inside `useEffect`, the React hook for work that happens after rendering. Keep two pieces of state: the data and whether it is still loading.
+
+```jsx
+// components/TideTable.jsx
+"use client";
+import { useEffect, useState } from "react";
+
+export default function TideTable() {
+  const [tides, setTides] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/tides")
+      .then((res) => res.json())
+      .then((data) => {
+        setTides(data);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <p>Checking the tides...</p>;
+  return <ul>{tides.map((t) => <li key={t.time}>{t.time}</li>)}</ul>;
+}
+```
+
+The empty `[]` means the effect runs once, after the first render. A relative URL like `/api/tides` goes to your own app.$cq$, $cq$The roastery's `GET /api/roasts` endpoint is done. Make `components/RoastList.jsx` use it:
+
+1. Inside the `useEffect`, call `fetch("/api/roasts")`, read the body with `res.json()`, then call `setRoasts(data)` and `setLoading(false)`.
+2. Keep showing `<p>Loading roasts...</p>` while `loading` is true (already written).
+3. When loaded, the component renders a `<ul>` with one `<li>` per roast showing its `name` (already written).$cq$, $cq$`fetch("/api/roasts").then((res) => res.json()).then((data) => { setRoasts(data); setLoading(false); });`$cq$, $cq$==> app/page.jsx <==
+import RoastList from "@/components/RoastList";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Copper Kettle Roasters</h1>
+      <RoastList />
+    </main>
+  );
+}
+
+==> app/api/roasts/route.js <==
+import { NextResponse } from "next/server";
+import { roasts } from "@/lib/roasts";
+
+export async function GET() {
+  return NextResponse.json(roasts);
+}
+
+==> components/RoastList.jsx <==
+"use client";
+import { useEffect, useState } from "react";
+
+export default function RoastList() {
+  const [roasts, setRoasts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Fetch /api/roasts here
+  }, []);
+
+  if (loading) return <p>Loading roasts...</p>;
+  return (
+    <ul>
+      {roasts.map((roast) => (
+        <li key={roast.id}>{roast.name}</li>
+      ))}
+    </ul>
+  );
+}$cq$, $cq$==> lib/roasts.js <==
+export const roasts = [
+  { id: "ember", name: "Morning Ember", origin: "Colombia" },
+  { id: "velvet", name: "Velvet Peak", origin: "Kenya" },
+  { id: "harbor", name: "Harbor Dark", origin: "Sumatra" },
+];$cq$, $cq$[{"type":"expr","name":"RoastList is a Client Component","value":"$isClient(\"components/RoastList.jsx\")"},{"type":"expr","name":"After loading, 3 roasts are listed","value":"(await $wait(50), $$(\"li\").length === 3)"},{"type":"expr","name":"The first roast is Morning Ember","value":"(await $wait(50), $text(\"li\") === \"Morning Ember\")"},{"type":"expr","name":"The loading message goes away","value":"(await $wait(50), !$text().includes(\"Loading roasts...\"))"},{"type":"code","name":"The component fetches /api/roasts","value":"/fetch\\(\\s*[\"'`]\\/api\\/roasts[\"'`]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-route-handlers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-nx-route-handlers$cq$, $cq$mastery$cq$, $cq$Recap: Route Handlers$cq$, $cq$A `route.js` file inside `app` turns a URL into an endpoint. Export one function per HTTP method (`GET`, `POST`, ...) and always return a `Response`, usually `NextResponse.json(data, { status })`.
+
+- `await request.json()` reads a JSON body; validate it and answer `400` or `201`.
+- `request.nextUrl.searchParams.get("x")` reads `?x=` from the URL.
+- `[id]` folders give the handler `{ params }`; await it and answer `404` when nothing matches.$cq$, $cq$Build the API for the Meeple Board Game Café, using `games` from `@/lib/games`.
+
+In `app/api/games/route.js`:
+1. `GET(request)`: return all games. If the URL has `?players=N`, return only games whose `maxPlayers` is **at least** `N` (convert it with `Number`).
+2. `POST(request)`: read the JSON body. If `name` is missing or blank, return `{ error: "Name is required" }` with status **400**. Otherwise create `{ id: String(games.length + 1), name, maxPlayers }` (name trimmed, `maxPlayers` from the body), push it into `games` and return it with status **201**.
+
+In `app/api/games/[id]/route.js`:
+3. `GET(request, { params })`: return the game whose `id` matches, or `{ error: "Game not found" }` with status **404**.$cq$, $cq$In `GET`, start with `const players = request.nextUrl.searchParams.get("players");` and only filter when it isn't `null`.$cq$, $cq$==> app/page.jsx <==
+export default function Home() {
+  return (
+    <main>
+      <h1>Meeple Board Game Cafe</h1>
+      <p>Our game shelf is available at /api/games.</p>
+    </main>
+  );
+}
+
+==> app/api/games/route.js <==
+import { NextResponse } from "next/server";
+import { games } from "@/lib/games";
+
+// GET: all games, or only those with maxPlayers >= ?players
+
+// POST: add a game$cq$, $cq$==> lib/games.js <==
+export const games = [
+  { id: "1", name: "Castle Builders", maxPlayers: 4 },
+  { id: "2", name: "Duel of Owls", maxPlayers: 2 },
+  { id: "3", name: "Harbor Traders", maxPlayers: 6 },
+];$cq$, $cq$[{"type":"expr","name":"GET /api/games returns all 3 games","value":"(await $fetch(\"/api/games\")).json?.length === 3"},{"type":"expr","name":"?players=4 returns only the 2 games for 4 or more players","value":"((r) => r.json?.length === 2 && r.json.every((g) => g.maxPlayers >= 4))(await $fetch(\"/api/games?players=4\"))"},{"type":"expr","name":"POST adds a game with status 201 and id \"4\"","value":"((r) => r.status === 201 && r.json?.id === \"4\" && r.json?.name === \"Tile Quest\")(await $fetch(\"/api/games\", { method: \"POST\", body: JSON.stringify({ name: \" Tile Quest \", maxPlayers: 5 }) }))"},{"type":"expr","name":"POST without a name gets 400 and an error","value":"((r) => r.status === 400 && r.json?.error === \"Name is required\")(await $fetch(\"/api/games\", { method: \"POST\", body: JSON.stringify({ maxPlayers: 3 }) }))"},{"type":"expr","name":"/api/games/2 finds Duel of Owls and /api/games/9 is a 404","value":"(await $fetch(\"/api/games/2\")).json?.name === \"Duel of Owls\" && ((r) => r.status === 404 && r.json?.error === \"Game not found\")(await $fetch(\"/api/games/9\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-route-handlers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$nx-auth-basics$cq$, $cq$Cookies and Proxy$cq$, $cq$## Reading a cookie
+```jsx
+import { cookies } from "next/headers";
+
+export default async function Home() {
+  const cookieStore = await cookies();
+  const lang = cookieStore.get("lang")?.value ?? "en";
+}
+```
+`cookies()` is async. `get()` returns `{ name, value }` or `undefined`.
+
+## Cookie store methods
+| Method | Does |
+|---|---|
+| `get("name")` | Returns `{ name, value }` or `undefined` |
+| `has("name")` | `true` / `false` |
+| `getAll()` | Array of all cookies |
+| `set("name", "value", options)` | Saves a cookie (actions and route handlers only) |
+| `delete("name")` | Removes a cookie (actions and route handlers only) |
+
+## Setting a cookie in a Server Action
+```js
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+
+export async function setTheme(formData) {
+  const cookieStore = await cookies();
+  cookieStore.set("theme", formData.get("theme"), { maxAge: 60 * 60 * 24 * 365 });
+  revalidatePath("/");
+}
+```
+
+| Option | Meaning |
+|---|---|
+| `maxAge` | Lifetime in seconds |
+| `httpOnly: true` | Browser JavaScript can't read it |
+| `path` | Where it's sent (default `/`) |
+
+## Proxy
+```js
+// proxy.js (project root, next to app/)
+import { NextResponse } from "next/server";
+
+export function proxy(request) {
+  if (!request.cookies.has("session")) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+  return NextResponse.next();
+}
+
+export const config = { matcher: "/account/:path*" };
+```
+Proxy was called Middleware before Next.js 16. Treat it as a quick first check; still verify users in pages and actions.
+
+## Matchers
+| Matcher | Runs on |
+|---|---|
+| `"/account"` | Only `/account` |
+| `"/account/:path*"` | `/account` and everything below |
+| `["/a/:path*", "/b"]` | Several paths |
+
+## Environment variables
+```bash
+# .env.local (keep it out of Git)
+WEATHER_API_KEY=abc123
+NEXT_PUBLIC_APP_NAME=Cloudwatch
+```
+```js
+process.env.WEATHER_API_KEY
+```
+
+| Name | Server | Browser |
+|---|---|---|
+| `WEATHER_API_KEY` | Yes | `undefined` |
+| `NEXT_PUBLIC_APP_NAME` | Yes | Yes (public!) |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-cookies-read$cq$, $cq$theory_practice$cq$, $cq$Reading Cookies$cq$, $cq$A **cookie** is a small named value the browser stores for a site and sends back with every request. That makes it perfect for remembering things between visits: a chosen language, a theme, a login session.
+
+Server Components can read the cookies of the current request with `cookies()` from `next/headers`. In Next.js 16 it is **async**, so you await it to get the cookie store:
+
+```jsx
+// app/page.jsx
+import { cookies } from "next/headers";
+
+export default async function Home() {
+  const cookieStore = await cookies();
+  const units = cookieStore.get("units")?.value ?? "metric";
+  return <p>Showing temperatures in {units} units.</p>;
+}
+```
+
+`cookieStore.get(name)` returns an object like `{ name, value }`, or `undefined` when the cookie doesn't exist. That's why the example uses `?.value` and falls back to a default with `??`. There's also `cookieStore.has(name)` for a simple yes/no check.
+
+Reading a cookie makes the page depend on each request, so Next.js renders it fresh for every visitor.$cq$, $cq$The museum's language buttons (in the read-only `components/LanguagePicker.jsx`) already save a `lang` cookie with the value `en`, `es` or `nl`. You'll learn how that works in the next lesson.
+
+Make `app/page.jsx` greet visitors in their language:
+1. Make `Home` async, await `cookies()` and read the `lang` cookie's value, using `"en"` when it's missing.
+2. Show the matching text from the `greetings` object in the `h1`: `Welcome to the museum`, `Bienvenidos al museo` or `Welkom in het museum`.$cq$, $cq$`const lang = cookieStore.get("lang")?.value ?? "en";` then `<h1>{greetings[lang]}</h1>`.$cq$, $cq$import LanguagePicker from "@/components/LanguagePicker";
+
+const greetings = {
+  en: "Welcome to the museum",
+  es: "Bienvenidos al museo",
+  nl: "Welkom in het museum",
+};
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome to the museum</h1>
+      <LanguagePicker />
+    </main>
+  );
+}$cq$, $cq$==> app/actions.js <==
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+
+export async function chooseLanguage(lang) {
+  const cookieStore = await cookies();
+  cookieStore.set("lang", lang);
+  revalidatePath("/");
+}
+
+==> components/LanguagePicker.jsx <==
+"use client";
+import { chooseLanguage } from "@/app/actions";
+
+export default function LanguagePicker() {
+  return (
+    <div>
+      <button data-lang="en" onClick={() => chooseLanguage("en")}>English</button>
+      <button data-lang="es" onClick={() => chooseLanguage("es")}>Español</button>
+      <button data-lang="nl" onClick={() => chooseLanguage("nl")}>Nederlands</button>
+    </div>
+  );
+}$cq$, $cq$[{"type":"expr","name":"Without a cookie, the greeting is in English","value":"$text(\"h1\") === \"Welcome to the museum\""},{"type":"expr","name":"Choosing Español shows Bienvenidos al museo","value":"(await $click(\"button[data-lang='es']\"), $text(\"h1\") === \"Bienvenidos al museo\")"},{"type":"expr","name":"Choosing Nederlands shows Welkom in het museum","value":"(await $click(\"button[data-lang='nl']\"), $text(\"h1\") === \"Welkom in het museum\")"},{"type":"expr","name":"Switching back to English works","value":"(await $click(\"button[data-lang='nl']\"), await $click(\"button[data-lang='en']\"), $text(\"h1\") === \"Welcome to the museum\")"},{"type":"code","name":"The page awaits cookies()","value":"/await\\s+cookies\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-auth-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-cookies-write$cq$, $cq$theory_practice$cq$, $cq$Setting Cookies in a Server Action$cq$, $cq$Reading cookies works anywhere on the server, but **setting** or **deleting** one is only allowed in a Server Action (or a route handler). The reason: a cookie change travels back to the browser in the response headers, and a page that's already rendering can't change its headers anymore.
+
+```js
+// app/actions.js
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+
+export async function rememberSeat(formData) {
+  const cookieStore = await cookies();
+  cookieStore.set("seat", formData.get("seat"), {
+    maxAge: 60 * 60 * 24 * 7,
+  });
+  revalidatePath("/");
+}
+
+export async function forgetSeat() {
+  const cookieStore = await cookies();
+  cookieStore.delete("seat");
+  revalidatePath("/");
+}
+```
+
+`set(name, value, options)` takes optional settings: `maxAge` is the lifetime in seconds (without it, the cookie disappears when the browser closes), and `httpOnly: true` hides it from browser JavaScript. Calling `revalidatePath("/")` afterwards re-renders the page so it can read the new value.$cq$, $cq$The Recipe Box page already reads a `theme` cookie and puts it on `<main className=...>`. Write the two actions in `app/actions.js`:
+
+1. `setTheme(formData)`: read `formData.get("theme")` and set the `theme` cookie to it with the option `maxAge: 60 * 60 * 24 * 365` (one year). Then call `revalidatePath("/")`.
+2. `resetTheme()`: delete the `theme` cookie, then call `revalidatePath("/")`.$cq$, $cq$Each action starts with `const cookieStore = await cookies();`. Import `revalidatePath` from `next/cache`.$cq$, $cq$==> app/page.jsx <==
+import { cookies } from "next/headers";
+import { setTheme, resetTheme } from "@/app/actions";
+
+export default async function Home() {
+  const cookieStore = await cookies();
+  const theme = cookieStore.get("theme")?.value ?? "light";
+  return (
+    <main className={theme}>
+      <h1>Recipe Box</h1>
+      <p>Current theme: {theme}</p>
+      <form action={setTheme}>
+        <input type="hidden" name="theme" value="dark" />
+        <button>Dark</button>
+      </form>
+      <form action={setTheme}>
+        <input type="hidden" name="theme" value="sepia" />
+        <button>Sepia</button>
+      </form>
+      <form action={resetTheme}>
+        <button>Reset</button>
+      </form>
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+import { cookies } from "next/headers";
+
+export async function setTheme(formData) {
+  // Set the theme cookie here
+}
+
+export async function resetTheme() {
+  // Delete the theme cookie here
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clicking Dark stores theme=dark in a cookie","value":"(await $submit(\"input[value=dark]\"), $cookie(\"theme\") === \"dark\")"},{"type":"expr","name":"After choosing Sepia, the page shows the sepia theme","value":"(await $submit(\"input[value=sepia]\"), !!$(\"main.sepia\") && $text().includes(\"Current theme: sepia\"))"},{"type":"expr","name":"Reset deletes the cookie and goes back to light","value":"(await $submit(\"input[value=dark]\"), await $submit($$(\"form\")[2]), $cookie(\"theme\") === undefined && !!$(\"main.light\"))"},{"type":"code","name":"The cookie lasts one year with maxAge","value":"/maxAge:\\s*(60\\s*\\*\\s*60\\s*\\*\\s*24\\s*\\*\\s*365|31536000)/"},{"type":"code","name":"The actions call revalidatePath","value":"/revalidatePath\\(\\s*[\"']\\/[\"']\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-auth-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-proxy$cq$, $cq$theory_practice$cq$, $cq$Guarding Pages with Proxy$cq$, $cq$Some pages should only open for signed-in visitors. You could check the cookie in every page, but Next.js offers one central place that runs **before** a route renders: `proxy.js` in the project root, next to the `app` folder. (Before Next.js 16 this file was called *Middleware*.)
+
+```js
+// proxy.js
+import { NextResponse } from "next/server";
+
+export function proxy(request) {
+  if (!request.cookies.has("pass")) {
+    return NextResponse.redirect(new URL("/tickets", request.url));
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: "/backstage/:path*",
+};
+```
+
+The exported `proxy` function gets the incoming `request`, which has `request.cookies.has()` and `.get()`. It can redirect elsewhere (`new URL(path, request.url)` builds a full address) or let the request continue with `NextResponse.next()`.
+
+The `matcher` decides where proxy runs. `/backstage/:path*` covers `/backstage` and everything below it. Without a matcher it would run on every request, including the page you redirect to!
+
+Proxy is a quick first check. Pages and actions handling private data should still verify the user themselves.$cq$, $cq$The space station's crew quarters at `/account` (and `/account/settings`) need protection. Create `proxy.js` in the project root:
+
+1. Export a function `proxy(request)`.
+2. If the request has no `session` cookie, redirect to `/login` using `NextResponse.redirect(new URL("/login", request.url))`.
+3. Otherwise return `NextResponse.next()`.
+4. Export `config` with `matcher: "/account/:path*"`.
+
+The login page and its action (which sets the `session` cookie) already work.$cq$, $cq$Import `NextResponse` from `next/server`, and check with `request.cookies.has("session")`.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Orbit Station Seven</h1>
+      <Link href="/account">Crew quarters</Link>
+    </main>
+  );
+}
+
+==> app/login/page.jsx <==
+import { login } from "@/app/actions";
+
+export default function LoginPage() {
+  return (
+    <main>
+      <h1>Crew Login</h1>
+      <form action={login}>
+        <button>Scan badge</button>
+      </form>
+    </main>
+  );
+}
+
+==> app/account/page.jsx <==
+export default function AccountPage() {
+  return <h1>Crew Quarters</h1>;
+}
+
+==> app/account/settings/page.jsx <==
+export default function SettingsPage() {
+  return <h1>Quarters Settings</h1>;
+}
+
+==> app/actions.js <==
+"use server";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+export async function login() {
+  const cookieStore = await cookies();
+  cookieStore.set("session", "crew-42", { httpOnly: true });
+  redirect("/account");
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Visiting /account without a session redirects to /login","value":"(await $visit(\"/account\"), $path() === \"/login\")"},{"type":"expr","name":"/account/settings is protected too","value":"(await $visit(\"/account/settings\"), $path() === \"/login\")"},{"type":"expr","name":"The home page and login page still open","value":"(await $visit(\"/\"), $path() === \"/\" && $text(\"h1\") === \"Orbit Station Seven\") && (await $visit(\"/login\"), $text(\"h1\") === \"Crew Login\")"},{"type":"expr","name":"After logging in, /account shows Crew Quarters","value":"(await $visit(\"/login\"), await $submit(\"form\"), await $visit(\"/account\"), $path() === \"/account\" && $text(\"h1\") === \"Crew Quarters\")"},{"type":"code","name":"proxy.js exports a matcher config","value":"/export\\s+const\\s+config\\s*=\\s*\\{[\\s\\S]*matcher/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-auth-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-env-vars$cq$, $cq$theory_practice$cq$, $cq$Environment Variables$cq$, $cq$API keys, passwords and settings that change between your laptop and the live site don't belong in your code. Put them in a `.env.local` file in the project root instead:
+
+```bash
+# .env.local
+MAPS_TOKEN=abc123
+NEXT_PUBLIC_SITE_NAME=Trailfinder
+```
+
+Next.js loads these values into `process.env` when it starts. Keep `.env.local` out of Git, so secrets never end up in your repository.
+
+On the server (Server Components, actions, route handlers), every variable is available:
+
+```jsx
+// app/page.jsx (a Server Component)
+const token = process.env.MAPS_TOKEN;
+```
+
+Code in Client Components ends up in the visitor's browser, so Next.js keeps normal variables away from it: there, `process.env.MAPS_TOKEN` is `undefined`. Only names starting with **`NEXT_PUBLIC_`** are copied into the browser code, when the app is built. Anyone can read those, so use the prefix only for harmless values like a site name, never for secrets.$cq$, $cq$The weather station's settings live in the read-only `.env.local`.
+
+1. In `app/page.jsx`, show `Weather for {city}` in the `h1`, where `city` is `process.env.STATION_CITY`.
+2. Pass the key to the forecast: `await getForecast(process.env.STATION_CITY, process.env.WEATHER_API_KEY)`, and show `forecast.summary` in `<p className="forecast">`.
+3. In the Client Component `components/Footer.jsx`, show `Powered by {process.env.NEXT_PUBLIC_APP_NAME}` in the `<footer>`.
+
+Don't type the values themselves into your code.$cq$, $cq$Make `Home` async so it can `await getForecast(...)`. The footer text is `<footer>Powered by {process.env.NEXT_PUBLIC_APP_NAME}</footer>`.$cq$, $cq$==> app/page.jsx <==
+import { getForecast } from "@/lib/weather";
+import Footer from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Weather for ...</h1>
+      <p className="forecast">No forecast yet</p>
+      <Footer />
+    </main>
+  );
+}
+
+==> components/Footer.jsx <==
+"use client";
+
+export default function Footer() {
+  return <footer>Powered by ...</footer>;
+}$cq$, $cq$==> .env.local <==
+STATION_CITY=Lisbon
+WEATHER_API_KEY=demo-key-7f3a
+NEXT_PUBLIC_APP_NAME=Cloudwatch
+
+==> lib/weather.js <==
+export async function getForecast(city, apiKey) {
+  if (!apiKey) {
+    throw new Error("Missing API key: pass process.env.WEATHER_API_KEY");
+  }
+  return { city, summary: "Sunny with a light breeze, 24 degrees" };
+}$cq$, $cq$[{"type":"expr","name":"The heading says Weather for Lisbon","value":"$text(\"h1\") === \"Weather for Lisbon\""},{"type":"expr","name":"The forecast summary is shown","value":"$text(\".forecast\") === \"Sunny with a light breeze, 24 degrees\""},{"type":"expr","name":"The client footer says Powered by Cloudwatch","value":"$isClient(\"components/Footer.jsx\") && $text(\"footer\") === \"Powered by Cloudwatch\""},{"type":"code","name":"The API key is read from process.env","value":"/process\\.env\\.WEATHER_API_KEY/"},{"type":"nocode","name":"No values are typed into the code","value":"/Lisbon|demo-key-7f3a|Cloudwatch/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$nx-auth-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-nx-auth-basics$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put cookies, proxy and environment variables together! The Riverside Rowing Club wants a members area: members sign in with their name and the secret club code, see a personal welcome, and can sign out again. Visitors without a membership cookie should never reach the members page.
+
+You've done every piece of this before. Take it one file at a time: the actions first, then the proxy, then the pages.$cq$, $cq$The secret code is `CLUB_CODE` in the read-only `.env.local`. Never type it into your code.
+
+1. `app/actions.js` (`"use server"`):
+   - `login(formData)`: if `formData.get("code")` equals `process.env.CLUB_CODE`, set a `member` cookie to the trimmed `name` field and `redirect("/members")`. Otherwise `redirect("/login?error=1")`.
+   - `logout()`: delete the `member` cookie and `redirect("/")`.
+2. `proxy.js`: redirect to `/login` when there's no `member` cookie, with `matcher: "/members/:path*"`.
+3. `app/members/page.jsx`: read the `member` cookie and show `Welcome back, {name}!` in the `h1`. Below it, add a form with `action={logout}` and a button `Sign out`.
+4. `app/login/page.jsx`: when `searchParams` has `error`, show `<p className="error">Wrong club code</p>` above the form.$cq$, $cq$`searchParams` is a Promise: `const { error } = await searchParams;`. In the members page, `(await cookies()).get("member")?.value` gives the name.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Riverside Rowing Club</h1>
+      <Link href="/members">Members area</Link>
+    </main>
+  );
+}
+
+==> app/login/page.jsx <==
+import { login } from "@/app/actions";
+
+export default async function LoginPage({ searchParams }) {
+  return (
+    <main>
+      <h1>Member Login</h1>
+      {/* Show the error message here */}
+      <form action={login}>
+        <input name="name" placeholder="Your name" required />
+        <input name="code" type="password" placeholder="Club code" required />
+        <button>Sign in</button>
+      </form>
+    </main>
+  );
+}
+
+==> app/members/page.jsx <==
+export default async function MembersPage() {
+  return <h1>Welcome back!</h1>;
+}
+
+==> app/actions.js <==
+"use server";
+
+export async function login(formData) {
+  // Check the code, set the member cookie, redirect
+}
+
+export async function logout() {
+  // Delete the member cookie, redirect home
+}$cq$, $cq$==> .env.local <==
+CLUB_CODE=oars-up-77$cq$, $cq$[{"type":"expr","name":"Without a cookie, /members redirects to /login","value":"(await $visit(\"/members\"), $path() === \"/login\")"},{"type":"expr","name":"The right code signs you in and greets you by name","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Rosa\"), await $type(\"input[name=code]\", \"oars-up-77\"), await $submit(\"form\"), $path() === \"/members\" && $text(\"h1\") === \"Welcome back, Rosa!\" && $cookie(\"member\") === \"Rosa\")"},{"type":"expr","name":"A wrong code shows Wrong club code and sets no cookie","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Rosa\"), await $type(\"input[name=code]\", \"paddle\"), await $submit(\"form\"), $path() === \"/login\" && $text(\".error\") === \"Wrong club code\" && $cookie(\"member\") === undefined)"},{"type":"expr","name":"Sign out deletes the cookie and goes home","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Rosa\"), await $type(\"input[name=code]\", \"oars-up-77\"), await $submit(\"form\"), await $submit(\"form\"), $path() === \"/\" && $cookie(\"member\") === undefined)"},{"type":"nocode","name":"The club code isn't typed into the code","value":"/oars-up-77/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$nx-auth-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$nx-project-store$cq$, $cq$Project: Plant Shop$cq$, $cq$## Project files
+```text
+app/
+  layout.jsx              header + cart count
+  page.jsx                catalog
+  actions.js              addToCart, placeOrder
+  plants/[id]/page.jsx    plant page
+  checkout/page.jsx       order + total
+  thank-you/page.jsx
+  api/stock/[id]/route.js stock JSON
+components/
+  StockButton.jsx         "use client"
+proxy.js                  guards /checkout
+```
+
+## A cart in a cookie
+```js
+const current = cookieStore.get("cart")?.value;
+const ids = current ? current.split(",") : [];
+ids.push(formData.get("id"));
+cookieStore.set("cart", ids.join(","));
+revalidatePath("/", "layout");
+```
+`"pilea,monstera"` ↔ `["pilea", "monstera"]`
+
+## revalidatePath
+| Call | Refreshes |
+|---|---|
+| `revalidatePath("/")` | The home page |
+| `revalidatePath("/", "layout")` | Everything below the root layout |
+
+## Count in the layout
+```jsx
+export default async function RootLayout({ children }) {
+  const cart = (await cookies()).get("cart")?.value;
+  const count = cart ? cart.split(",").length : 0;
+}
+```
+
+## Client button + route handler
+```jsx
+async function check() {
+  const res = await fetch(`/api/stock/${id}`);
+  const data = await res.json();
+  setStock(data.stock);
+}
+```
+
+## Loading many items at once
+```js
+const items = await Promise.all(ids.map((id) => getPlant(id)));
+const total = items.reduce((sum, plant) => sum + plant.price, 0);
+```
+
+## Finishing the order
+```js
+export async function placeOrder() {
+  (await cookies()).delete("cart");
+  redirect("/thank-you");
+}
+```$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$nx-store-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Catalog and Plant Pages$cq$, $cq$Welcome to your second project! Over four steps you'll build **Leafy Corner**, a small online plant shop with a catalog, a cart stored in a cookie, a live stock check and a protected checkout.
+
+The plants live in the read-only `lib/plants.js`, with two async helpers: `getPlants()` and `getPlant(id)`. A root layout with the shop header is already there.
+
+This first step is all routing and data: a home page that lists every plant with a `Link`, and a dynamic `app/plants/[id]/page.jsx` that awaits `params`, loads one plant, and calls `notFound()` when the id doesn't exist.$cq$, $cq$1. In `app/page.jsx`, await `getPlants()` and render `<ul className="catalog">` with one `<li>` per plant containing a `Link` to `/plants/{id}` whose text is the plant's `name`.
+2. Create `app/plants/[id]/page.jsx`: await `params`, load the plant with `getPlant(id)` and call `notFound()` if it's `null`. Otherwise show the `name` in an `h1`, `<p className="price">${price}</p>` (for example `$28`) and `<p>Light: {light}</p>`.$cq$, $cq$For the price, write a literal dollar sign before the expression: `<p className="price">${plant.price}</p>`.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+export const metadata = {
+  title: "Leafy Corner",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Leafy Corner</Link>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getPlants } from "@/lib/plants";
+
+export default async function Home() {
+  return (
+    <main>
+      <h1>Our Plants</h1>
+      {/* List the plants here */}
+    </main>
+  );
+}$cq$, $cq$==> lib/plants.js <==
+export const plants = [
+  { id: "monstera", name: "Monstera", price: 28, light: "Bright, indirect", stock: 5 },
+  { id: "snake-plant", name: "Snake Plant", price: 18, light: "Low to bright", stock: 0 },
+  { id: "pilea", name: "Pilea", price: 12, light: "Bright, indirect", stock: 9 },
+];
+
+export async function getPlants() {
+  return plants;
+}
+
+export async function getPlant(id) {
+  return plants.find((plant) => plant.id === id) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The catalog lists 3 plant links","value":"$$(\"ul.catalog li a\").length === 3"},{"type":"expr","name":"Clicking Pilea opens /plants/pilea","value":"(await $click(\"a[href='/plants/pilea']\"), $path() === \"/plants/pilea\" && $text(\"h1\") === \"Pilea\")"},{"type":"expr","name":"The Monstera page shows the price $28 and its light","value":"(await $visit(\"/plants/monstera\"), $text(\".price\") === \"$28\" && $text().includes(\"Light: Bright, indirect\"))"},{"type":"expr","name":"An unknown plant shows the 404 page","value":"(await $visit(\"/plants/cactus\"), $text().includes(\"This page could not be found\"))"},{"type":"code","name":"The plant page awaits params","value":"/await\\s+params/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$nx-store-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: A Cart in a Cookie$cq$, $cq$Leafy Corner needs a cart. No database required: a cookie can hold the ids of the chosen plants as one comma-separated string, like `pilea,monstera`.
+
+A Server Action adds to it: read the current cookie, split it into an array, push the new id, join it back and `set` it. Then `revalidatePath("/", "layout")` re-renders everything below the root layout, so the header updates too.
+
+```js
+const ids = current ? current.split(",") : [];
+```
+
+The root layout can be an async Server Component as well. It reads the same cookie and shows how many items the cart holds, on every page of the shop.$cq$, $cq$1. Create `app/actions.js` with `"use server"` and an action `addToCart(formData)`: read the `cart` cookie, turn it into an array of ids (empty when there's no cookie), push `formData.get("id")`, save it back as a comma-separated string in the `cart` cookie, then call `revalidatePath("/", "layout")`.
+2. On the plant page, add a form with `action={addToCart}` containing `<input type="hidden" name="id" value={plant.id} />` and a button `Add to cart`.
+3. Make `RootLayout` async, read the `cart` cookie and show `<span className="cart-count">Cart: {count}</span>` in the header, where `count` is the number of ids (`0` without a cookie).$cq$, $cq$In the layout: `const cart = (await cookies()).get("cart")?.value;` then `const count = cart ? cart.split(",").length : 0;`.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+
+export const metadata = {
+  title: "Leafy Corner",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Leafy Corner</Link>
+          {/* Step 2: show the cart count here */}
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getPlants } from "@/lib/plants";
+
+export default async function Home() {
+  const plants = await getPlants();
+  return (
+    <main>
+      <h1>Our Plants</h1>
+      <ul className="catalog">
+        {plants.map((plant) => (
+          <li key={plant.id}>
+            <Link href={`/plants/${plant.id}`}>{plant.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/plants/[id]/page.jsx <==
+import { notFound } from "next/navigation";
+import { getPlant } from "@/lib/plants";
+
+export default async function PlantPage({ params }) {
+  const { id } = await params;
+  const plant = await getPlant(id);
+  if (!plant) {
+    notFound();
+  }
+  return (
+    <main>
+      <h1>{plant.name}</h1>
+      <p className="price">${plant.price}</p>
+      <p>Light: {plant.light}</p>
+      {/* Step 2: add-to-cart form */}
+    </main>
+  );
+}$cq$, $cq$==> lib/plants.js <==
+export const plants = [
+  { id: "monstera", name: "Monstera", price: 28, light: "Bright, indirect", stock: 5 },
+  { id: "snake-plant", name: "Snake Plant", price: 18, light: "Low to bright", stock: 0 },
+  { id: "pilea", name: "Pilea", price: 12, light: "Bright, indirect", stock: 9 },
+];
+
+export async function getPlants() {
+  return plants;
+}
+
+export async function getPlant(id) {
+  return plants.find((plant) => plant.id === id) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The header starts with Cart: 0","value":"$text(\".cart-count\") === \"Cart: 0\""},{"type":"expr","name":"Adding a Pilea stores it in the cart cookie","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), $cookie(\"cart\") === \"pilea\")"},{"type":"expr","name":"The header count updates to Cart: 1","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), $text(\".cart-count\") === \"Cart: 1\")"},{"type":"expr","name":"Two plants give cart=pilea,monstera and Cart: 2","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/plants/monstera\"), await $submit(\"form\"), $cookie(\"cart\") === \"pilea,monstera\" && $text(\".cart-count\") === \"Cart: 2\")"},{"type":"code","name":"The action revalidates the layout","value":"/revalidatePath\\(\\s*[\"']\\/[\"']\\s*,\\s*[\"']layout[\"']\\s*\\)/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$nx-store-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Live Stock Check$cq$, $cq$Stock changes all day, so shoppers should be able to check it right when they need it, without reloading the whole page.
+
+That's a job for a **route handler** plus a small **Client Component**. The handler at `app/api/stock/[id]/route.js` answers with fresh JSON for one plant. The button component calls it with `fetch` when clicked and keeps the answer in state:
+
+```jsx
+async function check() {
+  const res = await fetch(`/api/stock/${id}`);
+  const data = await res.json();
+  setStock(data.stock);
+}
+```
+
+The plant page stays a Server Component and simply renders `<StockButton id={plant.id} />`. Passing a string prop from server to client is perfectly fine.$cq$, $cq$1. Create `app/api/stock/[id]/route.js` with a `GET` handler that awaits `params`, finds the plant with `getPlant(id)` and returns `{ id, stock }`. For an unknown id, return `{ error: "Unknown plant" }` with status **404**.
+2. Create the Client Component `components/StockButton.jsx` that receives an `id` prop and renders `<button className="check-stock">Check stock</button>`. When clicked, it fetches `/api/stock/{id}` and stores `stock` in state.
+3. After a check, it also shows `<p className="stock">`: `In stock: {stock}` when stock is above 0, otherwise `Sold out`. Show nothing before the first check.
+4. Render `<StockButton id={plant.id} />` on the plant page.$cq$, $cq$Start the state as `null`, and only render the paragraph when `stock !== null`.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+import { cookies } from "next/headers";
+
+export const metadata = {
+  title: "Leafy Corner",
+};
+
+export default async function RootLayout({ children }) {
+  const cookieStore = await cookies();
+  const cart = cookieStore.get("cart")?.value;
+  const count = cart ? cart.split(",").length : 0;
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Leafy Corner</Link>
+          <span className="cart-count">Cart: {count}</span>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getPlants } from "@/lib/plants";
+
+export default async function Home() {
+  const plants = await getPlants();
+  return (
+    <main>
+      <h1>Our Plants</h1>
+      <ul className="catalog">
+        {plants.map((plant) => (
+          <li key={plant.id}>
+            <Link href={`/plants/${plant.id}`}>{plant.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/plants/[id]/page.jsx <==
+import { notFound } from "next/navigation";
+import { getPlant } from "@/lib/plants";
+import { addToCart } from "@/app/actions";
+
+export default async function PlantPage({ params }) {
+  const { id } = await params;
+  const plant = await getPlant(id);
+  if (!plant) {
+    notFound();
+  }
+  return (
+    <main>
+      <h1>{plant.name}</h1>
+      <p className="price">${plant.price}</p>
+      <p>Light: {plant.light}</p>
+      <form action={addToCart}>
+        <input type="hidden" name="id" value={plant.id} />
+        <button>Add to cart</button>
+      </form>
+      {/* Step 3: render the StockButton here */}
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+
+export async function addToCart(formData) {
+  const cookieStore = await cookies();
+  const current = cookieStore.get("cart")?.value;
+  const ids = current ? current.split(",") : [];
+  ids.push(formData.get("id"));
+  cookieStore.set("cart", ids.join(","));
+  revalidatePath("/", "layout");
+}$cq$, $cq$==> lib/plants.js <==
+export const plants = [
+  { id: "monstera", name: "Monstera", price: 28, light: "Bright, indirect", stock: 5 },
+  { id: "snake-plant", name: "Snake Plant", price: 18, light: "Low to bright", stock: 0 },
+  { id: "pilea", name: "Pilea", price: 12, light: "Bright, indirect", stock: 9 },
+];
+
+export async function getPlants() {
+  return plants;
+}
+
+export async function getPlant(id) {
+  return plants.find((plant) => plant.id === id) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"GET /api/stock/monstera returns stock 5","value":"((r) => r.status === 200 && r.json?.stock === 5 && r.json?.id === \"monstera\")(await $fetch(\"/api/stock/monstera\"))"},{"type":"expr","name":"An unknown plant gets a 404 with an error","value":"((r) => r.status === 404 && r.json?.error === \"Unknown plant\")(await $fetch(\"/api/stock/rose\"))"},{"type":"expr","name":"StockButton is a Client Component and nothing shows before a check","value":"$isClient(\"components/StockButton.jsx\") && (await $visit(\"/plants/pilea\"), !!$(\"button.check-stock\") && !$(\".stock\"))"},{"type":"expr","name":"Checking the Monstera shows In stock: 5","value":"(await $visit(\"/plants/monstera\"), await $click(\"button.check-stock\"), await $wait(30), $text(\".stock\") === \"In stock: 5\")"},{"type":"expr","name":"Checking the Snake Plant shows Sold out","value":"(await $visit(\"/plants/snake-plant\"), await $click(\"button.check-stock\"), await $wait(30), $text(\".stock\") === \"Sold out\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$nx-store-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Protected Checkout$cq$, $cq$The last piece of Leafy Corner is the checkout. Opening `/checkout` with an empty cart makes no sense, so a `proxy.js` sends those visitors back to the catalog before the page even renders.
+
+The checkout page reads the cart cookie, loads every plant in it (`Promise.all` runs the lookups together), and shows the order with a total. Its form calls a `placeOrder` action that **deletes** the cart cookie and redirects to a thank-you page.
+
+```js
+const items = await Promise.all(ids.map((id) => getPlant(id)));
+const total = items.reduce((sum, plant) => sum + plant.price, 0);
+```
+
+After that, the cart cookie is gone, so the proxy guards `/checkout` again. A full shop loop, built from pieces you know!$cq$, $cq$1. Create `proxy.js`: when the request has no `cart` cookie, redirect to `/`; otherwise continue. Use `matcher: "/checkout"`.
+2. In `app/actions.js`, add `placeOrder()`: delete the `cart` cookie, then `redirect("/thank-you")`.
+3. Create `app/checkout/page.jsx`: read the `cart` cookie, load each plant, and show an `h1` `Checkout`, a `<ul className="order">` with one `<li>` per item showing its `name`, `<p className="total">Total: ${total}</p>`, and a form with `action={placeOrder}` and a button `Place order`.
+4. Create `app/thank-you/page.jsx` with the `h1` `Thanks for your order!`.$cq$, $cq$Items can repeat (two Pileas), so use the index in the key: `key={index}` with `items.map((plant, index) => ...)`.$cq$, $cq$==> app/layout.jsx <==
+import Link from "next/link";
+import { cookies } from "next/headers";
+
+export const metadata = {
+  title: "Leafy Corner",
+};
+
+export default async function RootLayout({ children }) {
+  const cookieStore = await cookies();
+  const cart = cookieStore.get("cart")?.value;
+  const count = cart ? cart.split(",").length : 0;
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/">Leafy Corner</Link>
+          <span className="cart-count">Cart: {count}</span>
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+import Link from "next/link";
+import { getPlants } from "@/lib/plants";
+
+export default async function Home() {
+  const plants = await getPlants();
+  return (
+    <main>
+      <h1>Our Plants</h1>
+      <ul className="catalog">
+        {plants.map((plant) => (
+          <li key={plant.id}>
+            <Link href={`/plants/${plant.id}`}>{plant.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+==> app/plants/[id]/page.jsx <==
+import { notFound } from "next/navigation";
+import { getPlant } from "@/lib/plants";
+import { addToCart } from "@/app/actions";
+import StockButton from "@/components/StockButton";
+
+export default async function PlantPage({ params }) {
+  const { id } = await params;
+  const plant = await getPlant(id);
+  if (!plant) {
+    notFound();
+  }
+  return (
+    <main>
+      <h1>{plant.name}</h1>
+      <p className="price">${plant.price}</p>
+      <p>Light: {plant.light}</p>
+      <form action={addToCart}>
+        <input type="hidden" name="id" value={plant.id} />
+        <button>Add to cart</button>
+      </form>
+      <StockButton id={plant.id} />
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+
+export async function addToCart(formData) {
+  const cookieStore = await cookies();
+  const current = cookieStore.get("cart")?.value;
+  const ids = current ? current.split(",") : [];
+  ids.push(formData.get("id"));
+  cookieStore.set("cart", ids.join(","));
+  revalidatePath("/", "layout");
+}
+
+// Step 4: add the placeOrder action here
+
+==> app/api/stock/[id]/route.js <==
+import { NextResponse } from "next/server";
+import { getPlant } from "@/lib/plants";
+
+export async function GET(request, { params }) {
+  const { id } = await params;
+  const plant = await getPlant(id);
+  if (!plant) {
+    return NextResponse.json({ error: "Unknown plant" }, { status: 404 });
+  }
+  return NextResponse.json({ id: plant.id, stock: plant.stock });
+}
+
+==> components/StockButton.jsx <==
+"use client";
+import { useState } from "react";
+
+export default function StockButton({ id }) {
+  const [stock, setStock] = useState(null);
+
+  async function check() {
+    const res = await fetch(`/api/stock/${id}`);
+    const data = await res.json();
+    setStock(data.stock);
+  }
+
+  return (
+    <div>
+      <button className="check-stock" onClick={check}>Check stock</button>
+      {stock !== null && (
+        <p className="stock">{stock > 0 ? `In stock: ${stock}` : "Sold out"}</p>
+      )}
+    </div>
+  );
+}$cq$, $cq$==> lib/plants.js <==
+export const plants = [
+  { id: "monstera", name: "Monstera", price: 28, light: "Bright, indirect", stock: 5 },
+  { id: "snake-plant", name: "Snake Plant", price: 18, light: "Low to bright", stock: 0 },
+  { id: "pilea", name: "Pilea", price: 12, light: "Bright, indirect", stock: 9 },
+];
+
+export async function getPlants() {
+  return plants;
+}
+
+export async function getPlant(id) {
+  return plants.find((plant) => plant.id === id) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"/checkout with an empty cart redirects to the catalog","value":"(await $visit(\"/checkout\"), $path() === \"/\")"},{"type":"expr","name":"With two plants in the cart, checkout lists them","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/plants/monstera\"), await $submit(\"form\"), await $visit(\"/checkout\"), $path() === \"/checkout\" && $$(\"ul.order li\").map((li) => li.textContent).join(\",\") === \"Pilea,Monstera\")"},{"type":"expr","name":"The total adds up the prices","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/plants/snake-plant\"), await $submit(\"form\"), await $visit(\"/checkout\"), $text(\".total\") === \"Total: $42\")"},{"type":"expr","name":"Placing the order clears the cart and shows the thank-you page","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/checkout\"), await $submit(\"form\"), $path() === \"/thank-you\" && $text(\"h1\") === \"Thanks for your order!\" && $cookie(\"cart\") === undefined)"},{"type":"expr","name":"After ordering, /checkout is guarded again","value":"(await $visit(\"/plants/pilea\"), await $submit(\"form\"), await $visit(\"/checkout\"), await $submit(\"form\"), await $visit(\"/checkout\"), $path() === \"/\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$nx-project-store$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$nx-final$cq$, $cq$Final Challenges$cq$, $cq$## Special files
+| File | Purpose |
+|---|---|
+| `page.jsx` | A page at that URL |
+| `layout.jsx` | Wraps pages below it |
+| `not-found.jsx` | Shown after `notFound()` |
+| `loading.jsx` | Shown while a page loads |
+| `error.jsx` | Shown when a page throws (`"use client"`) |
+| `route.js` | API endpoint (`GET`, `POST`, ...) |
+| `proxy.js` | Runs before matching routes (project root) |
+
+## Title template
+```jsx
+// app/layout.jsx
+export const metadata = {
+  title: { template: "%s | Riverlight Festival", default: "Riverlight Festival" },
+};
+```
+
+## Dynamic page with metadata
+```jsx
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const artist = await getArtist(slug);
+  return { title: artist ? artist.name : "Not found" };
+}
+
+export default async function ArtistPage({ params }) {
+  const { slug } = await params;
+  const artist = await getArtist(slug);
+  if (!artist) notFound();
+}
+```
+
+## Filtering with searchParams
+```jsx
+export default async function Home({ searchParams }) {
+  const { day } = await searchParams;
+}
+```
+```jsx
+<Link href="/?day=friday">Friday</Link>
+```
+
+## useActionState form
+```jsx
+"use client";
+import { useActionState } from "react";
+
+const [state, formAction] = useActionState(signGuestbook, { error: null });
+<form action={formAction}>...</form>
+```
+```js
+export async function signGuestbook(prevState, formData) {
+  if (!formData.get("name")) return { error: "Please enter your name." };
+  revalidatePath("/");
+  return { error: null };
+}
+```
+
+## Login and logout
+```js
+export async function login(formData) {
+  if (formData.get("code") !== process.env.STAFF_CODE) redirect("/login?error=1");
+  (await cookies()).set("staff", formData.get("name"), { httpOnly: true });
+  redirect("/dashboard");
+}
+```
+
+## Where code runs
+| Code | Runs on |
+|---|---|
+| Server Components, actions, route handlers, proxy | Server |
+| `"use client"` components | Browser (after a first render on the server) |$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-nx-event-site$cq$, $cq$mastery$cq$, $cq$Final: Festival Website$cq$, $cq$The Riverlight Festival needs its website, and you're the developer! Visitors want to browse the schedule, filter it by day, open a page for each artist, and get a friendly message when a link is wrong.
+
+This challenge uses routing, layouts, metadata, dynamic pages, `notFound()` and `searchParams`. The line-up is ready in the read-only `lib/festival.js`.$cq$, $cq$1. `app/layout.jsx`: a root layout with `<html lang="en">`, `<body>`, and a `<header>` containing a `Link` to `/` with the text `Riverlight Festival`. Export `metadata` with the title template `%s | Riverlight Festival` and the default title `Riverlight Festival`.
+2. `app/page.jsx`: an `h1` `Schedule`, links `All days` (`/`), `Friday` (`/?day=friday`) and `Saturday` (`/?day=saturday`), and a `<ul className="schedule">` with one `<li>` per artist from `getArtists(day)` (where `day` comes from the awaited `searchParams`). Each `li` holds a `Link` to `/artists/{slug}` with the artist's `name`.
+3. `app/artists/[slug]/page.jsx`: show the artist's `name` in an `h1` and `<p className="slot">{stage} stage, {time}</p>`. Call `notFound()` for unknown slugs. Add `generateMetadata` so the page title is the artist's name (the template adds the rest).
+4. `app/not-found.jsx`: show an `h1` `This stage is empty`.$cq$, $cq$In `generateMetadata`, await `params`, load the artist and return `{ title: artist ? artist.name : "Not found" }`.$cq$, $cq$==> app/layout.jsx <==
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+export default async function Home({ searchParams }) {
+  return (
+    <main>
+      <h1>Schedule</h1>
+    </main>
+  );
+}$cq$, $cq$==> lib/festival.js <==
+const artists = [
+  { slug: "the-paper-moons", name: "The Paper Moons", day: "friday", stage: "River", time: "18:00" },
+  { slug: "dj-saltwater", name: "DJ Saltwater", day: "friday", stage: "Forest", time: "21:30" },
+  { slug: "copper-choir", name: "Copper Choir", day: "saturday", stage: "River", time: "17:00" },
+  { slug: "nova-and-the-kites", name: "Nova and the Kites", day: "saturday", stage: "Meadow", time: "20:00" },
+];
+
+export async function getArtists(day) {
+  return day ? artists.filter((artist) => artist.day === day) : artists;
+}
+
+export async function getArtist(slug) {
+  return artists.find((artist) => artist.slug === slug) ?? null;
+}$cq$, $cq$[{"type":"expr","name":"The home page lists all 4 artists with the default title","value":"$$(\"ul.schedule li a\").length === 4 && $meta().title === \"Riverlight Festival\""},{"type":"expr","name":"The Saturday link shows only the 2 Saturday artists","value":"(await $click(\"a[href='/?day=saturday']\"), $url() === \"/?day=saturday\" && $$(\"ul.schedule li\").length === 2 && $text(\"ul.schedule\").includes(\"Copper Choir\"))"},{"type":"expr","name":"An artist page shows the name, slot and title","value":"(await $click(\"a[href='/artists/dj-saltwater']\"), $text(\"h1\") === \"DJ Saltwater\" && $text(\".slot\") === \"Forest stage, 21:30\" && $meta().title === \"DJ Saltwater | Riverlight Festival\")"},{"type":"expr","name":"Every page has the header link home","value":"(await $visit(\"/artists/copper-choir\"), $text(\"header a[href='/']\") === \"Riverlight Festival\")"},{"type":"expr","name":"An unknown artist shows This stage is empty","value":"(await $visit(\"/artists/mystery-band\"), $text(\"h1\") === \"This stage is empty\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nx-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-nx-guestbook$cq$, $cq$mastery$cq$, $cq$Final: Mountain Hut Guestbook$cq$, $cq$High on the Eagle Pass trail sits a cozy mountain hut, and hikers love leaving a note. Your job: build its online guestbook.
+
+Visitors fill in a form, a Server Action validates the input, friendly error messages appear without a page reload, and new entries show up in the list right away. You'll combine Server Components, a Client Component form with `useActionState`, a `"use server"` actions file and `revalidatePath`. The entries are stored by the read-only `lib/guestbook.js`.$cq$, $cq$1. `app/actions.js` (`"use server"`): `signGuestbook(prevState, formData)` reads `name` and `message` (both trimmed).
+   - No name: return `{ error: "Please enter your name." }`.
+   - Message shorter than 5 characters: return `{ error: "Messages need at least 5 characters." }`.
+   - Otherwise call `await addEntry(name, message)`, `revalidatePath("/")` and return `{ error: null }`.
+2. `components/GuestbookForm.jsx` (Client Component): use `useActionState(signGuestbook, { error: null })`. Render a form with inputs `name` and `message` and a button `Sign`. Show `<p className="error">{state.error}</p>` when there is an error.
+3. `app/page.jsx`: load `getEntries()`, show the `h1` `Guestbook ({count} entries)`, a `<ul className="entries">` with one `<li>` per entry as `<strong>{name}</strong>: {message}`, and the `<GuestbookForm />`.$cq$, $cq$`useActionState` comes from `react`: `const [state, formAction] = useActionState(signGuestbook, { error: null });` then `<form action={formAction}>`.$cq$, $cq$==> app/page.jsx <==
+import { getEntries } from "@/lib/guestbook";
+
+export default async function Home() {
+  return (
+    <main>
+      <h1>Guestbook</h1>
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+
+==> components/GuestbookForm.jsx <==
+"use client";
+
+export default function GuestbookForm() {
+  return <form></form>;
+}$cq$, $cq$==> lib/guestbook.js <==
+const entries = [
+  { id: 1, name: "Marta", message: "Best hot chocolate after a long climb!" },
+  { id: 2, name: "Jonas", message: "Saw two ibex on the ridge this morning." },
+];
+
+export async function getEntries() {
+  return entries;
+}
+
+export async function addEntry(name, message) {
+  entries.push({ id: entries.length + 1, name, message });
+}$cq$, $cq$[{"type":"expr","name":"The page shows 2 entries and the count in the heading","value":"$text(\"h1\") === \"Guestbook (2 entries)\" && $$(\"ul.entries li\").length === 2 && $text(\"ul.entries li\") === \"Marta: Best hot chocolate after a long climb!\""},{"type":"expr","name":"Signing adds a 3rd entry right away","value":"(await $type(\"input[name=name]\", \"Ana\"), await $type(\"input[name=message]\", \"Lovely sunrise!\"), await $submit(\"form\"), $$(\"ul.entries li\").length === 3 && $text(\"ul.entries li:last-child\") === \"Ana: Lovely sunrise!\" && $text(\"h1\") === \"Guestbook (3 entries)\")"},{"type":"expr","name":"A missing name shows Please enter your name.","value":"(await $type(\"input[name=message]\", \"Great views up here\"), await $submit(\"form\"), $text(\".error\") === \"Please enter your name.\" && $$(\"ul.entries li\").length === 2)"},{"type":"expr","name":"A short message shows Messages need at least 5 characters.","value":"(await $type(\"input[name=name]\", \"Leo\"), await $type(\"input[name=message]\", \"Hi\"), await $submit(\"form\"), $text(\".error\") === \"Messages need at least 5 characters.\" && $$(\"ul.entries li\").length === 2)"},{"type":"expr","name":"GuestbookForm is a Client Component","value":"$isClient(\"components/GuestbookForm.jsx\")"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nx-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-nx-dashboard$cq$, $cq$mastery$cq$, $cq$Final: Shelter Staff Dashboard$cq$, $cq$The Happy Paws animal shelter needs a staff dashboard. Volunteers sign in with their name and the staff code, see who is waiting for a home, and sign out at the end of their shift. The shelter's adoption website also needs a public API with the animal list.
+
+This is the full-stack finale: Server Actions with cookies and `redirect`, a proxy guarding private pages, environment variables, a Server Component reading data, and a route handler. The animals are in the read-only `lib/shelter.js`.$cq$, $cq$1. `app/actions.js`: `login(formData)` checks that `formData.get("code")` equals `process.env.STAFF_CODE`. If not, `redirect("/login?error=1")`. If it does, set a `staff` cookie to the trimmed `name` and `redirect("/dashboard")`. `logout()` deletes the `staff` cookie and redirects to `/login`.
+2. `proxy.js`: without a `staff` cookie, redirect to `/login`. Matcher: `/dashboard/:path*`.
+3. `app/login/page.jsx`: already has the form. Show `<p className="error">Wrong staff code</p>` when `searchParams` has `error`.
+4. `app/dashboard/page.jsx`: an `h1` `Hello, {name}` (from the cookie), `<p className="available">Available: {count}</p>` with the number of animals whose `status` is `"available"` (use `getAnimals()`), and a form with `action={logout}` and a button `Sign out`.
+5. `app/api/animals/route.js`: `GET` returns all animals as JSON, or only those with a matching `status` when the URL has `?status=`.$cq$, $cq$In the dashboard: `const animals = await getAnimals();` then `animals.filter((a) => a.status === "available").length`.$cq$, $cq$==> app/page.jsx <==
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Happy Paws Shelter</h1>
+      <Link href="/dashboard">Staff dashboard</Link>
+    </main>
+  );
+}
+
+==> app/login/page.jsx <==
+import { login } from "@/app/actions";
+
+export default async function LoginPage({ searchParams }) {
+  return (
+    <main>
+      <h1>Staff Login</h1>
+      <form action={login}>
+        <input name="name" placeholder="Your name" required />
+        <input name="code" type="password" placeholder="Staff code" required />
+        <button>Sign in</button>
+      </form>
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+
+export async function login(formData) {}
+
+export async function logout() {}$cq$, $cq$==> .env.local <==
+STAFF_CODE=wagging-tails-9
+
+==> lib/shelter.js <==
+const animals = [
+  { id: 1, name: "Biscuit", species: "dog", status: "available" },
+  { id: 2, name: "Pepper", species: "cat", status: "adopted" },
+  { id: 3, name: "Juniper", species: "rabbit", status: "available" },
+  { id: 4, name: "Moose", species: "dog", status: "available" },
+  { id: 5, name: "Clementine", species: "cat", status: "adopted" },
+];
+
+export async function getAnimals() {
+  return animals;
+}$cq$, $cq$[{"type":"expr","name":"/dashboard without a cookie redirects to /login","value":"(await $visit(\"/dashboard\"), $path() === \"/login\")"},{"type":"expr","name":"The right code opens the dashboard with the name and Available: 3","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Sam\"), await $type(\"input[name=code]\", \"wagging-tails-9\"), await $submit(\"form\"), $path() === \"/dashboard\" && $text(\"h1\") === \"Hello, Sam\" && $text(\".available\") === \"Available: 3\")"},{"type":"expr","name":"A wrong code shows Wrong staff code and sets no cookie","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Sam\"), await $type(\"input[name=code]\", \"meow\"), await $submit(\"form\"), $path() === \"/login\" && $text(\".error\") === \"Wrong staff code\" && $cookie(\"staff\") === undefined)"},{"type":"expr","name":"The API returns all 5 animals, or the 3 available ones with ?status=available","value":"(await $fetch(\"/api/animals\")).json?.length === 5 && ((r) => r.json?.length === 3 && r.json.every((a) => a.status === \"available\"))(await $fetch(\"/api/animals?status=available\"))"},{"type":"expr","name":"Signing out deletes the cookie and guards the dashboard again","value":"(await $visit(\"/login\"), await $type(\"input[name=name]\", \"Sam\"), await $type(\"input[name=code]\", \"wagging-tails-9\"), await $submit(\"form\"), await $submit(\"form\"), await $visit(\"/dashboard\"), $path() === \"/login\" && $cookie(\"staff\") === undefined)"}]$cq$::jsonb, 40, 10
+from public.chapters where slug = $cq$nx-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 2, $cq$nextjs-advanced$cq$, $cq$Advanced Next.js$cq$, $cq$Caching and revalidation, streaming, parallel and intercepting routes, authentication and databases.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
+insert into public.courses (path_id, step, slug, title, description, language)
+select id, 3, $cq$nextjs-projects$cq$, $cq$Full-Stack Projects$cq$, $cq$Build and deploy a SaaS dashboard, a store with checkout and a content site.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

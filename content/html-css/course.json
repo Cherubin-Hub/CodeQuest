@@ -1,0 +1,208 @@
+{
+  "path": {
+    "slug": "html-css",
+    "title": "HTML & CSS",
+    "description": "Build real web pages: HTML structure, links, images, tables and forms, then CSS styling, the box model, flexbox, grid, responsive design and animation."
+  },
+  "language": "html",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "html-css-fundamentals",
+      "title": "HTML & CSS Fundamentals",
+      "description": "Structure pages with HTML, style them with CSS, lay them out with flexbox and grid, and make them responsive, with two small projects.",
+      "chapters": [
+        {
+          "slug": "hc-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "hc-hello",
+            "hc-tags-elements",
+            "hc-document-structure"
+          ]
+        },
+        {
+          "slug": "hc-text",
+          "title": "Text Content",
+          "lessons": [
+            "hc-headings",
+            "hc-paragraphs-breaks",
+            "hc-bold-italic",
+            "hc-lists",
+            "hc-nested-lists",
+            "mastery-hc-text"
+          ]
+        },
+        {
+          "slug": "hc-links-images",
+          "title": "Links and Images",
+          "lessons": [
+            "hc-links",
+            "hc-link-targets",
+            "hc-images",
+            "hc-image-size-alt",
+            "hc-figure",
+            "recap-hc-links-images"
+          ]
+        },
+        {
+          "slug": "hc-semantic",
+          "title": "Semantic Structure",
+          "lessons": [
+            "hc-header-footer",
+            "hc-nav-main",
+            "hc-article-section",
+            "hc-div-span",
+            "mastery-hc-semantic"
+          ]
+        },
+        {
+          "slug": "hc-tables-forms",
+          "title": "Tables and Forms",
+          "lessons": [
+            "hc-tables",
+            "hc-table-headers",
+            "hc-forms-inputs",
+            "hc-labels",
+            "hc-buttons-select",
+            "recap-hc-tables-forms"
+          ]
+        },
+        {
+          "slug": "hc-css-basics",
+          "title": "CSS Basics",
+          "lessons": [
+            "hc-style-tag",
+            "hc-selectors",
+            "hc-classes-ids",
+            "hc-colors",
+            "hc-inline-styles",
+            "mastery-hc-css-basics"
+          ]
+        },
+        {
+          "slug": "hc-text-styling",
+          "title": "Text Styling",
+          "lessons": [
+            "hc-font-family",
+            "hc-font-size-weight",
+            "hc-text-align-decoration",
+            "hc-line-height-spacing",
+            "recap-hc-text-styling"
+          ]
+        },
+        {
+          "slug": "hc-box-model",
+          "title": "The Box Model",
+          "lessons": [
+            "hc-box-model-intro",
+            "hc-padding",
+            "hc-margin",
+            "hc-borders-radius",
+            "hc-width-box-sizing",
+            "mastery-hc-box-model"
+          ]
+        },
+        {
+          "slug": "hc-project-card",
+          "title": "Project: Profile Card",
+          "lessons": [
+            "hc-card-1",
+            "hc-card-2",
+            "hc-card-3",
+            "hc-card-4"
+          ]
+        },
+        {
+          "slug": "hc-selectors",
+          "title": "Selectors Deep Dive",
+          "lessons": [
+            "hc-combinators",
+            "hc-pseudo-classes",
+            "hc-pseudo-elements",
+            "hc-specificity",
+            "recap-hc-selectors"
+          ]
+        },
+        {
+          "slug": "hc-flexbox",
+          "title": "Flexbox",
+          "lessons": [
+            "hc-flex-container",
+            "hc-justify-content",
+            "hc-align-items",
+            "hc-flex-wrap-gap",
+            "hc-flex-grow",
+            "mastery-hc-flexbox"
+          ]
+        },
+        {
+          "slug": "hc-grid",
+          "title": "CSS Grid",
+          "lessons": [
+            "hc-grid-columns",
+            "hc-grid-fr-repeat",
+            "hc-grid-gap-span",
+            "hc-grid-areas",
+            "recap-hc-grid"
+          ]
+        },
+        {
+          "slug": "hc-responsive",
+          "title": "Responsive Design",
+          "lessons": [
+            "hc-relative-units",
+            "hc-media-queries",
+            "hc-responsive-images",
+            "hc-mobile-first",
+            "mastery-hc-responsive"
+          ]
+        },
+        {
+          "slug": "hc-polish",
+          "title": "Variables, Transitions and Animation",
+          "lessons": [
+            "hc-css-variables",
+            "hc-hover-transitions",
+            "hc-transforms",
+            "hc-keyframes",
+            "recap-hc-polish"
+          ]
+        },
+        {
+          "slug": "hc-project-landing",
+          "title": "Project: Landing Page",
+          "lessons": [
+            "hc-landing-1",
+            "hc-landing-2",
+            "hc-landing-3",
+            "hc-landing-4"
+          ]
+        },
+        {
+          "slug": "hc-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-hc-blog-post",
+            "final-hc-pricing-table",
+            "final-hc-photo-gallery"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "html-css-layouts",
+      "title": "Modern Layouts",
+      "description": "Advanced grid and flexbox patterns, container queries, accessibility and design systems.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "html-css-projects",
+      "title": "Portfolio Projects",
+      "description": "Build and publish a multi-page portfolio, a blog theme and a product site.",
+      "chapters": []
+    }
+  ]
+}

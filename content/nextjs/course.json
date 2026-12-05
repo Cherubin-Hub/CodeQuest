@@ -1,0 +1,175 @@
+{
+  "path": {
+    "slug": "nextjs",
+    "title": "Next.js",
+    "description": "Build full-stack React apps with the App Router: file-based routes, layouts, Server and Client Components, data fetching, Server Actions and route handlers."
+  },
+  "language": "nextjs",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "nextjs-fundamentals",
+      "title": "Next.js Fundamentals",
+      "description": "Routes, layouts and metadata, Server and Client Components, data fetching, navigation, styling, Server Actions, route handlers, cookies and proxy.",
+      "chapters": [
+        {
+          "slug": "nx-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "nx-hello",
+            "nx-jsx-pages",
+            "nx-project-structure"
+          ]
+        },
+        {
+          "slug": "nx-routing",
+          "title": "Routing",
+          "lessons": [
+            "nx-pages-routes",
+            "nx-nested-routes",
+            "nx-link",
+            "nx-dynamic-routes",
+            "nx-catch-all",
+            "nx-route-groups-private",
+            "mastery-nx-routing"
+          ]
+        },
+        {
+          "slug": "nx-layouts",
+          "title": "Layouts and Metadata",
+          "lessons": [
+            "nx-root-layout",
+            "nx-nested-layouts",
+            "nx-metadata",
+            "nx-generate-metadata",
+            "nx-not-found",
+            "recap-nx-layouts"
+          ]
+        },
+        {
+          "slug": "nx-server-client",
+          "title": "Server and Client Components",
+          "lessons": [
+            "nx-server-components",
+            "nx-use-client",
+            "nx-composition",
+            "nx-children-pattern",
+            "nx-boundary-rules",
+            "mastery-nx-server-client"
+          ]
+        },
+        {
+          "slug": "nx-data",
+          "title": "Fetching Data",
+          "lessons": [
+            "nx-async-pages",
+            "nx-search-params",
+            "nx-loading-ui",
+            "nx-error-ui",
+            "nx-parallel-data",
+            "recap-nx-data"
+          ]
+        },
+        {
+          "slug": "nx-project-blog",
+          "title": "Project: Recipe Blog",
+          "lessons": [
+            "nx-blog-1",
+            "nx-blog-2",
+            "nx-blog-3",
+            "nx-blog-4"
+          ]
+        },
+        {
+          "slug": "nx-navigation",
+          "title": "Navigation",
+          "lessons": [
+            "nx-use-router",
+            "nx-use-pathname",
+            "nx-use-search-params",
+            "nx-redirect",
+            "recap-nx-navigation"
+          ]
+        },
+        {
+          "slug": "nx-styling",
+          "title": "Styling",
+          "lessons": [
+            "nx-global-css",
+            "nx-css-modules",
+            "nx-next-font",
+            "nx-next-image",
+            "recap-nx-styling"
+          ]
+        },
+        {
+          "slug": "nx-actions",
+          "title": "Server Actions",
+          "lessons": [
+            "nx-first-action",
+            "nx-form-data",
+            "nx-revalidate",
+            "nx-inline-actions",
+            "nx-use-action-state",
+            "mastery-nx-actions"
+          ]
+        },
+        {
+          "slug": "nx-route-handlers",
+          "title": "Route Handlers",
+          "lessons": [
+            "nx-get-handler",
+            "nx-post-handler",
+            "nx-dynamic-handlers",
+            "nx-client-fetch",
+            "recap-nx-route-handlers"
+          ]
+        },
+        {
+          "slug": "nx-auth-basics",
+          "title": "Cookies and Proxy",
+          "lessons": [
+            "nx-cookies-read",
+            "nx-cookies-write",
+            "nx-proxy",
+            "nx-env-vars",
+            "mastery-nx-auth-basics"
+          ]
+        },
+        {
+          "slug": "nx-project-store",
+          "title": "Project: Plant Shop",
+          "lessons": [
+            "nx-store-1",
+            "nx-store-2",
+            "nx-store-3",
+            "nx-store-4"
+          ]
+        },
+        {
+          "slug": "nx-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-nx-event-site",
+            "final-nx-guestbook",
+            "final-nx-dashboard"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "nextjs-advanced",
+      "title": "Advanced Next.js",
+      "description": "Caching and revalidation, streaming, parallel and intercepting routes, authentication and databases.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "nextjs-projects",
+      "title": "Full-Stack Projects",
+      "description": "Build and deploy a SaaS dashboard, a store with checkout and a content site.",
+      "chapters": []
+    }
+  ]
+}

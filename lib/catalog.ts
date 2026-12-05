@@ -40,6 +40,9 @@ export const JOURNEY_ICONS: Record<string, string> = {
   react: "⚛️",
   typescript: "🔷",
   "react-native": "📱",
+  "html-css": "🌐",
+  nodejs: "🟩",
+  nextjs: "▲",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -73,18 +76,18 @@ export const SECTIONS: CatalogSection[] = [
     title: "Web",
     blurb: "Build websites and web apps, from the first tag to full frameworks.",
     topics: [
-      { slug: "html", title: "HTML", badge: "<>", color: "#e34f26" },
-      { slug: "css", title: "CSS", badge: "{}", color: "#2965f1" },
+      { slug: "html", title: "HTML", badge: "<>", color: "#e34f26", available: true, journey: "html-css" },
+      { slug: "css", title: "CSS", badge: "{}", color: "#2965f1", available: true, journey: "html-css" },
       { slug: "javascript", title: "JavaScript", badge: "JS", color: "#f7df1e", ink: "#1d1e20", available: true, journey: "software-engineer" },
       { slug: "typescript", title: "TypeScript", badge: "TS", color: "#3178c6", available: true, journey: "typescript" },
       { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb", available: true, journey: "react" },
-      { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000" },
+      { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000", available: true, journey: "nextjs" },
       { slug: "angular", title: "Angular", badge: "A", color: "#c3002f" },
       { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883" },
       { slug: "tailwind", title: "Tailwind CSS", badge: "~", color: "#0f172a", ink: "#38bdf8" },
       { slug: "php", title: "PHP", badge: "php", color: "#777bb4" },
       { slug: "django", title: "Django", badge: "dj", color: "#0c4b33" },
-      { slug: "nodejs", title: "Node.js", badge: "N", color: "#3c873a" },
+      { slug: "nodejs", title: "Node.js", badge: "N", color: "#3c873a", available: true, journey: "nodejs" },
       { slug: "aspnet", title: "ASP.NET Core", badge: ".N", color: "#512bd4" },
     ],
   },

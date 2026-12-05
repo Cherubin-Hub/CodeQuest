@@ -13,7 +13,9 @@ export type LessonTest =
   | { type: "columns"; name: string; value: string } // last result's column names, comma separated
   // TypeScript only (lib/runner/tsHarness.ts):
   | { type: "typeok"; name: string; value: string } // learner code + this line type-checks
-  | { type: "typeerror"; name: string; value: string }; // learner code + this line has a type error in that line
+  | { type: "typeerror"; name: string; value: string } // learner code + this line has a type error in that line
+  // Node.js only (lib/runner/nodeHarness.ts):
+  | { type: "exitcode"; name: string; value: string }; // the process exit code equals value
 
 export type TestResult = { name: string; passed: boolean; message?: string };
 

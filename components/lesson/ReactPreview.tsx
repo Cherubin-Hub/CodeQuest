@@ -2,9 +2,13 @@
 
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
-import { LOAD_TIMEOUT_MS, RUN_TIMEOUT_MS, sandboxDocument, type RunRequest, type SandboxMessage } from "@/lib/runner/reactSandbox";
+import { LOAD_TIMEOUT_MS, RUN_TIMEOUT_MS, sandboxDocument, type SandboxMessage } from "@/lib/runner/reactSandbox";
+import { nextSandboxDocument } from "@/lib/runner/nextSandbox";
 
-export type ReactPreviewHandle = { run: (code: string, tests: LessonTest[]) => Promise<RunResult> };
+export type ReactPreviewHandle = { run: (code: string, tests: LessonTest[], setup?: string) => Promise<RunResult> };
+
+// What the sandbox page receives: compiled React code, or (Next.js) every file of the project.
+type RunRequest = { tests: LessonTest[] } & Record<string, unknown>;
 
 type Pending = { request: RunRequest; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout>; ready: boolean };
 
@@ -16,16 +20,21 @@ export function ReactPreview({
   ref,
   onLog,
   native = false,
+  next = false,
 }: {
   ref: Ref<ReactPreviewHandle>;
   onLog: (line: string) => void;
   /** React Native lessons: react-native-web on a phone-sized screen. */
   native?: boolean;
+  /** Next.js lessons: the App Router simulation with a small browser bar. */
+  next?: boolean;
 }) {
   const [frameKey, setFrameKey] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const pending = useRef<Pending | null>(null);
-  const srcDoc = useMemo(() => sandboxDocument(native), [native]);
+  const srcDoc = useMemo(() => (next ? nextSandboxDocument() : sandboxDocument(native)), [native, next]);
+  // Next.js runs start a fresh app for every test, so they get a little longer.
+  const runTimeout = next ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
   const onLogRef = useRef(onLog);
   useEffect(() => {
     onLogRef.current = onLog;
@@ -49,8 +58,8 @@ export function ReactPreview({
         clearTimeout(p.timer);
         p.timer = setTimeout(() => {
           setFrameKey((k) => k + 1); // throw away the stuck page
-          settle(failed(p.request.tests, `Timed out after ${RUN_TIMEOUT_MS / 1000}s — is your code stuck in a loop?`, true));
-        }, RUN_TIMEOUT_MS);
+          settle(failed(p.request.tests, `Timed out after ${runTimeout / 1000}s — is your code stuck in a loop?`, true));
+        }, runTimeout);
         frameRef.current.contentWindow?.postMessage({ type: "cq-run", ...p.request }, "*");
       } else if (msg?.type === "cq-result" && p?.ready) {
         settle(msg.result);
@@ -60,17 +69,23 @@ export function ReactPreview({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [settle]);
+  }, [settle, runTimeout]);
 
   useImperativeHandle(
     ref,
     () => ({
-      run: async (code, tests) => {
-        const { compileReact } = await import("@/lib/runner/compileReact");
-        const c = compileReact(code);
+      run: async (code, tests, setup = "") => {
+        let request: RunRequest;
+        if (next) {
+          const { compileModules } = await import("@/lib/runner/compileModules");
+          request = { files: compileModules(code, setup, "nextjs"), source: code, tests };
+        } else {
+          const { compileReact } = await import("@/lib/runner/compileReact");
+          const c = compileReact(code);
+          request = { compiled: c.code, source: code, tests, compileError: c.error };
+        }
         if (pending.current) settle(failed(pending.current.request.tests, "Cancelled by a newer run."));
         return new Promise<RunResult>((resolve) => {
-          const request: RunRequest = { compiled: c.code, source: code, tests, compileError: c.error };
           const timer = setTimeout(() => {
             setFrameKey((k) => k + 1);
             settle(failed(tests, "React took too long to load. Check your connection and try again.", true));
@@ -80,7 +95,7 @@ export function ReactPreview({
         });
       },
     }),
-    [settle],
+    [settle, next],
   );
 
   if (frameKey === 0) {

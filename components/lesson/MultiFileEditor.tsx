@@ -1,0 +1,141 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { FilePlus2, Lock, X } from "lucide-react";
+import CodeEditor, { languageForFile } from "./CodeEditor";
+import { cleanName, joinFiles, splitFiles, DEFAULT_FILE } from "@/lib/runner/files";
+
+/**
+ * The editor for Node.js and Next.js lessons: one tab per file. Learners can add files (a new
+ * route is a new file in Next.js) and remove ones they added. The lesson's data files (its setup)
+ * are shown as read-only tabs.
+ */
+export default function MultiFileEditor({
+  value,
+  onChange,
+  language,
+  setup,
+  starter,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  language: "node" | "nextjs";
+  setup: string;
+  /** The lesson's starter code: its files can't be deleted (Reset brings everything back anyway). */
+  starter: string;
+}) {
+  const def = DEFAULT_FILE[language];
+  const files = useMemo(() => splitFiles(value, def), [value, def]);
+  const fixtures = useMemo(() => (setup.trim() ? splitFiles(setup, "data.txt") : []), [setup]);
+  const [active, setActive] = useState<string>(() => files[0]?.name ?? def);
+  const [adding, setAdding] = useState(false);
+  const [draftName, setDraftName] = useState("");
+  const [nameError, setNameError] = useState<string | null>(null);
+
+  const learnerFile = files.find((f) => f.name === active);
+  const fixture = learnerFile ? null : fixtures.find((f) => f.name === active);
+  const current = learnerFile ?? fixture ?? files[0];
+  const starterNames = useMemo(() => new Set(splitFiles(starter, def).map((f) => f.name)), [starter, def]);
+
+  const update = (content: string) => {
+    onChange(joinFiles(files.map((f) => (f.name === current.name ? { ...f, content } : f)), def));
+  };
+  const remove = (name: string) => {
+    const rest = files.filter((f) => f.name !== name);
+    onChange(joinFiles(rest, def));
+    if (active === name) setActive(rest[0]?.name ?? def);
+  };
+  const add = () => {
+    const name = cleanName(draftName);
+    const taken = files.some((f) => f.name === name) || fixtures.some((f) => f.name === name);
+    if (!name) return setAdding(false);
+    if (!/^[\w@.()[\]\-/]+\.[a-z]+$/i.test(name) || /\/\//.test(name)) return setNameError("Use a path like app/about/page.jsx");
+    if (taken) return setNameError("That file already exists");
+    onChange(joinFiles([...files, { name, content: "" }], def));
+    setActive(name);
+    setAdding(false);
+    setDraftName("");
+    setNameError(null);
+  };
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex shrink-0 items-center gap-0.5 overflow-x-auto border-b border-line bg-panel px-1.5 py-1 font-mono text-xs">
+        {files.map((f) => (
+          <div
+            key={f.name}
+            className={`group flex shrink-0 items-center rounded-md ${f.name === current.name ? "bg-sunken text-ink" : "text-muted hover:bg-card hover:text-ink"}`}
+          >
+            <button type="button" onClick={() => setActive(f.name)} className="px-2 py-1" title={f.name}>
+              {f.name}
+            </button>
+            {files.length > 1 && !starterNames.has(f.name) && (
+              <button
+                type="button"
+                onClick={() => remove(f.name)}
+                className="mr-1 rounded p-0.5 text-faint opacity-0 hover:text-red-400 group-hover:opacity-100"
+                aria-label={`Delete ${f.name}`}
+                title="Delete file"
+              >
+                <X size={12} />
+              </button>
+            )}
+          </div>
+        ))}
+        {fixtures.map((f) => (
+          <button
+            key={"fixture:" + f.name}
+            type="button"
+            onClick={() => setActive(f.name)}
+            title={`${f.name} (part of the lesson, read-only)`}
+            className={`flex shrink-0 items-center gap-1 rounded-md px-2 py-1 ${f.name === current.name ? "bg-sunken text-ink" : "text-faint hover:bg-card hover:text-muted"}`}
+          >
+            <Lock size={11} /> {f.name}
+          </button>
+        ))}
+        {adding ? (
+          <form
+            className="flex shrink-0 items-center gap-1 pl-1"
+            onSubmit={(e) => {
+              e.preventDefault();
+              add();
+            }}
+          >
+            <input
+              autoFocus
+              value={draftName}
+              onChange={(e) => {
+                setDraftName(e.target.value);
+                setNameError(null);
+              }}
+              onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
+              onBlur={() => !draftName && setAdding(false)}
+              placeholder={language === "nextjs" ? "app/about/page.jsx" : "utils.js"}
+              aria-label="New file name"
+              className="w-44 rounded border border-line bg-sunken px-1.5 py-0.5 text-ink outline-none focus:border-primary"
+            />
+            {nameError && <span className="font-sans text-[11px] text-red-300">{nameError}</span>}
+          </form>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setAdding(true)}
+            className="ml-0.5 flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-sans font-bold text-faint hover:bg-card hover:text-ink"
+            title="New file"
+          >
+            <FilePlus2 size={13} /> New file
+          </button>
+        )}
+      </div>
+      <div className="min-h-0 flex-1">
+        <CodeEditor
+          key={current.name + (fixture ? ":ro" : "")}
+          value={current.content}
+          onChange={fixture ? () => {} : update}
+          language={languageForFile(current.name)}
+          readOnly={!!fixture}
+        />
+      </div>
+    </div>
+  );
+}

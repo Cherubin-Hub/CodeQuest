@@ -7,6 +7,8 @@ import type { CodeMarker } from "@/lib/runner/harness";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { sql, SQLite } from "@codemirror/lang-sql";
+import { html } from "@codemirror/lang-html";
+import { css } from "@codemirror/lang-css";
 import { vscodeDark, vscodeLight } from "@uiw/codemirror-theme-vscode";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { EditorView } from "@codemirror/view";
@@ -26,17 +28,41 @@ const EXTENSIONS = {
   react: [javascript({ jsx: true }), theme],
   typescript: [javascript({ typescript: true }), theme],
   "react-native": [javascript({ jsx: true }), theme],
+  html: [html(), theme],
+  node: [javascript(), theme],
+  nextjs: [javascript({ jsx: true }), theme],
+  // Per-file modes for multi-file lessons.
+  jsx: [javascript({ jsx: true }), theme],
+  ts: [javascript({ typescript: true }), theme],
+  tsx: [javascript({ jsx: true, typescript: true }), theme],
+  css: [css(), theme],
+  text: [theme],
 };
+
+export type EditorLanguage = keyof typeof EXTENSIONS;
+
+/** The editor mode for a file in a multi-file lesson. */
+export function languageForFile(name: string): EditorLanguage {
+  if (/\.(c|m)?js$|\.json$/.test(name)) return "javascript";
+  if (/\.jsx$/.test(name)) return "jsx";
+  if (/\.ts$/.test(name)) return "ts";
+  if (/\.tsx$/.test(name)) return "tsx";
+  if (/\.css$/.test(name)) return "css";
+  if (/\.html?$/.test(name)) return "html";
+  return "text";
+}
 
 export default function CodeEditor({
   value,
   onChange,
   language = "javascript",
   markers,
+  readOnly = false,
 }: {
   value: string;
   onChange: (v: string) => void;
-  language?: keyof typeof EXTENSIONS;
+  language?: EditorLanguage;
+  readOnly?: boolean;
   /** Errors to underline (TypeScript type errors from the last run). */
   markers?: CodeMarker[];
 }) {
@@ -58,6 +84,8 @@ export default function CodeEditor({
       onChange={onChange}
       theme={light ? vscodeLight : vscodeDark}
       extensions={EXTENSIONS[language]}
+      readOnly={readOnly}
+      editable={!readOnly}
       height="100%"
       className="h-full"
       basicSetup={{ foldGutter: false, highlightActiveLine: true, autocompletion: true }}

@@ -6,6 +6,9 @@
 //      npm run content:verify -- --path react a b   (only these lessons from content/react)
 //      npm run content:verify -- --path typescript a b (only these lessons from content/typescript)
 //      npm run content:verify -- --path react-native a b (only these lessons from content/react-native)
+//      npm run content:verify -- --path html-css a b (only these lessons from content/html-css)
+//      npm run content:verify -- --path nodejs a b   (only these lessons from content/nodejs)
+//      npm run content:verify -- --path nextjs a b   (only these lessons from content/nextjs)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -14,6 +17,10 @@ import { PY_RUNNER } from "../lib/runner/pyHarness.ts";
 import { SQL_RUNNER } from "../lib/runner/sqlHarness.ts";
 import { REACT_RUNNER } from "../lib/runner/reactHarness.ts";
 import { compileReact } from "../lib/runner/compileReact.ts";
+import { makeHtmlRunner } from "../lib/runner/htmlHarness.ts";
+import { NODE_RUNNER } from "../lib/runner/nodeHarness.ts";
+import { NEXT_RUNNER } from "../lib/runner/nextHarness.ts";
+import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
 import { loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
 
@@ -99,6 +106,15 @@ function getReactRunner(native = false): Runner {
   });
 }
 
+let htmlRunner: Runner | null = null;
+function getHtmlRunner(): Runner {
+  if (htmlRunner) return htmlRunner;
+  const { window } = getDomEnv();
+  const parser = new (window as unknown as { DOMParser: typeof DOMParser }).DOMParser();
+  htmlRunner = makeHtmlRunner((src) => parser.parseFromString(src, "text/html"));
+  return htmlRunner;
+}
+
 let tsRunner: Runner | null = null;
 function getTsRunner(): Runner {
   if (tsRunner) return tsRunner;
@@ -125,6 +141,45 @@ function getTsRunner(): Runner {
     return finishTsRun(code, tests, c, runtime as RunResult | null);
   };
   return tsRunner;
+}
+
+let nodeRunner: Runner | null = null;
+function getNodeRunner(): Runner {
+  if (nodeRunner) return nodeRunner;
+  const run = new Function(`${NODE_RUNNER}; return __cq_node_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult>;
+  const env = {
+    macrotask: (fn: () => void) => setImmediate(fn),
+    onRejection: (handler: (reason: unknown) => void) => {
+      const h = (reason: unknown) => handler(reason);
+      process.on("unhandledRejection", h);
+      return () => process.off("unhandledRejection", h);
+    },
+  };
+  return (nodeRunner = (code, tests, setup) => run(env, compileModules(code, setup, "node"), code, tests));
+}
+
+let nextRunner: Runner | null = null;
+function getNextRunner(): Runner {
+  if (nextRunner) return nextRunner;
+  const run = new Function(`${NEXT_RUNNER}; return __cq_next_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const env = getDomEnv();
+  const g = globalThis as Record<string, unknown>;
+  return (nextRunner = async (code, tests, setup) => {
+    // React builds FormData from a <form> element, so it needs jsdom's FormData, not Node's.
+    const nodeFormData = g.FormData;
+    g.FormData = (env.window as unknown as { FormData: unknown }).FormData;
+    try {
+      const r = await run(env, compileModules(code, setup, "nextjs"), code, tests);
+      r.unmount();
+      return { logs: r.logs, error: r.error, results: r.results };
+    } finally {
+      g.FormData = nodeFormData;
+    }
+  });
 }
 
 // ---- pick lessons ----
@@ -154,7 +209,7 @@ if (args.length) {
 let failures = 0;
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

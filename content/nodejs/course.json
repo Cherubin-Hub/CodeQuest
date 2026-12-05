@@ -1,0 +1,175 @@
+{
+  "path": {
+    "slug": "nodejs",
+    "title": "Node.js",
+    "description": "Run JavaScript outside the browser: modules, files, async code and events, then HTTP servers, Express, middleware and REST APIs."
+  },
+  "language": "node",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "nodejs-fundamentals",
+      "title": "Node.js Fundamentals",
+      "description": "Modules, the file system, async code and events, then servers with http and Express, middleware and a REST API that saves its data.",
+      "chapters": [
+        {
+          "slug": "nd-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "nd-hello",
+            "nd-console",
+            "nd-process"
+          ]
+        },
+        {
+          "slug": "nd-modules",
+          "title": "Modules",
+          "lessons": [
+            "nd-commonjs",
+            "nd-esm",
+            "nd-builtin-modules",
+            "nd-json-modules",
+            "nd-module-scope",
+            "mastery-nd-modules"
+          ]
+        },
+        {
+          "slug": "nd-path-fs",
+          "title": "Files and Paths",
+          "lessons": [
+            "nd-path",
+            "nd-read-files",
+            "nd-write-files",
+            "nd-fs-errors",
+            "nd-directories",
+            "recap-nd-path-fs"
+          ]
+        },
+        {
+          "slug": "nd-async",
+          "title": "Asynchronous Node",
+          "lessons": [
+            "nd-event-loop",
+            "nd-callbacks",
+            "nd-promises",
+            "nd-async-await",
+            "nd-promise-all",
+            "mastery-nd-async"
+          ]
+        },
+        {
+          "slug": "nd-events",
+          "title": "Events",
+          "lessons": [
+            "nd-event-emitter",
+            "nd-once-off",
+            "nd-custom-emitter",
+            "nd-error-events",
+            "recap-nd-events"
+          ]
+        },
+        {
+          "slug": "nd-project-cli",
+          "title": "Project: Notes CLI",
+          "lessons": [
+            "nd-cli-1",
+            "nd-cli-2",
+            "nd-cli-3",
+            "nd-cli-4"
+          ]
+        },
+        {
+          "slug": "nd-http",
+          "title": "HTTP Servers",
+          "lessons": [
+            "nd-http-server",
+            "nd-routing-urls",
+            "nd-status-headers",
+            "nd-json-responses",
+            "nd-request-body",
+            "mastery-nd-http"
+          ]
+        },
+        {
+          "slug": "nd-express",
+          "title": "Express Basics",
+          "lessons": [
+            "nd-express-intro",
+            "nd-route-params",
+            "nd-query-strings",
+            "nd-express-json",
+            "nd-express-router",
+            "recap-nd-express"
+          ]
+        },
+        {
+          "slug": "nd-middleware",
+          "title": "Middleware",
+          "lessons": [
+            "nd-middleware-intro",
+            "nd-middleware-order",
+            "nd-validation",
+            "nd-error-handling",
+            "mastery-nd-middleware"
+          ]
+        },
+        {
+          "slug": "nd-rest-api",
+          "title": "Building a REST API",
+          "lessons": [
+            "nd-crud-read",
+            "nd-crud-create",
+            "nd-crud-update",
+            "nd-crud-delete",
+            "nd-filtering",
+            "recap-nd-rest-api"
+          ]
+        },
+        {
+          "slug": "nd-persistence",
+          "title": "Saving Data",
+          "lessons": [
+            "nd-json-store",
+            "nd-async-store",
+            "nd-env-config",
+            "nd-fetch-api",
+            "mastery-nd-persistence"
+          ]
+        },
+        {
+          "slug": "nd-project-api",
+          "title": "Project: Recipe API",
+          "lessons": [
+            "nd-api-1",
+            "nd-api-2",
+            "nd-api-3",
+            "nd-api-4"
+          ]
+        },
+        {
+          "slug": "nd-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-nd-log-analyzer",
+            "final-nd-url-shortener",
+            "final-nd-task-board-api"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "nodejs-advanced",
+      "title": "Advanced Node.js",
+      "description": "Streams, testing with node:test, authentication, databases and background jobs.",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "nodejs-projects",
+      "title": "Backend Projects",
+      "description": "Build and deploy a chat server, a file uploader and a full API with users.",
+      "chapters": []
+    }
+  ]
+}

@@ -14,9 +14,9 @@ import type { LessonTest } from "../lib/runner/harness.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs"];
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs";
 
 export type Lesson = {
   slug: string;
@@ -44,7 +44,7 @@ export type Content = {
   missions: Mission[];
 };
 
-const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode", "result", "rows", "columns", "typeok", "typeerror"]);
+const TEST_TYPES = new Set(["output", "includes", "expr", "code", "nocode", "result", "rows", "columns", "typeok", "typeerror", "exitcode"]);
 
 export function parseLesson(slug: string, position: number, dir = ""): Lesson {
   const file = join(contentRoot, dir, "lessons", `${slug}.md`);
