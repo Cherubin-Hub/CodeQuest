@@ -71,8 +71,8 @@ export function StatPopover({
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={label}
-        className={`flex items-center gap-1 rounded-lg px-2 py-1 transition-colors hover:bg-card-2 ${
-          open ? "bg-card-2" : ""
+        className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-[5px] font-black transition-colors hover:border-faint ${
+          open ? "border-faint bg-card-2" : "border-line bg-card"
         } ${triggerClassName}`}
       >
         {trigger}
@@ -84,7 +84,7 @@ export function StatPopover({
           id={panelId}
           role="dialog"
           aria-label={label}
-          className={`animate-pop absolute right-0 top-full z-40 mt-2 rounded-xl border border-line-2 bg-card shadow-2xl shadow-black/50 ${panelClassName}`}
+          className={`animate-pop absolute right-0 top-full z-40 mt-2 rounded-2xl border-2 border-line bg-card shadow-2xl shadow-black/40 ${panelClassName}`}
         >
           {children(() => setOpen(false))}
         </div>

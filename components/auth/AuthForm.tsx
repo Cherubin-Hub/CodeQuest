@@ -5,7 +5,7 @@ import { useActionState, useState } from "react";
 import { AtSign, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { signIn, signUp, type FormState } from "@/app/actions";
 import { AuthBit } from "@/components/auth/AuthBit";
-import { QuestLoader } from "@/components/theme/QuestLoader";
+import { BitLoader } from "@/components/brand/BitLoader";
 
 type Focus = "none" | "username" | "email" | "password";
 
@@ -61,8 +61,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
       {pending && (
         // Shown while the sign-in request runs; a short fade-in delay avoids a flash on quick errors.
         <div className="auth-overlay fixed inset-0 z-50 grid place-items-center bg-bg/90 p-4 backdrop-blur-sm">
-          <QuestLoader className="w-full max-w-sm shadow-2xl" />
-          <span className="sr-only">{isSignup ? "Creating your account" : "Logging you in"}</span>
+          <BitLoader label={isSignup ? "Creating your account" : "Logging you in"} />
         </div>
       )}
 
@@ -77,16 +76,16 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
       </div>
 
       {/* Login / signup switch with a sliding pill */}
-      <div className="auth-in relative mt-5 grid grid-cols-2 rounded-xl border border-line bg-sunken p-1" style={delay(120)}>
+      <div className="auth-in relative mt-5 grid grid-cols-2 rounded-full border-2 border-line bg-sunken p-1" style={delay(120)}>
         <span
           aria-hidden
-          className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-card shadow ring-1 ring-line transition-transform duration-300"
+          className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full border-2 border-line bg-card transition-transform duration-300"
           style={{ transform: isSignup ? "translateX(100%)" : "none" }}
         />
-        <Link href="/login" aria-current={!isSignup ? "page" : undefined} className={`relative py-2 text-center text-sm font-extrabold ${!isSignup ? "text-ink" : "text-muted hover:text-ink"}`}>
+        <Link href="/login" aria-current={!isSignup ? "page" : undefined} className={`relative py-2 text-center text-sm font-black ${!isSignup ? "text-gem" : "text-muted hover:text-ink"}`}>
           Log in
         </Link>
-        <Link href="/signup" aria-current={isSignup ? "page" : undefined} className={`relative py-2 text-center text-sm font-extrabold ${isSignup ? "text-ink" : "text-muted hover:text-ink"}`}>
+        <Link href="/signup" aria-current={isSignup ? "page" : undefined} className={`relative py-2 text-center text-sm font-black ${isSignup ? "text-gem" : "text-muted hover:text-ink"}`}>
           Sign up
         </Link>
       </div>
@@ -162,12 +161,12 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
         </div>
 
         {error && (
-          <p role="alert" className="animate-pop rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm font-semibold text-danger">
+          <p role="alert" className="animate-pop rounded-xl border-2 border-danger/50 bg-danger/10 p-3 text-sm font-semibold text-danger">
             {error}
           </p>
         )}
         {state?.message && (
-          <p role="status" className="animate-pop rounded-lg border border-success/50 bg-success/10 p-3 text-sm font-semibold text-success">
+          <p role="status" className="animate-pop rounded-xl border-2 border-success/50 bg-success/10 p-3 text-sm font-semibold text-success">
             ✉️ {state.message}
           </p>
         )}
@@ -175,19 +174,19 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
         <button
           type="submit"
           disabled={pending}
-          className="auth-in auth-cta btn-3d relative w-full overflow-hidden rounded-xl bg-primary-strong py-3 font-extrabold text-white disabled:opacity-80"
+          className="auth-in auth-cta btn3d relative w-full overflow-hidden py-3 disabled:opacity-80"
           style={delay(isSignup ? 360 : 300)}
         >
           <span className="relative flex items-center justify-center gap-2">
             {pending && <Loader2 size={18} className="animate-spin" />}
-            {pending ? (isSignup ? "Creating your account…" : "Logging in…") : isSignup ? "Start learning" : "Log in"}
+            {pending ? (isSignup ? "CREATING YOUR ACCOUNT…" : "LOGGING IN…") : isSignup ? "START LEARNING ▸" : "LOG IN ▸"}
           </span>
         </button>
       </form>
 
       <p className="auth-in mt-6 text-center text-sm text-muted" style={delay(isSignup ? 420 : 360)}>
         {isSignup ? "Already have an account? " : "New to CodeQuest? "}
-        <Link href={isSignup ? "/login" : "/signup"} className="font-bold text-primary hover:underline">
+        <Link href={isSignup ? "/login" : "/signup"} className="font-black text-gem hover:underline">
           {isSignup ? "Log in" : "Create an account"}
         </Link>
       </p>
@@ -212,8 +211,8 @@ function Field({
   return (
     <label className={`block ${noAnimate ? "" : "auth-in"}`} style={style}>
       <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
-      <span className="auth-field group flex items-center gap-2 rounded-xl border border-line bg-sunken px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-primary">
-        <span className="text-faint transition-colors group-focus-within:text-primary">{icon}</span>
+      <span className="auth-field group flex items-center gap-2 rounded-xl border-2 border-line bg-sunken px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-gem">
+        <span className="text-faint transition-colors group-focus-within:text-gem">{icon}</span>
         <input required {...rest} className="min-w-0 flex-1 bg-transparent py-3 text-ink outline-none placeholder:text-faint" />
         {trailing}
       </span>

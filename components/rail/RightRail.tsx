@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Terminal } from "lucide-react";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import { getActiveDays, getDailyMissions, getJourneySummaries, getLeaderboard, getProfile } from "@/lib/data";
 import {
   addDays,
@@ -18,24 +17,46 @@ import { JourneyButton } from "./JourneyButton";
 import { MissionRow } from "./MissionRow";
 import { StreakButton, type WeekDay } from "./StreakButton";
 
-export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-card p-4 ${className}`}>{children}</section>;
+export function Card({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  return (
+    <section className={`rounded-[18px] border-2 border-line bg-card px-4 py-3.5 ${className}`} style={style}>
+      {children}
+    </section>
+  );
 }
 
-export async function StatsBar({ profile: p }: { profile: Profile }) {
-  const [days, journeys] = await Promise.all([getActiveDays(), getJourneySummaries()]);
-  const currentJourney = journeys.find((j) => j.slug === p.current_path) ?? journeys[0];
-  const activeDays = new Set(days);
-  const streak = liveStreak(p.streak_current, p.last_active_date, p.timezone);
+function CardTitle({ children, href }: { children: React.ReactNode; href?: string }) {
+  return (
+    <h3 className="mb-2.5 flex items-center justify-between text-sm font-black">
+      <span className="flex items-center gap-1.5">{children}</span>
+      {href && (
+        <Link href={href} className="text-xs font-extrabold text-sky hover:underline">
+          View
+        </Link>
+      )}
+    </h3>
+  );
+}
+
+async function weekFor(p: Profile) {
+  const days = new Set(await getActiveDays());
   const today = todayIn(p.timezone);
   const sunday = addDays(today, -weekdayOf(today));
   const week: WeekDay[] = Array.from({ length: 7 }, (_, i) => {
     const date = addDays(sunday, i);
-    return { date, letter: "SMTWTFS"[i], active: activeDays.has(date), isToday: date === today, isFuture: date > today };
+    return { date, letter: "SMTWTFS"[i], active: days.has(date), isToday: date === today, isFuture: date > today };
   });
+  return { week, practicedToday: days.has(today) };
+}
+
+/** Journey switcher plus streak, gems and energy chips for the top bar. */
+export async function StatsBar({ profile: p }: { profile: Profile }) {
+  const [{ week, practicedToday }, journeys] = await Promise.all([weekFor(p), getJourneySummaries()]);
+  const currentJourney = journeys.find((j) => j.slug === p.current_path) ?? journeys[0];
+  const streak = liveStreak(p.streak_current, p.last_active_date, p.timezone);
 
   return (
-    <div className="flex items-center justify-between px-2 py-1 text-[0.95rem] font-extrabold">
+    <div className="flex min-w-0 flex-1 items-center gap-2 text-[0.95rem]">
       {currentJourney ? (
         <JourneyButton
           current={currentJourney}
@@ -46,12 +67,8 @@ export async function StatsBar({ profile: p }: { profile: Profile }) {
           <Terminal size={20} />
         </span>
       )}
-      <StreakButton
-        streak={streak}
-        practicedToday={activeDays.has(today)}
-        week={week}
-        nextGoal={nextStreakMilestone(streak)}
-      />
+      <span className="flex-1" />
+      <StreakButton streak={streak} practicedToday={practicedToday} week={week} nextGoal={nextStreakMilestone(streak)} />
       <GemsButton gems={p.gems} />
       <EnergyButton boosts={p.energy} />
     </div>
@@ -60,42 +77,34 @@ export async function StatsBar({ profile: p }: { profile: Profile }) {
 
 export function LevelCard({ xp }: { xp: number }) {
   const lv = levelProgress(xp);
+  const C = 150.8;
   return (
-    <Card>
+    <Card className="qr-rise" style={{ "--i": 3 } as React.CSSProperties}>
       <div className="flex items-center gap-3">
-        <span className="h-2 w-2 rounded-full bg-muted" />
-        <span className="font-extrabold">Level {lv.level}</span>
-        <ProgressBar value={lv.percent} color="var(--color-muted)" height={5} className="flex-1" />
-      </div>
-      <div className="mt-1 flex gap-3 pl-5 text-sm text-muted">
-        <span className="min-w-[42px]">{lv.title}</span>
-        <span>{lv.toNext} XP to go</span>
-      </div>
-    </Card>
-  );
-}
-
-export function LeagueCard({ level, me }: { level: number; me?: LeaderboardRow }) {
-  const league = leagueForLevel(level);
-  return (
-    <Card>
-      <div className="flex items-center justify-between">
-        <h3 className="font-extrabold">{league.name} League</h3>
-        <Link href="/leaderboard" className="text-sm font-bold text-primary hover:underline">
-          View
-        </Link>
-      </div>
-      <div className="mt-3 flex items-center gap-4">
-        <svg width="46" height="52" viewBox="0 0 46 52" aria-hidden>
-          <path d="M23 2 43 9v16c0 13-9 21-20 25C12 46 3 38 3 25V9Z" fill={league.color} />
-          <path d="M23 2 43 9v16c0 13-9 21-20 25Z" fill="#000" opacity="0.15" />
-          <path d="M26 12 15 29h8l-3 12 11-17h-8Z" fill="#fff" />
+        <svg className="h-[58px] w-[58px] shrink-0" viewBox="0 0 58 58" aria-hidden>
+          <circle cx="29" cy="29" r="24" fill="none" stroke="var(--color-locked)" strokeWidth="7" />
+          <circle
+            className="qr-ring-fg"
+            cx="29"
+            cy="29"
+            r="24"
+            fill="none"
+            stroke="var(--color-gem)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={C}
+            strokeDashoffset={C * (1 - lv.percent / 100)}
+            transform="rotate(-90 29 29)"
+          />
+          <text x="29" y="34" textAnchor="middle" fontSize="15" fontWeight="900" fill="var(--color-ink)">
+            {lv.level}
+          </text>
         </svg>
-        <div>
-          <p className="font-extrabold">
-            Ranked <span className="text-success">#{me?.rank ?? "–"}</span>
+        <div className="min-w-0">
+          <p className="text-base font-black">{lv.title}</p>
+          <p className="text-[13px] text-muted">
+            Level {lv.level} · <span className="text-gem">{lv.toNext} XP to go</span>
           </p>
-          <p className="text-sm">{me?.weekly_xp ?? 0} XP earned this week</p>
         </div>
       </div>
     </Card>
@@ -104,43 +113,74 @@ export function LeagueCard({ level, me }: { level: number; me?: LeaderboardRow }
 
 export function DailyMissionsCard({ missions }: { missions: DailyMission[] }) {
   return (
-    <Card>
-      <div className="flex items-center justify-between">
-        <h3 className="font-extrabold">Daily Missions</h3>
-        <Link href="/missions" className="text-sm font-bold text-primary hover:underline">
-          View
-        </Link>
-      </div>
-      <div className="mt-3 space-y-4">
+    <Card className="qr-rise" style={{ "--i": 4 } as React.CSSProperties}>
+      <CardTitle href="/missions">Daily quests</CardTitle>
+      <div className="space-y-3">
         {missions.map((m) => (
           <MissionRow key={m.id} mission={m} compact />
         ))}
-        {missions.length === 0 && <p className="text-sm text-muted">No missions yet — run the seed script.</p>}
+        {missions.length === 0 && <p className="text-sm text-muted">No missions yet. Run the seed script.</p>}
       </div>
     </Card>
   );
 }
 
-export function RightRailView({
-  profile,
-  me,
-  missions,
-}: {
-  profile: Profile;
-  me?: LeaderboardRow;
-  missions: DailyMission[];
-}) {
+export function StreakCard({ streak, week }: { streak: number; week: WeekDay[] }) {
   return (
-    <aside className="hidden w-[290px] shrink-0 space-y-3 lg:block">
-      <StatsBar profile={profile} />
-      <LevelCard xp={profile.xp} />
-      <LeagueCard level={profile.level} me={me} />
-      <DailyMissionsCard missions={missions} />
-    </aside>
+    <Card className="qr-rise" style={{ "--i": 5 } as React.CSSProperties}>
+      <CardTitle href="/streak">
+        {streak} day streak <span className="qr-flame">🔥</span>
+      </CardTitle>
+      <ol className="mt-1 flex justify-between" aria-label="This week">
+        {week.map((d) => (
+          <li key={d.date} className="flex flex-col items-center gap-[5px] text-[11px] text-muted">
+            <b
+              className={`grid h-7 w-7 place-items-center rounded-full text-[13px] ${
+                d.active ? "bg-gem text-gem-ink" : "bg-locked"
+              } ${d.isToday ? "outline-3 outline-gem/40" : ""}`}
+            >
+              {d.active ? (d.isToday ? "🔥" : "✓") : ""}
+            </b>
+            {d.letter}
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
+
+export function LeagueCard({ level, me }: { level: number; me?: LeaderboardRow }) {
+  const league = leagueForLevel(level);
+  return (
+    <Card className="qr-rise" style={{ "--i": 6 } as React.CSSProperties}>
+      <CardTitle href="/leaderboard">{league.name} league</CardTitle>
+      <div className="flex items-center gap-3">
+        <svg className="qr-float h-[58px] w-[52px] shrink-0" viewBox="0 0 52 58" aria-hidden>
+          <path d="M26 2 48 10v18c0 14-9 23-22 28C13 51 4 42 4 28V10z" fill={league.color} />
+          <path d="M26 8 42 14v14c0 10-6 17-16 21-10-4-16-11-16-21V14z" fill="#fff" opacity=".22" />
+          <text x="26" y="36" textAnchor="middle" fontSize="18" fontWeight="900" fill="#1f1600">
+            {me?.rank ?? "–"}
+          </text>
+        </svg>
+        <div>
+          <p className="font-black">Ranked #{me?.rank ?? "–"}</p>
+          <p className="text-[13px] text-muted">{me?.weekly_xp ?? 0} XP this week</p>
+        </div>
+      </div>
+    </Card>
   );
 }
 
 export async function RightRail() {
   const [profile, board, missions] = await Promise.all([getProfile(), getLeaderboard(), getDailyMissions()]);
-  return <RightRailView profile={profile} me={board.find((r) => r.is_me)} missions={missions} />;
+  const { week } = await weekFor(profile);
+  const streak = liveStreak(profile.streak_current, profile.last_active_date, profile.timezone);
+  return (
+    <>
+      <LevelCard xp={profile.xp} />
+      <DailyMissionsCard missions={missions} />
+      <StreakCard streak={streak} week={week} />
+      <LeagueCard level={profile.level} me={board.find((r) => r.is_me)} />
+    </>
+  );
 }

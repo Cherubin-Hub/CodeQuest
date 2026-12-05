@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { getJourney, getProfile } from "@/lib/data";
-import { PathHeaderCard } from "@/components/journey/PathHeaderCard";
-import { QuestMap } from "@/components/journey/QuestMap";
-import { StatsBar } from "@/components/rail/RightRail";
+import { getJourney } from "@/lib/data";
+import { QuestRoad } from "@/components/journey/QuestRoad";
 
 export const metadata: Metadata = { title: "Journey" };
 
 export default async function JourneyPage() {
-  const [journey, profile] = await Promise.all([getJourney(), getProfile()]);
+  const journey = await getJourney();
 
   if (!journey || journey.courses.length === 0) {
     return (
-      <div className="rounded-xl border border-line bg-card p-6 text-center">
+      <div className="rounded-[18px] border-2 border-line bg-card p-6 text-center">
         <h1 className="text-xl font-black">No content yet</h1>
         <p className="mt-2 text-sm text-muted">
-          Run <code>supabase/seed.sql</code> against your database to load the JavaScript course.
+          Run <code>supabase/seed.sql</code> against your database to load the courses.
         </p>
       </div>
     );
@@ -22,34 +20,37 @@ export default async function JourneyPage() {
 
   // Show the course the learner is on (or the last one when everything is done).
   const course = journey.current?.course ?? journey.courses.findLast((c) => c.totalLessons > 0) ?? journey.courses[0];
+  const onThisCourse = journey.current?.course.id === course.id;
 
   return (
-    <div className="space-y-3">
-      <div className="lg:hidden">
-        <StatsBar profile={profile} />
-      </div>
-      <PathHeaderCard
-        pathTitle={journey.path.title}
-        totalSteps={journey.path.totalSteps}
-        course={course}
-        current={journey.current}
-        completedToday={journey.completedToday}
-        dailyGoal={profile.daily_goal}
-      />
-      <QuestMap
+    <div className="pb-16">
+      <QuestRoad
+        heading={`${journey.path.title} · Step ${course.step} of ${journey.path.totalSteps}`.toUpperCase()}
         chapters={course.chapters}
-        openChapterId={journey.current?.course.id === course.id ? journey.current.chapter.id : undefined}
+        current={onThisCourse && journey.current ? { chapterId: journey.current.chapter.id, lesson: journey.current.lesson } : null}
+        completed={course.completedLessons}
+        total={course.totalLessons}
       />
+
       {journey.courses
         .filter((c) => c.step > course.step)
         .slice(0, 3)
-        .map((c) => (
-          <div key={c.id} className="rounded-xl border border-dashed border-line px-5 py-4 opacity-60">
-            <p className="text-[0.7rem] font-extrabold uppercase tracking-wider text-muted">
-              Step {c.step} of {journey.path.totalSteps}
-            </p>
-            <p className="text-lg font-extrabold">{c.title}</p>
-            <p className="text-sm text-muted">{c.totalLessons ? `${c.totalLessons} lessons` : "Coming soon"}</p>
+        .map((c, i) => (
+          <div
+            key={c.id}
+            className="qr-rise mt-[34px] flex items-center gap-3.5 rounded-[18px] border-2 border-dashed border-line px-[18px] py-3.5 opacity-70"
+            style={{ "--i": 9 + i } as React.CSSProperties}
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-locked text-lg text-locked-ink shadow-[0_4px_0_var(--color-locked-strong)]">
+              🔒
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold tracking-[0.08em] text-muted">
+                STEP {c.step} OF {journey.path.totalSteps}
+              </p>
+              <p className="truncate text-[17px] font-black">{c.title}</p>
+              <p className="text-[13px] text-muted">{c.totalLessons ? `${c.totalLessons} lessons` : "Coming soon"}</p>
+            </div>
           </div>
         ))}
     </div>

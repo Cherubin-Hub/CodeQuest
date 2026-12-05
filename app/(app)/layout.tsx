@@ -2,13 +2,13 @@ import { Suspense } from "react";
 import { Sidebar, MobileNav } from "@/components/shell/Sidebar";
 import { CommandPalette } from "@/components/shell/CommandPalette";
 import { ShellColumns } from "@/components/shell/ShellColumns";
+import { TopBar, TopBarSkeleton } from "@/components/shell/TopBar";
 import { RightRail } from "@/components/rail/RightRail";
-import { RightRailSkeleton } from "@/components/ui/Skeleton";
-import { ThemePicker } from "@/components/theme/ThemePicker";
 import { getDailyMissions, getJourney } from "@/lib/data";
 
 // The shell renders immediately; each data-backed piece streams in behind its own
-// Suspense boundary so loading.tsx skeletons show instead of a blank page.
+// Suspense boundary so skeletons show instead of a blank page.
+// The map-theme picker is hidden for now: the quest road is the only journey map.
 
 async function SidebarWithData() {
   const missions = await getDailyMissions();
@@ -20,6 +20,16 @@ async function CommandPaletteWithData() {
   return <CommandPalette lessons={journey?.allLessons ?? []} />;
 }
 
+function RailSkeleton() {
+  return (
+    <>
+      {[84, 170, 96, 96].map((h, i) => (
+        <div key={i} className="sk shrink-0 rounded-[18px]" style={{ height: h }} aria-hidden />
+      ))}
+    </>
+  );
+}
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
@@ -27,8 +37,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarWithData />
       </Suspense>
       <ShellColumns
+        topbar={
+          <Suspense fallback={<TopBarSkeleton />}>
+            <TopBar />
+          </Suspense>
+        }
         rail={
-          <Suspense fallback={<RightRailSkeleton />}>
+          <Suspense fallback={<RailSkeleton />}>
             <RightRail />
           </Suspense>
         }
@@ -39,7 +54,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Suspense fallback={null}>
         <CommandPaletteWithData />
       </Suspense>
-      <ThemePicker />
     </div>
   );
 }
