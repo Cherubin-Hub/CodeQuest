@@ -29,6 +29,56 @@
 
 html {
   color-scheme: dark;
+  --color-code: #7dd3fc;
+  --color-strong: #ffffff;
+}
+
+/* Light mode: same token names, warm paper palette. "system" follows the device setting. */
+html[data-mode="light"] {
+  --color-bg: #f6f1e7;
+  --color-panel: #fffdf8;
+  --color-card: #ffffff;
+  --color-card-2: #f3ede1;
+  --color-sunken: #efe8da;
+  --color-line: #e6dccb;
+  --color-line-2: #d3c6ae;
+  --color-ink: #2a2722;
+  --color-muted: #776e60;
+  --color-faint: #a2988a;
+  --color-primary: #1b8bc0;
+  --color-primary-strong: #1f8fc2;
+  --color-primary-soft: #d6edf8;
+  --color-success: #16a34a;
+  --color-success-soft: #dcf5e4;
+  --color-code: #0e6a99;
+  --color-strong: #1c1a17;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  html[data-mode="system"] {
+  --color-bg: #f6f1e7;
+  --color-panel: #fffdf8;
+  --color-card: #ffffff;
+  --color-card-2: #f3ede1;
+  --color-sunken: #efe8da;
+  --color-line: #e6dccb;
+  --color-line-2: #d3c6ae;
+  --color-ink: #2a2722;
+  --color-muted: #776e60;
+  --color-faint: #a2988a;
+  --color-primary: #1b8bc0;
+  --color-primary-strong: #1f8fc2;
+  --color-primary-soft: #d6edf8;
+  --color-success: #16a34a;
+  --color-success-soft: #dcf5e4;
+  --color-code: #0e6a99;
+  --color-strong: #1c1a17;
+  color-scheme: light;
+  }
+}
+
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 body {
@@ -97,7 +147,7 @@ body {
   margin: 0.25em 0;
 }
 .prose-cq strong {
-  color: #fff;
+  color: var(--color-strong);
 }
 .prose-cq code {
   font-family: var(--font-mono);
@@ -106,7 +156,7 @@ body {
   border: 1px solid var(--color-line);
   border-radius: 6px;
   padding: 0.1em 0.35em;
-  color: #7dd3fc;
+  color: var(--color-code);
 }
 .prose-cq pre {
   background: var(--color-sunken);
@@ -176,4 +226,59 @@ body {
 }
 .animate-pop {
   animation: pop-in 180ms ease-out;
+}
+
+/* ---- Quest map animations (components/journey/QuestMap.tsx) ---- */
+@keyframes q-pulse { 0% { transform: scale(0.8); opacity: 0.8 } 100% { transform: scale(1.9); opacity: 0 } }
+@keyframes q-bob { 50% { transform: translateY(-7px) } }
+@keyframes q-tw { 50% { opacity: 0.2 } }
+@keyframes q-flow { to { stroke-dashoffset: -48 } }
+@keyframes q-pop { 0% { transform: scale(0) } 70% { transform: scale(1.15) } 100% { transform: scale(1) } }
+@keyframes q-rise { 0% { transform: translateY(0); opacity: 0.9 } 100% { transform: translateY(-260px); opacity: 0 } }
+@keyframes q-spin { to { transform: rotate(360deg) } }
+@keyframes q-sway { 50% { transform: rotate(3deg) } }
+@keyframes q-draw { from { stroke-dashoffset: 3000 } to { stroke-dashoffset: 0 } }
+@keyframes q-fill { from { width: 0 } to { width: 100% } }
+.q-pr { transform-box: fill-box; transform-origin: center; animation: q-pulse 1.8s ease-out infinite }
+.q-bob { animation: q-bob 2s ease-in-out infinite }
+.q-tw { animation: q-tw 2.4s ease-in-out infinite }
+.q-fl { stroke-dasharray: 10 14; animation: q-flow 1.2s linear infinite }
+.q-pp { transform-box: fill-box; transform-origin: center; animation: q-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both }
+.q-bub { animation: q-rise 4s linear infinite }
+.q-spn { transform-box: fill-box; transform-origin: center; animation: q-spin 6s linear infinite }
+.q-sw { transform-box: fill-box; transform-origin: bottom center; animation: q-sway 3s ease-in-out infinite }
+.q-dr { stroke-dasharray: 3000; animation: q-draw 1.8s ease-out both }
+.q-loadbar { background: repeating-linear-gradient(45deg, var(--q-acc, #f5b301) 0 10px, color-mix(in srgb, var(--q-acc, #f5b301) 70%, #fff) 10px 20px); animation: q-fill 1.4s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) {
+  .q-pr, .q-bob, .q-tw, .q-fl, .q-pp, .q-bub, .q-spn, .q-sw, .q-dr, .q-loadbar { animation: none }
+}
+
+/* ---- Login / signup animations (components/auth) ---- */
+@keyframes auth-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes auth-card { from { opacity: 0; transform: translateY(24px) scale(0.97) } to { opacity: 1; transform: none } }
+@keyframes auth-shake { 10%, 90% { transform: translateX(-2px) } 20%, 80% { transform: translateX(4px) } 30%, 50%, 70% { transform: translateX(-7px) } 40%, 60% { transform: translateX(7px) } }
+@keyframes auth-drift { 0% { transform: translate(0, 0) rotate(0deg) } 50% { transform: translate(18px, -40px) rotate(8deg) } 100% { transform: translate(0, 0) rotate(0deg) } }
+@keyframes auth-pan { 0%, 100% { transform: scale(1.08) translateY(0) } 50% { transform: scale(1.08) translateY(-4%) } }
+@keyframes auth-marquee { to { transform: translateX(-50%) } }
+@keyframes auth-hover { 50% { transform: translateY(-4px) } }
+@keyframes auth-shadow { 50% { transform: scaleX(0.82); opacity: 0.12 } }
+@keyframes auth-blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(0.1) } }
+@keyframes auth-shine { from { transform: translateX(-120%) skewX(-20deg) } to { transform: translateX(260%) skewX(-20deg) } }
+@keyframes auth-fade { from { opacity: 0 } to { opacity: 1 } }
+.auth-card { animation: auth-card 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) both }
+.auth-in { animation: auth-up 0.5s cubic-bezier(0.2, 1, 0.4, 1) both; animation-delay: var(--d, 0ms) }
+.auth-ticker { animation: auth-up 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both }
+.auth-shake { animation: auth-shake 0.5s ease-in-out }
+.auth-glyph { animation: auth-drift var(--t, 16s) ease-in-out infinite; animation-delay: var(--d, 0s) }
+.auth-pan { animation: auth-pan 18s ease-in-out infinite }
+.auth-marquee { animation: auth-marquee 22s linear infinite }
+.auth-hover { animation: auth-hover 2.4s ease-in-out infinite }
+.auth-shadow { transform-box: fill-box; transform-origin: center; animation: auth-shadow 2.4s ease-in-out infinite }
+.auth-eyes { transform-box: fill-box; transform-origin: center; animation: auth-blink 4.5s infinite }
+.auth-blink-light { animation: q-tw 1.6s ease-in-out infinite }
+.auth-overlay { animation: auth-fade 0.3s ease-out 0.25s both }
+.auth-field:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 22%, transparent) }
+.auth-cta::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent); animation: auth-shine 3.2s ease-in-out 1s infinite }
+@media (prefers-reduced-motion: reduce) {
+  .auth-card, .auth-in, .auth-ticker, .auth-shake, .auth-glyph, .auth-pan, .auth-marquee, .auth-hover, .auth-shadow, .auth-eyes, .auth-blink-light, .auth-overlay, .auth-cta::after { animation: none }
 }

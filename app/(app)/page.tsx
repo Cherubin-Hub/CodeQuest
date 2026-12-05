@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getJourney, getProfile } from "@/lib/data";
 import { PathHeaderCard } from "@/components/journey/PathHeaderCard";
-import { ChapterList } from "@/components/journey/ChapterList";
+import { QuestMap } from "@/components/journey/QuestMap";
 import { StatsBar } from "@/components/rail/RightRail";
 
 export const metadata: Metadata = { title: "Journey" };
@@ -36,7 +36,7 @@ export default async function JourneyPage() {
         completedToday={journey.completedToday}
         dailyGoal={profile.daily_goal}
       />
-      <ChapterList
+      <QuestMap
         chapters={course.chapters}
         openChapterId={journey.current?.course.id === course.id ? journey.current.chapter.id : undefined}
       />

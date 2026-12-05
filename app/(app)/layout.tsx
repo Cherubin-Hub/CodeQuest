@@ -4,6 +4,7 @@ import { CommandPalette } from "@/components/shell/CommandPalette";
 import { ShellColumns } from "@/components/shell/ShellColumns";
 import { RightRail } from "@/components/rail/RightRail";
 import { RightRailSkeleton } from "@/components/ui/Skeleton";
+import { ThemePicker } from "@/components/theme/ThemePicker";
 import { getDailyMissions, getJourney } from "@/lib/data";
 
 // The shell renders immediately; each data-backed piece streams in behind its own
@@ -38,6 +39,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Suspense fallback={null}>
         <CommandPaletteWithData />
       </Suspense>
+      <ThemePicker />
     </div>
   );
 }

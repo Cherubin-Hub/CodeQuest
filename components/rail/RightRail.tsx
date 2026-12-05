@@ -65,7 +65,7 @@ export function LevelCard({ xp }: { xp: number }) {
       <div className="flex items-center gap-3">
         <span className="h-2 w-2 rounded-full bg-muted" />
         <span className="font-extrabold">Level {lv.level}</span>
-        <ProgressBar value={lv.percent} color="#d4d4d8" height={5} className="flex-1" />
+        <ProgressBar value={lv.percent} color="var(--color-muted)" height={5} className="flex-1" />
       </div>
       <div className="mt-1 flex gap-3 pl-5 text-sm text-muted">
         <span className="min-w-[42px]">{lv.title}</span>

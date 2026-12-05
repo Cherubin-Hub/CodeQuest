@@ -33,7 +33,7 @@ function Chapter({ chapter, expanded, onToggle }: { chapter: ChapterView; expand
   const isActive = chapter.lessons.some((l) => l.status === "current");
 
   const border = isDone ? "border-success/45" : isActive ? "border-primary/40" : "border-line";
-  const bg = isActive ? "bg-[#232a30]" : "bg-card";
+  const bg = isActive ? "bg-card-2" : "bg-card";
 
   return (
     <section className={`overflow-hidden rounded-xl border ${border} ${bg}`}>

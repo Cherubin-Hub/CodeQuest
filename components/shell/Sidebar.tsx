@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { openSearch } from "./CommandPalette";
+import { openThemePicker } from "@/components/theme/ThemePicker";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 type Item = { href: string; label: string; icon: string; dot?: boolean };
 
@@ -38,7 +40,7 @@ function NavLink({ item, active }: { item: Item; active: boolean }) {
     <Link
       href={item.href}
       className={`group flex items-center gap-3 rounded-xl border px-3 py-[7px] text-[1.02rem] font-bold transition-colors ${
-        active ? "border-line-2 bg-card-2 text-white" : "border-transparent text-ink/90 hover:bg-card"
+        active ? "border-line-2 bg-card-2 text-ink" : "border-transparent text-ink/90 hover:bg-card"
       }`}
     >
       <span className="relative text-[1.35rem] leading-none">
@@ -85,9 +87,42 @@ export function Sidebar({ missionsReady }: { missionsReady: boolean }) {
             Ctrl K
           </kbd>
         </button>
+        <ThemeButton />
         <NavLink item={{ href: "/profile", label: "Profile", icon: "👾" }} active={isActive("/profile")} />
       </div>
     </aside>
+  );
+}
+
+/** Opens the theme picker; the small switch flips dark / light in one click. */
+function ThemeButton() {
+  const { light, setMode } = useTheme();
+  return (
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        onClick={openThemePicker}
+        className="flex flex-1 items-center gap-3 rounded-xl px-3 py-[7px] text-[1.02rem] font-bold text-ink/90 hover:bg-card"
+      >
+        <span className="text-[1.3rem] leading-none">🎨</span>
+        Theme
+      </button>
+      <button
+        type="button"
+        onClick={() => setMode(light ? "dark" : "light")}
+        aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+        title={light ? "Dark mode" : "Light mode"}
+        className="relative h-7 w-12 shrink-0 rounded-full border border-line bg-card-2"
+      >
+        <span
+          className={`absolute top-0.5 grid h-[22px] w-[22px] place-items-center rounded-full bg-card text-xs shadow transition-[left] duration-300 ${
+            light ? "left-[22px]" : "left-0.5"
+          }`}
+        >
+          {light ? "☀️" : "🌙"}
+        </span>
+      </button>
+    </div>
   );
 }
 

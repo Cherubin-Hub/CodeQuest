@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { LessonTile } from "@/components/ui/LessonTile";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { ProfileForm } from "@/components/profile/ProfileForm";
+import { ModeSwitch, ThemeGrid } from "@/components/theme/ThemePicker";
 import { getCompletedLessons, getProfile } from "@/lib/data";
 import { levelProgress, liveStreak } from "@/lib/game";
 
@@ -72,6 +73,15 @@ export default async function ProfilePage() {
             ) : null,
           )}
         </ul>
+      </section>
+
+      <section className="rounded-xl border border-line bg-card p-5">
+        <h2 className="font-extrabold">Appearance</h2>
+        <p className="text-sm text-muted">Saved on this device.</p>
+        <p className="mb-2 mt-4 text-[0.7rem] font-extrabold uppercase tracking-wider text-muted">Color mode</p>
+        <ModeSwitch className="max-w-sm" />
+        <p className="mb-2 mt-5 text-[0.7rem] font-extrabold uppercase tracking-wider text-muted">Journey map</p>
+        <ThemeGrid />
       </section>
 
       <section className="rounded-xl border border-line bg-card p-5">
