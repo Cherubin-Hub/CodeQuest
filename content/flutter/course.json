@@ -1,0 +1,138 @@
+{
+  "path": {
+    "slug": "flutter",
+    "title": "Flutter",
+    "description": "Build cross-platform Material apps with Flutter: widgets, layouts, StatelessWidget & StatefulWidget, forms, navigation and state lifting."
+  },
+  "language": "flutter",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "flutter-fundamentals",
+      "title": "Flutter Fundamentals",
+      "description": "MaterialApp, Scaffold, layouts, reusable widgets, StatefulWidget, forms & search, Navigator routes, state lifting, multi-file reading and a Habit Tracker project.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "fl-intro",
+          "title": "Hello Flutter & Material",
+          "lessons": [
+            "fl-hello-material",
+            "fl-scaffold-appbar",
+            "fl-text-styles"
+          ]
+        },
+        {
+          "slug": "fl-layout",
+          "title": "Layout & Spacing",
+          "lessons": [
+            "fl-column-row",
+            "fl-container-padding",
+            "fl-expanded-sizedbox",
+            "mastery-fl-layout"
+          ]
+        },
+        {
+          "slug": "fl-components",
+          "title": "Reusable Widgets & Lists",
+          "lessons": [
+            "fl-stateless-widget",
+            "fl-card-listtile",
+            "fl-icons-chips",
+            "fl-listview-builder",
+            "recap-fl-lists"
+          ]
+        },
+        {
+          "slug": "fl-state",
+          "title": "Interactive State",
+          "lessons": [
+            "fl-stateful-counter",
+            "fl-buttons-fab",
+            "fl-toggle-checkbox",
+            "mastery-fl-state"
+          ]
+        },
+        {
+          "slug": "fl-forms",
+          "title": "Forms & Conditional UI",
+          "lessons": [
+            "fl-textfield-controller",
+            "fl-live-search",
+            "fl-conditional-ui",
+            "recap-fl-forms"
+          ]
+        },
+        {
+          "slug": "fl-navigation",
+          "title": "Navigation & Async Data",
+          "lessons": [
+            "fl-navigator-push",
+            "fl-named-routes",
+            "fl-future-builder"
+          ]
+        },
+        {
+          "slug": "fl-composition",
+          "title": "Composition & State Lifting",
+          "lessons": [
+            "fl-custom-props",
+            "fl-grid-wrap",
+            "fl-callbacks-lift",
+            "mastery-fl-composition"
+          ]
+        },
+        {
+          "slug": "fl-reading",
+          "title": "Reading Multi-File Apps",
+          "lessons": [
+            "fl-reading-1",
+            "fl-reading-2",
+            "fl-reading-3",
+            "fl-reading-4"
+          ]
+        },
+        {
+          "slug": "fl-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-fl-todo-list",
+            "final-fl-profile-editor",
+            "final-fl-catalog-filter"
+          ]
+        },
+        {
+          "slug": "fl-final-project",
+          "title": "Final Project: Habit Tracker App",
+          "lessons": [
+            "project-fl-habits"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "flutter-intermediate",
+      "title": "Intermediate Flutter",
+      "description": "State management patterns, InheritedWidget & Provider, animations, networking and local persistence.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "flutter-advanced",
+      "title": "Advanced Flutter",
+      "description": "Custom RenderObjects, slivers, isolates, adaptive platform UI and automated widget testing.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "flutter-expert",
+      "title": "Expert Flutter",
+      "description": "Production architecture, Riverpod/BLoC at scale, performance profiling and multi-platform release pipelines.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

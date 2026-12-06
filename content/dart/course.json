@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "dart",
+    "title": "Dart",
+    "description": "Master modern, null-safe Dart 3: types, collections, records, pattern matching, OOP with mixins & extensions, generics, async/await, streams, and a multi-file Expense Tracker."
+  },
+  "language": "dart",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "dart-fundamentals",
+      "title": "Dart Fundamentals",
+      "description": "Sound null safety, Dart 3 records & switch expressions, collections, functions, classes/mixins/extensions, generics, Futures & Streams, and an Expense Tracker package.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "dart-intro",
+          "title": "Introduction",
+          "lessons": [
+            "dart-hello",
+            "dart-variables",
+            "dart-strings"
+          ]
+        },
+        {
+          "slug": "dart-null-flow",
+          "title": "Control Flow and Null Safety",
+          "lessons": [
+            "dart-conditionals",
+            "dart-loops",
+            "dart-null-safety",
+            "dart-switch-patterns",
+            "mastery-dart-flow"
+          ]
+        },
+        {
+          "slug": "dart-collections",
+          "title": "Collections and Records",
+          "lessons": [
+            "dart-lists",
+            "dart-sets-maps",
+            "dart-records",
+            "recap-dart-collections"
+          ]
+        },
+        {
+          "slug": "dart-functions",
+          "title": "Functions and Closures",
+          "lessons": [
+            "dart-functions",
+            "dart-named-params",
+            "dart-closures-iterables",
+            "mastery-dart-functions"
+          ]
+        },
+        {
+          "slug": "dart-oop",
+          "title": "Object-Oriented Dart",
+          "lessons": [
+            "dart-classes",
+            "dart-constructors-getters",
+            "dart-inheritance-mixins",
+            "dart-enums-extensions",
+            "recap-dart-oop"
+          ]
+        },
+        {
+          "slug": "dart-generics",
+          "title": "Interfaces, Generics, and Builders",
+          "lessons": [
+            "dart-abstract-interfaces",
+            "dart-generics-types",
+            "dart-factory-cascade"
+          ]
+        },
+        {
+          "slug": "dart-async",
+          "title": "Exceptions, Async, and JSON",
+          "lessons": [
+            "dart-exceptions",
+            "dart-futures-async",
+            "dart-streams",
+            "dart-json-codec",
+            "mastery-dart-async"
+          ]
+        },
+        {
+          "slug": "dart-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "dart-reading-1",
+            "dart-reading-2",
+            "dart-reading-3",
+            "dart-reading-4"
+          ]
+        },
+        {
+          "slug": "dart-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-dart-order-calc",
+            "final-dart-cache-mixin",
+            "final-dart-async-pipeline"
+          ]
+        },
+        {
+          "slug": "dart-final-project",
+          "title": "Final Project: Expense Tracker Package",
+          "lessons": [
+            "project-dart-tracker"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "dart-intermediate",
+      "title": "Intermediate Dart",
+      "description": "Package layout with pubspec.yaml, unit testing with package:test, isolates, and HTTP clients.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "dart-advanced",
+      "title": "Advanced Dart",
+      "description": "Code generation, sealed class hierarchies, custom streams & transformers, and FFI.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "dart-expert",
+      "title": "Expert Dart",
+      "description": "AOT compilation, memory profiling, custom lints, and production Dart server backends.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

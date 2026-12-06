@@ -20,6 +20,10 @@
 //      npm run content:verify -- --path git a b        (only these lessons from content/git)
 //      npm run content:verify -- --path docker a b     (only these lessons from content/docker)
 //      npm run content:verify -- --path kubernetes a b (only these lessons from content/kubernetes)
+//      npm run content:verify -- --path dart a b       (only these lessons from content/dart)
+//      npm run content:verify -- --path flutter a b    (only these lessons from content/flutter)
+//      npm run content:verify -- --path swift a b      (only these lessons from content/swift)
+//      npm run content:verify -- --path swiftui a b    (only these lessons from content/swiftui)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -43,6 +47,10 @@ import { POWERSHELL_RUNNER } from "../lib/runner/powershellHarness.ts";
 import { GIT_RUNNER } from "../lib/runner/gitHarness.ts";
 import { DOCKER_RUNNER } from "../lib/runner/dockerHarness.ts";
 import { K8S_RUNNER } from "../lib/runner/k8sHarness.ts";
+import { DART_RUNNER } from "../lib/runner/dartHarness.ts";
+import { FLUTTER_RUNNER } from "../lib/runner/flutterHarness.ts";
+import { SWIFT_RUNNER } from "../lib/runner/swiftHarness.ts";
+import { SWIFTUI_RUNNER } from "../lib/runner/swiftuiHarness.ts";
 import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
@@ -318,6 +326,42 @@ const getPowershellRunner = makeSandboxRunner(POWERSHELL_RUNNER, "__cq_ps_run", 
 const getGitRunner = makeSandboxRunner(GIT_RUNNER, "__cq_git_run", "git", ".cq-setup.sh");
 const getDockerRunner = makeSandboxRunner(DOCKER_RUNNER, "__cq_docker_run", "docker", ".cq-setup.sh");
 const getK8sRunner = makeSandboxRunner(K8S_RUNNER, "__cq_k8s_run", "kubernetes", ".cq-setup.sh");
+const getDartRunner = makeSandboxRunner(DART_RUNNER, "__cq_dart_run", "dart", "lib/data.dart");
+const getSwiftRunner = makeSandboxRunner(SWIFT_RUNNER, "__cq_swift_run", "swift", "Models.swift");
+
+let flutterRunner: Runner | null = null;
+function getFlutterRunner(): Runner {
+  if (flutterRunner) return flutterRunner;
+  const run = new Function(`${FLUTTER_RUNNER}; return __cq_flutter_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const { document, window } = getDomEnv();
+  const env = { document, window };
+  return (flutterRunner = async (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.flutter);
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+    const r = await run(env, [...learner, ...fixtures], code, tests);
+    r.unmount();
+    return { logs: r.logs, error: r.error, results: r.results };
+  });
+}
+
+let swiftuiRunner: Runner | null = null;
+function getSwiftuiRunner(): Runner {
+  if (swiftuiRunner) return swiftuiRunner;
+  const run = new Function(`${SWIFTUI_RUNNER}; return __cq_swiftui_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const { document, window } = getDomEnv();
+  const env = { document, window };
+  return (swiftuiRunner = async (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.swiftui);
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+    const r = await run(env, [...learner, ...fixtures], code, tests);
+    r.unmount();
+    return { logs: r.logs, error: r.error, results: r.results };
+  });
+}
 
 // ---- pick lessons ----
 const args = process.argv.slice(2);
@@ -353,7 +397,7 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "dart" ? getDartRunner() : language === "flutter" ? getFlutterRunner() : language === "swift" ? getSwiftRunner() : language === "swiftui" ? getSwiftuiRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

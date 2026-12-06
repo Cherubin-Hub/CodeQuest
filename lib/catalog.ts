@@ -54,6 +54,10 @@ export const JOURNEY_ICONS: Record<string, string> = {
   git: "🔀",
   docker: "🐳",
   kubernetes: "☸️",
+  dart: "🎯",
+  flutter: "🦋",
+  swift: "🦅",
+  swiftui: "📲",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -135,10 +139,10 @@ export const SECTIONS: CatalogSection[] = [
     blurb: "Build apps for iPhone and Android.",
     topics: [
       { slug: "react-native", title: "React Native", badge: "RN", color: "#20232a", ink: "#61dafb", available: true, journey: "react-native" },
-      { slug: "flutter", title: "Flutter", badge: "F", color: "#02569b", ink: "#54c5f8" },
-      { slug: "dart", title: "Dart", badge: "D", color: "#0175c2" },
-      { slug: "swift", title: "Swift", badge: "Sw", color: "#f05138" },
-      { slug: "swiftui", title: "SwiftUI", badge: "UI", color: "#1c7cf4", note: "Part of Swift" },
+      { slug: "flutter", title: "Flutter", badge: "F", color: "#02569b", ink: "#54c5f8", available: true, journey: "flutter" },
+      { slug: "dart", title: "Dart", badge: "D", color: "#0175c2", available: true, journey: "dart" },
+      { slug: "swift", title: "Swift", badge: "Sw", color: "#f05138", available: true, journey: "swift" },
+      { slug: "swiftui", title: "SwiftUI", badge: "UI", color: "#1c7cf4", available: true, journey: "swiftui" },
     ],
   },
   {

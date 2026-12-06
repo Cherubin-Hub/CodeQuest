@@ -1,0 +1,138 @@
+{
+  "path": {
+    "slug": "swiftui",
+    "title": "SwiftUI",
+    "description": "Build declarative iOS and macOS interfaces with SwiftUI views, modifier chains, stacks, @State reactivity, forms, lists, NavigationStack and sheets."
+  },
+  "language": "swiftui",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "swiftui-fundamentals",
+      "title": "SwiftUI Fundamentals",
+      "description": "Views and modifiers, VStack/HStack/ZStack layouts, @State and buttons, inputs and bindings, dynamic lists, NavigationStack, subviews and a multi-file Expense Planner app.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "sui-intro",
+          "title": "Introduction to SwiftUI",
+          "lessons": [
+            "sui-hello-view",
+            "sui-modifiers-font",
+            "sui-colors-padding",
+            "sui-frames-borders"
+          ]
+        },
+        {
+          "slug": "sui-stacks",
+          "title": "Stacks, Layout and Symbols",
+          "lessons": [
+            "sui-vstack-hstack",
+            "sui-zstack-overlay",
+            "sui-images-labels",
+            "mastery-sui-layout"
+          ]
+        },
+        {
+          "slug": "sui-state",
+          "title": "State and Interactivity",
+          "lessons": [
+            "sui-state-counter",
+            "sui-button-styles",
+            "sui-conditional-views",
+            "recap-sui-state"
+          ]
+        },
+        {
+          "slug": "sui-inputs",
+          "title": "Controls, Inputs and Bindings",
+          "lessons": [
+            "sui-textfield-secure",
+            "sui-toggle-slider-stepper",
+            "sui-binding-props",
+            "mastery-sui-forms"
+          ]
+        },
+        {
+          "slug": "sui-lists",
+          "title": "Lists, ForEach and Sections",
+          "lessons": [
+            "sui-foreach-ranges",
+            "sui-list-dynamic",
+            "sui-sections-cards",
+            "recap-sui-lists"
+          ]
+        },
+        {
+          "slug": "sui-navigation",
+          "title": "Navigation and Sheets",
+          "lessons": [
+            "sui-navigation-stack",
+            "sui-navigation-link",
+            "sui-sheets-presentation"
+          ]
+        },
+        {
+          "slug": "sui-architecture",
+          "title": "Subviews, Scrolling and Filtering",
+          "lessons": [
+            "sui-extracted-subviews",
+            "sui-scrollview",
+            "sui-computed-filter",
+            "mastery-sui-architecture"
+          ]
+        },
+        {
+          "slug": "sui-reading",
+          "title": "Reading SwiftUI Code",
+          "lessons": [
+            "sui-reading-1",
+            "sui-reading-2",
+            "sui-reading-3",
+            "sui-reading-4"
+          ]
+        },
+        {
+          "slug": "sui-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-sui-tip-calculator",
+            "final-sui-notes-list",
+            "final-sui-settings-form"
+          ]
+        },
+        {
+          "slug": "sui-final-project",
+          "title": "Final Project: Expense Planner App",
+          "lessons": [
+            "project-sui-planner"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "swiftui-intermediate",
+      "title": "Intermediate SwiftUI",
+      "description": "Observable state, Grid layouts, animations, GeometryReader and async data loading.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "swiftui-advanced",
+      "title": "Advanced SwiftUI",
+      "description": "Custom ViewModifiers, PreferenceKeys, SwiftData persistence and deep linking.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "swiftui-expert",
+      "title": "Expert SwiftUI",
+      "description": "Canvas graphics, performance profiling, accessibility auditing and multi-platform apps.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

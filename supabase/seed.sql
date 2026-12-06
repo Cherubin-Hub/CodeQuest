@@ -55585,6 +55585,5615 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$kubernetes-expert$cq$, $cq$Expert Kubernetes Engineering$cq$, $cq$Multi-cluster GitOps, service meshes, admission webhooks, runtime security and production disaster recovery.$cq$, $cq$kubernetes$cq$, $cq$expert$cq$ from public.paths where slug = $cq$kubernetes$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$dart$cq$, $cq$Dart$cq$, $cq$Master modern, null-safe Dart 3: types, collections, records, pattern matching, OOP with mixins & extensions, generics, async/await, streams, and a multi-file Expense Tracker.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$dart-fundamentals$cq$, $cq$Dart Fundamentals$cq$, $cq$Sound null safety, Dart 3 records & switch expressions, collections, functions, classes/mixins/extensions, generics, Futures & Streams, and an Expense Tracker package.$cq$, $cq$dart$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$dart$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$dart-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to Dart
+- **Entry point**: Every Dart program starts in `void main() { ... }`.
+- **Printing**: `print('Hello, Dart!');` prints a line to stdout.
+- **Variables & types**:
+  - `var` infers the type (`var count = 3;`).
+  - Explicit types: `int`, `double`, `String`, `bool`.
+  - `final` is assigned once at runtime; `const` is a compile-time constant.
+- **Strings & interpolation**:
+  - Single or double quotes: `'Dart'` or `"Dart"`.
+  - `$name` interpolates a variable; `${expr}` interpolates an expression.
+  - Raw strings `r'C:\new'` ignore escapes; `'''...'''` creates multi-line strings.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Dart$cq$, $cq$Every Dart program starts executing inside a `main()` function. Use `print()` to write output to the console, ending each statement with a semicolon `;`:
+```dart
+void main() {
+  print('Hello, World!');
+}
+```
+Dart supports both single quotes `'...'` and double quotes `"..."` for strings.$cq$, $cq$Write a `main()` function that prints two lines:
+1. `Dart 3 Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Call `print('Dart 3 Ready');` followed by `print('Welcome to CodeQuest');` inside `void main()`.$cq$, $cq$void main() {
+  // Print the two welcome lines
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"Dart 3 Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses print() inside main()","value":"/void\\s+main\\s*\\(\\)[\\s\\S]*print\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-variables$cq$, $cq$theory_practice$cq$, $cq$Variables, Types, and final vs const$cq$, $cq$Dart is statically typed with type inference via `var`:
+- Core types: `int`, `double`, `String`, `bool`
+- `final` variables can be assigned only once (at runtime)
+- `const` variables are compile-time constants
+
+```dart
+const String appName = 'CodeQuest';
+final int level = 1;
+var score = 95.5;
+bool active = true;
+```$cq$, $cq$Inside `main()`:
+1. Declare a `const String language = 'Dart';`
+2. Declare a `final int version = 3;`
+3. Declare `double rating = 4.9;` and `bool ready = true;`
+4. Print: `Dart 3 | 4.9 | true` using those variables.$cq$, $cq$You can print `'${language} ${version} | ${rating} | ${ready}'` or `$language $version | $rating | $ready`.$cq$, $cq$void main() {
+  // Declare language, version, rating, ready and print them
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted variable summary","value":"Dart 3 | 4.9 | true"},{"type":"code","name":"Uses const and final","value":"/\\bconst\\b[\\s\\S]*\\bfinal\\b/"},{"type":"code","name":"Declares double and bool","value":"/\\bdouble\\b[\\s\\S]*\\bbool\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-strings$cq$, $cq$theory_practice$cq$, $cq$Strings, Interpolation, and Raw Strings$cq$, $cq$Dart strings support clean interpolation:
+- `$name` inserts a variable's value
+- `${expr}` evaluates an expression (`${price * qty}`)
+- `r'...'` creates a **raw string** where backslashes and `$` are kept literal
+- Common methods: `.trim()`, `.toUpperCase()`, `.contains()`, `.replaceAll()`
+
+```dart
+final item = 'mug';
+print('Item: ${item.toUpperCase()}');
+print(r'Path: C:\dart\bin');
+```$cq$, $cq$Given `rawName = '  ada lovelace  '` and `xp = 40`:
+1. Create `clean = rawName.trim().toUpperCase()`.
+2. Create `badge = 'Hero: $clean (+${xp * 2} XP)'`.
+3. Create a raw string `path = r'C:\dart\lessons'`.
+4. Print `badge` on the first line and `path` on the second line.$cq$, $cq$Use `r'C:\dart\lessons'` so `\d` and `\l` are not treated as escapes.$cq$, $cq$void main() {
+  final rawName = '  ada lovelace  ';
+  final xp = 40;
+  // Build clean, badge, path and print them
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints normalized badge and raw Windows path","value":"Hero: ADA LOVELACE (+80 XP)\\nC:\\dart\\lessons"},{"type":"code","name":"Uses expression interpolation ${...}","value":"/\\$\\{[^}]+\\}/"},{"type":"code","name":"Uses a raw string literal r'...'","value":"/\\br['\"]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$dart-null-flow$cq$, $cq$Control Flow and Null Safety$cq$, $cq$## Control Flow & Null Safety
+- **Conditionals**: `if (...) { ... } else if (...) { ... } else { ... }` and ternary `cond ? a : b`.
+- **Integer division**: `~/` truncates to `int` (`7 ~/ 2 == 3`).
+- **Loops**: `for (var i = 0; i < n; i++)`, `for (final x in items)`, `while`, and `do ... while`.
+- **Sound Null Safety**:
+  - `String?` allows `null`; `String` does not.
+  - `name ?? 'Guest'` falls back when `null`; `x ??= 0` assigns if `null`.
+  - `user?.name` safely accesses a member on a nullable receiver; `val!` asserts non-null.
+- **Dart 3 Switch Expression**:
+  ```dart
+  final label = switch (code) {
+    200 => 'OK',
+    404 => 'Not Found',
+    _ => 'Unknown',
+  };
+  ```
+- **`if-case` pattern**: `if (maybeName case var n) { print(n); }` binds non-null values safely.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-conditionals$cq$, $cq$theory_practice$cq$, $cq$Conditionals and Operators$cq$, $cq$Dart uses `if`, `else if`, `else`, and the ternary operator `cond ? a : b`. Conditions must evaluate to a `bool` (Dart has no truthy/falsy ints or strings).
+Integer division uses `~/` (`7 ~/ 2` evaluates to `3`), while `/` always produces a `double`.
+```dart
+final quotient = 7 ~/ 2; // 3
+final tier = score >= 90 ? 'Gold' : 'Silver';
+```$cq$, $cq$Write `String classifyScore(int total, int count)`:
+1. Compute `avg = total ~/ count` (truncating integer division).
+2. Return `'High'` if `avg >= 80`, `'Pass'` if `avg >= 50`, else `'Retry'`.
+3. In `main()`, print `classifyScore(255, 3)` and `classifyScore(120, 3)` on separate lines.$cq$, $cq$Use `total ~/ count` for integer division and `if / else if / else`.$cq$, $cq$String classifyScore(int total, int count) {
+  // Compute avg with ~/ and return High, Pass, or Retry
+  return '';
+}
+
+void main() {
+  print(classifyScore(255, 3));
+  print(classifyScore(120, 3));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints High and Retry","value":"High\\nRetry"},{"type":"code","name":"Uses truncating integer division ~/","value":"/~\\//"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-null-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-loops$cq$, $cq$theory_practice$cq$, $cq$Loops: for, for-in, and while$cq$, $cq$Dart supports standard `for`, `for-in`, `while`, and `do ... while` loops, along with `break` and `continue`:
+```dart
+for (var i = 1; i <= 3; i++) {
+  print(i);
+}
+
+for (final tag in ['dart', 'fast']) {
+  print(tag);
+}
+```$cq$, $cq$Inside `main()`:
+1. Use a `for` loop from `1` to `5` (inclusive), skipping `3` with `continue`, to sum the remaining numbers (`1 + 2 + 4 + 5 = 12`) into `sum`.
+2. Use a `for-in` loop over `['alpha', 'beta']` to print each item uppercased (`ALPHA`, `BETA`).
+3. Print `'Sum: $sum'` on the final line.$cq$, $cq$In the `for` loop: `if (i == 3) continue; sum += i;`.$cq$, $cq$void main() {
+  var sum = 0;
+  // 1. for loop 1..5 skipping 3
+  // 2. for-in loop over ['alpha', 'beta'] printing uppercase
+  print('Sum: $sum');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints uppercased items and filtered sum","value":"ALPHA\\nBETA\\nSum: 12"},{"type":"code","name":"Uses continue and for-in","value":"/\\bcontinue\\b[\\s\\S]*\\bfor\\s*\\([^)]*\\bin\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-null-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-null-safety$cq$, $cq$theory_practice$cq$, $cq$Sound Null Safety$cq$, $cq$With **sound null safety**, types are non-nullable by default (`String` cannot be `null`). Add `?` to allow `null` (`String?`):
+- `a ?? b`: fallback if `a` is `null`
+- `a ??= b`: assign `b` to `a` only if `a` is `null`
+- `a?.length`: safe member access (returns `null` if `a` is `null`)
+
+```dart
+String? nickname;
+nickname ??= 'Guest';
+print(nickname.length);
+```$cq$, $cq$Write `String formatGreeting(String? name, String? city)`:
+1. Use `??` so a `null` `name` defaults to `'Traveler'`.
+2. Use `city?.toUpperCase()` and `??` so a `null` `city` defaults to `'REMOTE'`.
+3. Return `'Hello, $safeName from $safeCity'`.
+4. In `main()`, also demonstrate `??=` on `String? badge = null; badge ??= 'Starter';` and print:
+   - `formatGreeting(null, null)`
+   - `formatGreeting('Lin', 'Tokyo')`
+   - `badge`$cq$, $cq$`final safeCity = city?.toUpperCase() ?? 'REMOTE';`$cq$, $cq$String formatGreeting(String? name, String? city) {
+  // Safely handle nullable name and city
+  return '';
+}
+
+void main() {
+  String? badge;
+  // Assign default with ??=
+  print(formatGreeting(null, null));
+  print(formatGreeting('Lin', 'Tokyo'));
+  print(badge);
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints null-safe greetings and fallback badge","value":"Hello, Traveler from REMOTE\\nHello, Lin from TOKYO\\nStarter"},{"type":"code","name":"Uses ?., ??, and ??=","value":"/\\?\\./"},{"type":"code","name":"Uses ??= operator","value":"/\\?\\?=/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-null-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dart-switch-patterns$cq$, $cq$theory_practice$cq$, $cq$Switch Expressions and if-case$cq$, $cq$Dart 3 introduces **switch expressions** (no `break` needed, `_` is the wildcard default) and **`if-case`** pattern matching:
+```dart
+final message = switch (status) {
+  200 => 'OK',
+  404 => 'Not Found',
+  _ => 'Error',
+};
+
+if (maybeCode case var code) {
+  print('Code: $code');
+}
+```$cq$, $cq$1. Write `String statusLabel(int code)` using a Dart 3 `switch` expression:
+   - `200` => `'OK'`
+   - `201` => `'Created'`
+   - `404` => `'Not Found'`
+   - `_` => `'Server Error'`
+2. In `main()`, given `String? token = 'dart-3';`, use `if (token case var value)` to print `'Token: $value'`.
+3. Also print `statusLabel(201)` and `statusLabel(500)`.$cq$, $cq$Use `return switch (code) { 200 => 'OK', ... };` and `if (token case var value) { print('Token: $value'); }`.$cq$, $cq$String statusLabel(int code) {
+  // Use a Dart 3 switch expression
+  return '';
+}
+
+void main() {
+  String? token = 'dart-3';
+  // Use if-case on token, then print statusLabel(201) and statusLabel(500)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints matched token and switch expression labels","value":"Token: dart-3\\nCreated\\nServer Error"},{"type":"code","name":"Uses switch expression syntax =>","value":"/\\bswitch\\s*\\([^)]+\\)\\s*\\{[\\s\\S]*=>/"},{"type":"code","name":"Uses if-case pattern","value":"/\\bif\\s*\\([^)]*\\bcase\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-null-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dart-flow$cq$, $cq$mastery$cq$, $cq$Challenge: Access Gatekeeper$cq$, $cq$Combine null safety (`??`, `?.`), conditionals, and Dart 3 `switch` expressions to build a clean **Access Gatekeeper**.$cq$, $cq$Implement `String gatekeep(String? role, {bool suspended = false})`:
+1. If `suspended` is `true`, return `'Blocked'`.
+2. Normalize `final r = (role ?? 'guest').trim().toLowerCase();`.
+3. Use a `switch` expression on `r`:
+   - `'admin'` => `'Full Access'`
+   - `'editor'` => `'Write Access'`
+   - `'viewer'` => `'Read Only'`
+   - `_` => `'Guest Preview'`
+4. In `main()`, assign top-level `var report = [gatekeep(' Admin '), gatekeep('editor', suspended: true), gatekeep(null)];` and print each entry on its own line.$cq$, $cq$Keep `var report = <String>[];` at top level so tests can inspect it, then populate and print each item in `main()`.$cq$, $cq$var report = <String>[];
+
+String gatekeep(String? role, {bool suspended = false}) {
+  // Implement gatekeep with null safety and switch expression
+  return '';
+}
+
+void main() {
+  report = [
+    gatekeep(' Admin '),
+    gatekeep('editor', suspended: true),
+    gatekeep(null),
+  ];
+  for (final line in report) {
+    print(line);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all three gatekeeper results","value":"Full Access\\nBlocked\\nGuest Preview"},{"type":"expr","name":"Top-level report stores exact evaluated roles","value":"JSON.stringify($var('report')) === '[\"Full Access\",\"Blocked\",\"Guest Preview\"]'"},{"type":"code","name":"Uses switch expression","value":"/\\bswitch\\s*\\([^)]+\\)\\s*\\{[\\s\\S]*=>/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-null-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$dart-collections$cq$, $cq$Collections and Records$cq$, $cq$## Collections & Records
+- **`List<T>`**: Ordered, zero-indexed (`[1, 2, 3]`). Methods: `add`, `remove`, `contains`, `sort`, `join`, `sublist`.
+- **`Set<T>`**: Unique unordered items (`{'a', 'b'}`). Supports `add`, `contains`, `union`, `intersection`.
+- **`Map<K, V>`**: Key-value pairs (`{'id': 1}`). Empty `{}` is a `Map`. Use `containsKey`, `putIfAbsent`, `keys`, `values`.
+- **Collection operators**: Spread `...items`, null-aware spread `...?maybeItems`, collection `if`, and collection `for`.
+- **Dart 3 Records**: Immutable, fixed-size aggregates:
+  - Positional: `var point = (10, 20);` → `point.$1`, `point.$2`.
+  - Named: `var user = (name: 'Ada', role: 'Admin');` → `user.name`, `user.role`.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-lists$cq$, $cq$theory_practice$cq$, $cq$Lists, Spreads, and Collection Control Flow$cq$, $cq$Dart `List`s are ordered, zero-indexed collections that support **spread** (`...`), **collection `if`**, and **collection `for`**:
+```dart
+final core = ['dart', 'flutter'];
+final extra = ['cli'];
+final all = [
+  ...core,
+  if (extra.isNotEmpty) ...extra,
+  for (final n in [1, 2]) 'v$n',
+];
+```
+Mutate lists with `.add()`, `.remove()`, `.sort()`, and format with `.join(', ')`.$cq$, $cq$Given `core = ['core', 'cli']`, `List<String>? plugins = ['lint']`, and `includeBeta = true`:
+1. Build `features` using spread (`...core`), collection `if` (`if (plugins != null) ...plugins` and `if (includeBeta) 'beta'`), and collection `for` (`for (final n in [1, 2]) 'stage-$n'`).
+2. Call `features.sort()`.
+3. Assign `topLabel = features.join(' | ')` and print `topLabel`.$cq$, $cq$Combine `[...core, if (plugins != null) ...plugins, if (includeBeta) 'beta', for (final n in [1, 2]) 'stage-$n']`, then call `features.sort();`.$cq$, $cq$var topLabel = '';
+
+void main() {
+  final core = ['core', 'cli'];
+  List<String>? plugins = ['lint'];
+  final includeBeta = true;
+  // Build features list using ..., collection if, and collection for
+  print(topLabel);
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted joined features","value":"beta | cli | core | lint | stage-1 | stage-2"},{"type":"code","name":"Uses spread ... and collection if","value":"/\\.\\.\\.core[\\s\\S]*\\bif\\s*\\(/"},{"type":"code","name":"Uses collection for","value":"/\\[\\s*[\\s\\S]*\\bfor\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-sets-maps$cq$, $cq$theory_practice$cq$, $cq$Sets and Maps$cq$, $cq$Dart provides **`Set`** for unique items and **`Map`** for key-value lookups:
+```dart
+final a = {'dart', 'web', 'dart'}; // {'dart', 'web'}
+final b = {'web', 'cli'};
+final shared = a.intersection(b); // {'web'}
+
+final scores = {'Ada': 10};
+scores['Lin'] = 15;
+scores.putIfAbsent('Ada', () => 99); // keeps 10
+```
+Note: `{}` creates an empty `Map`.$cq$, $cq$1. Create `Set` `frontend = {'dart', 'web', 'ui'}` and `backend = {'dart', 'api', 'cli'}`.
+2. Compute `shared = frontend.intersection(backend)` and `combined = frontend.union(backend)`.
+3. Create `Map<String, int> inventory = {'coffee': 4, 'tea': 2};`.
+   - Call `inventory.putIfAbsent('coffee', () => 10);` (stays `4`).
+   - Call `inventory.putIfAbsent('matcha', () => 3);` (adds `3`).
+4. Print:
+   - `'Shared: ${shared.toList().join(',')}'`
+   - `'Total unique: ${combined.length}'`
+   - `'Inventory: coffee=${inventory['coffee']}, matcha=${inventory['matcha']}'`$cq$, $cq$Use `.intersection(...)`, `.union(...)`, and `.putIfAbsent(key, () => value)`.$cq$, $cq$void main() {
+  final frontend = {'dart', 'web', 'ui'};
+  final backend = {'dart', 'api', 'cli'};
+  final Map<String, int> inventory = {'coffee': 4, 'tea': 2};
+  // Compute shared, combined, update inventory, and print results
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints set operations and map putIfAbsent results","value":"Shared: dart\\nTotal unique: 5\\nInventory: coffee=4, matcha=3"},{"type":"code","name":"Uses Set intersection and union","value":"/\\.intersection\\s*\\([\\s\\S]*\\.union\\s*\\(/"},{"type":"code","name":"Uses Map putIfAbsent","value":"/\\.putIfAbsent\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-records$cq$, $cq$theory_practice$cq$, $cq$Dart 3 Records$cq$, $cq$Dart 3 **records** are lightweight, immutable tuples with positional (`$1`, `$2`) and/or named fields—ideal for returning multiple values from a function:
+```dart
+(int, int) minMax(List<int> nums) {
+  nums.sort();
+  return (nums.first, nums.last);
+}
+
+final bounds = minMax([9, 2, 7]);
+print('Min: ${bounds.$1}, Max: ${bounds.$2}');
+
+final profile = (name: 'Ada', level: 5);
+print('${profile.name} Lv.${profile.level}');
+```$cq$, $cq$1. Write `Record minMax(List<int> nums)` that copies and sorts `nums` (`[...nums]`) and returns `(sorted.first, sorted.last)`.
+2. Write `Record weatherReport(String city, int tempC)` returning `(city: city, tempC: tempC)`.
+3. In `main()`:
+   - Call `final bounds = minMax([18, 4, 11, 25]);`
+   - Call `final report = weatherReport('Kyoto', 22);`
+   - Print `'Bounds: ${bounds.$1}..${bounds.$2}'`
+   - Print `'Weather: ${report.city} ${report.tempC}C'`$cq$, $cq$Access positional record fields with `bounds.$1` and `bounds.$2`, and named record fields with `report.city` and `report.tempC`.$cq$, $cq$Record minMax(List<int> nums) {
+  // Return (min, max) record
+  return (0, 0);
+}
+
+Record weatherReport(String city, int tempC) {
+  // Return named record
+  return (city: '', tempC: 0);
+}
+
+void main() {
+  final bounds = minMax([18, 4, 11, 25]);
+  final report = weatherReport('Kyoto', 22);
+  print('Bounds: ${bounds.$1}..${bounds.$2}');
+  print('Weather: ${report.city} ${report.tempC}C');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints record positional and named fields","value":"Bounds: 4..25\\nWeather: Kyoto 22C"},{"type":"code","name":"Accesses positional record fields $1 and $2","value":"/\\.\\$1[\\s\\S]*\\.\\$2/"},{"type":"code","name":"Returns a named record","value":"/\\(\\s*city\\s*:/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-dart-collections$cq$, $cq$mastery$cq$, $cq$Recap: Inventory Summary$cq$, $cq$Combine `List<Map>`, `Set`, and Dart 3 records to summarize warehouse inventory without duplicating logic.$cq$, $cq$Given `items` in `main()`:
+1. Collect all unique `category` values into a `Set` `categories`.
+2. Build `inStockTitles`: a `List<String>` of `title` values for items where `item['stock'] > 0` using a collection `for` + `if`.
+3. Compute `totalValue`: sum of `price * stock` across all items.
+4. Store a top-level record or print:
+   - `'Categories: ${categories.length}'`
+   - `'Active: ${inStockTitles.join(', ')}'`
+   - `'Value: $totalValue'`
+   And set top-level `var activeCount = inStockTitles.length;` and `var inventoryValue = totalValue;`.$cq$, $cq$Use `[for (final item in items) if (item['stock'] > 0) item['title']]` and a `for-in` loop for `categories.add(...)` and `totalValue`.$cq$, $cq$var activeCount = 0;
+var inventoryValue = 0;
+
+void main() {
+  final items = [
+    {'title': 'Keyboard', 'category': 'peripherals', 'price': 80, 'stock': 2},
+    {'title': 'Monitor', 'category': 'displays', 'price': 300, 'stock': 0},
+    {'title': 'Mouse', 'category': 'peripherals', 'price': 40, 'stock': 3},
+  ];
+  // Compute categories, inStockTitles, totalValue, update top-level vars, and print
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints category count, active titles, and total value","value":"Categories: 2\\nActive: Keyboard, Mouse\\nValue: 280"},{"type":"expr","name":"Top-level counts match filtered inventory","value":"$var('activeCount') === 2 && $var('inventoryValue') === 280"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dart-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$dart-functions$cq$, $cq$Functions and Closures$cq$, $cq$## Functions & Closures
+- **Arrow syntax**: Single-expression functions use `=>`: `int square(int x) => x * x;`.
+- **Optional positional**: `String greet(String name, [String prefix = 'Hi'])`.
+- **Named parameters**: `{required String host, int port = 8080}` — clear and order-independent at call sites.
+- **First-class functions & closures**: Pass `(n) => n * 2` or `(acc, n) => acc + n` directly to collection methods.
+- **Iterable transforms**:
+  - `.where((x) => ...)` filters elements.
+  - `.map((x) => ...)` transforms elements.
+  - `.fold(init, (acc, x) => ...)` reduces with an initial value; `.any(...)` / `.every(...)` test predicates.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-functions$cq$, $cq$theory_practice$cq$, $cq$Functions, Arrow Syntax, and Optional Positional Params$cq$, $cq$Dart functions declare return types and parameter types. Single-expression functions use arrow syntax `=>`:
+```dart
+int square(int n) => n * n;
+```
+Wrap optional positional parameters in `[...]` with default values:
+```dart
+String padTag(String tag, [String prefix = '#']) => '$prefix$tag';
+```$cq$, $cq$1. Write a one-line arrow function `double applyTax(double amount, [double rate = 0.1]) => ...` returning `amount * (1 + rate)` rounded or formatted when printed.
+2. Write `String formatBadge(String label, [int level = 1]) => '[$level] ${label.toUpperCase()}';`.
+3. In `main()`, print:
+   - `applyTax(100.0).toStringAsFixed(2)`
+   - `applyTax(100.0, 0.2).toStringAsFixed(2)`
+   - `formatBadge('dart')`
+   - `formatBadge('pro', 3)`$cq$, $cq$Use `double applyTax(double amount, [double rate = 0.1]) => amount * (1 + rate);`.$cq$, $cq$// Define applyTax and formatBadge using arrow syntax and optional positional params
+
+void main() {
+  print(applyTax(100.0).toStringAsFixed(2));
+  print(applyTax(100.0, 0.2).toStringAsFixed(2));
+  print(formatBadge('dart'));
+  print(formatBadge('pro', 3));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints tax calculations and formatted badges","value":"110.00\\n120.00\\n[1] DART\\n[3] PRO"},{"type":"code","name":"Uses arrow syntax => and optional positional [...]","value":"/=>[\\s\\S]*\\[[^\\]]*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-named-params$cq$, $cq$theory_practice$cq$, $cq$Named Parameters and required$cq$, $cq$Named parameters `{...}` make call sites self-documenting and order-independent. Mark mandatory named parameters with `required`, and provide defaults for optional ones:
+```dart
+String buildUrl({
+  required String host,
+  int port = 443,
+  String path = '/',
+}) => 'https://$host:$port$path';
+```
+Callers pass labels by name: `buildUrl(host: 'api.dev', path: '/v1')`.$cq$, $cq$1. Implement `String createUser({required String name, String role = 'member', bool active = true})`:
+   - Return `'$name ($role) - ${active ? 'active' : 'inactive'}'`.
+2. In `main()`, call `createUser` twice:
+   - `createUser(name: 'Ada', role: 'admin')`
+   - `createUser(active: false, name: 'Lin')`
+   and print each result.$cq$, $cq$Notice named arguments can be supplied in any order, like `createUser(active: false, name: 'Lin')`.$cq$, $cq$// Implement createUser with required name, default role and active
+
+void main() {
+  print(createUser(name: 'Ada', role: 'admin'));
+  print(createUser(active: false, name: 'Lin'));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted users with defaults and reordered args","value":"Ada (admin) - active\\nLin (member) - inactive"},{"type":"code","name":"Uses required named parameter","value":"/\\{\\s*required\\s+String\\s+name/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-closures-iterables$cq$, $cq$theory_practice$cq$, $cq$Closures and Iterable Pipelines$cq$, $cq$Functions in Dart are first-class values—you can store closures in variables, return them from functions, and pass them to `.where()`, `.map()`, `.fold()`, `.any()`, and `.every()`:
+```dart
+final nums = [1, 2, 3, 4];
+final evens = nums.where((n) => n.isEven).toList();
+final doubled = evens.map((n) => n * 2).toList();
+final sum = doubled.fold(0, (acc, n) => acc + n);
+```$cq$, $cq$Given `scores = [45, 82, 90, 67, 95]`:
+1. Filter `passing = scores.where((s) => s >= 70).toList()`.
+2. Map `labels = passing.map((s) => 'P$s').toList()`.
+3. Compute `total = passing.fold(0, (acc, s) => acc + s)`.
+4. Check `hasPerfect = scores.any((s) => s == 100)`.
+5. Print:
+   - `'Passing: ${labels.join(', ')}'`
+   - `'Total: $total'`
+   - `'Perfect: $hasPerfect'`$cq$, $cq$Use `.where((s) => s >= 70).toList()`, `.map((s) => 'P$s').toList()`, `.fold(0, (acc, s) => acc + s)`, and `.any((s) => s == 100)`.$cq$, $cq$void main() {
+  final scores = [45, 82, 90, 67, 95];
+  // Compute passing, labels, total, hasPerfect and print them
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered labels, folded total, and any check","value":"Passing: P82, P90, P95\\nTotal: 267\\nPerfect: false"},{"type":"code","name":"Uses where, map, fold, and any","value":"/\\.where\\([\\s\\S]*\\.map\\([\\s\\S]*\\.fold\\([\\s\\S]*\\.any\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-dart-functions$cq$, $cq$mastery$cq$, $cq$Challenge: Analytics Transformer$cq$, $cq$Unite named parameters, higher-order functions (closures), and Iterable pipelines (`.where`, `.map`, `.fold`) into a reusable **Analytics Transformer**.$cq$, $cq$1. Write a closure factory `dynamic makeThresholdFilter(int minScore)` (or `makeThresholdFilter(int minScore)`) that returns `(int x) => x >= minScore`.
+2. Write `Record summarizeEvents(List<int> values, {int minScore = 0})`:
+   - Build `final keep = makeThresholdFilter(minScore);`
+   - Filter `final filtered = values.where((v) => keep(v)).toList();`
+   - If `filtered.isEmpty`, return `(count: 0, sum: 0, average: 0.0)`.
+   - Otherwise compute `sum` via `.fold(0, (a, b) => a + b)` and return `(count: filtered.length, sum: sum, average: sum / filtered.length)`.
+3. In `main()`, call `summarizeEvents([12, 40, 25, 60, 15], minScore: 20)`, store `summaryCount`, `summarySum` in top-level vars, and print `'Count: ${res.count}, Sum: ${res.sum}, Avg: ${res.average.toStringAsFixed(1)}'`.$cq$, $cq$Notice `makeThresholdFilter` returns a closure capturing `minScore`!$cq$, $cq$var summaryCount = 0;
+var summarySum = 0;
+
+// Implement makeThresholdFilter and summarizeEvents
+
+void main() {
+  final res = summarizeEvents([12, 40, 25, 60, 15], minScore: 20);
+  summaryCount = res.count;
+  summarySum = res.sum;
+  print('Count: ${res.count}, Sum: ${res.sum}, Avg: ${res.average.toStringAsFixed(1)}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered count, sum, and average","value":"Count: 3, Sum: 125, Avg: 41.7"},{"type":"expr","name":"Top-level summaryCount and summarySum match","value":"$var('summaryCount') === 3 && $var('summarySum') === 125"},{"type":"code","name":"Returns a closure from makeThresholdFilter","value":"/makeThresholdFilter[\\s\\S]*=>/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$dart-oop$cq$, $cq$Object-Oriented Dart$cq$, $cq$## Object-Oriented Dart
+- **Classes & initializing formals**:
+  ```dart
+  class User {
+    final String name;
+    User(this.name);
+  }
+  ```
+- **Named constructors & initializer lists**: `Point.origin() : x = 0, y = 0;`
+- **Getters & setters**: `double get area => width * height;` and `set width(double v) { ... }`.
+- **Inheritance & Mixins**: `class Admin extends User with Auditable { ... }`; override methods with `@override` and call `super.method()`.
+- **Enums & Extensions**:
+  - `enum Status { open, closed }` (supports fields on enhanced enums).
+  - `extension StringX on String { String shout() => this.toUpperCase(); }`.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-classes$cq$, $cq$theory_practice$cq$, $cq$Classes, Objects, and Static Members$cq$, $cq$A Dart `class` groups fields, constructors, and methods. Use **initializing formals** (`this.field`) to assign constructor parameters directly to fields, and `static` for class-level constants or helpers:
+```dart
+class Product {
+  static const currency = 'USD';
+  final String name;
+  double price;
+
+  Product(this.name, this.price);
+
+  String summary() => '$name: $currency ${price.toStringAsFixed(2)}';
+}
+```$cq$, $cq$1. Define `class Book`:
+   - `static const String shelf = 'Tech';`
+   - `static String formatShelf(int count) => '[$shelf] $count books';`
+   - `final String title;`
+   - `final int pages;`
+   - Constructor `Book(this.title, this.pages);`
+   - Method `String describe() => '$title ($pages pp)';`
+2. In `main()`:
+   - Create `b1 = Book('Dart Guide', 240)` and `b2 = Book('Clean Code', 310)`.
+   - Print `b1.describe()`, `b2.describe()`, and `Book.formatShelf(2)`.$cq$, $cq$Use `static const String shelf = 'Tech';` and `static String formatShelf(int count) => '[$shelf] $count books';` (or `Book.shelf`).$cq$, $cq$class Book {
+  // Add static shelf, static formatShelf(int count), fields title & pages, constructor, and describe()
+}
+
+void main() {
+  final b1 = Book('Dart Guide', 240);
+  final b2 = Book('Clean Code', 310);
+  print(b1.describe());
+  print(b2.describe());
+  print(Book.formatShelf(2));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both book descriptions and static shelf summary","value":"Dart Guide (240 pp)\\nClean Code (310 pp)\\n[Tech] 2 books"},{"type":"code","name":"Uses initializing formals this.title and static member","value":"/\\bstatic\\b[\\s\\S]*\\bthis\\.title\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-constructors-getters$cq$, $cq$theory_practice$cq$, $cq$Named Constructors, Initializer Lists, and Getters$cq$, $cq$Classes can define **named constructors** (`ClassName.named(...)`), **initializer lists** (`: x = 0, y = 0`), and computed **getters** / **setters**:
+```dart
+class Rectangle {
+  double _width;
+  double _height;
+
+  Rectangle(this._width, this._height);
+  Rectangle.square(double size) : _width = size, _height = size;
+
+  double get area => _width * _height;
+  set width(double v) { _width = v < 0 ? 0.0 : v; }
+}
+```$cq$, $cq$1. Define `class Wallet`:
+   - `double _balance;`
+   - Default constructor `Wallet(this._balance);`
+   - Named constructor `Wallet.empty() : _balance = 0.0;`
+   - Getter `double get balance => _balance;`
+   - Setter `set balance(double value) { _balance = value < 0 ? 0.0 : value; }`
+   - Method `void deposit(double amount) { _balance += amount; }`
+2. In `main()`:
+   - Create `w = Wallet.empty();`
+   - Set `w.balance = -20.0;` (clamps to `0.0`), then `w.deposit(45.5);`
+   - Print `'Balance: ${w.balance.toStringAsFixed(2)}'`.$cq$, $cq$Use `Wallet.empty() : _balance = 0.0;` for the named constructor with an initializer list.$cq$, $cq$class Wallet {
+  double _balance;
+
+  // Add Wallet(this._balance), Wallet.empty(), getter/setter balance, and deposit()
+}
+
+void main() {
+  final w = Wallet.empty();
+  w.balance = -20.0;
+  w.deposit(45.5);
+  print('Balance: ${w.balance.toStringAsFixed(2)}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Clamps negative setter and prints deposited balance","value":"Balance: 45.50"},{"type":"code","name":"Defines named constructor Wallet.empty and getter/setter","value":"/Wallet\\.empty\\s*\\([\\s\\S]*\\bget\\s+balance\\b[\\s\\S]*\\bset\\s+balance\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-inheritance-mixins$cq$, $cq$theory_practice$cq$, $cq$Inheritance, @override, and Mixins$cq$, $cq$Use `extends` for single inheritance (`@override`) and `mixin` + `with` to share reusable methods across unrelated classes:
+```dart
+mixin Timestamped {
+  String stamp(String text) => '[LOG] $text';
+}
+
+class Notifier {
+  String channel() => 'EMAIL';
+  String send(String msg) => '${channel()}: $msg';
+}
+
+class AlertNotifier extends Notifier with Timestamped {
+  @override
+  String send(String msg) => stamp('${channel()}: $msg');
+}
+```$cq$, $cq$1. Define `mixin Taggable` with `String tag(String tagName, String text) => '[$tagName] $text';`.
+2. Define base class `MessageSender`:
+   - `String prefix() => 'MSG';`
+   - `String format(String body) => '${prefix()}: $body';`
+3. Define `class UrgentSender extends MessageSender with Taggable`:
+   - `@override String format(String body)` returning `tag('URGENT', '${prefix()}: $body')`.
+4. In `main()`, create `s = UrgentSender()` and print `s.format('Server restarted')`.$cq$, $cq$Call the inherited `prefix()` method and wrap it with `tag('URGENT', ...)` from `Taggable`.$cq$, $cq$// Define mixin Taggable, class MessageSender, and class UrgentSender
+
+void main() {
+  final s = UrgentSender();
+  print(s.format('Server restarted'));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints tagged urgent message via inheritance and mixin","value":"[URGENT] MSG: Server restarted"},{"type":"code","name":"Uses mixin, extends, with, and @override","value":"/\\bmixin\\s+Taggable\\b[\\s\\S]*\\bextends\\s+MessageSender\\b[\\s\\S]*\\bwith\\s+Taggable\\b[\\s\\S]*@override/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dart-enums-extensions$cq$, $cq$theory_practice$cq$, $cq$Enums and Extension Methods$cq$, $cq$Dart **enums** represent fixed sets of values and can carry fields via `const` constructors (`Priority.high.weight`). **Extensions** add methods or getters to existing types without modifying them:
+```dart
+enum Priority {
+  low(1),
+  high(3);
+
+  final int weight;
+  const Priority(this.weight);
+}
+
+extension StringX on String {
+  String capitalizeFirst() {
+    if (this.isEmpty) return this;
+    return this.substring(0, 1).toUpperCase() + this.substring(1);
+  }
+}
+```$cq$, $cq$1. Define enhanced `enum Plan`:
+   - `free(0)`, `pro(19)`, `team(49);`
+   - `final int monthlyPrice;`
+   - `const Plan(this.monthlyPrice);`
+2. Define `extension TitleCase on String`:
+   - `String toTitle() => this.isEmpty ? this : this.substring(0, 1).toUpperCase() + this.substring(1).toLowerCase();`
+3. In `main()`:
+   - Set `final plan = Plan.pro;`
+   - Print `'${plan.name.toTitle()}: \$${plan.monthlyPrice}/mo'`
+   - Print `'Plans: ${Plan.values.length}'`$cq$, $cq$Access the enum entry's name via `plan.name` and call your `.toTitle()` extension on it.$cq$, $cq$// Define enum Plan and extension TitleCase on String
+
+void main() {
+  final plan = Plan.pro;
+  print('${plan.name.toTitle()}: \$${plan.monthlyPrice}/mo');
+  print('Plans: ${Plan.values.length}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints capitalized plan name, monthly price, and count","value":"Pro: $19/mo\\nPlans: 3"},{"type":"code","name":"Defines enhanced enum and extension on String","value":"/\\benum\\s+Plan\\b[\\s\\S]*\\bextension\\s+TitleCase\\s+on\\s+String\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-dart-oop$cq$, $cq$mastery$cq$, $cq$Recap: Support Ticket Domain$cq$, $cq$Combine enhanced `enum`s, classes, getters, mixins, and extensions into a clean **Support Ticket** domain model.$cq$, $cq$1. Define `enum Severity { low(1), high(5); final int level; const Severity(this.level); }`.
+2. Define `mixin Slugify` with `String toSlug(String text) => text.trim().toLowerCase().replaceAll(' ', '-');`.
+3. Define `class Ticket with Slugify`:
+   - `final String subject;`
+   - `final Severity severity;`
+   - `bool closed;`
+   - Constructor `Ticket(this.subject, this.severity, {this.closed = false});`
+   - Getter `String get slug => toSlug(subject);`
+   - Method `String badge() => '[${severity.name.toUpperCase()}:${severity.level}] $slug (${closed ? 'closed' : 'open'})';`
+4. In `main()`:
+   - Create `t = Ticket('Login Timeout', Severity.high);`
+   - Store `ticketBadge = t.badge()` in top-level `var ticketBadge = '';` and print it.$cq$, $cq$Remember `severity.name` gives `'high'`, and `severity.level` gives `5`.$cq$, $cq$var ticketBadge = '';
+
+// Define Severity, Slugify, and Ticket
+
+void main() {
+  final t = Ticket('Login Timeout', Severity.high);
+  ticketBadge = t.badge();
+  print(ticketBadge);
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted ticket badge","value":"[HIGH:5] login-timeout (open)"},{"type":"expr","name":"Top-level ticketBadge matches formatted string","value":"$var('ticketBadge') === '[HIGH:5] login-timeout (open)'"},{"type":"code","name":"Combines enum, mixin, and getter","value":"/\\benum\\s+Severity\\b[\\s\\S]*\\bmixin\\s+Slugify\\b[\\s\\S]*\\bget\\s+slug\\b/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dart-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$dart-generics$cq$, $cq$Interfaces, Generics, and Builders$cq$, $cq$## Interfaces, Generics & Builders
+- **`abstract class` & `implements`**: Define contracts (`double area();`) that classes implement (`class Circle implements Shape`).
+- **Generics `<T>`**: Write type-safe reusable classes and functions (`class Box<T>`, `T firstItem<T>(List<T> items)`).
+- **`factory` constructors**: Return cached instances, subtypes, or validated objects instead of always allocating a new instance.
+- **Cascade operator (`..`)**: Chain mutations and method calls on the same object while returning the receiver:
+  ```dart
+  final profile = Profile()
+    ..name = 'Ada'
+    ..role = 'Lead'
+    ..publish();
+  ```$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-abstract-interfaces$cq$, $cq$theory_practice$cq$, $cq$Abstract Classes and Interfaces$cq$, $cq$An `abstract class` defines a contract (methods without bodies) that concrete subclasses `extends` or `implements`:
+```dart
+abstract class Shape {
+  double area();
+  String describe() => 'Area: ${area().toStringAsFixed(1)}';
+}
+
+class Circle extends Shape {
+  final double radius;
+  Circle(this.radius);
+
+  @override
+  double area() => 3.14 * radius * radius;
+}
+```
+Use `implements` when a class promises to provide every method of an interface from scratch.$cq$, $cq$1. Define `abstract class DiscountRule` with:
+   - `double apply(double price);`
+   - `String label();`
+2. Implement `class PercentDiscount implements DiscountRule`:
+   - `final double percent;` (e.g. `0.2` for 20%)
+   - `PercentDiscount(this.percent);`
+   - `apply(double price)` returning `price * (1 - percent)`
+   - `label()` returning `'${(percent * 100).round()}% off'`
+3. Implement `class FlatDiscount implements DiscountRule`:
+   - `final double off;`
+   - `FlatDiscount(this.off);`
+   - `apply(double price)` returning `price - off < 0 ? 0.0 : price - off`
+   - `label()` returning `'\$$off off'`
+4. In `main()`, loop over `final List<DiscountRule> rules = [PercentDiscount(0.2), FlatDiscount(15.0)];` on `price = 100.0` and print `'${r.label()} -> ${r.apply(100.0).toStringAsFixed(2)}'`.$cq$, $cq$Both `PercentDiscount` and `FlatDiscount` implement `apply` and `label` with `@override`.$cq$, $cq$abstract class DiscountRule {
+  double apply(double price);
+  String label();
+}
+
+// Implement PercentDiscount and FlatDiscount
+
+void main() {
+  final List<DiscountRule> rules = [
+    PercentDiscount(0.2),
+    FlatDiscount(15.0),
+  ];
+  for (final r in rules) {
+    print('${r.label()} -> ${r.apply(100.0).toStringAsFixed(2)}');
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints discounted totals for both implementations","value":"20% off -> 80.00\\n$15 off -> 85.00"},{"type":"code","name":"Uses abstract class and implements","value":"/\\babstract\\s+class\\s+DiscountRule\\b[\\s\\S]*\\bimplements\\s+DiscountRule\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-generics-types$cq$, $cq$theory_practice$cq$, $cq$Generic Classes and Functions$cq$, $cq$**Generics** (`<T>`) let classes and functions work safely across any type while preserving static type checks:
+```dart
+class Result<T> {
+  final T? data;
+  final String? error;
+  Result.ok(this.data) : error = null;
+  Result.err(this.error) : data = null;
+  bool get isOk => error == null;
+}
+
+T? firstOrNull<T>(List<T> items) => items.isEmpty ? null : items.first;
+```$cq$, $cq$1. Define generic `class Box<T>`:
+   - `final T value;`
+   - `final String tag;`
+   - `Box(this.value, {this.tag = 'default'});`
+   - `String format() => '[$tag] $value';`
+2. Write generic function `T? lastOrNull<T>(List<T> items) => items.isEmpty ? null : items.last;`.
+3. In `main()`:
+   - Create `b1 = Box<int>(42, tag: 'count')` and `b2 = Box<String>('ok', tag: 'status')`.
+   - Print `b1.format()`, `b2.format()`, and `'Last: ${lastOrNull<String>(['a', 'b']) ?? 'none'}'`, `'Empty: ${lastOrNull<int>([]) ?? 'none'}'`.$cq$, $cq$Declare `class Box<T>` and `T? lastOrNull<T>(List<T> items)`.$cq$, $cq$// Define generic class Box<T> and generic function lastOrNull<T>
+
+void main() {
+  final b1 = Box<int>(42, tag: 'count');
+  final b2 = Box<String>('ok', tag: 'status');
+  print(b1.format());
+  print(b2.format());
+  print('Last: ${lastOrNull<String>(['a', 'b']) ?? 'none'}');
+  print('Empty: ${lastOrNull<int>([]) ?? 'none'}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints generic boxes and lastOrNull results","value":"[count] 42\\n[status] ok\\nLast: b\\nEmpty: none"},{"type":"code","name":"Uses generic class Box<T> and function <T>","value":"/\\bclass\\s+Box<T>[\\s\\S]*lastOrNull<T>/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-factory-cascade$cq$, $cq$theory_practice$cq$, $cq$Factory Constructors and Cascade Operator$cq$, $cq$A **`factory`** constructor can return a cached instance or compute fields before creating an object.
+The **cascade operator (`..`)** lets you configure an object and call methods on it in a single fluent chain, returning the original object:
+```dart
+final user = User()
+  ..name = 'Ada'
+  ..role = 'Admin'
+  ..activate();
+```$cq$, $cq$1. Define `class Logger`:
+   - `static final Map<String, Logger> _pool = {};`
+   - `final String name;`
+   - `bool enabled = false;`
+   - `final List<String> entries = [];`
+   - Private/internal constructor `Logger._create(this.name);`
+   - `factory Logger.named(String name)`: if `_pool.containsKey(name)` return `_pool[name]!`, else create `Logger._create(name)`, store in `_pool[name]`, and return it.
+   - Method `void log(String msg) { if (enabled) entries.add('[$name] $msg'); }`
+2. In `main()`:
+   - Get `a = Logger.named('app')` and use cascade `..enabled = true..log('Boot')..log('Ready')`.
+   - Get `b = Logger.named('app')` and verify `identical(a, b)` and `b.entries.length`.
+   - Print `'Same: ${identical(a, b)}, Logs: ${b.entries.join(' | ')}'`.$cq$, $cq$Use `a..enabled = true..log('Boot')..log('Ready');` to mutate and log in one cascade chain.$cq$, $cq$class Logger {
+  static final Map<String, Logger> _pool = {};
+  final String name;
+  bool enabled = false;
+  final List<String> entries = [];
+
+  Logger._create(this.name);
+
+  // Add factory Logger.named(String name) and log(String msg)
+}
+
+void main() {
+  final a = Logger.named('app')
+    ..enabled = true
+    ..log('Boot')
+    ..log('Ready');
+  final b = Logger.named('app');
+  print('Same: ${identical(a, b)}, Logs: ${b.entries.join(' | ')}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Reuses pooled Logger instance via factory and records cascaded logs","value":"Same: true, Logs: [app] Boot | [app] Ready"},{"type":"code","name":"Uses factory constructor and .. cascade","value":"/\\bfactory\\s+Logger\\.named\\b[\\s\\S]*\\.\\.enabled\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$dart-async$cq$, $cq$Exceptions, Async, and JSON$cq$, $cq$## Exceptions, Async & JSON
+- **Exceptions**: `try { ... } on FormatException catch (e) { ... } catch (e) { ... } finally { ... }`. Use `throw` to signal errors.
+- **`Future` & `async` / `await`**:
+  - Mark async functions with `async` and return `Future<T>`.
+  - `await Future.delayed(Duration(milliseconds: 10), () => 'done')` or `await Future.wait([...])`.
+- **`Stream` & `async*`**:
+  - Yield multiple async values over time with `Stream<T> gen() async* { yield x; }`.
+  - Create from iterables via `Stream.fromIterable([...])` and iterate with `for (final item in stream)`.
+- **JSON codec**: `jsonEncode(mapOrList)` serializes to JSON text; `jsonDecode(raw)` parses JSON into `Map` or `List`.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-exceptions$cq$, $cq$theory_practice$cq$, $cq$Exceptions: try, on, catch, and finally$cq$, $cq$Use `try / on / catch / finally` to handle runtime errors cleanly:
+- `on SpecificException catch (e)` handles a specific error type (like `FormatException` from `int.parse`).
+- `catch (e)` handles any remaining error.
+- `throw` raises an error; `finally` always runs for cleanup.
+
+```dart
+try {
+  final n = int.parse('42a');
+  print(n);
+} on FormatException catch (e) {
+  print('Bad number: $e');
+} finally {
+  print('Done');
+}
+```$cq$, $cq$Write `int parsePositiveInt(String raw)`:
+1. Inside `try`:
+   - Parse `final val = int.parse(raw);`
+   - If `val <= 0`, `throw 'Must be positive';`.
+   - Return `val`.
+2. Catch `on FormatException` and return `-1`.
+3. Catch any other error with `catch (e)` and return `-2`.
+4. In `main()`:
+   - Print `parsePositiveInt('25')`
+   - Print `parsePositiveInt('oops')`
+   - Print `parsePositiveInt('-4')`
+   - Include a `try { ... } finally { print('Validation complete'); }` block around the three prints (or print `'Validation complete'` in `finally`).$cq$, $cq$Place `on FormatException { return -1; }` before `catch (e) { return -2; }`.$cq$, $cq$int parsePositiveInt(String raw) {
+  // Parse with int.parse, validate > 0, and handle FormatException vs general errors
+  return 0;
+}
+
+void main() {
+  try {
+    print(parsePositiveInt('25'));
+    print(parsePositiveInt('oops'));
+    print(parsePositiveInt('-4'));
+  } finally {
+    // Print 'Validation complete'
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses valid, format-error, and negative inputs with finally cleanup","value":"25\\n-1\\n-2\\nValidation complete"},{"type":"code","name":"Uses on FormatException, catch, throw, and finally","value":"/\\bon\\s+FormatException\\b[\\s\\S]*\\bcatch\\s*\\([\\s\\S]*\\bfinally\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-futures-async$cq$, $cq$theory_practice$cq$, $cq$Futures, async, and await$cq$, $cq$A `Future<T>` represents a value produced asynchronously. Mark functions with `async` and pause for results with `await`. Use `Future.wait([...])` to run multiple Futures concurrently:
+```dart
+Future<String> loadItem(String id) async {
+  return await Future.delayed(Duration(milliseconds: 5), () => 'Item:$id');
+}
+
+Future<void> main() async {
+  final results = await Future.wait([loadItem('A'), loadItem('B')]);
+  print(results.join(', '));
+}
+```$cq$, $cq$1. Write `Future<int> fetchPrice(String sku) async` using `await Future.delayed(Duration(milliseconds: 5), () => ...)` returning `15` for `'mug'`, `45` for `'lamp'`, else `0`.
+2. In `Future<void> main() async`:
+   - Await `final prices = await Future.wait([fetchPrice('mug'), fetchPrice('lamp')]);`
+   - Compute `total = prices.fold(0, (a, b) => a + b);`
+   - Store `asyncTotal = total` in top-level `var asyncTotal = 0;` and print `'Total: $total'`.$cq$, $cq$Use `Future.wait([fetchPrice('mug'), fetchPrice('lamp')])` with `await`.$cq$, $cq$var asyncTotal = 0;
+
+Future<int> fetchPrice(String sku) async {
+  // Return async price via Future.delayed
+  return 0;
+}
+
+Future<void> main() async {
+  // Run fetchPrice concurrently with Future.wait, sum, and print Total
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Awaits concurrent futures and prints Total: 60","value":"Total: 60"},{"type":"expr","name":"Top-level asyncTotal equals 60","value":"$var('asyncTotal') === 60"},{"type":"code","name":"Uses async, await, and Future.wait","value":"/\\basync\\b[\\s\\S]*\\bawait\\s+Future\\.wait\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-streams$cq$, $cq$theory_practice$cq$, $cq$Streams and async* Generators$cq$, $cq$While a `Future` delivers one value, a **`Stream`** delivers a sequence of values over time.
+Create a stream with an `async*` generator and `yield`, or from a list via `Stream.fromIterable(...)`:
+```dart
+Stream<int> countByTen(int steps) async* {
+  for (var i = 1; i <= steps; i++) {
+    yield i * 10;
+  }
+}
+```
+Consume stream events cleanly with a `for-in` loop over the stream.$cq$, $cq$1. Write `Stream<int> generateTicks(int count) async*` that yields `i * 5` for `i = 1..count`.
+2. In `Future<void> main() async`:
+   - Collect values from `generateTicks(4)` into `final ticks = <int>[];` using `for (final t in generateTicks(4))`.
+   - Also iterate `Stream.fromIterable(['start', 'end'])` and collect into `tags`.
+   - Print `'Ticks: ${ticks.join(', ')}'` and `'Tags: ${tags.join('->')}'`.$cq$, $cq$Use `async*` and `yield i * 5;` inside `generateTicks`.$cq$, $cq$// Define Stream<int> generateTicks(int count) async*
+
+Future<void> main() async {
+  final ticks = <int>[];
+  final tags = <String>[];
+  // Collect from generateTicks(4) and Stream.fromIterable(['start', 'end'])
+  print('Ticks: ${ticks.join(', ')}');
+  print('Tags: ${tags.join('->')}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints streamed ticks and tags","value":"Ticks: 5, 10, 15, 20\\nTags: start->end"},{"type":"code","name":"Uses async* generator and yield","value":"/\\basync\\*\\s*\\{[\\s\\S]*\\byield\\b/"},{"type":"code","name":"Uses Stream.fromIterable","value":"/Stream\\.fromIterable\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dart-json-codec$cq$, $cq$theory_practice$cq$, $cq$JSON Encoding and Decoding$cq$, $cq$Dart's `dart:convert` library provides `jsonDecode` (JSON string → `Map`/`List`) and `jsonEncode` (`Map`/`List` → JSON string):
+```dart
+import 'dart:convert';
+
+final map = jsonDecode('{"name":"Ada","score":98}');
+final out = jsonEncode({'ok': true, 'name': map['name']});
+```
+Map decoded JSON into typed model classes using `factory` constructors like `User.fromJson(Map<String, dynamic> json)`.$cq$, $cq$1. Define `class Product`:
+   - `final String sku;`
+   - `final int qty;`
+   - `Product(this.sku, this.qty);`
+   - `factory Product.fromJson(Map<String, dynamic> json) => Product(json['sku'], json['qty']);`
+   - `Map<String, dynamic> toJson() => {'sku': sku, 'qty': qty};`
+2. In `main()`, given `raw = '[{"sku":"PEN","qty":3},{"sku":"PAD","qty":2}]'`:
+   - Decode with `jsonDecode(raw)`, map to `List<Product>`, and print `'Count: ${products.length}'`.
+   - Print `jsonEncode({'totalQty': totalQty, 'first': products.first.toJson()})`.$cq$, $cq$`final decoded = jsonDecode(raw);` returns a `List`, so you can call `.map((item) => Product.fromJson(item)).toList()`.$cq$, $cq$import 'dart:convert';
+
+class Product {
+  final String sku;
+  final int qty;
+
+  Product(this.sku, this.qty);
+
+  // Add factory Product.fromJson and toJson()
+}
+
+void main() {
+  const raw = '[{"sku":"PEN","qty":3},{"sku":"PAD","qty":2}]';
+  // Decode raw, compute totalQty, and print Count + jsonEncode summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Decodes JSON array into Product models and encodes summary","value":"Count: 2\\n{\"totalQty\":5,\"first\":{\"sku\":\"PEN\",\"qty\":3}}"},{"type":"code","name":"Uses jsonDecode and jsonEncode","value":"/\\bjsonDecode\\b[\\s\\S]*\\bjsonEncode\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dart-async$cq$, $cq$mastery$cq$, $cq$Challenge: Resilient Async Sync$cq$, $cq$Unite `Future`, `async`/`await`, `try`/`catch`, and `jsonDecode`/`jsonEncode` to build a **Resilient Async Sync** loader that skips malformed payloads without crashing.$cq$, $cq$1. Write `Future<int> parseBatch(List<String> payloads) async`:
+   - Update top-level `validSum = 0` and `failedCount = 0`.
+   - For each `raw` payload, `await Future.value(raw)`, then inside `try`:
+     - `final data = jsonDecode(raw);`
+     - `final amount = data['amount'];`
+     - If `amount == null || amount <= 0`, `throw 'Invalid amount';`.
+     - Add `amount` to `validSum`.
+   - In `catch (e)`, increment `failedCount++`.
+   - Return `validSum`.
+2. In `Future<void> main() async`:
+   - Run `await parseBatch(['{"amount":40}', 'bad-json', '{"amount":-5}', '{"amount":60}'])`.
+   - Print `jsonEncode({'validSum': validSum, 'failedCount': failedCount})`.$cq$, $cq$Notice `jsonDecode('bad-json')` throws an error caught by `catch (e)`!$cq$, $cq$import 'dart:convert';
+
+var validSum = 0;
+var failedCount = 0;
+
+Future<int> parseBatch(List<String> payloads) async {
+  // Parse each payload inside try/catch, updating validSum and failedCount
+  return 0;
+}
+
+Future<void> main() async {
+  await parseBatch([
+    '{"amount":40}',
+    'bad-json',
+    '{"amount":-5}',
+    '{"amount":60}',
+  ]);
+  print(jsonEncode({'validSum': validSum, 'failedCount': failedCount}));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints JSON summary of valid sum and failed count","value":"{\"validSum\":100,\"failedCount\":2}"},{"type":"expr","name":"Top-level validSum and failedCount match expected values","value":"$var('validSum') === 100 && $var('failedCount') === 2"},{"type":"code","name":"Uses try/catch inside async function","value":"/\\basync\\b[\\s\\S]*\\btry\\s*\\{[\\s\\S]*\\bcatch\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$dart-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading Tips
+- **Start at `main.dart`**: Trace imports to `lib/*.dart` helper models and services.
+- **Inspect types & constructors**: Check required named parameters (`{required ...}`), `final` fields, and default values.
+- **Follow data transformations**: Look for `.where`, `.map`, `.fold`, `switch` expressions, and `jsonDecode` boundaries where raw data becomes typed objects.
+- **Check edge cases**: Empty lists, `null` lookups (`??`), and `try / catch` validation paths.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dart-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Package$cq$, $cq$When opening an unfamiliar Dart project, start at `main.dart` and trace its imports into `lib/*.dart` to see where models, helpers, and calculations live.$cq$, $cq$Read `lib/catalog.dart` and `main.dart`.
+`Catalog.averagePrice()` is already implemented in `lib/catalog.dart`, but `main.dart` still prints `'Average: TODO'`.
+Update `main.dart` to call `catalog.averagePrice().toStringAsFixed(2)` and print `'Average: <value>'`.$cq$, $cq$Replace `'Average: TODO'` in `main.dart` with `'Average: ${catalog.averagePrice().toStringAsFixed(2)}'`.$cq$, $cq$==> main.dart <==
+import 'lib/catalog.dart';
+
+void main() {
+  final catalog = Catalog([
+    CatalogItem('Desk Lamp', 45.0),
+    CatalogItem('Webcam', 85.0),
+    CatalogItem('USB Hub', 20.0),
+  ]);
+  print('Items: ${catalog.count}');
+  print('Average: TODO');
+}
+
+==> lib/catalog.dart <==
+class CatalogItem {
+  final String name;
+  final double price;
+
+  CatalogItem(this.name, this.price);
+}
+
+class Catalog {
+  final List<CatalogItem> items;
+
+  Catalog(this.items);
+
+  int get count => items.length;
+
+  double averagePrice() {
+    if (items.isEmpty) return 0.0;
+    final sum = items.fold(0.0, (acc, item) => acc + item.price);
+    return sum / items.length;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints item count and calculated average price","value":"Items: 3\\nAverage: 50.00"},{"type":"code","name":"Calls catalog.averagePrice()","value":"/catalog\\.averagePrice\\s*\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dart-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dart-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the Null-Safety and Division Bug$cq$, $cq$When reading existing Dart code, watch for subtle bugs around:
+- Integer truncating division `~/` vs floating-point division `/`
+- Nullable map lookups (`map[key]`) returning `null` when a key is absent$cq$, $cq$Inspect `computeAverage` and `lookupLimit` in `main.dart`:
+1. `computeAverage(List<int> nums)` currently uses `sum ~/ nums.length`, which truncates decimals (turning `5 ~/ 2` into `2` instead of `2.5`). Fix it to use `/` and return `0.0` when `nums.isEmpty`.
+2. `lookupLimit(Map<String, int> limits, String tier)` currently crashes with a null-check `!` when `tier` is missing. Replace `limits[tier]!` with `limits[tier] ?? 100`.$cq$, $cq$Use `sum / nums.length` for floating-point division and `limits[tier] ?? 100` for safe fallback.$cq$, $cq$double computeAverage(List<int> nums) {
+  if (nums.isEmpty) return 0.0;
+  final sum = nums.fold(0, (a, b) => a + b);
+  return (sum ~/ nums.length).toDouble();
+}
+
+int lookupLimit(Map<String, int> limits, String tier) {
+  return limits[tier]!;
+}
+
+void main() {
+  final limits = {'free': 50, 'pro': 500};
+  print(computeAverage([2, 3]).toStringAsFixed(1));
+  print(lookupLimit(limits, 'enterprise'));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints exact decimal average and safe fallback limit","value":"2.5\\n100"},{"type":"nocode","name":"Removes unsafe ! operator","value":"/limits\\[tier\\]!/"},{"type":"code","name":"Uses ?? fallback","value":"/\\?\\?\\s*100/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dart-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading an Async Repository Service$cq$, $cq$Real Dart apps separate async data fetching (`lib/repo.dart`) from presentation/orchestration (`main.dart`). Trace the return types (`Future<List<UserRecord>>`) and existing helper methods before adding new queries.$cq$, $cq$Read `lib/repo.dart` and `main.dart`:
+1. In `lib/repo.dart`, implement `Future<List<String>> activeUserNames() async` on `UserRepo` that awaits `fetchAll()`, filters `u.active`, maps to `u.name`, and returns the `List<String>`.
+2. In `main.dart`, await `repo.activeUserNames()` and print `'Active: ${names.join(', ')}'`.$cq$, $cq$Inside `activeUserNames()`, write `final users = await fetchAll();` then `return users.where((u) => u.active).map((u) => u.name).toList();`.$cq$, $cq$==> main.dart <==
+import 'lib/repo.dart';
+
+Future<void> main() async {
+  final repo = UserRepo();
+  // Await repo.activeUserNames() and print 'Active: ...'
+}
+
+==> lib/repo.dart <==
+class UserRecord {
+  final String name;
+  final bool active;
+
+  UserRecord(this.name, this.active);
+}
+
+class UserRepo {
+  Future<List<UserRecord>> fetchAll() async {
+    return await Future.delayed(Duration(milliseconds: 5), () => [
+      UserRecord('Ada', true),
+      UserRecord('Bob', false),
+      UserRecord('Lin', true),
+    ]);
+  }
+
+  Future<List<String>> activeUserNames() async {
+    // Filter active users and return their names
+    return [];
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints active user names from async repository","value":"Active: Ada, Lin"},{"type":"code","name":"Uses await fetchAll() and .where/.map","value":"/\\bawait\\s+fetchAll\\s*\\(\\)[\\s\\S]*\\.where\\s*\\([\\s\\S]*\\.map\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dart-reading-4$cq$, $cq$theory_practice$cq$, $cq$Complete a Multi-File Report Formatter$cq$, $cq$Reading enum-driven formatting logic across files helps you spot missing branches and reuse existing `jsonEncode` serializers instead of hand-building JSON strings.$cq$, $cq$Read `lib/formatter.dart` and `main.dart`:
+1. In `lib/formatter.dart`, `statusEmoji(BuildState state)` is missing `BuildState.failed => '[ERR]'` (currently falls back to `'?'`). Add `BuildState.failed => '[ERR]'` to the `switch` expression.
+2. In `main.dart`, use `formatBuildReport(builds)` (already defined in `lib/formatter.dart`) and print both the formatted lines and `jsonEncode({'total': builds.length, 'ok': okCount})`.$cq$, $cq$Check `BuildState.values` in `lib/formatter.dart`: `queued`, `passed`, and `failed`.$cq$, $cq$==> main.dart <==
+import 'dart:convert';
+import 'lib/formatter.dart';
+
+void main() {
+  final builds = [
+    BuildJob('api', BuildState.passed),
+    BuildJob('web', BuildState.failed),
+    BuildJob('cli', BuildState.queued),
+  ];
+  // Print formatBuildReport(builds) and JSON summary
+}
+
+==> lib/formatter.dart <==
+enum BuildState { queued, passed, failed }
+
+class BuildJob {
+  final String target;
+  final BuildState state;
+
+  BuildJob(this.target, this.state);
+}
+
+String statusTag(BuildState state) {
+  return switch (state) {
+    BuildState.queued => '[WAIT]',
+    BuildState.passed => '[OK]',
+    _ => '?',
+  };
+}
+
+String formatBuildReport(List<BuildJob> jobs) {
+  return jobs.map((j) => '${statusTag(j.state)} ${j.target}').join('\n');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted build tags and JSON summary","value":"[OK] api\\n[ERR] web\\n[WAIT] cli\\n{\"total\":3,\"ok\":1}"},{"type":"code","name":"Handles BuildState.failed in statusTag","value":"/BuildState\\.failed\\s*=>\\s*'\\[ERR\\]'/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dart-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$dart-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges Checklist
+- **Order Calculator**: Combine `enum`, `class` models, `.fold`, and `switch` expressions for clean business math.
+- **Cache Mixin**: Extract reusable caching behavior into a `mixin` with a `Map` store and `putIfAbsent` or key lookup.
+- **Async Pipeline**: Process a `Stream` of raw JSON strings with `jsonDecode`, validation (`try / catch`), and `Future` aggregation.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-dart-order-calc$cq$, $cq$mastery$cq$, $cq$Challenge: Order Calculator$cq$, $cq$Unite enhanced `enum`s, classes, `.fold`, and `switch` expressions to build an **Order Calculator** with tax tiers and promo codes.$cq$, $cq$1. Define `enum TaxTier { standard, reduced, exempt }`.
+2. Define `class OrderItem`:
+   - `final String title;`
+   - `final int qty;`
+   - `final double unitPrice;`
+   - `OrderItem(this.title, this.qty, this.unitPrice);`
+   - `double get subtotal => qty * unitPrice;`
+3. Write `double calculateOrderTotal(List<OrderItem> items, TaxTier tier, {double discount = 0.0})`:
+   - Sum `item.subtotal` with `.fold(0.0, (acc, item) => acc + item.subtotal)`.
+   - Subtract `discount` (clamp minimum to `0.0`).
+   - Apply tax rate via `switch (tier)`:
+     - `TaxTier.standard => 1.1`
+     - `TaxTier.reduced => 1.05`
+     - `TaxTier.exempt => 1.0`
+   - Return the final taxed amount.
+4. In `main()`:
+   - Compute `standardTotal = calculateOrderTotal([OrderItem('Host', 2, 20.0), OrderItem('SSL', 1, 10.0)], TaxTier.standard, discount: 10.0)` (`44.0`).
+   - Compute `exemptTotal = calculateOrderTotal([OrderItem('Audit', 1, 50.0)], TaxTier.exempt)` (`50.0`).
+   - Store both in top-level `var standardTotal = 0.0; var exemptTotal = 0.0;` and print `'Standard: ${standardTotal.toStringAsFixed(2)}, Exempt: ${exemptTotal.toStringAsFixed(2)}'`.$cq$, $cq$Subtract `discount` before multiplying by the tax rate from `switch (tier)`.$cq$, $cq$var standardTotal = 0.0;
+var exemptTotal = 0.0;
+
+enum TaxTier { standard, reduced, exempt }
+
+// Implement OrderItem and calculateOrderTotal
+
+void main() {
+  standardTotal = calculateOrderTotal(
+    [OrderItem('Host', 2, 20.0), OrderItem('SSL', 1, 10.0)],
+    TaxTier.standard,
+    discount: 10.0,
+  );
+  exemptTotal = calculateOrderTotal(
+    [OrderItem('Audit', 1, 50.0)],
+    TaxTier.exempt,
+  );
+  print('Standard: ${standardTotal.toStringAsFixed(2)}, Exempt: ${exemptTotal.toStringAsFixed(2)}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints calculated totals for standard and exempt tiers","value":"Standard: 44.00, Exempt: 50.00"},{"type":"expr","name":"Top-level totals match expected values","value":"Math.abs($var('standardTotal') - 44.0) < 0.01 && Math.abs($var('exemptTotal') - 50.0) < 0.01"},{"type":"code","name":"Uses switch expression on TaxTier","value":"/\\bswitch\\s*\\(\\s*tier\\s*\\)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-dart-cache-mixin$cq$, $cq$mastery$cq$, $cq$Challenge: Memoizing Cache Mixin$cq$, $cq$Design a reusable **`CacheMixin`** (`on CacheHost`) that memoizes expensive lookups on any service exposing a `Map<String, String> get cacheStore;` getter.$cq$, $cq$1. Define `abstract class CacheHost { Map<String, String> get cacheStore; }`.
+2. Define `mixin CacheMixin on CacheHost`:
+   - `String getOrCompute(String key, Function loader)`: if `this.cacheStore.containsKey(key)` return `this.cacheStore[key]!`; otherwise compute `final val = loader();`, store `this.cacheStore[key] = val;`, and return `val`.
+   - `bool invalidate(String key) => this.cacheStore.remove(key) != null;`
+   - `int get cacheSize => this.cacheStore.length;`
+3. Define `class ConfigService extends CacheHost with CacheMixin`:
+   - `final Map<String, String> _store = {};`
+   - `int computeCalls = 0;`
+   - `@override Map<String, String> get cacheStore => _store;`
+   - `String resolveEnv(String name)` calling `getOrCompute(name, () { computeCalls++; return 'ENV_${name.toUpperCase()}'; });`
+4. In `main()`:
+   - Call `svc.resolveEnv('prod')` twice, then `svc.resolveEnv('dev')`, then `svc.invalidate('dev')`.
+   - Store `var totalComputes = svc.computeCalls;` and `var finalCacheSize = svc.cacheSize;` in top-level vars.
+   - Print `'Computes: $totalComputes, Size: $finalCacheSize, Value: ${svc.resolveEnv('prod')}'`.$cq$, $cq$Calling `resolveEnv('prod')` twice should only increment `computeCalls` once because the second call hits `cacheStore`!$cq$, $cq$var totalComputes = 0;
+var finalCacheSize = 0;
+
+abstract class CacheHost {
+  Map<String, String> get cacheStore;
+}
+
+// Implement mixin CacheMixin on CacheHost and class ConfigService extends CacheHost with CacheMixin
+
+void main() {
+  final svc = ConfigService();
+  svc.resolveEnv('prod');
+  svc.resolveEnv('prod');
+  svc.resolveEnv('dev');
+  svc.invalidate('dev');
+
+  totalComputes = svc.computeCalls;
+  finalCacheSize = svc.cacheSize;
+  print('Computes: $totalComputes, Size: $finalCacheSize, Value: ${svc.resolveEnv('prod')}');
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Memoizes repeated key lookups and invalidates dev entry","value":"Computes: 2, Size: 1, Value: ENV_PROD"},{"type":"expr","name":"Top-level totalComputes is 2 and finalCacheSize is 1","value":"$var('totalComputes') === 2 && $var('finalCacheSize') === 1"},{"type":"code","name":"Uses mixin CacheMixin with cacheStore getter","value":"/\\bmixin\\s+CacheMixin\\b[\\s\\S]*\\bwith\\s+CacheMixin\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-dart-async-pipeline$cq$, $cq$mastery$cq$, $cq$Challenge: Async Event Pipeline$cq$, $cq$Combine `Stream` (`async*` + `yield`), `jsonDecode`, `try/catch` error isolation, and `Future` aggregation into an **Async Event Pipeline**.$cq$, $cq$1. Write `Stream<String> eventFeed() async*` that yields these 4 raw JSON payloads:
+   - `'{"type":"sale","amount":30}'`
+   - `'not-json'`
+   - `'{"type":"refund","amount":10}'`
+   - `'{"type":"sale","amount":45}'`
+2. Write `Future<Map<String, int>> runPipeline(Stream<String> feed) async`:
+   - Maintain `var sales = 0; var refunds = 0; var errors = 0;`
+   - Iterate `for (final raw in feed)` and `await Future.value(raw);`
+   - Inside `try`, `final evt = jsonDecode(raw);` and `switch (evt['type'])` (`'sale'` adds `evt['amount']` to `sales`, `'refund'` adds to `refunds`, `_` throws `'Unknown type'`).
+   - In `catch (e)`, increment `errors++`.
+   - Return `{'sales': sales, 'refunds': refunds, 'net': sales - refunds, 'errors': errors}`.
+3. In `Future<void> main() async`:
+   - Run `final summary = await runPipeline(eventFeed());`
+   - Set top-level `var netRevenue = summary['net'];` and `var pipelineErrors = summary['errors'];`.
+   - Print `jsonEncode(summary)`.$cq$, $cq$Use `switch (evt['type'])` or `if / else if` inside `try` so `'not-json'` is counted in `errors` without aborting the stream.$cq$, $cq$import 'dart:convert';
+
+var netRevenue = 0;
+var pipelineErrors = 0;
+
+Stream<String> eventFeed() async* {
+  yield '{"type":"sale","amount":30}';
+  yield 'not-json';
+  yield '{"type":"refund","amount":10}';
+  yield '{"type":"sale","amount":45}';
+}
+
+Future<Map<String, int>> runPipeline(Stream<String> feed) async {
+  // Process events, handle errors, and return summary map
+  return {};
+}
+
+Future<void> main() async {
+  final summary = await runPipeline(eventFeed());
+  netRevenue = summary['net'] ?? 0;
+  pipelineErrors = summary['errors'] ?? 0;
+  print(jsonEncode(summary));
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints pipeline JSON summary with net 65 and 1 error","value":"{\"sales\":75,\"refunds\":10,\"net\":65,\"errors\":1}"},{"type":"expr","name":"Top-level netRevenue is 65 and pipelineErrors is 1","value":"$var('netRevenue') === 65 && $var('pipelineErrors') === 1"},{"type":"code","name":"Uses async* stream and try/catch","value":"/\\basync\\*[\\s\\S]*\\btry\\s*\\{[\\s\\S]*\\bcatch\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dart-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$dart-final-project$cq$, $cq$Final Project: Expense Tracker Package$cq$, $cq$## Final Project: Expense Tracker Package
+- **`lib/expense.dart`**: `enum Category`, `class Expense` with named constructor parameters, `toMap()`, and `formatLine()`.
+- **`lib/ledger.dart`**: `mixin Reportable` (summary formatting) and `class Ledger with Reportable` managing expenses, category totals, filtering, and `toJson()`.
+- **`main.dart`**: Imports both library files, records sample expenses, runs async summary reporting, and prints formatted output + JSON export.$cq$ from public.courses where slug = $cq$dart-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-dart-tracker$cq$, $cq$project$cq$, $cq$Final Project: Expense Tracker Package$cq$, $cq$Unite everything from **Dart Beginner** into a multi-file **Expense Tracker Package**:
+- `lib/expense.dart`: `enum Category` and `class Expense` with named parameters, `toMap()`, and `formatLine()`
+- `lib/ledger.dart`: `mixin SummaryFormatter` and `class Ledger with SummaryFormatter` managing validated expenses, category filtering, totals, formatted reports, and JSON export
+- `main.dart`: async orchestration, error handling, report printing, and JSON export$cq$, $cq$Complete the three files of the Expense Tracker package:
+1. `lib/expense.dart`:
+   - `enum Category { food, travel, tools, other }`
+   - `class Expense`:
+     - `final int id; final String title; final double amount; final Category category;`
+     - Named constructor `Expense({required this.id, required this.title, required this.amount, this.category = Category.other});`
+     - `Map<String, dynamic> toMap()` returning `{'id': id, 'title': title, 'amount': amount, 'category': category.name}`
+     - `String formatLine()` returning `'#$id [${category.name}] $title: \$${amount.toStringAsFixed(2)}'`
+2. `lib/ledger.dart`:
+   - `mixin SummaryFormatter` with `String formatCurrency(double value) => '\$${value.toStringAsFixed(2)}';` and `String formatHeading(String owner, int count) => '=== $owner ($count items) ===';`
+   - `class Ledger with SummaryFormatter`:
+     - `final String owner; final List<Expense> _items = []; int _nextId = 1;`
+     - `Ledger(this.owner);`
+     - `Expense addExpense({required String title, required double amount, Category category = Category.other})`: trim `title`; if empty or `amount <= 0`, `throw 'Invalid expense';`; otherwise create and store `Expense` with auto-incremented `id`.
+     - `List<Expense> byCategory(Category cat)` returning matching expenses.
+     - `double totalAmount()` summing all amounts via `.fold(0.0, ...)`.
+     - `String buildReport()` joining `formatHeading(owner, _items.length)`, each `e.formatLine()`, and `'Total: ${formatCurrency(totalAmount())}'` with `'\n'`.
+     - `String toJson()` returning `jsonEncode({'owner': owner, 'count': _items.length, 'total': totalAmount(), 'items': _items.map((e) => e.toMap()).toList()})`.
+3. `main.dart`:
+   - Create `ledger = Ledger('Team Ops')`, add `'Coffee'` (`4.50`, `Category.food`), `'Flight'` (`320.00`, `Category.travel`), and `'IDE License'` (`19.50`, `Category.tools`).
+   - Test validation in a `try / catch`: attempt `ledger.addExpense(title: '', amount: -5.0)` and increment top-level `rejectedCount++` in `catch`.
+   - Await `Future.delayed(Duration(milliseconds: 5), () => ledger.buildReport())` into top-level `finalReport`, set `exportedJson = ledger.toJson()`, and print `finalReport` followed by `exportedJson`.$cq$, $cq$Keep `rejectedCount`, `finalReport`, and `exportedJson` as top-level variables in `main.dart`, and assign them inside `main()` after adding the 3 valid expenses and catching the invalid one.$cq$, $cq$==> main.dart <==
+import 'dart:convert';
+import 'lib/expense.dart';
+import 'lib/ledger.dart';
+
+var rejectedCount = 0;
+var finalReport = '';
+var exportedJson = '';
+
+Future<void> main() async {
+  final ledger = Ledger('Team Ops');
+  // Add Coffee ($4.50 food), Flight ($320.00 travel), IDE License ($19.50 tools)
+  // Attempt an invalid expense inside try/catch to increment rejectedCount
+  // Await report generation, set finalReport and exportedJson, and print both
+}
+
+==> lib/expense.dart <==
+enum Category { food, travel, tools, other }
+
+class Expense {
+  final int id;
+  final String title;
+  final double amount;
+  final Category category;
+
+  // Add named constructor, toMap(), and formatLine()
+}
+
+==> lib/ledger.dart <==
+import 'dart:convert';
+import 'expense.dart';
+
+mixin SummaryFormatter {
+  String formatCurrency(double value) => '\$${value.toStringAsFixed(2)}';
+  String formatHeading(String owner, int count) => '=== $owner ($count items) ===';
+}
+
+class Ledger with SummaryFormatter {
+  final String owner;
+  final List<Expense> _items = [];
+  int _nextId = 1;
+
+  Ledger(this.owner);
+
+  // Implement addExpense, byCategory, totalAmount, buildReport, and toJson
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted expense report and JSON export","value":"=== Team Ops (3 items) ===\\n#1 [food] Coffee: $4.50\\n#2 [travel] Flight: $320.00\\n#3 [tools] IDE License: $19.50\\nTotal: $344.00\\n{\"owner\":\"Team Ops\",\"count\":3,\"total\":344,\"items\":[{\"id\":1,\"title\":\"Coffee\",\"amount\":4.5,\"category\":\"food\"},{\"id\":2,\"title\":\"Flight\",\"amount\":320,\"category\":\"travel\"},{\"id\":3,\"title\":\"IDE License\",\"amount\":19.5,\"category\":\"tools\"}]}"},{"type":"expr","name":"Rejects invalid expense once and exports valid JSON summary","value":"$var('rejectedCount') === 1 && (() => { const d = JSON.parse($var('exportedJson')); return d.owner === 'Team Ops' && d.count === 3 && d.total === 344 && d.items.length === 3; })()"},{"type":"code","name":"Uses enum Category, mixin SummaryFormatter, and Ledger","value":"/\\benum\\s+Category\\b[\\s\\S]*\\bmixin\\s+SummaryFormatter\\b[\\s\\S]*\\bclass\\s+Ledger\\s+with\\s+SummaryFormatter\\b/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$dart-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$dart-intermediate$cq$, $cq$Intermediate Dart$cq$, $cq$Package layout with pubspec.yaml, unit testing with package:test, isolates, and HTTP clients.$cq$, $cq$dart$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$dart$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$dart-advanced$cq$, $cq$Advanced Dart$cq$, $cq$Code generation, sealed class hierarchies, custom streams & transformers, and FFI.$cq$, $cq$dart$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$dart$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$dart-expert$cq$, $cq$Expert Dart$cq$, $cq$AOT compilation, memory profiling, custom lints, and production Dart server backends.$cq$, $cq$dart$cq$, $cq$expert$cq$ from public.paths where slug = $cq$dart$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$flutter$cq$, $cq$Flutter$cq$, $cq$Build cross-platform Material apps with Flutter: widgets, layouts, StatelessWidget & StatefulWidget, forms, navigation and state lifting.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$flutter-fundamentals$cq$, $cq$Flutter Fundamentals$cq$, $cq$MaterialApp, Scaffold, layouts, reusable widgets, StatefulWidget, forms & search, Navigator routes, state lifting, multi-file reading and a Habit Tracker project.$cq$, $cq$flutter$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$flutter$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$fl-intro$cq$, $cq$Hello Flutter & Material$cq$, $cq$## Hello Flutter & Material
+- **Entry point**: `void main() { runApp(MaterialApp(home: ...)); }` boots the widget tree.
+- **`Scaffold`**: Provides standard Material screen structure with `appBar: AppBar(title: Text(...))` and `body: ...`.
+- **`Center`**: Centers its single `child` widget inside the available space.
+- **`Text` styling**: `Text('Hello', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue))`.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-hello-material$cq$, $cq$theory_practice$cq$, $cq$Hello, MaterialApp$cq$, $cq$Every Flutter app starts in `void main()` by calling `runApp(...)` with a root widget. `MaterialApp` sets up Material styling and renders the `home` widget:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Center(
+        child: Text('Hello, Flutter!'),
+      ),
+    ),
+  );
+}
+```
+
+`Center` positions its single `child` in the middle of the screen, and `Text` displays a string.$cq$, $cq$In `lib/main.dart`, pass a `MaterialApp` to `runApp(...)` whose `home` is a `Center` containing a `Text` widget that displays `'Hello, Flutter!'`.$cq$, $cq$Wrap `Text('Hello, Flutter!')` inside `Center(child: ...)` and pass that to `MaterialApp(home: ...)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  // Call runApp with MaterialApp, Center, and Text('Hello, Flutter!')
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders MaterialApp with Hello, Flutter!","value":"$exists(\"[data-widget='MaterialApp']\") && $text().includes(\"Hello, Flutter!\")"},{"type":"expr","name":"Wraps Text inside a centered container","value":"$exists(\"[data-widget='Text']\") && $html().includes(\"justify-content\")"},{"type":"code","name":"Calls runApp with MaterialApp","value":"/\\brunApp\\s*\\(\\s*MaterialApp\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-scaffold-appbar$cq$, $cq$theory_practice$cq$, $cq$Scaffold and AppBar$cq$, $cq$`Scaffold` gives a screen standard Material structure: a top `AppBar`, a main `body`, and optional floating buttons.
+
+```dart
+MaterialApp(
+  home: Scaffold(
+    appBar: AppBar(title: Text('My App')),
+    body: Center(
+      child: Text('Screen body'),
+    ),
+  ),
+)
+```
+
+Putting `Scaffold` inside `MaterialApp(home: ...)` is the standard skeleton for almost every Flutter page.$cq$, $cq$Update `lib/main.dart` so `MaterialApp.home` is a `Scaffold` with:
+1. `appBar`: `AppBar` whose `title` is `Text('Quest Hub')`
+2. `body`: `Center` containing `Text('Ready to build!')`$cq$, $cq$Pass `appBar: AppBar(title: Text('Quest Hub'))` and `body: Center(child: Text('Ready to build!'))` to `Scaffold(...)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      // Replace Text with a Scaffold containing an AppBar and Center body
+      home: Text('Placeholder'),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Scaffold and AppBar","value":"$exists(\"[data-widget='Scaffold']\") && $exists(\"[data-widget='AppBar']\")"},{"type":"expr","name":"Displays AppBar title Quest Hub","value":"$el(\"[data-widget='AppBar']\").textContent.includes(\"Quest Hub\")"},{"type":"expr","name":"Displays body text Ready to build!","value":"$el(\"[data-role='scaffold-body']\").textContent.includes(\"Ready to build!\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-text-styles$cq$, $cq$theory_practice$cq$, $cq$Styling Text with TextStyle$cq$, $cq$Pass a `TextStyle` to `Text`'s `style` named parameter to control size, weight, and color:
+
+```dart
+Text(
+  'Daily Streak',
+  style: TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: Colors.indigo,
+  ),
+)
+```
+
+Common values include `FontWeight.bold`, `FontWeight.w600`, and `Colors.blue`, `Colors.indigo`, `Colors.grey`, `Colors.teal`.$cq$, $cq$Inside `Scaffold.body`, wrap a `Center` around a `Text` displaying `'Flutter 3'` styled with:
+- `fontSize: 28`
+- `fontWeight: FontWeight.bold`
+- `color: Colors.blue`$cq$, $cq$Set `style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.blue)` on `Text('Flutter 3', ...)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Typography')),
+        body: Center(
+          child: Text('Flutter 3'),
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders styled Flutter 3 text","value":"(() => { const t = Array.from($els(\"[data-widget='Text']\")).find(el => el.textContent === \"Flutter 3\"); return !!t && t.style.fontSize === \"28px\" && t.style.fontWeight === \"700\" && !!t.style.color; })()"},{"type":"code","name":"Uses TextStyle with FontWeight.bold and Colors.blue","value":"/TextStyle\\([\\s\\S]*fontSize:\\s*28[\\s\\S]*FontWeight\\.bold[\\s\\S]*Colors\\.blue/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$fl-layout$cq$, $cq$Layout & Spacing$cq$, $cq$## Layout & Spacing
+- **`Column` & `Row`**: Arrange `children: [...]` vertically (`Column`) or horizontally (`Row`).
+- **Alignment**: `mainAxisAlignment: MainAxisAlignment.spaceBetween` (main axis) and `crossAxisAlignment: CrossAxisAlignment.center` (cross axis).
+- **`Padding` & `Container`**: Space and style widgets with `EdgeInsets.all(16)`, `EdgeInsets.symmetric(horizontal: 12, vertical: 8)`, `EdgeInsets.only(...)`, and `BoxDecoration(color: ..., borderRadius: BorderRadius.circular(12))`.
+- **`Expanded` & `SizedBox`**: `Expanded(flex: 1, child: ...)` fills remaining space in a `Row`/`Column`; `SizedBox(width: 8, height: 12)` adds fixed gaps or dimensions.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-column-row$cq$, $cq$theory_practice$cq$, $cq$Column, Row, and Alignment$cq$, $cq$Use `Column` to stack widgets vertically and `Row` to place them side by side. Both take a `children: [...]` list and two alignment properties:
+- `mainAxisAlignment`: aligns along the primary direction (vertical for `Column`, horizontal for `Row`), e.g. `MainAxisAlignment.spaceBetween` or `MainAxisAlignment.center`.
+- `crossAxisAlignment`: aligns across the perpendicular direction, e.g. `CrossAxisAlignment.start` or `CrossAxisAlignment.center`.
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text('Profile'),
+    Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [Text('XP'), Text('120')],
+    ),
+  ],
+)
+```$cq$, $cq$Build a summary layout inside `Scaffold.body`:
+1. A `Column` with `crossAxisAlignment: CrossAxisAlignment.start`
+2. First child: `Text('Daily Summary', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold))`
+3. Second child: a `Row` with `mainAxisAlignment: MainAxisAlignment.spaceBetween` containing `Text('Lessons')` and `Text('4 / 10')`$cq$, $cq$Put `Text('Daily Summary', ...)` and `Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('Lessons'), Text('4 / 10')])` inside `Column(crossAxisAlignment: CrossAxisAlignment.start, children: [...])`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Layout')),
+        body: Column(
+          // Add crossAxisAlignment and children here
+          children: [],
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Column with CrossAxisAlignment.start","value":"$el(\"[data-widget='Column']\").style.alignItems === \"flex-start\""},{"type":"expr","name":"Renders Row with MainAxisAlignment.spaceBetween","value":"$el(\"[data-widget='Row']\").style.justifyContent === \"space-between\""},{"type":"expr","name":"Shows Daily Summary, Lessons, and 4 / 10","value":"$text().includes(\"Daily Summary\") && $text().includes(\"Lessons\") && $text().includes(\"4 / 10\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-layout$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-container-padding$cq$, $cq$theory_practice$cq$, $cq$Container, Padding, and BoxDecoration$cq$, $cq$`Padding` adds breathing room around a child using `EdgeInsets`:
+- `EdgeInsets.all(16)` — 16px on every side
+- `EdgeInsets.symmetric(horizontal: 14, vertical: 10)` — horizontal and vertical pairs
+- `EdgeInsets.only(top: 8, left: 12)` — specific sides
+
+`Container` combines padding, margin, dimensions (`width`, `height`), and visual styling via `BoxDecoration`:
+
+```dart
+Padding(
+  padding: EdgeInsets.all(16),
+  child: Container(
+    padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    decoration: BoxDecoration(
+      color: Colors.teal,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text('Pro Badge', style: TextStyle(color: Colors.white)),
+  ),
+)
+```$cq$, $cq$Inside `Scaffold.body`, wrap a `Padding` (`EdgeInsets.all(16)`) around a `Container` with:
+- `padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12)`
+- `decoration: BoxDecoration(color: Colors.teal, borderRadius: BorderRadius.circular(12))`
+- `child: Text('Active Plan', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))`$cq$, $cq$Remember not to pass `color` directly to `Container` when you already set `color` inside `BoxDecoration`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Boxes')),
+        body: Padding(
+          padding: EdgeInsets.all(16),
+          // Add decorated Container here
+          child: Text('Active Plan'),
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Container with borderRadius 12px and teal background","value":"(() => { const c = $el(\"[data-widget='Container']\"); return !!c && c.style.borderRadius === \"12px\" && !!c.style.background; })()"},{"type":"expr","name":"Displays Active Plan inside Container","value":"$el(\"[data-widget='Container']\").textContent.includes(\"Active Plan\")"},{"type":"code","name":"Uses EdgeInsets.all and EdgeInsets.symmetric","value":"/EdgeInsets\\.all\\(16\\)[\\s\\S]*EdgeInsets\\.symmetric/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-layout$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-expanded-sizedbox$cq$, $cq$theory_practice$cq$, $cq$Expanded, Flexible, and SizedBox$cq$, $cq$Inside a `Row` or `Column`:
+- `Expanded(flex: n, child: ...)` stretches a child to fill remaining space proportionally (`flex` defaults to `1`).
+- `Flexible(child: ...)` allows a child to share space without forcing it to expand completely.
+- `SizedBox(width: 8)` or `SizedBox(height: 12)` inserts fixed spacing between widgets (or constrains a child's size).
+
+```dart
+Row(
+  children: [
+    Expanded(flex: 2, child: Container(color: Colors.blue, child: Text('Main'))),
+    SizedBox(width: 8),
+    Expanded(flex: 1, child: Container(color: Colors.amber, child: Text('Side'))),
+  ],
+)
+```$cq$, $cq$Create a two-column proportion bar inside `Scaffold.body` using a `Row`:
+1. `Expanded(flex: 2, child: Container(padding: EdgeInsets.all(12), color: Colors.indigo, child: Text('Study 2x', style: TextStyle(color: Colors.white))))`
+2. `SizedBox(width: 10)`
+3. `Expanded(flex: 1, child: Container(padding: EdgeInsets.all(12), color: Colors.orange, child: Text('Break 1x', style: TextStyle(color: Colors.white))))`$cq$, $cq$Place both `Expanded` widgets and the `SizedBox(width: 10)` inside `Row(children: [...])`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Flex Layout')),
+        body: Row(
+          children: [
+            // Add Expanded(flex: 2), SizedBox(width: 10), and Expanded(flex: 1)
+          ],
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders two Expanded sections with flex 2 and 1","value":"(() => { const row = $el(\"[data-widget='Row']\"); return row && row.children.length === 3 && row.children[0].style.flex.startsWith(\"2\") && row.children[1].style.width === \"10px\" && row.children[2].style.flex.startsWith(\"1\"); })()"},{"type":"expr","name":"Displays Study 2x and Break 1x","value":"$text().includes(\"Study 2x\") && $text().includes(\"Break 1x\")"},{"type":"code","name":"Uses Expanded and SizedBox","value":"/\\bExpanded\\b[\\s\\S]*\\bSizedBox\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-layout$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-fl-layout$cq$, $cq$mastery$cq$, $cq$Challenge: Course Banner Card$cq$, $cq$Combine `Scaffold`, `Padding`, `Container`, `BoxDecoration`, `Column`, `Row`, `Expanded`, `SizedBox`, and `TextStyle` to build a polished **Course Banner Card**.$cq$, $cq$Inside `MaterialApp` -> `Scaffold` (`appBar: AppBar(title: Text('Course Overview'))`):
+1. Wrap the `body` in `Padding(padding: EdgeInsets.all(16), child: ...)`
+2. Render a `Container` with `padding: EdgeInsets.all(16)` and `decoration: BoxDecoration(color: Colors.indigo, borderRadius: BorderRadius.circular(14))`
+3. Inside the `Container`, place a `Column(crossAxisAlignment: CrossAxisAlignment.start)` containing:
+   - `Text('Flutter Basics', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white))`
+   - `SizedBox(height: 12)`
+   - A `Row(mainAxisAlignment: MainAxisAlignment.spaceBetween)` with:
+     - `Expanded(child: Text('10 Chapters', style: TextStyle(color: Colors.white)))`
+     - `Text('Beginner', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold))`$cq$, $cq$Nest `Column` inside the decorated `Container`, then put the `Text`, `SizedBox(height: 12)`, and `Row` inside `Column.children`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Course Overview')),
+        body: Padding(
+          padding: EdgeInsets.all(16),
+          // Build the decorated Container banner here
+          child: SizedBox(),
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders AppBar and rounded indigo Container","value":"$el(\"[data-widget='AppBar']\").textContent.includes(\"Course Overview\") && $el(\"[data-widget='Container']\").style.borderRadius === \"14px\""},{"type":"expr","name":"Displays title, chapters, and Beginner label","value":"$text().includes(\"Flutter Basics\") && $text().includes(\"10 Chapters\") && $text().includes(\"Beginner\")"},{"type":"expr","name":"Uses Column, Row, and Expanded","value":"$exists(\"[data-widget='Column']\") && $exists(\"[data-widget='Row']\") && $el(\"[data-widget='Row']\").children[0].style.flex.startsWith(\"1\")"},{"type":"code","name":"Uses BoxDecoration and SizedBox","value":"/BoxDecoration\\([\\s\\S]*BorderRadius\\.circular\\(14\\)[\\s\\S]*SizedBox\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-layout$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$fl-components$cq$, $cq$Reusable Widgets & Lists$cq$, $cq$## Reusable Widgets & Lists
+- **`StatelessWidget`**: Immutable widget class implementing `@override Widget build(BuildContext context)`.
+- **`Card` & `ListTile`**: `Card(child: ListTile(leading: ..., title: Text(...), subtitle: Text(...), trailing: ...))` with `Divider()` between sections.
+- **Visual elements**: `Icon(Icons.star, color: Colors.amber, size: 24)`, `CircleAvatar(child: Text('A'))`, and `Chip(label: Text('Tag'))`.
+- **`ListView.builder`**: Lazily builds scrollable rows via `ListView.builder(itemCount: items.length, itemBuilder: (context, index) => ...)`.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-stateless-widget$cq$, $cq$theory_practice$cq$, $cq$Custom StatelessWidget$cq$, $cq$Instead of putting your entire UI inside `main()`, extract reusable screens and components as subclasses of `StatelessWidget`:
+
+```dart
+class WelcomeBanner extends StatelessWidget {
+  const WelcomeBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(14),
+      color: Colors.blue,
+      child: Text('Welcome!', style: TextStyle(color: Colors.white)),
+    );
+  }
+}
+```
+
+Every `StatelessWidget` overrides `Widget build(BuildContext context)` and returns its widget tree.$cq$, $cq$Extract a `WelcomeCard` (`StatelessWidget`) and render it inside `MaterialApp(home: Scaffold(appBar: AppBar(title: Text('Widgets')), body: WelcomeCard()))`:
+1. `WelcomeCard` extends `StatelessWidget` with `const WelcomeCard({super.key});`.
+2. Its `build` method returns a `Padding(padding: EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [...]))` containing:
+   - `Text('Hello, Builder!', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold))`
+   - `SizedBox(height: 6)`
+   - `Text('Reusable widgets keep UIs clean.')`$cq$, $cq$Define `class WelcomeCard extends StatelessWidget` with `@override Widget build(BuildContext context)` and pass `WelcomeCard()` to `Scaffold(body: ...)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Widgets')),
+        body: Center(child: Text('Replace with WelcomeCard')),
+      ),
+    ),
+  );
+}
+
+// Define WelcomeCard extends StatelessWidget here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders WelcomeCard headline and subtitle","value":"$text().includes(\"Hello, Builder!\") && $text().includes(\"Reusable widgets keep UIs clean.\")"},{"type":"code","name":"Defines a StatelessWidget subclass named WelcomeCard","value":"/class\\s+WelcomeCard\\s+extends\\s+StatelessWidget[\\s\\S]*Widget\\s+build\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-card-listtile$cq$, $cq$theory_practice$cq$, $cq$Card, ListTile, and Divider$cq$, $cq$`Card` wraps content in an elevated rounded panel, while `ListTile` formats a standard Material row with `leading`, `title`, `subtitle`, and `trailing` slots. Use `Divider()` to draw a crisp horizontal separator:
+
+```dart
+Card(
+  child: Column(
+    children: [
+      ListTile(
+        leading: Icon(Icons.email),
+        title: Text('Inbox'),
+        subtitle: Text('3 unread messages'),
+        trailing: Text('Now'),
+      ),
+      Divider(),
+      ListTile(title: Text('Archive')),
+    ],
+  ),
+)
+```$cq$, $cq$Inside `Scaffold.body`, build a `Card` containing a `Column` with:
+1. A `ListTile` with `title: Text('Flutter Docs')`, `subtitle: Text('Official widget catalog')`, `trailing: Text('v3')`
+2. A `Divider()`
+3. A second `ListTile` with `title: Text('Dart Tour')`, `subtitle: Text('Language fundamentals')`, `trailing: Text('New')`$cq$, $cq$Put both `ListTile` widgets and `Divider()` inside `Card(child: Column(children: [...]))`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Resources')),
+        body: Card(
+          child: Column(
+            children: [
+              // Add two ListTiles separated by a Divider
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Card with two ListTiles and a Divider","value":"$exists(\"[data-widget='Card']\") && $els(\"[data-widget='ListTile']\").length === 2 && $exists(\"hr\")"},{"type":"expr","name":"Displays titles, subtitles, and trailing labels","value":"$text().includes(\"Flutter Docs\") && $text().includes(\"Official widget catalog\") && $text().includes(\"Dart Tour\") && $text().includes(\"New\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-icons-chips$cq$, $cq$theory_practice$cq$, $cq$Icons, CircleAvatar, and Chips$cq$, $cq$Flutter comes with built-in Material visual widgets:
+- `Icon(Icons.star, color: Colors.amber, size: 24)` renders a symbol icon (`Icons.home`, `Icons.person`, `Icons.favorite`, `Icons.check`, etc.).
+- `CircleAvatar(child: Text('A'))` creates a circular badge or avatar.
+- `Chip(label: Text('Featured'))` draws a compact rounded pill tag.
+
+These pair naturally inside `ListTile` (`leading:` and `trailing:`) and `Row`.$cq$, $cq$Build a contact card inside `Scaffold.body`:
+1. A `Card` wrapping a `ListTile`:
+   - `leading: CircleAvatar(child: Text('AL'))`
+   - `title: Text('Ada Lovelace')`
+   - `subtitle: Text('Systems Architect')`
+   - `trailing: Chip(label: Text('Pro'))`
+2. Below the `Card` in a `Column`, add a `Row` with `Icon(Icons.star, color: Colors.amber)` and `Text('Verified Mentor')`.$cq$, $cq$Wrap the `Card` and the `Row` inside a `Column(children: [...])`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Member')),
+        body: Column(
+          children: [
+            // Add Card with ListTile (CircleAvatar + Chip) and Row with Icon
+          ],
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders ListTile with CircleAvatar initials and Pro Chip","value":"$text().includes(\"AL\") && $text().includes(\"Ada Lovelace\") && $text().includes(\"Pro\")"},{"type":"expr","name":"Renders star Icon and Verified Mentor text","value":"$exists(\"[data-widget='Icon']\") && $text().includes(\"Verified Mentor\")"},{"type":"code","name":"Uses CircleAvatar, Chip, and Icons.star","value":"/CircleAvatar[\\s\\S]*Chip[\\s\\S]*Icons\\.star/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$fl-listview-builder$cq$, $cq$theory_practice$cq$, $cq$Dynamic Lists with ListView.builder$cq$, $cq$When rendering a list of data items, use `ListView.builder` so Flutter builds rows dynamically from `itemCount` and `itemBuilder`:
+
+```dart
+final tasks = ['Buy milk', 'Write Dart', 'Ship app'];
+
+ListView.builder(
+  itemCount: tasks.length,
+  itemBuilder: (context, index) {
+    return ListTile(
+      leading: CircleAvatar(child: Text('${index + 1}')),
+      title: Text(tasks[index]),
+    );
+  },
+)
+```
+
+`itemBuilder` runs once for each index from `0` to `itemCount - 1`.$cq$, $cq$Given `final languages = ['Dart', 'Flutter', 'Kotlin', 'Swift'];`:
+Inside `Scaffold.body`, render a `ListView.builder` with:
+- `itemCount: languages.length`
+- `itemBuilder` returning a `ListTile` for each item with:
+  - `leading: CircleAvatar(child: Text('${index + 1}'))`
+  - `title: Text(languages[index])`$cq$, $cq$Return `ListTile(leading: CircleAvatar(child: Text('${index + 1}')), title: Text(languages[index]))` from `itemBuilder: (context, index) { ... }`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  final languages = ['Dart', 'Flutter', 'Kotlin', 'Swift'];
+
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Languages')),
+        // Replace SizedBox with ListView.builder
+        body: SizedBox(),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders ListView with 4 ListTile rows","value":"$exists(\"[data-widget='ListView']\") && $els(\"[data-widget='ListTile']\").length === 4"},{"type":"expr","name":"Displays numbered items Dart through Swift","value":"$text().includes(\"1\") && $text().includes(\"Dart\") && $text().includes(\"4\") && $text().includes(\"Swift\")"},{"type":"code","name":"Uses ListView.builder with itemCount and itemBuilder","value":"/ListView\\.builder\\([\\s\\S]*itemCount:[\\s\\S]*itemBuilder:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-fl-lists$cq$, $cq$mastery$cq$, $cq$Recap: Playlist Directory$cq$, $cq$Combine a custom `StatelessWidget`, `ListView.builder`, `Card`, `ListTile`, `CircleAvatar`, and `Chip` into a clean **Playlist Directory**.$cq$, $cq$Build the app using two widgets:
+1. `TrackTile` (`StatelessWidget`) taking `required this.title`, `required this.artist`, and `required this.duration`, returning a `Card` with a `ListTile`:
+   - `leading: CircleAvatar(child: Icon(Icons.star))`
+   - `title: Text(title)`
+   - `subtitle: Text(artist)`
+   - `trailing: Chip(label: Text(duration))`
+2. `PlaylistScreen` (`StatelessWidget`) holding a list of 3 track maps (`title`, `artist`, `duration`), rendering `Scaffold(appBar: AppBar(title: Text('Focus Mix')), body: ListView.builder(...))` that returns a `TrackTile` per track:
+   - `'Night Drive'` by `'Synthwave'` (`'3:40'`)
+   - `'Rainy Lo-Fi'` by `'Chillhop'` (`'2:55'`)
+   - `'Deep Focus'` by `'Ambient Lab'` (`'4:15'`)$cq$, $cq$Define `class TrackTile extends StatelessWidget` with `final String title; final String artist; final String duration;` and pass `TrackTile(title: item['title']!, ...)` inside `ListView.builder`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: PlaylistScreen()));
+}
+
+class PlaylistScreen extends StatelessWidget {
+  const PlaylistScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tracks = [
+      {'title': 'Night Drive', 'artist': 'Synthwave', 'duration': '3:40'},
+      {'title': 'Rainy Lo-Fi', 'artist': 'Chillhop', 'duration': '2:55'},
+      {'title': 'Deep Focus', 'artist': 'Ambient Lab', 'duration': '4:15'},
+    ];
+
+    return Scaffold(
+      appBar: AppBar(title: Text('Focus Mix')),
+      // Render ListView.builder returning TrackTile widgets
+      body: SizedBox(),
+    );
+  }
+}
+
+// Define TrackTile extends StatelessWidget here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders 3 Card/ListTile track rows","value":"$els(\"[data-widget='Card']\").length === 3 && $els(\"[data-widget='ListTile']\").length === 3"},{"type":"expr","name":"Displays all three tracks, artists, and durations","value":"$text().includes(\"Night Drive\") && $text().includes(\"Synthwave\") && $text().includes(\"3:40\") && $text().includes(\"Deep Focus\") && $text().includes(\"4:15\")"},{"type":"code","name":"Uses TrackTile StatelessWidget and ListView.builder","value":"/class\\s+TrackTile\\s+extends\\s+StatelessWidget/"},{"type":"code","name":"Uses ListView.builder","value":"/ListView\\.builder\\(/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$fl-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$fl-state$cq$, $cq$Interactive State$cq$, $cq$## Interactive State
+- **`StatefulWidget`**: Pairs a widget class (`createState() => _MyState()`) with a `State<T>` subclass holding mutable fields.
+- **`setState`**: Wrap mutations in `setState(() { count++; })` to trigger a UI rebuild.
+- **Buttons**: `ElevatedButton`, `OutlinedButton`, `TextButton`, `IconButton(icon: Icon(Icons.add), onPressed: ...)`, and `Scaffold(floatingActionButton: FloatingActionButton(...))`.
+- **Toggles**: `Switch(value: flag, onChanged: (v) => setState(() => flag = v))` and `Checkbox(value: done, onChanged: (v) => ...)`.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-stateful-counter$cq$, $cq$theory_practice$cq$, $cq$StatefulWidget and setState$cq$, $cq$When UI needs to change in response to user actions, extend `StatefulWidget` and pair it with a `State<T>` class:
+
+```dart
+class CounterPage extends StatefulWidget {
+  @override
+  State<CounterPage> createState() => _CounterPageState();
+}
+
+class _CounterPageState extends State<CounterPage> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {
+        setState(() {
+          count++;
+        });
+      },
+      child: Text('Count: $count'),
+    );
+  }
+}
+```
+
+Always mutate state fields inside `setState(() { ... })` so Flutter schedules a rebuild.$cq$, $cq$Create a `CounterPage` (`StatefulWidget`) inside `MaterialApp(home: ...)` with a `Scaffold` (`AppBar` title `'Counter'`) and body containing:
+1. A state integer `count` starting at `0`
+2. A `Column` displaying `Text('Count: $count')` and an `ElevatedButton` labeled `Text('Increment')` that increments `count` inside `setState`$cq$, $cq$Define `class CounterPage extends StatefulWidget` with `createState() => _CounterPageState();`, then update `count++` inside `setState(() { count++; });`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: CounterPage()));
+}
+
+class CounterPage extends StatefulWidget {
+  @override
+  State<CounterPage> createState() => _CounterPageState();
+}
+
+class _CounterPageState extends State<CounterPage> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Counter')),
+      body: Column(
+        children: [
+          Text('Count: $count'),
+          ElevatedButton(
+            onPressed: () {
+              // Increment count inside setState
+            },
+            child: Text('Increment'),
+          ),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Count: 0","value":"$text().includes(\"Count: 0\")"},{"type":"expr","name":"Clicking Increment updates Count to 1 and 2","value":"(await $click(\"Increment\"), $text().includes(\"Count: 1\")) && (await $click(\"Increment\"), $text().includes(\"Count: 2\"))"},{"type":"code","name":"Uses StatefulWidget and setState","value":"/extends\\s+StatefulWidget[\\s\\S]*\\bsetState\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-buttons-fab$cq$, $cq$theory_practice$cq$, $cq$Material Buttons and FloatingActionButton$cq$, $cq$Flutter provides distinct Material button styles for different emphasis levels:
+- `ElevatedButton`: primary filled action (`onPressed`, `child`)
+- `OutlinedButton`: secondary bordered action (`onPressed`, `child`)
+- `TextButton`: low-emphasis inline link/reset (`onPressed`, `child`)
+- `IconButton`: compact icon trigger (`icon: Icon(Icons.remove)`, `onPressed`)
+- `FloatingActionButton`: primary circular action anchored to `Scaffold(floatingActionButton: ...)`$cq$, $cq$Build `ScorePage` (`StatefulWidget`) with `int score = 0;`:
+1. `Scaffold` with `appBar: AppBar(title: Text('Scoreboard'))`
+2. `floatingActionButton`: `FloatingActionButton(onPressed: () { ... }, child: Icon(Icons.add))` that adds `1` to `score`
+3. `body`: a `Column` showing `Text('Score: $score')` and a `Row` containing:
+   - `ElevatedButton` labeled `Text('+5')` that adds `5`
+   - `OutlinedButton` labeled `Text('-1')` that subtracts `1` (down to `0` minimum)
+   - `TextButton` labeled `Text('Reset')` that resets `score` to `0`$cq$, $cq$Remember to wrap every mutation of `score` inside `setState(() { ... });`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: ScorePage()));
+}
+
+class ScorePage extends StatefulWidget {
+  @override
+  State<ScorePage> createState() => _ScorePageState();
+}
+
+class _ScorePageState extends State<ScorePage> {
+  int score = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Scoreboard')),
+      // Add floatingActionButton here
+      body: Column(
+        children: [
+          Text('Score: $score'),
+          Row(
+            children: [
+              // Add ElevatedButton('+5'), OutlinedButton('-1'), TextButton('Reset')
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Score: 0","value":"$text().includes(\"Score: 0\")"},{"type":"expr","name":"Buttons and FAB update and reset score","value":"(await $click(\"[data-widget='ElevatedButton']\"), $text().includes(\"Score: 5\")) && (await $click(\"[data-widget='FloatingActionButton']\"), $text().includes(\"Score: 6\")) && (await $click(\"[data-widget='OutlinedButton']\"), $text().includes(\"Score: 5\")) && (await $click(\"Reset\"), $text().includes(\"Score: 0\"))"},{"type":"code","name":"Uses FloatingActionButton, ElevatedButton, OutlinedButton, and TextButton","value":"/FloatingActionButton[\\s\\S]*ElevatedButton[\\s\\S]*OutlinedButton[\\s\\S]*TextButton/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-toggle-checkbox$cq$, $cq$theory_practice$cq$, $cq$Switch and Checkbox Toggles$cq$, $cq$Boolean settings use `Switch` or `Checkbox`. Both take `value` (a `bool`) and `onChanged` (called with the new `bool`):
+
+```dart
+bool darkMode = false;
+
+Switch(
+  value: darkMode,
+  onChanged: (val) {
+    setState(() {
+      darkMode = val;
+    });
+  },
+)
+```
+
+`Checkbox(value: accepted, onChanged: (val) { ... })` works the same way for task completion or form agreements.$cq$, $cq$Build `SettingsPage` (`StatefulWidget`) with two booleans (`notifications = false`, `agreeTerms = false`):
+1. A `Row` with `Text('Notifications')` and a `Switch` wired to `notifications`
+2. A `Row` with `Text('Accept Terms')` and a `Checkbox` wired to `agreeTerms`
+3. A status `Text`: `'Alerts: ${notifications ? "ON" : "OFF"} | Terms: ${agreeTerms ? "YES" : "NO"}'`$cq$, $cq$Pass `value: notifications` and `onChanged: (v) => setState(() => notifications = v)` to `Switch`, and similarly for `Checkbox`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: SettingsPage()));
+}
+
+class SettingsPage extends StatefulWidget {
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  bool notifications = false;
+  bool agreeTerms = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Settings')),
+      body: Column(
+        children: [
+          Row(
+            children: [
+              Text('Notifications'),
+              Switch(value: notifications, onChanged: (v) {}),
+            ],
+          ),
+          Row(
+            children: [
+              Text('Accept Terms'),
+              Checkbox(value: agreeTerms, onChanged: (v) {}),
+            ],
+          ),
+          Text('Alerts: ${notifications ? "ON" : "OFF"} | Terms: ${agreeTerms ? "YES" : "NO"}'),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Alerts OFF and Terms NO","value":"$text().includes(\"Alerts: OFF | Terms: NO\")"},{"type":"expr","name":"Toggling Switch updates Alerts to ON","value":"(await $click(\"[data-widget='Switch']\"), $text().includes(\"Alerts: ON | Terms: NO\"))"},{"type":"expr","name":"Toggling Checkbox updates Terms to YES","value":"(await $click(\"[data-widget='Checkbox']\"), $text().includes(\"Alerts: OFF | Terms: YES\"))"},{"type":"code","name":"Uses Switch and Checkbox with onChanged","value":"/\\bSwitch\\b[\\s\\S]*\\bCheckbox\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-fl-state$cq$, $cq$mastery$cq$, $cq$Challenge: Focus Timer Controls$cq$, $cq$Combine `StatefulWidget`, `FloatingActionButton`, `IconButton`, `ElevatedButton`, `Switch`, and `Card` into an interactive **Focus Session Controller**.$cq$, $cq$Build `FocusControllerPage` (`StatefulWidget`) with:
+- `int minutes = 25;`
+- `bool deepFocus = false;`
+- `bool running = false;`
+
+Inside `Scaffold`:
+1. `appBar: AppBar(title: Text('Focus Timer'))`
+2. `floatingActionButton: FloatingActionButton(onPressed: ..., child: Icon(running ? Icons.close : Icons.check))` toggling `running`
+3. `body` with a `Card` containing a `Column`:
+   - `Text('$minutes min', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))`
+   - `Text(running ? 'Session Active' : 'Paused')`
+   - A `Row` with `IconButton(icon: Icon(Icons.remove), onPressed: ...)` (decrements by 5, minimum 5) and `IconButton(icon: Icon(Icons.add), onPressed: ...)` (increments by 5)
+   - A `Row` with `Text('Deep Focus')` and `Switch(value: deepFocus, onChanged: ...)` plus `Text(deepFocus ? 'DND On' : 'DND Off')`$cq$, $cq$Note that `IconButton` takes `icon: Icon(...)` rather than `child:`. Use `setState` for each button and `Switch`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: FocusControllerPage()));
+}
+
+class FocusControllerPage extends StatefulWidget {
+  @override
+  State<FocusControllerPage> createState() => _FocusControllerPageState();
+}
+
+class _FocusControllerPageState extends State<FocusControllerPage> {
+  int minutes = 25;
+  bool deepFocus = false;
+  bool running = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Focus Timer')),
+      // Add FloatingActionButton and Card body controls
+      body: SizedBox(),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 25 min, Paused, and DND Off","value":"$text().includes(\"25 min\") && $text().includes(\"Paused\") && $text().includes(\"DND Off\")"},{"type":"expr","name":"IconButtons adjust minutes by 5","value":"(await $click(\"[data-widget='IconButton']:nth-of-type(2)\"), $text().includes(\"30 min\")) && (await $click(\"[data-widget='IconButton']:nth-of-type(1)\"), await $click(\"[data-widget='IconButton']:nth-of-type(1)\"), $text().includes(\"20 min\"))"},{"type":"expr","name":"FAB toggles Session Active and Switch toggles DND On","value":"(await $click(\"[data-widget='FloatingActionButton']\"), $text().includes(\"Session Active\")) && (await $click(\"[data-widget='Switch']\"), $text().includes(\"DND On\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$fl-forms$cq$, $cq$Forms & Conditional UI$cq$, $cq$## Forms & Conditional UI
+- **`TextField` + `TextEditingController`**: Attach `controller: _ctrl` and `decoration: InputDecoration(hintText: '...')`; read `_ctrl.text` and reset with `_ctrl.clear()`.
+- **Live input**: Use `onChanged: (value) => setState(() => query = value)` with `.where(...)` for instant search filtering.
+- **Conditional widgets**: Use collection `if (items.isEmpty) Text('Empty') else ...` or ternary `cond ? WidgetA() : WidgetB()`.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-textfield-controller$cq$, $cq$theory_practice$cq$, $cq$TextField and TextEditingController$cq$, $cq$To read and clear text entered into a `TextField`, attach a `TextEditingController`:
+
+```dart
+final _controller = TextEditingController();
+
+TextField(
+  controller: _controller,
+  decoration: InputDecoration(hintText: 'Enter name'),
+)
+```
+
+Read `_controller.text` inside a button's `onPressed`, update state with `setState`, and call `_controller.clear()` to reset the input.$cq$, $cq$Build a `GreeterPage` (`StatefulWidget`) with:
+1. A `TextEditingController` named `_controller` and `String greeting = 'No name yet'`
+2. A `TextField` with `controller: _controller` and `decoration: InputDecoration(hintText: 'Your name')`
+3. An `ElevatedButton` labeled `Text('Greet')` that sets `greeting = 'Hello, ${_controller.text}!'` (when trimmed text is non-empty) and calls `_controller.clear()` inside `setState`
+4. `Text(greeting)` displaying the current greeting$cq$, $cq$Use `final text = _controller.text.trim();` inside `onPressed`, then `setState(() { greeting = 'Hello, $text!'; _controller.clear(); });`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: GreeterPage()));
+}
+
+class GreeterPage extends StatefulWidget {
+  @override
+  State<GreeterPage> createState() => _GreeterPageState();
+}
+
+class _GreeterPageState extends State<GreeterPage> {
+  final _controller = TextEditingController();
+  String greeting = 'No name yet';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Greeter')),
+      body: Column(
+        children: [
+          TextField(
+            controller: _controller,
+            decoration: InputDecoration(hintText: 'Your name'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              // Read _controller.text, update greeting inside setState, and clear
+            },
+            child: Text('Greet'),
+          ),
+          Text(greeting),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with No name yet","value":"$text().includes(\"No name yet\")"},{"type":"expr","name":"Typing Ada and clicking Greet updates greeting and clears input","value":"(await $type(\"Your name\", \"Ada\"), await $click(\"Greet\"), $text().includes(\"Hello, Ada!\") && $el(\"input\").value === \"\")"},{"type":"code","name":"Uses TextEditingController, InputDecoration, and clear()","value":"/TextEditingController[\\s\\S]*InputDecoration[\\s\\S]*\\.clear\\s*\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-live-search$cq$, $cq$theory_practice$cq$, $cq$Live Search with onChanged$cq$, $cq$For instant search-as-you-type, pass an `onChanged` callback to `TextField` and filter your list in `build()`:
+
+```dart
+String query = '';
+final items = ['Dart', 'Flutter', 'Widgets', 'State'];
+
+TextField(
+  decoration: InputDecoration(hintText: 'Search...'),
+  onChanged: (value) {
+    setState(() {
+      query = value;
+    });
+  },
+)
+```
+
+Then derive `final filtered = items.where((item) => item.toLowerCase().contains(query.toLowerCase())).toList();`.$cq$, $cq$Build `SearchPage` (`StatefulWidget`) over `final topics = ['Layouts', 'Lists', 'State', 'Forms', 'Routes'];`:
+1. Store `String query = '';`
+2. Render a `TextField` with `decoration: InputDecoration(hintText: 'Filter topics')` and `onChanged` updating `query` inside `setState`
+3. Compute `filtered` case-insensitively with `.where(...)` and display each matching topic in a `ListTile(title: Text(topic))`$cq$, $cq$Use `for (final topic in filtered) ListTile(title: Text(topic))` inside `Column.children`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: SearchPage()));
+}
+
+class SearchPage extends StatefulWidget {
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  final topics = ['Layouts', 'Lists', 'State', 'Forms', 'Routes'];
+  String query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final filtered = topics;
+    return Scaffold(
+      appBar: AppBar(title: Text('Topics')),
+      body: Column(
+        children: [
+          TextField(
+            decoration: InputDecoration(hintText: 'Filter topics'),
+            onChanged: (value) {},
+          ),
+          for (final topic in filtered) ListTile(title: Text(topic)),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initially shows all 5 topics","value":"$els(\"[data-widget='ListTile']\").length === 5"},{"type":"expr","name":"Typing li filters down to Lists","value":"(await $type(\"Filter topics\", \"li\"), $els(\"[data-widget='ListTile']\").length === 1 && $text().includes(\"Lists\"))"},{"type":"expr","name":"Clearing filter restores all 5 topics","value":"(await $type(\"Filter topics\", \"\"), $els(\"[data-widget='ListTile']\").length === 5)"},{"type":"code","name":"Uses onChanged and where filtering","value":"/\\.where\\s*\\([\\s\\S]*onChanged:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-conditional-ui$cq$, $cq$theory_practice$cq$, $cq$Conditional UI and Empty States$cq$, $cq$Inside a `Column` or `Row` `children` list, Dart supports collection `if` / `else` as well as ternary expressions:
+
+```dart
+Column(
+  children: [
+    if (showBanner) Text('Saved!'),
+    if (items.isEmpty)
+      Text('Nothing here yet')
+    else
+      for (final item in items) ListTile(title: Text(item)),
+  ],
+)
+```
+
+This lets your UI adapt cleanly between empty states, status banners, and populated lists.$cq$, $cq$Build `InboxPage` (`StatefulWidget`) with `List<String> items = ['Welcome message'];`:
+1. A `Row` with two buttons:
+   - `ElevatedButton` labeled `Text('Add Alert')` that appends `'Alert ${items.length + 1}'` to `items`
+   - `TextButton` labeled `Text('Clear All')` that empties `items`
+2. Conditionally render inside `Column`:
+   - If `items.isEmpty`, render `Text('Inbox is empty')`
+   - Else render `Text('Messages: ${items.length}')` and a `ListTile(title: Text(item))` for each item in `items`$cq$, $cq$Use collection `if (items.isEmpty) Text('Inbox is empty') else ...[Text('Messages: ${items.length}'), for (final item in items) ListTile(title: Text(item))]`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: InboxPage()));
+}
+
+class InboxPage extends StatefulWidget {
+  @override
+  State<InboxPage> createState() => _InboxPageState();
+}
+
+class _InboxPageState extends State<InboxPage> {
+  List<String> items = ['Welcome message'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Inbox')),
+      body: Column(
+        children: [
+          Row(
+            children: [
+              ElevatedButton(
+                onPressed: () => setState(() => items.add('Alert ${items.length + 1}')),
+                child: Text('Add Alert'),
+              ),
+              TextButton(
+                onPressed: () => setState(() => items.clear()),
+                child: Text('Clear All'),
+              ),
+            ],
+          ),
+          // Add conditional empty state vs Messages count + ListTiles
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with 1 message and hides empty message","value":"$text().includes(\"Messages: 1\") && $text().includes(\"Welcome message\") && !$text().includes(\"Inbox is empty\")"},{"type":"expr","name":"Clear All shows Inbox is empty and Add Alert restores list","value":"(await $click(\"Clear All\"), $text().includes(\"Inbox is empty\") && $els(\"[data-widget='ListTile']\").length === 0) && (await $click(\"Add Alert\"), $text().includes(\"Messages: 1\") && $text().includes(\"Alert 1\"))"},{"type":"code","name":"Uses collection if and isEmpty","value":"/if\\s*\\(\\s*items\\.isEmpty\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-fl-forms$cq$, $cq$mastery$cq$, $cq$Recap: Validated Quick Notes$cq$, $cq$Combine `TextEditingController`, `TextField`, validation with conditional error messages, and `ListView.builder` into a **Validated Quick Notes** screen.$cq$, $cq$Build `NotesPage` (`StatefulWidget`) with:
+- `final _controller = TextEditingController();`
+- `List<String> notes = [];`
+- `String? errorText;`
+
+Inside `Scaffold`:
+1. `appBar: AppBar(title: Text('Quick Notes'))`
+2. `body`: `Column` with:
+   - `TextField(controller: _controller, decoration: InputDecoration(hintText: 'Write a note'))`
+   - `ElevatedButton` labeled `Text('Save Note')`:
+     - If `_controller.text.trim().isEmpty`, set `errorText = 'Note cannot be empty'` inside `setState`
+     - Else add the trimmed text to `notes`, set `errorText = null`, and call `_controller.clear()` inside `setState`
+   - If `errorText != null`, show `Text(errorText!, style: TextStyle(color: Colors.red))`
+   - If `notes.isEmpty`, show `Text('No notes saved')`, else render `Expanded(child: ListView.builder(itemCount: notes.length, itemBuilder: (context, index) => Card(child: ListTile(title: Text(notes[index])))))`$cq$, $cq$Use `errorText` as a nullable `String?` and check `if (text.isEmpty)` before appending to `notes`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: NotesPage()));
+}
+
+class NotesPage extends StatefulWidget {
+  @override
+  State<NotesPage> createState() => _NotesPageState();
+}
+
+class _NotesPageState extends State<NotesPage> {
+  final _controller = TextEditingController();
+  List<String> notes = [];
+  String? errorText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Quick Notes')),
+      body: Column(
+        children: [
+          // Add TextField, Save Note button, conditional errorText, and notes list
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts empty with No notes saved","value":"$text().includes(\"No notes saved\")"},{"type":"expr","name":"Saving blank note shows validation error","value":"(await $click(\"Save Note\"), $text().includes(\"Note cannot be empty\"))"},{"type":"expr","name":"Saving valid note clears error and adds to ListView","value":"(await $type(\"Write a note\", \"Buy coffee\"), await $click(\"Save Note\"), !$text().includes(\"Note cannot be empty\") && $text().includes(\"Buy coffee\") && $el(\"input\").value === \"\")"},{"type":"code","name":"Uses TextEditingController and ListView.builder","value":"/TextEditingController[\\s\\S]*ListView\\.builder/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$fl-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$fl-navigation$cq$, $cq$Navigation & Async Data$cq$, $cq$## Navigation & Async Data
+- **Push & pop**: `Navigator.push(context, MaterialPageRoute(builder: (context) => DetailScreen()))` and `Navigator.pop(context)`.
+- **Named routes**: Define `MaterialApp(initialRoute: '/', routes: {'/': (ctx) => Home(), '/settings': (ctx) => Settings()})` and call `Navigator.pushNamed(context, '/settings')`.
+- **`FutureBuilder`**: `FutureBuilder(future: fetchData(), builder: (context, snapshot) { if (snapshot.hasError) ...; if (!snapshot.hasData) ...; return Text(snapshot.data); })`.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-navigator-push$cq$, $cq$theory_practice$cq$, $cq$Navigating with Navigator.push and pop$cq$, $cq$To move to a new screen in Flutter, call `Navigator.push` with a `MaterialPageRoute`:
+
+```dart
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => DetailScreen()),
+);
+```
+
+To return to the previous screen, call `Navigator.pop(context);`.$cq$, $cq$Build a two-screen app:
+1. `HomeScreen` (`StatelessWidget`): `Scaffold` with `AppBar(title: Text('Home'))` and `ElevatedButton` labeled `Text('Open Details')` that calls `Navigator.push(context, MaterialPageRoute(builder: (context) => DetailsScreen()))`.
+2. `DetailsScreen` (`StatelessWidget`): `Scaffold` with `AppBar(title: Text('Details'))` and a `Column` showing `Text('Detail View')` plus an `ElevatedButton` labeled `Text('Go Back')` that calls `Navigator.pop(context)`.$cq$, $cq$Pass `context` to both `Navigator.push(context, MaterialPageRoute(builder: (context) => DetailsScreen()))` and `Navigator.pop(context)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: HomeScreen()));
+}
+
+class HomeScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Home')),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            // Push DetailsScreen
+          },
+          child: Text('Open Details'),
+        ),
+      ),
+    );
+  }
+}
+
+class DetailsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Details')),
+      body: Column(
+        children: [
+          Text('Detail View'),
+          ElevatedButton(
+            onPressed: () {
+              // Pop back to HomeScreen
+            },
+            child: Text('Go Back'),
+          ),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on HomeScreen","value":"$route() === \"/\" && $text().includes(\"Open Details\")"},{"type":"expr","name":"Pushing opens DetailsScreen and popping returns Home","value":"(await $click(\"Open Details\"), $text().includes(\"Detail View\") && $route() === \"/pushed\") && (await $click(\"Go Back\"), $route() === \"/\" && $text().includes(\"Open Details\"))"},{"type":"code","name":"Uses Navigator.push, MaterialPageRoute, and Navigator.pop","value":"/Navigator\\.push[\\s\\S]*MaterialPageRoute[\\s\\S]*Navigator\\.pop/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-named-routes$cq$, $cq$theory_practice$cq$, $cq$Named Routes with pushNamed$cq$, $cq$Instead of constructing `MaterialPageRoute` inline everywhere, you can register named routes on `MaterialApp`:
+
+```dart
+MaterialApp(
+  initialRoute: '/',
+  routes: {
+    '/': (context) => HomeScreen(),
+    '/profile': (context) => ProfileScreen(),
+  },
+)
+```
+
+Then navigate using `Navigator.pushNamed(context, '/profile');`.$cq$, $cq$Configure `MaterialApp` with `initialRoute: '/'` and `routes` mapping `'/'` to `HomeScreen()` and `'/settings'` to `SettingsScreen()`:
+1. `HomeScreen` has `AppBar(title: Text('Dashboard'))` and an `ElevatedButton` labeled `Text('Settings')` that calls `Navigator.pushNamed(context, '/settings')`.
+2. `SettingsScreen` has `AppBar(title: Text('Settings'))` and `Text('Preferences')` plus a `TextButton` labeled `Text('Close')` that calls `Navigator.pop(context)`.$cq$, $cq$Use a Dart map for `routes`: `{'/': (context) => HomeScreen(), '/settings': (context) => SettingsScreen()}` and call `Navigator.pushNamed(context, '/settings')`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      // Add initialRoute and routes here
+      home: HomeScreen(),
+    ),
+  );
+}
+
+class HomeScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Dashboard')),
+      body: ElevatedButton(
+        onPressed: () {
+          // Navigate to /settings
+        },
+        child: Text('Settings'),
+      ),
+    );
+  }
+}
+
+class SettingsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Settings')),
+      body: Column(
+        children: [
+          Text('Preferences'),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at initialRoute /","value":"$route() === \"/\" && $text().includes(\"Dashboard\")"},{"type":"expr","name":"pushNamed navigates to /settings and Close pops back","value":"(await $click(\"Settings\"), $route() === \"/settings\" && $text().includes(\"Preferences\")) && (await $click(\"Close\"), $route() === \"/\")"},{"type":"code","name":"Uses initialRoute, routes map, and pushNamed","value":"/initialRoute:\\s*['\"]\\/['\"][\\s\\S]*routes:[\\s\\S]*Navigator\\.pushNamed/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-future-builder$cq$, $cq$theory_practice$cq$, $cq$Async UI with FutureBuilder$cq$, $cq$`FutureBuilder` renders UI based on an asynchronous `Future`:
+
+```dart
+Future<String> loadGreeting() async {
+  return 'Welcome back!';
+}
+
+FutureBuilder(
+  future: loadGreeting(),
+  builder: (context, snapshot) {
+    if (snapshot.hasError) {
+      return Text('Error: ${snapshot.error}');
+    }
+    if (!snapshot.hasData) {
+      return Text('Loading...');
+    }
+    return Text(snapshot.data);
+  },
+)
+```
+
+Check `snapshot.hasError` and `snapshot.hasData` before reading `snapshot.data`.$cq$, $cq$Implement `loadStatus()` and `StatusScreen`:
+1. `Future<String> loadStatus() async` returns `'Server Online'`.
+2. Inside `Scaffold.body`, use `FutureBuilder(future: loadStatus(), builder: (context, snapshot) { ... })`:
+   - If `snapshot.hasError`, return `Text('Failed')`
+   - If `!snapshot.hasData`, return `Text('Loading...')`
+   - Otherwise return `Text('Status: ${snapshot.data}', style: TextStyle(fontWeight: FontWeight.bold))`$cq$, $cq$Pass `future: loadStatus()` to `FutureBuilder` and check `snapshot.hasError` and `snapshot.hasData` inside `builder`.$cq$, $cq$import 'package:flutter/material.dart';
+
+Future<String> loadStatus() async {
+  return 'Server Online';
+}
+
+void main() {
+  runApp(MaterialApp(home: StatusScreen()));
+}
+
+class StatusScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Async Status')),
+      body: Center(
+        // Add FutureBuilder here
+        child: Text('Loading...'),
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders resolved Future data","value":"$text().includes(\"Status: Server Online\")"},{"type":"code","name":"Uses FutureBuilder and snapshot.hasData","value":"/FutureBuilder\\([\\s\\S]*snapshot\\.hasData[\\s\\S]*snapshot\\.data/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$fl-composition$cq$, $cq$Composition & State Lifting$cq$, $cq$## Composition & State Lifting
+- **Custom props**: Accept named fields (`const Badge({super.key, required this.label});`) and read `widget.label` inside `State<T>` (plus `initState()` for initial state setup).
+- **`GridView.count` & `Wrap` & `Stack`**: Multi-column grids (`crossAxisCount: 2`), wrapping tags (`Wrap(spacing: 8, children: [...])`), and layered widgets (`Stack`).
+- **Lifting state**: Keep shared state in the parent `StatefulWidget` and pass callbacks (`VoidCallback` / `Function(T)`) down to child widgets.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-custom-props$cq$, $cq$theory_practice$cq$, $cq$Custom Props, widget, and initState$cq$, $cq$Both `StatelessWidget` and `StatefulWidget` accept constructor parameters (`final` fields). Inside a `State<T>` class:
+- Read configuration from the widget via `widget.propName`.
+- Use `initState()` to initialize mutable state once when the widget mounts:
+
+```dart
+class StepCounter extends StatefulWidget {
+  final String label;
+  final int initialValue;
+  const StepCounter({super.key, required this.label, this.initialValue = 0});
+
+  @override
+  State<StepCounter> createState() => _StepCounterState();
+}
+
+class _StepCounterState extends State<StepCounter> {
+  int count = 0;
+
+  @override
+  void initState() {
+    count = widget.initialValue;
+  }
+  ...
+}
+```$cq$, $cq$Create `GoalCounter` (`StatefulWidget`) with `final String title;` (`required`) and `final int startAt;` (default `5`):
+1. In `_GoalCounterState.initState()`, set `count = widget.startAt;`.
+2. Render a `Card` with a `Row(mainAxisAlignment: MainAxisAlignment.spaceBetween)` showing `Text('${widget.title}: $count')` and an `ElevatedButton` labeled `Text('Bump')` that increments `count`.
+3. In `main()`, render `GoalCounter(title: 'Water', startAt: 3)` inside `Scaffold.body`.$cq$, $cq$Initialize `count = widget.startAt;` inside `void initState()`, and reference `widget.title` inside `build()`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Goals')),
+        body: GoalCounter(title: 'Water', startAt: 3),
+      ),
+    ),
+  );
+}
+
+class GoalCounter extends StatefulWidget {
+  final String title;
+  final int startAt;
+
+  const GoalCounter({super.key, required this.title, this.startAt = 5});
+
+  @override
+  State<GoalCounter> createState() => _GoalCounterState();
+}
+
+class _GoalCounterState extends State<GoalCounter> {
+  int count = 0;
+
+  @override
+  void initState() {
+    // Initialize count from widget.startAt
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Show '${widget.title}: $count' and Bump button
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initializes from widget.startAt as Water: 3","value":"$text().includes(\"Water: 3\")"},{"type":"expr","name":"Clicking Bump increments count to Water: 4","value":"(await $click(\"Bump\"), $text().includes(\"Water: 4\"))"},{"type":"code","name":"Uses initState and widget.startAt","value":"/initState\\s*\\([\\s\\S]*widget\\.startAt/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-grid-wrap$cq$, $cq$theory_practice$cq$, $cq$GridView.count, Wrap, and Stack$cq$, $cq$Beyond `Column` and `Row`, Flutter offers three versatile multi-child layouts:
+- `GridView.count(crossAxisCount: 2, children: [...])`: lays out children in a fixed-column grid.
+- `Wrap(spacing: 8, children: [...])`: flows children horizontally and wraps onto the next line automatically (great for `Chip` tags).
+- `Stack(children: [...])`: layers children on top of each other.$cq$, $cq$Inside `Scaffold.body`, build a `Column` with:
+1. A `Wrap(spacing: 8, children: [...])` containing three `Chip`s: `'UI'`, `'Dart'`, and `'Mobile'`
+2. A `Stack` containing `Container(padding: EdgeInsets.all(12), color: Colors.amber, child: Text('Featured'))`
+3. A `GridView.count(crossAxisCount: 2, children: [...])` containing 4 `Card` widgets with `Text('Card 1')` through `Text('Card 4')`$cq$, $cq$Pass `crossAxisCount: 2` to `GridView.count(...)` and `spacing: 8` to `Wrap(...)`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Layouts')),
+        body: Column(
+          children: [
+            // Add Wrap, Stack, and GridView.count
+          ],
+        ),
+      ),
+    ),
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Wrap, Stack, and 4 Cards in a 2-column GridView","value":"$exists(\"[data-widget='Wrap']\") && $exists(\"[data-widget='Stack']\") && $els(\"[data-widget='Card']\").length === 4 && $html().includes(\"repeat(2\")"},{"type":"expr","name":"Displays chips, Featured banner, and Card 1..4","value":"$text().includes(\"UI\") && $text().includes(\"Featured\") && $text().includes(\"Card 1\") && $text().includes(\"Card 4\")"},{"type":"code","name":"Uses GridView.count, Wrap, and Stack","value":"/Wrap\\([\\s\\S]*Stack\\([\\s\\S]*GridView\\.count\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-callbacks-lift$cq$, $cq$theory_practice$cq$, $cq$Lifting State with Callbacks$cq$, $cq$When multiple sibling widgets affect the same state (such as a shopping cart total), keep that state in their common parent `StatefulWidget` and pass callback functions down to child `StatelessWidget`s:
+
+```dart
+class ItemCard extends StatelessWidget {
+  final String name;
+  final VoidCallback onAdd;
+  const ItemCard({super.key, required this.name, required this.onAdd});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(name),
+      trailing: ElevatedButton(onPressed: onAdd, child: Text('Add')),
+    );
+  }
+}
+```
+
+When the child button is tapped, it invokes `onAdd()`, which runs `setState` in the parent!$cq$, $cq$Implement state lifting in `CartPage` (`StatefulWidget`) and `ItemCard` (`StatelessWidget`):
+1. `CartPage` tracks `int total = 0;` and renders `Text('Cart Items: $total')` above two `ItemCard` widgets:
+   - `ItemCard(name: 'Keyboard', onAdd: () => setState(() => total++))`
+   - `ItemCard(name: 'Mouse', onAdd: () => setState(() => total++))`
+2. `ItemCard` takes `required this.name` (`String`) and `required this.onAdd` (`VoidCallback`) and renders a `Card` with a `Row(mainAxisAlignment: MainAxisAlignment.spaceBetween)` containing `Text(name)` and `ElevatedButton(onPressed: onAdd, child: Text('Add $name'))`.$cq$, $cq$Pass `() => setState(() => total++)` as `onAdd:` from `_CartPageState` into each `ItemCard`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: CartPage()));
+}
+
+class CartPage extends StatefulWidget {
+  @override
+  State<CartPage> createState() => _CartPageState();
+}
+
+class _CartPageState extends State<CartPage> {
+  int total = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Shop')),
+      body: Column(
+        children: [
+          Text('Cart Items: $total'),
+          // Render two ItemCard widgets lifting state to total
+        ],
+      ),
+    );
+  }
+}
+
+class ItemCard extends StatelessWidget {
+  final String name;
+  final VoidCallback onAdd;
+
+  const ItemCard({super.key, required this.name, required this.onAdd});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(name),
+          // Wire ElevatedButton to onAdd
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Cart Items: 0","value":"$text().includes(\"Cart Items: 0\")"},{"type":"expr","name":"Clicking Add Keyboard and Add Mouse lifts state to parent total","value":"(await $click(\"Add Keyboard\"), $text().includes(\"Cart Items: 1\")) && (await $click(\"Add Mouse\"), $text().includes(\"Cart Items: 2\"))"},{"type":"code","name":"Defines ItemCard with VoidCallback onAdd","value":"/final\\s+VoidCallback\\s+onAdd/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-fl-composition$cq$, $cq$mastery$cq$, $cq$Challenge: Interactive Tag Picker$cq$, $cq$Combine `StatefulWidget`, custom child props, `VoidCallback` state lifting, `Wrap`, and conditional rendering into an **Interactive Tag Picker**.$cq$, $cq$Build `TagPickerPage` (`StatefulWidget`) and `TagButton` (`StatelessWidget`):
+1. `TagButton` accepts `required this.label` (`String`), `required this.selected` (`bool`), and `required this.onTap` (`VoidCallback`).
+   - When `selected` is `true`, render an `ElevatedButton(onPressed: onTap, child: Text('$label ✓'))`.
+   - When `selected` is `false`, render an `OutlinedButton(onPressed: onTap, child: Text(label))`.
+2. `TagPickerPage` holds `final allTags = ['Flutter', 'Dart', 'Async', 'Routes'];` and `List<String> chosen = [];`.
+   - Show `Text('Picked: ${chosen.length}')`
+   - Render a `Wrap(spacing: 8, children: [for (final t in allTags) TagButton(...)])` that adds or removes `t` in `chosen` inside `setState`
+   - If `chosen.isEmpty`, show `Text('Select at least one topic')`; else show `Wrap(spacing: 6, children: [for (final t in chosen) Chip(label: Text(t))])`$cq$, $cq$In `onTap`, check `if (chosen.contains(t)) chosen.remove(t); else chosen.add(t);` inside `setState(() { ... })`.$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: TagPickerPage()));
+}
+
+class TagPickerPage extends StatefulWidget {
+  @override
+  State<TagPickerPage> createState() => _TagPickerPageState();
+}
+
+class _TagPickerPageState extends State<TagPickerPage> {
+  final allTags = ['Flutter', 'Dart', 'Async', 'Routes'];
+  List<String> chosen = [];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Topics')),
+      body: Column(
+        children: [
+          Text('Picked: ${chosen.length}'),
+          // Add Wrap of TagButtons and conditional Chip summary
+        ],
+      ),
+    );
+  }
+}
+
+// Define TagButton extends StatelessWidget here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Picked: 0 and prompt message","value":"$text().includes(\"Picked: 0\") && $text().includes(\"Select at least one topic\")"},{"type":"expr","name":"Selecting Flutter and Dart updates count, buttons, and chips","value":"(await $click(\"Flutter\"), await $click(\"Dart\"), $text().includes(\"Picked: 2\") && $text().includes(\"Flutter ✓\") && $text().includes(\"Dart ✓\") && !$text().includes(\"Select at least one topic\"))"},{"type":"expr","name":"Clicking selected Flutter again deselects it","value":"(await $click(\"Flutter\"), await $click(\"Flutter ✓\"), $text().includes(\"Picked: 0\") && $text().includes(\"Select at least one topic\"))"},{"type":"code","name":"Defines TagButton StatelessWidget with VoidCallback","value":"/class\\s+TagButton\\s+extends\\s+StatelessWidget[\\s\\S]*VoidCallback/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$fl-reading$cq$, $cq$Reading Multi-File Apps$cq$, $cq$## Reading Multi-File Apps
+- **Entry point**: Start at `lib/main.dart`, trace `import` lines into `lib/models/`, `lib/data/`, `lib/widgets/`, and `lib/screens/`.
+- **Data flow**: Models define fields and helper getters/methods; parent screens own mutable state and pass data + callbacks to reusable widgets.
+- **Navigation**: Inspect `Navigator.push` / `MaterialPageRoute` to see what arguments are passed into secondary screens.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$fl-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Model App$cq$, $cq$Real Flutter apps split data models out of `lib/main.dart` into `lib/models/`. Start at `lib/main.dart`, follow its `import` statements, and inspect the model's fields and helper getters before updating the UI:
+- `lib/models/product.dart` defines `Product` (with `formattedPrice`) and `ProductCatalog.inStock()`
+- `lib/main.dart` renders the catalog header and product list$cq$, $cq$Read `lib/models/product.dart` and `lib/main.dart`, then update `lib/main.dart` so:
+1. The summary `Text` displays `'In Stock: ${available.length}'` using `ProductCatalog.inStock()` (stored in `final available`).
+2. Each `ListTile` displays `title: Text(p.name)` and `trailing: Text(p.formattedPrice)`.$cq$, $cq$Use `final available = ProductCatalog.inStock();` in `build()`, then render `available[index].name` and `available[index].formattedPrice`.$cq$, $cq$==> lib/main.dart <==
+import 'package:flutter/material.dart';
+import 'models/product.dart';
+
+void main() {
+  runApp(MaterialApp(home: CatalogPage()));
+}
+
+class CatalogPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final products = ProductCatalog.all();
+    return Scaffold(
+      appBar: AppBar(title: Text('Storefront')),
+      body: Column(
+        children: [
+          Text('Total: ${products.length}'),
+          Expanded(
+            child: ListView.builder(
+              itemCount: products.length,
+              itemBuilder: (context, index) {
+                final p = products[index];
+                return ListTile(title: Text(p.name));
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+==> lib/models/product.dart <==
+class Product {
+  final String name;
+  final double price;
+  final bool available;
+
+  const Product({
+    required this.name,
+    required this.price,
+    required this.available,
+  });
+
+  String get formattedPrice => '\$${price.toStringAsFixed(2)}';
+}
+
+class ProductCatalog {
+  static List<Product> all() => [
+    Product(name: 'Mechanical Keyboard', price: 89.5, available: true),
+    Product(name: 'USB-C Hub', price: 34.0, available: false),
+    Product(name: 'Desk Lamp', price: 42.0, available: true),
+  ];
+
+  static List<Product> inStock() =>
+      ProductCatalog.all().where((p) => p.available).toList();
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows In Stock: 2 and filters out USB-C Hub","value":"$text().includes(\"In Stock: 2\") && $els(\"[data-widget='ListTile']\").length === 2 && !$text().includes(\"USB-C Hub\")"},{"type":"expr","name":"Displays formatted prices from Product model","value":"$text().includes(\"$89.50\") && $text().includes(\"$42.00\")"},{"type":"code","name":"Calls ProductCatalog.inStock()","value":"/ProductCatalog\\.inStock\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$fl-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Reusable Widget Library$cq$, $cq$Reusable UI components live under `lib/widgets/`. Before editing a screen, read the widget file to see its required parameters, optional parameters, and default values:
+- `lib/widgets/stat_card.dart` defines `StatCard` with `label`, `value`, `icon`, and optional `subtitle`
+- `lib/main.dart` composes `StatCard` inside a `GridView.count`$cq$, $cq$Inspect `lib/widgets/stat_card.dart` and update `lib/main.dart` so the `GridView.count` renders two `StatCard`s:
+1. Update the `'XP'` card to pass `subtitle: 'Daily Goal'`
+2. Add a second `StatCard(label: 'Streak', value: '7 days', icon: Icons.star, subtitle: 'Personal Best')`$cq$, $cq$Check `StatCard`'s constructor in `lib/widgets/stat_card.dart`: `subtitle` is an optional `String?` named parameter.$cq$, $cq$==> lib/main.dart <==
+import 'package:flutter/material.dart';
+import 'widgets/stat_card.dart';
+
+void main() {
+  runApp(MaterialApp(home: StatsPage()));
+}
+
+class StatsPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Progress')),
+      body: GridView.count(
+        crossAxisCount: 2,
+        children: [
+          StatCard(label: 'XP', value: '450', icon: Icons.favorite),
+          // Add subtitle to XP card and add the Streak StatCard
+        ],
+      ),
+    );
+  }
+}
+
+==> lib/widgets/stat_card.dart <==
+import 'package:flutter/material.dart';
+
+class StatCard extends StatelessWidget {
+  final String label;
+  final String value;
+  final dynamic icon;
+  final String? subtitle;
+
+  const StatCard({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.icon,
+    this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
+                Icon(icon, color: Colors.indigo),
+              ],
+            ),
+            SizedBox(height: 8),
+            Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            if (subtitle != null) Text(subtitle!, style: TextStyle(color: Colors.grey)),
+          ],
+        ),
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders two StatCards with XP and Streak data","value":"$els(\"[data-widget='Card']\").length === 2 && $text().includes(\"450\") && $text().includes(\"Daily Goal\") && $text().includes(\"7 days\") && $text().includes(\"Personal Best\")"},{"type":"code","name":"Uses StatCard with subtitle parameter","value":"/StatCard\\([\\s\\S]*subtitle:\\s*['\"]Daily Goal['\"][\\s\\S]*subtitle:\\s*['\"]Personal Best['\"]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$fl-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading State & Callback Wiring$cq$, $cq$Larger Flutter apps separate initial data repositories, row widgets, and stateful screens:
+- `lib/data/notes_repo.dart` provides initial `NoteItem` records
+- `lib/widgets/note_tile.dart` renders a `NoteItem` and exposes `onDelete` (`VoidCallback`)
+- `lib/main.dart` owns the mutable `notes` list inside `State<NotesHome>`$cq$, $cq$Read all three files. Right now `NoteTile`'s delete button does nothing because `onDelete` in `lib/main.dart` has an empty body.
+
+Update `lib/main.dart` so tapping a note's delete button removes that note by `id` inside `setState` (`notes.removeWhere((n) => n.id == id)`), and render `'Notes: ${notes.length}'` above the list.$cq$, $cq$Pass `onDelete: () => removeNote(note.id)` to `NoteTile`, where `removeNote(int id)` calls `setState(() => notes.removeWhere((n) => n.id == id))`.$cq$, $cq$==> lib/main.dart <==
+import 'package:flutter/material.dart';
+import 'data/notes_repo.dart';
+import 'widgets/note_tile.dart';
+
+void main() {
+  runApp(MaterialApp(home: NotesHome()));
+}
+
+class NotesHome extends StatefulWidget {
+  @override
+  State<NotesHome> createState() => _NotesHomeState();
+}
+
+class _NotesHomeState extends State<NotesHome> {
+  List<NoteItem> notes = NotesRepo.seed();
+
+  void removeNote(int id) {
+    // Remove note with matching id inside setState
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Notes')),
+      body: Column(
+        children: [
+          Text('Notes: ${notes.length}'),
+          Expanded(
+            child: ListView.builder(
+              itemCount: notes.length,
+              itemBuilder: (context, index) {
+                final note = notes[index];
+                return NoteTile(
+                  note: note,
+                  onDelete: () => removeNote(note.id),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+==> lib/data/notes_repo.dart <==
+class NoteItem {
+  final int id;
+  final String text;
+  const NoteItem({required this.id, required this.text});
+}
+
+class NotesRepo {
+  static List<NoteItem> seed() => [
+    NoteItem(id: 1, text: 'Review Dart streams'),
+    NoteItem(id: 2, text: 'Practice ListView.builder'),
+  ];
+}
+
+==> lib/widgets/note_tile.dart <==
+import 'package:flutter/material.dart';
+import '../data/notes_repo.dart';
+
+class NoteTile extends StatelessWidget {
+  final NoteItem note;
+  final VoidCallback onDelete;
+
+  const NoteTile({super.key, required this.note, required this.onDelete});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Padding(
+            padding: EdgeInsets.all(10),
+            child: Text(note.text),
+          ),
+          IconButton(icon: Icon(Icons.delete), onPressed: onDelete),
+        ],
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Notes: 2","value":"$text().includes(\"Notes: 2\") && $text().includes(\"Review Dart streams\")"},{"type":"expr","name":"Deleting first note leaves 1 note","value":"(await $click(\"[data-widget='IconButton']\"), $text().includes(\"Notes: 1\") && !$text().includes(\"Review Dart streams\") && $text().includes(\"Practice ListView.builder\"))"},{"type":"code","name":"Calls setState and removeWhere","value":"/setState\\s*\\([\\s\\S]*removeWhere/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$fl-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading Multi-File Navigation$cq$, $cq$Screens often live in `lib/screens/` and accept model objects via constructor parameters:
+- `lib/models/recipe.dart` defines `Recipe` (`title`, `minutes`, `steps`)
+- `lib/screens/detail_screen.dart` defines `DetailScreen` expecting `required this.recipe`
+- `lib/main.dart` lists recipes and navigates on tap using `Navigator.push`$cq$, $cq$Read all three files. In `lib/main.dart`, each `ListTile` currently has no `onTap` handler.
+
+Wire `onTap` on each `ListTile` in `lib/main.dart` to push `DetailScreen(recipe: recipe)` using `Navigator.push(context, MaterialPageRoute(builder: (context) => DetailScreen(recipe: recipe)))`.$cq$, $cq$Add `onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => DetailScreen(recipe: recipe))); }` to the `ListTile` in `itemBuilder`.$cq$, $cq$==> lib/main.dart <==
+import 'package:flutter/material.dart';
+import 'models/recipe.dart';
+import 'screens/detail_screen.dart';
+
+void main() {
+  runApp(MaterialApp(home: RecipeListScreen()));
+}
+
+class RecipeListScreen extends StatelessWidget {
+  final recipes = [
+    Recipe(title: 'Berry Oatmeal', minutes: 10, steps: 'Simmer oats with berries.'),
+    Recipe(title: 'Avocado Toast', minutes: 5, steps: 'Mash avocado on toasted sourdough.'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Recipes')),
+      body: ListView.builder(
+        itemCount: recipes.length,
+        itemBuilder: (context, index) {
+          final recipe = recipes[index];
+          return ListTile(
+            title: Text(recipe.title),
+            subtitle: Text('${recipe.minutes} min'),
+            // Add onTap to push DetailScreen(recipe: recipe)
+          );
+        },
+      ),
+    );
+  }
+}
+
+==> lib/models/recipe.dart <==
+class Recipe {
+  final String title;
+  final int minutes;
+  final String steps;
+
+  const Recipe({
+    required this.title,
+    required this.minutes,
+    required this.steps,
+  });
+}
+
+==> lib/screens/detail_screen.dart <==
+import 'package:flutter/material.dart';
+import '../models/recipe.dart';
+
+class DetailScreen extends StatelessWidget {
+  final Recipe recipe;
+
+  const DetailScreen({super.key, required this.recipe});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(recipe.title)),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${recipe.minutes} minutes', style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            Text(recipe.steps),
+            SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text('Back'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows recipe list on home route","value":"$route() === \"/\" && $text().includes(\"Berry Oatmeal\") && $text().includes(\"Avocado Toast\")"},{"type":"expr","name":"Tapping Avocado Toast pushes DetailScreen and Back returns","value":"(await $click(\"Avocado Toast\"), $route() === \"/pushed\" && $text().includes(\"Mash avocado on toasted sourdough.\")) && (await $click(\"Back\"), $route() === \"/\" && $text().includes(\"Berry Oatmeal\"))"},{"type":"code","name":"Pushes DetailScreen via MaterialPageRoute","value":"/Navigator\\.push[\\s\\S]*MaterialPageRoute[\\s\\S]*DetailScreen/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$fl-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$fl-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `StatefulWidget`, `TextEditingController`, `onChanged`, `Checkbox`/`Switch`, and `ListView.builder` or `GridView.count`.
+- Derive filtered lists and summary counts directly from state in `build()` so UI never drifts out of sync.
+- Keep widget trees clean by extracting repeated cards or rows into dedicated `StatelessWidget` classes.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-fl-todo-list$cq$, $cq$mastery$cq$, $cq$Final Challenge: Interactive Todo List$cq$, $cq$Combine `StatefulWidget`, a data model class, `TextEditingController`, `Checkbox`, `IconButton`, and `ListView.builder` into an **Interactive Todo List**.$cq$, $cq$Build `TodoAppPage` (`StatefulWidget`) using a `TodoItem` class (`id`, `title`, `done` defaulting to `false`):
+1. Seed `List<TodoItem> todos = [TodoItem(id: 1, title: 'Learn Flutter')];` and track `int nextId = 2;`.
+2. Render `TextField(controller: _controller, decoration: InputDecoration(hintText: 'New task'))` and an `ElevatedButton` labeled `Text('Add')` that adds a new `TodoItem` (when trimmed text is non-empty) and clears `_controller`.
+3. Display `Text('Remaining: $remaining')` where `remaining` counts items with `!t.done`.
+4. If `todos.isEmpty`, show `Text('All caught up!')`; else render `Expanded(child: ListView.builder(...))` where each item renders a `Card` containing a `Row`:
+   - `Checkbox(value: item.done, onChanged: (val) => setState(() => item.done = val ?? false))`
+   - `Expanded(child: Text(item.title))`
+   - `IconButton(icon: Icon(Icons.delete), onPressed: () => setState(() => todos.removeWhere((t) => t.id == item.id)))`$cq$, $cq$Compute `final remaining = todos.where((t) => !t.done).length;` at the start of `build()`.$cq$, $cq$import 'package:flutter/material.dart';
+
+class TodoItem {
+  final int id;
+  final String title;
+  bool done;
+
+  TodoItem({required this.id, required this.title, this.done = false});
+}
+
+void main() {
+  runApp(MaterialApp(home: TodoAppPage()));
+}
+
+class TodoAppPage extends StatefulWidget {
+  @override
+  State<TodoAppPage> createState() => _TodoAppPageState();
+}
+
+class _TodoAppPageState extends State<TodoAppPage> {
+  final _controller = TextEditingController();
+  List<TodoItem> todos = [TodoItem(id: 1, title: 'Learn Flutter')];
+  int nextId = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Todo List')),
+      // Build TextField + Add button, Remaining counter, and ListView.builder
+      body: SizedBox(),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with 1 remaining task Learn Flutter","value":"$text().includes(\"Remaining: 1\") && $text().includes(\"Learn Flutter\")"},{"type":"expr","name":"Adding a task increases Remaining and clears input","value":"(await $type(\"New task\", \"Ship app\"), await $click(\"Add\"), $text().includes(\"Remaining: 2\") && $text().includes(\"Ship app\") && $el(\"input\").value === \"\")"},{"type":"expr","name":"Checking Checkbox reduces Remaining and deleting shows empty state","value":"(await $click(\"[data-widget='Checkbox']\"), $text().includes(\"Remaining: 0\")) && (await $click(\"[data-widget='IconButton']\"), $text().includes(\"All caught up!\"))"},{"type":"code","name":"Uses TextEditingController, Checkbox, and ListView.builder","value":"/TextEditingController[\\s\\S]*ListView\\.builder[\\s\\S]*Checkbox/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-fl-profile-editor$cq$, $cq$mastery$cq$, $cq$Final Challenge: Profile Editor$cq$, $cq$Build a complete **Profile Editor** combining multiple `TextEditingController`s, a `Switch`, form actions (`Save Profile`, `Reset`), and a live `Card` preview.$cq$, $cq$Implement `ProfileEditorPage` (`StatefulWidget`) with:
+- `nameController = TextEditingController(text: 'Sam')`
+- `bioController = TextEditingController(text: 'Mobile Dev')`
+- `String savedName = 'Sam';`, `String savedBio = 'Mobile Dev';`, `bool isPublic = true;`
+
+Inside `Scaffold(appBar: AppBar(title: Text('Edit Profile')), body: Column(...))`:
+1. `TextField(controller: nameController, decoration: InputDecoration(hintText: 'Display name'))`
+2. `TextField(controller: bioController, decoration: InputDecoration(hintText: 'Short bio'))`
+3. A `Row` with `Text('Public Profile')` and `Switch(value: isPublic, onChanged: (v) => setState(() => isPublic = v))`
+4. A `Row` with:
+   - `ElevatedButton` labeled `Text('Save Profile')`: copies trimmed controller values into `savedName` and `savedBio` (when non-empty) inside `setState`
+   - `TextButton` labeled `Text('Reset')`: resets `savedName = 'Sam'`, `savedBio = 'Mobile Dev'`, `isPublic = true`, `nameController.text = 'Sam'`, and `bioController.text = 'Mobile Dev'` inside `setState`
+5. A preview `Card` with `ListTile(leading: CircleAvatar(child: Text(savedName[0])), title: Text(savedName), subtitle: Text(savedBio), trailing: Chip(label: Text(isPublic ? 'Public' : 'Private')))`$cq$, $cq$Remember `savedName[0]` gives the first character for `CircleAvatar` when `savedName` is non-empty!$cq$, $cq$import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: ProfileEditorPage()));
+}
+
+class ProfileEditorPage extends StatefulWidget {
+  @override
+  State<ProfileEditorPage> createState() => _ProfileEditorPageState();
+}
+
+class _ProfileEditorPageState extends State<ProfileEditorPage> {
+  final nameController = TextEditingController(text: 'Sam');
+  final bioController = TextEditingController(text: 'Mobile Dev');
+  String savedName = 'Sam';
+  String savedBio = 'Mobile Dev';
+  bool isPublic = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Edit Profile')),
+      // Build TextFields, Switch, Save/Reset buttons, and preview Card
+      body: SizedBox(),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Sam, Mobile Dev, and Public badge","value":"$text().includes(\"Sam\") && $text().includes(\"Mobile Dev\") && $text().includes(\"Public\")"},{"type":"expr","name":"Editing fields and saving updates preview Card","value":"(await $type(\"Display name\", \"Alex\"), await $type(\"Short bio\", \"Flutter Engineer\"), await $click(\"Save Profile\"), $text().includes(\"Alex\") && $text().includes(\"Flutter Engineer\"))"},{"type":"expr","name":"Toggling Switch updates chip to Private and Reset restores Sam","value":"(await $click(\"[data-widget='Switch']\"), $text().includes(\"Private\")) && (await $type(\"Display name\", \"Temp\"), await $click(\"Save Profile\"), await $click(\"Reset\"), $text().includes(\"Sam\") && $text().includes(\"Public\"))"},{"type":"code","name":"Uses two TextEditingControllers and Switch","value":"/TextEditingController[\\s\\S]*TextEditingController[\\s\\S]*Switch/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-fl-catalog-filter$cq$, $cq$mastery$cq$, $cq$Final Challenge: Catalog Search & Cart$cq$, $cq$Combine live search (`onChanged`), category filter buttons (`Wrap`), `GridView.count`, conditional empty state, and cart state lifting into a **Catalog Search & Cart** app.$cq$, $cq$Build `CatalogFilterPage` (`StatefulWidget`) using `ProductItem` (`name`, `category`, `price`):
+1. Seed 4 items:
+   - `ProductItem(name: 'Headphones', category: 'Audio', price: 120)`
+   - `ProductItem(name: 'Studio Mic', category: 'Audio', price: 95)`
+   - `ProductItem(name: 'USB Hub', category: 'Accessories', price: 35)`
+   - `ProductItem(name: 'Laptop Stand', category: 'Accessories', price: 45)`
+2. Track `String query = '';`, `String activeCategory = 'All';`, and `int cartCount = 0;`.
+3. Render:
+   - `Text('Cart: $cartCount')`
+   - `TextField(decoration: InputDecoration(hintText: 'Search products'), onChanged: ...)`
+   - A `Wrap(spacing: 8)` with `OutlinedButton` / `ElevatedButton` for `'All'`, `'Audio'`, `'Accessories'` (use `.map((cat) => ...).toList()`)
+   - Filter `items` by both `activeCategory` (`'All'` matches everything) and case-insensitive `query`
+   - If `filtered.isEmpty`, show `Text('No matching products')`; else render `GridView.count(crossAxisCount: 2, children: filtered.map((p) => Card(...)).toList())` with `p.name`, `\$${p.price}`, and an `ElevatedButton(onPressed: () => setState(() => cartCount++), child: Text('Buy ${p.name}'))`$cq$, $cq$Use `.map((cat) => ...).toList()` and `filtered.map((p) => ...).toList()` so each button closure captures its own item cleanly.$cq$, $cq$import 'package:flutter/material.dart';
+
+class ProductItem {
+  final String name;
+  final String category;
+  final int price;
+
+  const ProductItem({
+    required this.name,
+    required this.category,
+    required this.price,
+  });
+}
+
+void main() {
+  runApp(MaterialApp(home: CatalogFilterPage()));
+}
+
+class CatalogFilterPage extends StatefulWidget {
+  @override
+  State<CatalogFilterPage> createState() => _CatalogFilterPageState();
+}
+
+class _CatalogFilterPageState extends State<CatalogFilterPage> {
+  final items = [
+    ProductItem(name: 'Headphones', category: 'Audio', price: 120),
+    ProductItem(name: 'Studio Mic', category: 'Audio', price: 95),
+    ProductItem(name: 'USB Hub', category: 'Accessories', price: 35),
+    ProductItem(name: 'Laptop Stand', category: 'Accessories', price: 45),
+  ];
+
+  String query = '';
+  String activeCategory = 'All';
+  int cartCount = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Catalog')),
+      // Build Cart count, Search TextField, category Wrap, and GridView.count
+      body: SizedBox(),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows all 4 products and Cart: 0 initially","value":"$els(\"[data-widget='Card']\").length === 4 && $text().includes(\"Cart: 0\")"},{"type":"expr","name":"Category button filters to Audio and Buy increments Cart","value":"(await $click(\"Audio\"), $els(\"[data-widget='Card']\").length === 2 && $text().includes(\"Headphones\") && !$text().includes(\"USB Hub\")) && (await $click(\"Buy Headphones\"), $text().includes(\"Cart: 1\"))"},{"type":"expr","name":"Search query narrows results and shows empty message when none match","value":"(await $type(\"Search products\", \"mic\"), $els(\"[data-widget='Card']\").length === 1 && $text().includes(\"Studio Mic\")) && (await $type(\"Search products\", \"xyz\"), $text().includes(\"No matching products\"))"},{"type":"code","name":"Uses GridView.count, Wrap, and where filtering","value":"/\\.where\\([\\s\\S]*Wrap\\([\\s\\S]*GridView\\.count/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$fl-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$fl-final-project$cq$, $cq$Final Project: Habit Tracker App$cq$, $cq$## Final Project: Habit Tracker App
+- **`lib/models/habit.dart`**: `class Habit` with `id`, `title`, `streak`, `completedToday` and clean state toggle helpers.
+- **`lib/widgets/habit_tile.dart`**: Reusable `StatelessWidget` rendering a `Card` + `ListTile` with `Checkbox`, streak `Chip`, and delete `IconButton` via callbacks.
+- **`lib/main.dart`**: `HabitApp` + `HabitHomePage` (`StatefulWidget`) managing the habit list, `TextField` + `TextEditingController` for adding habits, filter toggle, and live completion counter.$cq$ from public.courses where slug = $cq$flutter-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-fl-habits$cq$, $cq$project$cq$, $cq$Final Project: Habit Tracker App$cq$, $cq$Unite everything from **Flutter Fundamentals** into a multi-file **Habit Tracker App**:
+- `lib/models/habit.dart`: defines `class Habit` (`id`, `title`, `streak`, `completedToday`) with a `toggle()` method that updates `completedToday` and adjusts `streak`
+- `lib/widgets/habit_tile.dart`: reusable `HabitTile` (`StatelessWidget`) displaying a `Card` with `Checkbox`, `title`, streak `Chip`, and delete `IconButton` wired via callbacks
+- `lib/main.dart`: `HabitTrackerApp` + `HabitHomePage` (`StatefulWidget`) managing habits, adding new habits via `TextEditingController`, filtering completed items with a `Switch`, and showing live completion progress$cq$, $cq$Complete all three project files:
+1. `lib/models/habit.dart`:
+   - `class Habit` with `final int id;`, `final String title;`, `int streak;`, and `bool completedToday;` (defaulting `streak = 0`, `completedToday = false`).
+   - Implement `void toggle()`: flip `completedToday = !completedToday;`, incrementing `streak++` when becoming `true` or decrementing `streak--` (never below `0`) when becoming `false`.
+2. `lib/widgets/habit_tile.dart`:
+   - `class HabitTile extends StatelessWidget` taking `required this.habit` (`Habit`), `required this.onToggle` (`VoidCallback`), and `required this.onDelete` (`VoidCallback`).
+   - Render a `Card` containing a `Row`:
+     - `Checkbox(value: habit.completedToday, onChanged: (_) => onToggle())`
+     - `Expanded(child: Text(habit.title))`
+     - `Chip(label: Text('${habit.streak}d'))`
+     - `IconButton(icon: Icon(Icons.delete), onPressed: onDelete)`
+3. `lib/main.dart`:
+   - Seed `habits` with `Habit(id: 1, title: 'Drink Water', streak: 3)` and `Habit(id: 2, title: 'Read 10 Pages', streak: 5)`.
+   - Wire `TextField(controller: _controller, decoration: InputDecoration(hintText: 'New habit'))` + `ElevatedButton` labeled `Text('Add Habit')` (ignores blank text, adds `Habit(id: nextId++, title: text)`, clears `_controller`).
+   - Add a `Row` with `Text('Hide Completed')` and `Switch(value: hideCompleted, onChanged: ...)`.
+   - Show `Text('Completed: $doneCount / ${habits.length}')`.
+   - Filter `visible = hideCompleted ? habits.where((h) => !h.completedToday).toList() : habits;` and render either `Text('No habits to show')` when empty or `Expanded(child: ListView.builder(...))` returning `HabitTile`s.$cq$, $cq$Call `habit.toggle()` inside `setState(() => habit.toggle())`, and pass `() => setState(() => habits.removeWhere((x) => x.id == habit.id))` to `onDelete`.$cq$, $cq$==> lib/main.dart <==
+import 'package:flutter/material.dart';
+import 'models/habit.dart';
+import 'widgets/habit_tile.dart';
+
+void main() {
+  runApp(HabitTrackerApp());
+}
+
+class HabitTrackerApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: HabitHomePage());
+  }
+}
+
+class HabitHomePage extends StatefulWidget {
+  @override
+  State<HabitHomePage> createState() => _HabitHomePageState();
+}
+
+class _HabitHomePageState extends State<HabitHomePage> {
+  final _controller = TextEditingController();
+  List<Habit> habits = [
+    Habit(id: 1, title: 'Drink Water', streak: 3),
+    Habit(id: 2, title: 'Read 10 Pages', streak: 5),
+  ];
+  int nextId = 3;
+  bool hideCompleted = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Habit Tracker')),
+      // Build add form, Hide Completed Switch, progress Text, and HabitTile list
+      body: SizedBox(),
+    );
+  }
+}
+
+==> lib/models/habit.dart <==
+class Habit {
+  final int id;
+  final String title;
+  int streak;
+  bool completedToday;
+
+  Habit({
+    required this.id,
+    required this.title,
+    this.streak = 0,
+    this.completedToday = false,
+  });
+
+  void toggle() {
+    // Flip completedToday and update streak cleanly
+  }
+}
+
+==> lib/widgets/habit_tile.dart <==
+import 'package:flutter/material.dart';
+import '../models/habit.dart';
+
+class HabitTile extends StatelessWidget {
+  final Habit habit;
+  final VoidCallback onToggle;
+  final VoidCallback onDelete;
+
+  const HabitTile({
+    super.key,
+    required this.habit,
+    required this.onToggle,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      // Render Checkbox, Expanded title, streak Chip, and delete IconButton
+      child: SizedBox(),
+    );
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Seeds 2 habits and shows Completed: 0 / 2","value":"$text().includes(\"Completed: 0 / 2\") && $text().includes(\"Drink Water\") && $text().includes(\"3d\") && $text().includes(\"Read 10 Pages\") && $text().includes(\"5d\")"},{"type":"expr","name":"Adding a habit updates count and clears input","value":"(await $type(\"New habit\", \"Meditate\"), await $click(\"Add Habit\"), $text().includes(\"Completed: 0 / 3\") && $text().includes(\"Meditate\") && $text().includes(\"0d\") && $el(\"input\").value === \"\")"},{"type":"expr","name":"Toggling Checkbox increments streak and Completed count, and Hide Completed hides it","value":"(await $click(\"[data-widget='Checkbox']\"), $text().includes(\"Completed: 1 / 2\") && $text().includes(\"4d\")) && (await $click(\"[data-widget='Switch']\"), !$text().includes(\"Drink Water\") && $text().includes(\"Read 10 Pages\"))"},{"type":"expr","name":"Deleting a habit removes it from the list","value":"(await $click(\"[data-widget='IconButton']\"), !$text().includes(\"Drink Water\") && $text().includes(\"Completed: 0 / 1\"))"},{"type":"code","name":"Defines Habit model and HabitTile widget","value":"/class\\s+Habit\\b[\\s\\S]*class\\s+HabitTile\\s+extends\\s+StatelessWidget/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$fl-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$flutter-intermediate$cq$, $cq$Intermediate Flutter$cq$, $cq$State management patterns, InheritedWidget & Provider, animations, networking and local persistence.$cq$, $cq$flutter$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$flutter$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$flutter-advanced$cq$, $cq$Advanced Flutter$cq$, $cq$Custom RenderObjects, slivers, isolates, adaptive platform UI and automated widget testing.$cq$, $cq$flutter$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$flutter$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$flutter-expert$cq$, $cq$Expert Flutter$cq$, $cq$Production architecture, Riverpod/BLoC at scale, performance profiling and multi-platform release pipelines.$cq$, $cq$flutter$cq$, $cq$expert$cq$ from public.paths where slug = $cq$flutter$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$swift$cq$, $cq$Swift$cq$, $cq$Build safe, expressive Swift apps: type inference, optionals, collections, closures, value-type structs, classes, enums, protocols, generics, and error handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$swift-fundamentals$cq$, $cq$Swift Fundamentals$cq$, $cq$Variables, optionals, collections, closures, structs & classes, enums & protocols, error handling, code reading, and a multi-file Task Engine.$cq$, $cq$swift$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$swift$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$sw-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to Swift
+- Print output with `print("Hello, Swift!")` — semicolons are optional.
+- Prefer `let` for constants (immutable values) and `var` only when a value must change.
+- Swift infers types automatically, or you can write explicit annotations: `let score: Int = 100`.
+- Interpolate expressions inside strings with `\(...)`: `"Hi \(name), next is \(score + 1)"`.
+- Use triple quotes `"""..."""` for multi-line string literals and `.uppercased()` / `.lowercased()` / `.count` for text helpers.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Swift$cq$, $cq$Swift is a modern, type-safe language where statements do not need semicolons `;`. Use `print(...)` to send text to the console:
+```swift
+print("Hello, World!")
+```
+You can also pass multiple values to `print`, or add `//` single-line comments.$cq$, $cq$Write a Swift script that prints two lines:
+1. `Swift 6 Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Call `print("Swift 6 Ready")` on the first line and `print("Welcome to CodeQuest")` on the second line.$cq$, $cq$// Print the two welcome lines here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"Swift 6 Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses print()","value":"/\\bprint\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-let-var$cq$, $cq$theory_practice$cq$, $cq$Constants and Variables (let & var)$cq$, $cq$Swift encourages immutability by default:
+- `let` declares a **constant** whose value cannot be reassigned.
+- `var` declares a **variable** whose value can change over time.
+- Swift infers types (`String`, `Int`, `Double`, `Bool`), or you can annotate them explicitly: `let maxLevel: Int = 50`.$cq$, $cq$1. Declare an immutable constant `let appName = "CodeQuest"`.
+2. Declare a mutable variable `var score = 10`, then add `15` to it with `score += 15`.
+3. Print `appName` and `score` formatted as `CodeQuest: 25`.$cq$, $cq$Use `print("\(appName): \(score)")` after updating `score += 15`.$cq$, $cq$// Declare appName with let, score with var, update score, and print "CodeQuest: 25"$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints CodeQuest: 25","value":"CodeQuest: 25"},{"type":"code","name":"Uses let for appName and var for score","value":"/\\blet\\s+appName\\b[\\s\\S]*\\bvar\\s+score\\b/"},{"type":"expr","name":"Sets appName and score to expected values","value":"$var(\"appName\") === \"CodeQuest\" && $var(\"score\") === 25"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-strings-interpolation$cq$, $cq$theory_practice$cq$, $cq$Strings and Interpolation$cq$, $cq$Embed any expression inside a string using `\(...)`:
+```swift
+let name = "Ada"
+let greeting = "Hello, \(name) (\(2 + 3))"
+```
+Strings also offer built-in helpers like `.uppercased()`, `.lowercased()`, `.count`, and `.hasPrefix("...")`. Multi-line strings use triple quotes `"""..."""`.$cq$, $cq$Given `let user = "ada"` and `var points = 40`:
+1. Create `let badge = "\(user.uppercased()) - \(points + 10) pts"`.
+2. Create a two-line multi-line string `let banner` using `"""` containing:
+   - `Line 1: \(badge)`
+   - `Line 2: Ready`
+3. Print `banner`.$cq$, $cq$Keep the lines inside `"""` flush with the left margin so no extra leading spaces are added.$cq$, $cq$let user = "ada"
+var points = 40
+
+// Create badge and multi-line banner, then print banner$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the two-line interpolated banner","value":"Line 1: ADA - 50 pts\\nLine 2: Ready"},{"type":"code","name":"Uses uppercased()","value":"/\\buppercased\\s*\\(\\)/"},{"type":"code","name":"Uses triple-quoted string","value":"/\"\"\"/"},{"type":"expr","name":"Computes badge correctly","value":"$var(\"badge\") === \"ADA - 50 pts\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$sw-optionals$cq$, $cq$Control Flow and Optionals$cq$, $cq$## Control Flow and Optionals
+- Conditions do not need parentheses: `if score >= 90 { ... } else { ... }`.
+- Closed ranges `1...5` include the upper bound; half-open ranges `1..<5` stop just before it.
+- `switch` matches values, ranges (`case 80..<90:`), and multiple patterns (`case "a", "b":`) without needing `break`.
+- Optionals (`String?`) hold either a value or `nil`. Unwrap safely with `if let x = opt`, `guard let x = opt else { return ... }`, `??` (nil coalescing), and `?.` (optional chaining).
+- Avoid force-unwrapping (`!`) unless you are certain the value is not `nil`.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-conditionals-ranges$cq$, $cq$theory_practice$cq$, $cq$Conditionals and Ranges$cq$, $cq$Swift `if` / `else if` / `else` statements omit parentheses around conditions, and braces `{ ... }` are always required.
+Swift also provides expressive range operators:
+- `1...5` (**closed range**): includes `1, 2, 3, 4, 5`
+- `1..<5` (**half-open range**): includes `1, 2, 3, 4`$cq$, $cq$1. Write `func tierLabel(_ score: Int) -> String` returning `"Gold"` if `score >= 90`, `"Silver"` if `score >= 70`, and `"Bronze"` otherwise.
+2. Sum the integers in the half-open range `1..<5` into `var sum = 0`.
+3. Print `"\(tierLabel(85)) \(sum)"`.$cq$, $cq$Loop with `for n in 1..<5 { sum += n }` (`1 + 2 + 3 + 4 = 10`).$cq$, $cq$func tierLabel(_ score: Int) -> String {
+  return ""
+}
+
+var sum = 0
+// Loop over 1..<5 and print tierLabel(85) and sum$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Silver 10","value":"Silver 10"},{"type":"code","name":"Uses half-open range 1..<5","value":"/1\\.\\.<5/"},{"type":"expr","name":"Computes sum as 10","value":"$var(\"sum\") === 10"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-optionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-loops-switch$cq$, $cq$theory_practice$cq$, $cq$Loops and Switch$cq$, $cq$Swift loops include `for item in collection`, `for n in 1...10 where n % 2 == 0`, and `while`.
+Swift's `switch` is exhaustive and does **not** fall through by default—no `break` keyword needed! Cases can match ranges (`90...100`) or multiple values (`"sat", "sun"`).$cq$, $cq$1. Write `func grade(_ score: Int) -> String` using `switch score`:
+   - `90...100` → `"A"`
+   - `80..<90` → `"B"`
+   - `70..<80` → `"C"`
+   - `default` → `"Review"`
+2. Iterate `for s in [95, 82, 60]` and print `"\(s): \(grade(s))"` on each line.$cq$, $cq$Remember `switch` cases in Swift end with `:` and do not need `break`.$cq$, $cq$func grade(_ score: Int) -> String {
+  return ""
+}
+
+for s in [95, 82, 60] {
+  print("\(s): \(grade(s))")
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints letter grades for 95, 82, and 60","value":"95: A\\n82: B\\n60: Review"},{"type":"code","name":"Uses switch statement","value":"/\\bswitch\\s+score\\b/"},{"type":"code","name":"Uses closed range case 90...100","value":"/\\b90\\.\\.\\.100\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-optionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-optionals-unwrap$cq$, $cq$theory_practice$cq$, $cq$Optionals and Safe Unwrapping$cq$, $cq$An Optional (`String?`, `Int?`) holds either a wrapped value or `nil` (absence of a value). Swift forces you to unwrap optionals safely:
+- **Optional binding**: `if let name = optionalName { ... }`
+- **Nil-coalescing**: `optionalName ?? "Guest"` provides a fallback when `nil`
+- **Optional chaining**: `optionalName?.uppercased()` returns `nil` instead of crashing if the base is `nil`$cq$, $cq$Given `let rawNick: String? = "swiftie"` and `let missingBio: String? = nil`:
+1. Use `if let nick = rawNick` to print `"User: \(nick.uppercased())"`.
+2. Compute `let bio = missingBio ?? "No bio"` and print `bio`.
+3. Compute `let len = rawNick?.count ?? 0` and print `len`.$cq$, $cq$Use `if let nick = rawNick`, `??`, and `?.` so no force-unwrapping (`!`) is needed.$cq$, $cq$let rawNick: String? = "swiftie"
+let missingBio: String? = nil
+
+// Unwrap rawNick, compute bio and len, and print all 3 lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints unwrapped nick, fallback bio, and length","value":"User: SWIFTIE\\nNo bio\\n7"},{"type":"code","name":"Uses if let optional binding","value":"/\\bif\\s+let\\b/"},{"type":"code","name":"Uses ?? and ?. operators","value":"/\\?\\?/"},{"type":"code","name":"Uses optional chaining ?.","value":"/\\?\\./"},{"type":"expr","name":"Computes bio and len safely","value":"$var(\"bio\") === \"No bio\" && $var(\"len\") === 7"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-optionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sw-guard-nil$cq$, $cq$theory_practice$cq$, $cq$Early Exit with guard let$cq$, $cq$Unlike `if let`, `guard let` unwraps an optional for the **rest of the enclosing function** and handles the failure path early:
+```swift
+func greet(_ name: String?) -> String {
+  guard let valid = name else { return "Hello, Guest" }
+  return "Hello, \(valid)"
+}
+```
+You can also validate booleans with `guard level >= 1 else { return "Inactive" }`.$cq$, $cq$Implement `func welcomeBanner(_ name: String?, level: Int) -> String`:
+1. Use `guard let validName = name else { return "Guest" }`.
+2. Use `guard level >= 1 else { return "Inactive" }`.
+3. Return `"Welcome \(validName) (Lv.\(level))"`.
+4. Print `welcomeBanner(nil, level: 3)`, `welcomeBanner("Mia", level: 0)`, and `welcomeBanner("Mia", level: 4)`.$cq$, $cq$Put both `guard` statements at the top of `welcomeBanner` before the final `return`.$cq$, $cq$func welcomeBanner(_ name: String?, level: Int) -> String {
+  return ""
+}
+
+print(welcomeBanner(nil, level: 3))
+print(welcomeBanner("Mia", level: 0))
+print(welcomeBanner("Mia", level: 4))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Guest, Inactive, and Welcome Mia (Lv.4)","value":"Guest\\nInactive\\nWelcome Mia (Lv.4)"},{"type":"code","name":"Uses guard let","value":"/\\bguard\\s+let\\b/"},{"type":"code","name":"Uses guard condition on level","value":"/\\bguard\\s+level\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-optionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-sw-optionals$cq$, $cq$mastery$cq$, $cq$Challenge: Access Policy Resolver$cq$, $cq$Combine `guard let`, nil-coalescing `??`, and `switch` into a clean **Access Policy Resolver**.$cq$, $cq$Implement `func accessStatus(user: String?, role: String?, suspended: Bool) -> String`:
+1. If `suspended` is `true`, return `"Blocked"` immediately.
+2. `guard let name = user else { return "Anonymous" }`.
+3. `switch role ?? "viewer"`:
+   - `"admin"` → `"\(name): Full"`
+   - `"editor"` → `"\(name): Edit"`
+   - `default` → `"\(name): Read"`
+4. Print results on separate lines for:
+   - `(user: nil, role: "admin", suspended: false)`
+   - `(user: "Kai", role: "editor", suspended: true)`
+   - `(user: "Kai", role: nil, suspended: false)`
+   - `(user: "Ada", role: "admin", suspended: false)`$cq$, $cq$Check `if suspended { return "Blocked" }` first so suspended users are always blocked before checking `user`.$cq$, $cq$func accessStatus(user: String?, role: String?, suspended: Bool) -> String {
+  return ""
+}
+
+print(accessStatus(user: nil, role: "admin", suspended: false))
+print(accessStatus(user: "Kai", role: "editor", suspended: true))
+print(accessStatus(user: "Kai", role: nil, suspended: false))
+print(accessStatus(user: "Ada", role: "admin", suspended: false))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all four access status lines","value":"Anonymous\\nBlocked\\nKai: Read\\nAda: Full"},{"type":"code","name":"Uses guard let","value":"/\\bguard\\s+let\\b/"},{"type":"code","name":"Uses nil-coalescing ??","value":"/\\?\\?/"},{"type":"code","name":"Uses switch statement","value":"/\\bswitch\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-optionals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$sw-collections$cq$, $cq$Collections and Tuples$cq$, $cq$## Collections and Tuples
+- Arrays (`[String]`) preserve order: `.append()`, `.remove(at:)`, `.count`, `.contains()`, `.sorted()`, `.joined(separator:)`, and `.enumerated()`.
+- Dictionaries (`[String: Int]`) map keys to values; subscript lookups like `scores["Ada"]` return an Optional. Use `[:]` for an empty dictionary.
+- Sets (`Set(["swift", "ios"])`) store unique, unordered elements with fast `.contains()` and `.insert()`.
+- Tuples group lightweight values: `(code: 200, text: "OK")`, accessed via `.code` or `.0`.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-arrays$cq$, $cq$theory_practice$cq$, $cq$Arrays and Mutations$cq$, $cq$Swift arrays (`[String]`, `[Int]`) store ordered collections of the same type. Mutable arrays (`var`) support `.append(...)`, `.remove(at:)`, `.contains(...)`, `.sorted()`, and `.joined(separator:)`.$cq$, $cq$Start with `var tasks = ["Plan", "Code", "Test"]`:
+1. Append `"Ship"` using `.append(...)`.
+2. Remove the first element (`"Plan"`) using `.remove(at: 0)`.
+3. Print `tasks.joined(separator: " -> ")` on the first line.
+4. Print `"Count: \(tasks.count)"` on the second line.$cq$, $cq$Call `tasks.append("Ship")` then `tasks.remove(at: 0)`.$cq$, $cq$var tasks = ["Plan", "Code", "Test"]
+
+// Append "Ship", remove index 0, and print joined string + count$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints updated pipeline and count","value":"Code -> Test -> Ship\\nCount: 3"},{"type":"code","name":"Uses append()","value":"/\\bappend\\s*\\(/"},{"type":"code","name":"Uses remove(at:)","value":"/\\bremove\\s*\\(\\s*at:/"},{"type":"expr","name":"Leaves 3 items starting with Code","value":"$var(\"tasks\").length === 3 && $var(\"tasks\")[0] === \"Code\" && $var(\"tasks\")[2] === \"Ship\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-dicts-sets$cq$, $cq$theory_practice$cq$, $cq$Dictionaries and Sets$cq$, $cq$- **Dictionaries** (`[String: Int]`) map unique keys to values. Looking up a key returns an Optional (`scores["Ada"] ?? 0`). An empty dictionary literal is `[:]`.
+- **Sets** (`Set(["swift", "ios"])`) store unique, unordered items. Use `.insert(...)`, `.contains(...)`, and `.sorted()`.$cq$, $cq$1. Create `var scores = ["Ada": 90, "Lin": 80]`, update `"Lin"` to `85`, and add `"Kai": 95`.
+2. Read `let adaScore = scores["Ada"] ?? 0` and `let missingScore = scores["Zed"] ?? -1`.
+3. Create `var tags = Set(["swift", "ios"])`, insert `"swift"` (duplicate) and `"cli"`.
+4. Print `tags.sorted().joined(separator: ",")` on line 1, and `"\(adaScore),\(missingScore),\(scores.count)"` on line 2.$cq$, $cq$Assign dictionary keys with `scores["Lin"] = 85` and `scores["Kai"] = 95`, and add to the Set with `tags.insert(...)`.$cq$, $cq$var scores = ["Ada": 90, "Lin": 80]
+var tags = Set(["swift", "ios"])
+
+// Update scores, compute adaScore & missingScore, insert tags, and print results$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted unique tags and score summary","value":"cli,ios,swift\\n90,-1,3"},{"type":"code","name":"Uses Set()","value":"/\\bSet\\s*\\(/"},{"type":"code","name":"Uses nil-coalescing ?? on dictionary lookup","value":"/\\?\\?/"},{"type":"expr","name":"Updates scores and tags cleanly","value":"$var(\"tags\").length === 3 && $var(\"scores\").Kai === 95 && $var(\"scores\").Lin === 85"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-tuples$cq$, $cq$theory_practice$cq$, $cq$Tuples and Multi-Value Returns$cq$, $cq$A **tuple** groups multiple values into one lightweight compound value, useful for returning more than one result from a function:
+```swift
+func httpStatus() -> (code: Int, text: String) {
+  return (code: 200, text: "OK")
+}
+let res = httpStatus()
+print(res.code, res.text)
+```
+You can also access tuple elements by position: `res.0`, `res.1`.$cq$, $cq$Write `func minMax(_ nums: [Int]) -> (low: Int, high: Int)`:
+1. If `nums.isEmpty`, return `(low: 0, high: 0)`.
+2. Otherwise track `var low = nums[0]` and `var high = nums[0]` across `nums` and return `(low: low, high: high)`.
+3. Call `let stats = minMax([12, 4, 19, 7])` and print `"Low: \(stats.low), High: \(stats.high)"`.$cq$, $cq$Loop `for n in nums`, updating `if n < low { low = n }` and `if n > high { high = n }`.$cq$, $cq$func minMax(_ nums: [Int]) -> (low: Int, high: Int) {
+  return (low: 0, high: 0)
+}
+
+let stats = minMax([12, 4, 19, 7])
+print("Low: \(stats.low), High: \(stats.high)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Low: 4, High: 19","value":"Low: 4, High: 19"},{"type":"code","name":"Uses labeled tuple low:","value":"/\\blow:/"},{"type":"code","name":"Uses labeled tuple high:","value":"/\\bhigh:/"},{"type":"expr","name":"Tuple holds [4, 19]","value":"$var(\"stats\")[0] === 4 && $var(\"stats\")[1] === 19"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sw-collections$cq$, $cq$mastery$cq$, $cq$Recap: Activity Tag Aggregator$cq$, $cq$Combine tuples, arrays, sets, and dictionaries to deduplicate tags and count user activity in one pass.$cq$, $cq$Given `let entries = [("Ada", "swift"), ("Bob", "cli"), ("Ada", "ios"), ("Kai", "swift")]`:
+1. Initialize `var uniqueTags = Set([])` and `var counts: [String: Int] = [:]`.
+2. Loop `for (user, tag) in entries`:
+   - Insert `tag` into `uniqueTags`.
+   - Increment `counts[user] = (counts[user] ?? 0) + 1`.
+3. Print `"Tags: \(uniqueTags.sorted().joined(separator: ", "))"`.
+4. Print `"Ada: \(counts["Ada"] ?? 0), TotalTags: \(uniqueTags.count)"`.$cq$, $cq$Tuple unpacking `for (user, tag) in entries` binds each tuple's first element to `user` and second element to `tag`.$cq$, $cq$let entries = [("Ada", "swift"), ("Bob", "cli"), ("Ada", "ios"), ("Kai", "swift")]
+var uniqueTags = Set([])
+var counts: [String: Int] = [:]
+
+// Aggregate entries and print both summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted tags and Ada count","value":"Tags: cli, ios, swift\\nAda: 2, TotalTags: 3"},{"type":"expr","name":"Tracks 3 unique tags and Ada count 2","value":"$var(\"uniqueTags\").length === 3 && $var(\"counts\").Ada === 2"},{"type":"code","name":"Uses Set()","value":"/\\bSet\\s*\\(/"},{"type":"code","name":"Uses empty dictionary literal [:]","value":"/\\[:\\]/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$sw-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$sw-functions$cq$, $cq$Functions and Closures$cq$, $cq$## Functions and Closures
+- Parameters can have external labels and internal names: `func move(from start: String, to end: String)`.
+- Use `_` to omit an external label (`func add(_ a: Int, _ b: Int)`), and `= value` for defaults.
+- Closures are inline functions `{ x in x * 2 }` or shorthand `{ $0 * 2 }`.
+- When a closure is the last argument, write it as a trailing closure: `nums.filter { $0 > 10 }`.
+- Combine `.filter`, `.map`, `.compactMap`, `.reduce`, `.sorted`, and `.forEach` for expressive data pipelines.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-functions$cq$, $cq$theory_practice$cq$, $cq$Functions, Labels and Defaults$cq$, $cq$Swift functions separate the **external argument label** (used at the call site) from the **internal parameter name** (used inside the body):
+```swift
+func greet(_ name: String, greeting: String = "Hello") -> String {
+  return "\(greeting), \(name)!"
+}
+greet("Ada")                    // "Hello, Ada!"
+greet("Ada", greeting: "Hi")    // "Hi, Ada!"
+```
+Use `_` to omit the external label, and `= value` for default arguments.$cq$, $cq$1. Define `func formatLog(_ message: String, level: String = "INFO", prefix: String = "[App]") -> String` returning `"\(prefix) [\(level)] \(message)"`.
+2. Print `formatLog("Started")` using defaults.
+3. Print `formatLog("Disk low", level: "WARN", prefix: "[Sys]")` overriding both defaults.$cq$, $cq$Notice `_ message` lets callers pass `"Started"` without a label, while `level:` and `prefix:` use explicit labels.$cq$, $cq$// Define formatLog(_ message: String, level: String = "INFO", prefix: String = "[App]") -> String
+
+print(formatLog("Started"))
+print(formatLog("Disk low", level: "WARN", prefix: "[Sys]"))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted INFO and WARN logs","value":"[App] [INFO] Started\\n[Sys] [WARN] Disk low"},{"type":"code","name":"Defines formatLog with _ message and defaults","value":"/\\bfunc\\s+formatLog\\s*\\(\\s*_\\s+message\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-closures-trailing$cq$, $cq$theory_practice$cq$, $cq$Closures and Trailing Syntax$cq$, $cq$Closures are self-contained function blocks you can pass as arguments:
+```swift
+let double = { (n: Int) -> Int in return n * 2 }
+```
+When a closure is the **final argument** of a function, Swift lets you write it after the parentheses as a **trailing closure** and use shorthand parameters `$0`, `$1`:
+```swift
+apply(5) { $0 * 2 }
+```$cq$, $cq$1. Write `func applyTwice(_ value: Int, transform: (Int) -> Int) -> Int` that returns `transform(transform(value))`.
+2. Compute `let doubledTwice = applyTwice(3) { $0 * 2 }` (`12`).
+3. Write `func repeatRun(_ times: Int, action: (Int) -> Void)` that calls `action(i)` for `i in 1...times`.
+4. Call `repeatRun(2) { print("Step \($0)") }` and then `print(doubledTwice)`.$cq$, $cq$Inside `repeatRun`, loop `for i in 1...times { action(i) }`.$cq$, $cq$func applyTwice(_ value: Int, transform: (Int) -> Int) -> Int {
+  return value
+}
+
+func repeatRun(_ times: Int, action: (Int) -> Void) {
+}
+
+let doubledTwice = applyTwice(3) { $0 * 2 }
+repeatRun(2) { print("Step \($0)") }
+print(doubledTwice)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Step 1, Step 2, and 12","value":"Step 1\\nStep 2\\n12"},{"type":"expr","name":"Computes doubledTwice as 12","value":"$var(\"doubledTwice\") === 12"},{"type":"code","name":"Uses trailing closure with $0","value":"/\\$0/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-higher-order$cq$, $cq$theory_practice$cq$, $cq$Higher-Order Collection Methods$cq$, $cq$Swift arrays pair naturally with trailing closures:
+- `.filter { $0 >= 70 }` keeps matching elements
+- `.map { $0 + 5 }` transforms each element
+- `.compactMap { $0 }` transforms and drops `nil` optionals
+- `.reduce(0) { $0 + $1 }` folds elements into one value
+- `.sorted()` sorts elements ascending, and `.forEach { ... }` iterates side effects$cq$, $cq$Given `let rawScores = [45, 82, 95, 60, 88]` and `let inputs: [Int?] = [10, nil, 25, nil, 5]`:
+1. `let passing = rawScores.filter { $0 >= 70 }`
+2. `let curved = passing.map { $0 + 5 }`
+3. `let total = curved.reduce(0) { $0 + $1 }`
+4. `let clean = inputs.compactMap { $0 }`
+5. Print `"Passing: \(passing.count), Total: \(total), Clean: \(clean.count)"`.$cq$, $cq$`passing` has 3 scores (`82, 95, 88`), `curved` adds 5 to each (`87, 100, 93`), and their sum is `280`.$cq$, $cq$let rawScores = [45, 82, 95, 60, 88]
+let inputs: [Int?] = [10, nil, 25, nil, 5]
+
+// Compute passing, curved, total, clean and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Passing: 3, Total: 280, Clean: 3","value":"Passing: 3, Total: 280, Clean: 3"},{"type":"expr","name":"Computes total 280 and clean length 3","value":"$var(\"total\") === 280 && $var(\"clean\").length === 3"},{"type":"code","name":"Uses filter","value":"/\\bfilter\\b/"},{"type":"code","name":"Uses map","value":"/\\bmap\\b/"},{"type":"code","name":"Uses reduce","value":"/\\breduce\\b/"},{"type":"code","name":"Uses compactMap","value":"/\\bcompactMap\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-sw-functions$cq$, $cq$mastery$cq$, $cq$Challenge: Checkout Price Pipeline$cq$, $cq$Combine omitted external labels, default parameter values, `.filter`, and `.reduce` into a reusable **Checkout Pipeline**.$cq$, $cq$Implement `func checkoutTotal(_ prices: [Double], minPrice: Double = 5.0, taxRate: Double = 0.1) -> Double`:
+1. Filter `prices` to keep only items `>= minPrice`.
+2. Sum the kept prices using `.reduce(0.0) { $0 + $1 }`.
+3. Return `subtotal * (1.0 + taxRate)`.
+4. Compute `let bill = checkoutTotal([2.0, 10.0, 20.0, 4.0])` (`33`) and `let noTax = checkoutTotal([10.0, 15.0], taxRate: 0.0)` (`25`), and print `"\(bill) | \(noTax)"`.$cq$, $cq$Chain `prices.filter { $0 >= minPrice }.reduce(0.0) { $0 + $1 }` and multiply by `(1.0 + taxRate)`.$cq$, $cq$func checkoutTotal(_ prices: [Double], minPrice: Double = 5.0, taxRate: Double = 0.1) -> Double {
+  return 0.0
+}
+
+let bill = checkoutTotal([2.0, 10.0, 20.0, 4.0])
+let noTax = checkoutTotal([10.0, 15.0], taxRate: 0.0)
+print("\(bill) | \(noTax)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints bill and noTax results","value":"33 | 25"},{"type":"expr","name":"Computes bill 33 and noTax 25","value":"$var(\"bill\") === 33 && $var(\"noTax\") === 25"},{"type":"code","name":"Uses filter","value":"/\\bfilter\\b/"},{"type":"code","name":"Uses reduce","value":"/\\breduce\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$sw-types$cq$, $cq$Structs, Classes and Properties$cq$, $cq$## Structs, Classes and Properties
+- `struct` is a **value type** (copied on assignment) with an automatic memberwise initializer.
+- Methods that modify a struct's stored properties must be marked `mutating func`.
+- `class` is a **reference type** (variables share the same instance) supporting `init`, inheritance (`class Child: Parent`), and `override func`.
+- Computed properties (`var area: Double { return width * height }`) compute values on read; `static` defines type-level members.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-structs-mutating$cq$, $cq$theory_practice$cq$, $cq$Structs, Value Semantics and mutating$cq$, $cq$A `struct` in Swift is a **value type**: assigning a struct to another variable creates an independent copy. Structs also get an automatic **memberwise initializer**, and any method that changes a stored property must be marked `mutating func`:
+```swift
+struct Counter {
+  var count: Int = 0
+  mutating func increment(by step: Int = 1) {
+    count += step
+  }
+}
+```$cq$, $cq$1. Define `struct Counter` with `var count: Int = 0` and `mutating func increment(by step: Int = 1)` that adds `step` to `count`.
+2. Create `var a = Counter(count: 5)` and copy `var b = a`.
+3. Call `b.increment(by: 3)` so `b` becomes `8` while `a` stays `5`.
+4. Print `"a=\(a.count), b=\(b.count)"`.$cq$, $cq$Because `Counter` is a `struct`, modifying `b` leaves `a` untouched!$cq$, $cq$// Define struct Counter with count and mutating func increment(by step: Int = 1)
+
+var a = Counter(count: 5)
+var b = a
+b.increment(by: 3)
+print("a=\(a.count), b=\(b.count)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints a=5, b=8 proving value semantics","value":"a=5, b=8"},{"type":"code","name":"Defines struct Counter","value":"/\\bstruct\\s+Counter\\b/"},{"type":"code","name":"Uses mutating func","value":"/\\bmutating\\s+func\\b/"},{"type":"expr","name":"Keeps a.count at 5 and b.count at 8","value":"$var(\"a\").count === 5 && $var(\"b\").count === 8"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-classes-inheritance$cq$, $cq$theory_practice$cq$, $cq$Classes, Reference Semantics and Inheritance$cq$, $cq$Unlike structs, a `class` is a **reference type**: assigning a class instance to another variable points to the **same** object in memory! Classes also require custom `init(...)` initializers (unless all properties have defaults) and support subclassing with `class Child: Parent` and `override func`.$cq$, $cq$1. Define `class Account`:
+   - `var owner: String`, `var balance: Int`
+   - `init(owner: String, balance: Int)`
+   - `func deposit(_ amount: Int)` adding `amount` to `balance`
+   - `func summary() -> String` returning `"\(owner): \(balance)"`
+2. Define `class SavingsAccount: Account`:
+   - `var rate: Int`
+   - `init(owner: String, balance: Int, rate: Int)` setting `self.owner`, `self.balance`, and `self.rate`
+   - `override func summary() -> String` returning `"\(owner): \(balance) (\(rate)%)"`
+3. Create `let acc1 = Account(owner: "Ada", balance: 100)`, `let acc2 = acc1`, call `acc2.deposit(50)`, and create `let sav = SavingsAccount(owner: "Kai", balance: 200, rate: 4)`.
+4. Print `acc1.summary()` and `sav.summary()`.$cq$, $cq$Notice `acc2.deposit(50)` updates `acc1.balance` too because `Account` is a `class`.$cq$, $cq$class Account {
+  var owner: String
+  var balance: Int
+
+  init(owner: String, balance: Int) {
+    self.owner = owner
+    self.balance = balance
+  }
+
+  func deposit(_ amount: Int) {
+    // Add amount to balance
+  }
+
+  func summary() -> String {
+    return "\(owner): \(balance)"
+  }
+}
+
+// Define SavingsAccount: Account with rate and override func summary()
+
+let acc1 = Account(owner: "Ada", balance: 100)
+let acc2 = acc1
+acc2.deposit(50)
+
+let sav = SavingsAccount(owner: "Kai", balance: 200, rate: 4)
+print(acc1.summary())
+print(sav.summary())$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Ada: 150 and Kai: 200 (4%)","value":"Ada: 150\\nKai: 200 (4%)"},{"type":"code","name":"Uses class inheritance","value":"/\\bclass\\s+SavingsAccount\\s*:\\s*Account\\b/"},{"type":"code","name":"Overrides summary()","value":"/\\boverride\\s+func\\b/"},{"type":"expr","name":"Shares reference between acc1 and acc2","value":"$var(\"acc1\").balance === 150 && $var(\"acc2\").balance === 150"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-computed-props$cq$, $cq$theory_practice$cq$, $cq$Computed and Static Properties$cq$, $cq$A **computed property** does not store a value—instead it calculates and returns one on demand:
+```swift
+struct Rectangle {
+  var width: Double
+  var height: Double
+  var area: Double {
+    return width * height
+  }
+}
+```
+Use `static let` or `static func` for properties and helpers that belong to the type itself (`Rectangle.unitSize`) rather than a single instance.$cq$, $cq$Define `struct Rectangle`:
+1. Stored properties `var width: Double` and `var height: Double`.
+2. Computed property `var area: Double` returning `width * height`.
+3. Computed property `var perimeter: Double` returning `2 * (width + height)`.
+4. Type constant `static let unitSize = 1.0`.
+5. Create `let box = Rectangle(width: 4, height: 5)` and print `"Area: \(box.area), Perim: \(box.perimeter), Unit: \(Rectangle.unitSize)"`.$cq$, $cq$Write computed properties as `var area: Double { return width * height }`.$cq$, $cq$struct Rectangle {
+  var width: Double
+  var height: Double
+  // Add computed area, computed perimeter, and static let unitSize = 1.0
+}
+
+let box = Rectangle(width: 4, height: 5)
+print("Area: \(box.area), Perim: \(box.perimeter), Unit: \(Rectangle.unitSize)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Area: 20, Perim: 18, Unit: 1","value":"Area: 20, Perim: 18, Unit: 1"},{"type":"code","name":"Defines computed property area","value":"/\\bvar\\s+area\\s*:\\s*Double\\s*\\{/"},{"type":"code","name":"Uses static let","value":"/\\bstatic\\s+let\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sw-types$cq$, $cq$mastery$cq$, $cq$Recap: Cart Item and Shared Wallet$cq$, $cq$Put `struct` value semantics, computed properties, and `class` reference semantics together in a **Cart & Wallet** simulation.$cq$, $cq$1. Define `struct CartItem` with `var name: String`, `var price: Int`, `var qty: Int`, and computed `var subtotal: Int { return price * qty }`.
+2. Define `class Wallet` with `var owner: String`, `var funds: Int`, `init(owner: String, funds: Int)`, and `func spend(_ amount: Int) -> Bool` (if `amount <= funds`, subtract `amount` from `funds` and return `true`; otherwise return `false`).
+3. Create `let item1 = CartItem(name: "Cable", price: 12, qty: 2)` and `var item2 = item1; item2.qty = 3`.
+4. Create `let w1 = Wallet(owner: "Sam", funds: 50)`, `let w2 = w1`, and `let paid = w2.spend(item1.subtotal)`.
+5. Print `"item1=\(item1.subtotal), item2=\(item2.subtotal), funds=\(w1.funds), paid=\(paid)"`.$cq$, $cq$Because `CartItem` is a `struct`, `item1.subtotal` stays `24` while `item2.subtotal` becomes `36`; because `Wallet` is a `class`, `w2.spend(24)` lowers `w1.funds` to `26`.$cq$, $cq$// Define struct CartItem and class Wallet
+
+let item1 = CartItem(name: "Cable", price: 12, qty: 2)
+var item2 = item1
+item2.qty = 3
+
+let w1 = Wallet(owner: "Sam", funds: 50)
+let w2 = w1
+let paid = w2.spend(item1.subtotal)
+print("item1=\(item1.subtotal), item2=\(item2.subtotal), funds=\(w1.funds), paid=\(paid)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints item1=24, item2=36, funds=26, paid=true","value":"item1=24, item2=36, funds=26, paid=true"},{"type":"expr","name":"Verifies Wallet mutation and paid flag","value":"$var(\"w1\").funds === 26 && $var(\"paid\") === true"},{"type":"code","name":"Defines struct CartItem","value":"/\\bstruct\\s+CartItem\\b/"},{"type":"code","name":"Defines class Wallet","value":"/\\bclass\\s+Wallet\\b/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$sw-types$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$sw-enums-protocols$cq$, $cq$Enums, Protocols and Generics$cq$, $cq$## Enums, Protocols and Generics
+- `enum` defines fixed cases; raw-value enums (`enum Priority: Int` or `: String`) expose `.rawValue`, and `CaseIterable` provides `.allCases`.
+- Enums pair naturally with `switch` for exhaustive state handling and associated payloads.
+- `protocol` declares required methods/properties; structs and classes adopt protocols with `: ProtocolName`.
+- `extension` adds methods or computed properties to existing types (`extension Int { ... }`).
+- Generics (`<T>`) let functions (`func swapPair<T>`) and types (`struct Stack<T>`) stay type-safe across any element type.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-enums-raw$cq$, $cq$theory_practice$cq$, $cq$Enums, Raw Values and CaseIterable$cq$, $cq$An `enum` defines a closed set of named cases. Backing an enum with a raw type (`Int` or `String`) gives every case a `.rawValue`, and conforming to `CaseIterable` unlocks `.allCases`:
+```swift
+enum Env: String, CaseIterable {
+  case dev = "DEV"
+  case prod = "PROD"
+}
+print(Env.prod.rawValue)      // "PROD"
+print(Env.allCases.count)     // 2
+```$cq$, $cq$1. Define `enum Priority: Int, CaseIterable` with `case low = 1, medium = 2, high = 3`.
+2. Define `enum Env: String` with `case dev = "DEV", prod = "PROD"`.
+3. Write `func label(forLevel p: Priority) -> String` using `switch p` to return `"Low"`, `"Med"`, or `"High"`.
+4. Print `"\(label(forLevel: Priority.high)):\(Priority.high.rawValue) \(Env.prod.rawValue) count=\(Priority.allCases.count)"`.$cq$, $cq$Inside `switch p`, match `case .low:`, `case .medium:`, and `case .high:`.$cq$, $cq$// Define Priority: Int, CaseIterable and Env: String
+
+func label(forLevel p: Priority) -> String {
+  return ""
+}
+
+print("\(label(forLevel: Priority.high)):\(Priority.high.rawValue) \(Env.prod.rawValue) count=\(Priority.allCases.count)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints High:3 PROD count=3","value":"High:3 PROD count=3"},{"type":"code","name":"Defines enum Priority","value":"/\\benum\\s+Priority\\s*:/"},{"type":"code","name":"Reads .rawValue","value":"/\\.rawValue\\b/"},{"type":"code","name":"Reads .allCases","value":"/\\.allCases\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-enums-protocols$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-enums-associated$cq$, $cq$theory_practice$cq$, $cq$Stateful Enums and Associated Payloads$cq$, $cq$Enums shine when modeling state machines (`idle`, `loading`, `loaded`, `failed`). In Swift, cases can conceptually carry per-case data (known as **associated values**, e.g. `case loaded(Int)` or `case failed(String)` matched via `case .loaded(let count):`).
+In this sandbox, you pair an `enum` state tag (`LoadKind`) with optional payload fields on a `struct` (`LoadState`) and switch exhaustively over `kind`.$cq$, $cq$1. Define `enum LoadKind: String { case idle, loading, loaded, failed }`.
+2. Define `struct LoadState` with `var kind: LoadKind`, `var count: Int?`, `var errorMsg: String?`, and `func describe() -> String`:
+   - `switch kind`:
+     - `.idle` → `"Idle"`
+     - `.loading` → `"Loading..."`
+     - `.loaded` → `"Loaded \(count ?? 0) items"`
+     - `.failed` → `"Error: \(errorMsg ?? "unknown")"`
+3. Create three states (`idle`, `loaded` with `count: 4`, `failed` with `errorMsg: "Timeout"`) and print `describe()` for each on its own line.$cq$, $cq$Pass `nil` for unused optional payload fields when constructing `LoadState(...)`.$cq$, $cq$enum LoadKind: String {
+  case idle, loading, loaded, failed
+}
+
+struct LoadState {
+  var kind: LoadKind
+  var count: Int?
+  var errorMsg: String?
+
+  func describe() -> String {
+    return ""
+  }
+}
+
+let s1 = LoadState(kind: LoadKind.idle, count: nil, errorMsg: nil)
+let s2 = LoadState(kind: LoadKind.loaded, count: 4, errorMsg: nil)
+let s3 = LoadState(kind: LoadKind.failed, count: nil, errorMsg: "Timeout")
+print(s1.describe())
+print(s2.describe())
+print(s3.describe())$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Idle, Loaded 4 items, and Error: Timeout","value":"Idle\\nLoaded 4 items\\nError: Timeout"},{"type":"code","name":"Defines enum LoadKind","value":"/\\benum\\s+LoadKind\\b/"},{"type":"code","name":"Switches over kind","value":"/\\bswitch\\s+kind\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-enums-protocols$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-protocols-extensions$cq$, $cq$theory_practice$cq$, $cq$Protocols and Extensions$cq$, $cq$A `protocol` defines a contract of methods or properties that structs and classes can adopt (`struct Book: Describable`).
+An `extension` adds new methods or computed properties to an existing type—even built-in types like `Int` or `String`—without editing the original type!$cq$, $cq$1. Define `protocol Describable { func describe() -> String }`.
+2. Define `struct Book: Describable` with `var title: String`, `var pages: Int`, and `func describe() -> String` returning `"\(title) (\(pages)p)"`.
+3. Write `extension Int` adding `func clamped(min low: Int, max high: Int) -> Int` that returns `low` if `self < low`, `high` if `self > high`, else `self`.
+4. Write `extension Book` adding computed property `var isLong: Bool { return pages >= 300 }`.
+5. Create `let b = Book(title: "Swift", pages: 320)` and print `"\(b.describe()) \(b.isLong) \(150.clamped(min: 0, max: 100))"`.$cq$, $cq$Inside `extension Int`, refer to the number itself with `self`.$cq$, $cq$protocol Describable {
+  func describe() -> String
+}
+
+// Define Book: Describable, extension Int, and extension Book
+
+let b = Book(title: "Swift", pages: 320)
+print("\(b.describe()) \(b.isLong) \(150.clamped(min: 0, max: 100))")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Swift (320p) true 100","value":"Swift (320p) true 100"},{"type":"code","name":"Defines protocol Describable","value":"/\\bprotocol\\s+Describable\\b/"},{"type":"code","name":"Extends Int","value":"/\\bextension\\s+Int\\b/"},{"type":"code","name":"Extends Book","value":"/\\bextension\\s+Book\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-enums-protocols$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sw-generics$cq$, $cq$theory_practice$cq$, $cq$Generics and Reusable Containers$cq$, $cq$**Generics** let you write a single function or type with a placeholder type parameter `<T>` that works safely with any type (`Int`, `String`, structs):
+```swift
+func firstOrNil<T>(_ list: [T]) -> T? {
+  return list.first
+}
+```
+Generic types like `struct Stack<T>` avoid duplicating container logic for every data type.$cq$, $cq$1. Write `func swapPair<T>(_ a: T, _ b: T) -> (first: T, second: T)` returning `(first: b, second: a)`.
+2. Write `struct Stack<T>` with:
+   - `var items: [T] = []`
+   - `mutating func push(_ v: T)` appending `v` to `items`
+   - `mutating func pop() -> T?` returning `nil` if `items.isEmpty`, otherwise `items.remove(at: items.count - 1)`
+   - `func peek() -> T?` returning `items.last`
+3. Compute `let swapped = swapPair("A", "B")`, create `var s = Stack()`, push `10` then `20`, `let top = s.pop() ?? 0`, and print `"\(swapped.first)-\(swapped.second) pop=\(top) peek=\(s.peek() ?? 0)"`.$cq$, $cq$Remember `pop()` must be marked `mutating func` because it modifies `items` on a `struct`.$cq$, $cq$// Implement generic swapPair<T> and struct Stack<T>
+
+let swapped = swapPair("A", "B")
+var s = Stack()
+s.push(10)
+s.push(20)
+let top = s.pop() ?? 0
+print("\(swapped.first)-\(swapped.second) pop=\(top) peek=\(s.peek() ?? 0)")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints B-A pop=20 peek=10","value":"B-A pop=20 peek=10"},{"type":"code","name":"Uses generic <T> syntax","value":"/<T>/"},{"type":"expr","name":"Pops 20 from stack","value":"$var(\"top\") === 20"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-enums-protocols$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$sw-errors-async$cq$, $cq$Error Handling and Robustness$cq$, $cq$## Error Handling and Robustness
+- Mark functions that can fail with `throws` and signal failure with `throw "Message"`.
+- Call throwing functions inside `do { let res = try fn() } catch { ... }` to handle errors cleanly.
+- Use `try?` when you want `nil` instead of catching an error.
+- `defer { ... }` runs cleanup code when exiting the current scope, whether returning normally or throwing.
+- `Codable` models pair with clean serialization and parsing helpers for structured data exchange.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-do-catch-throws$cq$, $cq$theory_practice$cq$, $cq$Throwing Functions and do/catch$cq$, $cq$Functions that can fail are marked with `throws`. Inside the function, use `throw` to signal an error. At the call site, wrap `try` inside a `do { ... } catch { ... }` block where `error` holds the thrown error:
+```swift
+func divide(_ a: Int, by b: Int) throws -> Int {
+  if b == 0 { throw "Division by zero" }
+  return a / b
+}
+do {
+  print(try divide(10, by: 0))
+} catch {
+  print("Caught: \(error)")
+}
+```$cq$, $cq$1. Implement `func withdraw(_ amount: Int, balance: Int) throws -> Int`:
+   - If `amount <= 0`, `throw "Invalid amount"`.
+   - If `amount > balance`, `throw "Insufficient funds"`.
+   - Otherwise return `balance - amount`.
+2. In the first `do`/`catch` block, call `let rem = try withdraw(30, balance: 100)` and print `"Remaining: \(rem)"`.
+3. In the second `do`/`catch` block, call `let _ = try withdraw(200, balance: 100)` and in `catch`, print `"Failed: \(error)"`.$cq$, $cq$Both `do { ... } catch { ... }` blocks ensure the second call's error is caught cleanly without halting the program.$cq$, $cq$func withdraw(_ amount: Int, balance: Int) throws -> Int {
+  return balance
+}
+
+// Call withdraw(30, balance: 100) and withdraw(200, balance: 100) in do/catch blocks$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Remaining: 70 and Failed: Insufficient funds","value":"Remaining: 70\\nFailed: Insufficient funds"},{"type":"code","name":"Marks withdraw as throws","value":"/\\bthrows\\b/"},{"type":"code","name":"Uses do block","value":"/\\bdo\\s*\\{/"},{"type":"code","name":"Uses catch block","value":"/\\bcatch\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-errors-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-defer-tryopt$cq$, $cq$theory_practice$cq$, $cq$Cleanup with defer and try?$cq$, $cq$- `defer { ... }` schedules cleanup statements to run right before exiting the current scope—whether the function returns normally or throws an error!
+- `try?` converts a throwing expression into an **Optional**: if an error is thrown, `try?` evaluates to `nil` instead of needing a `do`/`catch` block.$cq$, $cq$1. Write `func processFile(_ name: String) throws -> String`:
+   - Register `defer { print("Closed [\(name)]") }` at the top.
+   - If `name.isEmpty`, `throw "Empty filename"`.
+   - Otherwise return `"Read \(name)"`.
+2. Call `let ok = try? processFile("notes.txt")` and `let bad = try? processFile("")`.
+3. Print `"\(ok ?? "none") | \(bad ?? "none")"`.$cq$, $cq$Because `defer` runs before `processFile` exits, both `"Closed [notes.txt]"` and `"Closed []"` print before the final `print`.$cq$, $cq$func processFile(_ name: String) throws -> String {
+  return ""
+}
+
+let ok = try? processFile("notes.txt")
+let bad = try? processFile("")
+print("\(ok ?? "none") | \(bad ?? "none")")$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs defer on both paths and prints summary","value":"Closed [notes.txt]\\nClosed []\\nRead notes.txt | none"},{"type":"code","name":"Uses defer cleanup block","value":"/\\bdefer\\s*\\{/"},{"type":"code","name":"Uses optional try?","value":"/\\btry\\?/"},{"type":"expr","name":"Sets ok to Read notes.txt and bad to nil","value":"$var(\"ok\") === \"Read notes.txt\" && $var(\"bad\") === null"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-errors-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-codable-json$cq$, $cq$theory_practice$cq$, $cq$Codable Models and JSON Formatting$cq$, $cq$Swift models that conform to `Codable` (`struct UserProfile: Codable`) declare structured fields that serialize cleanly to and from JSON in Foundation (`JSONEncoder` / `JSONDecoder`).
+In this zero-network sandbox, we model `Codable` structs with a deterministic `toJSON()` serializer and a safe `split(separator:)` record parser that returns an Optional when input is malformed.$cq$, $cq$1. Define `struct UserProfile: Codable` with `var id: Int`, `var username: String`, `var active: Bool`, and `func toJSON() -> String` returning:
+   `"{\"id\":\(id),\"username\":\"\(username)\",\"active\":\(active)}"`
+2. Write `func parseRecord(_ line: String) -> UserProfile?`:
+   - Split `line` by `"|"`: `let parts = line.split(separator: "|")`.
+   - `guard parts.count == 3 else { return nil }`.
+   - Return `UserProfile(id: Int(parts[0]), username: parts[1], active: parts[2] == "true")`.
+3. Parse `let user = parseRecord("7|Kai|true")`, print `user?.toJSON() ?? "invalid"`, and print `parseRecord("bad") == nil`.$cq$, $cq$Use `\"` to escape double quotes inside `"{\"id\":\(id),\"username\":\"\(username)\",\"active\":\(active)}"`.$cq$, $cq$struct UserProfile: Codable {
+  var id: Int
+  var username: String
+  var active: Bool
+
+  func toJSON() -> String {
+    return ""
+  }
+}
+
+func parseRecord(_ line: String) -> UserProfile? {
+  return nil
+}
+
+let user = parseRecord("7|Kai|true")
+print(user?.toJSON() ?? "invalid")
+print(parseRecord("bad") == nil)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Serializes valid record to JSON and rejects malformed input","value":"{\"id\":7,\"username\":\"Kai\",\"active\":true}\\ntrue"},{"type":"code","name":"Conforms to Codable","value":"/\\bCodable\\b/"},{"type":"code","name":"Uses split(separator:)","value":"/\\bsplit\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-errors-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-sw-robustness$cq$, $cq$mastery$cq$, $cq$Challenge: Safe Transaction Runner$cq$, $cq$Unite `guard`, `throws`, `defer`, `do`/`catch`, and `try?` into a fault-tolerant **Transaction Runner** that always logs an audit trail.$cq$, $cq$1. Write `func runTransfer(from: Int, amount: Int) throws -> Int`:
+   - Add `defer { print("Audit: amount=\(amount)") }`.
+   - `guard amount > 0 else { throw "Non-positive" }`.
+   - `guard amount <= from else { throw "Overdraft" }`.
+   - Return `from - amount`.
+2. Write `func safeAttempt(from: Int, amount: Int) -> String`:
+   - Use `do { let left = try runTransfer(from: from, amount: amount); return "OK:\(left)" } catch { return "ERR:\(error)" }`.
+3. Print `safeAttempt(from: 100, amount: 40)`, `safeAttempt(from: 100, amount: 150)`, and `try? runTransfer(from: 50, amount: -5)`.$cq$, $cq$Notice `print(try? runTransfer(from: 50, amount: -5))` prints `nil` after the `defer` audit line!$cq$, $cq$func runTransfer(from: Int, amount: Int) throws -> Int {
+  return from
+}
+
+func safeAttempt(from: Int, amount: Int) -> String {
+  return ""
+}
+
+print(safeAttempt(from: 100, amount: 40))
+print(safeAttempt(from: 100, amount: 150))
+print(try? runTransfer(from: 50, amount: -5))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints audit trails, OK:60, ERR:Overdraft, and nil","value":"Audit: amount=40\\nOK:60\\nAudit: amount=150\\nERR:Overdraft\\nAudit: amount=-5\\nnil"},{"type":"code","name":"Uses defer","value":"/\\bdefer\\b/"},{"type":"code","name":"Uses throws","value":"/\\bthrows\\b/"},{"type":"code","name":"Uses guard","value":"/\\bguard\\b/"},{"type":"code","name":"Uses try?","value":"/\\btry\\?/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-errors-async$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$sw-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- In multi-file Swift codebases, inspect model files (`Models.swift`) before tracing `main.swift`.
+- Check whether types are `struct` (value copies) or `class` (shared references) before mutating state.
+- Follow `guard let`, `throws`, and `protocol` contracts to spot missing validations or edge cases quickly.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sw-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Inventory$cq$, $cq$When reading a multi-file Swift project, inspect model files like `Models.swift` first to understand the structs, computed properties, and helper methods available to `main.swift`.$cq$, $cq$Read `Models.swift` and `main.swift`, then complete `main.swift`:
+1. Filter `catalog` to items where `stock > 0` into `let available`.
+2. Sum `totalValue` across `available` using `.reduce(0) { $0 + $1.totalValue }` into `let grandTotal`.
+3. Print `"Available: \(available.count), Value: \(grandTotal)"`.$cq$, $cq$Notice `Product` in `Models.swift` already provides the computed property `totalValue` (`price * stock`)!$cq$, $cq$==> Models.swift <==
+struct Product {
+  var name: String
+  var price: Int
+  var stock: Int
+
+  var totalValue: Int {
+    return price * stock
+  }
+}
+
+==> main.swift <==
+let catalog = [
+  Product(name: "Keyboard", price: 80, stock: 2),
+  Product(name: "Monitor", price: 300, stock: 0),
+  Product(name: "Mouse", price: 40, stock: 3),
+]
+
+// Filter in-stock products, compute grandTotal, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"expr","name":"Filters 2 available items totaling 280","value":"$var(\"available\").length === 2 && $var(\"grandTotal\") === 280"},{"type":"code","name":"Uses filter","value":"/\\bfilter\\b/"},{"type":"code","name":"Uses reduce","value":"/\\breduce\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sw-reading-2$cq$, $cq$theory_practice$cq$, $cq$Tracing Optional Guard Logic$cq$, $cq$Bugs in existing code often hide in skipped `guard` checks or missing optional fallbacks. Read `Session.swift` carefully to see what `SessionManager` stores and how `authorize` validates tokens.$cq$, $cq$In `Session.swift`, `authorize(token:)` currently returns `"Guest"` if the token is missing, **even when `user.active` is `false`**!
+Fix `authorize(token:)` so:
+1. `guard let user = sessions[token] else { return "Invalid token" }`.
+2. `guard user.active else { return "Account disabled" }`.
+3. Return `"Authorized: \(user.username)"`.$cq$, $cq$Look at `SessionUser` in `Session.swift`: it has both `username` and `active` properties.$cq$, $cq$==> Session.swift <==
+struct SessionUser {
+  var username: String
+  var active: Bool
+}
+
+class SessionManager {
+  var sessions: [String: SessionUser]
+
+  init(sessions: [String: SessionUser]) {
+    self.sessions = sessions
+  }
+
+  func authorize(token: String) -> String {
+    guard let user = sessions[token] else {
+      return "Guest"
+    }
+    return "Authorized: \(user.username)"
+  }
+}
+
+==> main.swift <==
+let manager = SessionManager(sessions: [
+  "tok-1": SessionUser(username: "Ada", active: true),
+  "tok-2": SessionUser(username: "Bob", active: false),
+])
+
+print(manager.authorize(token: "tok-1"))
+print(manager.authorize(token: "tok-2"))
+print(manager.authorize(token: "missing"))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Rejects inactive user and unknown token","value":"Authorized: Ada\\nAccount disabled\\nInvalid token"},{"type":"code","name":"Checks user.active with guard","value":"/\\bguard\\s+user\\.active\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sw-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sw-reading-3$cq$, $cq$theory_practice$cq$, $cq$Extending a Service Protocol$cq$, $cq$When extending an existing Swift module, check its `protocol` definition first to see what every conforming type is expected to implement, then inspect how `main.swift` consumes it.$cq$, $cq$Read `Logger.swift` and `main.swift`. In `Logger.swift`:
+1. Add computed property `var count: Int { return entries.count }` to `MemoryLogger`.
+2. Implement `func filterBy(level: String) -> [LogEntry]` returning entries whose `level == level`.
+3. In `main.swift`, print `"Total: \(logger.count), Errors: \(errors.count)"`.$cq$, $cq$Inside `filterBy(level:)`, use `entries.filter { $0.level == level }`.$cq$, $cq$==> Logger.swift <==
+struct LogEntry {
+  var level: String
+  var message: String
+}
+
+protocol LogSink {
+  func record(_ level: String, message: String)
+  func filterBy(level: String) -> [LogEntry]
+}
+
+class MemoryLogger: LogSink {
+  var entries: [LogEntry] = []
+
+  init() {
+    self.entries = []
+  }
+
+  func record(_ level: String, message: String) {
+    entries.append(LogEntry(level: level, message: message))
+  }
+
+  // Add computed count and filterBy(level:)
+}
+
+==> main.swift <==
+let logger = MemoryLogger()
+logger.record("INFO", message: "Booted")
+logger.record("ERROR", message: "Disk full")
+logger.record("INFO", message: "Retrying")
+logger.record("ERROR", message: "Timeout")
+
+// Filter ERROR entries and print Total + Errors count$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Total: 4, Errors: 2","value":"Total: 4, Errors: 2"},{"type":"code","name":"Implements count computed property","value":"/\\bvar\\s+count\\s*:\\s*Int\\b/"},{"type":"code","name":"Implements filterBy(level:)","value":"/\\bfunc\\s+filterBy\\b/"},{"type":"expr","name":"Captures 2 error entries","value":"$var(\"errors\").length === 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sw-reading-4$cq$, $cq$theory_practice$cq$, $cq$Hardening a Throwing Pipeline$cq$, $cq$When auditing a Swift data pipeline, make sure bad inputs fail explicitly via `throws` and callers catch errors per item so one bad record doesn't abort the whole batch.$cq$, $cq$Read `Validator.swift` and `main.swift`:
+1. In `Validator.swift`, update `parsePort(_ raw: Int) throws -> Int` to `guard raw >= 1 && raw <= 65535 else { throw "Invalid port \(raw)" }` and return `raw`.
+2. In `main.swift`, loop `for p in inputs`, call `try parsePort(p)` inside `do { ... } catch { ... }`, appending valid ports to `validPorts` and printing `"Rejected: \(error)"` on errors.
+3. At the end of `main.swift`, print `"Valid: \(validPorts.count)"`.$cq$, $cq$Wrap the `try parsePort(p)` call inside the `for` loop with `do { ... } catch { ... }` so the loop continues after an invalid port.$cq$, $cq$==> Validator.swift <==
+func parsePort(_ raw: Int) throws -> Int {
+  return raw
+}
+
+==> main.swift <==
+let inputs = [80, 0, 443, 70000]
+var validPorts: [Int] = []
+
+// Validate each port with do/catch and print final Valid count$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Logs rejected ports and counts 2 valid ports","value":"Rejected: Invalid port 0\\nRejected: Invalid port 70000\\nValid: 2"},{"type":"code","name":"Uses guard validation","value":"/\\bguard\\b/"},{"type":"code","name":"Throws validation error","value":"/\\bthrow\\b/"},{"type":"code","name":"Uses do/catch block","value":"/\\bdo\\s*\\{/"},{"type":"expr","name":"Keeps validPorts [80, 443]","value":"$var(\"validPorts\").length === 2 && $var(\"validPorts\")[0] === 80 && $var(\"validPorts\")[1] === 443"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sw-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$sw-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `struct` value semantics + `mutating` methods for safe data models.
+- Combine `enum` + `switch` + string splitting for deterministic command parsers.
+- Combine `class` reference semantics + `throws` + `filter`/`reduce` for shared stateful ledgers.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-sw-inventory-struct$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Struct$cq$, $cq$Combine `struct` value semantics, `mutating` methods, computed properties, `throws`, and `.reduce` into a **Warehouse Inventory** model.$cq$, $cq$1. Define `struct StockItem`:
+   - Stored properties: `var sku: String`, `var name: String`, `var qty: Int`, `var unitPrice: Int`.
+   - Computed property: `var totalValue: Int { return qty * unitPrice }`.
+   - `mutating func restock(_ amount: Int)` adding `amount` to `qty`.
+   - `mutating func sell(_ amount: Int) throws` that throws `"Out of stock"` if `amount > qty` (or `"Invalid qty"` if `amount <= 0`), otherwise subtracts `amount` from `qty`.
+2. Create `var desk = StockItem(sku: "DK-1", name: "Desk", qty: 5, unitPrice: 120)` and copy `var backup = desk`.
+3. Call `desk.restock(3)` (`qty = 8`), then `try desk.sell(2)` (`qty = 6`) inside `do/catch`.
+4. Also test `try desk.sell(20)` in a `do/catch` printing `"Error: \(error)"`.
+5. Compute `let diff = desk.totalValue - backup.totalValue` (`720 - 600 = 120`) and print `"Desk=\(desk.qty) Backup=\(backup.qty) Diff=\(diff)"`.$cq$, $cq$Because `StockItem` is a `struct`, `backup` keeps `qty: 5` even after `desk` is restocked and sold.$cq$, $cq$// Implement struct StockItem
+
+var desk = StockItem(sku: "DK-1", name: "Desk", qty: 5, unitPrice: 120)
+var backup = desk
+
+// Restock 3, sell 2, attempt selling 20 inside do/catch, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches Out of stock and preserves struct value copy","value":"Error: Out of stock\\nDesk=6 Backup=5 Diff=120"},{"type":"expr","name":"Preserves desk qty 6 and backup qty 5","value":"$var(\"desk\").qty === 6 && $var(\"backup\").qty === 5 && $var(\"diff\") === 120"},{"type":"code","name":"Defines struct StockItem","value":"/\\bstruct\\s+StockItem\\b/"},{"type":"code","name":"Uses mutating func","value":"/\\bmutating\\s+func\\b/"},{"type":"code","name":"Marks sell as throws","value":"/\\bthrows\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-sw-parser-enum$cq$, $cq$mastery$cq$, $cq$Challenge: Command Enum Parser$cq$, $cq$Combine raw-value `enum`, `switch`, `guard`, Optionals, and string splitting to build a deterministic **Command Parser**.$cq$, $cq$1. Define `enum CommandKind: String { case add = "ADD", done = "DONE", list = "LIST", unknown = "UNKNOWN" }`.
+2. Define `struct Command { var kind: CommandKind; var payload: String? }`.
+3. Write `func parseCommand(_ raw: String) -> Command`:
+   - Split `raw` by `":"` (`let parts = raw.split(separator: ":")`).
+   - `guard let head = parts.first else { return Command(kind: CommandKind.unknown, payload: nil) }`.
+   - `let payload = parts.count > 1 ? parts[1] : nil`.
+   - `switch head.uppercased()`:
+     - `"ADD"` → `Command(kind: CommandKind.add, payload: payload)`
+     - `"DONE"` → `Command(kind: CommandKind.done, payload: payload)`
+     - `"LIST"` → `Command(kind: CommandKind.list, payload: payload)`
+     - `default` → `Command(kind: CommandKind.unknown, payload: raw)`
+4. Write `func describeCommand(_ cmd: Command) -> String` using `switch cmd.kind` returning:
+   - `.add` → `"Add: \(cmd.payload ?? "empty")"`
+   - `.done` → `"Complete: \(cmd.payload ?? "0")"`
+   - `.list` → `"List all"`
+   - `.unknown` → `"Unknown: \(cmd.payload ?? "")"`
+5. Parse `["ADD:Ship app", "DONE:2", "LIST", "PING"]`, map with `describeCommand`, store in `let report`, and print each line.$cq$, $cq$Use `.map { describeCommand(parseCommand($0)) }` and `.forEach { print($0) }`.$cq$, $cq$enum CommandKind: String {
+  case add = "ADD", done = "DONE", list = "LIST", unknown = "UNKNOWN"
+}
+
+struct Command {
+  var kind: CommandKind
+  var payload: String?
+}
+
+func parseCommand(_ raw: String) -> Command {
+  return Command(kind: CommandKind.unknown, payload: nil)
+}
+
+func describeCommand(_ cmd: Command) -> String {
+  return ""
+}
+
+let lines = ["ADD:Ship app", "DONE:2", "LIST", "PING"]
+let report = lines.map { describeCommand(parseCommand($0)) }
+report.forEach { print($0) }$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses and formats all four command lines","value":"Add: Ship app\\nComplete: 2\\nList all\\nUnknown: PING"},{"type":"expr","name":"Produces 4 formatted report strings","value":"$var(\"report\").length === 4 && $var(\"report\")[0] === \"Add: Ship app\" && $var(\"report\")[2] === \"List all\""},{"type":"code","name":"Defines enum CommandKind","value":"/\\benum\\s+CommandKind\\b/"},{"type":"code","name":"Uses switch statement","value":"/\\bswitch\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-sw-ledger-class$cq$, $cq$mastery$cq$, $cq$Challenge: Shared Ledger Class$cq$, $cq$Combine `class` reference semantics, `struct` entries, computed properties, `throws`, and `.filter`/`.reduce` into a **Shared Financial Ledger**.$cq$, $cq$1. Define `struct LedgerEntry { var label: String; var amount: Int }`.
+2. Define `class Ledger`:
+   - `var owner: String` and `var entries: [LedgerEntry]`
+   - `init(owner: String)` initializing `self.owner = owner` and `self.entries = []`
+   - Computed property `var balance: Int { return entries.reduce(0) { $0 + $1.amount } }`
+   - Computed property `var totalCredits: Int { return entries.filter { $0.amount > 0 }.reduce(0) { $0 + $1.amount } }`
+   - `func record(label: String, amount: Int) throws`:
+     - `guard amount != 0 else { throw "Zero entry not allowed" }`
+     - Append `LedgerEntry(label: label, amount: amount)` to `entries`
+3. Create `let mainLedger = Ledger(owner: "Studio")` and `let alias = mainLedger`.
+4. Record `("Deposit", 500)`, `("Hosting", -80)`, `("Bonus", 120)` via `alias`, and test `( "Noop", 0 )` inside `do/catch`.
+5. Print `"Owner=\(mainLedger.owner) Credits=\(mainLedger.totalCredits) Balance=\(mainLedger.balance)"`.$cq$, $cq$Because `Ledger` is a `class`, entries recorded through `alias` appear on `mainLedger`.$cq$, $cq$struct LedgerEntry {
+  var label: String
+  var amount: Int
+}
+
+// Implement class Ledger
+
+let mainLedger = Ledger(owner: "Studio")
+let alias = mainLedger
+
+// Record entries through alias and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches zero entry and totals credits and balance","value":"Caught: Zero entry not allowed\\nOwner=Studio Credits=620 Balance=540"},{"type":"expr","name":"Shares 3 entries between alias and mainLedger","value":"$var(\"mainLedger\").entries.length === 3 && $var(\"alias\").entries.length === 3"},{"type":"code","name":"Defines class Ledger","value":"/\\bclass\\s+Ledger\\b/"},{"type":"code","name":"Defines computed property balance","value":"/\\bvar\\s+balance\\s*:\\s*Int\\b/"},{"type":"code","name":"Uses throws on record()","value":"/\\bthrows\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$sw-final-project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$## Final Project: Task Engine Package
+Unite Swift Beginner concepts in a 3-file package:
+- `Models.swift`: `Priority` (`Int` enum), `TaskStatus` (`String` enum), `Summarizable` protocol, and `TaskItem` struct with computed `isDone` and `summary()`.
+- `TaskStore.swift`: `TaskStore` class with `add`, `start`, `complete`, `pending`, and `report`, validating inputs with `throws` and `guard`.
+- `main.swift`: Orchestrates task creation, error recovery with `do`/`catch`, status updates, and reporting.$cq$ from public.courses where slug = $cq$swift-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-sw-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$Unite everything from **Swift Fundamentals** into a multi-file **Task Engine Package**:
+- `Models.swift`: `Priority` (`Int` raw enum), `TaskStatus` (`String` raw enum), `Summarizable` protocol, and `TaskItem` struct with computed `isDone` and `summary()`.
+- `TaskStore.swift`: `TaskStore` class managing stateful tasks with `guard`, `throws`, `filter`, and index-based struct updates.
+- `main.swift`: Orchestrates task creation, `do`/`catch` error handling, status transitions, and final reporting.$cq$, $cq$Complete the three Swift files:
+1. `Models.swift`:
+   - `enum Priority: Int { case low = 1, medium = 2, high = 3 }`
+   - `enum TaskStatus: String { case todo = "todo", inProgress = "in_progress", done = "done" }`
+   - `protocol Summarizable { func summary() -> String }`
+   - `struct TaskItem: Summarizable` with `var id: Int`, `var title: String`, `var priority: Priority`, `var status: TaskStatus`, computed `var isDone: Bool { return status == TaskStatus.done }`, and `func summary() -> String` returning `"[#\(id)] \(title) (P\(priority.rawValue)) - \(status.rawValue)"`.
+2. `TaskStore.swift`:
+   - `class TaskStore` with `var tasks: [TaskItem]` and `var nextId: Int` (`init()` sets `tasks = []`, `nextId = 1`).
+   - `func add(title: String, priority: Priority = Priority.medium) throws -> TaskItem`:
+     - Reject blank titles (`guard !title.replacingOccurrences(of: " ", with: "").isEmpty else { throw "Title cannot be empty" }`).
+     - Create `TaskItem(id: nextId, title: title, priority: priority, status: TaskStatus.todo)`, increment `nextId`, append to `tasks`, and return it.
+   - `func start(id: Int) throws -> TaskItem` and `func complete(id: Int) throws -> TaskItem`:
+     - Update `tasks[i].status` to `TaskStatus.inProgress` / `TaskStatus.done` and return the updated `TaskItem`, or `throw "Task not found"`.
+   - `func pending() -> [TaskItem]` returning tasks where `!$0.isDone`.
+   - `func report() -> String` returning `"Total: \(tasks.count), Pending: \(self.pending().count)"`.
+3. `main.swift`:
+   - Instantiate `let store = TaskStore()`.
+   - Add `"Design schema"` (`Priority.high`), `"Write parser"` (`Priority.medium`), and `"Polish docs"` (`Priority.low`).
+   - Test `try store.add(title: "   ")` inside a `do/catch` and print `"Caught: \(error)"`.
+   - Start task `2` and complete task `1`.
+   - Print `store.report()`, then print `task.summary()` for every task in `store.tasks`.$cq$, $cq$Remember `TaskItem` is a `struct` (value type), so mutate it directly inside `tasks` via index (`tasks[i].status = ...`) rather than mutating a loop copy.$cq$, $cq$==> main.swift <==
+let store = TaskStore()
+
+// Add 3 tasks, catch empty title error, start task 2, complete task 1, and print report + summaries
+
+==> Models.swift <==
+enum Priority: Int {
+  case low = 1, medium = 2, high = 3
+}
+
+enum TaskStatus: String {
+  case todo = "todo", inProgress = "in_progress", done = "done"
+}
+
+protocol Summarizable {
+  func summary() -> String
+}
+
+// Implement struct TaskItem: Summarizable
+
+==> TaskStore.swift <==
+class TaskStore {
+  var tasks: [TaskItem]
+  var nextId: Int
+
+  init() {
+    self.tasks = []
+    self.nextId = 1
+  }
+
+  // Implement add, start, complete, pending, and report
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, updates statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo"},{"type":"expr","name":"Stores 3 tasks with 2 pending","value":"$var(\"store\").tasks.length === 3 && $var(\"store\").tasks[0].status === \"done\" && $var(\"store\").tasks[1].status === \"inProgress\""},{"type":"code","name":"Defines protocol Summarizable","value":"/\\bprotocol\\s+Summarizable\\b/"},{"type":"code","name":"Defines class TaskStore","value":"/\\bclass\\s+TaskStore\\b/"},{"type":"code","name":"Uses throws validation","value":"/\\bthrows\\b/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$sw-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$swift-intermediate$cq$, $cq$Intermediate Swift$cq$, $cq$Protocol-oriented design, Swift Concurrency (async/await & actors), property wrappers, and Swift Package Manager.$cq$, $cq$swift$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$swift$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$swift-advanced$cq$, $cq$Advanced Swift$cq$, $cq$Result builders, Sendable safety, Automatic Reference Counting (ARC), and SwiftUI state architecture.$cq$, $cq$swift$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$swift$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$swift-expert$cq$, $cq$Expert Swift$cq$, $cq$Swift macros, custom collections, performance profiling, and cross-platform Swift packages.$cq$, $cq$swift$cq$, $cq$expert$cq$ from public.paths where slug = $cq$swift$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$swiftui$cq$, $cq$SwiftUI$cq$, $cq$Build declarative iOS and macOS interfaces with SwiftUI views, modifier chains, stacks, @State reactivity, forms, lists, NavigationStack and sheets.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$swiftui-fundamentals$cq$, $cq$SwiftUI Fundamentals$cq$, $cq$Views and modifiers, VStack/HStack/ZStack layouts, @State and buttons, inputs and bindings, dynamic lists, NavigationStack, subviews and a multi-file Expense Planner app.$cq$, $cq$swiftui$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$swiftui$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$sui-intro$cq$, $cq$Introduction to SwiftUI$cq$, $cq$## Introduction to SwiftUI
+- Every screen is a `struct` conforming to `View` with a computed `var body: some View`.
+- Display strings with `Text("Hello, SwiftUI!")`.
+- Chain modifiers to style views: `.font(.title)`, `.bold()`, `.italic()`, `.foregroundStyle(.blue)`.
+- Modifier order matters: put `.padding(16)` *before* `.background(.blue)` so the background wraps the padded area, then `.cornerRadius(12)`.
+- Size and decorate with `.frame(width: 200, height: 60)`, `.border(.indigo, width: 2)`, `.opacity(0.9)`, and `.shadow()`.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-hello-view$cq$, $cq$theory_practice$cq$, $cq$Hello, SwiftUI$cq$, $cq$In SwiftUI, every screen or component is a `struct` that conforms to the `View` protocol and defines a `body` property:
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Text("Welcome!")
+    }
+}
+```
+
+`some View` tells Swift that `body` returns a specific view type without you writing out the full type name.$cq$, $cq$Define `ContentView: View` with a `body` that renders a `Text` displaying `"Hello, SwiftUI!"`.$cq$, $cq$Replace `"..."` inside `Text("...")` with `"Hello, SwiftUI!"`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Text("...")
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Hello, SwiftUI!","value":"$text() === \"Hello, SwiftUI!\""},{"type":"code","name":"Defines ContentView conforming to View","value":"/struct\\s+ContentView\\s*:\\s*View/"},{"type":"code","name":"Uses Text view","value":"/Text\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-modifiers-font$cq$, $cq$theory_practice$cq$, $cq$Fonts, Bold and Italic$cq$, $cq$SwiftUI styles views by chaining **modifiers** directly onto a view. Each modifier wraps the view and returns a modified version:
+
+```swift
+Text("Breaking News")
+    .font(.headline)
+    .italic()
+```
+
+Common built-in font styles include `.largeTitle`, `.title`, `.title2`, `.headline`, `.subheadline`, and `.caption`, plus `.bold()` and `.italic()`.$cq$, $cq$Update `ContentView` so `Text("CodeQuest SwiftUI")` uses `.font(.title)` and `.bold()`.$cq$, $cq$Chain `.font(.title)` and `.bold()` directly onto `Text("CodeQuest SwiftUI")`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Text("CodeQuest SwiftUI")
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Displays CodeQuest SwiftUI","value":"$text() === \"CodeQuest SwiftUI\""},{"type":"expr","name":"Applies title font and bold weight","value":"(() => { const el = $el('[data-view=\"Text\"]'); return !!el && el.style.fontSize === \"21px\" && el.style.fontWeight === \"700\"; })()"},{"type":"code","name":"Chains .font(.title) and .bold()","value":"/\\.font\\s*\\(\\s*\\.title\\s*\\)[\\s\\S]*\\.bold\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-colors-padding$cq$, $cq$theory_practice$cq$, $cq$Colors, Backgrounds and Padding$cq$, $cq$You can color text with `.foregroundStyle(.white)`, add breathing room with `.padding(16)`, fill behind a view with `.background(.blue)`, and round corners with `.cornerRadius(12)`:
+
+```swift
+Text("Featured")
+    .foregroundStyle(.white)
+    .padding(12)
+    .background(.indigo)
+    .cornerRadius(10)
+```
+
+Notice **modifier order matters**: `.padding(16)` *before* `.background(.blue)` creates space around the text inside the blue pill.$cq$, $cq$Style `Text("SwiftUI Pro")` with:
+1. `.foregroundStyle(.white)`
+2. `.padding(16)`
+3. `.background(.blue)`
+4. `.cornerRadius(12)`$cq$, $cq$Put `.padding(16)` before `.background(.blue)` and `.cornerRadius(12)` at the end.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Text("SwiftUI Pro")
+            // Add foregroundStyle, padding, background, cornerRadius
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Displays SwiftUI Pro","value":"$text() === \"SwiftUI Pro\""},{"type":"expr","name":"Applies 16px padding, background, text color, and 12px radius","value":"(() => { const el = $el('[data-view=\"Text\"]'); return !!el && el.style.padding === \"16px\" && el.style.borderRadius === \"12px\" && !!el.style.background && !!el.style.color; })()"},{"type":"code","name":"Uses padding before background","value":"/\\.padding[\\s\\S]*\\.background/"},{"type":"code","name":"Sets cornerRadius(12)","value":"/\\.cornerRadius\\s*\\(\\s*12\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sui-frames-borders$cq$, $cq$theory_practice$cq$, $cq$Frames, Borders and Opacity$cq$, $cq$Control exact dimensions with `.frame(width:height:)`, draw an outline with `.border(_:width:)`, and adjust transparency with `.opacity(_:)`:
+
+```swift
+Text("Locked")
+    .frame(width: 180, height: 48)
+    .border(.gray, width: 1)
+    .opacity(0.6)
+```
+
+You can also clip views into shapes using `.clipShape(RoundedRectangle(cornerRadius: 10))` or `.clipShape(Circle())`.$cq$, $cq$Display `Text("Status: Online")` styled with:
+1. `.frame(width: 220, height: 60)`
+2. `.border(.indigo, width: 2)`
+3. `.opacity(0.9)`$cq$, $cq$Chain `.frame(width: 220, height: 60)`, `.border(.indigo, width: 2)`, and `.opacity(0.9)` on the `Text`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Text("Status: Online")
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Displays Status: Online","value":"$text() === \"Status: Online\""},{"type":"expr","name":"Sets frame 220x60, 2px border, and 0.9 opacity","value":"(() => { const el = $el('[data-view=\"Text\"]'); return !!el && el.style.width === \"220px\" && el.style.height === \"60px\" && el.style.opacity === \"0.9\" && el.style.border.includes(\"2px\"); })()"},{"type":"code","name":"Uses frame, border, and opacity","value":"/\\.frame\\s*\\([\\s\\S]*\\.border\\s*\\([\\s\\S]*\\.opacity\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$sui-stacks$cq$, $cq$Stacks, Layout and Symbols$cq$, $cq$## Stacks, Layout and Symbols
+- `VStack(spacing: 12) { ... }` arranges children vertically; `HStack(spacing: 8) { ... }` arranges children horizontally.
+- `ZStack { ... }` layers views back-to-front (first child in back, last child on top).
+- `Spacer()` expands to push sibling views apart; `Divider()` draws a horizontal separator line.
+- Render SF Symbols with `Image(systemName: "star.fill")` and icon + text pairs with `Label("Favorites", systemImage: "heart.fill")`.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-vstack-hstack$cq$, $cq$theory_practice$cq$, $cq$VStack, HStack and Spacer$cq$, $cq$SwiftUI arranges multiple views using stack containers:
+- `VStack(spacing: 12) { ... }` stacks children **vertically**.
+- `HStack(spacing: 8) { ... }` arranges children **horizontally**.
+- `Spacer()` expands to push siblings apart, and `Divider()` draws a thin line.
+
+```swift
+VStack(spacing: 8) {
+    HStack {
+        Text("Plan")
+        Spacer()
+        Text("Pro")
+    }
+    Divider()
+    Text("Active")
+}
+```$cq$, $cq$Build a profile header inside a `VStack(spacing: 12)`:
+1. An `HStack` containing `Text("Ada Lovelace")`, `Spacer()`, and `Text("Pro")`.
+2. A `Divider()`.
+3. `Text("iOS Developer")`.$cq$, $cq$Put the `HStack`, `Divider()`, and `Text("iOS Developer")` inside `VStack(spacing: 12) { ... }`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            // Add HStack, Divider(), and Text("iOS Developer")
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders VStack containing HStack and Divider","value":"$exists('[data-view=\"VStack\"] [data-view=\"HStack\"]') && $exists('[data-view=\"VStack\"] hr')"},{"type":"expr","name":"Displays Ada Lovelace, Pro, and iOS Developer","value":"$text().includes(\"Ada Lovelace\") && $text().includes(\"Pro\") && $text().includes(\"iOS Developer\")"},{"type":"code","name":"Uses Spacer inside HStack","value":"/HStack[\\s\\S]*Spacer\\s*\\(\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-stacks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-zstack-overlay$cq$, $cq$theory_practice$cq$, $cq$Layering with ZStack$cq$, $cq$`ZStack` layers child views on top of each other along the depth (Z) axis. The **first** child sits at the back, and later children render on top:
+
+```swift
+ZStack {
+    Text("")
+        .frame(width: 160, height: 70)
+        .background(.blue)
+        .cornerRadius(12)
+    Text("Badge")
+        .foregroundStyle(.white)
+        .bold()
+}
+```$cq$, $cq$Create a `ZStack` with two layered `Text` views:
+1. Background layer: `Text("")` with `.frame(width: 180, height: 80)`, `.background(.indigo)`, and `.cornerRadius(14)`.
+2. Foreground layer: `Text("VIP Pass")` with `.foregroundStyle(.white)` and `.bold()`.$cq$, $cq$Place the styled `Text("")` box first inside `ZStack { ... }`, followed by `Text("VIP Pass")`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        ZStack {
+            // Layer background box and VIP Pass text
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses ZStack with two Text layers","value":"$els('[data-view=\"ZStack\"] [data-view=\"Text\"]').length >= 2"},{"type":"expr","name":"Displays VIP Pass","value":"$text().includes(\"VIP Pass\")"},{"type":"code","name":"Uses ZStack","value":"/ZStack\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-stacks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-images-labels$cq$, $cq$theory_practice$cq$, $cq$SF Symbols: Image and Label$cq$, $cq$SwiftUI integrates Apple's **SF Symbols** directly into `Image` and `Label`:
+- `Image(systemName: "star.fill")` renders a standalone symbol icon that you can style with `.font(...)` and `.foregroundStyle(...)`.
+- `Label("Favorites", systemImage: "heart.fill")` pairs an icon with descriptive text in a single aligned view.
+
+Popular symbol names include `"star.fill"`, `"heart.fill"`, `"flame.fill"`, `"gear"`, `"bell"`, `"person.fill"`, and `"checkmark.circle.fill"`.$cq$, $cq$Inside a `VStack(spacing: 10)`:
+1. Add `Image(systemName: "flame.fill")` with `.font(.largeTitle)` and `.foregroundStyle(.orange)`.
+2. Add `Label("Daily Streak", systemImage: "checkmark.circle.fill")`.$cq$, $cq$Use `Image(systemName: "flame.fill")` first, then `Label("Daily Streak", systemImage: "checkmark.circle.fill")` below it in the `VStack`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 10) {
+            // Add Image and Label here
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Image and Label inside VStack","value":"$exists('[data-view=\"VStack\"] [data-view=\"Image\"]') && $exists('[data-view=\"VStack\"] [data-view=\"Label\"]')"},{"type":"expr","name":"Shows flame icon and Daily Streak label","value":"$text().includes(\"🔥\") && $text().includes(\"Daily Streak\")"},{"type":"code","name":"Uses Image(systemName:) and Label(_:systemImage:)","value":"/Image\\s*\\(\\s*systemName:\\s*\"flame\\.fill\"[\\s\\S]*Label\\s*\\(\\s*\"Daily Streak\"\\s*,\\s*systemImage:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-stacks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-sui-layout$cq$, $cq$mastery$cq$, $cq$Challenge: Profile Card$cq$, $cq$Unite stacks, SF Symbols, typography, padding, rounded corners, and `.shadow()` to build a clean **Profile Card**.$cq$, $cq$Create a card in `ContentView` using a root `VStack(spacing: 12)`:
+1. Top row `HStack(spacing: 10)`:
+   - `Image(systemName: "person.fill").font(.title).foregroundStyle(.blue)`
+   - Nested `VStack(spacing: 2)` containing `Text("Alex Rivera").bold()` and `Text("SwiftUI Learner").font(.caption).foregroundStyle(.secondary)`.
+2. A `Divider()`.
+3. `Label("12 Projects", systemImage: "star.fill")`.
+4. Style the outer `VStack` with `.padding(16)`, `.background(.white)`, `.cornerRadius(14)`, and `.shadow()`.$cq$, $cq$Apply `.padding(16)`, `.background(.white)`, `.cornerRadius(14)`, and `.shadow()` to the outer `VStack(spacing: 12) { ... }`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            // Build HStack header, Divider, and Label
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Profile Card texts, icon, label, and divider","value":"$text().includes(\"Alex Rivera\") && $text().includes(\"SwiftUI Learner\") && $text().includes(\"12 Projects\") && $exists('[data-view=\"Image\"]') && $exists('[data-view=\"Label\"]') && $exists('hr')"},{"type":"expr","name":"Applies card padding, cornerRadius, and shadow on outer VStack","value":"(() => { const el = $el('[data-view=\"VStack\"]'); return !!el && el.style.padding === \"16px\" && el.style.borderRadius === \"14px\" && !!el.style.boxShadow; })()"},{"type":"code","name":"Uses HStack inside VStack","value":"/VStack[\\s\\S]*HStack/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-stacks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$sui-state$cq$, $cq$State and Interactivity$cq$, $cq$## State and Interactivity
+- Store mutable view state with `@State private var count = 0`. When `@State` changes, SwiftUI automatically re-renders `body`.
+- Create buttons with `Button("Label") { count += 1 }` or custom labels via `Button { action() } label: { Label("Like", systemImage: "heart.fill") }`.
+- Style buttons using `.buttonStyle(.borderedProminent)` or `.buttonStyle(.bordered)`.
+- Use `if / else` inside a `VStack` or `Group` to conditionally render views based on `@State`.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-state-counter$cq$, $cq$theory_practice$cq$, $cq$"@State and Button Actions"$cq$, $cq$SwiftUI views are structs, so properties cannot be mutated unless marked with `@State`:
+
+```swift
+struct CounterView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Text("Count: \(count)")
+            Button("Add") {
+                count += 1
+            }
+        }
+    }
+}
+```
+
+Whenever `@State` changes inside a `Button` action, SwiftUI automatically re-evaluates `body` and updates the screen.$cq$, $cq$Build a counter inside `VStack(spacing: 12)`:
+1. Declare `@State private var count = 0`.
+2. Display `Text("Count: \(count)")`.
+3. Add `Button("Add") { count += 1 }` and `Button("Reset") { count = 0 }`.$cq$, $cq$Use `@State private var count = 0` at the top of `ContentView` and mutate `count` inside each `Button` closure.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    // Add @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Count: 0")
+            // Add the Add and Reset buttons
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Count: 0","value":"$text().includes(\"Count: 0\")"},{"type":"expr","name":"Clicking Add twice updates to Count: 2","value":"(await $click(\"Add\"), await $click(\"Add\"), $text().includes(\"Count: 2\"))"},{"type":"expr","name":"Clicking Reset returns to Count: 0","value":"(await $click(\"Add\"), await $click(\"Reset\"), $text().includes(\"Count: 0\"))"},{"type":"code","name":"Declares @State property","value":"/@State\\s+(?:private\\s+)?var\\s+count/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-button-styles$cq$, $cq$theory_practice$cq$, $cq$Custom Button Labels and Styles$cq$, $cq$Beyond plain string buttons, SwiftUI supports custom `label:` closures and built-in `.buttonStyle(...)` modifiers:
+
+```swift
+Button {
+    likes += 1
+} label: {
+    Label("Like", systemImage: "heart.fill")
+}
+.buttonStyle(.borderedProminent)
+```
+
+Use `.buttonStyle(.borderedProminent)` for primary actions and `.buttonStyle(.bordered)` for secondary actions.$cq$, $cq$In `ContentView` with `@State private var likes = 0`:
+1. Display `Text("Likes: \(likes)")`.
+2. Add a `Button` using `label:` containing `Label("Like", systemImage: "heart.fill")` that increments `likes`, styled with `.buttonStyle(.borderedProminent)`.
+3. Add `Button("Clear") { likes = 0 }` styled with `.buttonStyle(.bordered)`.$cq$, $cq$Write `Button { likes += 1 } label: { Label("Like", systemImage: "heart.fill") }.buttonStyle(.borderedProminent)`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var likes = 0
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Likes: \(likes)")
+            // Add Like and Clear buttons
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Likes: 0 with Label inside Button","value":"$text().includes(\"Likes: 0\") && $exists('button [data-view=\"Label\"]')"},{"type":"expr","name":"Clicking Like increments and Clear resets","value":"(await $click(\"Like\"), $text().includes(\"Likes: 1\") && (await $click(\"Clear\"), $text().includes(\"Likes: 0\")))"},{"type":"code","name":"Uses .buttonStyle(.borderedProminent) and .buttonStyle(.bordered)","value":"/\\.buttonStyle\\s*\\(\\s*\\.borderedProminent\\s*\\)[\\s\\S]*\\.buttonStyle\\s*\\(\\s*\\.bordered\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-conditional-views$cq$, $cq$theory_practice$cq$, $cq$Conditional Views in body$cq$, $cq$Inside stack containers like `VStack`, SwiftUI's ViewBuilder lets you use standard `if / else` statements to show different views based on `@State`:
+
+```swift
+VStack(spacing: 10) {
+    if isExpanded {
+        Text("Details are visible")
+    } else {
+        Text("Tap to expand")
+    }
+}
+```
+
+You can also use ternary expressions (`isOnline ? "Disconnect" : "Connect"`) for dynamic button labels.$cq$, $cq$Build a connection toggle in `ContentView`:
+1. Declare `@State private var isOnline = false`.
+2. Inside `VStack(spacing: 12)`, use `if isOnline` to render `Text("Connected").foregroundStyle(.green)`, `else` render `Text("Offline").foregroundStyle(.red)`.
+3. Add `Button(isOnline ? "Disconnect" : "Connect") { isOnline = !isOnline }`.$cq$, $cq$Use `if isOnline { Text("Connected").foregroundStyle(.green) } else { Text("Offline").foregroundStyle(.red) }` inside `VStack`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var isOnline = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            // Add conditional status Text and toggle Button
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts Offline with Connect button","value":"$text().includes(\"Offline\") && !$text().includes(\"Connected\") && $text().includes(\"Connect\")"},{"type":"expr","name":"Toggles to Connected and back to Offline","value":"(await $click(\"Connect\"), $text().includes(\"Connected\") && $text().includes(\"Disconnect\") && (await $click(\"Disconnect\"), $text().includes(\"Offline\")))"},{"type":"code","name":"Uses if/else conditional view rendering","value":"/\\bif\\s+isOnline\\b[\\s\\S]*\\belse\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sui-state$cq$, $cq$mastery$cq$, $cq$Recap: Energy Tracker$cq$, $cq$Combine multiple `@State` properties, multi-branch `if / else if / else` status badges, and interactive buttons into a reactive tracker.$cq$, $cq$Build an Energy Tracker in `ContentView`:
+1. Declare `@State private var energy = 50` and `@State private var boosted = false`.
+2. Inside `VStack(spacing: 12)`:
+   - Display `Text("Energy: \(energy)%")`.
+   - Conditional status: if `energy >= 80`, show `Text("Charged").foregroundStyle(.green)`; else if `energy >= 40`, show `Text("Steady").foregroundStyle(.orange)`; else show `Text("Low").foregroundStyle(.red)`.
+   - If `boosted` is `true`, show `Label("Boost Active", systemImage: "bolt.fill")`.
+   - Add `HStack(spacing: 10)` with `Button("Boost") { energy += 30; boosted = true }` and `Button("Drain") { energy -= 20 }`.$cq$, $cq$Remember to check `if energy >= 80` before `else if energy >= 40` so 80+ matches `"Charged"`!$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var energy = 50
+    @State private var boosted = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Energy: \(energy)%")
+            // Add status badge, optional Boost Active label, and Boost/Drain buttons
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Energy: 50% and Steady without Boost Active","value":"$text().includes(\"Energy: 50%\") && $text().includes(\"Steady\") && !$text().includes(\"Boost Active\")"},{"type":"expr","name":"Clicking Boost updates to 80%, Charged, and Boost Active","value":"(await $click(\"Boost\"), $text().includes(\"Energy: 80%\") && $text().includes(\"Charged\") && $text().includes(\"Boost Active\"))"},{"type":"expr","name":"Clicking Drain drops to 30% and Low","value":"(await $click(\"Drain\"), $text().includes(\"Energy: 30%\") && $text().includes(\"Low\"))"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$sui-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$sui-inputs$cq$, $cq$Controls, Inputs and Bindings$cq$, $cq$## Controls, Inputs and Bindings
+- Prefix an `@State` property with `$` to pass a two-way binding (`$name`, `$isOn`).
+- Text inputs: `TextField("Placeholder", text: $name)` and `SecureField("Password", text: $password)`.
+- Controls: `Toggle("Label", isOn: $flag)`, `Slider(value: $val, in: 0...100)`, and `Stepper("Label", value: $count)`.
+- Group controls cleanly inside `Form { Section("Header") { ... } }`, and pass action closures (`let onTap: () -> Void`) into reusable child views.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-textfield-secure$cq$, $cq$theory_practice$cq$, $cq$TextField and SecureField$cq$, $cq$To capture user text, bind a `TextField` or `SecureField` to an `@State` string using the `$` prefix:
+
+```swift
+@State private var email = ""
+@State private var secret = ""
+
+VStack {
+    TextField("Email", text: $email)
+    SecureField("Password", text: $secret)
+}
+```
+
+`$` turns `@State` into a two-way **Binding** so typing updates the variable and changing the variable updates the field.$cq$, $cq$Inside `ContentView`:
+1. Declare `@State private var username = ""` and `@State private var password = ""`.
+2. In `VStack(spacing: 10)`:
+   - Add `TextField("Username", text: $username)`
+   - Add `SecureField("Password", text: $password)`
+   - If `username.isEmpty`, display `Text("Enter your username")`; otherwise display `Text("Welcome, \(username)")`.$cq$, $cq$Pass `$username` and `$password` (with the `$` prefix) to `text:`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var username = ""
+    @State private var password = ""
+
+    var body: some View {
+        VStack(spacing: 10) {
+            // Add TextField, SecureField, and conditional greeting Text
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders text and password inputs with initial prompt","value":"$exists('[data-view=\"TextField\"]') && $exists('input[type=\"password\"][data-view=\"SecureField\"]') && $text().includes(\"Enter your username\")"},{"type":"expr","name":"Typing username updates greeting live","value":"(await $type(\"Username\", \"SwiftDev\"), $text().includes(\"Welcome, SwiftDev\"))"},{"type":"expr","name":"Typing into password field updates input value","value":"(await $type(\"Password\", \"s3cr3t\"), $el('[data-view=\"SecureField\"]').value === \"s3cr3t\")"},{"type":"code","name":"Uses $username and $password bindings","value":"/\\$username[\\s\\S]*\\$password/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-inputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-toggle-slider-stepper$cq$, $cq$theory_practice$cq$, $cq$Toggle, Slider and Stepper$cq$, $cq$SwiftUI provides native controls that bind directly to `@State` booleans and numbers:
+- `Toggle("Dark Mode", isOn: $isDark)`
+- `Slider(value: $volume)` (ranges from `0` to `100` by default)
+- `Stepper("Seats: \(seats)", value: $seats)`
+
+Every interaction updates the bound `@State` property and refreshes `body` immediately.$cq$, $cq$Inside `ContentView`:
+1. Declare `@State private var alertsOn = true`, `@State private var volume = 50`, and `@State private var seats = 2`.
+2. Inside `VStack(spacing: 12)`:
+   - `Toggle("Notifications", isOn: $alertsOn)`
+   - `Slider(value: $volume)`
+   - `Stepper("Seats: \(seats)", value: $seats)`
+   - `Text("Summary: \(alertsOn ? "On" : "Off") | Vol \(Int(volume)) | \(seats) seats")`$cq$, $cq$Bind each control with `$alertsOn`, `$volume`, and `$seats`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var alertsOn = true
+    @State private var volume = 50
+    @State private var seats = 2
+
+    var body: some View {
+        VStack(spacing: 12) {
+            // Add Toggle, Slider, Stepper, and Summary Text
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows initial summary","value":"$text().includes(\"Summary: On | Vol 50 | 2 seats\")"},{"type":"expr","name":"Toggling Notifications updates summary to Off","value":"(await $click(\"Notifications\"), $text().includes(\"Summary: Off | Vol 50 | 2 seats\"))"},{"type":"expr","name":"Adjusting Slider updates volume","value":"(await $type('[data-view=\"Slider\"]', 80), $text().includes(\"Vol 80\"))"},{"type":"expr","name":"Clicking Stepper + increments seats","value":"(await $click('[data-view=\"Stepper\"] button:last-child'), $text().includes(\"3 seats\"))"},{"type":"code","name":"Uses Toggle, Slider, and Stepper","value":"/Toggle[\\s\\S]*Slider[\\s\\S]*Stepper/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-inputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-binding-props$cq$, $cq$theory_practice$cq$, $cq$Reusable Input Rows and Callbacks$cq$, $cq$While `@State` lives on the parent view, child views stay clean and reusable by accepting read-only `let` values and action closures (`() -> Void`):
+
+```swift
+struct ScoreRow: View {
+    let label: String
+    let value: Int
+    let onIncrement: () -> Void
+
+    var body: some View {
+        HStack {
+            Text("\(label): \(value)")
+            Spacer()
+            Button("+1") { onIncrement() }
+        }
+    }
+}
+```$cq$, $cq$1. Define `struct CounterRow: View` with `let label: String`, `let value: Int`, and `let onIncrement: () -> Void`. Its `body` renders an `HStack` containing `Text("\(label): \(value)")`, `Spacer()`, and `Button("+1") { onIncrement() }.buttonStyle(.bordered)`.
+2. In `ContentView`, keep `@State private var apples = 1` and `@State private var oranges = 2`, and inside `VStack(spacing: 12)` render:
+   - `CounterRow(label: "Apples", value: apples, onIncrement: { apples += 1 })`
+   - `CounterRow(label: "Oranges", value: oranges, onIncrement: { oranges += 1 })`
+   - `Text("Total: \(apples + oranges)")`$cq$, $cq$Pass `{ apples += 1 }` and `{ oranges += 1 }` as `onIncrement` closures from `ContentView`.$cq$, $cq$import SwiftUI
+
+struct CounterRow: View {
+    let label: String
+    let value: Int
+    let onIncrement: () -> Void
+
+    var body: some View {
+        HStack {
+            // Render label/value, Spacer, and +1 Button
+        }
+    }
+}
+
+struct ContentView: View {
+    @State private var apples = 1
+    @State private var oranges = 2
+
+    var body: some View {
+        VStack(spacing: 12) {
+            // Render two CounterRows and Total Text
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows initial counts and Total: 3","value":"$text().includes(\"Apples: 1\") && $text().includes(\"Oranges: 2\") && $text().includes(\"Total: 3\")"},{"type":"expr","name":"Clicking Apples +1 updates Apples and Total","value":"(await $click($els('button')[0] ? 'button' : '+1'), $text().includes(\"Apples: 2\") && $text().includes(\"Total: 4\"))"},{"type":"expr","name":"Clicking Oranges +1 updates Oranges and Total","value":"(await $els('button')[1].onclick(), $text().includes(\"Oranges: 3\") && $text().includes(\"Total: 4\"))"},{"type":"code","name":"Defines CounterRow subview with onIncrement callback","value":"/struct\\s+CounterRow\\s*:\\s*View[\\s\\S]*onIncrement/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-inputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-sui-forms$cq$, $cq$mastery$cq$, $cq$Challenge: Sign-Up Form$cq$, $cq$`Form` and `Section` group inputs cleanly for settings and sign-up screens, while `@State` handles live validation before submission.$cq$, $cq$Build a Sign-Up `Form` in `ContentView`:
+1. Declare `@State private var email = ""`, `@State private var password = ""`, `@State private var agreed = false`, and `@State private var submitted = false`.
+2. Inside `Form`:
+   - `Section("Account")` with `TextField("Email", text: $email)` and `SecureField("Password", text: $password)`.
+   - `Section("Preferences")` with `Toggle("Accept Terms", isOn: $agreed)`.
+   - `Button("Create Account") { if !email.isEmpty && agreed { submitted = true } }.buttonStyle(.borderedProminent)`
+   - If `submitted` is `true`, render `Text("Account ready for \(email)")`.$cq$, $cq$Only set `submitted = true` when `!email.isEmpty && agreed`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var email = ""
+    @State private var password = ""
+    @State private var agreed = false
+    @State private var submitted = false
+
+    var body: some View {
+        Form {
+            // Add Account Section, Preferences Section, Button, and confirmation Text
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Does not submit when email is empty or terms unchecked","value":"(await $click(\"Create Account\"), !$text().includes(\"Account ready\"))"},{"type":"expr","name":"Submits when email provided and terms accepted","value":"(await $type(\"Email\", \"ada@swift.dev\"), await $click(\"Accept Terms\"), await $click(\"Create Account\"), $text().includes(\"Account ready for ada@swift.dev\"))"},{"type":"code","name":"Uses Form and Section","value":"/Form[\\s\\S]*Section\\s*\\(\\s*\"Account\"[\\s\\S]*Section\\s*\\(\\s*\"Preferences\"/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-inputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$sui-lists$cq$, $cq$Lists, ForEach and Sections$cq$, $cq$## Lists, ForEach and Sections
+- Repeat views over ranges (`ForEach(1...3, id: \.self) { n in ... }`) or arrays (`ForEach(items, id: \.self) { item in ... }`).
+- `List(items, id: \.self) { item in ... }` renders scrollable rows automatically.
+- Organize static or dynamic rows into titled groups with `Section("Header") { ... }`.
+- Mutate `@State` arrays inside button actions (`items.append(x)`, `items.remove(at: idx)`) to update lists live.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-foreach-ranges$cq$, $cq$theory_practice$cq$, $cq$ForEach with Ranges and Arrays$cq$, $cq$`ForEach` generates views dynamically from a range or an array:
+
+```swift
+VStack {
+    ForEach(1...3, id: \.self) { number in
+        Text("Item \(number)")
+    }
+}
+```
+
+Use `id: \.self` when iterating simple hashable values like `Int` ranges or `String` arrays.$cq$, $cq$Inside `ContentView`, given `let levels = ["Basics", "State", "Lists"]`:
+1. Use a `VStack(spacing: 8)`.
+2. Render `ForEach(1...3, id: \.self) { step in Text("Step \(step)") }`.
+3. Render `ForEach(levels, id: \.self) { level in Text(level) }`.$cq$, $cq$Put both `ForEach` blocks inside the `VStack(spacing: 8)`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    let levels = ["Basics", "State", "Lists"]
+
+    var body: some View {
+        VStack(spacing: 8) {
+            // Add ForEach over 1...3 and ForEach over levels
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Step 1..3 and all three level names","value":"[\"Step 1\", \"Step 2\", \"Step 3\", \"Basics\", \"State\", \"Lists\"].every(s => $text().includes(s))"},{"type":"code","name":"Uses two ForEach loops","value":"/ForEach[\\s\\S]*ForEach/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-list-dynamic$cq$, $cq$theory_practice$cq$, $cq$Dynamic Lists: Adding and Removing$cq$, $cq$Combine `@State` arrays with `List` to display data that grows and shrinks as the user interacts:
+
+```swift
+List(tasks) { task in
+    Text(task)
+}
+```
+
+Inside button actions, call `tasks.append(newTask)` to add items or `tasks.remove(at: index)` to delete items.$cq$, $cq$Build an interactive task list in `ContentView`:
+1. Declare `@State private var taskText = ""` and `@State private var tasks = ["Read docs", "Build view"]`.
+2. Inside `VStack(spacing: 10)`:
+   - `HStack` with `TextField("New task", text: $taskText)` and `Button("Add") { if !taskText.isEmpty { tasks.append(taskText); taskText = "" } }.buttonStyle(.borderedProminent)`
+   - `List(tasks) { item in Text(item) }`
+   - `Button("Clear Last") { if !tasks.isEmpty { tasks.remove(at: tasks.count - 1) } }`$cq$, $cq$Remember to clear `taskText = ""` right after `tasks.append(taskText)`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var taskText = ""
+    @State private var tasks = ["Read docs", "Build view"]
+
+    var body: some View {
+        VStack(spacing: 10) {
+            // Add input HStack, List, and Clear Last button
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Displays initial tasks","value":"$text().includes(\"Read docs\") && $text().includes(\"Build view\") && $exists('[data-view=\"List\"]')"},{"type":"expr","name":"Adding a task appends it to the list and clears input","value":"(await $type(\"New task\", \"Ship app\"), await $click(\"Add\"), $text().includes(\"Ship app\") && $el('[data-view=\"TextField\"]').value === \"\")"},{"type":"expr","name":"Clicking Clear Last removes the last item","value":"(await $click(\"Clear Last\"), $text().includes(\"Read docs\") && !$text().includes(\"Build view\"))"},{"type":"code","name":"Uses List with tasks","value":"/List\\s*\\(\\s*tasks/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-sections-cards$cq$, $cq$theory_practice$cq$, $cq$Grouped Sections and List Rows$cq$, $cq$Inside a `List`, `Section("Title") { ... }` groups related rows under a clear uppercase header:
+
+```swift
+List {
+    Section("General") {
+        Label("Profile", systemImage: "person.fill")
+        Label("Notifications", systemImage: "bell")
+    }
+}
+```$cq$, $cq$Create a `List` in `ContentView` with two sections:
+1. `Section("Account")` containing `Label("Profile", systemImage: "person.fill")` and `Label("Alerts", systemImage: "bell")`.
+2. `Section("Support")` containing `Label("Settings", systemImage: "gear")` and `Text("Version 1.0")`.$cq$, $cq$Place both `Section("...") { ... }` blocks directly inside `List { ... }`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        List {
+            // Add Account and Support sections
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders List with two Sections","value":"$exists('[data-view=\"List\"]') && $els('[data-view=\"Section\"]').length === 2"},{"type":"expr","name":"Displays section headers and row labels","value":"[\"Account\", \"Profile\", \"Alerts\", \"Support\", \"Settings\", \"Version 1.0\"].every(s => $text().includes(s))"},{"type":"code","name":"Uses Section inside List","value":"/List[\\s\\S]*Section\\s*\\(\\s*\"Account\"[\\s\\S]*Section\\s*\\(\\s*\"Support\"/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-sui-lists$cq$, $cq$mastery$cq$, $cq$Recap: Grocery Checklist$cq$, $cq$Combine a custom model `struct`, `@State` array mutation, `List`, `ForEach`, `HStack`, and `Button` actions to build an interactive checklist.$cq$, $cq$1. Define `struct GroceryItem { let id: Int; let name: String; var done: Bool }`.
+2. In `ContentView`, start with:
+   `@State private var items = [GroceryItem(id: 1, name: "Apples", done: false), GroceryItem(id: 2, name: "Milk", done: true)]`
+3. Inside `VStack(spacing: 10)`:
+   - Display `Text("Remaining: \(items.filter { !$0.done }.count)")`
+   - Render `List` with `ForEach(0..<items.count, id: \.self) { idx in ... }`:
+     Inside each row `HStack`:
+     - `Image(systemName: items[idx].done ? "checkmark.circle.fill" : "plus.circle")`
+     - `Text(items[idx].name)`
+     - `Spacer()`
+     - `Button(items[idx].done ? "Undo" : "Done") { items[idx].done = !items[idx].done }`$cq$, $cq$Use `ForEach(0..<items.count, id: \.self) { idx in ... }` so clicking the row button can toggle `items[idx].done = !items[idx].done`.$cq$, $cq$import SwiftUI
+
+struct GroceryItem {
+    let id: Int
+    let name: String
+    var done: Bool
+}
+
+struct ContentView: View {
+    @State private var items = [
+        GroceryItem(id: 1, name: "Apples", done: false),
+        GroceryItem(id: 2, name: "Milk", done: true)
+    ]
+
+    var body: some View {
+        VStack(spacing: 10) {
+            // Show Remaining count and List with toggleable GroceryItems
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Remaining: 1 and both items","value":"$text().includes(\"Remaining: 1\") && $text().includes(\"Apples\") && $text().includes(\"Milk\")"},{"type":"expr","name":"Clicking Done marks Apples complete and sets Remaining: 0","value":"(await $click(\"Done\"), $text().includes(\"Remaining: 0\") && !$text().includes(\"Done\"))"},{"type":"expr","name":"Clicking Undo marks Milk incomplete and sets Remaining: 2","value":"(await $click(\"Undo\"), $text().includes(\"Remaining: 2\"))"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$sui-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$sui-navigation$cq$, $cq$Navigation and Sheets$cq$, $cq$## Navigation and Sheets
+- Wrap a screen in `NavigationStack { ... }` and set the bar title with `.navigationTitle("Title")` on its inner root view.
+- Push a new destination screen with `NavigationLink("Open") { DetailView() }`; SwiftUI provides the Back button automatically.
+- Present modal overlays with `.sheet(isPresented: $showSheet) { SheetContent() }` and dismiss by setting `showSheet = false`.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-navigation-stack$cq$, $cq$theory_practice$cq$, $cq$NavigationStack and navigationTitle$cq$, $cq$`NavigationStack` provides a navigation bar at the top of your screen and manages a stack of pushed screens. Attach `.navigationTitle("Title")` to the root view *inside* the `NavigationStack`:
+
+```swift
+NavigationStack {
+    VStack {
+        Text("Hello")
+    }
+    .navigationTitle("Home")
+}
+```$cq$, $cq$Wrap a `VStack(spacing: 10)` inside `NavigationStack`:
+1. Put `Text("Welcome Home")` and `Text("Choose an option below")` inside the `VStack`.
+2. Attach `.navigationTitle("Dashboard")` to the `VStack`.$cq$, $cq$Put `.navigationTitle("Dashboard")` on the `VStack`, inside `NavigationStack { ... }`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            // Add VStack with texts and .navigationTitle("Dashboard")
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders NavigationStack with Dashboard title and content","value":"$exists('[data-view=\"NavigationStack\"]') && $text().includes(\"Dashboard\") && $text().includes(\"Welcome Home\") && $text().includes(\"Choose an option below\") && $navDepth() === 1"},{"type":"code","name":"Uses NavigationStack and .navigationTitle","value":"/NavigationStack[\\s\\S]*\\.navigationTitle\\s*\\(\\s*\"Dashboard\"\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-navigation-link$cq$, $cq$theory_practice$cq$, $cq$NavigationLink and Destination Views$cq$, $cq$Use `NavigationLink` inside a `NavigationStack` to push a new screen onto the stack when tapped. SwiftUI automatically adds a Back button on the destination screen:
+
+```swift
+NavigationStack {
+    List {
+        NavigationLink("About") {
+            Text("About this app")
+                .navigationTitle("About")
+        }
+    }
+    .navigationTitle("Menu")
+}
+```$cq$, $cq$Build a `NavigationStack` containing a `List` with `.navigationTitle("Menu")` and two `NavigationLink` rows:
+1. `NavigationLink("Profile") { Text("User Profile Page").navigationTitle("Profile") }`
+2. `NavigationLink("Settings") { Text("App Settings Page").navigationTitle("Settings") }`$cq$, $cq$Place both `NavigationLink`s inside `List { ... }` and set `.navigationTitle("Menu")` on the `List`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                // Add Profile and Settings NavigationLinks
+            }
+            .navigationTitle("Menu")
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at depth 1 on Menu","value":"$navDepth() === 1 && $text().includes(\"Menu\") && $els('[data-view=\"NavigationLink\"]').length === 2"},{"type":"expr","name":"Clicking Profile pushes to depth 2 and Back returns to Menu","value":"(await $click(\"Profile\"), $navDepth() === 2 && $text().includes(\"User Profile Page\") && (await $click(\"Back\"), $navDepth() === 1 && $text().includes(\"Menu\")))"},{"type":"expr","name":"Clicking Settings opens App Settings Page","value":"(await $click(\"Settings\"), $navDepth() === 2 && $text().includes(\"App Settings Page\"))"},{"type":"code","name":"Uses NavigationLink","value":"/NavigationLink\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-sheets-presentation$cq$, $cq$theory_practice$cq$, $cq$Modal Sheets with .sheet(isPresented:)$cq$, $cq$Present temporary modal screens using `.sheet(isPresented: $showSheet) { ... }`. When the bound `@State` boolean becomes `true`, SwiftUI slides up the sheet; setting it back to `false` dismisses it:
+
+```swift
+Button("Help") { showHelp = true }
+    .sheet(isPresented: $showHelp) {
+        VStack {
+            Text("Need a hand?")
+            Button("Close") { showHelp = false }
+        }
+    }
+```$cq$, $cq$In `ContentView`:
+1. Declare `@State private var showInfo = false`.
+2. Inside `VStack(spacing: 12)`, render `Text("Main Screen")` and `Button("Open Sheet") { showInfo = true }.buttonStyle(.borderedProminent)`.
+3. Attach `.sheet(isPresented: $showInfo)` to the `VStack` containing a `VStack(spacing: 10)` with `Text("Quick Help")` and `Button("Dismiss") { showInfo = false }`.$cq$, $cq$Pass `$showInfo` to `.sheet(isPresented: $showInfo)` and set `showInfo = false` inside the `Dismiss` button.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var showInfo = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Main Screen")
+            Button("Open Sheet") {
+                showInfo = true
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        // Attach .sheet(isPresented: $showInfo) here
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sheet is hidden initially","value":"!$exists('[data-view=\"Sheet\"]') && $text().includes(\"Main Screen\")"},{"type":"expr","name":"Clicking Open Sheet presents Sheet with Quick Help","value":"(await $click(\"Open Sheet\"), $exists('[data-view=\"Sheet\"]') && $text().includes(\"Quick Help\"))"},{"type":"expr","name":"Clicking Dismiss closes the Sheet","value":"(await $click(\"Open Sheet\"), await $click(\"Dismiss\"), !$exists('[data-view=\"Sheet\"]'))"},{"type":"code","name":"Uses .sheet(isPresented:)","value":"/\\.sheet\\s*\\(\\s*isPresented:\\s*\\$showInfo/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$sui-architecture$cq$, $cq$Subviews, Scrolling and Filtering$cq$, $cq$## Subviews, Scrolling and Filtering
+- Extract repeated UI blocks into dedicated `struct MyCard: View` components with `let` inputs and `() -> Void` callbacks.
+- Wrap tall content in `ScrollView { VStack(spacing: 12) { ... } }` so users can scroll smoothly.
+- Derive filtered lists with computed properties (`var filtered: [Item] { ... }`) instead of duplicating `@State` arrays.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-extracted-subviews$cq$, $cq$theory_practice$cq$, $cq$Extracting Reusable Subviews$cq$, $cq$When a `body` grows large, extract repeated cards or rows into small `View` structs with stored `let` properties:
+
+```swift
+struct TagBadge: View {
+    let text: String
+    let color: Color
+
+    var body: some View {
+        Text(text)
+            .foregroundStyle(color)
+            .padding(8)
+            .border(color, width: 1)
+    }
+}
+```$cq$, $cq$1. Define `struct StatCard: View` with `let title: String`, `let value: String`, and `let accent: Color`.
+   Its `body` renders a `VStack(spacing: 4)` containing:
+   - `Text(title).font(.caption).foregroundStyle(.secondary)`
+   - `Text(value).font(.title2).bold().foregroundStyle(accent)`
+   Styled with `.padding(12)`, `.background(.white)`, `.cornerRadius(10)`, and `.border(accent, width: 1)`.
+2. In `ContentView`, render an `HStack(spacing: 12)` containing:
+   - `StatCard(title: "XP", value: "120", accent: .blue)`
+   - `StatCard(title: "Streak", value: "7d", accent: .orange)`$cq$, $cq$Place `.padding(12)`, `.background(.white)`, `.cornerRadius(10)`, and `.border(accent, width: 1)` on the `VStack` inside `StatCard.body`.$cq$, $cq$import SwiftUI
+
+// Define struct StatCard: View
+
+struct ContentView: View {
+    var body: some View {
+        HStack(spacing: 12) {
+            // Render two StatCard views
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders two StatCard blocks inside HStack","value":"$els('[data-view=\"HStack\"] > [data-view=\"VStack\"]').length === 2"},{"type":"expr","name":"Displays XP 120 and Streak 7d","value":"$text().includes(\"XP\") && $text().includes(\"120\") && $text().includes(\"Streak\") && $text().includes(\"7d\")"},{"type":"code","name":"Defines StatCard subview","value":"/struct\\s+StatCard\\s*:\\s*View/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-scrollview$cq$, $cq$theory_practice$cq$, $cq$ScrollView and Card Feeds$cq$, $cq$Unlike `List`, `ScrollView` gives you full control over card spacing and custom styling without default list row borders:
+
+```swift
+ScrollView {
+    VStack(spacing: 12) {
+        ForEach(items, id: \.self) { item in
+            Text(item)
+                .padding(12)
+                .background(.white)
+                .cornerRadius(10)
+        }
+    }
+}
+```$cq$, $cq$Given `let articles = ["Swift Basics", "View Modifiers", "State Flow", "Navigation"]` in `ContentView`:
+1. Wrap a `VStack(spacing: 10)` inside a `ScrollView`.
+2. Inside the `VStack`, use `ForEach(articles, id: \.self) { title in ... }` to render each item as an `HStack(spacing: 8)` with `Image(systemName: "bolt.fill").foregroundStyle(.blue)` and `Text(title).bold()`, styled with `.padding(10)`, `.background(.white)`, and `.cornerRadius(8)`.$cq$, $cq$Put `VStack(spacing: 10)` inside `ScrollView { ... }` and place `ForEach(articles, id: \.self)` inside the `VStack`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    let articles = ["Swift Basics", "View Modifiers", "State Flow", "Navigation"]
+
+    var body: some View {
+        ScrollView {
+            // Add VStack and ForEach over articles
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders ScrollView containing 4 article rows","value":"$exists('[data-view=\"ScrollView\"]') && $els('[data-view=\"ScrollView\"] [data-view=\"HStack\"]').length === 4"},{"type":"expr","name":"Displays all four article titles","value":"[\"Swift Basics\", \"View Modifiers\", \"State Flow\", \"Navigation\"].every(a => $text().includes(a))"},{"type":"code","name":"Uses ScrollView and ForEach","value":"/ScrollView[\\s\\S]*ForEach/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-computed-filter$cq$, $cq$theory_practice$cq$, $cq$Computed Properties for Filtering$cq$, $cq$Instead of storing a second `@State` array for search results, derive filtered data with a **computed property**:
+
+```swift
+@State private var query = ""
+let items = ["Swift", "SwiftUI", "UIKit"]
+
+var filteredItems: [String] {
+    if query.isEmpty { return items }
+    return items.filter { $0.lowercased().contains(query.lowercased()) }
+}
+```
+
+Whenever `query` changes, `body` reads `filteredItems` and updates automatically with zero sync bugs.$cq$, $cq$In `ContentView` with `@State private var query = ""` and `let courses = ["SwiftUI", "Swift Core", "UIKit", "Combine"]`:
+1. Add a computed property `var matchingCourses: [String]` that returns `courses` when `query.isEmpty`, or `courses.filter { $0.lowercased().contains(query.lowercased()) }` otherwise.
+2. Inside `VStack(spacing: 10)`, render `TextField("Search courses", text: $query)` and `List(self.matchingCourses) { name in Text(name) }`.$cq$, $cq$Define `var matchingCourses: [String] { ... }` above `var body: some View`, then pass `self.matchingCourses` to `List`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var query = ""
+    let courses = ["SwiftUI", "Swift Core", "UIKit", "Combine"]
+
+    // Add computed property matchingCourses
+
+    var body: some View {
+        VStack(spacing: 10) {
+            TextField("Search courses", text: $query)
+            // Render List of self.matchingCourses
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows all four courses initially","value":"[\"SwiftUI\", \"Swift Core\", \"UIKit\", \"Combine\"].every(c => $text().includes(c))"},{"type":"expr","name":"Typing swift filters to SwiftUI and Swift Core","value":"(await $type(\"Search courses\", \"swift\"), $text().includes(\"SwiftUI\") && $text().includes(\"Swift Core\") && !$text().includes(\"UIKit\") && !$text().includes(\"Combine\"))"},{"type":"code","name":"Defines computed property matchingCourses","value":"/var\\s+matchingCourses\\s*:\\s*\\[String\\]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$sui-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-sui-architecture$cq$, $cq$mastery$cq$, $cq$Challenge: Task Filter Dashboard$cq$, $cq$Combine a model `struct`, an extracted row subview, a computed filter property, and `@State` toggling into a clean task dashboard.$cq$, $cq$1. Define `struct TaskItem { let id: Int; let title: String; var completed: Bool }`.
+2. Define `struct TaskRow: View` with `let item: TaskItem` and `let onToggle: () -> Void` rendering an `HStack` with:
+   - `Image(systemName: item.completed ? "checkmark.circle.fill" : "plus.circle")`
+   - `Text(item.title)`
+   - `Spacer()`
+   - `Button(item.completed ? "Reopen" : "Complete") { onToggle() }`
+3. In `ContentView`:
+   - `@State private var tasks = [TaskItem(id: 1, title: "Design UI", completed: false), TaskItem(id: 2, title: "Write Tests", completed: true)]`
+   - `@State private var hideCompleted = false`
+   - Computed `var visibleTasks: [TaskItem]` returning `hideCompleted ? tasks.filter { !$0.completed } : tasks`
+   - Helper `func toggleTask(_ id: Int)` that flips `completed` for the matching task in `tasks`
+   - `VStack(spacing: 10)` containing `Toggle("Hide Completed", isOn: $hideCompleted)` and `List` with `ForEach(visibleTasks, id: \.id) { item in TaskRow(item: item, onToggle: { toggleTask(item.id) }) }`.$cq$, $cq$Toggle by `item.id` inside `toggleTask(_ id: Int)` so filtering doesn't shift array indices!$cq$, $cq$import SwiftUI
+
+struct TaskItem {
+    let id: Int
+    let title: String
+    var completed: Bool
+}
+
+// Define struct TaskRow: View
+
+struct ContentView: View {
+    @State private var tasks = [
+        TaskItem(id: 1, title: "Design UI", completed: false),
+        TaskItem(id: 2, title: "Write Tests", completed: true)
+    ]
+    @State private var hideCompleted = false
+
+    // Add visibleTasks and toggleTask
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Toggle("Hide Completed", isOn: $hideCompleted)
+            // Render List of TaskRows
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows both tasks initially","value":"$text().includes(\"Design UI\") && $text().includes(\"Write Tests\")"},{"type":"expr","name":"Toggling Hide Completed hides Write Tests","value":"(await $click(\"Hide Completed\"), $text().includes(\"Design UI\") && !$text().includes(\"Write Tests\"))"},{"type":"expr","name":"Clicking Complete marks Design UI as Reopen","value":"(await $click('button'), !$els('button').some(b => b.textContent.trim() === \"Complete\") && $els('button').filter(b => b.textContent.trim() === \"Reopen\").length === 2)"},{"type":"code","name":"Extracts TaskRow subview","value":"/struct\\s+TaskRow\\s*:\\s*View/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$sui-reading$cq$, $cq$Reading SwiftUI Code$cq$, $cq$## Reading SwiftUI Code
+- Start at `ContentView.swift` and trace helper models, row subviews, and `@State` properties.
+- Check common bugs: missing `@State`, passing a plain value instead of a `$` binding to `TextField`/`Toggle`, or missing validation before mutating state.
+- Extract duplicated `HStack`/`VStack` blocks into small reusable `View` structs.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$sui-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File SwiftUI App$cq$, $cq$Multi-file SwiftUI projects keep data models in dedicated files like `Models.swift` and UI screens in `ContentView.swift`:
+- `Models.swift` defines `struct Book` and a helper `Book.samples()`
+- `ContentView.swift` imports `SwiftUI` and renders the books in a `List`$cq$, $cq$Read `Models.swift` and `ContentView.swift`, then complete `ContentView.swift`:
+1. Store `let books = Book.samples()`.
+2. Inside `VStack(spacing: 10)`, display `Text("Library (\(books.count))").font(.title)` and a `List(books, id: \.id)` where each row renders `Text("\(book.title) — \(book.author)")`.$cq$, $cq$Call `Book.samples()` from `Models.swift` and format each row string with `\(book.title) — \(book.author)`.$cq$, $cq$==> ContentView.swift <==
+import SwiftUI
+
+struct ContentView: View {
+    let books = Book.samples()
+
+    var body: some View {
+        VStack(spacing: 10) {
+            // Render Library title count and List of books
+        }
+    }
+}
+
+==> Models.swift <==
+struct Book {
+    let id: Int
+    let title: String
+    let author: String
+
+    static func samples() -> [Book] {
+        return [
+            Book(id: 1, title: "Swift Mastery", author: "L. Chen"),
+            Book(id: 2, title: "Declarative UI", author: "M. Patel")
+        ]
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Displays Library (2) header","value":"$text().includes(\"Library (2)\")"},{"type":"expr","name":"Lists both books with title and author","value":"$text().includes(\"Swift Mastery — L. Chen\") && $text().includes(\"Declarative UI — M. Patel\") && $exists('[data-view=\"List\"]')"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sui-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$sui-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the Broken State & Binding Bugs$cq$, $cq$Two classic SwiftUI mistakes silently break interactivity:
+1. Forgetting `@State` on a mutable view property — the button changes nothing on screen.
+2. Passing a read-only `name` instead of `$name` to `TextField` — typing cannot update the bound state.$cq$, $cq$Inspect `ContentView.swift` and fix both bugs:
+1. Mark `clicks` with `@State` so tapping `"Tap"` updates `Clicks: ...`.
+2. Fix `TextField("Your name", text: ...)` to pass `$name` so typing updates `Hello, ...`.$cq$, $cq$Change `var clicks = 0` to `@State private var clicks = 0`, and change `text: name` to `text: $name`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var name = ""
+    var clicks = 0
+
+    var body: some View {
+        VStack(spacing: 10) {
+            TextField("Your name", text: name)
+            Text("Hello, \(name)")
+            Text("Clicks: \(clicks)")
+            Button("Tap") {
+                clicks += 1
+            }
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing name updates greeting","value":"(await $type(\"Your name\", \"Maya\"), $text().includes(\"Hello, Maya\"))"},{"type":"expr","name":"Clicking Tap twice updates Clicks: 2","value":"(await $click(\"Tap\"), await $click(\"Tap\"), $text().includes(\"Clicks: 2\"))"},{"type":"code","name":"Marks clicks with @State","value":"/@State\\s+(?:private\\s+)?var\\s+clicks/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sui-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$sui-reading-3$cq$, $cq$theory_practice$cq$, $cq$Extract Duplicated Rows Into a Subview$cq$, $cq$Duplicating identical `HStack` row layouts makes screens hard to maintain. Extracting a shared `MetricRow` subview keeps formatting consistent across every row.$cq$, $cq$Refactor `ContentView.swift`:
+1. Define `struct MetricRow: View` with `let icon: String`, `let title: String`, and `let value: String` rendering the shared `HStack` (`Image(systemName: icon)`, `Text(title)`, `Spacer()`, `Text(value).bold()`).
+2. Replace the three duplicated `HStack` blocks in `ContentView` with `MetricRow` calls for `"Steps"` (`"8,400"`), `"Calories"` (`"420"`), and `"Minutes"` (`"45"`).$cq$, $cq$Keep the exact same `icon`, `title`, and `value` strings while moving the `HStack` layout into `MetricRow`.$cq$, $cq$import SwiftUI
+
+// Extract struct MetricRow: View here
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Image(systemName: "flame.fill")
+                Text("Steps")
+                Spacer()
+                Text("8,400").bold()
+            }
+            HStack {
+                Image(systemName: "bolt.fill")
+                Text("Calories")
+                Spacer()
+                Text("420").bold()
+            }
+            HStack {
+                Image(systemName: "star.fill")
+                Text("Minutes")
+                Spacer()
+                Text("45").bold()
+            }
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders all three metric rows with icons and values","value":"$els('[data-view=\"HStack\"]').length === 3 && $text().includes(\"Steps\") && $text().includes(\"8,400\") && $text().includes(\"Calories\") && $text().includes(\"420\") && $text().includes(\"Minutes\") && $text().includes(\"45\")"},{"type":"code","name":"Defines MetricRow and uses it three times","value":"/struct\\s+MetricRow\\s*:\\s*View[\\s\\S]*MetricRow\\s*\\([\\s\\S]*MetricRow\\s*\\([\\s\\S]*MetricRow\\s*\\(/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sui-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$sui-reading-4$cq$, $cq$theory_practice$cq$, $cq$Add Validation to an Existing Form$cq$, $cq$Before appending user input to `@State` arrays, validate the input and surface a clear inline error message when it is blank.$cq$, $cq$In `ContentView.swift`, `saveNote()` currently appends even when `draft` is empty:
+1. Update `saveNote()` so if `draft.isEmpty`, it sets `errorMessage = "Note cannot be empty"` and returns early.
+2. Otherwise clear `errorMessage = ""`, append `draft` to `notes`, and reset `draft = ""`.
+3. In `body`, when `!errorMessage.isEmpty`, display `Text(errorMessage).foregroundStyle(.red)`.$cq$, $cq$Use `if draft.isEmpty { errorMessage = "Note cannot be empty"; return }` at the start of `saveNote()`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var draft = ""
+    @State private var notes = ["First note"]
+    @State private var errorMessage = ""
+
+    func saveNote() {
+        // Add empty-draft validation here
+        notes.append(draft)
+        draft = ""
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            TextField("Write a note", text: $draft)
+            Button("Save") {
+                saveNote()
+            }
+            // Show errorMessage when non-empty
+            List(notes) { note in
+                Text(note)
+            }
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows validation error when saving blank note","value":"(await $click(\"Save\"), $text().includes(\"Note cannot be empty\") && $els('[data-view=\"List\"] > div').length === 1)"},{"type":"expr","name":"Valid note clears error and appends to list","value":"(await $click(\"Save\"), await $type(\"Write a note\", \"Buy milk\"), await $click(\"Save\"), !$text().includes(\"Note cannot be empty\") && $text().includes(\"Buy milk\") && $els('[data-view=\"List\"] > div').length === 2)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$sui-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$sui-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `TextField`, `@State`, computed properties, `ForEach`/`List`, `Form`, `NavigationStack`, and `.sheet(isPresented:)` into complete single-screen and multi-screen apps.
+- Keep derived totals and filtered views as computed properties on the `View`.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-sui-tip-calculator$cq$, $cq$mastery$cq$, $cq$Challenge: Tip Calculator$cq$, $cq$Combine `TextField`, preset selection buttons, computed properties, and currency formatting into a responsive **Tip Calculator**.$cq$, $cq$Build `ContentView`:
+1. `@State private var billText = "100"` and `@State private var tipPercent = 15`.
+2. Computed properties:
+   - `var billAmount: Double { Double(billText) ?? 0 }`
+   - `var tipAmount: Double { billAmount * Double(tipPercent) / 100 }`
+   - `var totalAmount: Double { billAmount + tipAmount }`
+3. Helper `func formatMoney(_ amount: Double) -> String` formatting cents to `"$115.00"`.
+4. Inside `VStack(spacing: 12)`:
+   - `TextField("Bill amount", text: $billText)`
+   - `HStack(spacing: 8)` with `Button("10%") { tipPercent = 10 }`, `Button("15%") { tipPercent = 15 }`, `Button("20%") { tipPercent = 20 }`
+   - `Text("Tip (\(tipPercent)%): \(formatMoney(tipAmount))")`
+   - `Text("Total: \(formatMoney(totalAmount))").font(.title2).bold()`$cq$, $cq$Convert dollars to integer cents (`let cents = Int(amount * 100 + 0.5)`), then build `"$\(cents / 100).\(pad)"`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var billText = "100"
+    @State private var tipPercent = 15
+
+    // Add billAmount, tipAmount, totalAmount, and formatMoney
+
+    var body: some View {
+        VStack(spacing: 12) {
+            TextField("Bill amount", text: $billText)
+            // Add 10%, 15%, 20% buttons and Tip/Total texts
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows initial 15% tip on 100","value":"$text().includes(\"Tip (15%): $15.00\") && $text().includes(\"Total: $115.00\")"},{"type":"expr","name":"Updating bill to 80 and selecting 20% updates tip and total","value":"(await $type(\"Bill amount\", \"80\"), await $click('button:nth-of-type(3)'), $text().includes(\"Tip (20%): $16.00\") && $text().includes(\"Total: $96.00\"))"},{"type":"expr","name":"Selecting 10% on 50 yields $5.00 tip and $55.00 total","value":"(await $type(\"Bill amount\", \"50\"), await $click('button:nth-of-type(1)'), $text().includes(\"Tip (10%): $5.00\") && $text().includes(\"Total: $55.00\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-sui-notes-list$cq$, $cq$mastery$cq$, $cq$Challenge: Quick Notes App$cq$, $cq$Combine `NavigationStack`, search filtering, `List`, and a modal `.sheet(isPresented:)` composer into a complete **Quick Notes** app.$cq$, $cq$Build `ContentView`:
+1. `@State private var notes = ["SwiftUI Layout", "State & Bindings"]`, `@State private var searchText = ""`, `@State private var showComposer = false`, `@State private var newNote = ""`.
+2. Computed `var filteredNotes: [String]` filtering by `searchText` (case-insensitive).
+3. Inside `NavigationStack`:
+   - `VStack(spacing: 10)` with `.navigationTitle("Notes")` containing:
+     - `TextField("Search notes", text: $searchText)`
+     - `Button("New Note") { showComposer = true }.buttonStyle(.borderedProminent)`
+     - `List(filteredNotes, id: \.self) { note in Text(note) }`
+   - Attach `.sheet(isPresented: $showComposer)` containing a `VStack(spacing: 10)` with `TextField("Note title", text: $newNote)` and `Button("Add Note")` that appends `newNote` (if non-empty), clears `newNote = ""`, and closes the sheet (`showComposer = false`).$cq$, $cq$Put `.sheet(isPresented: $showComposer)` on the `VStack` inside `NavigationStack`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var notes = ["SwiftUI Layout", "State & Bindings"]
+    @State private var searchText = ""
+    @State private var showComposer = false
+    @State private var newNote = ""
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 10) {
+                // Add search TextField, New Note button, and filtered List
+            }
+            .navigationTitle("Notes")
+            // Attach .sheet(isPresented: $showComposer)
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows Notes title and both initial notes","value":"$text().includes(\"Notes\") && $text().includes(\"SwiftUI Layout\") && $text().includes(\"State & Bindings\")"},{"type":"expr","name":"Search filters notes cleanly","value":"(await $type(\"Search notes\", \"State\"), !$text().includes(\"SwiftUI Layout\") && $text().includes(\"State & Bindings\"))"},{"type":"expr","name":"Adding a note via sheet appends it and closes the sheet","value":"(await $click(\"New Note\"), $exists('[data-view=\"Sheet\"]') && (await $type(\"Note title\", \"Navigation\"), await $click(\"Add Note\"), !$exists('[data-view=\"Sheet\"]') && $text().includes(\"Navigation\")))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-sui-settings-form$cq$, $cq$mastery$cq$, $cq$Challenge: App Settings Form$cq$, $cq$Combine `NavigationStack`, `Form`, `Section`, `TextField`, `Toggle`, `Stepper`, and a `NavigationLink` summary screen.$cq$, $cq$Build `ContentView`:
+1. `@State private var displayName = "Guest"`, `@State private var darkMode = false`, `@State private var dailyGoal = 3`.
+2. Wrap a `Form` inside `NavigationStack` with `.navigationTitle("Settings")`:
+   - `Section("Profile")`: `TextField("Display Name", text: $displayName)`
+   - `Section("Preferences")`: `Toggle("Dark Mode", isOn: $darkMode)` and `Stepper("Daily Goal: \(dailyGoal)", value: $dailyGoal)`
+   - `Section("About")`: `NavigationLink("Summary")` pushing a `VStack(spacing: 8)` with:
+     - `Text("User: \(displayName)")`
+     - `Text("Theme: \(darkMode ? "Dark" : "Light")")`
+     - `Text("Goal: \(dailyGoal)/day")`
+     and `.navigationTitle("Summary")`.$cq$, $cq$Put `.navigationTitle("Summary")` on the destination `VStack` inside `NavigationLink("Summary") { ... }`.$cq$, $cq$import SwiftUI
+
+struct ContentView: View {
+    @State private var displayName = "Guest"
+    @State private var darkMode = false
+    @State private var dailyGoal = 3
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                // Add Profile, Preferences, and About sections
+            }
+            .navigationTitle("Settings")
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Settings form with Profile, Preferences, and About sections","value":"$text().includes(\"Settings\") && $els('[data-view=\"Section\"]').length === 3"},{"type":"expr","name":"Updating settings reflects on Summary destination view","value":"(await $type(\"Display Name\", \"Sam\"), await $click(\"Dark Mode\"), await $click('[data-view=\"Stepper\"] button:last-child'), await $click(\"Summary\"), $navDepth() === 2 && $text().includes(\"User: Sam\") && $text().includes(\"Theme: Dark\") && $text().includes(\"Goal: 4/day\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$sui-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$sui-final-project$cq$, $cq$Final Project: Expense Planner App$cq$, $cq$## Final Project: Expense Planner App
+- Organize multi-file SwiftUI projects with separate model (`Models.swift`), row subview (`ExpenseRow.swift`), and screen (`ContentView.swift`) files.
+- Keep data formatting (`formatCurrency`) and model definitions (`ExpenseCategory`, `Expense`) in `Models.swift`.
+- Wire `NavigationStack`, category filters, `ExpenseRow` deletion callbacks, `.sheet(isPresented:)` for adding expenses, and a `NavigationLink` breakdown screen.$cq$ from public.courses where slug = $cq$swiftui-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-sui-planner$cq$, $cq$project$cq$, $cq$Final Project: Expense Planner App$cq$, $cq$Unite everything from **SwiftUI Fundamentals** into a multi-file **Expense Planner** application:
+- `Models.swift` defining `enum ExpenseCategory`, `struct Expense`, `formatCurrency(_:)`, and `sampleExpenses()`
+- `ExpenseRow.swift` defining `struct ExpenseRow: View` for clean, reusable rows with a deletion callback
+- `ContentView.swift` combining `NavigationStack`, category filters, total calculation, `List`, a `.sheet(isPresented:)` expense composer, and a `NavigationLink` breakdown screen$cq$, $cq$Complete all three files:
+1. `Models.swift`:
+   - `enum ExpenseCategory: String, CaseIterable` with cases `food = "Food"`, `travel = "Travel"`, `gear = "Gear"`.
+   - `struct Expense` with `let id: Int`, `let title: String`, `let amount: Double`, `let category: ExpenseCategory`.
+   - `func formatCurrency(_ amount: Double) -> String` formatting cents as `"$14.50"`.
+   - `func sampleExpenses() -> [Expense]` returning `Expense(id: 1, title: "Lunch", amount: 14.5, category: ExpenseCategory.food)` and `Expense(id: 2, title: "Train Ticket", amount: 25.0, category: ExpenseCategory.travel)`.
+2. `ExpenseRow.swift`:
+   - `struct ExpenseRow: View` with `let expense: Expense` and `let onDelete: () -> Void`.
+   - Renders `HStack(spacing: 10)` with category SF Symbol (`"cart"` for food, `"arrow.right"` for travel, `"gear"` for gear), `VStack(spacing: 2)` (`Text(expense.title).bold()`, `Text(expense.category.rawValue).font(.caption).foregroundStyle(.secondary)`), `Spacer()`, `Text(formatCurrency(expense.amount)).bold()`, and `Button("Remove") { onDelete() }.buttonStyle(.bordered)`.
+3. `ContentView.swift`:
+   - `@State private var expenses = sampleExpenses()`, `@State private var filterCategory = "All"`, `@State private var nextId = 3`, `@State private var showAddSheet = false`, `@State private var newTitle = ""`, `@State private var newAmount = ""`, `@State private var newCategory = ExpenseCategory.food`.
+   - Computed `filteredExpenses: [Expense]` and `totalSpent: Double`.
+   - Inside `NavigationStack` (`.navigationTitle("Expense Planner")`):
+     - Summary showing `Text("Total: \(formatCurrency(totalSpent))").font(.title2).bold()` and `Text("\(filteredExpenses.count) listed").foregroundStyle(.secondary)`.
+     - Category filter `HStack` with buttons `"All"`, `"Food"`, `"Travel"`, `"Gear"`.
+     - `Button("Add Expense") { showAddSheet = true }.buttonStyle(.borderedProminent)` and `NavigationLink("Breakdown") { ... }` showing totals per `ExpenseCategory`.
+     - `List` with `ForEach(filteredExpenses, id: \.id)` rendering `ExpenseRow`.
+     - `.sheet(isPresented: $showAddSheet)` with `TextField("Title", text: $newTitle)`, `TextField("Amount", text: $newAmount)`, category buttons (`ForEach(ExpenseCategory.allCases, id: \.rawValue)`), and `Button("Save Expense")` that validates `!newTitle.isEmpty && (Double(newAmount) ?? 0) > 0`, appends a new `Expense`, increments `nextId`, clears inputs, and dismisses the sheet.$cq$, $cq$Use `switch` or `ExpenseCategory.food` (explicit enum name) when comparing `ExpenseCategory` values, and put `formatCurrency` in `Models.swift` so both `ExpenseRow.swift` and `ContentView.swift` can call it!$cq$, $cq$==> ContentView.swift <==
+import SwiftUI
+
+struct ContentView: View {
+    @State private var expenses = sampleExpenses()
+    @State private var filterCategory = "All"
+    @State private var nextId = 3
+    @State private var showAddSheet = false
+    @State private var newTitle = ""
+    @State private var newAmount = ""
+    @State private var newCategory = ExpenseCategory.food
+
+    // Implement filteredExpenses, totalSpent, and body
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 10) {
+                Text("Expense Planner")
+            }
+            .navigationTitle("Expense Planner")
+        }
+    }
+}
+
+==> Models.swift <==
+enum ExpenseCategory: String, CaseIterable {
+    case food = "Food"
+    case travel = "Travel"
+    case gear = "Gear"
+}
+
+struct Expense {
+    let id: Int
+    let title: String
+    let amount: Double
+    let category: ExpenseCategory
+}
+
+func formatCurrency(_ amount: Double) -> String {
+    return "$0.00"
+}
+
+func sampleExpenses() -> [Expense] {
+    return []
+}
+
+==> ExpenseRow.swift <==
+import SwiftUI
+
+struct ExpenseRow: View {
+    let expense: Expense
+    let onDelete: () -> Void
+
+    var body: some View {
+        HStack {
+            Text(expense.title)
+        }
+    }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Seeds 2 sample expenses totaling $39.50","value":"$text().includes(\"Expense Planner\") && $text().includes(\"Lunch\") && $text().includes(\"Train Ticket\") && $text().includes(\"Total: $39.50\") && $text().includes(\"2 listed\")"},{"type":"expr","name":"Category filter updates list and total","value":"(await $click(\"Food\"), $text().includes(\"Lunch\") && !$text().includes(\"Train Ticket\") && $text().includes(\"Total: $14.50\") && $text().includes(\"1 listed\") && (await $click(\"All\"), $text().includes(\"Total: $39.50\")))"},{"type":"expr","name":"Add Expense sheet creates new Gear expense and updates total to $99.50","value":"(await $click(\"Add Expense\"), $exists('[data-view=\"Sheet\"]') && (await $type(\"Title\", \"Headphones\"), await $type(\"Amount\", \"60\"), await $click('[data-view=\"Sheet\"] button:nth-of-type(3)'), await $click(\"Save Expense\"), !$exists('[data-view=\"Sheet\"]') && $text().includes(\"Headphones\") && $text().includes(\"Total: $99.50\")))"},{"type":"expr","name":"Remove button deletes an expense and updates total","value":"(await $click(\"Remove\"), !$text().includes(\"Lunch\") && $text().includes(\"Train Ticket\") && $text().includes(\"Total: $25.00\"))"},{"type":"expr","name":"Breakdown NavigationLink pushes category totals","value":"(await $click(\"Breakdown\"), $navDepth() === 2 && $text().includes(\"Food\") && $text().includes(\"$14.50\") && $text().includes(\"Travel\") && $text().includes(\"$25.00\"))"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$sui-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$swiftui-intermediate$cq$, $cq$Intermediate SwiftUI$cq$, $cq$Observable state, Grid layouts, animations, GeometryReader and async data loading.$cq$, $cq$swiftui$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$swiftui$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$swiftui-advanced$cq$, $cq$Advanced SwiftUI$cq$, $cq$Custom ViewModifiers, PreferenceKeys, SwiftData persistence and deep linking.$cq$, $cq$swiftui$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$swiftui$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$swiftui-expert$cq$, $cq$Expert SwiftUI$cq$, $cq$Canvas graphics, performance profiling, accessibility auditing and multi-platform apps.$cq$, $cq$swiftui$cq$, $cq$expert$cq$ from public.paths where slug = $cq$swiftui$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

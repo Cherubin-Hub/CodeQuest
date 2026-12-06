@@ -1,0 +1,139 @@
+{
+  "path": {
+    "slug": "swift",
+    "title": "Swift",
+    "description": "Build safe, expressive Swift apps: type inference, optionals, collections, closures, value-type structs, classes, enums, protocols, generics, and error handling."
+  },
+  "language": "swift",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "swift-fundamentals",
+      "title": "Swift Fundamentals",
+      "description": "Variables, optionals, collections, closures, structs & classes, enums & protocols, error handling, code reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "sw-intro",
+          "title": "Introduction",
+          "lessons": [
+            "sw-hello",
+            "sw-let-var",
+            "sw-strings-interpolation"
+          ]
+        },
+        {
+          "slug": "sw-optionals",
+          "title": "Control Flow and Optionals",
+          "lessons": [
+            "sw-conditionals-ranges",
+            "sw-loops-switch",
+            "sw-optionals-unwrap",
+            "sw-guard-nil",
+            "mastery-sw-optionals"
+          ]
+        },
+        {
+          "slug": "sw-collections",
+          "title": "Collections and Tuples",
+          "lessons": [
+            "sw-arrays",
+            "sw-dicts-sets",
+            "sw-tuples",
+            "recap-sw-collections"
+          ]
+        },
+        {
+          "slug": "sw-functions",
+          "title": "Functions and Closures",
+          "lessons": [
+            "sw-functions",
+            "sw-closures-trailing",
+            "sw-higher-order",
+            "mastery-sw-functions"
+          ]
+        },
+        {
+          "slug": "sw-types",
+          "title": "Structs, Classes and Properties",
+          "lessons": [
+            "sw-structs-mutating",
+            "sw-classes-inheritance",
+            "sw-computed-props",
+            "recap-sw-types"
+          ]
+        },
+        {
+          "slug": "sw-enums-protocols",
+          "title": "Enums, Protocols and Generics",
+          "lessons": [
+            "sw-enums-raw",
+            "sw-enums-associated",
+            "sw-protocols-extensions",
+            "sw-generics"
+          ]
+        },
+        {
+          "slug": "sw-errors-async",
+          "title": "Error Handling and Robustness",
+          "lessons": [
+            "sw-do-catch-throws",
+            "sw-defer-tryopt",
+            "sw-codable-json",
+            "mastery-sw-robustness"
+          ]
+        },
+        {
+          "slug": "sw-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "sw-reading-1",
+            "sw-reading-2",
+            "sw-reading-3",
+            "sw-reading-4"
+          ]
+        },
+        {
+          "slug": "sw-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-sw-inventory-struct",
+            "final-sw-parser-enum",
+            "final-sw-ledger-class"
+          ]
+        },
+        {
+          "slug": "sw-final-project",
+          "title": "Final Project: Task Engine Package",
+          "lessons": [
+            "project-sw-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "swift-intermediate",
+      "title": "Intermediate Swift",
+      "description": "Protocol-oriented design, Swift Concurrency (async/await & actors), property wrappers, and Swift Package Manager.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "swift-advanced",
+      "title": "Advanced Swift",
+      "description": "Result builders, Sendable safety, Automatic Reference Counting (ARC), and SwiftUI state architecture.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "swift-expert",
+      "title": "Expert Swift",
+      "description": "Swift macros, custom collections, performance profiling, and cross-platform Swift packages.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

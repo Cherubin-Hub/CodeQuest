@@ -6,6 +6,8 @@ import { LOAD_TIMEOUT_MS, RUN_TIMEOUT_MS, sandboxDocument, type SandboxMessage }
 import { nextSandboxDocument } from "@/lib/runner/nextSandbox";
 import { angularSandboxDocument } from "@/lib/runner/angularSandbox";
 import { vueSandboxDocument } from "@/lib/runner/vueSandbox";
+import { flutterSandboxDocument } from "@/lib/runner/flutterSandbox";
+import { swiftuiSandboxDocument } from "@/lib/runner/swiftuiSandbox";
 import { splitFiles, DEFAULT_FILE } from "@/lib/runner/files";
 
 export type ReactPreviewHandle = { run: (code: string, tests: LessonTest[], setup?: string) => Promise<RunResult> };
@@ -26,6 +28,8 @@ export function ReactPreview({
   next = false,
   angular = false,
   vue = false,
+  flutter = false,
+  swiftui = false,
 }: {
   ref: Ref<ReactPreviewHandle>;
   onLog: (line: string) => void;
@@ -37,16 +41,20 @@ export function ReactPreview({
   angular?: boolean;
   /** Vue lessons: Composition API & Vue Router simulation with a small browser bar. */
   vue?: boolean;
+  /** Flutter lessons: phone-framed Material widget preview. */
+  flutter?: boolean;
+  /** SwiftUI lessons: iPhone-framed declarative SwiftUI View preview. */
+  swiftui?: boolean;
 }) {
   const [frameKey, setFrameKey] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const pending = useRef<Pending | null>(null);
   const srcDoc = useMemo(
-    () => (vue ? vueSandboxDocument() : angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
-    [native, next, angular, vue],
+    () => (flutter ? flutterSandboxDocument() : swiftui ? swiftuiSandboxDocument() : vue ? vueSandboxDocument() : angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
+    [native, next, angular, vue, flutter, swiftui],
   );
-  // Next.js, Angular and Vue runs start a fresh app for every test, so they get a little longer.
-  const runTimeout = next || angular || vue ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
+  // Next.js, Angular, Vue, Flutter and SwiftUI runs start a fresh app for every test, so they get a little longer.
+  const runTimeout = next || angular || vue || flutter || swiftui ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
   const loadTimeout = angular ? 2 * LOAD_TIMEOUT_MS : LOAD_TIMEOUT_MS;
   const onLogRef = useRef(onLog);
   useEffect(() => {
@@ -89,7 +97,12 @@ export function ReactPreview({
     () => ({
       run: async (code, tests, setup = "") => {
         let request: RunRequest;
-        if (vue) {
+        if (flutter || swiftui) {
+          const defKey = flutter ? "flutter" : "swiftui";
+          const learner = splitFiles(code, DEFAULT_FILE[defKey]);
+          const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+          request = { files: [...learner, ...fixtures], source: code, tests };
+        } else if (vue) {
           const { compileVue } = await import("@/lib/runner/compileVue");
           request = { files: compileVue(code, setup), source: code, tests };
         } else if (angular) {
@@ -115,7 +128,7 @@ export function ReactPreview({
         });
       },
     }),
-    [settle, next, angular, vue, loadTimeout],
+    [settle, next, angular, vue, flutter, swiftui, loadTimeout],
   );
 
   if (frameKey === 0) {

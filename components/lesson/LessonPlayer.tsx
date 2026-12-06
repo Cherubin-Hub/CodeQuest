@@ -19,6 +19,8 @@ import { runPowershell } from "@/lib/runner/runPowershell";
 import { runGit } from "@/lib/runner/runGit";
 import { runDocker } from "@/lib/runner/runDocker";
 import { runK8s } from "@/lib/runner/runK8s";
+import { runDart } from "@/lib/runner/runDart";
+import { runSwift } from "@/lib/runner/runSwift";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
@@ -81,10 +83,14 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isGit = lesson.language === "git";
   const isDocker = lesson.language === "docker";
   const isK8s = lesson.language === "kubernetes";
+  const isDart = lesson.language === "dart";
+  const isFlutter = lesson.language === "flutter";
+  const isSwift = lesson.language === "swift";
+  const isSwiftui = lesson.language === "swiftui";
   // Multi-file editors (one tab per file).
-  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s;
-  // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular and Vue.
-  const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue;
+  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui;
+  // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular, Vue, Flutter and SwiftUI.
+  const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue || isFlutter || isSwiftui;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
   const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
     hasTables ? "tables" : hasPreview ? "preview" : "console",
@@ -98,9 +104,13 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [serverError, setServerError] = useState<string | null>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
-      (isReact || isNext || isAngular || isVue) && preview.current
+      (isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
         ? preview.current.run(src, tests, lesson.setup_code)
-        : isNode
+        : isDart
+          ? runDart(src, lesson.setup_code, tests)
+          : isSwift
+          ? runSwift(src, lesson.setup_code, tests)
+          : isNode
           ? runNode(src, lesson.setup_code, tests)
           : isPhp
           ? runPhp(src, lesson.setup_code, tests)
@@ -129,7 +139,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isNext, isAngular, isVue, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isNext, isAngular, isVue, lesson.setup_code],
   );
 
   // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -329,7 +339,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -347,7 +357,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : isDart ? "dart" : isFlutter ? "flutter" : isSwift ? "swift" : isSwiftui ? "swiftui" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -356,7 +366,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             )}
           </div>
 
-          <div className={`flex ${isNative ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
+          <div className={`flex ${isNative || isFlutter || isSwiftui ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
             <div className="flex items-center gap-1 border-b border-line px-2">
               {tabs.map((t) => (
                 <button
@@ -392,9 +402,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             </div>
 
-            {(isReact || isNext || isAngular || isVue) && (
+            {(isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && (
               <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
-                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} vue={isVue} />
+                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} vue={isVue} flutter={isFlutter} swiftui={isSwiftui} />
               </div>
             )}
             {(isHtml || isTailwind) && (
@@ -438,6 +448,10 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isGit && " Your Git commands run against a sandboxed repository with branches, commits, stashes & remotes."}
                     {isDocker && " Dockerfiles, Compose files & CLI commands run against a sandboxed container daemon."}
                     {isK8s && " Kubernetes YAML manifests & kubectl commands reconcile against a sandboxed cluster."}
+                    {isDart && " Your Dart program runs from main() in a sandboxed Dart 3 runtime."}
+                    {isFlutter && " Your Flutter widget tree renders inside the mobile Preview tab with interactive state."}
+                    {isSwift && " Your Swift program runs in a sandboxed Swift runtime."}
+                    {isSwiftui && " Your SwiftUI ContentView renders inside the mobile Preview tab with live @State updates."}
                   </p>
                 )
               ) : result ? (

@@ -1,0 +1,11 @@
+## Introduction to Dart
+- **Entry point**: Every Dart program starts in `void main() { ... }`.
+- **Printing**: `print('Hello, Dart!');` prints a line to stdout.
+- **Variables & types**:
+  - `var` infers the type (`var count = 3;`).
+  - Explicit types: `int`, `double`, `String`, `bool`.
+  - `final` is assigned once at runtime; `const` is a compile-time constant.
+- **Strings & interpolation**:
+  - Single or double quotes: `'Dart'` or `"Dart"`.
+  - `$name` interpolates a variable; `${expr}` interpolates an expression.
+  - Raw strings `r'C:\new'` ignore escapes; `'''...'''` creates multi-line strings.
