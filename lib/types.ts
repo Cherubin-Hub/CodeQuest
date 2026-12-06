@@ -18,7 +18,7 @@ export type Profile = {
   current_path: string;
 };
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs" | "angular";
 
 /** "project" = the final project that ends a skill level. */
 export type LessonKind = "theory_practice" | "mastery" | "project";

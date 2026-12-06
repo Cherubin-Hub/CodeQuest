@@ -1,0 +1,210 @@
+{
+  "path": {
+    "slug": "angular",
+    "title": "Angular",
+    "description": "Build structured web apps with Angular standalone components, signals, control flow, pipes, services, forms and routing."
+  },
+  "language": "angular",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "angular-fundamentals",
+      "title": "Angular Fundamentals",
+      "description": "Standalone components, templates, events, control flow, signals, inputs and outputs, pipes, services, lifecycle hooks, forms and routing.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "ng-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "ng-hello",
+            "ng-component-class",
+            "ng-styles",
+            "ng-external-files"
+          ]
+        },
+        {
+          "slug": "ng-templates",
+          "title": "Templates and Binding",
+          "lessons": [
+            "ng-interpolation",
+            "ng-expressions",
+            "ng-property-binding",
+            "ng-attribute-binding",
+            "mastery-ng-templates"
+          ]
+        },
+        {
+          "slug": "ng-events",
+          "title": "Events and User Input",
+          "lessons": [
+            "ng-event-binding",
+            "ng-event-object",
+            "ng-template-vars",
+            "ng-keyboard-events",
+            "recap-ng-events"
+          ]
+        },
+        {
+          "slug": "ng-control-flow",
+          "title": "Control Flow",
+          "lessons": [
+            "ng-if-else",
+            "ng-else-if",
+            "ng-for-loops",
+            "ng-for-empty",
+            "ng-switch",
+            "mastery-ng-control-flow"
+          ]
+        },
+        {
+          "slug": "ng-signals",
+          "title": "Signals and Reactivity",
+          "lessons": [
+            "ng-signals-intro",
+            "ng-signals-update",
+            "ng-computed",
+            "ng-effect",
+            "recap-ng-signals"
+          ]
+        },
+        {
+          "slug": "ng-project-habits",
+          "title": "Project: Habit Tracker",
+          "lessons": [
+            "ng-habits-1",
+            "ng-habits-2",
+            "ng-habits-3",
+            "ng-habits-4"
+          ]
+        },
+        {
+          "slug": "ng-components",
+          "title": "Components and Inputs",
+          "lessons": [
+            "ng-child-components",
+            "ng-input-decorator",
+            "ng-signal-inputs",
+            "ng-content-projection",
+            "mastery-ng-components"
+          ]
+        },
+        {
+          "slug": "ng-outputs",
+          "title": "Component Outputs",
+          "lessons": [
+            "ng-output-emitter",
+            "ng-signal-output",
+            "ng-two-way-model",
+            "ng-lifting-state",
+            "recap-ng-outputs"
+          ]
+        },
+        {
+          "slug": "ng-pipes",
+          "title": "Pipes",
+          "lessons": [
+            "ng-builtin-pipes",
+            "ng-number-currency",
+            "ng-chaining-pipes",
+            "ng-custom-pipe",
+            "mastery-ng-pipes"
+          ]
+        },
+        {
+          "slug": "ng-services",
+          "title": "Services and Dependency Injection",
+          "lessons": [
+            "ng-injectable",
+            "ng-inject-fn",
+            "ng-constructor-di",
+            "ng-shared-state",
+            "recap-ng-services"
+          ]
+        },
+        {
+          "slug": "ng-lifecycle",
+          "title": "Lifecycle and DOM Queries",
+          "lessons": [
+            "ng-on-init",
+            "ng-on-destroy",
+            "ng-view-child",
+            "recap-ng-lifecycle"
+          ]
+        },
+        {
+          "slug": "ng-forms",
+          "title": "Forms",
+          "lessons": [
+            "ng-template-forms",
+            "ng-form-submit",
+            "ng-reactive-control",
+            "ng-form-group",
+            "mastery-ng-forms"
+          ]
+        },
+        {
+          "slug": "ng-routing",
+          "title": "Routing",
+          "lessons": [
+            "ng-router-setup",
+            "ng-router-link",
+            "ng-route-params",
+            "ng-programmatic-nav",
+            "recap-ng-routing"
+          ]
+        },
+        {
+          "slug": "ng-project-bookstore",
+          "title": "Project: Bookstore",
+          "lessons": [
+            "ng-books-1",
+            "ng-books-2",
+            "ng-books-3",
+            "ng-books-4"
+          ]
+        },
+        {
+          "slug": "ng-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-ng-quiz",
+            "final-ng-kanban",
+            "final-ng-expenses"
+          ]
+        },
+        {
+          "slug": "ng-final-project",
+          "title": "Final Project: Campus Portal",
+          "lessons": [
+            "project-ng-portal"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "angular-intermediate",
+      "title": "Intermediate Angular",
+      "description": "HttpClient, RxJS observables, route guards, resolvers, custom directives and deferrable views.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "angular-advanced",
+      "title": "Advanced Angular",
+      "description": "Change detection strategies, zoneless apps, state architecture, testing and performance tuning.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "angular-expert",
+      "title": "Expert Angular",
+      "description": "Server-side rendering, hydration, micro-frontends and production workspace architecture.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

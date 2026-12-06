@@ -31,6 +31,7 @@ const EXTENSIONS = {
   html: [html(), theme],
   node: [javascript(), theme],
   nextjs: [javascript({ jsx: true }), theme],
+  angular: [javascript({ typescript: true }), theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],

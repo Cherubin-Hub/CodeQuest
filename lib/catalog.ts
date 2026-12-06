@@ -43,6 +43,7 @@ export const JOURNEY_ICONS: Record<string, string> = {
   "html-css": "🌐",
   nodejs: "🟩",
   nextjs: "▲",
+  angular: "🅰️",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -82,7 +83,7 @@ export const SECTIONS: CatalogSection[] = [
       { slug: "typescript", title: "TypeScript", badge: "TS", color: "#3178c6", available: true, journey: "typescript" },
       { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb", available: true, journey: "react" },
       { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000", available: true, journey: "nextjs" },
-      { slug: "angular", title: "Angular", badge: "A", color: "#c3002f" },
+      { slug: "angular", title: "Angular", badge: "A", color: "#c3002f", available: true, journey: "angular" },
       { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883" },
       { slug: "tailwind", title: "Tailwind CSS", badge: "~", color: "#0f172a", ink: "#38bdf8" },
       { slug: "php", title: "PHP", badge: "php", color: "#777bb4" },

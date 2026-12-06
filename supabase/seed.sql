@@ -38198,6 +38198,4096 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$nextjs-expert$cq$, $cq$Expert Next.js$cq$, $cq$Performance, rendering strategies, monorepos and production architecture.$cq$, $cq$nextjs$cq$, $cq$expert$cq$ from public.paths where slug = $cq$nextjs$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$angular$cq$, $cq$Angular$cq$, $cq$Build structured web apps with Angular standalone components, signals, control flow, pipes, services, forms and routing.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$angular-fundamentals$cq$, $cq$Angular Fundamentals$cq$, $cq$Standalone components, templates, events, control flow, signals, inputs and outputs, pipes, services, lifecycle hooks, forms and routing.$cq$, $cq$angular$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$angular$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$ng-introduction$cq$, $cq$Introduction$cq$, $cq$## Standalone component
+```ts
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<h1>{{ title }}</h1>`,
+  styles: [`h1 { color: #c3002f; }`],
+})
+export class AppComponent {
+  title = "Hello, Angular!";
+}
+```
+## External template & styles
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  templateUrl: "./app.component.html",
+  styleUrl: "./app.component.css",
+})
+export class AppComponent {}
+```
+`:host` inside component styles targets the component's own element.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Angular!$cq$, $cq$**Angular** is a framework for building interactive web applications with TypeScript, HTML templates, and structured components.
+
+Every Angular screen is built out of **components**. A modern standalone component is a TypeScript class decorated with `@Component`:
+
+```ts
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<h1>Welcome aboard!</h1>`,
+})
+export class AppComponent {}
+```
+
+Three key pieces make up that decorator:
+- `selector`: the HTML tag name for the component (`<app-root>`)
+- `standalone: true`: marks the component as self-contained
+- `template`: the HTML markup Angular draws on screen
+
+Press **Run** to see your `AppComponent` come alive in the **Preview** tab.$cq$, $cq$Update the `template` of `AppComponent` so it renders an `<h1>` heading with the text `Hello, Angular!`.$cq$, $cq$Put `<h1>Hello, Angular!</h1>` inside the `template` backticks.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <!-- Add your <h1> heading here -->
+  `,
+})
+export class AppComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses the @Component decorator","value":"/@Component\\s*\\(/"},{"type":"expr","name":"Renders an h1 heading","value":"$(\"h1\") !== null"},{"type":"expr","name":"The heading says Hello, Angular!","value":"$text(\"h1\") === \"Hello, Angular!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-component-class$cq$, $cq$theory_practice$cq$, $cq$Component Class and Properties$cq$, $cq$An Angular component pairs a **TypeScript class** (your data and logic) with an **HTML template** (what the user sees).
+
+Any property you declare on the class can be displayed inside the template using double curly braces `{{ ... }}`:
+
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>{{ appName }}</h1>
+    <p>Version {{ version }}</p>
+  `,
+})
+export class AppComponent {
+  appName = "Starlight";
+  version = 2;
+}
+```
+
+Keeping your data as typed properties on the class makes templates clean and easy to read.$cq$, $cq$In `AppComponent`:
+1. Add a `title` property set to `"Mission Control"`.
+2. Add a `status` property set to `"Online"`.
+3. Display `title` inside an `<h1>` and `status` inside a `<p>` using `{{ ... }}`.$cq$, $cq$Declare `title = "Mission Control";` and `status = "Online";` inside `class AppComponent`, then write `<h1>{{ title }}</h1>` and `<p>{{ status }}</p>` in `template`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1></h1>
+    <p></p>
+  `,
+})
+export class AppComponent {
+  // Add title and status properties here
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Reads properties with {{ }}","value":"/\\{\\{\\s*title\\s*\\}\\}/"},{"type":"expr","name":"Has title and status on the component","value":"$instance().title === \"Mission Control\" && $instance().status === \"Online\""},{"type":"expr","name":"Displays the title in h1","value":"$text(\"h1\") === \"Mission Control\""},{"type":"expr","name":"Displays the status in p","value":"$text(\"p\") === \"Online\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-styles$cq$, $cq$theory_practice$cq$, $cq$Component Styles$cq$, $cq$Components can carry their own CSS right inside `@Component` using the `styles` option:
+
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<h1 class="banner">CodeQuest</h1>`,
+  styles: [`
+    .banner {
+      color: #c3002f;
+      font-weight: 800;
+    }
+  `],
+})
+export class AppComponent {}
+```
+
+You can also target the component's own wrapper element with `:host`:
+
+```css
+:host {
+  display: block;
+  padding: 16px;
+}
+```
+
+Component styles keep visual styling neatly packaged alongside the markup it belongs to.$cq$, $cq$In `AppComponent`:
+1. Keep the `<div class="card">` and `<h2>{{ title }}</h2>`.
+2. Add a `styles` array to `@Component` that styles `.card` with `border: 2px solid #c3002f;` and `padding: 16px;`, and styles `h2` with `color: #c3002f;`.$cq$, $cq$Add `styles: [\` .card { border: 2px solid #c3002f; padding: 16px; } h2 { color: #c3002f; } \`]` inside the `@Component({ ... })` object.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <div class="card">
+      <h2>{{ title }}</h2>
+    </div>
+  `,
+})
+export class AppComponent {
+  title = "Angular Card";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Defines styles in @Component","value":"/styles\\s*:/"},{"type":"code","name":"Styles .card with border and padding","value":"/\\.card\\s*\\{[^}]*border\\s*:[^}]*#c3002f/is"},{"type":"code","name":"Styles h2 color","value":"/h2\\s*\\{[^}]*color\\s*:\\s*#c3002f/is"},{"type":"expr","name":"Renders the heading text","value":"$text(\"h2\") === \"Angular Card\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-external-files$cq$, $cq$theory_practice$cq$, $cq$External Templates and Styles$cq$, $cq$Small components often use inline `template` and `styles`, while larger Angular components split their TypeScript, HTML, and CSS into separate files:
+
+- `app.component.ts` — the TypeScript class
+- `app.component.html` — the HTML template
+- `app.component.css` — the stylesheet
+
+In `@Component`, you point to those files with `templateUrl` and `styleUrl`:
+
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  templateUrl: "./app.component.html",
+  styleUrl: "./app.component.css",
+})
+export class AppComponent {
+  heading = "Split Files!";
+}
+```
+
+Notice the file tabs at the top of the editor — you can switch between `app/app.component.ts`, `app/app.component.html`, and `app/app.component.css`, or add new files anytime.$cq$, $cq$Wire up the three files:
+1. In `app/app.component.ts`, replace `template` with `templateUrl: "./app.component.html"` and add `styleUrl: "./app.component.css"`.
+2. In `app/app.component.html`, display `{{ title }}` inside an `<h1>` and `{{ subtitle }}` inside a `<p>`.
+3. In `app/app.component.css`, give `h1` the color `#c3002f`.$cq$, $cq$Remove `template: ...` from `@Component` and add `templateUrl: "./app.component.html"` and `styleUrl: "./app.component.css"`. Then fill in the HTML and CSS tabs.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<p>Replace me with templateUrl</p>`,
+})
+export class AppComponent {
+  title = "Modular Angular";
+  subtitle = "HTML, CSS, and TypeScript working together.";
+}
+
+==> app/app.component.html <==
+<!-- Display title in <h1> and subtitle in <p> -->
+
+==> app/app.component.css <==
+/* Style h1 with color: #c3002f; */$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses templateUrl and styleUrl","value":"/templateUrl\\s*:\\s*[\"']\\.\\/app\\.component\\.html[\"']/"},{"type":"code","name":"Uses styleUrl for CSS","value":"/styleUrl\\s*:\\s*[\"']\\.\\/app\\.component\\.css[\"']/"},{"type":"expr","name":"Renders title from the external template","value":"$text(\"h1\") === \"Modular Angular\""},{"type":"expr","name":"Renders subtitle from the external template","value":"$text(\"p\") === \"HTML, CSS, and TypeScript working together.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$ng-templates$cq$, $cq$Templates and Binding$cq$, $cq$## Interpolation
+```html
+<h1>{{ title }}</h1>
+<p>Next level: {{ level + 1 }}</p>
+<p>{{ getSummary() }}</p>
+```
+## Property, class & style binding
+| Syntax | Sets | Example |
+|---|---|---|
+| `[prop]="expr"` | DOM property | `[disabled]="isBusy"` |
+| `[attr.name]="expr"` | HTML attribute | `[attr.aria-label]="label"` |
+| `[class.name]="expr"` | CSS class toggle | `[class.active]="isSelected"` |
+| `[style.prop]="expr"` | Inline CSS style | `[style.color]="accent"` |$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-interpolation$cq$, $cq$theory_practice$cq$, $cq$Interpolation$cq$, $cq$**Interpolation** (`{{ ... }}`) lets you embed component data right inside HTML text or attributes.
+
+Inside `{{ ... }}`, you can use class properties as well as simple expressions like math, string concatenation, or string methods:
+
+```ts
+template: `
+  <h1>{{ name.toUpperCase() }}</h1>
+  <p>Score: {{ points + bonus }}</p>
+`
+```
+
+Angular evaluates the expression and turns the result into text. You can also place `{{ ... }}` inside plain text sentences like `<p>Welcome, {{ user }}!</p>`.$cq$, $cq$Finish the template in `AppComponent`:
+1. Render `<h1>Welcome, {{ username }}!</h1>`.
+2. Render `<p class="xp">Total XP: {{ baseXp + bonusXp }}</p>`.
+3. Render `<p class="tag">{{ badge.toUpperCase() }}</p>`.$cq$, $cq$Use `{{ username }}`, `{{ baseXp + bonusXp }}`, and `{{ badge.toUpperCase() }}` inside the matching elements.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Welcome, !</h1>
+    <p class="xp">Total XP: </p>
+    <p class="tag"></p>
+  `,
+})
+export class AppComponent {
+  username = "Nova";
+  baseXp = 120;
+  bonusXp = 30;
+  badge = "explorer";
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders the personalized greeting","value":"$text(\"h1\") === \"Welcome, Nova!\""},{"type":"expr","name":"Calculates and displays Total XP: 150","value":"$text(\".xp\") === \"Total XP: 150\""},{"type":"expr","name":"Displays the uppercased badge","value":"$text(\".tag\") === \"EXPLORER\""},{"type":"code","name":"Uses template interpolation for Total XP","value":"/\\{\\{\\s*baseXp\\s*\\+\\s*bonusXp\\s*\\}\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-expressions$cq$, $cq$theory_practice$cq$, $cq$Template Expressions and Methods$cq$, $cq$Templates can do more than read plain fields — they can also call **methods** defined on your component class and use ternary expressions (`cond ? a : b`):
+
+```ts
+export class AppComponent {
+  items = 3;
+  price = 12;
+
+  getTotal(): number {
+    return this.items * this.price;
+  }
+}
+```
+
+In the template:
+
+```html
+<p>Total: ${{ getTotal() }}</p>
+<p>{{ items > 0 ? "In stock" : "Sold out" }}</p>
+```
+
+Keep template expressions focused on reading and formatting values (no side effects like changing properties inside `{{ }}`).$cq$, $cq$In `AppComponent`:
+1. Add a `getFullName()` method that returns `this.firstName + " " + this.lastName`.
+2. In the template, display `getFullName()` inside an `<h1>`.
+3. In `<p class="role">`, use a ternary expression so it shows `"Admin"` when `isAdmin` is `true`, and `"Member"` otherwise.$cq$, $cq$Write `getFullName() { return `${this.firstName} ${this.lastName}`; }` and use `{{ isAdmin ? 'Admin' : 'Member' }}` inside `<p class="role">`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1></h1>
+    <p class="role"></p>
+  `,
+})
+export class AppComponent {
+  firstName = "Ada";
+  lastName = "Lovelace";
+  isAdmin = true;
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Calls getFullName() in the template","value":"/\\{\\{\\s*getFullName\\(\\)\\s*\\}\\}/"},{"type":"expr","name":"Displays the full name in h1","value":"$text(\"h1\") === \"Ada Lovelace\""},{"type":"expr","name":"Displays Admin when isAdmin is true","value":"$text(\".role\") === \"Admin\""},{"type":"expr","name":"getFullName returns first and last name","value":"$instance().getFullName() === \"Ada Lovelace\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-property-binding$cq$, $cq$theory_practice$cq$, $cq$Property Binding$cq$, $cq$Interpolation (`{{ }}`) always turns values into strings. When you want to set a real **DOM property** — such as `disabled`, `hidden`, `src`, or `value` — wrap the property name in square brackets `[ ]`:
+
+```html
+<button [disabled]="isLocked">Submit</button>
+<img [src]="avatarUrl" [alt]="userName" />
+<input [value]="defaultQuery" />
+```
+
+Why not `disabled="{{ isLocked }}"`? Because in HTML, `disabled="false"` is still a non-empty string, so the browser keeps the button disabled! Property binding `[disabled]="false"` passes the real boolean `false`.$cq$, $cq$Update the template in `AppComponent`:
+1. Bind the `<img>` element's `src` to `logoUrl` and `alt` to `logoAlt` using `[src]` and `[alt]`.
+2. Bind the `<button>`'s `disabled` property to `isSaving` using `[disabled]`.
+3. Keep the `<p>` bound with `[hidden]="hideNote"`.$cq$, $cq$Write `<img [src]="logoUrl" [alt]="logoAlt" />`, `<button [disabled]="isSaving">Save</button>`, and `<p [hidden]="hideNote">Draft saved</p>`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <img />
+    <button>Save</button>
+    <p>Draft saved</p>
+  `,
+})
+export class AppComponent {
+  logoUrl = "https://angular.dev/assets/images/press-kit/angular_wordmark_gradient.png";
+  logoAlt = "Angular logo";
+  isSaving = true;
+  hideNote = true;
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses [src] and [alt] property bindings","value":"/\\[src\\]\\s*=\\s*[\"']logoUrl[\"'][\\s\\S]*\\[alt\\]\\s*=\\s*[\"']logoAlt[\"']/"},{"type":"code","name":"Uses [disabled] binding","value":"/\\[disabled\\]\\s*=\\s*[\"']isSaving[\"']/"},{"type":"expr","name":"Image src and alt are bound","value":"$(\"img\")?.getAttribute(\"src\") === $instance().logoUrl && $(\"img\")?.getAttribute(\"alt\") === \"Angular logo\""},{"type":"expr","name":"Button is disabled","value":"$(\"button\")?.disabled === true"},{"type":"expr","name":"Paragraph is hidden","value":"$(\"p\")?.hidden === true"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-attribute-binding$cq$, $cq$theory_practice$cq$, $cq$Attribute, Class, and Style Binding$cq$, $cq$Angular extends `[ ]` binding with special prefixes for CSS classes, inline styles, and HTML attributes:
+
+- **Class binding**: `[class.active]="isSelected"` adds or removes the `active` class.
+- **Style binding**: `[style.color]="accent"` or `[style.fontSize.px]="size"` sets inline styles.
+- **Attribute binding**: `[attr.aria-label]="label"` sets an HTML attribute (useful for accessibility attributes and `colspan`, which have no DOM property).
+
+```html
+<div
+  class="pill"
+  [class.highlighted]="isFeatured"
+  [style.backgroundColor]="bg"
+  [attr.aria-label]="description"
+>
+  Featured
+</div>
+```$cq$, $cq$Update the `<div class="badge">` in `AppComponent`:
+1. Toggle the `active` class with `[class.active]="isActive"`.
+2. Set the inline `backgroundColor` style to `badgeColor` with `[style.backgroundColor]="badgeColor"`.
+3. Set the `aria-label` attribute to `ariaText` with `[attr.aria-label]="ariaText"`.$cq$, $cq$Add `[class.active]="isActive"`, `[style.backgroundColor]="badgeColor"`, and `[attr.aria-label]="ariaText"` on `<div class="badge">`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <div class="badge">Pro Member</div>
+  `,
+})
+export class AppComponent {
+  isActive = true;
+  badgeColor = "#c3002f";
+  ariaText = "Pro Member badge";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses [class.active] binding","value":"/\\[class\\.active\\]\\s*=\\s*[\"']isActive[\"']/"},{"type":"code","name":"Uses [style.backgroundColor] binding","value":"/\\[style\\.backgroundColor\\]\\s*=\\s*[\"']badgeColor[\"']/"},{"type":"code","name":"Uses [attr.aria-label] binding","value":"/\\[attr\\.aria-label\\]\\s*=\\s*[\"']ariaText[\"']/"},{"type":"expr","name":"Badge has the active class","value":"$(\".badge\")?.classList.contains(\"active\") === true"},{"type":"expr","name":"Badge has backgroundColor and aria-label","value":"!!$(\".badge\")?.style.backgroundColor && $(\".badge\")?.getAttribute(\"aria-label\") === \"Pro Member badge\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ng-templates$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's put everything from **Templates and Binding** together by building a developer profile card!
+
+You'll combine interpolation, a helper method, property binding, class binding, style binding, and attribute binding in one clean component.$cq$, $cq$Complete `AppComponent` to render a profile card:
+1. Add properties: `name = "Samira Chen"`, `role = "Frontend Engineer"`, `avatar = "https://example.com/samira.png"`, `online = true`, `accent = "#0f766e"`, `projects = 14`, `stars = 32`.
+2. Add a method `summary()` that returns `"14 projects · 32 stars"` using `this.projects` and `this.stars`.
+3. In the template:
+   - `<div class="card" [class.online]="online" [style.borderColor]="accent">`
+   - `<img [src]="avatar" [alt]="name" />`
+   - `<h1>{{ name }}</h1>`
+   - `<p class="role">{{ role }}</p>`
+   - `<p class="stats">{{ summary() }}</p>`
+   - `<button [disabled]="!online" [attr.aria-label]="'Message ' + name">Message</button>`$cq$, $cq$Notice that `[disabled]="!online"` disables the button when the user is offline, and stays enabled when `online` is `true`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <div class="card">
+      <img />
+      <h1></h1>
+      <p class="role"></p>
+      <p class="stats"></p>
+      <button>Message</button>
+    </div>
+  `,
+  styles: [`
+    .card { border: 2px solid #ccc; padding: 16px; border-radius: 12px; }
+    .card.online { background: #f0fdfa; }
+  `],
+})
+export class AppComponent {
+  name = "Samira Chen";
+  role = "Frontend Engineer";
+  avatar = "https://example.com/samira.png";
+  online = true;
+  accent = "#0f766e";
+  projects = 14;
+  stars = 32;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Card has online class and borderColor style","value":"$(\".card\")?.classList.contains(\"online\") === true && !!$(\".card\")?.style.borderColor"},{"type":"expr","name":"Avatar has src and alt","value":"$(\"img\")?.getAttribute(\"src\") === \"https://example.com/samira.png\" && $(\"img\")?.getAttribute(\"alt\") === \"Samira Chen\""},{"type":"expr","name":"Name, role, and summary render","value":"$text(\"h1\") === \"Samira Chen\" && $text(\".role\") === \"Frontend Engineer\" && $text(\".stats\") === \"14 projects · 32 stars\""},{"type":"expr","name":"Message button is enabled with aria-label","value":"$(\"button\")?.disabled === false && $(\"button\")?.getAttribute(\"aria-label\") === \"Message Samira Chen\""},{"type":"code","name":"Uses [class.online] and [style.borderColor]","value":"/\\[class\\.online\\][\\s\\S]*\\[style\\.borderColor\\]/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$ng-events$cq$, $cq$Events and User Input$cq$, $cq$## Event binding
+```html
+<button (click)="increment()">Add</button>
+<input (input)="onInput($event)" (keydown.enter)="save()" />
+<form (submit)="onSubmit($event)">...</form>
+```
+Inside `(input)`: read `$event.target.value`.
+
+## Template reference variables
+```html
+<input #box type="text" />
+<button (click)="add(box.value)">Add</button>
+```
+`#box` gives you a direct reference to that element inside the template.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-event-binding$cq$, $cq$theory_practice$cq$, $cq$Click Events$cq$, $cq$To react to user actions like clicks, Angular uses parentheses `( )` around the event name:
+
+```html
+<button (click)="addPoint()">Score +1</button>
+<p>Points: {{ points }}</p>
+```
+
+When the user clicks the button, Angular calls `addPoint()` on your component class and automatically updates the template with any changed properties:
+
+```ts
+export class AppComponent {
+  points = 0;
+
+  addPoint() {
+    this.points += 1;
+  }
+}
+```
+
+Remember the rule of thumb:
+- `[ ]` sends data **into** an element (property binding)
+- `( )` listens for events **out of** an element (event binding)$cq$, $cq$Build a simple click counter in `AppComponent`:
+1. Add a `count = 0` property.
+2. Add an `increment()` method that increases `this.count` by 1, and a `reset()` method that sets `this.count` back to `0`.
+3. In the template, display `<p class="count">Count: {{ count }}</p>`, `<button class="inc" (click)="increment()">+1</button>`, and `<button class="reset" (click)="reset()">Reset</button>`.$cq$, $cq$Bind `(click)="increment()"` on the `+1` button and `(click)="reset()"` on the `Reset` button.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="count">Count: {{ count }}</p>
+    <button class="inc">+1</button>
+    <button class="reset">Reset</button>
+  `,
+})
+export class AppComponent {
+  count = 0;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Count: 0","value":"$text(\".count\") === \"Count: 0\""},{"type":"expr","name":"Clicking +1 increments the count","value":"(await $click(\".inc\"), await $click(\".inc\"), $text(\".count\") === \"Count: 2\")"},{"type":"expr","name":"Clicking Reset returns count to 0","value":"(await $click(\".inc\"), await $click(\".reset\"), $text(\".count\") === \"Count: 0\")"},{"type":"code","name":"Uses (click) event binding","value":"/\\(click\\)\\s*=\\s*[\"']increment\\(\\)[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-event-object$cq$, $cq$theory_practice$cq$, $cq$The $event Object$cq$, $cq$When a browser event fires, Angular makes the native DOM event available inside your binding as `$event`. You can pass `$event` straight to your handler method:
+
+```html
+<input (input)="onNameChange($event)" placeholder="Your name" />
+<p>Hello, {{ name }}</p>
+```
+
+Inside the TypeScript class, read the input's text from `(event.target as HTMLInputElement).value`:
+
+```ts
+onNameChange(event: Event) {
+  const target = event.target as HTMLInputElement;
+  this.name = target.value;
+}
+```
+
+Each keystroke fires `input`, updating `this.name` and the template right away.$cq$, $cq$Create a live character counter in `AppComponent`:
+1. Start with `message = ""`.
+2. Add an `onType(event: Event)` method that sets `this.message` to `(event.target as HTMLInputElement).value`.
+3. In the template, bind `(input)="onType($event)"` on the `<input>` and display `<p class="preview">{{ message }}</p>` and `<p class="len">Length: {{ message.length }}</p>`.$cq$, $cq$Pass `$event` into `onType($event)` on `(input)` and read `(event.target as HTMLInputElement).value` inside `onType`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <input type="text" placeholder="Type a note" />
+    <p class="preview">{{ message }}</p>
+    <p class="len">Length: {{ message.length }}</p>
+  `,
+})
+export class AppComponent {
+  message = "";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Passes $event to onType","value":"/\\(input\\)\\s*=\\s*[\"']onType\\(\\$event\\)[\"']/"},{"type":"expr","name":"Starts empty with Length: 0","value":"$text(\".len\") === \"Length: 0\""},{"type":"expr","name":"Typing updates preview and character length","value":"(await $type(\"input\", \"Angular\"), $text(\".preview\") === \"Angular\" && $text(\".len\") === \"Length: 7\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-template-vars$cq$, $cq$theory_practice$cq$, $cq$Template Reference Variables$cq$, $cq$Instead of passing `$event` on every keystroke, you can give an element in your template a `#name` — called a **template reference variable**:
+
+```html
+<input #itemInput type="text" placeholder="Add item" />
+<button (click)="addItem(itemInput.value); itemInput.value = ''">
+  Add
+</button>
+```
+
+Because `#itemInput` points directly to the `<input>` DOM element, you can read `itemInput.value` or call `itemInput.focus()` right from the template!$cq$, $cq$Build a quick greeting setter using a template reference variable:
+1. Add `<input #nameBox type="text" placeholder="Enter name" />`.
+2. Add `<button (click)="setName(nameBox.value); nameBox.value = ''">Apply</button>`.
+3. In `AppComponent`, start with `guest = "Friend"` and implement `setName(value: string)` to set `this.guest = value.trim() || "Friend"`.
+4. Render `<h1>Hello, {{ guest }}!</h1>`.$cq$, $cq$Place `#nameBox` directly on the `<input>` tag, then pass `nameBox.value` into `setName(nameBox.value)` inside `(click)`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Hello, {{ guest }}!</h1>
+    <input type="text" placeholder="Enter name" />
+    <button>Apply</button>
+  `,
+})
+export class AppComponent {
+  guest = "Friend";
+
+  setName(value: string) {
+    this.guest = value.trim() || "Friend";
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Declares a template reference variable with #","value":"/#[A-Za-z_]\\w*/"},{"type":"expr","name":"Starts with Hello, Friend!","value":"$text(\"h1\") === \"Hello, Friend!\""},{"type":"expr","name":"Clicking Apply updates greeting and clears input","value":"(await $type(\"input\", \"Maya\"), await $click(\"button\"), $text(\"h1\") === \"Hello, Maya!\" && $(\"input\").value === \"\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-keyboard-events$cq$, $cq$theory_practice$cq$, $cq$Key Filtering and Form Submit$cq$, $cq$Angular makes keyboard shortcuts effortless with **pseudo-events** like `(keydown.enter)` or `(keyup.escape)`:
+
+```html
+<input #box (keydown.enter)="submitTag(box.value); box.value = ''" />
+```
+
+Only pressing the `Enter` key triggers that handler — other keys are ignored automatically.
+
+For `<form>` elements, listen to `(submit)="onSubmit($event)"`:
+
+```ts
+onSubmit(event: Event) {
+  event.preventDefault();
+  // handle the form values
+}
+```$cq$, $cq$Finish the command bar in `AppComponent`:
+1. Start with `lastCommand = "none"`.
+2. On the `<input #cmd type="text" />`, listen to `(keydown.enter)` so pressing Enter calls `run(cmd.value)` and clears `cmd.value = ""`.
+3. Also wrap or wire a `<form (submit)="onFormSubmit($event, cmd)">` around the input and `<button type="submit">Run</button>` so submitting via button click also runs `cmd.value` and clears the input.
+4. `run(text: string)` sets `this.lastCommand = text.trim() || "none"`.
+5. Display `<p class="out">Last: {{ lastCommand }}</p>`.$cq$, $cq$Put `(keydown.enter)="run(cmd.value); cmd.value = ''"` on the `<input>` (or let the form submit handle it) and call `event.preventDefault(); this.run(input.value); input.value = "";` inside `onFormSubmit`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <form>
+      <input #cmd type="text" placeholder="Type command" />
+      <button type="submit">Run</button>
+    </form>
+    <p class="out">Last: {{ lastCommand }}</p>
+  `,
+})
+export class AppComponent {
+  lastCommand = "none";
+
+  run(text: string) {
+    this.lastCommand = text.trim() || "none";
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses (keydown.enter)","value":"/\\(keydown\\.enter\\)/"},{"type":"code","name":"Uses (submit)","value":"/\\(submit\\)/"},{"type":"expr","name":"Pressing Enter runs the command and clears input","value":"(await $type(\"input\", \"build\"), await $keydown(\"input\", \"Enter\"), $text(\".out\") === \"Last: build\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Submitting the form also runs the command","value":"(await $type(\"input\", \"deploy\"), await $submit(\"form\"), $text(\".out\") === \"Last: deploy\" && $(\"input\").value === \"\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ng-events$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's put events, `$event`, template reference variables, and keyboard handling together in a **Quick Search & Bookmark** bar!$cq$, $cq$Complete `AppComponent`:
+1. Keep `query = ""` and `saved = ""`.
+2. As the user types into `<input #searchBox type="text" />`, update `query` live using `(input)="onSearch($event)"`.
+3. Pressing Enter (`(keydown.enter)`) or clicking `<button class="save">Save</button>` saves `searchBox.value.trim()` into `saved` and clears `searchBox.value = ""` and `query = ""`.
+4. Render `<p class="live">Typing: {{ query }}</p>` and `<p class="saved">Saved: {{ saved || "none" }}</p>`.$cq$, $cq$Use `(input)="onSearch($event)"` for live typing, `(keydown.enter)="save(searchBox)"` on the input, and `(click)="save(searchBox)"` on the button.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <input #searchBox type="text" placeholder="Search topic" />
+    <button class="save" type="button">Save</button>
+    <p class="live">Typing: {{ query }}</p>
+    <p class="saved">Saved: {{ saved || "none" }}</p>
+  `,
+})
+export class AppComponent {
+  query = "";
+  saved = "";
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing updates live query immediately","value":"(await $type(\"input\", \"signals\"), $text(\".live\") === \"Typing: signals\")"},{"type":"expr","name":"Clicking Save stores the bookmark and clears input","value":"(await $type(\"input\", \"routing\"), await $click(\"button.save\"), $text(\".saved\") === \"Saved: routing\" && $text(\".live\") === \"Typing:\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Pressing Enter also saves the bookmark","value":"(await $type(\"input\", \"pipes\"), await $keydown(\"input\", \"Enter\"), $text(\".saved\") === \"Saved: pipes\" && $(\"input\").value === \"\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$ng-control-flow$cq$, $cq$Control Flow$cq$, $cq$## `@if`, `@else if`, `@else`
+```html
+@if (status === "loading") {
+  <p>Loading...</p>
+} @else if (status === "error") {
+  <p>Something went wrong.</p>
+} @else {
+  <p>Ready!</p>
+}
+```
+## `@for` and `@empty`
+```html
+@for (item of items; track item.id; let i = $index) {
+  <li>{{ i + 1 }}. {{ item.name }}</li>
+} @empty {
+  <p>No items yet.</p>
+}
+```
+Loop variables: `$index`, `$count`, `$first`, `$last`, `$even`, `$odd`.
+
+## `@switch`
+```html
+@switch (role) {
+  @case ("admin") { <span>Admin</span> }
+  @default { <span>Member</span> }
+}
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-if-else$cq$, $cq$theory_practice$cq$, $cq$Conditional Blocks with @if$cq$, $cq$Modern Angular templates use built-in `@if` and `@else` blocks to show or hide parts of the page:
+
+```html
+@if (isLoggedIn) {
+  <p>Welcome back, Explorer!</p>
+} @else {
+  <p>Please sign in to continue.</p>
+}
+```
+
+Unlike hiding with CSS, `@if` completely removes the hidden branch from the DOM when its condition is falsy — and no extra imports are required!$cq$, $cq$Build a spoiler toggle in `AppComponent`:
+1. Start with `revealed = false`.
+2. Add a `toggle()` method that flips `this.revealed = !this.revealed`.
+3. Render a `<button (click)="toggle()">{{ revealed ? "Hide" : "Reveal" }}</button>`.
+4. Use `@if (revealed) { ... } @else { ... }` to show `<p class="secret">The cake is a lie!</p>` when `revealed` is true, and `<p class="locked">Spoiler hidden</p>` otherwise.$cq$, $cq$Put `<p class="secret">The cake is a lie!</p>` inside `@if (revealed) { ... }` and `<p class="locked">Spoiler hidden</p>` inside `@else { ... }`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <button (click)="toggle()">{{ revealed ? "Hide" : "Reveal" }}</button>
+    <!-- Add @if / @else here -->
+  `,
+})
+export class AppComponent {
+  revealed = false;
+
+  toggle() {
+    this.revealed = !this.revealed;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @if and @else","value":"/@if\\s*\\([\\s\\S]*@else/"},{"type":"expr","name":"Starts hidden with Spoiler hidden","value":"$(\".secret\") === null && $text(\".locked\") === \"Spoiler hidden\""},{"type":"expr","name":"Clicking Reveal shows the secret and hides locked","value":"(await $click(\"button\"), $text(\".secret\") === \"The cake is a lie!\" && $(\".locked\") === null && $text(\"button\") === \"Hide\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-else-if$cq$, $cq$theory_practice$cq$, $cq$Multi-Branch Conditions with @else if$cq$, $cq$When a condition has three or more outcomes, chain `@else if` between `@if` and `@else`:
+
+```html
+@if (battery > 60) {
+  <p class="good">Battery healthy</p>
+} @else if (battery > 20) {
+  <p class="warn">Battery getting low</p>
+} @else {
+  <p class="crit">Plug in charger!</p>
+}
+```
+
+Angular evaluates each branch from top to bottom and renders only the first one that matches.$cq$, $cq$Build a download status banner in `AppComponent`:
+1. Keep `progress = 0` and a `setProgress(n: number)` method.
+2. Render three buttons: `0%` (`setProgress(0)`), `50%` (`setProgress(50)`), `100%` (`setProgress(100)`).
+3. Use `@if`, `@else if`, and `@else`:
+   - If `progress === 100`: `<p class="status">Complete!</p>`
+   - Else if `progress > 0`: `<p class="status">Downloading... {{ progress }}%</p>`
+   - Else: `<p class="status">Ready to start</p>`$cq$, $cq$Check `progress === 100` first, then `@else if (progress > 0)`, then `@else`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <button class="b0" (click)="setProgress(0)">0%</button>
+    <button class="b50" (click)="setProgress(50)">50%</button>
+    <button class="b100" (click)="setProgress(100)">100%</button>
+    <!-- Add @if / @else if / @else here -->
+  `,
+})
+export class AppComponent {
+  progress = 0;
+
+  setProgress(n: number) {
+    this.progress = n;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @else if","value":"/@else\\s+if\\s*\\(/"},{"type":"expr","name":"Starts at Ready to start","value":"$text(\".status\") === \"Ready to start\""},{"type":"expr","name":"Shows percentage when progress is 50","value":"(await $click(\".b50\"), $text(\".status\") === \"Downloading... 50%\")"},{"type":"expr","name":"Shows Complete! when progress is 100","value":"(await $click(\".b100\"), $text(\".status\") === \"Complete!\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-for-loops$cq$, $cq$theory_practice$cq$, $cq$Rendering Lists with @for$cq$, $cq$To display an array of items, Angular uses the `@for` block:
+
+```html
+<ul>
+  @for (hero of heroes; track hero.id) {
+    <li>{{ hero.name }}</li>
+  }
+</ul>
+```
+
+Notice the required `track` expression (`track hero.id`)! `track` tells Angular how to identify each item so that when items are added, removed, or reordered, Angular updates only what changed instead of rebuilding every DOM node.
+
+For arrays of plain strings or numbers with unique values, `track item` works great. For objects, use a unique `id` like `track item.id`.$cq$, $cq$Render the `courses` array in `AppComponent`:
+1. Inside `<ul>`, use `@for (course of courses; track course.id)`.
+2. For each course, render `<li>{{ course.title }} ({{ course.lessons }} lessons)</li>`.$cq$, $cq$Write `@for (course of courses; track course.id) { <li>{{ course.title }} ({{ course.lessons }} lessons)</li> }` inside `<ul>`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h2>Courses</h2>
+    <ul>
+      <!-- Render courses with @for -->
+    </ul>
+  `,
+})
+export class AppComponent {
+  courses = [
+    { id: 1, title: "Angular Basics", lessons: 12 },
+    { id: 2, title: "Signals", lessons: 8 },
+    { id: 3, title: "Routing", lessons: 10 },
+  ];
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @for with track","value":"/@for\\s*\\(\\s*course\\s+of\\s+courses\\s*;\\s*track\\s+course\\.id/"},{"type":"expr","name":"Renders all 3 list items","value":"$$(\"ul li\").length === 3"},{"type":"expr","name":"Displays title and lesson count","value":"$text(\"li:first-child\") === \"Angular Basics (12 lessons)\" && $text(\"li:last-child\") === \"Routing (10 lessons)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-for-empty$cq$, $cq$theory_practice$cq$, $cq$Empty States and Loop Variables$cq$, $cq$`@for` comes with two handy extras:
+
+1. **Implicit loop variables** you can alias with `let` (or use directly as `$index`, `$count`, `$first`, `$last`, `$even`, `$odd`):
+
+```html
+@for (player of players; track player; let i = $index) {
+  <li>#{{ i + 1 }} {{ player }}</li>
+}
+```
+
+2. An optional **`@empty` block** right after `@for` that renders automatically whenever the array is empty:
+
+```html
+@for (task of tasks; track task) {
+  <li>{{ task }}</li>
+} @empty {
+  <li class="empty">All caught up!</li>
+}
+```$cq$, $cq$Complete the leaderboard list in `AppComponent`:
+1. Inside `<ul>`, render `@for (player of players; track player; let i = $index)`.
+2. Each `<li>` should show `#{{ i + 1 }} {{ player }}`.
+3. Add an `@empty` block rendering `<li class="empty">No players yet.</li>`.
+4. Wire `<button class="clear" (click)="clear()">Clear</button>` to empty `this.players = []`.$cq$, $cq$Use `let i = $index` inside `@for (...)`, then add `@empty { <li class="empty">No players yet.</li> }` right after the `@for` closing brace.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <button class="clear" (click)="clear()">Clear</button>
+    <ul>
+      <!-- @for with $index and @empty -->
+    </ul>
+  `,
+})
+export class AppComponent {
+  players = ["Aria", "Bram", "Cleo"];
+
+  clear() {
+    this.players = [];
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @empty block","value":"/@empty\\s*\\{/"},{"type":"expr","name":"Renders numbered items starting at #1","value":"$$(\"ul li\").length === 3 && $text(\"li:first-child\") === \"#1 Aria\" && $text(\"li:last-child\") === \"#3 Cleo\""},{"type":"expr","name":"Clearing shows the @empty message","value":"(await $click(\"button.clear\"), $$(\"ul li\").length === 1 && $text(\"li.empty\") === \"No players yet.\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$ng-switch$cq$, $cq$theory_practice$cq$, $cq$Switch Blocks with @switch$cq$, $cq$When you're matching one expression against several exact values, `@switch` is cleaner than a long chain of `@else if` checks:
+
+```html
+@switch (role) {
+  @case ("admin") {
+    <span class="badge">Full Access</span>
+  }
+  @case ("editor") {
+    <span class="badge">Can Edit</span>
+  }
+  @default {
+    <span class="badge">View Only</span>
+  }
+}
+```
+
+Angular compares using strict equality (`===`) and falls back to `@default` when none of the `@case` branches match.$cq$, $cq$Finish the ticket priority badge in `AppComponent`:
+1. Add `@switch (priority)` in the template:
+   - `@case ("high")`: `<p class="pill high">Urgent</p>`
+   - `@case ("medium")`: `<p class="pill medium">Normal</p>`
+   - `@default`: `<p class="pill low">Low Priority</p>`
+2. Clicking the buttons sets `priority` to `"high"`, `"medium"`, or `"low"`.$cq$, $cq$Put `@case ("high") { ... }`, `@case ("medium") { ... }`, and `@default { ... }` inside `@switch (priority) { ... }`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <button class="b-high" (click)="priority = 'high'">High</button>
+    <button class="b-med" (click)="priority = 'medium'">Medium</button>
+    <button class="b-low" (click)="priority = 'low'">Low</button>
+    <!-- Add @switch (priority) here -->
+  `,
+})
+export class AppComponent {
+  priority = "medium";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @switch, @case, and @default","value":"/@switch\\s*\\([\\s\\S]*@case\\s*\\([\\s\\S]*@default/"},{"type":"expr","name":"Starts at Normal","value":"$text(\".pill\") === \"Normal\""},{"type":"expr","name":"Switches to Urgent for high","value":"(await $click(\".b-high\"), $text(\".pill.high\") === \"Urgent\")"},{"type":"expr","name":"Falls back to Low Priority for low","value":"(await $click(\".b-low\"), $text(\".pill.low\") === \"Low Priority\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-ng-control-flow$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to combine `@if`, `@for`, `@empty`, and `@switch` in a **Notification Inbox**!
+
+Users should be able to filter notifications, mark all as read, and see tailored badges based on each notification's type.$cq$, $cq$Complete `AppComponent`:
+1. Show a `<p class="unread">Unread: {{ unreadCount() }}</p>` where `unreadCount()` returns the count of items with `!n.read`.
+2. Add `<button class="mark-all" (click)="markAllRead()">Mark all read</button>` and `<button class="toggle-filter" (click)="onlyUnread = !onlyUnread">{{ onlyUnread ? "Show all" : "Unread only" }}</button>`.
+3. Render `<ul class="inbox">` looping over `visibleItems()` with `@for (item of visibleItems(); track item.id)`:
+   - Inside each `<li>`, use `@switch (item.kind)` to show `<span class="tag">[ALERT]</span>` for `"alert"` and `<span class="tag">[INFO]</span>` for `@default`.
+   - Show `{{ item.text }}` inside `<span class="msg">{{ item.text }}</span>`.
+   - If `!item.read` (`@if (!item.read)`), render `<span class="dot">NEW</span>`.
+4. Add `@empty { <li class="empty">Inbox is clear!</li> }`.$cq$, $cq$Implement `visibleItems()` as `this.onlyUnread ? this.items.filter((i) => !i.read) : this.items` and `markAllRead()` to mark every item's `read = true`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="unread">Unread: {{ unreadCount() }}</p>
+    <button class="mark-all" (click)="markAllRead()">Mark all read</button>
+    <button class="toggle-filter" (click)="onlyUnread = !onlyUnread">
+      {{ onlyUnread ? "Show all" : "Unread only" }}
+    </button>
+    <ul class="inbox">
+      <!-- Render visibleItems() with @for, @switch, @if, and @empty -->
+    </ul>
+  `,
+})
+export class AppComponent {
+  onlyUnread = false;
+  items = [
+    { id: 1, kind: "alert", text: "Server CPU high", read: false },
+    { id: 2, kind: "info", text: "Weekly digest ready", read: true },
+    { id: 3, kind: "alert", text: "Build failed", read: false },
+  ];
+
+  unreadCount() {
+    return this.items.filter((i) => !i.read).length;
+  }
+
+  visibleItems() {
+    return this.onlyUnread ? this.items.filter((i) => !i.read) : this.items;
+  }
+
+  markAllRead() {
+    this.items = this.items.map((i) => ({ ...i, read: true }));
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows 3 items and 2 unread initially","value":"$$(\"ul.inbox li\").length === 3 && $text(\".unread\") === \"Unread: 2\" && $$(\".dot\").length === 2"},{"type":"expr","name":"Uses [ALERT] and [INFO] tags","value":"$text(\"li:first-child .tag\") === \"[ALERT]\" && $text(\"li:nth-child(2) .tag\") === \"[INFO]\""},{"type":"expr","name":"Filtering to Unread only shows 2 items","value":"(await $click(\".toggle-filter\"), $$(\"ul.inbox li\").length === 2)"},{"type":"expr","name":"Mark all read + Unread only triggers @empty","value":"(await $click(\".toggle-filter\"), await $click(\".mark-all\"), $text(\".unread\") === \"Unread: 0\" && $text(\"li.empty\") === \"Inbox is clear!\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$ng-signals$cq$, $cq$Signals and Reactivity$cq$, $cq$## `signal()`, `computed()`, `effect()`
+```ts
+import { Component, signal, computed, effect } from "@angular/core";
+
+count = signal(0);
+doubled = computed(() => this.count() * 2);
+
+constructor() {
+  effect(() => {
+    console.log("Count changed:", this.count());
+  });
+}
+```
+| Operation | Code |
+|---|---|
+| Read a signal | `this.count()` or `{{ count() }}` |
+| Replace value | `this.count.set(10)` |
+| Update from previous | `this.count.update((n) => n + 1)` |$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-signals-intro$cq$, $cq$theory_practice$cq$, $cq$Creating a Signal$cq$, $cq$A **signal** is Angular's reactive wrapper around a value that notifies Angular whenever that value changes.
+
+Create a signal with `signal(...)` from `@angular/core`:
+
+```ts
+import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<p>Lives: {{ lives() }}</p>`,
+})
+export class AppComponent {
+  lives = signal(3);
+}
+```
+
+To read a signal's current value, **call it like a function**: `lives()` in the template, or `this.lives()` in TypeScript! Calling `lives()` tells Angular exactly which parts of the template depend on that signal.$cq$, $cq$In `AppComponent`:
+1. Import `signal` from `"@angular/core"`.
+2. Create a `level` signal initialized to `1`, and a `player` signal initialized to `"Kael"`.
+3. Render `<h1>{{ player() }}</h1>` and `<p class="lvl">Level {{ level() }}</p>`.$cq$, $cq$Declare `player = signal("Kael");` and `level = signal(1);`, then read them in the template as `{{ player() }}` and `{{ level() }}`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1></h1>
+    <p class="lvl"></p>
+  `,
+})
+export class AppComponent {
+  // Create player and level signals here
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses signal() from @angular/core","value":"/signal\\s*\\(/"},{"type":"expr","name":"Displays player name and level","value":"$text(\"h1\") === \"Kael\" && $text(\".lvl\") === \"Level 1\""},{"type":"expr","name":"player and level are signal functions","value":"typeof $instance().player === \"function\" && $instance().level() === 1"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-signals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-signals-update$cq$, $cq$theory_practice$cq$, $cq$Updating Signals$cq$, $cq$Writable signals give you two methods to change their value:
+
+- **`.set(newValue)`** replaces the value directly:
+  ```ts
+  this.score.set(0);
+  ```
+- **`.update(fn)`** computes the next value from the previous one:
+  ```ts
+  this.score.update((current) => current + 10);
+  ```
+
+Whenever you call `.set()` or `.update()`, Angular automatically re-renders every template expression that reads that signal.$cq$, $cq$Build a volume control in `AppComponent`:
+1. Start with `volume = signal(50)`.
+2. `increase()` uses `.update(...)` to add `10` (capped at `100` using `Math.min(100, v + 10)`).
+3. `decrease()` uses `.update(...)` to subtract `10` (floored at `0` using `Math.max(0, v - 10)`).
+4. `mute()` uses `.set(0)`.
+5. Wire the three buttons (`.up`, `.down`, `.mute`) and display `<p class="vol">Volume: {{ volume() }}%</p>`.$cq$, $cq$Use `this.volume.update((v) => Math.min(100, v + 10))` for `increase()` and `this.volume.set(0)` for `mute()`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="vol">Volume: {{ volume() }}%</p>
+    <button class="down" (click)="decrease()">-10</button>
+    <button class="up" (click)="increase()">+10</button>
+    <button class="mute" (click)="mute()">Mute</button>
+  `,
+})
+export class AppComponent {
+  volume = signal(50);
+
+  increase() {}
+  decrease() {}
+  mute() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses .update() and .set()","value":"/\\.update\\s*\\([\\s\\S]*\\.set\\s*\\(/"},{"type":"expr","name":"Starts at Volume: 50%","value":"$text(\".vol\") === \"Volume: 50%\""},{"type":"expr","name":"Clicking +10 increases volume up to 100","value":"(await $click(\".up\"), await $click(\".up\"), $text(\".vol\") === \"Volume: 70%\")"},{"type":"expr","name":"Clicking -10 decreases volume","value":"(await $click(\".down\"), $text(\".vol\") === \"Volume: 40%\")"},{"type":"expr","name":"Clicking Mute sets volume to 0%","value":"(await $click(\".mute\"), $text(\".vol\") === \"Volume: 0%\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-signals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-computed$cq$, $cq$theory_practice$cq$, $cq$Derived State with computed()$cq$, $cq$Often a value depends on one or more signals — like a cart total or a filtered count. Instead of updating a second variable manually, use **`computed()`**:
+
+```ts
+import { Component, signal, computed } from "@angular/core";
+
+export class AppComponent {
+  price = signal(15);
+  qty = signal(2);
+  total = computed(() => this.price() * this.qty());
+}
+```
+
+A `computed` signal is **read-only** and **lazy**: it tracks whichever signals you read inside its callback (`this.price()` and `this.qty()`), caches the result, and automatically recalculates whenever any of those signals change.$cq$, $cq$In `AppComponent`:
+1. Import `computed` from `"@angular/core"`.
+2. Add a `subtotal` computed signal equal to `this.unitPrice() * this.quantity()`.
+3. Add a `shipping` computed signal equal to `this.subtotal() >= 50 ? 0 : 8`.
+4. Add a `total` computed signal equal to `this.subtotal() + this.shipping()`.
+5. Render `<p class="sub">Subtotal: {{ subtotal() }} USD</p>`, `<p class="ship">Shipping: {{ shipping() }} USD</p>`, and `<p class="total">Total: {{ total() }} USD</p>`.$cq$, $cq$Each `computed(() => ...)` can even read other `computed` signals like `this.subtotal()`!$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="qty">Qty: {{ quantity() }}</p>
+    <button class="add" (click)="quantity.update(n => n + 1)">Add one</button>
+    <p class="sub">Subtotal:  USD</p>
+    <p class="ship">Shipping:  USD</p>
+    <p class="total">Total:  USD</p>
+  `,
+})
+export class AppComponent {
+  unitPrice = signal(20);
+  quantity = signal(1);
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses computed()","value":"/computed\\s*\\(/"},{"type":"expr","name":"Starts at Subtotal 20 USD, Shipping 8 USD, Total 28 USD","value":"$text(\".sub\") === \"Subtotal: 20 USD\" && $text(\".ship\") === \"Shipping: 8 USD\" && $text(\".total\") === \"Total: 28 USD\""},{"type":"expr","name":"Reaching 60 USD unlocks free shipping (0 USD)","value":"(await $click(\".add\"), await $click(\".add\"), $text(\".sub\") === \"Subtotal: 60 USD\" && $text(\".ship\") === \"Shipping: 0 USD\" && $text(\".total\") === \"Total: 60 USD\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-signals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-effect$cq$, $cq$theory_practice$cq$, $cq$Side Effects with effect()$cq$, $cq$While `computed()` derives new values, **`effect()`** runs a side effect — like logging, saving to `localStorage`, or syncing with a non-Angular API — whenever the signals it reads change:
+
+```ts
+import { Component, signal, effect } from "@angular/core";
+
+export class AppComponent {
+  theme = signal("light");
+
+  constructor() {
+    effect(() => {
+      console.log("Theme is now:", this.theme());
+    });
+  }
+}
+```
+
+Because `effect()` uses Angular's injection context, create it inside the `constructor()` (or as a class field initializer). It runs once right away and then again whenever any signal read inside it updates.$cq$, $cq$In `AppComponent`:
+1. Import `effect` from `"@angular/core"`.
+2. Keep `step = signal(1)` and add an `effect()` inside `constructor()` that logs `"Step: " + this.step()` with `console.log(...)`.
+3. Wire `<button (click)="next()">Next step</button>` to increment `step` by 1.$cq$, $cq$Inside `constructor()`, write `effect(() => { console.log("Step: " + this.step()); });`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="step">Step {{ step() }}</p>
+    <button (click)="next()">Next step</button>
+  `,
+})
+export class AppComponent {
+  step = signal(1);
+
+  constructor() {
+    // Register effect() here
+  }
+
+  next() {
+    this.step.update((s) => s + 1);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses effect()","value":"/effect\\s*\\(/"},{"type":"output","name":"Logs initial Step: 1","value":"Step: 1"},{"type":"expr","name":"Clicking Next step updates step and logs Step: 2","value":"(await $click(\"button\"), $text(\".step\") === \"Step 2\" && $logs().includes(\"Step: 2\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-signals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ng-signals$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's put `signal()`, `.update()`, `.set()`, and `computed()` together in a **Coffee Order Builder**!$cq$, $cq$Complete `AppComponent`:
+1. Keep `size = signal<"small" | "large">("small")` and `shots = signal(1)`.
+2. Create a `computed` signal `price` that starts at `4` for `"small"` or `6` for `"large"`, plus `1` for each extra shot beyond 1 (`(this.shots() - 1)`).
+3. Create a `computed` signal `summary` returning `` `${this.size()} · ${this.shots()} shot(s)` ``.
+4. Wire the buttons:
+   - `.toggle-size` switches between `"small"` and `"large"`
+   - `.add-shot` increases `shots` by 1
+   - `.reset` resets `size` to `"small"` and `shots` to `1`
+5. Display `<p class="summary">{{ summary() }}</p>` and `<p class="price">{{ price() }} USD</p>`.$cq$, $cq$Use `this.size.update((s) => (s === "small" ? "large" : "small"))` to toggle size, and `(this.size() === "large" ? 6 : 4) + (this.shots() - 1)` inside `computed()`.$cq$, $cq$import { Component, signal, computed } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <p class="summary"></p>
+    <p class="price"></p>
+    <button class="toggle-size">Toggle size</button>
+    <button class="add-shot">+ Shot</button>
+    <button class="reset">Reset</button>
+  `,
+})
+export class AppComponent {
+  size = signal<"small" | "large">("small");
+  shots = signal(1);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with small · 1 shot(s) and 4 USD","value":"$text(\".summary\") === \"small · 1 shot(s)\" && $text(\".price\") === \"4 USD\""},{"type":"expr","name":"Toggling size and adding shots updates summary and price","value":"(await $click(\".toggle-size\"), await $click(\".add-shot\"), await $click(\".add-shot\"), $text(\".summary\") === \"large · 3 shot(s)\" && $text(\".price\") === \"8 USD\")"},{"type":"expr","name":"Reset returns to small and 4 USD","value":"(await $click(\".toggle-size\"), await $click(\".add-shot\"), await $click(\".reset\"), $text(\".summary\") === \"small · 1 shot(s)\" && $text(\".price\") === \"4 USD\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-signals$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$ng-project-habits$cq$, $cq$Project: Habit Tracker$cq$, $cq$## Habit Tracker recap
+- Keep your list in a `signal<Habit[]>([...])`.
+- Add or toggle items immutably with `.update((list) => ...)`.
+- Derive stats with `computed(() => ...)` so counts stay in sync automatically.
+- Render with `@for (habit of habits(); track habit.id)` and `@empty`.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-habits-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Habit List and Signal State$cq$, $cq$Welcome to your first Angular project! Over four steps you'll build a **Daily Habit Tracker**:
+
+1. Display a list of habits stored in a `signal`.
+2. Add new habits with a form and template reference variable.
+3. Toggle completion and delete habits.
+4. Show live completion stats with `computed()`.
+
+Let's start with Step 1: storing the starting habits in a signal and rendering them with `@for`.$cq$, $cq$In `AppComponent`:
+1. Store the three starting habits inside a `habits = signal([...])` signal:
+   - `{ id: 1, title: "Drink water", done: true }`
+   - `{ id: 2, title: "Read 15 pages", done: false }`
+   - `{ id: 3, title: "Stretch", done: false }`
+2. Render `<h1>Daily Habits</h1>` and `<ul class="habits">`.
+3. Loop over `habits()` with `@for (habit of habits(); track habit.id)` and render `<li><span class="title">{{ habit.title }}</span></li>` for each habit.$cq$, $cq$Call `habits()` inside `@for (habit of habits(); track habit.id)`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Daily Habits</h1>
+    <ul class="habits">
+      <!-- Render habits() with @for -->
+    </ul>
+  `,
+})
+export class AppComponent {
+  habits = signal([
+    { id: 1, title: "Drink water", done: true },
+    { id: 2, title: "Read 15 pages", done: false },
+    { id: 3, title: "Stretch", done: false },
+  ]);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Daily Habits heading","value":"$text(\"h1\") === \"Daily Habits\""},{"type":"expr","name":"Lists all 3 habits","value":"$$(\"ul.habits li\").length === 3 && $text(\"li:first-child .title\") === \"Drink water\" && $text(\"li:last-child .title\") === \"Stretch\""},{"type":"code","name":"Uses @for with habits()","value":"/@for\\s*\\(\\s*habit\\s+of\\s+habits\\(\\)/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-habits-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Adding Habits$cq$, $cq$Now let's let the user add new habits!
+
+When updating an array stored in a signal, create a **new array** inside `.update(...)` so Angular always sees the change:
+
+```ts
+this.habits.update((list) => [
+  ...list,
+  { id: this.nextId++, title, done: false },
+]);
+```
+
+Using a form with `(submit)="addHabit($event, habitInput)"` handles both clicking the button and pressing `Enter`.$cq$, $cq$Add habit creation to `AppComponent`:
+1. Add a `<form (submit)="addHabit($event, habitInput)">` containing `<input #habitInput type="text" placeholder="New habit" />` and `<button type="submit">Add</button>`.
+2. Implement `addHabit(event: Event, input: HTMLInputElement)`:
+   - Call `event.preventDefault()`.
+   - Trim `input.value`; if empty, return early.
+   - Update `habits` with `{ id: this.nextId++, title, done: false }` and clear `input.value = ""`.$cq$, $cq$Use `this.habits.update((list) => [...list, { id: this.nextId++, title, done: false }])` and reset `input.value = ""`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Daily Habits</h1>
+    <form>
+      <input #habitInput type="text" placeholder="New habit" />
+      <button type="submit">Add</button>
+    </form>
+    <ul class="habits">
+      @for (habit of habits(); track habit.id) {
+        <li><span class="title">{{ habit.title }}</span></li>
+      }
+    </ul>
+  `,
+})
+export class AppComponent {
+  private nextId = 4;
+  habits = signal([
+    { id: 1, title: "Drink water", done: true },
+    { id: 2, title: "Read 15 pages", done: false },
+    { id: 3, title: "Stretch", done: false },
+  ]);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting adds a new habit and clears the input","value":"(await $type(\"input\", \"  Meditate \"), await $submit(\"form\"), $$(\"ul.habits li\").length === 4 && $text(\"li:last-child .title\") === \"Meditate\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Blank submissions are ignored","value":"(await $type(\"input\", \"   \"), await $submit(\"form\"), $$(\"ul.habits li\").length === 3)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-habits-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Toggling and Deleting$cq$, $cq$Let's make each habit interactive:
+- **Toggle** `done` with `list.map((h) => h.id === id ? { ...h, done: !h.done } : h)`
+- **Delete** an item with `list.filter((h) => h.id !== id)`
+- Add `[class.done]="habit.done"` on the `<li>` so completed habits look distinct, and include an `@empty` fallback when all habits are removed!$cq$, $cq$Update `AppComponent`:
+1. Add `toggle(id: number)` and `remove(id: number)` methods using `this.habits.update(...)`.
+2. On each `<li>`, bind `[class.done]="habit.done"`.
+3. Inside each `<li>`, add `<button class="toggle" (click)="toggle(habit.id)">{{ habit.done ? "Undo" : "Done" }}</button>` and `<button class="remove" (click)="remove(habit.id)">Delete</button>`.
+4. Add `@empty { <li class="empty">No habits yet.</li> }`.$cq$, $cq$Keep `<span class="title">{{ habit.title }}</span>` and add the two buttons right beside it inside `<li>`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Daily Habits</h1>
+    <form (submit)="addHabit($event, habitInput)">
+      <input #habitInput type="text" placeholder="New habit" />
+      <button type="submit">Add</button>
+    </form>
+    <ul class="habits">
+      @for (habit of habits(); track habit.id) {
+        <li>
+          <span class="title">{{ habit.title }}</span>
+        </li>
+      }
+    </ul>
+  `,
+})
+export class AppComponent {
+  private nextId = 4;
+  habits = signal([
+    { id: 1, title: "Drink water", done: true },
+    { id: 2, title: "Read 15 pages", done: false },
+    { id: 3, title: "Stretch", done: false },
+  ]);
+
+  addHabit(event: Event, input: HTMLInputElement) {
+    event.preventDefault();
+    const title = input.value.trim();
+    if (!title) return;
+    this.habits.update((list) => [...list, { id: this.nextId++, title, done: false }]);
+    input.value = "";
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"First item starts with class done and Undo button","value":"$(\"li:first-child\")?.classList.contains(\"done\") === true && $text(\"li:first-child .toggle\") === \"Undo\""},{"type":"expr","name":"Clicking Done marks the second habit done","value":"(await $click(\"li:nth-child(2) .toggle\"), $(\"li:nth-child(2)\")?.classList.contains(\"done\") === true && $text(\"li:nth-child(2) .toggle\") === \"Undo\")"},{"type":"expr","name":"Deleting all habits shows @empty message","value":"(await $click(\".remove\"), await $click(\".remove\"), await $click(\".remove\"), $text(\"li.empty\") === \"No habits yet.\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-habits-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Progress Summary with computed()$cq$, $cq$Let's finish our **Daily Habit Tracker** with a live progress summary powered by `computed()`!
+
+Because `completedCount` and `allDone` derive directly from `habits()`, every add, toggle, or delete keeps the banner 100% accurate with zero extra bookkeeping.$cq$, $cq$Finish `AppComponent`:
+1. Import `computed` from `"@angular/core"`.
+2. Add `completedCount = computed(() => this.habits().filter((h) => h.done).length)`.
+3. Add `allDone = computed(() => this.habits().length > 0 && this.completedCount() === this.habits().length)`.
+4. Render `<p class="stats">{{ completedCount() }} of {{ habits().length }} completed</p>`.
+5. Using `@if (allDone())`, render `<p class="celebrate">All habits complete!</p>` when every habit is done.$cq$, $cq$Put `<p class="stats">{{ completedCount() }} of {{ habits().length }} completed</p>` above the list and `@if (allDone()) { <p class="celebrate">All habits complete!</p> }`.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Daily Habits</h1>
+    <!-- Add stats and celebration banner here -->
+    <form (submit)="addHabit($event, habitInput)">
+      <input #habitInput type="text" placeholder="New habit" />
+      <button type="submit">Add</button>
+    </form>
+    <ul class="habits">
+      @for (habit of habits(); track habit.id) {
+        <li [class.done]="habit.done">
+          <span class="title">{{ habit.title }}</span>
+          <button class="toggle" (click)="toggle(habit.id)">{{ habit.done ? "Undo" : "Done" }}</button>
+          <button class="remove" (click)="remove(habit.id)">Delete</button>
+        </li>
+      } @empty {
+        <li class="empty">No habits yet.</li>
+      }
+    </ul>
+  `,
+})
+export class AppComponent {
+  private nextId = 4;
+  habits = signal([
+    { id: 1, title: "Drink water", done: true },
+    { id: 2, title: "Read 15 pages", done: false },
+    { id: 3, title: "Stretch", done: false },
+  ]);
+
+  addHabit(event: Event, input: HTMLInputElement) {
+    event.preventDefault();
+    const title = input.value.trim();
+    if (!title) return;
+    this.habits.update((list) => [...list, { id: this.nextId++, title, done: false }]);
+    input.value = "";
+  }
+
+  toggle(id: number) {
+    this.habits.update((list) => list.map((h) => (h.id === id ? { ...h, done: !h.done } : h)));
+  }
+
+  remove(id: number) {
+    this.habits.update((list) => list.filter((h) => h.id !== id));
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses computed() for stats","value":"/computed\\s*\\(/"},{"type":"expr","name":"Starts at 1 of 3 completed without celebrate banner","value":"$text(\".stats\") === \"1 of 3 completed\" && $(\".celebrate\") === null"},{"type":"expr","name":"Completing all habits shows 3 of 3 completed and celebrate banner","value":"(await $click(\"li:nth-child(2) .toggle\"), await $click(\"li:nth-child(3) .toggle\"), $text(\".stats\") === \"3 of 3 completed\" && $text(\".celebrate\") === \"All habits complete!\")"}]$cq$::jsonb, 20, 2
+from public.chapters where slug = $cq$ng-project-habits$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$ng-components$cq$, $cq$Components and Inputs$cq$, $cq$## Using a child component
+Import the child class in `imports` and place its selector in the template:
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [BadgeComponent],
+  template: `<app-badge [label]="status" />`,
+})
+```
+## Inputs (`@Input` & `input()`)
+```ts
+// Decorator style
+@Input() label = "New";
+
+// Signal input style
+count = input(0);
+title = input.required<string>();
+```
+## Content projection
+```html
+<!-- Inside CardComponent template -->
+<div class="card">
+  <ng-content select="[card-title]"></ng-content>
+  <ng-content></ng-content>
+</div>
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-child-components$cq$, $cq$theory_practice$cq$, $cq$Nesting Child Components$cq$, $cq$Real Angular apps are built from small, focused components composed together.
+
+To use one standalone component inside another:
+1. Export the child component class (for example, `StatusBadgeComponent` with `selector: "app-status-badge"`).
+2. Import it and add it to the parent component's **`imports`** array.
+3. Place `<app-status-badge></app-status-badge>` (or `<app-status-badge />`) inside the parent's template!
+
+```ts
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [StatusBadgeComponent],
+  template: `<app-status-badge />`,
+})
+export class AppComponent {}
+```$cq$, $cq$1. In `app/badge.component.ts`, finish `BadgeComponent` with `selector: "app-badge"` and `template: \`<span class="badge">Verified</span>\``.
+2. In `app/app.component.ts`, import `BadgeComponent` from `"./badge.component"`, add it to `imports`, and render `<app-badge />` inside `AppComponent`'s template.$cq$, $cq$Add `imports: [BadgeComponent]` in `@Component` of `AppComponent`, and place `<app-badge />` below the `<h1>`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <h1>Account</h1>
+    <!-- Render <app-badge /> here -->
+  `,
+})
+export class AppComponent {}
+
+==> app/badge.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-badge",
+  standalone: true,
+  template: `<span class="badge"></span>`,
+})
+export class BadgeComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Imports BadgeComponent in AppComponent","value":"/imports\\s*:\\s*\\[\\s*BadgeComponent\\s*\\]/"},{"type":"expr","name":"Renders the child component tag","value":"$(\"app-badge\") !== null"},{"type":"expr","name":"Displays Verified inside the child badge","value":"$text(\"app-badge .badge\") === \"Verified\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-input-decorator$cq$, $cq$theory_practice$cq$, $cq$Passing Data with @Input()$cq$, $cq$To make a child component reusable, let the parent pass data into it using **`@Input()`**:
+
+```ts
+import { Component, Input } from "@angular/core";
+
+@Component({
+  selector: "app-tag",
+  standalone: true,
+  template: `<span class="tag">{{ label }}</span>`,
+})
+export class TagComponent {
+  @Input() label = "Default";
+}
+```
+
+The parent can pass either a plain string attribute (`label="New"`) or a bound expression (`[label]="currentTag"`):
+
+```html
+<app-tag label="Angular" />
+<app-tag [label]="topic" />
+```$cq$, $cq$Make `StatCardComponent` reusable with `@Input()`:
+1. In `app/stat-card.component.ts`, import `Input` from `"@angular/core"` and add `@Input() title = "";` and `@Input() value = 0;`.
+2. In `StatCardComponent`'s template, display `<h3>{{ title }}</h3>` and `<p class="val">{{ value }}</p>`.
+3. In `app/app.component.ts`, render two `<app-stat-card>` elements:
+   - First with `title="Lessons"` and `[value]="lessonsCompleted"`
+   - Second with `title="Streak"` and `[value]="streakDays"`$cq$, $cq$Use `title="Lessons"` for static text or `[title]="'Lessons'"` and `[value]="lessonsCompleted"` for numbers on `<app-stat-card>`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { StatCardComponent } from "./stat-card.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [StatCardComponent],
+  template: `
+    <div class="grid">
+      <!-- Render two <app-stat-card> components here -->
+    </div>
+  `,
+})
+export class AppComponent {
+  lessonsCompleted = 18;
+  streakDays = 5;
+}
+
+==> app/stat-card.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-stat-card",
+  standalone: true,
+  template: `
+    <div class="stat">
+      <h3></h3>
+      <p class="val"></p>
+    </div>
+  `,
+})
+export class StatCardComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @Input() decorator","value":"/@Input\\s*\\(/"},{"type":"expr","name":"Renders two stat cards","value":"$$(\"app-stat-card\").length === 2"},{"type":"expr","name":"Displays Lessons 18 and Streak 5","value":"$text(\"app-stat-card:first-child h3\") === \"Lessons\" && $text(\"app-stat-card:first-child .val\") === \"18\" && $text(\"app-stat-card:last-child h3\") === \"Streak\" && $text(\"app-stat-card:last-child .val\") === \"5\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-signal-inputs$cq$, $cq$theory_practice$cq$, $cq$Signal Inputs with input()$cq$, $cq$Modern Angular also offers **signal inputs** using the `input()` function from `@angular/core`:
+
+```ts
+import { Component, input, computed } from "@angular/core";
+
+@Component({
+  selector: "app-meter",
+  standalone: true,
+  template: `<p>{{ label() }}: {{ percent() }}%</p>`,
+})
+export class MeterComponent {
+  label = input.required<string>();
+  value = input(0);
+  percent = computed(() => Math.round(this.value() * 100));
+}
+```
+
+Why signal inputs are great:
+- They are read-only signals (`this.value()`), so they plug straight into `computed()` and `effect()`.
+- `input.required<T>()` declares that the parent must provide that input, while `input(defaultVal)` provides a default.$cq$, $cq$Update `ProgressPillComponent` in `app/progress-pill.component.ts` to use signal inputs:
+1. Import `input` and `computed` from `"@angular/core"`.
+2. Add `label = input.required<string>()`, `done = input(0)`, and `total = input(10)`.
+3. Add `percent = computed(() => Math.round((this.done() / this.total()) * 100))`.
+4. Render `<span class="pill">{{ label() }} — {{ percent() }}%</span>`.
+5. In `AppComponent`, render `<app-progress-pill label="Angular" [done]="completed()" [total]="10" />` and wire `<button (click)="completed.update(n => n + 1)">Complete 1</button>`.$cq$, $cq$Remember to call signal inputs as functions in the template: `{{ label() }}` and `{{ percent() }}`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { ProgressPillComponent } from "./progress-pill.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ProgressPillComponent],
+  template: `
+    <app-progress-pill label="Angular" [done]="completed()" [total]="10" />
+    <button (click)="completed.update(n => n + 1)">Complete 1</button>
+  `,
+})
+export class AppComponent {
+  completed = signal(3);
+}
+
+==> app/progress-pill.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-progress-pill",
+  standalone: true,
+  template: `<span class="pill"></span>`,
+})
+export class ProgressPillComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses input.required and computed","value":"/input\\.required[\\s\\S]*computed\\s*\\(/"},{"type":"expr","name":"Starts at Angular — 30%","value":"$text(\"app-progress-pill .pill\") === \"Angular — 30%\""},{"type":"expr","name":"Updates reactively when parent signal changes","value":"(await $click(\"button\"), $text(\"app-progress-pill .pill\") === \"Angular — 40%\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-content-projection$cq$, $cq$theory_practice$cq$, $cq$Content Projection with ng-content$cq$, $cq$Inputs pass data values into a component, while **`<ng-content>`** lets a parent pass **HTML markup** inside a wrapper component (like a card, modal, or panel):
+
+```ts
+@Component({
+  selector: "app-panel",
+  standalone: true,
+  template: `
+    <section class="panel">
+      <header><ng-content select="[panel-header]"></ng-content></header>
+      <div class="body"><ng-content></ng-content></div>
+    </section>
+  `,
+})
+export class PanelComponent {}
+```
+
+Notice `select="[panel-header]"`! Any child element matching that CSS selector goes into `<header>`, and everything else goes into the default `<ng-content></ng-content>` slot.$cq$, $cq$Finish `CardComponent` in `app/card.component.ts` using multi-slot content projection:
+1. Inside `<div class="card">`, put `<div class="card-head"><ng-content select="[card-title]"></ng-content></div>` followed by `<div class="card-body"><ng-content></ng-content></div>`.
+2. In `app/app.component.ts`, wrap `<h2 card-title>Release Notes</h2>` and `<p>Angular signals are ready.</p>` inside `<app-card>...</app-card>`.$cq$, $cq$The `card-title` attribute on `<h2>` matches `select="[card-title]"` in `CardComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { CardComponent } from "./card.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [CardComponent],
+  template: `
+    <app-card>
+      <h2 card-title>Release Notes</h2>
+      <p>Angular signals are ready.</p>
+    </app-card>
+  `,
+})
+export class AppComponent {}
+
+==> app/card.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-card",
+  standalone: true,
+  template: `
+    <div class="card">
+      <div class="card-head"></div>
+      <div class="card-body"></div>
+    </div>
+  `,
+})
+export class CardComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ng-content with select","value":"/<ng-content\\s+select=[\"']\\[card-title\\][\"']/"},{"type":"expr","name":"Projects title into card-head","value":"$text(\".card-head h2\") === \"Release Notes\""},{"type":"expr","name":"Projects paragraph into card-body without duplicating title","value":"$text(\".card-body p\") === \"Angular signals are ready.\" && $(\".card-body h2\") === null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ng-components$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's put standalone child components, `@Input` / `input()`, and `<ng-content>` together to build a reusable **Alert Box**!$cq$, $cq$Build `AlertComponent` in `app/alert.component.ts` and render two alerts in `app/app.component.ts`:
+1. In `AlertComponent` (`selector: "app-alert"`):
+   - Accept `type = input<"info" | "warning">("info")` and `title = input.required<string>()`.
+   - Render `<div class="alert" [class.warning]="type() === 'warning'">` containing `<h4>{{ title() }}</h4>` and `<div class="msg"><ng-content></ng-content></div>`.
+2. In `AppComponent`:
+   - Import `AlertComponent`.
+   - Render `<app-alert title="Heads up" type="warning"><p>Save before leaving.</p></app-alert>`
+   - Render `<app-alert title="Tip"><p>Press Ctrl+Enter to run.</p></app-alert>`$cq$, $cq$Because `type` defaults to `"info"`, the second `<app-alert>` automatically gets `type() === "info"` without needing a `type` attribute!$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <!-- Render two <app-alert> components here -->
+  `,
+})
+export class AppComponent {}
+
+==> app/alert.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-alert",
+  standalone: true,
+  template: `
+    <div class="alert"></div>
+  `,
+})
+export class AlertComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders two alerts","value":"$$(\"app-alert\").length === 2"},{"type":"expr","name":"First alert has warning class, title, and projected message","value":"$(\"app-alert:first-child .alert\")?.classList.contains(\"warning\") === true && $text(\"app-alert:first-child h4\") === \"Heads up\" && $text(\"app-alert:first-child .msg p\") === \"Save before leaving.\""},{"type":"expr","name":"Second alert defaults to non-warning and renders projected tip","value":"$(\"app-alert:last-child .alert\")?.classList.contains(\"warning\") === false && $text(\"app-alert:last-child h4\") === \"Tip\" && $text(\"app-alert:last-child .msg p\") === \"Press Ctrl+Enter to run.\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$ng-outputs$cq$, $cq$Component Outputs$cq$, $cq$## `@Output()` and `output()`
+```ts
+// Decorator style
+@Output() removed = new EventEmitter<number>();
+// Modern signal-style output
+saved = output<string>();
+```
+Emit to the parent: `this.saved.emit("Done")`.
+Listen in parent: `<app-editor (saved)="onSaved($event)" />`.
+
+## Two-way binding with `model()`
+```ts
+// Child
+value = model(0);
+// Parent
+<app-stepper [(value)]="quantity" />
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-output-emitter$cq$, $cq$theory_practice$cq$, $cq$Custom Events with @Output()$cq$, $cq$Inputs send data **down** to a child component. To send events **up** to the parent, use **`@Output()`** with `EventEmitter`:
+
+```ts
+import { Component, Output, EventEmitter } from "@angular/core";
+
+@Component({
+  selector: "app-like-btn",
+  standalone: true,
+  template: `<button (click)="liked.emit()">Like</button>`,
+})
+export class LikeBtnComponent {
+  @Output() liked = new EventEmitter<void>();
+}
+```
+
+The parent listens to `(liked)` with the exact same `( )` syntax used for browser events, and receives any emitted payload as `$event`:
+
+```html
+<app-like-btn (liked)="onLike()" />
+```$cq$, $cq$Wire a child delete button to notify its parent:
+1. In `app/item-row.component.ts`, accept `@Input() name = ""` and declare `@Output() deleted = new EventEmitter<string>()`.
+2. When the child's `<button (click)="deleted.emit(name)">Remove</button>` is clicked, emit `name`.
+3. In `app/app.component.ts`, listen to `(deleted)="removeItem($event)"` on `<app-item-row>` and implement `removeItem(name: string)` to filter that item out of `items()`.$cq$, $cq$In `AppComponent`, render `@for (item of items(); track item) { <app-item-row [name]="item" (deleted)="removeItem($event)" /> }`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { ItemRowComponent } from "./item-row.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ItemRowComponent],
+  template: `
+    <ul>
+      @for (item of items(); track item) {
+        <app-item-row [name]="item" />
+      }
+    </ul>
+  `,
+})
+export class AppComponent {
+  items = signal(["Milk", "Bread", "Apples"]);
+
+  removeItem(name: string) {
+    this.items.update((list) => list.filter((x) => x !== name));
+  }
+}
+
+==> app/item-row.component.ts <==
+import { Component, Input } from "@angular/core";
+
+@Component({
+  selector: "app-item-row",
+  standalone: true,
+  template: `
+    <li>
+      <span>{{ name }}</span>
+      <button>Remove</button>
+    </li>
+  `,
+})
+export class ItemRowComponent {
+  @Input() name = "";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @Output and EventEmitter","value":"/@Output\\s*\\(\\)[\\s\\S]*EventEmitter/"},{"type":"expr","name":"Renders 3 rows initially","value":"$$(\"app-item-row\").length === 3"},{"type":"expr","name":"Clicking Remove deletes that item from parent","value":"(await $click(\"app-item-row:first-child button\"), $$(\"app-item-row\").length === 2 && $text(\"app-item-row:first-child span\") === \"Bread\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-outputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-signal-output$cq$, $cq$theory_practice$cq$, $cq$Modern output() Function$cq$, $cq$Just like `input()` replaces `@Input()`, Angular's **`output()`** function replaces `@Output() ... = new EventEmitter()` with cleaner, less verbose code:
+
+```ts
+import { Component, output } from "@angular/core";
+
+@Component({
+  selector: "app-pager",
+  standalone: true,
+  template: `<button (click)="pageChange.emit(2)">Page 2</button>`,
+})
+export class PagerComponent {
+  pageChange = output<number>();
+}
+```
+
+From the parent's point of view, `(pageChange)="..."` works identically!$cq$, $cq$Build a quick-reply chip component using `output()`:
+1. In `app/reply-bar.component.ts`, import `output` from `"@angular/core"`, define `picked = output<string>()`, and render three buttons (`"Yes"`, `"No"`, `"Later"`) that each call `picked.emit(...)`.
+2. In `app/app.component.ts`, listen to `(picked)="lastReply.set($event)"` on `<app-reply-bar>` and display `<p class="reply">Reply: {{ lastReply() }}</p>`.$cq$, $cq$Write `<button (click)="picked.emit('Yes')">Yes</button>` inside `ReplyBarComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { ReplyBarComponent } from "./reply-bar.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ReplyBarComponent],
+  template: `
+    <app-reply-bar />
+    <p class="reply">Reply: {{ lastReply() }}</p>
+  `,
+})
+export class AppComponent {
+  lastReply = signal("none");
+}
+
+==> app/reply-bar.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-reply-bar",
+  standalone: true,
+  template: `
+    <button class="yes">Yes</button>
+    <button class="no">No</button>
+    <button class="later">Later</button>
+  `,
+})
+export class ReplyBarComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses output() function","value":"/output\\s*</"},{"type":"expr","name":"Starts at Reply: none","value":"$text(\".reply\") === \"Reply: none\""},{"type":"expr","name":"Clicking Later updates parent signal","value":"(await $click(\".later\"), $text(\".reply\") === \"Reply: Later\")"},{"type":"expr","name":"Clicking Yes updates parent signal","value":"(await $click(\".yes\"), $text(\".reply\") === \"Reply: Yes\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-outputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-two-way-model$cq$, $cq$theory_practice$cq$, $cq$Two-Way Binding with model()$cq$, $cq$Sometimes a child component needs to both **read** a value from its parent and **write** changes back — like a stepper or slider.
+
+Angular's **`model()`** creates a two-way bindable signal:
+
+```ts
+import { Component, model } from "@angular/core";
+
+@Component({
+  selector: "app-stepper",
+  standalone: true,
+  template: `
+    <button (click)="count.update(n => n + 1)">+</button>
+    <span>{{ count() }}</span>
+  `,
+})
+export class StepperComponent {
+  count = model(0);
+}
+```
+
+In the parent, use **"banana-in-a-box"** syntax `[(count)]="guests"` to keep parent and child synchronized automatically!$cq$, $cq$Build a ticket quantity stepper with `model()`:
+1. In `app/stepper.component.ts`, import `model` from `"@angular/core"` and declare `value = model(1)`.
+2. Add `-` (`.dec`, decreases `value` down to a minimum of `1`) and `+` (`.inc`, increases `value` by 1) buttons, plus `<span class="num">{{ value() }}</span>`.
+3. In `app/app.component.ts`, bind `<app-stepper [(value)]="tickets" />` to `tickets = signal(2)` and show `<p class="total">Total: {{ tickets() * 15 }} USD</p>`.$cq$, $cq$Inside `StepperComponent`, write `this.value.update((n) => Math.max(1, n - 1))` for decrement and `this.value.update((n) => n + 1)` for increment.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { StepperComponent } from "./stepper.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [StepperComponent],
+  template: `
+    <app-stepper />
+    <p class="total">Total: {{ tickets() * 15 }} USD</p>
+  `,
+})
+export class AppComponent {
+  tickets = signal(2);
+}
+
+==> app/stepper.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-stepper",
+  standalone: true,
+  template: `
+    <button class="dec">-</button>
+    <span class="num"></span>
+    <button class="inc">+</button>
+  `,
+})
+export class StepperComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses model() in StepperComponent","value":"/model\\s*\\(/"},{"type":"code","name":"Uses two-way [(value)] binding","value":"/\\[\\(value\\)\\]/"},{"type":"expr","name":"Starts synced at 2 and Total: 30 USD","value":"$text(\"app-stepper .num\") === \"2\" && $text(\".total\") === \"Total: 30 USD\""},{"type":"expr","name":"Incrementing updates both child and parent total","value":"(await $click(\".inc\"), $text(\"app-stepper .num\") === \"3\" && $text(\".total\") === \"Total: 45 USD\")"},{"type":"expr","name":"Decrementing never goes below 1","value":"(await $click(\".dec\"), await $click(\".dec\"), await $click(\".dec\"), $text(\"app-stepper .num\") === \"1\" && $text(\".total\") === \"Total: 15 USD\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-outputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-lifting-state$cq$, $cq$theory_practice$cq$, $cq$Lifting State to a Parent$cq$, $cq$When two sibling components need to stay in sync — such as a filter bar and a product list — keep the shared state in their common **parent** component!
+
+1. The parent owns the state (`selectedCategory = signal("all")`).
+2. The first child emits changes up with `output()`.
+3. The parent passes the updated state down to the second child via `input()`.
+
+This one-way data flow makes it easy to trace how every change happens.$cq$, $cq$Coordinate `FilterTabsComponent` and `CourseListComponent` through `AppComponent`:
+1. In `app/filter-tabs.component.ts`, accept `active = input("all")` and declare `selected = output<string>()`. Render buttons for `"all"`, `"core"`, and `"forms"` that emit on click and toggle `[class.active]="active() === ..."`.
+2. In `app/course-list.component.ts`, accept `courses = input.required<{ id: number; title: string; topic: string }[]>()`.
+3. In `app/app.component.ts`, keep `topic = signal("all")` and `filtered = computed(() => ...)` and pass `[courses]="filtered()"` to `<app-course-list>`.$cq$, $cq$In `AppComponent`, write `filtered = computed(() => this.topic() === "all" ? this.allCourses : this.allCourses.filter(c => c.topic === this.topic()))`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal, computed } from "@angular/core";
+import { FilterTabsComponent } from "./filter-tabs.component";
+import { CourseListComponent } from "./course-list.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [FilterTabsComponent, CourseListComponent],
+  template: `
+    <app-filter-tabs />
+    <app-course-list [courses]="allCourses" />
+  `,
+})
+export class AppComponent {
+  allCourses = [
+    { id: 1, title: "Components", topic: "core" },
+    { id: 2, title: "Signals", topic: "core" },
+    { id: 3, title: "Reactive Forms", topic: "forms" },
+  ];
+  topic = signal("all");
+}
+
+==> app/filter-tabs.component.ts <==
+import { Component, input, output } from "@angular/core";
+
+@Component({
+  selector: "app-filter-tabs",
+  standalone: true,
+  template: `
+    <button class="t-all">All</button>
+    <button class="t-core">Core</button>
+    <button class="t-forms">Forms</button>
+  `,
+})
+export class FilterTabsComponent {
+  active = input("all");
+  selected = output<string>();
+}
+
+==> app/course-list.component.ts <==
+import { Component, input } from "@angular/core";
+
+@Component({
+  selector: "app-course-list",
+  standalone: true,
+  template: `
+    <ul>
+      @for (c of courses(); track c.id) {
+        <li>{{ c.title }}</li>
+      }
+    </ul>
+  `,
+})
+export class CourseListComponent {
+  courses = input.required<{ id: number; title: string; topic: string }[]>();
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows all 3 courses initially with All active","value":"$$(\"app-course-list li\").length === 3 && $(\".t-all\")?.classList.contains(\"active\") === true"},{"type":"expr","name":"Selecting Core filters to 2 courses","value":"(await $click(\".t-core\"), $$(\"app-course-list li\").length === 2 && $(\".t-core\")?.classList.contains(\"active\") === true)"},{"type":"expr","name":"Selecting Forms filters to Reactive Forms","value":"(await $click(\".t-forms\"), $$(\"app-course-list li\").length === 1 && $text(\"app-course-list li\") === \"Reactive Forms\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-outputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ng-outputs$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's put `input()`, `output()`, `model()`, and parent-child coordination together in a **Star Rating & Review** widget!$cq$, $cq$Build `StarRatingComponent` and wire it into `AppComponent`:
+1. In `app/star-rating.component.ts`:
+   - Add `rating = model(0)`.
+   - Render 5 buttons (`@for (star of [1, 2, 3, 4, 5]; track star)`) with class `star` and `[class.filled]="star <= rating()"`, clicking sets `rating.set(star)`.
+2. In `app/app.component.ts`:
+   - Keep `score = signal(0)` and `comment = signal("")` and `submitted = signal<{ score: number; comment: string } | null>(null)`.
+   - Bind `<app-star-rating [(rating)]="score" />` and `<p class="score">Rating: {{ score() }}/5</p>`.
+   - Add an `<input #noteInput type="text" placeholder="Short review" />` and `<button class="send" (click)="submitReview(noteInput)">Submit</button>`.
+   - When `submitted()` is set (`@if (submitted(); as review)` or `@if (submitted())`), render `<p class="saved">{{ submitted()!.score }}/5 — {{ submitted()!.comment }}</p>`.$cq$, $cq$Notice `submitted()!` (non-null assertion) or a helper/method reads cleanly inside `@if (submitted()) { ... }`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { StarRatingComponent } from "./star-rating.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [StarRatingComponent],
+  template: `
+    <app-star-rating />
+    <p class="score">Rating: {{ score() }}/5</p>
+    <input #noteInput type="text" placeholder="Short review" />
+    <button class="send">Submit</button>
+  `,
+})
+export class AppComponent {
+  score = signal(0);
+  submitted = signal<{ score: number; comment: string } | null>(null);
+}
+
+==> app/star-rating.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-star-rating",
+  standalone: true,
+  template: `
+    <!-- Render 5 star buttons -->
+  `,
+})
+export class StarRatingComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders 5 star buttons starting at Rating: 0/5","value":"$$(\"app-star-rating .star\").length === 5 && $text(\".score\") === \"Rating: 0/5\""},{"type":"expr","name":"Clicking 4th star fills 4 stars and updates parent score","value":"(await $click(\"app-star-rating .star:nth-child(4)\"), $$(\"app-star-rating .star.filled\").length === 4 && $text(\".score\") === \"Rating: 4/5\")"},{"type":"expr","name":"Submitting review displays saved rating and comment","value":"(await $type(\"input\", \"Super clear!\"), await $click(\"app-star-rating .star:nth-child(5)\"), await $click(\"button.send\"), $text(\".saved\") === \"5/5 — Super clear!\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-outputs$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$ng-pipes$cq$, $cq$Pipes$cq$, $cq$## Built-in pipes
+Import `CommonModule` (or individual pipes like `UpperCasePipe`, `CurrencyPipe`, `DatePipe`) in your component's `imports`:
+```html
+<p>{{ name | uppercase }}</p>
+<p>{{ price | currency:'USD' }}</p>
+<p>{{ score | number:'1.1-2' }}</p>
+<p>{{ rate | percent }}</p>
+<p>{{ createdAt | date:'mediumDate' }}</p>
+```
+## Custom pipe
+```ts
+@Pipe({ name: "shorten", standalone: true })
+export class ShortenPipe implements PipeTransform {
+  transform(value: string, limit = 20): string {
+    return value.length > limit ? value.slice(0, limit) + "..." : value;
+  }
+}
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-builtin-pipes$cq$, $cq$theory_practice$cq$, $cq$Text and Date Pipes$cq$, $cq$**Pipes** format values right inside an Angular template using the `|` operator — without changing the original data on your component:
+
+```html
+<h1>{{ title | uppercase }}</h1>
+<p>{{ subtitle | titlecase }}</p>
+<p>{{ releasedOn | date:'mediumDate' }}</p>
+```
+
+To use built-in pipes in a standalone component, import `CommonModule` (or specific pipe classes like `UpperCasePipe`, `DatePipe`) from `"@angular/common"` and list it in `imports`.$cq$, $cq$In `AppComponent`:
+1. Import `CommonModule` from `"@angular/common"` and add it to `imports`.
+2. Format `headline` with `uppercase` inside `<h1>`.
+3. Format `author` with `titlecase` inside `<p class="author">`.
+4. Format `publishedAt` with `date:'mediumDate'` inside `<p class="date">`.$cq$, $cq$Add `CommonModule` to `imports: [CommonModule]`, then write `{{ headline | uppercase }}`, `{{ author | titlecase }}`, and `{{ publishedAt | date:'mediumDate' }}`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <h1>{{ headline }}</h1>
+    <p class="author">{{ author }}</p>
+    <p class="date">{{ publishedAt }}</p>
+  `,
+})
+export class AppComponent {
+  headline = "angular pipes";
+  author = "grace hopper";
+  publishedAt = "2026-05-14";
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses uppercase, titlecase, and date pipes","value":"/\\|\\s*uppercase[\\s\\S]*\\|\\s*titlecase[\\s\\S]*\\|\\s*date/"},{"type":"expr","name":"Formats headline in uppercase","value":"$text(\"h1\") === \"ANGULAR PIPES\""},{"type":"expr","name":"Formats author in titlecase","value":"$text(\".author\") === \"Grace Hopper\""},{"type":"expr","name":"Formats date with mediumDate","value":"$text(\".date\") === \"May 14, 2026\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-pipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-number-currency$cq$, $cq$theory_practice$cq$, $cq$Number, Percent, and Currency Pipes$cq$, $cq$Angular includes three numeric formatting pipes in `CommonModule` (and as standalone pipes `DecimalPipe`, `PercentPipe`, `CurrencyPipe`):
+
+- `currency:'USD'` → `$49.90`
+- `number:'1.1-2'` → `minIntegerDigits.minFractionDigits-maxFractionDigits` (e.g. `1234.5`)
+- `percent:'1.0-1'` → multiplies by 100 and adds `%` (e.g. `0.855` → `85.5%`)
+
+Notice how `currency` even saves you from writing `$` manually in your template!$cq$, $cq$Format the product metrics in `AppComponent`:
+1. Import `CurrencyPipe`, `DecimalPipe`, and `PercentPipe` (or `CommonModule`) from `"@angular/common"` and add them to `imports`.
+2. Render `<p class="price">Price: {{ price | currency:'USD' }}</p>`.
+3. Render `<p class="rating">Rating: {{ rating | number:'1.1-1' }}</p>`.
+4. Render `<p class="discount">Save: {{ discount | percent }}</p>`.$cq$, $cq$Use `| currency:'USD'`, `| number:'1.1-1'`, and `| percent` in the template and include `CommonModule` (or the three pipe classes) in `imports`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <p class="price">Price: {{ price }}</p>
+    <p class="rating">Rating: {{ rating }}</p>
+    <p class="discount">Save: {{ discount }}</p>
+  `,
+})
+export class AppComponent {
+  price = 29.5;
+  rating = 4.82;
+  discount = 0.25;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Formats price as $29.50","value":"$text(\".price\") === \"Price: $29.50\""},{"type":"expr","name":"Formats rating as 4.8","value":"$text(\".rating\") === \"Rating: 4.8\""},{"type":"expr","name":"Formats discount as 25%","value":"$text(\".discount\") === \"Save: 25%\""},{"type":"code","name":"Uses currency, number, and percent pipes","value":"/\\|\\s*currency[\\s\\S]*\\|\\s*number[\\s\\S]*\\|\\s*percent/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-pipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-chaining-pipes$cq$, $cq$theory_practice$cq$, $cq$Chaining Pipes and json$cq$, $cq$You can **chain** pipes left-to-right just like a pipeline — each pipe passes its output into the next:
+
+```html
+<p>{{ fullName | slice:0:5 | uppercase }}</p>
+```
+
+Angular also provides the handy **`json`** pipe for inspecting objects during debugging:
+
+```html
+<pre>{{ user | json }}</pre>
+```$cq$, $cq$In `AppComponent`:
+1. In `<p class="code">`, chain `slice:0:3` and `uppercase` on `city` so `"toronto"` becomes `"TOR"`.
+2. In `<p class="joined">`, format `launchDate` with `date:'yyyy-MM-dd'` and `uppercase` (or just `date:'mediumDate' | uppercase`) — specifically, pipe `launchDate | date:'mediumDate' | uppercase`.
+3. In `<pre class="debug">`, render `{{ config | json }}`.$cq$, $cq$Remember to import `CommonModule` in `AppComponent`'s `imports` array.$cq$, $cq$import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <p class="code">{{ city }}</p>
+    <p class="joined">{{ launchDate }}</p>
+    <pre class="debug"></pre>
+  `,
+})
+export class AppComponent {
+  city = "toronto";
+  launchDate = "2026-09-01";
+  config = { mode: "pro", retries: 3 };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Slices and uppercases city to TOR","value":"$text(\".code\") === \"TOR\""},{"type":"expr","name":"Chains date and uppercase pipes","value":"$text(\".joined\") === \"SEP 1, 2026\""},{"type":"expr","name":"Displays formatted JSON","value":"$text(\".debug\").includes('\"mode\": \"pro\"') && $text(\".debug\").includes('\"retries\": 3')"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-pipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-custom-pipe$cq$, $cq$theory_practice$cq$, $cq$Creating a Custom Pipe$cq$, $cq$When built-in pipes aren't enough, you can build your own standalone pipe with **`@Pipe`**:
+
+```ts
+import { Pipe, PipeTransform } from "@angular/core";
+
+@Pipe({ name: "exclaim", standalone: true })
+export class ExclaimPipe implements PipeTransform {
+  transform(value: string, count = 1): string {
+    return value + "!".repeat(count);
+  }
+}
+```
+
+Import `ExclaimPipe` into a component's `imports` array and use it anywhere in the template: `{{ "Ready" | exclaim:3 }}` → `Ready!!!`.$cq$, $cq$Build a `TruncatePipe` in `app/truncate.pipe.ts` and use it in `app/app.component.ts`:
+1. Decorate `TruncatePipe` with `@Pipe({ name: "truncate", standalone: true })`.
+2. Implement `transform(value: string, limit = 12): string`: if `value.length > limit`, return `value.slice(0, limit) + "..."`; otherwise return `value`.
+3. Import `TruncatePipe` into `AppComponent`'s `imports` and render `<p class="short">{{ bio | truncate:10 }}</p>` and `<p class="default">{{ note | truncate }}</p>`.$cq$, $cq$Put `TruncatePipe` in `imports: [TruncatePipe]` inside `AppComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <p class="short">{{ bio }}</p>
+    <p class="default">{{ note }}</p>
+  `,
+})
+export class AppComponent {
+  bio = "Angular developer from Seattle";
+  note = "Short note";
+}
+
+==> app/truncate.pipe.ts <==
+import { Pipe, PipeTransform } from "@angular/core";
+
+// Create TruncatePipe here$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @Pipe decorator with name truncate","value":"/@Pipe\\s*\\(\\s*\\{\\s*name\\s*:\\s*[\"']truncate[\"']/"},{"type":"expr","name":"Truncates bio to 10 characters plus ...","value":"$text(\".short\") === \"Angular de...\""},{"type":"expr","name":"Keeps short note unchanged","value":"$text(\".default\") === \"Short note\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-pipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ng-pipes$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's combine built-in pipes and a custom pipe in a **Store Receipt** view!$cq$, $cq$1. In `app/tag.pipe.ts`, create `TagPipe` (`@Pipe({ name: "tag", standalone: true })`) whose `transform(value: string)` returns `[${value.toUpperCase()}]`.
+2. In `app/app.component.ts`, import `CommonModule` and `TagPipe`.
+3. Render:
+   - `<h1>{{ storeName | uppercase }}</h1>`
+   - `<p class="date">{{ orderDate | date:'mediumDate' }}</p>`
+   - Loop over `items` with `@for (item of items; track item.name)` and render `<li><span class="cat">{{ item.category | tag }}</span> {{ item.name }} — {{ item.price | currency:'USD' }}</li>`
+   - `<p class="total">Total: {{ total() | currency:'USD' }}</p>`$cq$, $cq$Compute `total()` by summing `item.price` across `this.items`, then pipe `total() | currency:'USD'`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <h1>{{ storeName }}</h1>
+    <p class="date">{{ orderDate }}</p>
+    <ul>
+      <!-- Render items using tag and currency pipes -->
+    </ul>
+    <p class="total"></p>
+  `,
+})
+export class AppComponent {
+  storeName = "pixel depot";
+  orderDate = "2026-08-12";
+  items = [
+    { name: "Mechanical Keycaps", category: "gear", price: 34.5 },
+    { name: "USB-C Cable", category: "cable", price: 12 },
+  ];
+
+  total() {
+    return this.items.reduce((sum, i) => sum + i.price, 0);
+  }
+}
+
+==> app/tag.pipe.ts <==
+import { Pipe, PipeTransform } from "@angular/core";
+
+// Create TagPipe here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Store name and date are formatted","value":"$text(\"h1\") === \"PIXEL DEPOT\" && $text(\".date\") === \"Aug 12, 2026\""},{"type":"expr","name":"Items use custom tag pipe and currency pipe","value":"$text(\"li:first-child\") === \"[GEAR] Mechanical Keycaps — $34.50\" && $text(\"li:last-child\") === \"[CABLE] USB-C Cable — $12.00\""},{"type":"expr","name":"Total displays $46.50","value":"$text(\".total\") === \"Total: $46.50\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-pipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$ng-services$cq$, $cq$Services and Dependency Injection$cq$, $cq$## Creating a service
+```ts
+import { Injectable, signal } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class CounterService {
+  count = signal(0);
+  increment() { this.count.update((n) => n + 1); }
+}
+```
+## Injecting a service
+```ts
+// With inject() (modern)
+private counter = inject(CounterService);
+
+// Or via constructor
+constructor(private counter: CounterService) {}
+```
+`providedIn: "root"` creates one shared instance for the whole app.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-injectable$cq$, $cq$theory_practice$cq$, $cq$Creating a Service with @Injectable$cq$, $cq$Components should stay focused on the screen. Reusable data fetching, business rules, and shared state belong in a **service**.
+
+A service is a TypeScript class marked with `@Injectable({ providedIn: "root" })`:
+
+```ts
+import { Injectable } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class GreetingService {
+  getMessage(name: string): string {
+    return `Welcome, ${name}!`;
+  }
+}
+```
+
+`providedIn: "root"` registers the service with Angular's root injector so Angular creates one shared instance and provides it anywhere you ask for it.$cq$, $cq$1. In `app/quotes.service.ts`, create and export `QuotesService` decorated with `@Injectable({ providedIn: "root" })`.
+2. Add a `quotes` array (`["Stay curious.", "Ship small steps.", "Keep learning."]`) and a `getAll()` method returning `this.quotes`.
+3. In `app/app.component.ts`, inject `QuotesService` with `inject(QuotesService)` and display all quotes in `<ul>` with `@for`.$cq$, $cq$Import `Injectable` from `"@angular/core"` in `quotes.service.ts`, and `inject` from `"@angular/core"` in `app.component.ts`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, inject } from "@angular/core";
+import { QuotesService } from "./quotes.service";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Daily Quotes</h1>
+    <ul>
+      @for (q of quotes; track q) {
+        <li>{{ q }}</li>
+      }
+    </ul>
+  `,
+})
+export class AppComponent {
+  private quotesService = inject(QuotesService);
+  quotes = this.quotesService.getAll();
+}
+
+==> app/quotes.service.ts <==
+import { Injectable } from "@angular/core";
+
+// Export QuotesService here
+export class QuotesService {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @Injectable({ providedIn: \"root\" })","value":"/@Injectable\\s*\\(\\s*\\{\\s*providedIn\\s*:\\s*[\"']root[\"']/"},{"type":"expr","name":"Renders all 3 quotes from the service","value":"$$(\"ul li\").length === 3 && $text(\"li:first-child\") === \"Stay curious.\" && $text(\"li:last-child\") === \"Keep learning.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-inject-fn$cq$, $cq$theory_practice$cq$, $cq$Injecting Services with inject()$cq$, $cq$Instead of creating services yourself with `new MyService()`, you ask Angular's **Dependency Injection** system for the service using `inject()`:
+
+```ts
+import { Component, inject } from "@angular/core";
+import { CartService } from "./cart.service";
+
+export class AppComponent {
+  private cart = inject(CartService);
+  items = this.cart.items;
+}
+```
+
+Why does Dependency Injection matter?
+- Components share the exact same singleton instance.
+- Services can inject *other* services without the component knowing.
+- In tests, you can swap in a fake service cleanly.$cq$, $cq$In `app/app.component.ts`:
+1. Import `inject` from `"@angular/core"` and `CalculatorService` from `"./calculator.service"`.
+2. Inject `CalculatorService` into `private calc = inject(CalculatorService)`.
+3. Compute `total = this.calc.withTax(100, 0.15)` and display `<p class="total">Total: {{ total }}</p>`.$cq$, $cq$Write `private calc = inject(CalculatorService);` as a class field on `AppComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `<p class="total">Total: {{ total }}</p>`,
+})
+export class AppComponent {
+  total = 0;
+}
+
+==> app/calculator.service.ts <==
+import { Injectable } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class CalculatorService {
+  withTax(amount: number, rate: number): number {
+    return Math.round(amount * (1 + rate) * 100) / 100;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses inject(CalculatorService)","value":"/inject\\s*\\(\\s*CalculatorService\\s*\\)/"},{"type":"expr","name":"Displays Total: 115","value":"$text(\".total\") === \"Total: 115\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-constructor-di$cq$, $cq$theory_practice$cq$, $cq$Constructor Dependency Injection$cq$, $cq$Alongside `inject()`, you'll often see the classic **constructor injection** pattern in Angular codebases:
+
+```ts
+export class AppComponent {
+  greeting: string;
+
+  constructor(private userService: UserService) {
+    this.greeting = this.userService.greet();
+  }
+}
+```
+
+Adding `private` or `public` before a constructor parameter in TypeScript automatically creates that property on `this` and lets Angular's DI system supply the matching service instance.$cq$, $cq$Use constructor injection in `AppComponent`:
+1. In `app/app.component.ts`, inject `UserService` through the `constructor(private userService: UserService)`.
+2. Store `currentUser = this.userService.getCurrentUser()` and render `<h1>{{ currentUser.name }}</h1>` and `<p class="plan">{{ currentUser.plan }}</p>`.$cq$, $cq$Inside `constructor(private userService: UserService)`, assign `this.currentUser = this.userService.getCurrentUser();`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { UserService } from "./user.service";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>{{ currentUser.name }}</h1>
+    <p class="plan">{{ currentUser.plan }}</p>
+  `,
+})
+export class AppComponent {
+  currentUser = { name: "", plan: "" };
+}
+
+==> app/user.service.ts <==
+import { Injectable } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class UserService {
+  getCurrentUser() {
+    return { name: "Elena Vance", plan: "Pro" };
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses constructor injection","value":"/constructor\\s*\\([^)]*UserService/"},{"type":"expr","name":"Displays user name and plan from UserService","value":"$text(\"h1\") === \"Elena Vance\" && $text(\".plan\") === \"Pro\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-shared-state$cq$, $cq$theory_practice$cq$, $cq$Sharing Signal State via Services$cq$, $cq$Putting **signals** inside an `@Injectable({ providedIn: "root" })` service gives every component in your app access to the same live, reactive state — even if they aren't parent and child!
+
+```ts
+@Injectable({ providedIn: "root" })
+export class CartService {
+  count = signal(0);
+  add() { this.count.update((n) => n + 1); }
+}
+```
+
+When one component calls `cart.add()`, any other component reading `cart.count()` updates automatically.$cq$, $cq$Share `CartService` between `HeaderComponent` and `AppComponent`:
+1. In `app/cart.service.ts`, add `count = signal(0)`, `addItem()` (increments `count` by 1), and `clear()` (resets `count` to 0).
+2. In `app/header.component.ts`, inject `CartService` as `cart = inject(CartService)` and display `<span class="badge">Cart: {{ cart.count() }}</span>`.
+3. In `app/app.component.ts`, inject `CartService` as `cart = inject(CartService)`, render `<app-header />`, and wire `.add` (`cart.addItem()`) and `.clear` (`cart.clear()`) buttons.$cq$, $cq$Notice `HeaderComponent` doesn't need any `@Input()` at all — it reads `cart.count()` straight from the shared singleton `CartService`!$cq$, $cq$==> app/app.component.ts <==
+import { Component, inject } from "@angular/core";
+import { HeaderComponent } from "./header.component";
+import { CartService } from "./cart.service";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [HeaderComponent],
+  template: `
+    <app-header />
+    <button class="add" (click)="cart.addItem()">Add to cart</button>
+    <button class="clear" (click)="cart.clear()">Clear</button>
+  `,
+})
+export class AppComponent {
+  cart = inject(CartService);
+}
+
+==> app/header.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-header",
+  standalone: true,
+  template: `<span class="badge">Cart: 0</span>`,
+})
+export class HeaderComponent {}
+
+==> app/cart.service.ts <==
+import { Injectable, signal } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class CartService {
+  count = signal(0);
+  addItem() {}
+  clear() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Cart: 0 in HeaderComponent","value":"$text(\"app-header .badge\") === \"Cart: 0\""},{"type":"expr","name":"Clicking Add updates HeaderComponent count","value":"(await $click(\".add\"), await $click(\".add\"), $text(\"app-header .badge\") === \"Cart: 2\")"},{"type":"expr","name":"Clicking Clear resets HeaderComponent count to 0","value":"(await $click(\".add\"), await $click(\".clear\"), $text(\"app-header .badge\") === \"Cart: 0\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ng-services$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's combine services, `inject()`, signals, and multiple components in a **Theme & Toast Banner**!$cq$, $cq$1. In `app/ui.service.ts`, create `UiService` (`@Injectable({ providedIn: "root" })`) with:
+   - `darkMode = signal(false)`
+   - `toast = signal<string | null>(null)`
+   - `toggleTheme()`: flips `darkMode` and sets `toast` to `"Dark mode on"` or `"Light mode on"`
+   - `dismiss()`: sets `toast` to `null`
+2. In `app/toolbar.component.ts`, inject `UiService` and render `<button class="theme-btn" (click)="ui.toggleTheme()">{{ ui.darkMode() ? "Light" : "Dark" }}</button>`.
+3. In `app/app.component.ts`, inject `UiService`, wrap the page in `<div class="page" [class.dark]="ui.darkMode()">`, render `<app-toolbar />`, and use `@if (ui.toast())` to show `<p class="toast">{{ ui.toast() }} <button class="close" (click)="ui.dismiss()">×</button></p>`.$cq$, $cq$Both `ToolbarComponent` and `AppComponent` inject the same `UiService`, so clicking the toolbar button updates `AppComponent`'s theme class and toast banner immediately.$cq$, $cq$==> app/app.component.ts <==
+import { Component, inject } from "@angular/core";
+import { ToolbarComponent } from "./toolbar.component";
+import { UiService } from "./ui.service";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ToolbarComponent],
+  template: `
+    <div class="page">
+      <app-toolbar />
+    </div>
+  `,
+})
+export class AppComponent {
+  ui = inject(UiService);
+}
+
+==> app/toolbar.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-toolbar",
+  standalone: true,
+  template: `<button class="theme-btn">Dark</button>`,
+})
+export class ToolbarComponent {}
+
+==> app/ui.service.ts <==
+import { Injectable, signal } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class UiService {
+  darkMode = signal(false);
+  toast = signal<string | null>(null);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts in light mode with no toast","value":"$(\".page\")?.classList.contains(\"dark\") === false && $(\".toast\") === null && $text(\".theme-btn\") === \"Dark\""},{"type":"expr","name":"Clicking theme button toggles dark mode and shows toast","value":"(await $click(\".theme-btn\"), $(\".page\")?.classList.contains(\"dark\") === true && $text(\".toast span\") === \"Dark mode on\" && $text(\".theme-btn\") === \"Light\")"},{"type":"expr","name":"Clicking close dismisses the toast","value":"(await $click(\".theme-btn\"), await $click(\".close\"), $(\".toast\") === null)"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$ng-lifecycle$cq$, $cq$Lifecycle and DOM Queries$cq$, $cq$## Lifecycle hooks
+| Method | When it runs |
+|---|---|
+| `ngOnInit()` | Once after the component's inputs are first set |
+| `ngAfterViewInit()` | Once after the template and child views render |
+| `ngOnDestroy()` | Right before the component is removed (clear timers!) |
+
+## `@ViewChild`
+```ts
+@ViewChild("searchInput") searchInput!: ElementRef<HTMLInputElement>;
+
+focusInput() {
+  this.searchInput.nativeElement?.focus();
+}
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-on-init$cq$, $cq$theory_practice$cq$, $cq$Initializing with ngOnInit()$cq$, $cq$When a component uses `@Input()`, those input values are **not** set yet when the `constructor()` runs! Instead, Angular calls **`ngOnInit()`** once right after all initial `@Input()` properties have been bound:
+
+```ts
+import { Component, Input, OnInit } from "@angular/core";
+
+@Component({
+  selector: "app-welcome",
+  standalone: true,
+  template: `<p>{{ banner }}</p>`,
+})
+export class WelcomeComponent implements OnInit {
+  @Input() user = "Guest";
+  banner = "";
+
+  ngOnInit() {
+    this.banner = `Signed in as ${this.user}`;
+  }
+}
+```
+
+Use `ngOnInit()` for component initialization that depends on inputs or setup logic.$cq$, $cq$In `app/profile-banner.component.ts`:
+1. Implement `OnInit` with a `ngOnInit()` method on `ProfileBannerComponent`.
+2. Inside `ngOnInit()`, compute `greeting = \`Hello, \${this.username} (\${this.role})\`` using the `@Input()` values `username` and `role`.
+3. Render `<p class="greeting">{{ greeting }}</p>`.$cq$, $cq$Remember `ngOnInit()` runs after `username` and `role` receive `"Liam"` and `"Editor"` from `AppComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { ProfileBannerComponent } from "./profile-banner.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ProfileBannerComponent],
+  template: `<app-profile-banner username="Liam" role="Editor" />`,
+})
+export class AppComponent {}
+
+==> app/profile-banner.component.ts <==
+import { Component, Input, OnInit } from "@angular/core";
+
+@Component({
+  selector: "app-profile-banner",
+  standalone: true,
+  template: `<p class="greeting">{{ greeting }}</p>`,
+})
+export class ProfileBannerComponent implements OnInit {
+  @Input() username = "";
+  @Input() role = "";
+  greeting = "";
+
+  ngOnInit() {
+    // Set this.greeting using username and role
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Implements ngOnInit","value":"/ngOnInit\\s*\\(\\s*\\)/"},{"type":"expr","name":"Builds greeting from inputs in ngOnInit","value":"$text(\"app-profile-banner .greeting\") === \"Hello, Liam (Editor)\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-on-destroy$cq$, $cq$theory_practice$cq$, $cq$Cleaning Up with ngOnDestroy()$cq$, $cq$Whenever an `@if` block hides a component (or the user navigates away from a route), Angular destroys that component instance. Right before removing it, Angular calls **`ngOnDestroy()`**:
+
+```ts
+export class TickerComponent implements OnInit, OnDestroy {
+  private timerId?: number;
+
+  ngOnInit() {
+    this.timerId = window.setInterval(() => console.log("tick"), 1000);
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.timerId);
+    console.log("Cleaned up!");
+  }
+}
+```
+
+Cleaning up intervals, event listeners, or subscriptions in `ngOnDestroy()` prevents memory leaks.$cq$, $cq$1. In `app/live-panel.component.ts`, implement `OnInit` and `OnDestroy`:
+   - In `ngOnInit()`, log `"Panel mounted"`.
+   - In `ngOnDestroy()`, log `"Panel destroyed"`.
+2. In `app/app.component.ts`, use `show = signal(true)`, `@if (show()) { <app-live-panel /> }`, and a `<button (click)="show.set(!show())">Toggle</button>`.$cq$, $cq$Put `console.log("Panel mounted")` inside `ngOnInit()` and `console.log("Panel destroyed")` inside `ngOnDestroy()`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { LivePanelComponent } from "./live-panel.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [LivePanelComponent],
+  template: `
+    <button (click)="show.set(!show())">Toggle</button>
+    @if (show()) {
+      <app-live-panel />
+    }
+  `,
+})
+export class AppComponent {
+  show = signal(true);
+}
+
+==> app/live-panel.component.ts <==
+import { Component, OnInit, OnDestroy } from "@angular/core";
+
+@Component({
+  selector: "app-live-panel",
+  standalone: true,
+  template: `<p class="panel">Live connection active</p>`,
+})
+export class LivePanelComponent implements OnInit, OnDestroy {
+  ngOnInit() {}
+  ngOnDestroy() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Logs Panel mounted initially","value":"Panel mounted"},{"type":"expr","name":"Hiding the panel triggers ngOnDestroy","value":"(await $click(\"button\"), $(\".panel\") === null && $logs().includes(\"Panel destroyed\"))"},{"type":"code","name":"Implements ngOnDestroy","value":"/ngOnDestroy\\s*\\(\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-view-child$cq$, $cq$theory_practice$cq$, $cq$Accessing Elements with @ViewChild$cq$, $cq$Earlier you saw how `#myInput` creates a template reference inside HTML. When your **TypeScript class** needs direct access to that element (for instance, to read or clear it, or call `.focus()`), use **`@ViewChild`**:
+
+```ts
+import { Component, ViewChild, ElementRef } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <input #box type="text" />
+    <button (click)="focusBox()">Focus</button>
+  `,
+})
+export class AppComponent {
+  @ViewChild("box") boxRef!: ElementRef<HTMLInputElement>;
+
+  focusBox() {
+    this.boxRef.nativeElement.focus();
+  }
+}
+```
+
+`@ViewChild("box")` matches `#box` in the template and binds it right after the view renders.$cq$, $cq$In `AppComponent`:
+1. Import `ViewChild` and `ElementRef` from `"@angular/core"`.
+2. Add `@ViewChild("noteInput") noteRef!: ElementRef<HTMLInputElement>;`.
+3. In `presetAndFocus()`, set `this.noteRef.nativeElement.value = "Ready to type";`, call `this.noteRef.nativeElement.focus()`, and update `this.status.set("Focused")`.
+4. Wire `<button (click)="presetAndFocus()">Prepare input</button>` and display `<p class="status">{{ status() }}</p>`.$cq$, $cq$Make sure the string inside `@ViewChild("noteInput")` matches `#noteInput` on the `<input>` element.$cq$, $cq$import { Component, signal } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <input #noteInput type="text" />
+    <button (click)="presetAndFocus()">Prepare input</button>
+    <p class="status">{{ status() }}</p>
+  `,
+})
+export class AppComponent {
+  status = signal("Idle");
+
+  presetAndFocus() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @ViewChild(\"noteInput\")","value":"/@ViewChild\\s*\\(\\s*[\"']noteInput[\"']\\s*\\)/"},{"type":"expr","name":"Clicking Prepare input sets input value and status","value":"(await $click(\"button\"), $(\"input\").value === \"Ready to type\" && $text(\".status\") === \"Focused\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-ng-lifecycle$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's combine `ngOnInit()`, `ngOnDestroy()`, and `@ViewChild` in a **Quick Note Modal**!$cq$, $cq$1. In `app/note-dialog.component.ts`:
+   - Accept `@Input() prompt = "Write a note"`.
+   - Use `@ViewChild("draft") draftRef!: ElementRef<HTMLInputElement>;`.
+   - In `ngOnInit()`, set `this.heading = "Note: " + this.prompt` and log `"Dialog opened"`.
+   - In `ngOnDestroy()`, log `"Dialog closed"`.
+   - Add `clearInput()` using `this.draftRef.nativeElement.value = ""` and `this.draftRef.nativeElement.focus()`.
+   - Render `<h3>{{ heading }}</h3>`, `<input #draft type="text" />`, and `<button class="clear" (click)="clearInput()">Clear</button>`.
+2. In `app/app.component.ts`, toggle `<app-note-dialog prompt="Daily Log" />` with `@if (open())`.$cq$, $cq$Notice `AppComponent` is already wired to toggle `open()`. Fill in `NoteDialogComponent` with the lifecycle methods and `@ViewChild`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, signal } from "@angular/core";
+import { NoteDialogComponent } from "./note-dialog.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [NoteDialogComponent],
+  template: `
+    <button class="toggle" (click)="open.set(!open())">
+      {{ open() ? "Close" : "Open" }}
+    </button>
+    @if (open()) {
+      <app-note-dialog prompt="Daily Log" />
+    }
+  `,
+})
+export class AppComponent {
+  open = signal(true);
+}
+
+==> app/note-dialog.component.ts <==
+import { Component, Input } from "@angular/core";
+
+@Component({
+  selector: "app-note-dialog",
+  standalone: true,
+  template: `
+    <h3>{{ heading }}</h3>
+    <input #draft type="text" />
+    <button class="clear">Clear</button>
+  `,
+})
+export class NoteDialogComponent {
+  @Input() prompt = "Write a note";
+  heading = "";
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Logs Dialog opened on mount","value":"Dialog opened"},{"type":"expr","name":"Sets heading from @Input in ngOnInit","value":"$text(\"app-note-dialog h3\") === \"Note: Daily Log\""},{"type":"expr","name":"Clear button wipes draft input via @ViewChild","value":"(await $type(\"app-note-dialog input\", \"Hello\"), await $click(\"app-note-dialog .clear\"), $(\"app-note-dialog input\").value === \"\")"},{"type":"expr","name":"Closing dialog triggers ngOnDestroy","value":"(await $click(\".toggle\"), $(\"app-note-dialog\") === null && $logs().includes(\"Dialog closed\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$ng-forms$cq$, $cq$Forms$cq$, $cq$## Template-driven forms (`FormsModule`)
+```html
+<form (ngSubmit)="submit()">
+  <input name="email" [(ngModel)]="email" required />
+  <button [disabled]="!email">Send</button>
+</form>
+```
+## Reactive forms (`ReactiveFormsModule`)
+```ts
+form = new FormGroup({
+  name: new FormControl("", [Validators.required, Validators.minLength(3)]),
+  email: new FormControl("", [Validators.required, Validators.email]),
+});
+```
+```html
+<form [formGroup]="form" (ngSubmit)="save()">
+  <input formControlName="name" />
+  <input formControlName="email" />
+  <button [disabled]="form.invalid">Join</button>
+</form>
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-template-forms$cq$, $cq$theory_practice$cq$, $cq$Template-Driven Forms with ngModel$cq$, $cq$Angular offers two ways to work with forms: **Template-Driven Forms** (`FormsModule`) and **Reactive Forms** (`ReactiveFormsModule`).
+
+With `FormsModule` in your component's `imports`, you can use `[(ngModel)]` to keep any `<input>`, `<select>`, or `<textarea>` bound two-way to a component property or signal:
+
+```ts
+import { Component } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [FormsModule],
+  template: `
+    <input [(ngModel)]="username" name="username" />
+    <p>Preview: {{ username }}</p>
+  `,
+})
+export class AppComponent {
+  username = "";
+}
+```$cq$, $cq$In `AppComponent`:
+1. Import `FormsModule` from `"@angular/forms"` and add it to `imports`.
+2. Bind `<input name="city" [(ngModel)]="city" />` and `<input type="checkbox" name="express" [(ngModel)]="express" />`.
+3. Render `<p class="summary">Ship to {{ city || "nowhere" }} ({{ express ? "Express" : "Standard" }})</p>`.$cq$, $cq$Add `FormsModule` to `imports: [FormsModule]` and place `[(ngModel)]="city"` and `[(ngModel)]="express"` on the two inputs.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <input name="city" type="text" placeholder="City" />
+    <label>
+      <input name="express" type="checkbox" /> Express shipping
+    </label>
+    <p class="summary">Ship to {{ city || "nowhere" }} ({{ express ? "Express" : "Standard" }})</p>
+  `,
+})
+export class AppComponent {
+  city = "";
+  express = false;
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Imports FormsModule and uses [(ngModel)]","value":"/FormsModule[\\s\\S]*\\[\\(ngModel\\)\\]/"},{"type":"expr","name":"Starts at Ship to nowhere (Standard)","value":"$text(\".summary\") === \"Ship to nowhere (Standard)\""},{"type":"expr","name":"Typing city and checking Express updates summary","value":"(await $type(\"input[name=city]\", \"Tokyo\"), await $click(\"input[name=express]\"), $text(\".summary\") === \"Ship to Tokyo (Express)\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-form-submit$cq$, $cq$theory_practice$cq$, $cq$Form Submission with (ngSubmit)$cq$, $cq$When using `FormsModule`, wrap your inputs in a `<form>` and listen to **`(ngSubmit)`** instead of `(submit)`:
+
+```html
+<form (ngSubmit)="save()">
+  <input name="email" [(ngModel)]="email" required />
+  <button type="submit" [disabled]="!email.trim()">Subscribe</button>
+</form>
+```
+
+Angular automatically prevents the browser's full-page reload on `(ngSubmit)` and runs your `save()` method cleanly!$cq$, $cq$Finish the newsletter form in `AppComponent`:
+1. Bind `(ngSubmit)="subscribe()"` on `<form>`.
+2. Disable the submit `<button>` when `!email.trim()` or `!agreed` (`[disabled]="!email.trim() || !agreed"`).
+3. Inside `subscribe()`, set `this.savedEmail = this.email.trim()`, then clear `this.email = ""` and `this.agreed = false`.
+4. Render `@if (savedEmail) { <p class="ok">Subscribed: {{ savedEmail }}</p> }`.$cq$, $cq$Wire `(ngSubmit)="subscribe()"` on the `<form>` and `[disabled]="!email.trim() || !agreed"` on `<button type="submit">`.$cq$, $cq$import { Component } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [FormsModule],
+  template: `
+    <form>
+      <input name="email" type="email" [(ngModel)]="email" placeholder="Email" />
+      <label><input name="agreed" type="checkbox" [(ngModel)]="agreed" /> Agree</label>
+      <button type="submit">Subscribe</button>
+    </form>
+  `,
+})
+export class AppComponent {
+  email = "";
+  agreed = false;
+  savedEmail = "";
+
+  subscribe() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses (ngSubmit)","value":"/\\(ngSubmit\\)/"},{"type":"expr","name":"Submit button starts disabled","value":"$(\"button\")?.disabled === true"},{"type":"expr","name":"Filling email and checking Agree enables submit and saves on submit","value":"(await $type(\"input[name=email]\", \"ada@dev.io\"), await $click(\"input[name=agreed]\"), $(\"button\")?.disabled === false && (await $submit(\"form\"), $text(\".ok\") === \"Subscribed: ada@dev.io\" && $(\"input[name=email]\").value === \"\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-reactive-control$cq$, $cq$theory_practice$cq$, $cq$Reactive Forms with FormControl$cq$, $cq$For more control and explicit validation in TypeScript, Angular provides **Reactive Forms** via `ReactiveFormsModule`:
+
+```ts
+import { Component } from "@angular/core";
+import { ReactiveFormsModule, FormControl, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  template: `
+    <input [formControl]="nameCtrl" />
+    <p>Valid: {{ nameCtrl.valid }}</p>
+  `,
+})
+export class AppComponent {
+  nameCtrl = new FormControl("", Validators.required);
+}
+```
+
+A `FormControl` tracks `.value`, `.valid`, `.invalid`, `.touched`, `.dirty`, and `.errors` right in TypeScript!$cq$, $cq$In `AppComponent`:
+1. Import `ReactiveFormsModule`, `FormControl`, and `Validators` from `"@angular/forms"` and add `ReactiveFormsModule` to `imports`.
+2. Create `username = new FormControl("", [Validators.required, Validators.minLength(4)])`.
+3. Bind `[formControl]="username"` on the `<input>` and `[disabled]="username.invalid"` on `<button (click)="apply()">Save</button>`.
+4. Inside `apply()`, set `this.saved = this.username.value || ""`.
+5. Show `@if (username.invalid && username.touched) { <p class="err">At least 4 characters required.</p> }` and `@if (saved) { <p class="saved">Saved: {{ saved }}</p> }`.$cq$, $cq$Pass `[Validators.required, Validators.minLength(4)]` as the second argument to `new FormControl("", ...)`.$cq$, $cq$import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <input type="text" placeholder="Username" />
+    <button (click)="apply()">Save</button>
+  `,
+})
+export class AppComponent {
+  saved = "";
+  apply() {}
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ReactiveFormsModule and FormControl","value":"/ReactiveFormsModule[\\s\\S]*new\\s+FormControl/"},{"type":"expr","name":"Button starts disabled","value":"$(\"button\")?.disabled === true"},{"type":"expr","name":"Short input shows validation error and keeps button disabled","value":"(await $type(\"input\", \"ab\"), $(\"button\")?.disabled === true && $text(\".err\") === \"At least 4 characters required.\")"},{"type":"expr","name":"Valid input enables button and saves","value":"(await $type(\"input\", \"angular\"), $(\"button\")?.disabled === false && $(\".err\") === null && (await $click(\"button\"), $text(\".saved\") === \"Saved: angular\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-form-group$cq$, $cq$theory_practice$cq$, $cq$FormGroup and Validators$cq$, $cq$A **`FormGroup`** groups multiple `FormControl` instances into one form object:
+
+```ts
+profileForm = new FormGroup({
+  name: new FormControl("", Validators.required),
+  email: new FormControl("", [Validators.required, Validators.email]),
+});
+```
+
+Connect it to your `<form>` with `[formGroup]="profileForm"`, and connect each input by key using `formControlName="..."`:
+
+```html
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+  <input formControlName="name" />
+  <input formControlName="email" />
+  <button [disabled]="profileForm.invalid">Submit</button>
+</form>
+```
+
+`profileForm.value` automatically gives you `{ name, email }`, and `profileForm.valid` is `true` only when **all** controls pass their validators!$cq$, $cq$Build a contact form using `FormGroup`:
+1. Create `contactForm = new FormGroup({ name: new FormControl("", Validators.required), email: new FormControl("", [Validators.required, Validators.email]) })`.
+2. Bind `[formGroup]="contactForm"` and `(ngSubmit)="submit()"` on `<form>`, and `formControlName="name"` and `formControlName="email"` on the two inputs.
+3. Disable the submit button with `[disabled]="contactForm.invalid"`.
+4. In `submit()`, store `this.submitted = this.contactForm.value` and display `@if (submitted) { <p class="done">{{ submitted.name }} &lt;{{ submitted.email }}&gt;</p> }`.$cq$, $cq$Use `formControlName="name"` and `formControlName="email"` (without square brackets, since they are plain string names matching the `FormGroup` keys).$cq$, $cq$import { Component } from "@angular/core";
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  template: `
+    <form>
+      <input name="name" type="text" placeholder="Name" />
+      <input name="email" type="email" placeholder="Email" />
+      <button type="submit">Send</button>
+    </form>
+  `,
+})
+export class AppComponent {
+  submitted: { name?: string | null; email?: string | null } | null = null;
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses FormGroup","value":"/new\\s+FormGroup/"},{"type":"code","name":"Uses formControlName bindings","value":"/formControlName\\s*=/"},{"type":"expr","name":"Invalid email keeps submit disabled","value":"(await $type(\"input[name=name]\", \"Sam\"), await $type(\"input[name=email]\", \"not-an-email\"), $(\"button\")?.disabled === true)"},{"type":"expr","name":"Valid form submits name and email","value":"(await $type(\"input[name=name]\", \"Sam\"), await $type(\"input[name=email]\", \"sam@site.com\"), $(\"button\")?.disabled === false && (await $submit(\"form\"), $text(\".done\") === \"Sam <sam@site.com>\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ng-forms$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's put `FormGroup`, `FormControl`, and `Validators` to work in a **Course Signup Form** with field-level error feedback!$cq$, $cq$Complete `AppComponent`:
+1. Create `signupForm = new FormGroup({ fullName: new FormControl("", [Validators.required, Validators.minLength(3)]), email: new FormControl("", [Validators.required, Validators.email]), age: new FormControl("", [Validators.required, Validators.min(13)]) })`.
+2. Wire `[formGroup]="signupForm"`, `(ngSubmit)="register()"`, and `formControlName` for `fullName`, `email`, and `age`.
+3. Show helpful error hints:
+   - When `signupForm.get('fullName')?.invalid && signupForm.get('fullName')?.touched`: `<p class="err-name">Name must be 3+ chars</p>`
+   - When `signupForm.get('email')?.invalid && signupForm.get('email')?.touched`: `<p class="err-email">Enter a valid email</p>`
+   - When `signupForm.get('age')?.invalid && signupForm.get('age')?.touched`: `<p class="err-age">Must be at least 13</p>`
+4. Disable `<button type="submit">` when `signupForm.invalid`.
+5. On submit, set `enrolled = signal<string | null>(null)` to `signupForm.value.fullName + " enrolled!"` and reset the form (`signupForm.reset()`).
+6. Show `@if (enrolled()) { <p class="success">{{ enrolled() }}</p> }`.$cq$, $cq$Use `signupForm.get('email')?.invalid && signupForm.get('email')?.touched` in `@if (...)` to show errors only after the user touches a field.$cq$, $cq$import { Component, signal } from "@angular/core";
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  template: `
+    <form>
+      <input name="fullName" type="text" placeholder="Full name" />
+      <input name="email" type="email" placeholder="Email" />
+      <input name="age" type="number" placeholder="Age" />
+      <button type="submit">Enroll</button>
+    </form>
+  `,
+})
+export class AppComponent {
+  enrolled = signal<string | null>(null);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows per-field errors when invalid values are typed","value":"(await $type(\"input[name=fullName]\", \"Jo\"), await $type(\"input[name=email]\", \"bad\"), await $type(\"input[name=age]\", \"10\"), $text(\".err-name\") === \"Name must be 3+ chars\" && $text(\".err-email\") === \"Enter a valid email\" && $text(\".err-age\") === \"Must be at least 13\" && $(\"button\")?.disabled === true)"},{"type":"expr","name":"Enrolls valid user and resets form","value":"(await $type(\"input[name=fullName]\", \"Nadia\"), await $type(\"input[name=email]\", \"nadia@school.edu\"), await $type(\"input[name=age]\", \"19\"), $(\"button\")?.disabled === false && (await $submit(\"form\"), $text(\".success\") === \"Nadia enrolled!\" && $(\"input[name=fullName]\").value === \"\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$ng-routing$cq$, $cq$Routing$cq$, $cq$## Defining routes (`app/app.routes.ts`)
+```ts
+export const routes: Routes = [
+  { path: "", component: HomeComponent },
+  { path: "books/:id", component: BookDetailComponent },
+  { path: "**", component: NotFoundComponent },
+];
+```
+## Providing & rendering routes
+```ts
+// main.ts
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+```
+```html
+<nav>
+  <a routerLink="/" routerLinkActive="active">Home</a>
+</nav>
+<router-outlet></router-outlet>
+```
+## Reading params & navigating in code
+```ts
+private route = inject(ActivatedRoute);
+private router = inject(Router);
+const id = this.route.snapshot.paramMap.get("id");
+this.router.navigate(["/books", id]);
+```$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-router-setup$cq$, $cq$theory_practice$cq$, $cq$Setting Up Routes$cq$, $cq$Single-page apps feel like multi-page websites thanks to **Angular Router**.
+
+You define a list of routes mapping URL `path` strings to standalone components:
+
+```ts
+// app/app.routes.ts
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./home.component";
+import { AboutComponent } from "./about.component";
+
+export const routes: Routes = [
+  { path: "", component: HomeComponent },
+  { path: "about", component: AboutComponent },
+];
+```
+
+Then wire them in `main.ts` with `provideRouter(routes)` and place `<router-outlet></router-outlet>` in `AppComponent` (remember to add `RouterOutlet` to `imports`!): wherever `<router-outlet>` sits, Angular swaps in the active route's component.$cq$, $cq$1. In `app/app.routes.ts`, define `routes` with two entries:
+   - `{ path: "", component: HomeComponent }`
+   - `{ path: "about", component: AboutComponent }`
+2. In `app/app.component.ts`, import `RouterOutlet` from `"@angular/router"`, add it to `imports`, and place `<router-outlet></router-outlet>` below the `<header>`.
+3. In `main.ts`, pass `{ providers: [provideRouter(routes)] }` to `bootstrapApplication(AppComponent, ...)`.$cq$, $cq$Import `provideRouter` from `"@angular/router"` and `routes` from `"./app/app.routes"` in `main.ts`.$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { AppComponent } from "./app/app.component";
+
+bootstrapApplication(AppComponent);
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./home.component";
+import { AboutComponent } from "./about.component";
+
+export const routes: Routes = [];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [],
+  template: `
+    <header><strong>DevSite</strong></header>
+    <!-- Add <router-outlet></router-outlet> here -->
+  `,
+})
+export class AppComponent {}
+
+==> app/home.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-home",
+  standalone: true,
+  template: `<h1>Home Page</h1>`,
+})
+export class HomeComponent {}
+
+==> app/about.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-about",
+  standalone: true,
+  template: `<h1>About Page</h1>`,
+})
+export class AboutComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses provideRouter(routes)","value":"/provideRouter\\s*\\(\\s*routes\\s*\\)/"},{"type":"code","name":"Uses <router-outlet>","value":"/<router-outlet>/"},{"type":"expr","name":"Renders Home Page at /","value":"$path() === \"/\" && $text(\"h1\") === \"Home Page\""},{"type":"expr","name":"Visiting /about renders About Page","value":"(await $visit(\"/about\"), $path() === \"/about\" && $text(\"h1\") === \"About Page\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-router-link$cq$, $cq$theory_practice$cq$, $cq$Navigation with routerLink$cq$, $cq$Instead of regular `<a href="...">` links (which would reload the entire page), Angular provides the **`RouterLink`** and **`RouterLinkActive`** directives from `"@angular/router"`:
+
+```html
+<nav>
+  <a routerLink="/" routerLinkActive="active">Home</a>
+  <a routerLink="/pricing" routerLinkActive="active">Pricing</a>
+</nav>
+```
+
+When you click a `routerLink`, Angular swaps the routed component inside `<router-outlet>` without losing app state, updates the browser address bar, and automatically adds the `"active"` class to the link that matches the current URL!$cq$, $cq$In `app/app.component.ts`:
+1. Import `RouterOutlet`, `RouterLink`, and `RouterLinkActive` from `"@angular/router"` and add all three to `imports`.
+2. In the `<nav>`, turn the two `<a>` links into Angular router links:
+   - `routerLink="/"` and `routerLinkActive="active"` on `Home`
+   - `routerLink="/pricing"` and `routerLinkActive="active"` on `Pricing`$cq$, $cq$Remember to add `RouterLink` and `RouterLinkActive` to `imports: [RouterOutlet, RouterLink, RouterLinkActive]` in `AppComponent`.$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./home.component";
+import { PricingComponent } from "./pricing.component";
+
+export const routes: Routes = [
+  { path: "", component: HomeComponent },
+  { path: "pricing", component: PricingComponent },
+];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `
+    <nav>
+      <a class="nav-home">Home</a>
+      <a class="nav-pricing">Pricing</a>
+    </nav>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {}
+
+==> app/home.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-home",
+  standalone: true,
+  template: `<h1>Welcome</h1>`,
+})
+export class HomeComponent {}
+
+==> app/pricing.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-pricing",
+  standalone: true,
+  template: `<h1>Pricing Plans</h1>`,
+})
+export class PricingComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses routerLink and routerLinkActive","value":"/routerLink[\\s\\S]*routerLinkActive/"},{"type":"expr","name":"Home link starts active at /","value":"$(\".nav-home\")?.classList.contains(\"active\") === true && $(\".nav-pricing\")?.classList.contains(\"active\") === false"},{"type":"expr","name":"Clicking Pricing navigates to /pricing and switches active class","value":"(await $click(\".nav-pricing\"), $path() === \"/pricing\" && $text(\"h1\") === \"Pricing Plans\" && $(\".nav-pricing\")?.classList.contains(\"active\") === true && $(\".nav-home\")?.classList.contains(\"active\") === false)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-route-params$cq$, $cq$theory_practice$cq$, $cq$Dynamic Route Parameters$cq$, $cq$Dynamic segments start with a colon (`:id`, `:slug`) in your route path:
+
+```ts
+{ path: "projects/:id", component: ProjectDetailComponent }
+```
+
+You can link to dynamic routes by passing an array to `[routerLink]`:
+
+```html
+<a [routerLink]="['/projects', project.id]">{{ project.name }}</a>
+```
+
+Inside the destination component, inject `ActivatedRoute` and read the parameter from `snapshot.paramMap.get("id")`:
+
+```ts
+private route = inject(ActivatedRoute);
+id = this.route.snapshot.paramMap.get("id");
+```$cq$, $cq$Wire a dynamic detail route:
+1. In `app/app.routes.ts`, add `{ path: "items/:id", component: ItemDetailComponent }`.
+2. In `app/list.component.ts`, import `RouterLink`, loop over `items`, and link each `<li>` with `<a [routerLink]="['/items', item.id]">{{ item.name }}</a>`.
+3. In `app/item-detail.component.ts`, inject `ActivatedRoute`, read `id = this.route.snapshot.paramMap.get("id")`, and render `<h1>Item #{{ id }}</h1>`.$cq$, $cq$Use `[routerLink]="['/items', item.id]"` (note the quotes around `'/items'` inside the square-bracket binding!).$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { ListComponent } from "./list.component";
+import { ItemDetailComponent } from "./item-detail.component";
+
+export const routes: Routes = [
+  { path: "", component: ListComponent },
+];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `<router-outlet></router-outlet>`,
+})
+export class AppComponent {}
+
+==> app/list.component.ts <==
+import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
+
+@Component({
+  selector: "app-list",
+  standalone: true,
+  imports: [RouterLink],
+  template: `
+    <h1>Items</h1>
+    <ul>
+      <!-- Link each item to ['/items', item.id] -->
+    </ul>
+  `,
+})
+export class ListComponent {
+  items = [
+    { id: "101", name: "Compass" },
+    { id: "102", name: "Lantern" },
+  ];
+}
+
+==> app/item-detail.component.ts <==
+import { Component, inject } from "@angular/core";
+import { ActivatedRoute } from "@angular/router";
+
+@Component({
+  selector: "app-item-detail",
+  standalone: true,
+  template: `<h1>Item #</h1>`,
+})
+export class ItemDetailComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home lists both item links","value":"$$(\"ul li a\").length === 2 && $text(\"li:first-child a\") === \"Compass\""},{"type":"expr","name":"Clicking Lantern opens /items/102 and shows Item #102","value":"(await $click(\"a[href='/items/102']\"), $path() === \"/items/102\" && $text(\"h1\") === \"Item #102\")"},{"type":"expr","name":"Visiting /items/101 shows Item #101","value":"(await $visit(\"/items/101\"), $text(\"h1\") === \"Item #101\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-programmatic-nav$cq$, $cq$theory_practice$cq$, $cq$Programmatic Navigation and 404 Routes$cq$, $cq$When you need to navigate after an action — like submitting a form or clicking a button — inject **`Router`** and call `router.navigate(...)`:
+
+```ts
+private router = inject(Router);
+
+goHome() {
+  this.router.navigate(["/"]);
+}
+```
+
+And to catch unknown URLs, put a wildcard **`"**"`** route at the **very end** of your `routes` array:
+
+```ts
+{ path: "**", component: NotFoundComponent }
+```$cq$, $cq$1. In `app/app.routes.ts`, add `{ path: "**", component: NotFoundComponent }` at the end of `routes`.
+2. In `app/not-found.component.ts`, inject `Router`, render `<h1>Page not found</h1>`, and wire `<button (click)="goHome()">Back home</button>` to call `this.router.navigate(["/"])`.$cq$, $cq$Put `{ path: "**", component: NotFoundComponent }` last in `routes` so it doesn't swallow valid paths!$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./home.component";
+import { NotFoundComponent } from "./not-found.component";
+
+export const routes: Routes = [
+  { path: "", component: HomeComponent },
+];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `<router-outlet></router-outlet>`,
+})
+export class AppComponent {}
+
+==> app/home.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-home",
+  standalone: true,
+  template: `<h1>Home</h1>`,
+})
+export class HomeComponent {}
+
+==> app/not-found.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-not-found",
+  standalone: true,
+  template: `
+    <h1>Page not found</h1>
+    <button>Back home</button>
+  `,
+})
+export class NotFoundComponent {}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses wildcard ** route","value":"/path\\s*:\\s*[\"']\\*\\*[\"']/"},{"type":"code","name":"Uses router.navigate","value":"/navigate\\s*\\(/"},{"type":"expr","name":"Unknown URL renders NotFoundComponent","value":"(await $visit(\"/missing\"), $text(\"h1\") === \"Page not found\")"},{"type":"expr","name":"Clicking Back home navigates back to /","value":"(await $visit(\"/missing\"), await $click(\"button\"), $path() === \"/\" && $text(\"h1\") === \"Home\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ng-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ng-routing$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's put `provideRouter`, `RouterOutlet`, `RouterLink`, `RouterLinkActive`, `ActivatedRoute`, `Router`, and a `**` fallback together in a **Docs Mini-Site**!$cq$, $cq$Complete the Docs site:
+1. `app/app.routes.ts`: register `""` (`DocsHomeComponent`), `"guides/:slug"` (`GuideComponent`), and `"**"` (`NotFoundComponent`).
+2. `app/app.component.ts`: render a `<nav>` with `<a routerLink="/" routerLinkActive="active">Overview</a>` and `<a routerLink="/guides/signals" routerLinkActive="active">Signals Guide</a>` and `<a routerLink="/guides/forms" routerLinkActive="active">Forms Guide</a>`, followed by `<router-outlet></router-outlet>`.
+3. `app/guide.component.ts`: read `slug` from `ActivatedRoute` and look up the guide in `guides` (`signals` -> `"Signals Guide"`, `forms` -> `"Forms Guide"`). If found, show `<h1>{{ title }}</h1>` and `<p class="slug">Slug: {{ slug }}</p>`. If not found, navigate to `"/not-found"` in `ngOnInit()` (or show `<h1>Guide not found</h1>`) — specifically, call `this.router.navigate(["/not-found"])` when missing!
+4. `app/not-found.component.ts`: render `<h1>Guide not found</h1>`.$cq$, $cq$In `GuideComponent.ngOnInit()`, check if `!this.title`, and if so call `this.router.navigate(["/not-found"])`.$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { DocsHomeComponent } from "./docs-home.component";
+import { GuideComponent } from "./guide.component";
+import { NotFoundComponent } from "./not-found.component";
+
+export const routes: Routes = [];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet, RouterLink, RouterLinkActive } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  template: `
+    <nav>
+      <!-- Add routerLink navigation here -->
+    </nav>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {}
+
+==> app/docs-home.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-docs-home",
+  standalone: true,
+  template: `<h1>Angular Docs</h1>`,
+})
+export class DocsHomeComponent {}
+
+==> app/guide.component.ts <==
+import { Component, inject, OnInit } from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
+
+const TITLES: Record<string, string> = {
+  signals: "Signals Guide",
+  forms: "Forms Guide",
+};
+
+@Component({
+  selector: "app-guide",
+  standalone: true,
+  template: `
+    <h1>{{ title }}</h1>
+    <p class="slug">Slug: {{ slug }}</p>
+  `,
+})
+export class GuideComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  slug = "";
+  title = "";
+
+  ngOnInit() {}
+}
+
+==> app/not-found.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-not-found",
+  standalone: true,
+  template: `<h1>Guide not found</h1>`,
+})
+export class NotFoundComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home renders Angular Docs with Overview active","value":"$text(\"h1\") === \"Angular Docs\" && $(\"a[href='/']\")?.classList.contains(\"active\") === true"},{"type":"expr","name":"Clicking Signals Guide loads /guides/signals","value":"(await $click(\"a[href='/guides/signals']\"), $path() === \"/guides/signals\" && $text(\"h1\") === \"Signals Guide\" && $text(\".slug\") === \"Slug: signals\" && $(\"a[href='/guides/signals']\")?.classList.contains(\"active\") === true)"},{"type":"expr","name":"Unknown guide slug redirects to Guide not found","value":"(await $visit(\"/guides/unknown\"), $text(\"h1\") === \"Guide not found\")"},{"type":"expr","name":"Unknown top-level path renders Guide not found","value":"(await $visit(\"/random\"), $text(\"h1\") === \"Guide not found\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$ng-project-bookstore$cq$, $cq$Project: Bookstore$cq$, $cq$## Bookstore recap
+- Centralize data and cart state in an `@Injectable({ providedIn: "root" })` service.
+- Format prices with `CurrencyPipe` and build reusable `<app-book-card>` components.
+- Route `/books/:id` with `ActivatedRoute` and handle checkout with `ReactiveFormsModule`.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ng-books-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Book Service and Catalog$cq$, $cq$Welcome to your second Angular project! Over four steps you'll build **Cedar & Page**, an online bookstore:
+
+1. A shared `BookService` holding the catalog and cart signals
+2. Reusable `<app-book-card>` components with `CurrencyPipe`
+3. Routing to `/books/:id` plus a live search filter
+4. A cart summary and validated `ReactiveFormsModule` checkout form
+
+Let's start with Step 1: setting up `BookService` and listing all books on the catalog page.$cq$, $cq$1. In `app/book.service.ts`, complete `BookService` (`@Injectable({ providedIn: "root" })`) with `getBooks()` returning `this.books` and `getBook(id: string)` returning the matching book or `null`.
+2. In `app/catalog.component.ts`, inject `BookService`, read `books = this.bookService.getBooks()`, and render `<h1>Cedar &amp; Page</h1>` with `<ul class="books">` showing `<li>{{ book.title }} by {{ book.author }}</li>` for each book.$cq$, $cq$Use `this.books.find((b) => b.id === id) ?? null` in `getBook(id: string)`.$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { CatalogComponent } from "./catalog.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [CatalogComponent],
+  template: `<app-catalog />`,
+})
+export class AppComponent {}
+
+==> app/book.service.ts <==
+import { Injectable } from "@angular/core";
+
+export type Book = { id: string; title: string; author: string; price: number };
+
+@Injectable({ providedIn: "root" })
+export class BookService {
+  private books: Book[] = [
+    { id: "1", title: "Clean TypeScript", author: "L. Park", price: 28 },
+    { id: "2", title: "Angular Patterns", author: "M. Reyes", price: 34 },
+    { id: "3", title: "Reactive UI", author: "S. Patel", price: 24 },
+  ];
+}
+
+==> app/catalog.component.ts <==
+import { Component, inject } from "@angular/core";
+import { BookService } from "./book.service";
+
+@Component({
+  selector: "app-catalog",
+  standalone: true,
+  template: `
+    <h1>Cedar &amp; Page</h1>
+    <ul class="books"></ul>
+  `,
+})
+export class CatalogComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders heading Cedar & Page","value":"$text(\"h1\") === \"Cedar & Page\""},{"type":"expr","name":"Lists all 3 books from BookService","value":"$$(\"ul.books li\").length === 3 && $text(\"li:first-child\") === \"Clean TypeScript by L. Park\" && $text(\"li:last-child\") === \"Reactive UI by S. Patel\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-bookstore$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ng-books-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Book Card and Pipes$cq$, $cq$Let's extract each book row into its own `<app-book-card>` component with `CurrencyPipe` and an `add` output event, and keep a `cart = signal<Book[]>([])` inside `BookService`!$cq$, $cq$1. In `app/book.service.ts`, add `cart = signal<Book[]>([])`, `addToCart(book: Book)`, and `cartTotal = computed(() => this.cart().reduce((s, b) => s + b.price, 0))`.
+2. In `app/book-card.component.ts`, create `BookCardComponent` (`selector: "app-book-card"`, importing `CurrencyPipe`):
+   - `book = input.required<Book>()`
+   - `added = output<Book>()`
+   - Render `<h3>{{ book().title }}</h3>`, `<p class="author">{{ book().author }}</p>`, `<p class="price">{{ book().price | currency:'USD' }}</p>`, and `<button class="add" (click)="added.emit(book())">Add</button>`.
+3. In `app/catalog.component.ts`, render `<app-book-card [book]="book" (added)="bookService.addToCart($event)" />` for each book, and show `<p class="cart-info">Cart: {{ bookService.cart().length }} ({{ bookService.cartTotal() | currency:'USD' }})</p>`.$cq$, $cq$Remember to import `CurrencyPipe` in both `BookCardComponent` and `CatalogComponent` (since both templates use `| currency:'USD'`).$cq$, $cq$==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { CatalogComponent } from "./catalog.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [CatalogComponent],
+  template: `<app-catalog />`,
+})
+export class AppComponent {}
+
+==> app/book.service.ts <==
+import { Injectable } from "@angular/core";
+
+export type Book = { id: string; title: string; author: string; price: number };
+
+@Injectable({ providedIn: "root" })
+export class BookService {
+  private books: Book[] = [
+    { id: "1", title: "Clean TypeScript", author: "L. Park", price: 28 },
+    { id: "2", title: "Angular Patterns", author: "M. Reyes", price: 34 },
+    { id: "3", title: "Reactive UI", author: "S. Patel", price: 24 },
+  ];
+
+  getBooks() {
+    return this.books;
+  }
+
+  getBook(id: string) {
+    return this.books.find((b) => b.id === id) ?? null;
+  }
+}
+
+==> app/book-card.component.ts <==
+import { Component, input, output } from "@angular/core";
+import { Book } from "./book.service";
+
+@Component({
+  selector: "app-book-card",
+  standalone: true,
+  imports: [],
+  template: `<div class="card"></div>`,
+})
+export class BookCardComponent {
+  book = input.required<Book>();
+  added = output<Book>();
+}
+
+==> app/catalog.component.ts <==
+import { Component, inject } from "@angular/core";
+import { BookService } from "./book.service";
+
+@Component({
+  selector: "app-catalog",
+  standalone: true,
+  imports: [],
+  template: `
+    <h1>Cedar &amp; Page</h1>
+    <p class="cart-info">Cart: 0 ($0.00)</p>
+  `,
+})
+export class CatalogComponent {
+  bookService = inject(BookService);
+  books = this.bookService.getBooks();
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders 3 book cards with currency prices","value":"$$(\"app-book-card\").length === 3 && $text(\"app-book-card:first-child .price\") === \"$28.00\""},{"type":"expr","name":"Clicking Add updates cart count and total","value":"(await $click(\"app-book-card:first-child .add\"), await $click(\"app-book-card:nth-child(2) .add\"), $text(\".cart-info\") === \"Cart: 2 ($62.00)\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-bookstore$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ng-books-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Book Detail Route and Search$cq$, $cq$Let's wire up Angular Router so shoppers can search the catalog, click a book title to open `/books/:id`, and jump back to `/` anytime.$cq$, $cq$1. In `app/app.routes.ts`, register `""` (`CatalogComponent`) and `"books/:id"` (`BookDetailComponent`).
+2. In `app/catalog.component.ts`:
+   - Add `query = signal("")` and `filteredBooks = computed(() => ...)` filtering by `title.toLowerCase().includes(q)` using `FormsModule` (`[(ngModel)]="query"`).
+   - Add `<a [routerLink]="['/books', book.id]">Details</a>` inside `BookCardComponent` (or in `CatalogComponent`) — specifically inside `BookCardComponent`, import `RouterLink` and add `<a class="details" [routerLink]="['/books', book().id]">Details</a>`.
+3. In `app/book-detail.component.ts`:
+   - Inject `ActivatedRoute` and `BookService`.
+   - Look up `book = this.bookService.getBook(this.route.snapshot.paramMap.get("id") || "")`.
+   - If `book` exists, show `<h1>{{ book.title }}</h1>`, `<p class="author">By {{ book.author }}</p>`, `<p class="price">{{ book.price | currency:'USD' }}</p>`, and `<button class="add" (click)="bookService.addToCart(book)">Add to cart</button>`. Otherwise show `<h1>Book not found</h1>`.$cq$, $cq$Notice `[(ngModel)]="query"` works directly with `query = signal("")` when `FormsModule` is imported!$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { CatalogComponent } from "./catalog.component";
+import { BookDetailComponent } from "./book-detail.component";
+
+export const routes: Routes = [
+  { path: "", component: CatalogComponent },
+];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet, RouterLink } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <nav><a routerLink="/">Catalog</a></nav>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {}
+
+==> app/book.service.ts <==
+import { Injectable, signal, computed } from "@angular/core";
+
+export type Book = { id: string; title: string; author: string; price: number };
+
+@Injectable({ providedIn: "root" })
+export class BookService {
+  private books: Book[] = [
+    { id: "1", title: "Clean TypeScript", author: "L. Park", price: 28 },
+    { id: "2", title: "Angular Patterns", author: "M. Reyes", price: 34 },
+    { id: "3", title: "Reactive UI", author: "S. Patel", price: 24 },
+  ];
+
+  cart = signal<Book[]>([]);
+  cartTotal = computed(() => this.cart().reduce((sum, b) => sum + b.price, 0));
+
+  getBooks() { return this.books; }
+  getBook(id: string) { return this.books.find((b) => b.id === id) ?? null; }
+  addToCart(book: Book) { this.cart.update((list) => [...list, book]); }
+}
+
+==> app/book-card.component.ts <==
+import { Component, input, output } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { Book } from "./book.service";
+
+@Component({
+  selector: "app-book-card",
+  standalone: true,
+  imports: [CurrencyPipe],
+  template: `
+    <div class="card">
+      <h3>{{ book().title }}</h3>
+      <p class="author">{{ book().author }}</p>
+      <p class="price">{{ book().price | currency:'USD' }}</p>
+      <button class="add" (click)="added.emit(book())">Add</button>
+    </div>
+  `,
+})
+export class BookCardComponent {
+  book = input.required<Book>();
+  added = output<Book>();
+}
+
+==> app/catalog.component.ts <==
+import { Component, inject, signal, computed } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { BookService } from "./book.service";
+import { BookCardComponent } from "./book-card.component";
+
+@Component({
+  selector: "app-catalog",
+  standalone: true,
+  imports: [CurrencyPipe, FormsModule, BookCardComponent],
+  template: `
+    <h1>Cedar &amp; Page</h1>
+    <p class="cart-info">Cart: {{ bookService.cart().length }} ({{ bookService.cartTotal() | currency:'USD' }})</p>
+    <input class="search" type="text" [(ngModel)]="query" placeholder="Search books" />
+    <div class="grid">
+      @for (book of bookService.getBooks(); track book.id) {
+        <app-book-card [book]="book" (added)="bookService.addToCart($event)" />
+      }
+    </div>
+  `,
+})
+export class CatalogComponent {
+  bookService = inject(BookService);
+  query = signal("");
+}
+
+==> app/book-detail.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-book-detail",
+  standalone: true,
+  template: `<h1>Book Detail</h1>`,
+})
+export class BookDetailComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Typing in search filters the catalog","value":"(await $type(\".search\", \"angular\"), $$(\"app-book-card\").length === 1 && $text(\"app-book-card h3\") === \"Angular Patterns\")"},{"type":"expr","name":"Clicking Details opens /books/2 with author and price","value":"(await $click(\"a[href='/books/2']\"), $path() === \"/books/2\" && $text(\"h1\") === \"Angular Patterns\" && $text(\".author\") === \"By M. Reyes\" && $text(\".price\") === \"$34.00\")"},{"type":"expr","name":"Unknown book id shows Book not found","value":"(await $visit(\"/books/99\"), $text(\"h1\") === \"Book not found\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$ng-project-bookstore$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ng-books-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Cart and Checkout Form$cq$, $cq$Let's complete **Cedar & Page** by adding a `/checkout` route with a validated `ReactiveFormsModule` order form that places the order, clears the cart, and shows a confirmation!$cq$, $cq$1. In `app/book.service.ts`, add `clearCart()` (`this.cart.set([])`).
+2. In `app/app.routes.ts`, add `{ path: "checkout", component: CheckoutComponent }`.
+3. In `app/app.component.ts`, add `<a routerLink="/checkout">Checkout</a>` to `<nav>`.
+4. In `app/checkout.component.ts`:
+   - Build `orderForm = new FormGroup({ name: new FormControl("", Validators.required), email: new FormControl("", [Validators.required, Validators.email]) })`.
+   - Show `<p class="summary">Items: {{ bookService.cart().length }} · Total: {{ bookService.cartTotal() | currency:'USD' }}</p>`.
+   - Render `[formGroup]="orderForm"` with `(ngSubmit)="placeOrder()"`, `formControlName="name"`, `formControlName="email"`, and `<button class="place" type="submit" [disabled]="orderForm.invalid || bookService.cart().length === 0">Place order</button>`.
+   - Inside `placeOrder()`, set `confirmation = signal(\`Thanks, \${this.orderForm.value.name}! Order placed.\`)`, call `this.bookService.clearCart()`, and reset `orderForm`.
+   - Show `@if (confirmation()) { <p class="confirmed">{{ confirmation() }}</p> }`.$cq$, $cq$Notice `[disabled]="orderForm.invalid || bookService.cart().length === 0"` prevents placing an empty order!$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { CatalogComponent } from "./catalog.component";
+import { BookDetailComponent } from "./book-detail.component";
+import { CheckoutComponent } from "./checkout.component";
+
+export const routes: Routes = [
+  { path: "", component: CatalogComponent },
+  { path: "books/:id", component: BookDetailComponent },
+];
+
+==> app/app.component.ts <==
+import { Component } from "@angular/core";
+import { RouterOutlet, RouterLink } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <nav>
+      <a routerLink="/">Catalog</a>
+      <!-- Add Checkout link -->
+    </nav>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {}
+
+==> app/book.service.ts <==
+import { Injectable, signal, computed } from "@angular/core";
+
+export type Book = { id: string; title: string; author: string; price: number };
+
+@Injectable({ providedIn: "root" })
+export class BookService {
+  private books: Book[] = [
+    { id: "1", title: "Clean TypeScript", author: "L. Park", price: 28 },
+    { id: "2", title: "Angular Patterns", author: "M. Reyes", price: 34 },
+    { id: "3", title: "Reactive UI", author: "S. Patel", price: 24 },
+  ];
+
+  cart = signal<Book[]>([]);
+  cartTotal = computed(() => this.cart().reduce((sum, b) => sum + b.price, 0));
+
+  getBooks() { return this.books; }
+  getBook(id: string) { return this.books.find((b) => b.id === id) ?? null; }
+  addToCart(book: Book) { this.cart.update((list) => [...list, book]); }
+}
+
+==> app/book-card.component.ts <==
+import { Component, input, output } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { RouterLink } from "@angular/router";
+import { Book } from "./book.service";
+
+@Component({
+  selector: "app-book-card",
+  standalone: true,
+  imports: [CurrencyPipe, RouterLink],
+  template: `
+    <div class="card">
+      <h3>{{ book().title }}</h3>
+      <p class="author">{{ book().author }}</p>
+      <p class="price">{{ book().price | currency:'USD' }}</p>
+      <a class="details" [routerLink]="['/books', book().id]">Details</a>
+      <button class="add" (click)="added.emit(book())">Add</button>
+    </div>
+  `,
+})
+export class BookCardComponent {
+  book = input.required<Book>();
+  added = output<Book>();
+}
+
+==> app/catalog.component.ts <==
+import { Component, inject, signal, computed } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { BookService } from "./book.service";
+import { BookCardComponent } from "./book-card.component";
+
+@Component({
+  selector: "app-catalog",
+  standalone: true,
+  imports: [CurrencyPipe, FormsModule, BookCardComponent],
+  template: `
+    <h1>Cedar &amp; Page</h1>
+    <p class="cart-info">Cart: {{ bookService.cart().length }} ({{ bookService.cartTotal() | currency:'USD' }})</p>
+    <input class="search" type="text" [(ngModel)]="query" placeholder="Search books" />
+    <div class="grid">
+      @for (book of filteredBooks(); track book.id) {
+        <app-book-card [book]="book" (added)="bookService.addToCart($event)" />
+      }
+    </div>
+  `,
+})
+export class CatalogComponent {
+  bookService = inject(BookService);
+  query = signal("");
+  filteredBooks = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    return q ? this.bookService.getBooks().filter((b) => b.title.toLowerCase().includes(q)) : this.bookService.getBooks();
+  });
+}
+
+==> app/book-detail.component.ts <==
+import { Component, inject } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { ActivatedRoute } from "@angular/router";
+import { BookService } from "./book.service";
+
+@Component({
+  selector: "app-book-detail",
+  standalone: true,
+  imports: [CurrencyPipe],
+  template: `
+    @if (book) {
+      <h1>{{ book.title }}</h1>
+      <p class="author">By {{ book.author }}</p>
+      <p class="price">{{ book.price | currency:'USD' }}</p>
+      <button class="add" (click)="bookService.addToCart(book)">Add to cart</button>
+    } @else {
+      <h1>Book not found</h1>
+    }
+  `,
+})
+export class BookDetailComponent {
+  private route = inject(ActivatedRoute);
+  bookService = inject(BookService);
+  book = this.bookService.getBook(this.route.snapshot.paramMap.get("id") || "");
+}
+
+==> app/checkout.component.ts <==
+import { Component, inject, signal } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
+import { BookService } from "./book.service";
+
+@Component({
+  selector: "app-checkout",
+  standalone: true,
+  imports: [CurrencyPipe, ReactiveFormsModule],
+  template: `<h1>Checkout</h1>`,
+})
+export class CheckoutComponent {
+  bookService = inject(BookService);
+  confirmation = signal<string | null>(null);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adding books and navigating to /checkout preserves cart","value":"(await $click(\"app-book-card:first-child .add\"), await $click(\"a[href='/checkout']\"), $path() === \"/checkout\" && $text(\".summary\") === \"Items: 1 · Total: $28.00\")"},{"type":"expr","name":"Empty cart keeps Place order disabled even with valid form","value":"(await $click(\"a[href='/checkout']\"), await $type(\"input[name=name]\", \"Leo\"), await $type(\"input[name=email]\", \"leo@books.io\"), $(\"button.place\")?.disabled === true)"},{"type":"expr","name":"Placing order shows confirmation and clears cart","value":"(await $click(\"app-book-card:first-child .add\"), await $click(\"a[href='/checkout']\"), await $type(\"input[name=name]\", \"Leo\"), await $type(\"input[name=email]\", \"leo@books.io\"), await $submit(\"form\"), $text(\".confirmed\") === \"Thanks, Leo! Order placed.\" && $text(\".summary\") === \"Items: 0 · Total: $0.00\")"}]$cq$::jsonb, 20, 2
+from public.chapters where slug = $cq$ng-project-bookstore$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$ng-final$cq$, $cq$Final Challenges$cq$, $cq$## Putting it all together
+- **State**: `signal()` + `computed()` for reactive UI updates.
+- **Templates**: `@if`, `@for ... track`, `@empty`, `[class.*]`, `(click)`.
+- **Architecture**: Standalone components with `@Input` / `input()`, `@Output` / `output()`, custom `@Pipe`, `@Injectable` services, `ReactiveFormsModule`, and `provideRouter`.$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-ng-quiz$cq$, $cq$mastery$cq$, $cq$Interactive Quiz App$cq$, $cq$Build an **Interactive Angular Quiz** from scratch!
+
+You'll use `signal()` for tracking the current question index and score, `@for` for answer options, `@if` / `@else` to switch between the question view and the results summary, and a restart button.$cq$, $cq$Complete `AppComponent`:
+1. Show `<h1>Angular Quiz</h1>`.
+2. When `finished()` (`currentIndex() >= questions.length`) is false:
+   - Render `<p class="progress">Question {{ currentIndex() + 1 }} of {{ questions.length }}</p>`
+   - Render `<h2 class="prompt">{{ currentQuestion().prompt }}</h2>`
+   - Loop over `currentQuestion().choices` with `@for (choice of currentQuestion().choices; track choice; let i = $index)` and render `<button class="choice" (click)="answer(i)">{{ choice }}</button>`.
+3. `answer(index: number)` increments `score` if `index === this.currentQuestion().correct`, then advances `currentIndex` by 1.
+4. When `finished()` is true:
+   - Render `<p class="result">Score: {{ score() }} / {{ questions.length }}</p>`
+   - Render `<button class="restart" (click)="restart()">Try again</button>` which resets `currentIndex` and `score` to `0`.$cq$, $cq$Use `currentQuestion = computed(() => this.questions[this.currentIndex()])` and `finished = computed(() => this.currentIndex() >= this.questions.length)`.$cq$, $cq$import { Component, signal, computed } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  template: `
+    <h1>Angular Quiz</h1>
+    <!-- Render question or result screen -->
+  `,
+})
+export class AppComponent {
+  questions = [
+    { prompt: "Which decorator defines a component?", choices: ["@Pipe", "@Component", "@Injectable"], correct: 1 },
+    { prompt: "How do you read a signal?", choices: ["count()", "count.value", "@count"], correct: 0 },
+    { prompt: "Which directive handles navigation links?", choices: ["routerLink", "ngModel", "formGroup"], correct: 0 },
+  ];
+  currentIndex = signal(0);
+  score = signal(0);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts on Question 1 of 3","value":"$text(\".progress\") === \"Question 1 of 3\" && $text(\".prompt\") === \"Which decorator defines a component?\" && $$(\".choice\").length === 3"},{"type":"expr","name":"Answering all 3 questions shows final score and restarts cleanly","value":"(await $click(\".choice:nth-child(2)\"), await $click(\".choice:nth-child(1)\"), await $click(\".choice:nth-child(2)\"), $text(\".result\") === \"Score: 2 / 3\" && (await $click(\".restart\"), $text(\".progress\") === \"Question 1 of 3\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-ng-kanban$cq$, $cq$mastery$cq$, $cq$Mini Kanban Board$cq$, $cq$Build a **Mini Kanban Board** splitting work across a shared `BoardService`, a `TaskColumnComponent` with `input()` and `output()`, and `AppComponent`!$cq$, $cq$1. In `app/board.service.ts`:
+   - Hold `tasks = signal<Task[]>([...])` with starting tasks:
+     - `{ id: 1, title: "Design UI", status: "todo" }`
+     - `{ id: 2, title: "Wire Signals", status: "doing" }`
+     - `{ id: 3, title: "Ship MVP", status: "done" }`
+   - Implement `moveNext(id: number)`: advances `"todo"` → `"doing"` → `"done"`.
+   - Implement `addTask(title: string)`: appends `{ id: this.nextId++, title, status: "todo" }`.
+2. In `app/task-column.component.ts`:
+   - Accept `title = input.required<string>()` and `tasks = input.required<Task[]>()`.
+   - Declare `advance = output<number>()`.
+   - Render `<h2>{{ title() }} ({{ tasks().length }})</h2>` and `<ul>` with `@for (t of tasks(); track t.id)` showing `<span class="t-title">{{ t.title }}</span>` and, when `t.status !== 'done'`, `<button class="move" (click)="advance.emit(t.id)">Next →</button>`, plus `@empty { <li class="empty">Empty</li> }`.
+3. In `app/app.component.ts`:
+   - Add a form with `#taskInput` to add tasks via `board.addTask(...)`.
+   - Render three `<app-task-column>` components for `"To Do"`, `"Doing"`, and `"Done"` using computed lists (`todo`, `doing`, `done`), wired to `(advance)="board.moveNext($event)"`.$cq$, $cq$Use `computed(() => this.board.tasks().filter((t) => t.status === "todo"))` (and same for `"doing"` and `"done"`) in `AppComponent`.$cq$, $cq$==> app/app.component.ts <==
+import { Component, inject, computed } from "@angular/core";
+import { BoardService } from "./board.service";
+import { TaskColumnComponent } from "./task-column.component";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [TaskColumnComponent],
+  template: `
+    <h1>Kanban Board</h1>
+    <form (submit)="onAdd($event, taskInput)">
+      <input #taskInput type="text" placeholder="Add task" />
+      <button type="submit">Add</button>
+    </form>
+    <div class="board">
+      <!-- Render 3 <app-task-column> components -->
+    </div>
+  `,
+})
+export class AppComponent {
+  board = inject(BoardService);
+
+  onAdd(event: Event, input: HTMLInputElement) {
+    event.preventDefault();
+    const title = input.value.trim();
+    if (!title) return;
+    this.board.addTask(title);
+    input.value = "";
+  }
+}
+
+==> app/board.service.ts <==
+import { Injectable, signal } from "@angular/core";
+
+export type TaskStatus = "todo" | "doing" | "done";
+export type Task = { id: number; title: string; status: TaskStatus };
+
+@Injectable({ providedIn: "root" })
+export class BoardService {
+  private nextId = 4;
+  tasks = signal<Task[]>([
+    { id: 1, title: "Design UI", status: "todo" },
+    { id: 2, title: "Wire Signals", status: "doing" },
+    { id: 3, title: "Ship MVP", status: "done" },
+  ]);
+
+  moveNext(id: number) {}
+  addTask(title: string) {}
+}
+
+==> app/task-column.component.ts <==
+import { Component, input, output } from "@angular/core";
+import { Task } from "./board.service";
+
+@Component({
+  selector: "app-task-column",
+  standalone: true,
+  template: `<div class="col"></div>`,
+})
+export class TaskColumnComponent {
+  title = input.required<string>();
+  tasks = input.required<Task[]>();
+  advance = output<number>();
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders 3 columns with 1 task each","value":"$$(\"app-task-column\").length === 3 && $text(\"app-task-column:first-child h2\") === \"To Do (1)\" && $text(\"app-task-column:nth-child(2) h2\") === \"Doing (1)\" && $text(\"app-task-column:last-child h2\") === \"Done (1)\""},{"type":"expr","name":"Moving Design UI advances it to Doing and leaves To Do empty","value":"(await $click(\"app-task-column:first-child .move\"), $text(\"app-task-column:first-child .empty\") === \"Empty\" && $text(\"app-task-column:nth-child(2) h2\") === \"Doing (2)\")"},{"type":"expr","name":"Adding a task puts it into To Do","value":"(await $type(\"input\", \"Write docs\"), await $submit(\"form\"), $text(\"app-task-column:first-child h2\") === \"To Do (2)\" && $text(\"app-task-column:first-child li:last-child .t-title\") === \"Write docs\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-ng-expenses$cq$, $cq$mastery$cq$, $cq$Expense Tracker$cq$, $cq$Build an **Expense Tracker** combining `ReactiveFormsModule`, `CurrencyPipe`, `UpperCasePipe`, `signal()`, and `computed()`!$cq$, $cq$Complete `AppComponent`:
+1. Build `expenseForm = new FormGroup({ label: new FormControl("", Validators.required), category: new FormControl("food", Validators.required), amount: new FormControl("", [Validators.required, Validators.min(1)]) })`.
+2. Keep `expenses = signal([{ id: 1, label: "Lunch", category: "food", amount: 14 }, { id: 2, label: "Train pass", category: "travel", amount: 36 }])` and `filterCategory = signal("all")`.
+3. Create `visible = computed(...)` filtering by `filterCategory()` when not `"all"`, and `total = computed(() => this.visible().reduce((s, e) => s + e.amount, 0))`.
+4. Render:
+   - `[formGroup]="expenseForm"` with `(ngSubmit)="addExpense()"`, inputs `formControlName="label"`, `<select formControlName="category">` (`food`, `travel`, `gear`), `formControlName="amount"`, and submit button disabled when `expenseForm.invalid`.
+   - Category filter buttons `.f-all`, `.f-food`, `.f-travel` setting `filterCategory.set(...)`.
+   - `<p class="total">Total: {{ total() | currency:'USD' }}</p>`
+   - `<ul class="list">` rendering `<li><span class="cat">{{ item.category | uppercase }}</span> {{ item.label }} — {{ item.amount | currency:'USD' }} <button class="del" (click)="remove(item.id)">×</button></li>`.$cq$, $cq$Convert `Number(this.expenseForm.value.amount)` when adding a new expense so `total()` adds numbers rather than strings!$cq$, $cq$import { Component, signal, computed } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  template: `
+    <h1>Expense Tracker</h1>
+    <form>
+      <input name="label" type="text" placeholder="Label" />
+      <select name="category">
+        <option value="food">Food</option>
+        <option value="travel">Travel</option>
+        <option value="gear">Gear</option>
+      </select>
+      <input name="amount" type="number" placeholder="Amount" />
+      <button type="submit">Add expense</button>
+    </form>
+  `,
+})
+export class AppComponent {
+  private nextId = 3;
+  expenses = signal([
+    { id: 1, label: "Lunch", category: "food", amount: 14 },
+    { id: 2, label: "Train pass", category: "travel", amount: 36 },
+  ]);
+  filterCategory = signal("all");
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with $50.00 total and 2 formatted expenses","value":"$text(\".total\") === \"Total: $50.00\" && $$(\"ul.list li\").length === 2 && $text(\"li:first-child .cat\") === \"FOOD\""},{"type":"expr","name":"Filtering by Food updates list and total to $14.00","value":"(await $click(\".f-food\"), $$(\"ul.list li\").length === 1 && $text(\".total\") === \"Total: $14.00\")"},{"type":"expr","name":"Adding an expense updates list and total","value":"(await $type(\"input[name=label]\", \"Coffee\"), await $type(\"input[name=amount]\", \"6\"), await $submit(\"form\"), $text(\".total\") === \"Total: $56.00\" && $$(\"ul.list li\").length === 3)"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ng-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$ng-final-project$cq$, $cq$Final Project: Campus Portal$cq$, $cq$## Final Project: Campus Portal
+Combine everything from the Beginner level:
+- Routes in `app/app.routes.ts` wired with `provideRouter` in `main.ts`
+- Shared `PortalService` (`@Injectable({ providedIn: "root" })`) with signals
+- Reusable components (`CourseCardComponent`) with inputs and outputs
+- Built-in pipes (`uppercase`, `currency`) and control flow (`@for`, `@empty`, `@if`)
+- Dynamic detail view using `ActivatedRoute`
+- Validated `ReactiveFormsModule` enrollment form$cq$ from public.courses where slug = $cq$angular-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-ng-portal$cq$, $cq$project$cq$, $cq$Final Project: Campus Portal$cq$, $cq$This is the **final project of the Beginner level**. Pass every requirement and you complete Angular Beginner!
+
+You'll build **Northwind Campus Portal**, a complete multi-page Angular application bringing together everything you've learned:
+
+- **Shared `PortalService`** (`@Injectable({ providedIn: "root" })`) managing courses and enrolled IDs with `signal()` and `computed()`
+- **Reusable `CourseCardComponent`** with `input()`, `output()`, `RouterLink`, and built-in pipes (`uppercase`, `currency`)
+- **Angular Router** (`provideRouter`, `<router-outlet>`, `routerLink`, `routerLinkActive`, `ActivatedRoute`, `Router`, and a `**` 404 route)
+- **Validated `ReactiveFormsModule` Enrollment Form** (`FormGroup`, `FormControl`, `Validators`)
+
+Build one piece at a time and test your app in the **Preview** tab as you go!$cq$, $cq$1. `main.ts`: bootstrap `AppComponent` with `provideRouter(routes)`.
+2. `app/app.routes.ts`: configure routes:
+   - `""` → `CatalogComponent`
+   - `"courses/:id"` → `CourseDetailComponent`
+   - `"enroll"` → `EnrollComponent`
+   - `"**"` → `NotFoundComponent`
+3. `app/app.component.ts`: render `<nav>` with links to `/` (`Courses`), `/enroll` (`Enroll`), using `routerLink` and `routerLinkActive="active"`, plus `<span class="enrolled-count">Enrolled: {{ portal.enrolledIds().length }}</span>` and `<router-outlet></router-outlet>`.
+4. `app/portal.service.ts`: complete `PortalService` (`@Injectable({ providedIn: "root" })`) with:
+   - `courses` list (`ng-101` "Angular Core" / `code` / `120`, `ng-201` "Reactive Forms" / `forms` / `95`, `ng-301` "Router Mastery" / `routing` / `110`)
+   - `enrolledIds = signal<string[]>([])`
+   - `getCourses()`, `getCourse(id: string)`, `isEnrolled(id: string)`, and `enroll(id: string)` (adds `id` if not already enrolled).
+5. `app/course-card.component.ts`: `CourseCardComponent` (`selector: "app-course-card"`) accepting `course = input.required<Course>()` and `enrolled = input(false)`, emitting `join = output<string>()`. Render `<h3>{{ course().title }}</h3>`, `<span class="tag">{{ course().tag | uppercase }}</span>`, `<p class="fee">{{ course().fee | currency:'USD' }}</p>`, `<a class="details" [routerLink]="['/courses', course().id]">Details</a>`, and `<button class="join" [disabled]="enrolled()" (click)="join.emit(course().id)">{{ enrolled() ? "Enrolled" : "Quick Enroll" }}</button>`.
+6. `app/catalog.component.ts`: render `<h1>Campus Courses</h1>`, an `<input class="search" [(ngModel)]="query" />` filtering courses by title, and `<app-course-card>` for each matching course (with `@empty { <p class="empty">No matching courses.</p> }`).
+7. `app/course-detail.component.ts`: read `id` via `ActivatedRoute`, show `<h1>{{ course.title }}</h1>`, `<p class="fee">{{ course.fee | currency:'USD' }}</p>`, and `<button class="join" (click)="portal.enroll(course.id)">Enroll now</button>`; if missing, show `<h1>Course not found</h1>`.
+8. `app/enroll.component.ts`: build `enrollForm` (`FormGroup`) with `studentName` (`required`, `minLength(3)`), `email` (`required`, `email`), and `courseId` (`required`). Show `<select formControlName="courseId">` listing every course (`[value]="c.id"`). On `(ngSubmit)`, call `portal.enroll(courseId)`, show `<p class="success">{{ studentName }} enrolled!</p>`, and reset the form.
+9. `app/not-found.component.ts`: show `<h1>Page not found</h1>` and a button calling `router.navigate(["/"])`.$cq$, $cq$Remember to include `FormsModule` in `CatalogComponent` (for `[(ngModel)]`), `ReactiveFormsModule` in `EnrollComponent`, and `RouterOutlet`, `RouterLink`, `RouterLinkActive` in `AppComponent`.$cq$, $cq$==> main.ts <==
+import { bootstrapApplication } from "@angular/platform-browser";
+import { AppComponent } from "./app/app.component";
+
+bootstrapApplication(AppComponent);
+
+==> app/app.routes.ts <==
+import { Routes } from "@angular/router";
+import { CatalogComponent } from "./catalog.component";
+import { CourseDetailComponent } from "./course-detail.component";
+import { EnrollComponent } from "./enroll.component";
+import { NotFoundComponent } from "./not-found.component";
+
+export const routes: Routes = [];
+
+==> app/app.component.ts <==
+import { Component, inject } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { PortalService } from "./portal.service";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `
+    <nav>
+      <a>Courses</a>
+      <a>Enroll</a>
+      <span class="enrolled-count">Enrolled: 0</span>
+    </nav>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {
+  portal = inject(PortalService);
+}
+
+==> app/portal.service.ts <==
+import { Injectable, signal } from "@angular/core";
+
+export type Course = { id: string; title: string; tag: string; fee: number };
+
+@Injectable({ providedIn: "root" })
+export class PortalService {
+  private courses: Course[] = [
+    { id: "ng-101", title: "Angular Core", tag: "core", fee: 120 },
+    { id: "ng-201", title: "Reactive Forms", tag: "forms", fee: 95 },
+    { id: "ng-301", title: "Router Mastery", tag: "routing", fee: 110 },
+  ];
+  enrolledIds = signal<string[]>([]);
+
+  getCourses() { return this.courses; }
+  getCourse(id: string) { return this.courses.find((c) => c.id === id) ?? null; }
+}
+
+==> app/course-card.component.ts <==
+import { Component, input, output } from "@angular/core";
+import { Course } from "./portal.service";
+
+@Component({
+  selector: "app-course-card",
+  standalone: true,
+  imports: [],
+  template: `<div class="card"></div>`,
+})
+export class CourseCardComponent {
+  course = input.required<Course>();
+  enrolled = input(false);
+  join = output<string>();
+}
+
+==> app/catalog.component.ts <==
+import { Component, inject } from "@angular/core";
+import { PortalService } from "./portal.service";
+
+@Component({
+  selector: "app-catalog",
+  standalone: true,
+  imports: [],
+  template: `<h1>Campus Courses</h1>`,
+})
+export class CatalogComponent {
+  portal = inject(PortalService);
+}
+
+==> app/course-detail.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-course-detail",
+  standalone: true,
+  template: `<h1>Course Detail</h1>`,
+})
+export class CourseDetailComponent {}
+
+==> app/enroll.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-enroll",
+  standalone: true,
+  template: `<h1>Course Enrollment</h1>`,
+})
+export class EnrollComponent {}
+
+==> app/not-found.component.ts <==
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-not-found",
+  standalone: true,
+  template: `<h1>Page not found</h1>`,
+})
+export class NotFoundComponent {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home lists all 3 courses with formatted tags and fees","value":"$text(\"h1\") === \"Campus Courses\" && $$(\"app-course-card\").length === 3 && $text(\"app-course-card:first-child .tag\") === \"CORE\" && $text(\"app-course-card:first-child .fee\") === \"$120.00\""},{"type":"expr","name":"Search filters courses and shows @empty for no matches","value":"(await $type(\".search\", \"router\"), $$(\"app-course-card\").length === 1 && $text(\"app-course-card h3\") === \"Router Mastery\", await $type(\".search\", \"rust\"), $text(\".empty\") === \"No matching courses.\")"},{"type":"expr","name":"Quick Enroll updates enrolled counter and disables button","value":"(await $click(\"app-course-card:first-child .join\"), $text(\".enrolled-count\") === \"Enrolled: 1\" && $(\"app-course-card:first-child .join\")?.disabled === true)"},{"type":"expr","name":"Clicking Details opens /courses/ng-201 and enrolls","value":"(await $click(\"a[href='/courses/ng-201']\"), $path() === \"/courses/ng-201\" && $text(\"h1\") === \"Reactive Forms\" && $text(\".fee\") === \"$95.00\" && (await $click(\"button.join\"), $text(\".enrolled-count\") === \"Enrolled: 1\"))"},{"type":"expr","name":"Unknown course id shows Course not found","value":"(await $visit(\"/courses/unknown\"), $text(\"h1\") === \"Course not found\")"},{"type":"expr","name":"Enrollment form validates and enrolls student","value":"(await $click(\"a[href='/enroll']\"), $path() === \"/enroll\" && $(\"button.submit-btn\")?.disabled === true && (await $type(\"input[name=studentName]\", \"Tessa\"), await $type(\"input[name=email]\", \"tessa@campus.edu\"), await $type(\"select[name=courseId]\", \"ng-301\"), await $submit(\"form\"), $text(\".success\") === \"Tessa enrolled!\" && $text(\".enrolled-count\") === \"Enrolled: 1\"))"},{"type":"expr","name":"Unknown route renders Page not found and navigates home","value":"(await $visit(\"/unknown-page\"), $text(\"h1\") === \"Page not found\" && (await $click(\"button.home\"), $path() === \"/\" && $text(\"h1\") === \"Campus Courses\"))"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$ng-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$angular-intermediate$cq$, $cq$Intermediate Angular$cq$, $cq$HttpClient, RxJS observables, route guards, resolvers, custom directives and deferrable views.$cq$, $cq$angular$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$angular$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$angular-advanced$cq$, $cq$Advanced Angular$cq$, $cq$Change detection strategies, zoneless apps, state architecture, testing and performance tuning.$cq$, $cq$angular$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$angular$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$angular-expert$cq$, $cq$Expert Angular$cq$, $cq$Server-side rendering, hydration, micro-frontends and production workspace architecture.$cq$, $cq$angular$cq$, $cq$expert$cq$ from public.paths where slug = $cq$angular$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

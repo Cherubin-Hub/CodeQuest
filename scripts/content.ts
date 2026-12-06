@@ -5,6 +5,7 @@
 //   content/react/      → React
 //   content/typescript/ → TypeScript
 //   content/react-native/ → React Native (react-native-web)
+//   content/angular/      → Angular (standalone components, signals & router)
 // with course.json + lessons/*.md + cheatsheets/*.md inside.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -15,9 +16,9 @@ import { LEVEL_KEYS, type LevelKey } from "../lib/levels.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular"];
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs" | "angular";
 
 export type Lesson = {
   slug: string;

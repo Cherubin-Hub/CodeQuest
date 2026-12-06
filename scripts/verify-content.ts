@@ -9,6 +9,7 @@
 //      npm run content:verify -- --path html-css a b (only these lessons from content/html-css)
 //      npm run content:verify -- --path nodejs a b   (only these lessons from content/nodejs)
 //      npm run content:verify -- --path nextjs a b   (only these lessons from content/nextjs)
+//      npm run content:verify -- --path angular a b  (only these lessons from content/angular)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,6 +21,8 @@ import { compileReact } from "../lib/runner/compileReact.ts";
 import { makeHtmlRunner } from "../lib/runner/htmlHarness.ts";
 import { NODE_RUNNER } from "../lib/runner/nodeHarness.ts";
 import { NEXT_RUNNER } from "../lib/runner/nextHarness.ts";
+import { ANGULAR_RUNNER } from "../lib/runner/angularHarness.ts";
+import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
 import { checkLevels, loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
@@ -182,6 +185,25 @@ function getNextRunner(): Runner {
   });
 }
 
+let angularRunner: Runner | null = null;
+function getAngularRunner(): Runner {
+  if (angularRunner) return angularRunner;
+  const require = createRequire(import.meta.url);
+  const ts = require("typescript");
+  const run = new Function(`${ANGULAR_RUNNER}; return __cq_angular_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const { document, window } = getDomEnv();
+  const env = { ts, document, window };
+  return (angularRunner = async (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.angular).map((f) => ({ ...f, learner: true }));
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt").map((f) => ({ ...f, learner: false })) : [];
+    const r = await run(env, [...learner, ...fixtures], code, tests);
+    r.unmount();
+    return { logs: r.logs, error: r.error, results: r.results };
+  });
+}
+
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
@@ -216,7 +238,7 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

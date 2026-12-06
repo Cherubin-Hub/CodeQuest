@@ -61,10 +61,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isHtml = lesson.language === "html";
   const isNode = lesson.language === "node";
   const isNext = lesson.language === "nextjs";
-  // Node.js and Next.js lessons can have several files (tabs in the editor).
-  const isMulti = isNode || isNext;
-  // Lessons with a Preview tab: React, React Native, HTML & CSS and Next.js.
-  const hasPreview = isReact || isHtml || isNext;
+  const isAngular = lesson.language === "angular";
+  // Node.js, Next.js and Angular lessons can have several files (tabs in the editor).
+  const isMulti = isNode || isNext || isAngular;
+  // Lessons with a Preview tab: React, React Native, HTML & CSS, Next.js and Angular.
+  const hasPreview = isReact || isHtml || isNext || isAngular;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
   const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
     hasTables ? "tables" : hasPreview ? "preview" : "console",
@@ -78,7 +79,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [serverError, setServerError] = useState<string | null>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
-      (isReact || isNext) && preview.current
+      (isReact || isNext || isAngular) && preview.current
         ? preview.current.run(src, tests, lesson.setup_code)
         : isNode
           ? runNode(src, lesson.setup_code, tests)
@@ -91,7 +92,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isNode, isNext, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isNode, isNext, isAngular, lesson.setup_code],
   );
 
   // Python (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -290,7 +291,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml ? "index.html" : isNext ? "Next.js project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -308,7 +309,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -317,7 +318,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             )}
           </div>
 
-          <div className={`flex ${isNative ? "h-[56%]" : isHtml || isNext ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
+          <div className={`flex ${isNative ? "h-[56%]" : isHtml || isNext || isAngular ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
             <div className="flex items-center gap-1 border-b border-line px-2">
               {tabs.map((t) => (
                 <button
@@ -353,9 +354,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             </div>
 
-            {(isReact || isNext) && (
+            {(isReact || isNext || isAngular) && (
               <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
-                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} />
+                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} />
               </div>
             )}
             {isHtml && (
@@ -388,6 +389,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isTs && " Your code is type-checked first: type errors show here with their line number."}
                     {isNode && " Your program runs like `node index.js`. Servers you start can be called by the tests."}
                     {isNext && " Your app appears in the Preview tab. Output from Server Components is marked [server]."}
+                    {isAngular && " Your Angular app appears in the Preview tab."}
                   </p>
                 )
               ) : result ? (
