@@ -6,6 +6,7 @@ import { setJourney } from "@/app/actions";
 import type { JourneySummary } from "@/lib/data";
 import { JOURNEY_ICONS } from "@/lib/catalog";
 import { StatPopover } from "./StatPopover";
+import { levelInfo } from "@/lib/levels";
 
 /** Path icon in the top bar: the current journey, other started journeys, and a link to browse. */
 export function JourneyButton({ current, others }: { current: JourneySummary; others: JourneySummary[] }) {
@@ -39,7 +40,7 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
             <span className="min-w-0 flex-1">
               <span className="block font-extrabold">{current.title}</span>
               <span className="block truncate text-xs text-muted">
-                Step {current.step} of {current.totalSteps}: {current.courseTitle}
+                {levelInfo(current.level).title} · Step {current.step} of {current.totalSteps}: {current.courseTitle}
               </span>
               <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-line">
                 <span className="block h-full rounded-full bg-primary" style={{ width: `${current.coursePercent}%` }} />
@@ -62,7 +63,7 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-extrabold">{j.title}</span>
                         <span className="block text-xs text-muted">
-                          Step {j.step} of {j.totalSteps} · {j.completedLessons}/{j.totalLessons} lessons
+                          {levelInfo(j.level).title} · {j.completedLessons}/{j.totalLessons} lessons
                         </span>
                       </span>
                     </button>

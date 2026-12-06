@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getJourney } from "@/lib/data";
 import { QuestRoad } from "@/components/journey/QuestRoad";
+import { LevelLadder } from "@/components/journey/LevelLadder";
+import { levelInfo } from "@/lib/levels";
 
 export const metadata: Metadata = { title: "Journey" };
 
@@ -25,11 +27,12 @@ export default async function JourneyPage() {
   return (
     <div className="pb-16">
       <QuestRoad
-        heading={`${journey.path.title} · Step ${course.step} of ${journey.path.totalSteps}`.toUpperCase()}
+        heading={`${journey.path.title} · ${levelInfo(course.level).title} · Step ${course.step} of ${journey.path.totalSteps}`.toUpperCase()}
         chapters={course.chapters}
         current={onThisCourse && journey.current ? { chapterId: journey.current.chapter.id, lesson: journey.current.lesson } : null}
         completed={course.completedLessons}
         total={course.totalLessons}
+        levels={<LevelLadder levels={journey.levels} />}
       />
 
       {journey.courses
@@ -46,10 +49,13 @@ export default async function JourneyPage() {
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold tracking-[0.08em] text-muted">
-                STEP {c.step} OF {journey.path.totalSteps}
+                {levelInfo(c.level).title.toUpperCase()} · STEP {c.step} OF {journey.path.totalSteps}
               </p>
               <p className="truncate text-[17px] font-black">{c.title}</p>
-              <p className="text-[13px] text-muted">{c.totalLessons ? `${c.totalLessons} lessons` : "Coming soon"}</p>
+              <p className="text-[13px] text-muted">
+                {c.totalLessons ? `${c.totalLessons} lessons` : "Coming soon"}
+                {journey.courses.findLast((x) => x.level === c.level)?.id === c.id && " · ends with a 🏆 final project"}
+              </p>
             </div>
           </div>
         ))}

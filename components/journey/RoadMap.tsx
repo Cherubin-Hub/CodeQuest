@@ -10,13 +10,16 @@ export type RoadNode = {
   status: "completed" | "current" | "locked";
   /** Mastery challenges show as a treasure chest. */
   chest?: boolean;
+  /** A level's final project shows as a trophy. */
+  trophy?: boolean;
 };
 
 const pct = (x: number) => `${(x / ROAD_W) * 100}%`;
 
 /**
  * A winding road of lesson stops: done stops are teal, the current one is a big amber stop with
- * pulsing rings and a START bubble, locked ones are grey, and mastery challenges are chests.
+ * pulsing rings and a START bubble, locked ones are grey, mastery challenges are chests and a
+ * level's final project is a trophy.
  */
 export const RoadMap = forwardRef<HTMLButtonElement, {
   nodes: RoadNode[];
@@ -41,8 +44,8 @@ export const RoadMap = forwardRef<HTMLButtonElement, {
       </svg>
 
       {nodes.map((n, i) => {
-        const cls = ["qr-node qr-pop", n.status === "locked" && "locked", n.status === "current" && "current", n.chest && "chest"].filter(Boolean).join(" ");
-        const icon = n.chest ? "🎁" : n.status === "completed" ? "✓" : n.status === "current" ? "★" : "🔒";
+        const cls = ["qr-node qr-pop", n.status === "locked" && "locked", n.status === "current" && "current", n.chest && "chest", n.trophy && "trophy"].filter(Boolean).join(" ");
+        const icon = n.trophy ? "🏆" : n.chest ? "🎁" : n.status === "completed" ? "✓" : n.status === "current" ? "★" : "🔒";
         const state = n.status === "completed" ? "completed" : n.status === "current" ? "up next" : "locked";
         return (
           <button

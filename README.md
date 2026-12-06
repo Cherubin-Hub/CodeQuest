@@ -63,8 +63,8 @@ Each lesson is `content/lessons/<slug>.md`:
 ```
 ---
 title: Modulo Operator
-kind: theory_practice      # or mastery
-xp: 10                     # optional (defaults: 10 / mastery 25)
+kind: theory_practice      # or mastery, or project (a level's final project)
+xp: 10                     # optional (defaults: 10 / mastery 25 / project 100)
 ---
 === theory
 Markdown explanation…
@@ -94,6 +94,14 @@ npm run seed:generate    # rewrites supabase/seed.sql
 ```
 
 and run the new `seed.sql` against the database.
+
+## Skill levels and final projects
+
+Every journey has four levels: **Beginner → Intermediate → Advanced → Expert** (see `lib/levels.ts`). Each course in `course.json` has a `"level"`, and a level can span several courses. A level whose courses have no chapters yet shows as "Coming soon".
+
+Every level that has lessons must **end with exactly one final project**: a lesson with `kind: project`, in its own "Final Project: …" chapter at the end of the level's last course. A final project is the level's test. The learner gets a brief (`=== theory`) and a numbered list of requirements (`=== task`), and builds the whole thing from a near-empty starter. Each test is one requirement and is shown as a checklist, so give tests readable names and check behaviour with inputs other than the sample data. `npm run content:verify` enforces these rules.
+
+Lessons unlock in order across the whole journey, so the next level opens only after the previous level's final project is passed.
 
 ## Game rules
 

@@ -5,6 +5,7 @@ import { setJourney } from "@/app/actions";
 import { SearchButton } from "@/components/journeys/SearchButton";
 import { getJourney, getJourneySummaries, getProfile, type JourneySummary } from "@/lib/data";
 import { JOURNEY_ICONS, PATHS, SECTIONS, type CatalogPath, type CatalogTopic } from "@/lib/catalog";
+import { levelInfo } from "@/lib/levels";
 
 export const metadata: Metadata = { title: "Journeys" };
 
@@ -64,7 +65,7 @@ export default async function JourneysPage() {
             <div className="min-w-0 flex-1">
               <p className="font-extrabold">{current.title}</p>
               <p className="truncate text-sm text-muted">
-                Step {current.step} of {current.totalSteps}: {current.courseTitle}
+                {levelInfo(current.level).title} · Step {current.step} of {current.totalSteps}: {current.courseTitle}
               </p>
               <div className="mt-2 h-1.5 max-w-[220px] overflow-hidden rounded-full bg-line">
                 <div className="h-full rounded-full bg-primary" style={{ width: `${current.coursePercent}%` }} />

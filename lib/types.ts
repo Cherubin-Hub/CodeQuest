@@ -1,4 +1,5 @@
 import type { LessonTest } from "./runner/harness";
+import type { LevelKey } from "./levels";
 
 export type Profile = {
   id: string;
@@ -19,7 +20,8 @@ export type Profile = {
 
 export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "node" | "nextjs";
 
-export type LessonKind = "theory_practice" | "mastery";
+/** "project" = the final project that ends a skill level. */
+export type LessonKind = "theory_practice" | "mastery" | "project";
 export type LessonStatus = "completed" | "current" | "locked";
 
 export type LessonSummary = {
@@ -49,6 +51,7 @@ export type CourseView = {
   title: string;
   description: string | null;
   language: Language;
+  level: LevelKey;
   chapters: ChapterView[];
   totalLessons: number;
   completedLessons: number;
@@ -108,4 +111,6 @@ export type CompleteLessonResult =
       leveled_up: boolean;
       gems: number;
       streak: number;
+      /** Set when the lesson was a final project: the skill level it completed. */
+      level_completed?: LevelKey | null;
     };

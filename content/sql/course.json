@@ -11,6 +11,7 @@
       "slug": "sql-fundamentals",
       "title": "SQL Fundamentals",
       "description": "Query, filter, sort, summarize and change data, then combine tables with joins.",
+      "level": "beginner",
       "chapters": [
         {
           "slug": "sql-introduction",
@@ -173,6 +174,13 @@
             "final-sql-monthly-report",
             "final-sql-cleanup"
           ]
+        },
+        {
+          "slug": "sql-final-project",
+          "title": "Final Project: Movie Rental Reports",
+          "lessons": [
+            "project-sql-movie-rentals"
+          ]
         }
       ]
     },
@@ -181,6 +189,7 @@
       "slug": "sql-analysis",
       "title": "SQL for Data Analysis",
       "description": "Common table expressions, window functions, dates and reporting queries.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -188,6 +197,15 @@
       "slug": "sql-database-design",
       "title": "Database Design",
       "description": "Modelling data, keys, normalization, indexes and transactions.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "sql-expert",
+      "title": "SQL Mastery",
+      "description": "Query plans and performance, recursive queries, advanced analytics and complete database projects.",
+      "level": "expert",
       "chapters": []
     }
   ]

@@ -11,6 +11,7 @@
       "slug": "react-fundamentals",
       "title": "React Fundamentals",
       "description": "Components, JSX, props, lists, events, state, forms and effects, with three small apps.",
+      "level": "beginner",
       "chapters": [
         { "slug": "react-introduction", "title": "Introduction", "lessons": ["react-hello", "react-first-component", "react-jsx-rules"] },
         { "slug": "react-jsx", "title": "JSX", "lessons": ["react-jsx-expressions", "react-jsx-attributes", "react-jsx-style", "react-jsx-self-closing", "mastery-react-jsx"] },
@@ -27,7 +28,8 @@
         { "slug": "react-sharing-state", "title": "Sharing State", "lessons": ["react-lifting-state", "react-callback-props", "react-derived-state", "recap-react-sharing"] },
         { "slug": "react-effects", "title": "Effects and Refs", "lessons": ["react-effects-intro", "react-effects-deps", "react-effects-cleanup", "react-refs", "recap-react-effects"] },
         { "slug": "react-project-shop", "title": "Project: Snack Shop", "lessons": ["react-shop-1", "react-shop-2", "react-shop-3", "react-shop-4", "react-shop-5"] },
-        { "slug": "react-final", "title": "Final Challenges", "lessons": ["final-react-scoreboard", "final-react-search", "final-react-wizard"] }
+        { "slug": "react-final", "title": "Final Challenges", "lessons": ["final-react-scoreboard", "final-react-search", "final-react-wizard"] },
+        { "slug": "react-final-project", "title": "Final Project: Workout Tracker", "lessons": ["project-react-workouts"] }
       ]
     },
     {
@@ -35,6 +37,7 @@
       "slug": "react-hooks",
       "title": "React Hooks in Depth",
       "description": "useReducer, context, custom hooks, memoization and data fetching patterns.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -42,6 +45,15 @@
       "slug": "react-apps",
       "title": "Building React Apps",
       "description": "Routing, component architecture, testing and shipping a complete app.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "react-expert",
+      "title": "Expert React",
+      "description": "Performance profiling, advanced component patterns, Server Components and large-app architecture.",
+      "level": "expert",
       "chapters": []
     }
   ]

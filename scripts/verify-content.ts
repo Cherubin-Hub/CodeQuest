@@ -22,7 +22,7 @@ import { NODE_RUNNER } from "../lib/runner/nodeHarness.ts";
 import { NEXT_RUNNER } from "../lib/runner/nextHarness.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
-import { loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
+import { checkLevels, loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
 
 type Runner = (code: string, tests: LessonTest[], setup: string) => RunResult | Promise<RunResult>;
 
@@ -207,6 +207,13 @@ if (args.length) {
 
 // ---- run ----
 let failures = 0;
+if (!args.length) {
+  // Whole-catalog run: also check the level structure (four levels, each ending in a final project).
+  for (const problem of loadAllContent().flatMap(checkLevels)) {
+    failures++;
+    console.error(`✗ ${problem}`);
+  }
+}
 for (const { lesson: l, language } of items) {
   const run =
     language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : runJs;

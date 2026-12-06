@@ -37,9 +37,9 @@ for (const c of journeys) {
 
   for (const course of c.courses) {
     sql.push(
-      `insert into public.courses (path_id, step, slug, title, description, language)`,
-      `select id, ${course.step}, ${q(course.slug)}, ${q(course.title)}, ${q(course.description)}, ${q(course.language)} from public.paths where slug = ${q(c.path.slug)}`,
-      `on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;`,
+      `insert into public.courses (path_id, step, slug, title, description, language, level)`,
+      `select id, ${course.step}, ${q(course.slug)}, ${q(course.title)}, ${q(course.description)}, ${q(course.language)}, ${q(course.level)} from public.paths where slug = ${q(c.path.slug)}`,
+      `on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;`,
       "",
     );
     for (const ch of course.chapters) {

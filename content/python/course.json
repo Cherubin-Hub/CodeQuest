@@ -11,6 +11,7 @@
       "slug": "python-fundamentals",
       "title": "Python Fundamentals",
       "description": "Build a strong foundation: variables, operators, decisions, loops, functions and lists.",
+      "level": "beginner",
       "chapters": [
         {
           "slug": "py-introduction",
@@ -180,6 +181,13 @@
             "final-py-stats",
             "final-py-budget"
           ]
+        },
+        {
+          "slug": "py-final-project",
+          "title": "Final Project: Library Book Tracker",
+          "lessons": [
+            "project-py-library"
+          ]
         }
       ]
     },
@@ -188,6 +196,7 @@
       "slug": "python-logic-flow",
       "title": "Python Logic & Flow",
       "description": "Dictionaries, sets, comprehensions, error handling and higher-order functions.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -195,6 +204,15 @@
       "slug": "python-oop",
       "title": "Object-Oriented Python",
       "description": "Classes, inheritance, special methods and design patterns.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "python-expert",
+      "title": "Expert Python",
+      "description": "Testing, packaging, async code and building complete applications on your own.",
+      "level": "expert",
       "chapters": []
     }
   ]

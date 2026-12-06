@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
 import { isSupabaseConfigured } from "./supabase/env";
 import { todayIn } from "./game";
+import { LEVELS, type LevelKey } from "./levels";
 import type {
   ChapterView,
   CourseView,
@@ -45,12 +46,30 @@ type RawCourse = {
   title: string;
   description: string | null;
   language: Language;
+  level: LevelKey;
   chapters: RawChapter[];
+};
+
+/** One skill level of a journey, with the learner's progress through it. */
+export type LevelView = {
+  key: LevelKey;
+  title: string;
+  icon: string;
+  blurb: string;
+  totalLessons: number;
+  completedLessons: number;
+  /** completed: final project passed · current: the level the learner is on · locked: not reached yet. */
+  status: "completed" | "current" | "locked";
+  /** True when no lessons are written for this level yet. */
+  comingSoon: boolean;
+  /** The level's final project, when it exists. */
+  project: LessonSummary | null;
 };
 
 export type Journey = {
   path: { id: string; slug: string; title: string; totalSteps: number };
   courses: CourseView[];
+  levels: LevelView[];
   current: { course: CourseView; chapter: ChapterView; lesson: LessonSummary } | null;
   allLessons: (LessonSummary & { chapterTitle: string; courseTitle: string })[];
   completedToday: number;
@@ -59,7 +78,7 @@ export type Journey = {
 export const DEFAULT_PATH = "software-engineer";
 
 const JOURNEY_SELECT =
-  "id, slug, title, courses(id, slug, step, title, description, language, chapters(id, slug, title, position, cheat_sheet_md, lessons(id, slug, title, kind, position, chapter_id)))";
+  "id, slug, title, courses(id, slug, step, title, description, language, level, chapters(id, slug, title, position, cheat_sheet_md, lessons(id, slug, title, kind, position, chapter_id)))";
 
 /**
  * A learning path with every lesson's status (completed / current / locked).
@@ -91,9 +110,10 @@ export const getJourney = cache(async (pathSlug?: string): Promise<Journey | nul
   let current: Journey["current"] = null;
   const allLessons: Journey["allLessons"] = [];
 
+  // Lessons unlock one by one across the whole journey (so a level opens only after the
+  // previous level's final project); the first unfinished lesson is "current".
+  let foundCurrent = false;
   const courses: CourseView[] = rawCourses.map((c) => {
-    // Within a course, lessons unlock one by one; the first unfinished one is "current".
-    let foundCurrent = false;
     const chapters: ChapterView[] = c.chapters
       .sort((a, b) => a.position - b.position)
       .map((ch) => {
@@ -131,9 +151,30 @@ export const getJourney = cache(async (pathSlug?: string): Promise<Journey | nul
     return course;
   });
 
+  const levels: LevelView[] = LEVELS.map((lv) => {
+    const inLevel = courses.filter((c) => c.level === lv.key);
+    const lessons = inLevel.flatMap((c) => c.chapters.flatMap((ch) => ch.lessons));
+    const completedLessons = lessons.filter((l) => l.status === "completed").length;
+    return {
+      ...lv,
+      totalLessons: lessons.length,
+      completedLessons,
+      status: "locked" as LevelView["status"],
+      comingSoon: lessons.length === 0,
+      project: lessons.findLast((l) => l.kind === "project") ?? null,
+    };
+  });
+  // The current level is the first one that is not finished (or the last written one when all are done).
+  const firstOpen = levels.findIndex((lv) => lv.comingSoon || lv.completedLessons < lv.totalLessons);
+  levels.forEach((lv, i) => {
+    if (firstOpen < 0 || i < firstOpen) lv.status = "completed";
+    else if (i === firstOpen && !lv.comingSoon) lv.status = "current";
+  });
+
   return {
     path: { id: path.id, slug: path.slug, title: path.title, totalSteps: courses.length },
     courses,
+    levels,
     current,
     allLessons,
     completedToday,
@@ -179,6 +220,8 @@ export type JourneySummary = {
   totalSteps: number;
   totalLessons: number;
   completedLessons: number;
+  /** Skill level of the course the learner is on. */
+  level: LevelKey;
   /** First course with lessons left (or the last one), for "Step N of M: title". */
   step: number;
   courseTitle: string;
@@ -190,14 +233,14 @@ export const getJourneySummaries = cache(async (): Promise<JourneySummary[]> => 
   const profile = await getProfile();
   const supabase = await createClient();
   const [{ data: paths }, { data: progress }] = await Promise.all([
-    supabase.from("paths").select("slug, title, courses(step, title, language, chapters(lessons(id)))"),
+    supabase.from("paths").select("slug, title, courses(step, title, language, level, chapters(lessons(id)))"),
     supabase.from("lesson_progress").select("lesson_id").eq("user_id", profile.id),
   ]);
   const done = new Set((progress ?? []).map((p) => p.lesson_id as string));
   type RawPath = {
     slug: string;
     title: string;
-    courses: { step: number; title: string; language: Language; chapters: { lessons: { id: string }[] }[] }[];
+    courses: { step: number; title: string; language: Language; level: LevelKey; chapters: { lessons: { id: string }[] }[] }[];
   };
   return ((paths ?? []) as RawPath[]).map((p) => {
     const courses = [...p.courses]
@@ -215,6 +258,7 @@ export const getJourneySummaries = cache(async (): Promise<JourneySummary[]> => 
       totalSteps: courses.length,
       totalLessons: courses.reduce((n, c) => n + c.total, 0),
       completedLessons: courses.reduce((n, c) => n + c.completed, 0),
+      level: current?.level ?? "beginner",
       step: current?.step ?? 1,
       courseTitle: current?.title ?? "",
       coursePercent: current?.total ? Math.round((current.completed / current.total) * 100) : 0,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Flame, Gem, Sparkles, Zap } from "lucide-react";
 import { Mascot } from "@/components/brand/Mascot";
 import { levelTitle } from "@/lib/game";
+import { LEVELS, levelInfo } from "@/lib/levels";
 import type { CompleteLessonResult } from "@/lib/types";
 
 export function RewardModal({
@@ -16,15 +17,33 @@ export function RewardModal({
   onClose: () => void;
 }) {
   const repeat = reward.already_completed;
+  const finished = !reward.already_completed && reward.level_completed ? levelInfo(reward.level_completed) : null;
+  const nextLevel = finished ? LEVELS[LEVELS.findIndex((l) => l.key === finished.key) + 1] : undefined;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="animate-pop w-full max-w-sm rounded-2xl border border-line-2 bg-card p-6 text-center" role="dialog" aria-label="Lesson complete">
         <Mascot size={88} className="mx-auto" />
-        <h2 className="mt-3 text-2xl font-black">{repeat ? "Nice practice!" : "Lesson complete!"}</h2>
+        <h2 className="mt-3 text-2xl font-black">
+          {repeat ? "Nice practice!" : finished ? `${finished.title} level complete! 🏆` : "Lesson complete!"}
+        </h2>
         <p className="mt-1 text-sm text-muted">
-          {repeat ? "You already earned the rewards for this one." : "Every line of code makes you stronger."}
+          {repeat
+            ? "You already earned the rewards for this one."
+            : finished
+              ? "You built a whole project from scratch and passed every requirement."
+              : "Every line of code makes you stronger."}
         </p>
+        {finished && (
+          <div className="mt-4 rounded-xl border border-amber/60 bg-amber/10 p-3">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#e0a526]">
+              {finished.icon} {finished.title} · passed
+            </p>
+            <p className="text-sm font-bold">
+              {nextLevel ? `${nextLevel.icon} ${nextLevel.title} level unlocked` : "You've mastered every level of this journey!"}
+            </p>
+          </div>
+        )}
 
         {!reward.already_completed && (
           <>
@@ -52,7 +71,7 @@ export function RewardModal({
         <div className="mt-6 flex flex-col gap-2">
           {nextSlug && (
             <Link href={`/lesson/${nextSlug}`} className="btn-3d rounded-xl bg-primary-strong py-3 font-extrabold text-white">
-              Next lesson
+              {finished ? "Start the next level" : "Next lesson"}
             </Link>
           )}
           <Link href="/" className="rounded-xl border border-line py-3 font-bold text-ink hover:bg-card-2">

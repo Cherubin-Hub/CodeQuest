@@ -10,9 +10,9 @@ update public.lessons set position = position + 100000 where position < 100000;
 insert into public.paths (slug, title, description) values ($cq$software-engineer$cq$, $cq$Software Engineer$cq$, $cq$Go from zero to job-ready software engineer, one quest at a time.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$javascript-fundamentals$cq$, $cq$JavaScript Fundamentals$cq$, $cq$Learn the building blocks of programming with JavaScript.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$javascript-fundamentals$cq$, $cq$JavaScript Fundamentals$cq$, $cq$Learn the building blocks of programming with JavaScript.$cq$, $cq$javascript$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$introduction$cq$, $cq$Introduction$cq$, $cq$## Printing
@@ -3302,36 +3302,121 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$arrays-objects$cq$, $cq$Arrays & Objects$cq$, $cq$Store and organise collections of data.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$final-project$cq$, $cq$Final Project: Expense Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$browser-dom$cq$, $cq$The Browser & DOM$cq$, $cq$Make web pages interactive.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-expense-tracker$cq$, $cq$project$cq$, $cq$Final Project: Expense Tracker$cq$, $cq$🏆 This is the **final project of the Beginner level**. Pass every requirement and you complete the level!
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await and fetching data.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+💰 **The brief:** your friend keeps losing track of where their money goes. They wrote down a week of expenses as three matching arrays: what they bought, how much it cost and which category it belongs to. Your job is to build a small **expense tracker** that turns that list into a clear report: every expense on its own line, the total, a total per category, the biggest purchase and whether they stayed within their budget.
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Stacks, queues, maps, trees and more.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+This time there are no steps: you get the data and an almost empty editor, and you build the whole thing yourself.
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 6, $cq$algorithms$cq$, $cq$Algorithms$cq$, $cq$Searching, sorting and problem solving.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+**Beginner skills you'll pull together:**
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 7, $cq$capstone-projects$cq$, $cq$Capstone Projects$cq$, $cq$Build real projects for your portfolio.$cq$, $cq$javascript$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+- **Variables & operators** to keep running totals and compare numbers
+- **Conditionals** to decide if the budget was kept
+- **Output & types** to format money with `toFixed(2)` and template literals
+- **Loops** to walk through every expense
+- **Functions** to split the work into small, reusable pieces
+- **Arrays** to read matching items by their index
+
+**Tips:**
+
+1. 🗺️ **Plan first.** Read all the requirements, then write the small functions before the big report. Each one is just a few lines.
+2. ▶️ **Run often.** After each function, try it with a quick `console.log` to see it working before moving on.
+3. 🧪 **Test with your own values.** The checks call your functions with *different* data, so make sure they work for any array, not just the one given.$cq$, $cq$Using the given `items`, `amounts`, `categories` and `budget`, write these functions:
+
+1. `formatMoney(amount)` returns the amount as dollars with two decimals, e.g. `formatMoney(4.5)` → `"$4.50"`.
+2. `expenseLine(name, category, amount)` returns one line like `"Coffee (food): $4.50"`.
+3. `total(amounts)` returns the sum of all amounts (`0` for an empty array).
+4. `categoryTotal(amounts, categories, category)` returns the sum of only the amounts whose category (at the same index) matches `category`, or `0` if none match.
+5. `biggestIndex(amounts)` returns the **index** of the largest amount. Use a loop, not `Math.max`.
+6. `budgetStatus(amounts, budget)` returns:
+   - `Over budget by <money>` when the total is more than the budget
+   - `Under budget by <money>` when the total is less than the budget
+   - `Right on budget` when they are equal
+
+   where `<money>` is the difference formatted with `formatMoney`.
+7. `printReport(items, amounts, categories, budget)` prints the full report:
+   - the heading `Expense Report`
+   - one numbered line per expense, e.g. `1. Coffee (food): $4.50`
+   - `Total: <money>`
+   - one line each for the `food`, `transport` and `fun` totals, e.g. `food: $70.75`
+   - `Biggest: <item> (<money>)`
+   - the budget status
+8. Finally, call `printReport(items, amounts, categories, budget)`. Expected output:
+
+```
+Expense Report
+1. Coffee (food): $4.50
+2. Bus pass (transport): $30.00
+3. Lunch (food): $12.00
+4. Movie (fun): $15.00
+5. Groceries (food): $48.25
+6. Snacks (food): $6.00
+Total: $115.75
+food: $70.75
+transport: $30.00
+fun: $15.00
+Biggest: Groceries ($48.25)
+Over budget by $15.75
+```$cq$, $cq$Build from the bottom up. `total` and `categoryTotal` both start with `let sum = 0;` and loop over the indexes; `categoryTotal` only adds when `categories[i] === category`. For `biggestIndex`, remember the index of the best value so far (start at `0`). In `printReport`, loop with `for (let i = 0; i < items.length; i++)` and reuse your other functions for every line, so the report works for any data.$cq$, $cq$const items = ["Coffee", "Bus pass", "Lunch", "Movie", "Groceries", "Snacks"];
+const amounts = [4.5, 30, 12, 15, 48.25, 6];
+const categories = ["food", "transport", "food", "fun", "food", "food"];
+const budget = 100;
+
+// 1. formatMoney(amount)
+
+// 2. expenseLine(name, category, amount)
+
+// 3. total(amounts)
+
+// 4. categoryTotal(amounts, categories, category)
+
+// 5. biggestIndex(amounts)
+
+// 6. budgetStatus(amounts, budget)
+
+// 7. printReport(items, amounts, categories, budget)
+
+// 8. Print the report for the data above$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"formatMoney adds a $ and two decimals","value":"formatMoney(7) === '$7.00' && formatMoney(3.5) === '$3.50'"},{"type":"expr","name":"expenseLine formats one expense","value":"expenseLine('Pizza', 'food', 9.5) === 'Pizza (food): $9.50'"},{"type":"expr","name":"total adds up all amounts","value":"total([5, 10, 2.5]) === 17.5 && total([]) === 0"},{"type":"expr","name":"categoryTotal sums only the matching category","value":"categoryTotal([10, 20, 5], ['fun', 'food', 'fun'], 'fun') === 15 && categoryTotal([10], ['fun'], 'food') === 0"},{"type":"expr","name":"biggestIndex returns the index of the largest amount","value":"biggestIndex([3, 99, 7]) === 1 && biggestIndex([50, 2, 8]) === 0 && biggestIndex([1, 2, 30]) === 2"},{"type":"nocode","name":"Finds the biggest expense without Math.max","value":"/Math\\.max/"},{"type":"expr","name":"budgetStatus reports being under budget","value":"budgetStatus([20, 10], 50) === 'Under budget by $20.00'"},{"type":"expr","name":"budgetStatus reports being right on budget","value":"budgetStatus([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"budgetStatus reports being over budget","value":"budgetStatus([40, 40, 5], 60) === 'Over budget by $25.00'"},{"type":"expr","name":"printReport works with any expense list","value":"(function () { const out = []; const old = console.log; console.log = function () { out.push(Array.prototype.slice.call(arguments).join(\" \")); }; try { printReport(['Tea', 'Taxi'], [3, 20], ['food', 'transport'], 30); } finally { console.log = old; } return out.join('/') === 'Expense Report/1. Tea (food): $3.00/2. Taxi (transport): $20.00/Total: $23.00/food: $3.00/transport: $20.00/fun: $0.00/Biggest: Taxi ($20.00)/Under budget by $7.00'; })()"},{"type":"nocode","name":"Doesn't hard-code the report","value":"/\\$115\\.75|\\$70\\.75|\\$15\\.75/"},{"type":"output","name":"Prints the full expense report","value":"Expense Report\\n1. Coffee (food): $4.50\\n2. Bus pass (transport): $30.00\\n3. Lunch (food): $12.00\\n4. Movie (fun): $15.00\\n5. Groceries (food): $48.25\\n6. Snacks (food): $6.00\\nTotal: $115.75\\nfood: $70.75\\ntransport: $30.00\\nfun: $15.00\\nBiggest: Groceries ($48.25)\\nOver budget by $15.75"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$arrays-objects$cq$, $cq$Arrays & Objects$cq$, $cq$Store and organise collections of data.$cq$, $cq$javascript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$browser-dom$cq$, $cq$The Browser & DOM$cq$, $cq$Make web pages interactive.$cq$, $cq$javascript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await and fetching data.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Stacks, queues, maps, trees and more.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 6, $cq$algorithms$cq$, $cq$Algorithms$cq$, $cq$Searching, sorting and problem solving.$cq$, $cq$javascript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 7, $cq$capstone-projects$cq$, $cq$Capstone Projects$cq$, $cq$Build real projects for your portfolio.$cq$, $cq$javascript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$python$cq$, $cq$Python$cq$, $cq$Learn Python from your first print() to real projects, one quest at a time.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$python-fundamentals$cq$, $cq$Python Fundamentals$cq$, $cq$Build a strong foundation: variables, operators, decisions, loops, functions and lists.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$python-fundamentals$cq$, $cq$Python Fundamentals$cq$, $cq$Build a strong foundation: variables, operators, decisions, loops, functions and lists.$cq$, $cq$python$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$py-introduction$cq$, $cq$Introduction$cq$, $cq$## Printing
@@ -7034,20 +7119,115 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$python-logic-flow$cq$, $cq$Python Logic & Flow$cq$, $cq$Dictionaries, sets, comprehensions, error handling and higher-order functions.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$py-final-project$cq$, $cq$Final Project: Library Book Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$python-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$python-oop$cq$, $cq$Object-Oriented Python$cq$, $cq$Classes, inheritance, special methods and design patterns.$cq$, $cq$python$cq$ from public.paths where slug = $cq$python$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-py-library$cq$, $cq$project$cq$, $cq$Final Project: Library Book Tracker$cq$, $cq$This is the **final project of the Beginner level**. Pass it and you complete the level!
+
+Your school library still tracks its books on paper, and the librarian has asked you for help. You'll build a small **Library Book Tracker** that can add new books, check books out, take them back, work out late fees and print a tidy report of what's on the shelves.
+
+This time there are no steps to follow: you start from an almost empty editor and build the whole thing yourself. It pulls together everything from the Beginner level:
+
+- **Variables and lists** to store the books and the ones that are checked out
+- **Functions** with parameters and `return` values
+- **Decisions** with `if` / `elif` / `else` and `in` checks
+- **Loops** and `enumerate()` to walk through the books
+- **f-strings** to format messages and money
+
+A few tips before you start:
+
+1. **Plan first.** Read all the requirements and write the function names down before any code.
+2. **Run often.** Build one function at a time and run your code after each one, so mistakes are easy to find.
+3. **Test with your own values.** The checker will call your functions with books you've never seen, so try a few calls of your own, like `print(check_out("Holes"))`.$cq$, $cq$You're given two lists: `books` (every book the library owns) and `checked_out` (the books currently borrowed). Build the following:
+
+1. `add_book(title)`: if `title` is already in `books`, return `False`. Otherwise add it to the end of `books` and return `True`.
+2. `check_out(title)`: return a message and update `checked_out`:
+   - `Not in library: <title>` if the book isn't in `books`,
+   - `Already checked out: <title>` if it's already in `checked_out`,
+   - otherwise add it to `checked_out` and return `Checked out: <title>`.
+3. `return_book(title)`: if `title` is in `checked_out`, remove it and return `True`. Otherwise return `False`.
+4. `available_books(all_books, out_books)`: return a **new list** of the titles in `all_books` that are not in `out_books`, in the same order. Don't change either list.
+5. `late_fee(days)`: return the fee for a book returned `days` late: `0.25` per day, but never more than `5.0`. If `days` is `0` or less, the fee is `0`.
+6. `print_report()`: print every book in `books`, numbered from 1, as `number. [In] title` or `number. [Out] title` (`[Out]` if it's in `checked_out`). Then print `Available: X of Y`, where X is the number of available books and Y is the total number of books.
+7. Below your functions, run this exact program:
+
+```python
+print(add_book("Coraline"))
+print(add_book("Dune"))
+print(check_out("Dune"))
+print(check_out("Dune"))
+print(check_out("Holes"))
+print(return_book("Matilda"))
+print(return_book("Wonder"))
+print(f"Late fee: ${late_fee(6):.2f}")
+print_report()
+```
+
+Expected output:
+
+```
+True
+False
+Checked out: Dune
+Already checked out: Dune
+Not in library: Holes
+True
+False
+Late fee: $1.50
+1. [Out] Dune
+2. [In] Matilda
+3. [Out] The Hobbit
+4. [In] Wonder
+5. [In] Coraline
+Available: 3 of 5
+```$cq$, $cq$Every function is a few lines built from `in` / `not in` checks:
+
+- `add_book` and `return_book` start with an `if` and use `.append()` or `.remove()`.
+- In `check_out`, check "not in the library" first, then "already out", and only then append.
+- `available_books` starts with an empty list and loops over `all_books`, appending each title that is `not in out_books`.
+- For `late_fee`, multiply first, then use an `if` to cap the result at `5.0`.
+- `print_report` can loop with `enumerate(books, start=1)`, pick the mark with `if`/`else`, and finish with `len()` of `available_books(books, checked_out)`.$cq$, $cq$# Library Book Tracker
+books = ["Dune", "Matilda", "The Hobbit", "Wonder"]
+checked_out = ["Matilda", "The Hobbit"]
+
+# 1. add_book(title)
+
+# 2. check_out(title)
+
+# 3. return_book(title)
+
+# 4. available_books(all_books, out_books)
+
+# 5. late_fee(days)
+
+# 6. print_report()
+
+# 7. Run the program from the task$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the full program output","value":"True\\nFalse\\nChecked out: Dune\\nAlready checked out: Dune\\nNot in library: Holes\\nTrue\\nFalse\\nLate fee: $1.50\\n1. [Out] Dune\\n2. [In] Matilda\\n3. [Out] The Hobbit\\n4. [In] Wonder\\n5. [In] Coraline\\nAvailable: 3 of 5"},{"type":"expr","name":"add_book() adds a new book once and refuses duplicates","value":"add_book(\"Holes\") == True and add_book(\"Holes\") == False and books[-1] == \"Holes\" and len(books) == 6"},{"type":"expr","name":"check_out() lends an available book","value":"check_out(\"Wonder\") == \"Checked out: Wonder\" and \"Wonder\" in checked_out"},{"type":"expr","name":"check_out() refuses a book that's already out","value":"check_out(\"The Hobbit\") == \"Already checked out: The Hobbit\""},{"type":"expr","name":"check_out() reports books the library doesn't own","value":"check_out(\"Emma\") == \"Not in library: Emma\" and \"Emma\" not in checked_out"},{"type":"expr","name":"return_book() takes a book back only if it was out","value":"return_book(\"Dune\") == True and \"Dune\" not in checked_out and return_book(\"Dune\") == False"},{"type":"expr","name":"available_books() returns the books that aren't out, in order","value":"available_books([\"A\", \"B\", \"C\", \"D\"], [\"C\", \"A\"]) == [\"B\", \"D\"] and available_books([\"X\"], []) == [\"X\"]"},{"type":"expr","name":"available_books() doesn't change the lists it's given","value":"(lambda a, o: available_books(a, o) == [\"B\"] and a == [\"A\", \"B\"] and o == [\"A\"])([\"A\", \"B\"], [\"A\"])"},{"type":"expr","name":"late_fee() charges 0.25 per day late","value":"late_fee(3) == 0.75 and late_fee(10) == 2.5"},{"type":"expr","name":"late_fee() is capped at 5.0 and free when not late","value":"late_fee(40) == 5.0 and late_fee(20) == 5.0 and late_fee(0) == 0 and late_fee(-2) == 0"},{"type":"code","name":"Defines print_report()","value":"/def\\s+print_report\\s*\\(\\s*\\)/"},{"type":"nocode","name":"Builds the report with code instead of hard-coding it","value":"/[\"']\\s*\\d+\\.\\s*\\[(In|Out)\\]|[\"']Available:\\s*\\d/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$py-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$python-logic-flow$cq$, $cq$Python Logic & Flow$cq$, $cq$Dictionaries, sets, comprehensions, error handling and higher-order functions.$cq$, $cq$python$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$python-oop$cq$, $cq$Object-Oriented Python$cq$, $cq$Classes, inheritance, special methods and design patterns.$cq$, $cq$python$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$python-expert$cq$, $cq$Expert Python$cq$, $cq$Testing, packaging, async code and building complete applications on your own.$cq$, $cq$python$cq$, $cq$expert$cq$ from public.paths where slug = $cq$python$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$sql$cq$, $cq$SQL$cq$, $cq$Ask questions of real data with SQL, from your first SELECT to joins and reports.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$sql-fundamentals$cq$, $cq$SQL Fundamentals$cq$, $cq$Query, filter, sort, summarize and change data, then combine tables with joins.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$sql-fundamentals$cq$, $cq$SQL Fundamentals$cq$, $cq$Query, filter, sort, summarize and change data, then combine tables with joins.$cq$, $cq$sql$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$sql-introduction$cq$, $cq$Introduction$cq$, $cq$## SELECT a value
@@ -10262,20 +10442,110 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$sql-analysis$cq$, $cq$SQL for Data Analysis$cq$, $cq$Common table expressions, window functions, dates and reporting queries.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$sql-final-project$cq$, $cq$Final Project: Movie Rental Reports$cq$, $cq$$cq$ from public.courses where slug = $cq$sql-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$sql-database-design$cq$, $cq$Database Design$cq$, $cq$Modelling data, keys, normalization, indexes and transactions.$cq$, $cq$sql$cq$ from public.paths where slug = $cq$sql$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-sql-movie-rentals$cq$, $cq$project$cq$, $cq$Final Project: Movie Rental Reports$cq$, $cq$This is the **final project of the Beginner level**. Pass it and the level is complete!
+
+You've been hired to look after the database of **Reel Corner**, a small neighborhood movie rental shop. It has three tables:
+
+- `movies`: every movie on the shelf, with its `genre` and `daily_rate` (the price per day)
+- `customers`: the people who rent from the shop
+- `rentals`: one row per rental, with the `movie_id`, the `customer_id`, the day it was `rented_on`, how many `days` it was rented for, and `returned_on` (which is `NULL` while the movie is still out)
+
+Today you'll bring the database up to date with a few changes, then write the report the owner reads every week: how much each customer has spent and how many movies they still have at home.
+
+This one project pulls together almost everything from the Beginner level:
+
+- `INSERT`, `UPDATE` and `DELETE` to change the data
+- `WHERE`, `NULL` checks and `CASE` to pick the right rows
+- a subquery to find movies nobody has rented
+- `JOIN`s across three tables, `GROUP BY` with `COUNT` and `SUM`, `ROUND` and `ORDER BY` for the report
+
+A few tips:
+
+- **Order matters.** Your statements run from top to bottom. Think about what each one does to the next, for example whether a brand-new movie has been rented yet when you clean up the catalog.
+- **Look before you change.** Open the tables panel or run a quick `SELECT * FROM rentals;` to see the data. Only the **last** query's result is checked as your report, so finish with it.
+- **Build the report in small steps.** Start with the joins, then add `GROUP BY`, then one column at a time.$cq$, $cq$Write one script that does all of this, in this order:
+
+1. Add a new customer with `id` 6, `name` `'Farah Khan'` and `city` `'Riverton'`.
+2. Add a new movie with `id` 9, `title` `'Moon Garden'`, `genre` `'Family'` and `daily_rate` 2.49.
+3. Record a rental: Farah Khan rents Moon Garden on `'2026-11-28'` for 3 `days`. She hasn't returned it yet, so `returned_on` stays `NULL`.
+4. The rental with `id` 5 just came back: set its `returned_on` to `'2026-11-21'`.
+5. Horror movies get a holiday price bump: raise the `daily_rate` of every `'Horror'` movie by 0.50.
+6. Delete every movie that has **never been rented** (its `id` doesn't appear in `rentals`). Use a subquery so it keeps working when the data changes.
+7. Finish with the weekly report, showing one row per customer who has rented at least one movie, with these columns:
+   - `name`
+   - `rentals`: how many rentals they have
+   - `still_out`: how many of those rentals have no `returned_on` yet
+   - `total_spent`: the sum of `days * daily_rate` for their rentals, rounded to 2 decimals
+8. Sort the report by `total_spent` from highest to lowest, and by `name` (A to Z) when two totals are equal.$cq$, $cq$- Steps 1 to 3 are `INSERT INTO ... VALUES ...;` statements. List the columns so you can leave `returned_on` out (or write `NULL`).
+- Steps 4 and 5 are `UPDATE ... SET ... WHERE ...;`. To raise a price, use the column itself: `SET daily_rate = daily_rate + 0.5`.
+- Step 6: `DELETE FROM movies WHERE id NOT IN (SELECT ... FROM rentals);`
+- For the report, join `rentals` to `customers` and to `movies`, then `GROUP BY` the customer. `still_out` can add up a `CASE` that gives 1 when `returned_on IS NULL` and 0 otherwise.$cq$, $cq$-- 1. Add the new customer
+
+-- 2. Add the new movie
+
+-- 3. Record Farah's rental
+
+-- 4. Mark rental 5 as returned
+
+-- 5. Raise the Horror prices
+
+-- 6. Delete movies that were never rented
+
+-- 7 and 8. The weekly report (keep it as the last query)$cq$, $cq$CREATE TABLE movies (id INTEGER PRIMARY KEY, title TEXT NOT NULL, genre TEXT, daily_rate REAL);
+INSERT INTO movies (id, title, genre, daily_rate) VALUES
+  (1, 'The Last Lighthouse', 'Drama', 2.99),
+  (2, 'Night of the Crows', 'Horror', 3.49),
+  (3, 'Laser Llamas', 'Comedy', 1.99),
+  (4, 'Deep Signal', 'Sci-Fi', 3.99),
+  (5, 'The Quiet Field', 'Drama', 2.49),
+  (6, 'Basement Tapes', 'Horror', 2.99),
+  (7, 'Robot Prom', 'Comedy', 1.49),
+  (8, 'Frozen Orbit', 'Sci-Fi', 3.49);
+CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+INSERT INTO customers (id, name, city) VALUES
+  (1, 'Maya Chen', 'Riverton'),
+  (2, 'Omar Haddad', 'Lakeside'),
+  (3, 'Lucia Romero', 'Riverton'),
+  (4, 'Tom Becker', 'Hillcrest'),
+  (5, 'Priya Nair', 'Lakeside');
+CREATE TABLE rentals (id INTEGER PRIMARY KEY, movie_id INTEGER, customer_id INTEGER, rented_on TEXT, days INTEGER, returned_on TEXT);
+INSERT INTO rentals (id, movie_id, customer_id, rented_on, days, returned_on) VALUES
+  (1, 1, 1, '2026-11-02', 3, '2026-11-05'),
+  (2, 2, 1, '2026-11-09', 2, '2026-11-11'),
+  (3, 4, 2, '2026-11-10', 4, '2026-11-14'),
+  (4, 3, 3, '2026-11-12', 1, '2026-11-13'),
+  (5, 6, 2, '2026-11-18', 2, NULL),
+  (6, 5, 4, '2026-11-20', 5, '2026-11-25'),
+  (7, 2, 3, '2026-11-24', 3, NULL),
+  (8, 4, 1, '2026-11-26', 2, NULL);$cq$, $cq$[{"type":"expr","name":"Farah Khan is added as customer 6","value":"SELECT COUNT(*) = 1 FROM customers WHERE id = 6 AND name = 'Farah Khan' AND city = 'Riverton'"},{"type":"expr","name":"Moon Garden is added as movie 9","value":"SELECT COUNT(*) = 1 FROM movies WHERE id = 9 AND title = 'Moon Garden' AND genre = 'Family' AND ROUND(daily_rate, 2) = 2.49"},{"type":"expr","name":"Farah's 3-day Moon Garden rental is recorded and still out","value":"SELECT COUNT(*) = 1 FROM rentals WHERE customer_id = 6 AND movie_id = 9 AND rented_on = '2026-11-28' AND days = 3 AND returned_on IS NULL"},{"type":"expr","name":"Rental 5 is returned on 2026-11-21","value":"SELECT COUNT(*) = 1 FROM rentals WHERE id = 5 AND returned_on = '2026-11-21'"},{"type":"expr","name":"Horror movies cost 0.50 more per day","value":"SELECT SUM(id = 2 AND ROUND(daily_rate, 2) = 3.99) + SUM(id = 6 AND ROUND(daily_rate, 2) = 3.49) + SUM(id = 1 AND ROUND(daily_rate, 2) = 2.99) + SUM(id = 4 AND ROUND(daily_rate, 2) = 3.99) = 4 FROM movies"},{"type":"expr","name":"Movies that were never rented are deleted","value":"SELECT COUNT(*) = 7 AND SUM(title IN ('Robot Prom', 'Frozen Orbit')) = 0 AND SUM(title = 'Moon Garden') = 1 FROM movies"},{"type":"code","name":"Finds unrented movies with a subquery","value":"/not\\s+in\\s*\\(\\s*select\\b/i"},{"type":"code","name":"Joins rentals, customers and movies","value":"/join[\\s\\S]*join/i"},{"type":"code","name":"Groups the report by customer","value":"/group\\s+by\\s+(c\\.id|c\\.name|customers\\.id|customers\\.name|r\\.customer_id|rentals\\.customer_id|customer_id|name|id)\\b/i"},{"type":"code","name":"Counts still-out rentals with IS NULL","value":"/is\\s+null/i"},{"type":"columns","name":"Report columns are name, rentals, still_out, total_spent","value":"name, rentals, still_out, total_spent"},{"type":"code","name":"Sorts by total_spent, highest first, then by name","value":"/order\\s+by\\s+total_spent\\s+desc\\s*,\\s*(c\\.|customers\\.)?name\\b/i"},{"type":"result","name":"Shows the right weekly report","value":"INSERT INTO customers (id, name, city) VALUES (6, 'Farah Khan', 'Riverton'); INSERT INTO movies (id, title, genre, daily_rate) VALUES (9, 'Moon Garden', 'Family', 2.49); INSERT INTO rentals (movie_id, customer_id, rented_on, days) VALUES (9, 6, '2026-11-28', 3); UPDATE rentals SET returned_on = '2026-11-21' WHERE id = 5; UPDATE movies SET daily_rate = daily_rate + 0.5 WHERE genre = 'Horror'; DELETE FROM movies WHERE id NOT IN (SELECT movie_id FROM rentals); SELECT c.name, COUNT(*), SUM(CASE WHEN r.returned_on IS NULL THEN 1 ELSE 0 END), ROUND(SUM(r.days * m.daily_rate), 2) AS total_spent FROM rentals AS r JOIN customers AS c ON r.customer_id = c.id JOIN movies AS m ON r.movie_id = m.id GROUP BY c.id ORDER BY total_spent DESC, c.name;"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$sql-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$sql-analysis$cq$, $cq$SQL for Data Analysis$cq$, $cq$Common table expressions, window functions, dates and reporting queries.$cq$, $cq$sql$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$sql-database-design$cq$, $cq$Database Design$cq$, $cq$Modelling data, keys, normalization, indexes and transactions.$cq$, $cq$sql$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$sql-expert$cq$, $cq$SQL Mastery$cq$, $cq$Query plans and performance, recursive queries, advanced analytics and complete database projects.$cq$, $cq$sql$cq$, $cq$expert$cq$ from public.paths where slug = $cq$sql$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$react$cq$, $cq$React$cq$, $cq$Build interactive user interfaces with React components, props, state and effects.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$react-fundamentals$cq$, $cq$React Fundamentals$cq$, $cq$Components, JSX, props, lists, events, state, forms and effects, with three small apps.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$react-fundamentals$cq$, $cq$React Fundamentals$cq$, $cq$Components, JSX, props, lists, events, state, forms and effects, with three small apps.$cq$, $cq$react$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$react-introduction$cq$, $cq$Introduction$cq$, $cq$## A component
@@ -14405,20 +14675,83 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$react-hooks$cq$, $cq$React Hooks in Depth$cq$, $cq$useReducer, context, custom hooks, memoization and data fetching patterns.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 17, $cq$react-final-project$cq$, $cq$Final Project: Workout Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$react-apps$cq$, $cq$Building React Apps$cq$, $cq$Routing, component architecture, testing and shipping a complete app.$cq$, $cq$react$cq$ from public.paths where slug = $cq$react$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-react-workouts$cq$, $cq$project$cq$, $cq$Final Project: Workout Tracker$cq$, $cq$Welcome to the **final project of the Beginner level**! Pass it and you complete the level. This time there are no small steps: you get a brief and an almost empty editor, and you build the whole app yourself.
+
+**The brief:** build a **Workout Tracker**. The user logs workouts with a form (an exercise name and how many minutes), sees them in a list, marks each one done or removes it, and gets a running summary of how much they've finished. Filter buttons switch between all workouts, the ones still to do and the finished ones.
+
+**Skills you'll pull together:**
+
+- JSX and components, with a `WorkoutItem` component that gets its data and callbacks through **props**
+- **State** with an array of objects, updated without mutating it (add, toggle, remove)
+- A controlled **form** with `onSubmit` and `e.preventDefault()`
+- **Lists and keys**, **conditional rendering** and values **derived** from state
+- **Lifting state up**: `App` owns the workouts and `WorkoutItem` just calls the functions it's given
+- A **ref** and an **effect** to put the cursor in the first input when the app loads
+
+**Tips:**
+
+1. Build it in small pieces and press Run often. Get the form adding items first, then toggling and removing, then the summary and the filters.
+2. Keep only what you can't calculate in state (the workouts, the form inputs, the current filter). Work out the summary and the filtered list from them on every render.
+3. The minutes input gives you a string. Turn it into a number with `Number(...)` before you store it, or your totals will come out wrong.$cq$, $cq$Build the app in `App.jsx`. The tests rely on the exact text, ids and class names below.
+
+1. `App` renders an `<h1>` with the text `Workout Tracker`.
+2. A `<form>` holds a controlled `<input id="exercise" placeholder="Exercise" />`, a controlled `<input id="minutes" type="number" placeholder="Minutes" />` and a `<button>` with the text `Add workout`.
+3. Use a ref and an effect so the `#exercise` input is **focused** when the app first loads.
+4. Submitting the form calls `e.preventDefault()` and adds `{ id: Date.now(), name, minutes, done: false }` to the **end** of the workouts list (store `minutes` as a number), then clears both inputs. If the exercise name is blank (after `trim()`) or the minutes are not more than `0`, nothing is added.
+5. The workouts start as an empty array. While there are no workouts at all, show `<p className="empty">No workouts yet.</p>`.
+6. Make a `WorkoutItem` component that takes the props `workout`, `onToggle` and `onRemove` and renders an `<li>` containing:
+   - `<span className="name">` with the exercise name
+   - `<span className="minutes">` with the text `<minutes> min` (e.g. `15 min`)
+   - `<button className="toggle">` that calls `onToggle`. Its text is `Done`, or `Undo` when the workout is done.
+   - `<button className="remove">` with the text `Remove` that calls `onRemove`.
+
+   The `<li>` gets `className="done"` when the workout is done. `App` renders one `WorkoutItem` per workout inside a `<ul>`, with a `key`.
+7. A `<p className="summary">` shows `<done> of <total> done, <minutes> min completed`, where the minutes add up only the **done** workouts (e.g. `1 of 2 done, 30 min completed`).
+8. Three filter buttons: `<button id="show-all">All</button>`, `<button id="show-active">To do</button>` and `<button id="show-done">Done</button>`. The list shows all workouts, only unfinished ones or only finished ones. It starts on All. The summary always counts every workout.$cq$, $cq$Keep four pieces of state in `App`: `workouts`, `exercise`, `minutes` and `filter`. Add with `setWorkouts([...workouts, newWorkout])`, toggle with `workouts.map(...)` returning a copy like `{ ...w, done: !w.done }` for the matching id, and remove with `workouts.filter(...)`. Pass `WorkoutItem` arrow functions such as `onToggle={() => toggle(w.id)}`. For the summary, filter the done workouts and add up their minutes with a loop or `reduce`. For focus, create `useRef(null)`, put it on the input, and call `.focus()` inside `useEffect(..., [])`.$cq$, $cq$import { useState, useEffect, useRef } from "react";
+
+// 1. A WorkoutItem component: name, minutes, a Done/Undo button and a Remove button
+
+function App() {
+  // 2. State: the workouts, the two form inputs and the current filter
+  // 3. A ref + effect to focus the exercise input on load
+  // 4. Functions to add, toggle and remove workouts
+  // 5. The summary and the filtered list, worked out from state
+
+  return (
+    <div>
+      <h1>Workout Tracker</h1>
+      {/* the form, the summary, the filter buttons and the list go here */}
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the title and \"No workouts yet.\" when the list is empty","value":"text(\"h1\") === \"Workout Tracker\" && text(\".empty\") === \"No workouts yet.\" && $$(\"li\").length === 0"},{"type":"expr","name":"The form has an Exercise input, a number Minutes input and an Add workout button","value":"$(\"form #exercise\").placeholder === \"Exercise\" && $(\"form #minutes\").placeholder === \"Minutes\" && $(\"#minutes\").type === \"number\" && text(\"form button\") === \"Add workout\""},{"type":"expr","name":"The exercise input is focused when the app loads","value":"root.ownerDocument.activeElement === $(\"#exercise\")"},{"type":"expr","name":"Adding a workout shows it in the list","value":"(await type(\"#exercise\", \"Push-ups\"), await type(\"#minutes\", \"15\"), await submit(), $$(\"li\").length === 1 && text(\"li .name\") === \"Push-ups\" && text(\"li .minutes\") === \"15 min\" && $(\".empty\") === null)"},{"type":"expr","name":"New workouts go to the end, the form clears and the page doesn't reload","value":"(await type(\"#exercise\", \"Squats\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Plank\"), await type(\"#minutes\", \"5\"), (await submit()).defaultPrevented && $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Plank\" && $(\"#exercise\").value === \"\" && $(\"#minutes\").value === \"\")"},{"type":"expr","name":"A blank exercise or minutes of 0 or less are ignored","value":"(await type(\"#exercise\", \"   \"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Run\"), await type(\"#minutes\", \"0\"), await submit(), await type(\"#exercise\", \"Swim\"), await type(\"#minutes\", \"\"), await submit(), $$(\"li\").length === 0)"},{"type":"expr","name":"The Done button marks a workout done and Undo reverts it","value":"(await type(\"#exercise\", \"Yoga\"), await type(\"#minutes\", \"20\"), await submit(), await click(\"li .toggle\"), $(\"li\").className === \"done\" && text(\"li .toggle\") === \"Undo\") && (await click(\"li .toggle\"), $(\"li\").className !== \"done\" && text(\"li .toggle\") === \"Done\")"},{"type":"expr","name":"Remove deletes only that workout","value":"(await type(\"#exercise\", \"Lunges\"), await type(\"#minutes\", \"8\"), await submit(), await type(\"#exercise\", \"Burpees\"), await type(\"#minutes\", \"6\"), await submit(), await click(\"li:nth-child(1) .remove\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Burpees\")"},{"type":"expr","name":"The summary counts done workouts and their minutes","value":"text(\".summary\") === \"0 of 0 done, 0 min completed\" && (await type(\"#exercise\", \"Cycling\"), await type(\"#minutes\", \"20\"), await submit(), await type(\"#exercise\", \"Rowing\"), await type(\"#minutes\", \"30\"), await submit(), await click(\"li:nth-child(2) .toggle\"), text(\".summary\") === \"1 of 2 done, 30 min completed\") && (await click(\"li:nth-child(1) .toggle\"), text(\".summary\") === \"2 of 2 done, 50 min completed\")"},{"type":"expr","name":"Filter buttons are labelled All, To do and Done","value":"text(\"#show-all\") === \"All\" && text(\"#show-active\") === \"To do\" && text(\"#show-done\") === \"Done\""},{"type":"expr","name":"The filters show to-do, done or all workouts","value":"(await type(\"#exercise\", \"Jog\"), await type(\"#minutes\", \"25\"), await submit(), await type(\"#exercise\", \"Stretch\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Pull-ups\"), await type(\"#minutes\", \"5\"), await submit(), await click(\"li:nth-child(2) .toggle\"), await click(\"#show-active\"), $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Pull-ups\" && text(\".summary\") === \"1 of 3 done, 10 min completed\") && (await click(\"#show-done\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Stretch\") && (await click(\"#show-all\"), $$(\"li\").length === 3)"},{"type":"expr","name":"WorkoutItem shows a workout from its props and calls onToggle and onRemove","value":"await (async () => { const calls = []; await render(WorkoutItem, { workout: { id: 7, name: \"Plank\", minutes: 5, done: true }, onToggle: () => calls.push(\"toggle\"), onRemove: () => calls.push(\"remove\") }); const ok = text(\".name\") === \"Plank\" && text(\".minutes\") === \"5 min\" && text(\".toggle\") === \"Undo\" && text(\".remove\") === \"Remove\" && $(\"li\").className === \"done\"; await click(\".toggle\"); await click(\".remove\"); return ok && calls.join(\",\") === \"toggle,remove\"; })()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$react-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$react-hooks$cq$, $cq$React Hooks in Depth$cq$, $cq$useReducer, context, custom hooks, memoization and data fetching patterns.$cq$, $cq$react$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$react-apps$cq$, $cq$Building React Apps$cq$, $cq$Routing, component architecture, testing and shipping a complete app.$cq$, $cq$react$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$react-expert$cq$, $cq$Expert React$cq$, $cq$Performance profiling, advanced component patterns, Server Components and large-app architecture.$cq$, $cq$react$cq$, $cq$expert$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$typescript$cq$, $cq$TypeScript$cq$, $cq$Add types to your JavaScript and let the compiler catch bugs before your code ever runs.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$typescript-fundamentals$cq$, $cq$TypeScript Fundamentals$cq$, $cq$Types, functions, objects, interfaces, unions, narrowing, generics and classes, with three projects.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$typescript-fundamentals$cq$, $cq$TypeScript Fundamentals$cq$, $cq$Types, functions, objects, interfaces, unions, narrowing, generics and classes, with three projects.$cq$, $cq$typescript$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$ts-introduction$cq$, $cq$Introduction$cq$, $cq$## Type annotations
@@ -18623,20 +18956,111 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$typescript-in-practice$cq$, $cq$TypeScript in Practice$cq$, $cq$Async code and promises, modules, working with JSON and APIs, and typing real projects.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 17, $cq$ts-final-project$cq$, $cq$Final Project: Event Ticketing$cq$, $cq$$cq$ from public.courses where slug = $cq$typescript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$typescript-advanced-types$cq$, $cq$Advanced Types$cq$, $cq$Mapped types, conditional types, template literal types and building your own utility types.$cq$, $cq$typescript$cq$ from public.paths where slug = $cq$typescript$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-ts-tickets$cq$, $cq$project$cq$, $cq$Final Project: Event Ticketing$cq$, $cq$This is the **final project of the Beginner level**. Pass it and the level is complete!
+
+You're building the brain of a small **box office**: the program that sells tickets for concerts, matches and plays. It has three parts:
+
+- **Typed models**: an enum for event categories, a union for ticket tiers, interfaces for events and tickets, and a booking result that is either a success or a failure.
+- **A `BoxOffice` class** that books tickets (refusing sold-out or unknown events), cancels them and prices them by tier.
+- **A summary report** with seats sold and revenue per event, plus the grand total.
+
+It pulls together everything from this level: basic and literal types, typed functions, interfaces with `readonly` fields, string enums, discriminated unions and narrowing, a generic function with a constraint, utility types (`Pick` and `Record`) and a class with private state.
+
+A few tips:
+
+- **Types first.** Write the enum, union and interfaces before any logic. Once they're right, TypeScript will guide you through the rest.
+- **Let the result type do the work.** A `BookingResult` with `ok: true` or `ok: false` means you *must* check `ok` before reading `ticket`, so failures can't slip through.
+- **Build in small steps.** Get `ticketPrice` working, then `book`, then `cancel`, then `report`, and run the code after each one.$cq$, $cq$Build the box office above the program at the bottom (don't change the program):
+
+1. `enum Category` with string values: `Concert = "CONCERT"`, `Sports = "SPORTS"`, `Theater = "THEATER"`.
+2. `type TicketTier = "standard" | "vip"`.
+3. `interface EventInfo` with `readonly id: string`, `name: string`, `category: Category`, `basePrice: number` and `capacity: number`.
+4. `interface Ticket` with `id: number`, `eventId: string`, `holder: string`, `tier: TicketTier` and `price: number`.
+5. `type BookingRequest = Pick<Ticket, "eventId" | "holder" | "tier">` and a discriminated union `type BookingResult = { ok: true; ticket: Ticket } | { ok: false; reason: string }`.
+6. `function findById<T extends { id: string }>(items: T[], id: string): T | undefined`, which returns the item with that `id`.
+7. `function ticketPrice(event: EventInfo, tier: TicketTier): number`: a standard ticket costs `basePrice`, a VIP ticket costs `basePrice * 1.5`. Use a `Record<TicketTier, number>` for the multipliers.
+8. `class BoxOffice` whose constructor takes `events: EventInfo[]`. It keeps its tickets in a **private** `tickets: Ticket[]` array and has:
+   - `book(request: BookingRequest): BookingResult`: fails with reason `Unknown event` if no event has that id, or `Sold out` if the event already has `capacity` tickets. Otherwise it creates a ticket priced with `ticketPrice`, with ids counting up from `1` (ids are never reused).
+   - `cancel(ticketId: number): boolean`: removes the ticket and returns `true`, or returns `false` if there's no such ticket.
+   - `report(): string`: one line per event, in order, then the total, joined with `\n`:
+     `<name> (<category>): <sold>/<capacity> sold, $<revenue>`
+     `Total revenue: $<total>` (money with 2 decimals).
+9. `function bookingMessage(result: BookingResult): string`: `Booked #<id> for <holder>: $<price>` on success (price with 2 decimals), or `Booking failed: <reason>`.
+
+The program should print:
+`Booked #1 for Ana: $60.00`
+`Booked #2 for Ben: $25.00`
+`Booked #3 for Cleo: $37.50`
+`Booking failed: Sold out`
+`Booking failed: Unknown event`
+`Cancelled #2: true`
+`Cancelled #2 again: false`
+`Booked #4 for Dev: $25.00`
+`Rock Night (CONCERT): 1/3 sold, $60.00`
+`City Derby (SPORTS): 2/2 sold, $62.50`
+`Hamlet (THEATER): 0/100 sold, $0.00`
+`Total revenue: $122.50`$cq$, $cq$Start with the types, then `findById` (an array's `find` does the job). Inside `BoxOffice`, use parameter properties (`constructor(private events: EventInfo[]) {}`) and keep a `private nextId = 1` counter. In `book`, return early for each failure: `return { ok: false, reason: "Sold out" };`. To count tickets for an event, `filter` the tickets by `eventId`. In `report`, build an array of lines with a loop, add up the prices with `reduce`, and finish with `lines.join("\n")`. In `bookingMessage`, check `result.ok` first: after that TypeScript knows which side of the union you have.$cq$, $cq$// 1-5. Types: Category, TicketTier, EventInfo, Ticket, BookingRequest, BookingResult
+
+// 6. findById
+
+// 7. ticketPrice
+
+// 8. BoxOffice: book, cancel, report
+
+// 9. bookingMessage
+
+// ---- Don't change the program below ----
+const events: EventInfo[] = [
+  { id: "rock-night", name: "Rock Night", category: Category.Concert, basePrice: 40, capacity: 3 },
+  { id: "derby", name: "City Derby", category: Category.Sports, basePrice: 25, capacity: 2 },
+  { id: "hamlet", name: "Hamlet", category: Category.Theater, basePrice: 30, capacity: 100 },
+];
+
+const office = new BoxOffice(events);
+const requests: BookingRequest[] = [
+  { eventId: "rock-night", holder: "Ana", tier: "vip" },
+  { eventId: "derby", holder: "Ben", tier: "standard" },
+  { eventId: "derby", holder: "Cleo", tier: "vip" },
+  { eventId: "derby", holder: "Dev", tier: "standard" },
+  { eventId: "opera", holder: "Eli", tier: "standard" },
+];
+
+for (const request of requests) {
+  console.log(bookingMessage(office.book(request)));
+}
+
+console.log(`Cancelled #2: ${office.cancel(2)}`);
+console.log(`Cancelled #2 again: ${office.cancel(2)}`);
+console.log(bookingMessage(office.book({ eventId: "derby", holder: "Dev", tier: "standard" })));
+console.log(office.report());$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the bookings, cancellations and report","value":"Booked #1 for Ana: $60.00\\nBooked #2 for Ben: $25.00\\nBooked #3 for Cleo: $37.50\\nBooking failed: Sold out\\nBooking failed: Unknown event\\nCancelled #2: true\\nCancelled #2 again: false\\nBooked #4 for Dev: $25.00\\nRock Night (CONCERT): 1/3 sold, $60.00\\nCity Derby (SPORTS): 2/2 sold, $62.50\\nHamlet (THEATER): 0/100 sold, $0.00\\nTotal revenue: $122.50"},{"type":"expr","name":"ticketPrice charges basePrice for standard and 1.5x for VIP","value":"(() => { const e = { id: \"x\", name: \"X\", category: Category.Sports, basePrice: 12, capacity: 5 }; return ticketPrice(e, \"standard\") === 12 && ticketPrice(e, \"vip\") === 18; })()"},{"type":"expr","name":"findById finds an item by id, or returns undefined","value":"(() => { const items = [{ id: \"a\", n: 1 }, { id: \"b\", n: 2 }]; return findById(items, \"b\").n === 2 && findById(items, \"zzz\") === undefined; })()"},{"type":"expr","name":"book creates priced tickets with ids counting up from 1","value":"(() => { const o = new BoxOffice([{ id: \"gig\", name: \"Gig\", category: Category.Concert, basePrice: 10, capacity: 5 }]); const a = o.book({ eventId: \"gig\", holder: \"Kim\", tier: \"standard\" }); const b = o.book({ eventId: \"gig\", holder: \"Lou\", tier: \"vip\" }); return a.ok && b.ok && a.ticket.id === 1 && b.ticket.id === 2 && b.ticket.holder === \"Lou\" && b.ticket.eventId === \"gig\" && b.ticket.price === 15; })()"},{"type":"expr","name":"book refuses sold-out and unknown events","value":"(() => { const o = new BoxOffice([{ id: \"tiny\", name: \"Tiny\", category: Category.Theater, basePrice: 5, capacity: 1 }]); o.book({ eventId: \"tiny\", holder: \"A\", tier: \"standard\" }); const full = o.book({ eventId: \"tiny\", holder: \"B\", tier: \"standard\" }); const missing = o.book({ eventId: \"nope\", holder: \"C\", tier: \"vip\" }); return !full.ok && full.reason === \"Sold out\" && !missing.ok && missing.reason === \"Unknown event\"; })()"},{"type":"expr","name":"cancel frees a seat, returns false for unknown tickets, and ids are never reused","value":"(() => { const o = new BoxOffice([{ id: \"tiny\", name: \"Tiny\", category: Category.Theater, basePrice: 5, capacity: 1 }]); o.book({ eventId: \"tiny\", holder: \"A\", tier: \"standard\" }); const ok = o.cancel(1); const again = o.cancel(1); const r = o.book({ eventId: \"tiny\", holder: \"B\", tier: \"standard\" }); return ok === true && again === false && r.ok && r.ticket.id === 2; })()"},{"type":"expr","name":"report lists every event and the total revenue","value":"(() => { const o = new BoxOffice([{ id: \"m\", name: \"Final\", category: Category.Sports, basePrice: 8, capacity: 10 }, { id: \"p\", name: \"Play\", category: Category.Theater, basePrice: 20, capacity: 4 }]); o.book({ eventId: \"m\", holder: \"A\", tier: \"vip\" }); o.book({ eventId: \"m\", holder: \"B\", tier: \"standard\" }); return o.report() === \"Final (SPORTS): 2/10 sold, $20.00\\nPlay (THEATER): 0/4 sold, $0.00\\nTotal revenue: $20.00\"; })()"},{"type":"expr","name":"bookingMessage describes successes and failures","value":"bookingMessage({ ok: true, ticket: { id: 7, eventId: \"x\", holder: \"Zoe\", tier: \"vip\", price: 9.5 } }) === \"Booked #7 for Zoe: $9.50\" && bookingMessage({ ok: false, reason: \"Sold out\" }) === \"Booking failed: Sold out\""},{"type":"typeerror","name":"Ticket tiers are only \"standard\" or \"vip\"","value":"ticketPrice(events[0], \"gold\");"},{"type":"typeerror","name":"An event's category must be a Category enum value","value":"const badEvent: EventInfo = { id: \"x\", name: \"X\", category: \"CONCERT\", basePrice: 1, capacity: 1 };"},{"type":"typeerror","name":"An event's id is readonly","value":"events[0].id = \"changed\";"},{"type":"typeerror","name":"The ticket list is private to the box office","value":"office.tickets = [];"},{"type":"typeerror","name":"A booking result must be checked before reading its ticket","value":"console.log(office.book({ eventId: \"hamlet\", holder: \"Zed\", tier: \"standard\" }).ticket.id);"},{"type":"typeerror","name":"A booking request can't set its own price","value":"office.book({ eventId: \"hamlet\", holder: \"Zed\", tier: \"vip\", price: 0 });"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$ts-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$typescript-in-practice$cq$, $cq$TypeScript in Practice$cq$, $cq$Async code and promises, modules, working with JSON and APIs, and typing real projects.$cq$, $cq$typescript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$typescript-advanced-types$cq$, $cq$Advanced Types$cq$, $cq$Mapped types, conditional types, template literal types and building your own utility types.$cq$, $cq$typescript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$typescript-expert$cq$, $cq$Expert TypeScript$cq$, $cq$Type-level programming, typing libraries, strict project setup and large codebases.$cq$, $cq$typescript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$typescript$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$react-native$cq$, $cq$React Native$cq$, $cq$Build mobile app screens with React Native: core components, styling, flexbox, touch, input and lists.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$react-native-fundamentals$cq$, $cq$React Native Fundamentals$cq$, $cq$Core components, StyleSheet and flexbox, touch, state, text input, lists and screens, with three small apps.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$react-native-fundamentals$cq$, $cq$React Native Fundamentals$cq$, $cq$Core components, StyleSheet and flexbox, touch, state, text input, lists and screens, with three small apps.$cq$, $cq$react-native$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$rn-introduction$cq$, $cq$Introduction$cq$, $cq$## An App component
@@ -23431,20 +23855,89 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$react-native-apps$cq$, $cq$Building Real Apps$cq$, $cq$Expo, navigation libraries, device features, storage and fetching data from APIs.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$rn-final-project$cq$, $cq$Final Project: Water Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$react-native-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$react-native-shipping$cq$, $cq$Polish and Ship$cq$, $cq$Animations, gestures, performance, testing and publishing to the app stores.$cq$, $cq$react-native$cq$ from public.paths where slug = $cq$react-native$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-rn-water$cq$, $cq$project$cq$, $cq$Final Project: Water Tracker$cq$, $cq$This is the **final project of the Beginner level**. Pass it and you complete the level! 🏆
+
+You'll build a **Water Tracker**, a small app that helps you drink enough water each day. 💧 Quick buttons add a glass (`+250 ml`) or a bottle (`+500 ml`), and a text input lets you log any other amount. The screen shows your total against a daily goal of **2000 ml**, a percentage with a progress bar that fills up, a log of every drink, a message once you hit the goal, and a button to reset the day.
+
+This time there are no steps: you start from an almost empty editor and build the whole screen yourself. It pulls together everything from this level:
+
+- **Core components and StyleSheet** for the layout, with **flexbox** rows for the buttons
+- **Pressable** buttons that call functions with arguments
+- **State** for the list of drinks and the input text
+- A controlled **TextInput** with validation
+- A **FlatList** for the drink log, including an empty message
+- Values **computed from state** on every render (total, percent, status)
+
+Tips:
+
+1. **Plan your state first.** You only need two pieces: an array of drinks and the input text. The total, the percent and the status message can all be computed from the drinks array, so don't store them separately.
+2. **Write one `addDrink(amount)` function** and call it from all three buttons. That way the quick buttons and the custom input share the same logic.
+3. **Build and check one requirement at a time** in the Preview. Run the tests often: the checklist shows exactly which requirements still need work.$cq$, $cq$Build the Water Tracker in `App`. The daily goal is `2000` ml. Keep the drinks in a state array that starts empty; each drink is an object like `{ id, amount }`.
+
+1. A title `Text` reading `💧 Water Tracker`.
+2. A `Text` with `testID="total"` showing the total and the goal, e.g. `0 / 2000 ml`, then `750 / 2000 ml`.
+3. A `Text` with `testID="percent"` showing how much of the goal is done as a whole number, e.g. `0%`, `38%`. Round with `Math.round` and never show more than `100%`.
+4. A progress bar: an outer `View` and inside it a `View` with `testID="bar"` whose `width` is the percent as a string, e.g. `width: "38%"`.
+5. Two `Pressable`s in a row: `testID="add-250"` with the text `+250 ml` and `testID="add-500"` with the text `+500 ml`. Each adds a drink of that amount.
+6. A `TextInput` with `testID="customAmount"`, placeholder `Custom ml` and `keyboardType="number-pad"`, plus a `Pressable` with `testID="addCustom"` and the text `Add`. Pressing `Add` adds a drink with the typed amount and clears the input. If the text isn't a number greater than `0`, nothing is added.
+7. A `FlatList` drink log with the **newest drink first**. Each row is a `Text` with `testID="drink"` showing the amount, e.g. `250 ml`. When there are no drinks, show a `Text` with `testID="empty"` reading `No drinks yet` (use `ListEmptyComponent`).
+8. A `Text` with `testID="status"` reading `Keep going!` until the total reaches the goal, then `Goal reached! 🎉`.
+9. A `Pressable` with `testID="reset"` and the text `Reset` that removes every drink.
+
+Give each drink a unique `id` (for example from a `nextId` counter in state) and use it in `keyExtractor`.$cq$, $cq$Start with `const [drinks, setDrinks] = useState([]);` and `const [text, setText] = useState("");`. Write `addDrink(amount)` that puts a new `{ id, amount }` at the **front** of the array with `[newDrink, ...drinks]`.
+
+Before `return`, compute the total with a loop (`let total = 0;` then add each `drink.amount`), then the percent with `Math.min(100, Math.round((total / GOAL) * 100))`. The bar's inner `View` can use a style array: `[styles.fill, { width: percent + "%" }]`.
+
+For the custom input, `parseInt(text, 10)` gives `NaN` for text that isn't a number, so only add when the result is greater than `0` (`NaN > 0` is `false`).$cq$, $cq$import { useState } from "react";
+import { View, Text, TextInput, Pressable, FlatList, StyleSheet } from "react-native";
+
+const GOAL = 2000;
+
+export default function App() {
+  // 1. State: the list of drinks and the custom amount text
+  // 2. Functions: add a drink, add the custom amount, reset
+  // 3. Computed values: total, percent and the status message
+
+  return (
+    <View style={styles.screen}>
+      {/* Title, total, percent and progress bar */}
+      {/* Quick add buttons and the custom amount row */}
+      {/* Status message, drink log and Reset button */}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 20, gap: 12 },
+});$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the title 💧 Water Tracker","value":"text().includes(\"💧 Water Tracker\")"},{"type":"expr","name":"Starts at 0 / 2000 ml, 0% and Keep going!","value":"text(tid(\"total\")) === \"0 / 2000 ml\" && text(tid(\"percent\")) === \"0%\" && text(tid(\"status\")) === \"Keep going!\""},{"type":"expr","name":"The log shows No drinks yet when empty","value":"text(tid(\"empty\")) === \"No drinks yet\" && $$(tid(\"drink\")).length === 0"},{"type":"expr","name":"+250 ml and +500 ml add to the total","value":"(await press(tid(\"add-250\")), await press(tid(\"add-500\")), await press(tid(\"add-250\")), text(tid(\"total\")) === \"1000 / 2000 ml\" && text(tid(\"percent\")) === \"50%\")"},{"type":"expr","name":"The percent is rounded to a whole number","value":"(await press(tid(\"add-250\")), await press(tid(\"add-500\")), text(tid(\"total\")) === \"750 / 2000 ml\" && text(tid(\"percent\")) === \"38%\")"},{"type":"expr","name":"The progress bar width matches the percent","value":"(await press(tid(\"add-500\")), await press(tid(\"add-250\")), ($(tid(\"bar\")).style.width || css(tid(\"bar\")).width) === \"38%\")"},{"type":"expr","name":"The drink log lists every drink, newest first","value":"(await press(tid(\"add-250\")), await press(tid(\"add-500\")), $$(tid(\"drink\")).map((el) => text(el)).join(\",\") === \"500 ml,250 ml\" && !$(tid(\"empty\")))"},{"type":"expr","name":"A custom amount is added and the input is cleared","value":"(await type(tid(\"customAmount\"), \"330\"), await press(tid(\"addCustom\")), text(tid(\"total\")) === \"330 / 2000 ml\" && text(tid(\"drink\")) === \"330 ml\" && $(tid(\"customAmount\")).value === \"\")"},{"type":"expr","name":"Empty, zero or non-number amounts add nothing","value":"(await press(tid(\"addCustom\")), await type(tid(\"customAmount\"), \"abc\"), await press(tid(\"addCustom\")), await type(tid(\"customAmount\"), \"0\"), await press(tid(\"addCustom\")), $$(tid(\"drink\")).length === 0 && text(tid(\"total\")) === \"0 / 2000 ml\")"},{"type":"expr","name":"Reaching the goal shows Goal reached! 🎉 and caps at 100%","value":"(await press(tid(\"add-500\")), await press(tid(\"add-500\")), await press(tid(\"add-500\")), text(tid(\"status\")) === \"Keep going!\" && (await type(tid(\"customAmount\"), \"700\"), await press(tid(\"addCustom\")), text(tid(\"total\")) === \"2200 / 2000 ml\" && text(tid(\"percent\")) === \"100%\" && text(tid(\"status\")) === \"Goal reached! 🎉\"))"},{"type":"expr","name":"Reset clears every drink","value":"(await press(tid(\"add-500\")), await type(tid(\"customAmount\"), \"200\"), await press(tid(\"addCustom\")), await press(tid(\"reset\")), text(tid(\"total\")) === \"0 / 2000 ml\" && text(tid(\"percent\")) === \"0%\" && $$(tid(\"drink\")).length === 0 && text(tid(\"empty\")) === \"No drinks yet\")"},{"type":"expr","name":"The custom input has the placeholder Custom ml","value":"$(tid(\"customAmount\")).getAttribute(\"placeholder\") === \"Custom ml\""}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$rn-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$react-native-apps$cq$, $cq$Building Real Apps$cq$, $cq$Expo, navigation libraries, device features, storage and fetching data from APIs.$cq$, $cq$react-native$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$react-native-shipping$cq$, $cq$Polish and Ship$cq$, $cq$Animations, gestures, performance, testing and publishing to the app stores.$cq$, $cq$react-native$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$react-native-expert$cq$, $cq$Expert React Native$cq$, $cq$Native modules, offline-first data, advanced animation and app architecture.$cq$, $cq$react-native$cq$, $cq$expert$cq$ from public.paths where slug = $cq$react-native$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$html-css$cq$, $cq$HTML & CSS$cq$, $cq$Build real web pages: HTML structure, links, images, tables and forms, then CSS styling, the box model, flexbox, grid, responsive design and animation.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$html-css-fundamentals$cq$, $cq$HTML & CSS Fundamentals$cq$, $cq$Structure pages with HTML, style them with CSS, lay them out with flexbox and grid, and make them responsive, with two small projects.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$html-css-fundamentals$cq$, $cq$HTML & CSS Fundamentals$cq$, $cq$Structure pages with HTML, style them with CSS, lay them out with flexbox and grid, and make them responsive, with two small projects.$cq$, $cq$html$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$hc-introduction$cq$, $cq$Introduction$cq$, $cq$## Tags and elements
@@ -27680,20 +28173,88 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$html-css-layouts$cq$, $cq$Modern Layouts$cq$, $cq$Advanced grid and flexbox patterns, container queries, accessibility and design systems.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 17, $cq$hc-final-project$cq$, $cq$Final Project: Portfolio Page$cq$, $cq$$cq$ from public.courses where slug = $cq$html-css-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$html-css-projects$cq$, $cq$Portfolio Projects$cq$, $cq$Build and publish a multi-page portfolio, a blog theme and a product site.$cq$, $cq$html$cq$ from public.paths where slug = $cq$html-css$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-hc-portfolio$cq$, $cq$project$cq$, $cq$Final Project: Portfolio Page$cq$, $cq$This is the **final project of the Beginner level**. Pass it and the whole level is complete!
+
+You'll build a one-page **personal portfolio** from an almost empty editor. It's the kind of page a developer sends to show who they are and what they've made:
+
+- a **header** with your name and a **nav** that links to each section
+- an **about** section with a photo and a short intro
+- a **projects** section with a **grid of cards**
+- a **contact form** with labelled fields and a send button
+- a **footer**
+
+Then you'll style it: brand colors in **CSS variables**, a **flexbox** header, a **grid** of project cards, a smooth **hover transition** on the cards, and a **media query** that stacks everything on small screens.
+
+This project pulls together almost everything from the Beginner level: semantic structure, links and images, forms and labels, CSS basics, the box model, selectors, flexbox, grid, responsive design and transitions.
+
+A few tips:
+
+- **Build the HTML first**, section by section, and check the Preview before writing any CSS.
+- **Use the ids and classes exactly as written** in the task. The tests look for them by name.
+- **Put the media query last** in your `<style>` block, so its rules win on small screens.$cq$, $cq$Build the page in the editor. The tests check these requirements:
+
+1. A `<header>` that contains an `<h1>` with your name and a `<nav>` with links to `#about`, `#projects` and `#contact`.
+2. A `<main>` holding three sections: `<section id="about">`, `<section id="projects">` and `<section id="contact">`.
+3. Inside `#about`: an `<img>` with a non-empty `alt` and a `<p>` introducing yourself.
+4. Inside `#projects`: a `<div class="project-grid">` containing **at least three** `<article class="card">` elements, each with an `<h3>` and a `<p>`.
+5. Inside `#contact`: a `<form>` with an `<input id="name">` and an `<input type="email" id="email">` (each with a matching `<label for="...">`), a `<textarea id="message">`, and a `<button type="submit">`.
+6. A `<footer>` after `<main>` with a short line of text.
+
+In the `<style>` block:
+
+7. A `:root` rule declaring `--accent: #7c3aed;` and `--bg: #faf5ff;`. Use them: `body` gets `background-color: var(--bg);` and `header` gets `background-color: var(--accent);`.
+8. `header` with `display: flex;`, `justify-content: space-between;` and `align-items: center;`.
+9. `.project-grid` with `display: grid;`, `grid-template-columns: repeat(3, 1fr);` and `gap: 24px;`.
+10. `.card` with `border-radius: 12px;`, `padding: 20px;` and `transition: transform 0.3s ease;`, plus a `.card:hover` rule with `transform: translateY(-4px);`. Finish with `@media (max-width: 700px)` setting `.project-grid` to `grid-template-columns: 1fr;` and `header` to `flex-direction: column;`.$cq$, $cq$Start with the skeleton: `header`, `main` with its three `section`s, then `footer`. Fill each section with its content, then move on to CSS.
+
+For the form, a `<label>`'s `for` must match the `id` of its input. For the styles, write `:root` first, then `body` and `header`, then the grid and the cards, and put `@media (max-width: 700px) { ... }` at the very end with the two small-screen rules inside it.$cq$, $cq$<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <style>
+    /* :root variables, body, header, .project-grid, .card, .card:hover */
+
+    /* the media query goes last */
+  </style>
+</head>
+<body>
+  <!-- header: your name and a nav with links to #about, #projects, #contact -->
+
+  <!-- main: sections #about (image + intro), #projects (grid of cards), #contact (form) -->
+
+  <!-- footer -->
+</body>
+</html>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"The header has an h1 and a nav linking to #about, #projects and #contact","value":"count(\"header h1\") >= 1 && [\"#about\", \"#projects\", \"#contact\"].every(function (h) { return count('header nav a[href=\"' + h + '\"]') >= 1; })"},{"type":"expr","name":"main holds the sections #about, #projects and #contact","value":"count(\"main > section#about\") === 1 && count(\"main > section#projects\") === 1 && count(\"main > section#contact\") === 1"},{"type":"expr","name":"#about has an image with alt text and an intro paragraph","value":"!!$(\"#about img\") && (attr(\"#about img\", \"alt\") || \"\").trim() !== \"\" && text(\"#about p\") !== \"\""},{"type":"expr","name":"#projects has a .project-grid with at least three cards, each with an h3 and a p","value":"count(\"#projects .project-grid > article.card\") >= 3 && $$(\"#projects .project-grid > article.card\").every(function (c) { return c.querySelector(\"h3\") && c.querySelector(\"p\"); })"},{"type":"expr","name":"The contact form has labelled name and email inputs, a message textarea and a submit button","value":"!!$(\"#contact form input#name\") && !!$('#contact form input#email[type=\"email\"]') && !!$('label[for=\"name\"]') && !!$('label[for=\"email\"]') && !!$(\"#contact form textarea#message\") && !!$('#contact form button[type=\"submit\"]')"},{"type":"expr","name":"A footer with text comes after main","value":"!!$(\"footer\") && text(\"footer\") !== \"\" && !!$(\"main\") && !!($(\"main\").compareDocumentPosition($(\"footer\")) & 4)"},{"type":"expr","name":":root declares --accent #7c3aed and --bg #faf5ff","value":"color(cssVar(\"--accent\")) === \"#7c3aed\" && color(cssVar(\"--bg\")) === \"#faf5ff\""},{"type":"expr","name":"body uses var(--bg) and header uses var(--accent)","value":"css(\"body\", \"background-color\") === \"var(--bg)\" && css(\"header\", \"background-color\") === \"var(--accent)\""},{"type":"expr","name":"The header is a flex row with space-between and centered items","value":"css(\"header\", \"display\") === \"flex\" && css(\"header\", \"justify-content\") === \"space-between\" && css(\"header\", \"align-items\") === \"center\""},{"type":"expr","name":".project-grid is a 3-column grid with a 24px gap","value":"css(\".project-grid\", \"display\") === \"grid\" && css(\".project-grid\", \"grid-template-columns\") === \"repeat(3, 1fr)\" && css(\".project-grid\", \"gap\") === \"24px\""},{"type":"expr","name":".card has a 12px radius and 20px padding","value":"css(\".card\", \"border-radius\") === \"12px\" && css(\".card\", \"padding\") === \"20px\""},{"type":"expr","name":".card has a transform transition and lifts by 4px on hover","value":"(css(\".card\", \"transition\") === \"transform 0.3s ease\" || css(\".card\", \"transition\") === \"transform 300ms ease\") && css(\".card:hover\", \"transform\") === \"translatey(-4px)\""},{"type":"expr","name":"Below 700px the grid has one column and the header stacks","value":"css(\".project-grid\", \"grid-template-columns\", \"max-width: 700px\") === \"1fr\" && css(\"header\", \"flex-direction\", \"max-width: 700px\") === \"column\""}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$hc-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$html-css-layouts$cq$, $cq$Modern Layouts$cq$, $cq$Advanced grid and flexbox patterns, container queries, accessibility and design systems.$cq$, $cq$html$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$html-css-projects$cq$, $cq$Portfolio Projects$cq$, $cq$Build and publish a multi-page portfolio, a blog theme and a product site.$cq$, $cq$html$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$html-css-expert$cq$, $cq$Expert HTML & CSS$cq$, $cq$CSS architecture, advanced animation, performance and accessibility audits.$cq$, $cq$html$cq$, $cq$expert$cq$ from public.paths where slug = $cq$html-css$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$nodejs$cq$, $cq$Node.js$cq$, $cq$Run JavaScript outside the browser: modules, files, async code and events, then HTTP servers, Express, middleware and REST APIs.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$nodejs-fundamentals$cq$, $cq$Node.js Fundamentals$cq$, $cq$Modules, the file system, async code and events, then servers with http and Express, middleware and a REST API that saves its data.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$nodejs-fundamentals$cq$, $cq$Node.js Fundamentals$cq$, $cq$Modules, the file system, async code and events, then servers with http and Express, middleware and a REST API that saves its data.$cq$, $cq$node$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$nd-introduction$cq$, $cq$Introduction$cq$, $cq$## Run a program
@@ -32079,20 +32640,97 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$nodejs-advanced$cq$, $cq$Advanced Node.js$cq$, $cq$Streams, testing with node:test, authentication, databases and background jobs.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$nd-final-project$cq$, $cq$Final Project: Task Manager API$cq$, $cq$$cq$ from public.courses where slug = $cq$nodejs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$nodejs-projects$cq$, $cq$Backend Projects$cq$, $cq$Build and deploy a chat server, a file uploader and a full API with users.$cq$, $cq$node$cq$ from public.paths where slug = $cq$nodejs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-nd-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Manager API$cq$, $cq$This is the **final project of the Beginner level**. Pass every requirement and the level is complete!
+
+A small team wants a **Task Manager API** to plan their week. Each task has a title, a priority (`low`, `medium` or `high`) and a `done` flag. You will build the whole backend from an almost empty editor:
+
+- a **store module** that keeps the tasks in `tasks.json`, so nothing is lost on restart,
+- full **CRUD routes** for `/tasks`, with **filtering** by query string,
+- **validation** that answers `400` with a clear JSON error,
+- a **stats** route that summarises the board,
+- a **logger** middleware, a **404 catch-all** and an **error handler**.
+
+It pulls together everything from this level: ES modules, `node:fs/promises` and error codes, `async`/`await`, Express routing, route params and query strings, middleware order, REST status codes and saving data to a JSON file.
+
+A few tips:
+
+1. **Build in small steps.** Get `store.js` working first, then `GET` and `POST`, then the rest. Run the tests often: each one is a requirement on the checklist.
+2. **Write one validation helper** for priority and reuse it in `POST` and `PATCH`.
+3. **Mind the order:** `express.json()` and the logger first, then the routes, then the 404 catch-all, and the error handler last.$cq$, $cq$Split the code into `store.js` and `index.js`. The server listens on port `3000`.
+
+1. **Store:** `store.js` exports `async loadTasks()` and `async saveTasks(tasks)` using `node:fs/promises`. `loadTasks()` returns the parsed `tasks.json`, or `[]` if the file does not exist yet (`err.code === "ENOENT"`; rethrow other errors). `saveTasks()` writes `JSON.stringify(tasks, null, 2)`. Save after every change.
+2. **Logger:** a middleware logs `METHOD URL` for every request (for example `GET /tasks?priority=high`), then calls `next()`.
+3. **Create:** `POST /tasks` with `{ title, priority }`. `title` must be a non-empty string (after trimming), else `400` `{ "error": "title is required" }`. `priority` is optional (default `"medium"`) but must be `"low"`, `"medium"` or `"high"`, else `400` `{ "error": "priority must be low, medium or high" }`. Create `{ id, title, priority, done: false }` with the trimmed title (`id` = highest id + 1, starting at 1) and respond `201` with the task.
+4. **List and filter:** `GET /tasks` returns all tasks. `?priority=high` keeps only that priority; `?done=true` or `?done=false` keeps only finished or open tasks. Both filters can be combined.
+5. **Read one:** `GET /tasks/:id` returns the task, or `404` `{ "error": "Task not found" }`.
+6. **Update:** `PATCH /tasks/:id` may change `title`, `priority` and/or `done`. Missing task → `404` `{ "error": "Task not found" }`. Invalid values → `400` with the same title/priority errors as `POST`, or `{ "error": "done must be true or false" }` if `done` is not a boolean. Otherwise save and return the updated task.
+7. **Delete:** `DELETE /tasks/:id` → `204` with no body, or `404` `{ "error": "Task not found" }`.
+8. **Stats:** `GET /stats` returns `{ total, done, open, byPriority: { low, medium, high } }` (counts).
+9. **Errors:** unknown routes → `404` `{ "error": "Route not found" }`. Error middleware: status `err.status || 500`, body `{ "error": "Invalid JSON" }` when the status is `400`, otherwise `{ "error": "Something went wrong" }`.$cq$, $cq$Start every route handler with `const tasks = await loadTasks();`, change the array, then `await saveTasks(tasks)`. Keep the priorities in an array and check them with `.includes()`.
+
+Query strings are always strings, so compare `req.query.done` to `"true"` and turn it into a boolean before filtering. For `PATCH`, only validate the fields that are actually in the body (`req.body.title !== undefined`), and validate everything before you change the task.$cq$, $cq$==> index.js <==
+import express from "express";
+import { loadTasks, saveTasks } from "./store.js";
+
+const PRIORITIES = ["low", "medium", "high"];
+
+const app = express();
+app.use(express.json());
+
+// 1. Logger middleware
+
+// 2. POST /tasks, GET /tasks (with filters), GET /tasks/:id
+
+// 3. PATCH /tasks/:id and DELETE /tasks/:id
+
+// 4. GET /stats
+
+// 5. 404 catch-all and error handler
+
+app.listen(3000, () => {
+  console.log("Task Manager API on port 3000");
+});
+
+==> store.js <==
+import fs from "node:fs/promises";
+
+const FILE = "tasks.json";
+
+export async function loadTasks() {
+  // Return the tasks, or [] if the file does not exist yet
+}
+
+export async function saveTasks(tasks) {
+  // Write the tasks to FILE, pretty-printed
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"loadTasks() returns [] while tasks.json does not exist","value":"(async () => { const t = await $exports(\"store.js\").loadTasks(); return Array.isArray(t) && t.length === 0 && $file(\"tasks.json\") === null; })()"},{"type":"expr","name":"POST /tasks answers 201 with { id, title, priority, done: false }","value":"(async () => { const a = await $req(\"POST\", \"/tasks\", { body: { title: \"  Write the release notes  \", priority: \"high\" } }); const b = await $req(\"POST\", \"/tasks\", { body: { title: \"Book the team lunch\" } }); const x = a.json(); const y = b.json(); return a.status === 201 && x.id === 1 && x.title === \"Write the release notes\" && x.priority === \"high\" && x.done === false && b.status === 201 && y.id === 2 && y.priority === \"medium\"; })()"},{"type":"expr","name":"New tasks are saved to tasks.json, pretty-printed","value":"(async () => { const text = $file(\"tasks.json\") ?? \"\"; const saved = JSON.parse(text || \"[]\"); return saved.length === 2 && saved[1].title === \"Book the team lunch\" && text.includes(\"\\n    \\\"title\\\": \\\"Book the team lunch\\\"\"); })()"},{"type":"expr","name":"POST without a title answers 400 \"title is required\"","value":"(async () => { const a = await $req(\"POST\", \"/tasks\", { body: { title: \"   \" } }); const b = await $req(\"POST\", \"/tasks\", { body: { priority: \"low\" } }); return a.status === 400 && a.json().error === \"title is required\" && b.status === 400 && b.json().error === \"title is required\"; })()"},{"type":"expr","name":"POST with an unknown priority answers 400","value":"(async () => { const r = await $req(\"POST\", \"/tasks\", { body: { title: \"Fix the printer\", priority: \"urgent\" } }); return r.status === 400 && r.json().error === \"priority must be low, medium or high\" && JSON.parse($file(\"tasks.json\")).length === 2; })()"},{"type":"expr","name":"GET /tasks/:id returns one task, or 404 \"Task not found\"","value":"(async () => { const a = await $req(\"GET\", \"/tasks/2\"); const b = await $req(\"GET\", \"/tasks/42\"); return a.status === 200 && a.json().title === \"Book the team lunch\" && b.status === 404 && b.json().error === \"Task not found\"; })()"},{"type":"expr","name":"PATCH /tasks/:id updates done and priority and saves the change","value":"(async () => { await $req(\"POST\", \"/tasks\", { body: { title: \"Clean the backlog\", priority: \"low\" } }); const r = await $req(\"PATCH\", \"/tasks/2\", { body: { done: true, priority: \"high\" } }); const d = r.json(); const saved = JSON.parse($file(\"tasks.json\")).find((t) => t.id === 2); return r.status === 200 && d.done === true && d.priority === \"high\" && d.title === \"Book the team lunch\" && saved.done === true && saved.priority === \"high\"; })()"},{"type":"expr","name":"PATCH rejects bad values with 400 and missing tasks with 404","value":"(async () => { const a = await $req(\"PATCH\", \"/tasks/1\", { body: { done: \"yes\" } }); const b = await $req(\"PATCH\", \"/tasks/1\", { body: { priority: \"someday\" } }); const c = await $req(\"PATCH\", \"/tasks/1\", { body: { title: \"\" } }); const m = await $req(\"PATCH\", \"/tasks/99\", { body: { done: true } }); const t1 = JSON.parse($file(\"tasks.json\")).find((t) => t.id === 1); return a.status === 400 && a.json().error === \"done must be true or false\" && b.status === 400 && b.json().error === \"priority must be low, medium or high\" && c.status === 400 && c.json().error === \"title is required\" && m.status === 404 && m.json().error === \"Task not found\" && t1.done === false && t1.priority === \"high\"; })()"},{"type":"expr","name":"GET /tasks filters by ?priority= and ?done= (also combined)","value":"(async () => { const all = (await $req(\"GET\", \"/tasks\")).json(); const high = (await $req(\"GET\", \"/tasks?priority=high\")).json(); const open = (await $req(\"GET\", \"/tasks?done=false\")).json(); const both = (await $req(\"GET\", \"/tasks?priority=high&done=true\")).json(); return all.length === 3 && high.length === 2 && open.length === 2 && open.every((t) => !t.done) && both.length === 1 && both[0].id === 2; })()"},{"type":"expr","name":"GET /stats counts total, done, open and tasks per priority","value":"(async () => { const s = (await $req(\"GET\", \"/stats\")).json(); return s.total === 3 && s.done === 1 && s.open === 2 && s.byPriority && s.byPriority.low === 1 && s.byPriority.medium === 0 && s.byPriority.high === 2; })()"},{"type":"expr","name":"DELETE /tasks/:id answers 204, removes it from the file, then 404","value":"(async () => { const a = await $req(\"DELETE\", \"/tasks/3\"); const b = await $req(\"DELETE\", \"/tasks/3\"); const saved = JSON.parse($file(\"tasks.json\")); return a.status === 204 && b.status === 404 && b.json().error === \"Task not found\" && saved.length === 2 && !saved.some((t) => t.id === 3); })()"},{"type":"expr","name":"A logger middleware logs the method and URL of every request","value":"$logs().includes(\"GET /tasks?priority=high\") && $logs().includes(\"DELETE /tasks/3\")"},{"type":"expr","name":"Unknown routes answer 404 \"Route not found\"","value":"(async () => { const r = await $req(\"GET\", \"/projects\"); return r.status === 404 && r.json().error === \"Route not found\"; })()"},{"type":"expr","name":"Broken JSON gets 400 \"Invalid JSON\" from the error handler","value":"(async () => { const r = await $req(\"POST\", \"/tasks\", { body: \"{ title:\", headers: { \"content-type\": \"application/json\" } }); return r.status === 400 && r.json().error === \"Invalid JSON\"; })()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$nd-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$nodejs-advanced$cq$, $cq$Advanced Node.js$cq$, $cq$Streams, testing with node:test, authentication, databases and background jobs.$cq$, $cq$node$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$nodejs-projects$cq$, $cq$Backend Projects$cq$, $cq$Build and deploy a chat server, a file uploader and a full API with users.$cq$, $cq$node$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$nodejs-expert$cq$, $cq$Expert Node.js$cq$, $cq$Scaling, security, observability and service architecture for production backends.$cq$, $cq$node$cq$, $cq$expert$cq$ from public.paths where slug = $cq$nodejs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.paths (slug, title, description) values ($cq$nextjs$cq$, $cq$Next.js$cq$, $cq$Build full-stack React apps with the App Router: file-based routes, layouts, Server and Client Components, data fetching, Server Actions and route handlers.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 1, $cq$nextjs-fundamentals$cq$, $cq$Next.js Fundamentals$cq$, $cq$Routes, layouts and metadata, Server and Client Components, data fetching, navigation, styling, Server Actions, route handlers, cookies and proxy.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$nextjs-fundamentals$cq$, $cq$Next.js Fundamentals$cq$, $cq$Routes, layouts and metadata, Server and Client Components, data fetching, navigation, styling, Server Actions, route handlers, cookies and proxy.$cq$, $cq$nextjs$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 1, $cq$nx-introduction$cq$, $cq$Introduction$cq$, $cq$## The home page
@@ -37455,13 +38093,110 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 2, $cq$nextjs-advanced$cq$, $cq$Advanced Next.js$cq$, $cq$Caching and revalidation, streaming, parallel and intercepting routes, authentication and databases.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$nx-final-project$cq$, $cq$Final Project: Event Board$cq$, $cq$$cq$ from public.courses where slug = $cq$nextjs-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
-insert into public.courses (path_id, step, slug, title, description, language)
-select id, 3, $cq$nextjs-projects$cq$, $cq$Full-Stack Projects$cq$, $cq$Build and deploy a SaaS dashboard, a store with checkout and a content site.$cq$, $cq$nextjs$cq$ from public.paths where slug = $cq$nextjs$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language;
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-nx-events$cq$, $cq$project$cq$, $cq$Final Project: Event Board$cq$, $cq$This is the **final project of the Beginner level**. Pass it and the whole level is complete!
+
+The town of Maple Hollow wants a **community event board**: one place where neighbors can see what's happening, open the details of an event, add their own events, and show they're going. Other apps in town also want the event list as JSON.
+
+You'll build the whole app from an almost empty editor:
+
+- a **shared layout** with a nav bar and a metadata title template
+- a **list page** with every event
+- a **dynamic event page** at `/events/[id]` that calls `notFound()` for unknown ids
+- a **form** on `/new` that adds an event with a **Server Action**
+- an **RSVP button** as a **Client Component** that counts who's going
+- **route handlers** under `/api/events` that return JSON
+
+That pulls together almost everything from the Beginner level: routing and dynamic segments, layouts and metadata, Server and Client Components, data fetching, navigation with `Link`, Server Actions with `redirect` and `revalidatePath`, and route handlers. The events are stored by the read-only `lib/events.js`.
+
+A few tips:
+
+- **Build one route at a time.** Get the list page working, then the detail page, then the form. Run the tests often; each requirement is checked on its own.
+- **Server first, client only where needed.** Pages and the layout stay Server Components. Only the RSVP button needs `"use client"`, because it uses `useState` and `onClick`.
+- **Remember to await.** `params` is a Promise, and so are the functions in `lib/events.js`.$cq$, $cq$1. `app/layout.jsx`: a root layout with `<html lang="en">` and `<body>`. Inside the body, a `<nav>` with a `Link` to `/` with the text `Events` and a `Link` to `/new` with the text `Add event`. Export `metadata` with the title template `%s | Event Board` and the default title `Event Board`.
+2. `app/page.jsx`: an `h1` `Upcoming Events` and a `<ul className="events">` with one `<li>` per event from `getEvents()`. Each `li` holds a `Link` to `/events/{id}` with the event's `title`.
+3. `app/events/[id]/page.jsx`: show the event's `title` in an `h1` and `<p className="details">{date} at {location}</p>`. Call `notFound()` for unknown ids. Add `generateMetadata` so the page title is the event's title (the template adds the rest).
+4. `app/not-found.jsx`: show an `h1` `Event not found`.
+5. `components/RsvpButton.jsx`: a Client Component that receives a `going` prop and renders `<button className="rsvp">Going: {count}</button>`. The count starts at `going` and goes up by 1 on every click. Show it on the event page with `<RsvpButton going={event.going} />`.
+6. `app/actions.js` (`"use server"`): `addEvent(formData)` reads `title`, `date` and `location` (trimmed), calls `await saveEvent({ title, date, location })`, then `revalidatePath("/")` and `redirect("/")`.
+7. `app/new/page.jsx`: an `h1` `Add an Event` and a form with `action={addEvent}`, inputs named `title`, `date` and `location`, and a button `Save event`.
+8. `app/api/events/route.js`: `GET` returns all events as JSON.
+9. `app/api/events/[id]/route.js`: `GET` returns the matching event as JSON, or `{ error: "Event not found" }` with status `404`.$cq$, $cq$Start with the layout and the list page, then copy the `params` + `notFound()` pattern from the festival challenge for the detail page. The RSVP button only needs one `useState(going)` and an `onClick` that adds 1. In the route handlers, use `NextResponse.json(data)` and pass `{ status: 404 }` as the second argument when the event doesn't exist. Remember that dynamic handlers get `params` from the second argument: `GET(request, { params })`.$cq$, $cq$==> app/layout.jsx <==
+// Root layout: metadata (title template), a <nav> with links, then {children}
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+==> app/page.jsx <==
+// List page: load the events and link to each one
+export default async function Home() {
+  return (
+    <main>
+      <h1>Upcoming Events</h1>
+    </main>
+  );
+}
+
+==> app/actions.js <==
+"use server";
+// addEvent(formData): read the fields, save the event, revalidate and redirect
+
+==> components/RsvpButton.jsx <==
+"use client";
+// A button that counts who's going
+
+export default function RsvpButton({ going }) {
+  return <button className="rsvp">Going: {going}</button>;
+}
+
+// Still to create:
+// - app/events/[id]/page.jsx (event details, notFound, generateMetadata)
+// - app/not-found.jsx
+// - app/new/page.jsx (the form)
+// - app/api/events/route.js and app/api/events/[id]/route.js$cq$, $cq$==> lib/events.js <==
+const events = [
+  { id: "1", title: "Park Cleanup", date: "Saturday, May 9", location: "Willow Park", going: 12 },
+  { id: "2", title: "Board Game Night", date: "Friday, May 15", location: "Maple Library", going: 8 },
+  { id: "3", title: "Farmers Market", date: "Sunday, May 17", location: "Town Square", going: 30 },
+];
+
+export async function getEvents() {
+  return events;
+}
+
+export async function getEvent(id) {
+  return events.find((event) => event.id === id) ?? null;
+}
+
+export async function saveEvent({ title, date, location }) {
+  const event = { id: String(events.length + 1), title, date, location, going: 0 };
+  events.push(event);
+  return event;
+}$cq$, $cq$[{"type":"expr","name":"The home page lists all 3 events with the default title Event Board","value":"$text(\"h1\") === \"Upcoming Events\" && $$(\"ul.events li a\").length === 3 && $text(\"ul.events li a\") === \"Park Cleanup\" && $meta().title === \"Event Board\""},{"type":"expr","name":"Every page has a nav with links to Events and Add event","value":"$text(\"nav a[href='/']\") === \"Events\" && $text(\"nav a[href='/new']\") === \"Add event\" && (await $visit(\"/events/2\"), $text(\"nav a[href='/new']\") === \"Add event\")"},{"type":"expr","name":"Clicking an event opens /events/{id} with its title and details","value":"(await $click(\"a[href='/events/2']\"), $path() === \"/events/2\" && $text(\"h1\") === \"Board Game Night\" && $text(\".details\") === \"Friday, May 15 at Maple Library\")"},{"type":"expr","name":"The event page title uses the template","value":"(await $visit(\"/events/3\"), $meta().title === \"Farmers Market | Event Board\")"},{"type":"expr","name":"An unknown event id shows Event not found","value":"(await $visit(\"/events/99\"), $text(\"h1\") === \"Event not found\")"},{"type":"expr","name":"The RSVP button starts at the event's going count","value":"(await $visit(\"/events/1\"), $text(\"button.rsvp\") === \"Going: 12\")"},{"type":"expr","name":"Clicking RSVP counts up by 1 each time","value":"(await $visit(\"/events/1\"), await $click(\"button.rsvp\"), await $click(\"button.rsvp\"), $text(\"button.rsvp\") === \"Going: 14\")"},{"type":"expr","name":"RsvpButton is a Client Component","value":"$isClient(\"components/RsvpButton.jsx\")"},{"type":"expr","name":"/new shows the Add an Event form","value":"(await $visit(\"/new\"), $text(\"h1\") === \"Add an Event\" && !!$(\"form input[name=title]\") && !!$(\"form input[name=date]\") && !!$(\"form input[name=location]\") && $text(\"form button\") === \"Save event\")"},{"type":"expr","name":"Saving the form adds the event and goes back to the list","value":"(await $visit(\"/new\"), await $type(\"input[name=title]\", \"  Bake Sale \"), await $type(\"input[name=date]\", \"Saturday, May 23\"), await $type(\"input[name=location]\", \"Town Hall\"), await $submit(\"form\"), $path() === \"/\" && $$(\"ul.events li\").length === 4 && $text(\"ul.events li:last-child\") === \"Bake Sale\")"},{"type":"expr","name":"A new event gets its own detail page","value":"(await $visit(\"/new\"), await $type(\"input[name=title]\", \"Bake Sale\"), await $type(\"input[name=date]\", \"Saturday, May 23\"), await $type(\"input[name=location]\", \"Town Hall\"), await $submit(\"form\"), await $click(\"a[href='/events/4']\"), $text(\"h1\") === \"Bake Sale\" && $text(\".details\") === \"Saturday, May 23 at Town Hall\" && $text(\"button.rsvp\") === \"Going: 0\")"},{"type":"expr","name":"GET /api/events returns all 3 events as JSON","value":"((r) => r.status === 200 && Array.isArray(r.json) && r.json.length === 3 && r.json[0].title === \"Park Cleanup\")(await $fetch(\"/api/events\"))"},{"type":"expr","name":"GET /api/events/{id} returns one event, or a 404 error for unknown ids","value":"((r) => r.status === 200 && r.json?.title === \"Board Game Night\")(await $fetch(\"/api/events/2\")) && ((r) => r.status === 404 && r.json?.error === \"Event not found\")(await $fetch(\"/api/events/99\"))"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$nx-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$nextjs-advanced$cq$, $cq$Advanced Next.js$cq$, $cq$Caching and revalidation, streaming, parallel and intercepting routes, authentication and databases.$cq$, $cq$nextjs$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$nextjs-projects$cq$, $cq$Full-Stack Projects$cq$, $cq$Build and deploy a SaaS dashboard, a store with checkout and a content site.$cq$, $cq$nextjs$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$nextjs-expert$cq$, $cq$Expert Next.js$cq$, $cq$Performance, rendering strategies, monorepos and production architecture.$cq$, $cq$nextjs$cq$, $cq$expert$cq$ from public.paths where slug = $cq$nextjs$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;

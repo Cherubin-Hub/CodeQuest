@@ -11,6 +11,7 @@
       "slug": "html-css-fundamentals",
       "title": "HTML & CSS Fundamentals",
       "description": "Structure pages with HTML, style them with CSS, lay them out with flexbox and grid, and make them responsive, with two small projects.",
+      "level": "beginner",
       "chapters": [
         {
           "slug": "hc-introduction",
@@ -187,6 +188,13 @@
             "final-hc-pricing-table",
             "final-hc-photo-gallery"
           ]
+        },
+        {
+          "slug": "hc-final-project",
+          "title": "Final Project: Portfolio Page",
+          "lessons": [
+            "project-hc-portfolio"
+          ]
         }
       ]
     },
@@ -195,6 +203,7 @@
       "slug": "html-css-layouts",
       "title": "Modern Layouts",
       "description": "Advanced grid and flexbox patterns, container queries, accessibility and design systems.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -202,6 +211,15 @@
       "slug": "html-css-projects",
       "title": "Portfolio Projects",
       "description": "Build and publish a multi-page portfolio, a blog theme and a product site.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "html-css-expert",
+      "title": "Expert HTML & CSS",
+      "description": "CSS architecture, advanced animation, performance and accessibility audits.",
+      "level": "expert",
       "chapters": []
     }
   ]

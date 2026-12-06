@@ -179,6 +179,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
   const passedCount = result?.results.filter((r) => r.passed).length ?? 0;
   const isMastery = lesson.kind === "mastery";
+  const isProject = lesson.kind === "project";
 
   return (
     <div className="flex h-screen flex-col">
@@ -205,8 +206,10 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             <Zap size={13} fill="currentColor" /> 2× XP
           </span>
         )}
-        <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${isMastery ? "bg-amber/25 text-[#e0a526]" : "bg-card-2 text-ink/80"}`}>
-          {isMastery ? "Mastery" : "Theory + Practice"}
+        <span
+          className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${isProject ? "bg-amber text-[#3a2600]" : isMastery ? "bg-amber/25 text-[#e0a526]" : "bg-card-2 text-ink/80"}`}
+        >
+          {isProject ? "🏆 Final Project" : isMastery ? "Mastery" : "Theory + Practice"}
         </span>
       </header>
 
@@ -214,6 +217,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Theory + task */}
         <section className="min-h-0 overflow-y-auto border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">
           <div className="mx-auto max-w-2xl">
+            {isProject && (
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e0a526]">
+                🏆 Level test · pass every requirement to complete the level
+              </p>
+            )}
             <h1 className="text-2xl font-black">{lesson.title}</h1>
             {completed && (
               <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-success-soft px-2 py-1 text-xs font-bold text-success">
@@ -222,10 +230,37 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             )}
             <Markdown className="mt-3">{lesson.theory_md}</Markdown>
 
-            <div className="mt-6 rounded-xl border border-primary/40 bg-primary-soft/40 p-4">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-primary">Your task</p>
+            <div className={`mt-6 rounded-xl border p-4 ${isProject ? "border-amber/60 bg-amber/10" : "border-primary/40 bg-primary-soft/40"}`}>
+              <p className={`text-xs font-extrabold uppercase tracking-wider ${isProject ? "text-[#e0a526]" : "text-primary"}`}>
+                {isProject ? "Project requirements" : "Your task"}
+              </p>
               <Markdown className="mt-1">{lesson.task_md}</Markdown>
             </div>
+
+            {isProject && (
+              <div className="mt-4 rounded-xl border border-line p-4">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Checklist · checked when you submit</p>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {lesson.tests.map((t, i) => {
+                    const r = result?.results[i];
+                    return (
+                      <li key={i} className="flex gap-2">
+                        {r ? (
+                          r.passed ? (
+                            <Check size={16} className="mt-0.5 shrink-0 text-success" />
+                          ) : (
+                            <CircleX size={16} className="mt-0.5 shrink-0 text-red-400" />
+                          )
+                        ) : (
+                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-line-2" />
+                        )}
+                        <span className={r && !r.passed ? "text-red-200" : "text-ink/90"}>{t.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
 
             {lesson.hint && (
               <div className="mt-4">
@@ -293,7 +328,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     tab === t ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
-                  {t === "tables" ? "Tables" : t === "preview" ? "Preview" : t === "console" ? "Console" : `Tests${result ? ` ${passedCount}/${result.results.length}` : ""}`}
+                  {t === "tables" ? "Tables" : t === "preview" ? "Preview" : t === "console" ? "Console" : `${isProject ? "Requirements" : "Tests"}${result ? ` ${passedCount}/${result.results.length}` : ""}`}
                 </button>
               ))}
               <div className="ml-auto flex gap-2 py-1.5">

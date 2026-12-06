@@ -11,6 +11,7 @@
       "slug": "react-native-fundamentals",
       "title": "React Native Fundamentals",
       "description": "Core components, StyleSheet and flexbox, touch, state, text input, lists and screens, with three small apps.",
+      "level": "beginner",
       "chapters": [
         { "slug": "rn-introduction", "title": "Introduction", "lessons": ["rn-hello", "rn-core-components", "rn-text-rules"] },
         { "slug": "rn-styling", "title": "Styling", "lessons": ["rn-stylesheet", "rn-style-arrays", "rn-units-colors", "rn-text-styles", "mastery-rn-styling"] },
@@ -26,7 +27,8 @@
         { "slug": "rn-screens", "title": "Screens and Modals", "lessons": ["rn-screen-state", "rn-passing-data", "rn-modal", "rn-tab-bar", "recap-rn-screens"] },
         { "slug": "rn-effects", "title": "Effects and Platform", "lessons": ["rn-useeffect", "rn-timers", "rn-platform", "recap-rn-effects"] },
         { "slug": "rn-project-recipes", "title": "Project: Recipe Box", "lessons": ["rn-recipes-1", "rn-recipes-2", "rn-recipes-3", "rn-recipes-4", "rn-recipes-5"] },
-        { "slug": "rn-final", "title": "Final Challenges", "lessons": ["final-rn-shopping", "final-rn-quiz", "final-rn-tip-calculator"] }
+        { "slug": "rn-final", "title": "Final Challenges", "lessons": ["final-rn-shopping", "final-rn-quiz", "final-rn-tip-calculator"] },
+        { "slug": "rn-final-project", "title": "Final Project: Water Tracker", "lessons": ["project-rn-water"] }
       ]
     },
     {
@@ -34,6 +36,7 @@
       "slug": "react-native-apps",
       "title": "Building Real Apps",
       "description": "Expo, navigation libraries, device features, storage and fetching data from APIs.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -41,6 +44,15 @@
       "slug": "react-native-shipping",
       "title": "Polish and Ship",
       "description": "Animations, gestures, performance, testing and publishing to the app stores.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "react-native-expert",
+      "title": "Expert React Native",
+      "description": "Native modules, offline-first data, advanced animation and app architecture.",
+      "level": "expert",
       "chapters": []
     }
   ]

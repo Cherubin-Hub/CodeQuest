@@ -11,6 +11,7 @@
       "slug": "nodejs-fundamentals",
       "title": "Node.js Fundamentals",
       "description": "Modules, the file system, async code and events, then servers with http and Express, middleware and a REST API that saves its data.",
+      "level": "beginner",
       "chapters": [
         {
           "slug": "nd-introduction",
@@ -154,6 +155,13 @@
             "final-nd-url-shortener",
             "final-nd-task-board-api"
           ]
+        },
+        {
+          "slug": "nd-final-project",
+          "title": "Final Project: Task Manager API",
+          "lessons": [
+            "project-nd-tasks"
+          ]
         }
       ]
     },
@@ -162,6 +170,7 @@
       "slug": "nodejs-advanced",
       "title": "Advanced Node.js",
       "description": "Streams, testing with node:test, authentication, databases and background jobs.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -169,6 +178,15 @@
       "slug": "nodejs-projects",
       "title": "Backend Projects",
       "description": "Build and deploy a chat server, a file uploader and a full API with users.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "nodejs-expert",
+      "title": "Expert Node.js",
+      "description": "Scaling, security, observability and service architecture for production backends.",
+      "level": "expert",
       "chapters": []
     }
   ]

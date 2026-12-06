@@ -364,6 +364,9 @@ body {
 .qr-node.locked { background: var(--color-locked); box-shadow: 0 7px 0 var(--color-locked-strong); color: var(--color-locked-ink); font-size: 22px; }
 .qr-node.chest { background: var(--color-violet); box-shadow: 0 7px 0 var(--color-violet-strong); border-radius: 20px; }
 .qr-node.chest.locked { background: var(--color-locked); box-shadow: 0 7px 0 var(--color-locked-strong); }
+.qr-node.trophy { background: var(--color-amber); box-shadow: 0 7px 0 var(--color-amber-strong); border-radius: 22px; }
+.qr-node.trophy.locked { background: var(--color-locked); box-shadow: 0 7px 0 var(--color-locked-strong); filter: grayscale(0.6); }
+.qr-node.current.trophy { border-radius: 26px; background: var(--color-amber); box-shadow: 0 8px 0 var(--color-amber-strong); }
 .qr-node.current { width: 86px; height: 78px; margin: -39px 0 0 -43px; font-size: 32px; background: var(--color-gem); color: var(--color-gem-ink); box-shadow: 0 8px 0 var(--color-gem-strong); }
 .qr-node.current.chest { border-radius: 24px; }
 .qr-node.current:active { box-shadow: 0 2px 0 var(--color-gem-strong); }

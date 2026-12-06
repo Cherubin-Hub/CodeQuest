@@ -9,10 +9,10 @@ const PALETTE = {
 
 /** Isometric 3D-ish tile used for lessons on the journey map. */
 export function LessonTile({ status, kind, size = 30 }: { status: LessonStatus; kind: LessonKind; size?: number }) {
-  const key = status === "locked" ? "locked" : kind === "mastery" ? "mastery" : status === "completed" ? "completed" : "current";
+  const key = status === "locked" ? "locked" : kind !== "theory_practice" ? "mastery" : status === "completed" ? "completed" : "current";
   const c = PALETTE[key];
   const icon =
-    status === "locked" ? "lock" : status === "completed" && kind !== "mastery" ? "check" : "play";
+    status === "locked" ? "lock" : status === "completed" && kind === "theory_practice" ? "check" : "play";
 
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">

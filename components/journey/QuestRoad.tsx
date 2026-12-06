@@ -18,6 +18,7 @@ export function QuestRoad({
   current,
   completed,
   total,
+  levels,
 }: {
   /** e.g. "PYTHON · STEP 1 OF 3" */
   heading: string;
@@ -25,6 +26,8 @@ export function QuestRoad({
   current: Current;
   completed: number;
   total: number;
+  /** Skill-level ladder shown under the hero card. */
+  levels?: React.ReactNode;
 }) {
   const startOpen = current?.chapterId ?? chapters.find((c) => c.completed < c.lessons.length)?.id ?? chapters.at(-1)?.id;
   const [open, setOpen] = useState<Set<string>>(() => new Set(startOpen ? [startOpen] : []));
@@ -71,6 +74,8 @@ export function QuestRoad({
         )}
       </section>
 
+      {levels}
+
       {chapters.map((ch, idx) => (
         <Chapter
           key={ch.id}
@@ -104,6 +109,7 @@ function Chapter({
   currentRef: React.Ref<HTMLButtonElement>;
 }) {
   const total = chapter.lessons.length;
+  const isProject = chapter.lessons.some((l) => l.kind === "project");
   const done = total > 0 && chapter.completed === total;
   const now = chapter.lessons.some((l) => l.status === "current");
   const locked = !done && !now && chapter.completed === 0;
@@ -123,18 +129,30 @@ function Chapter({
       : locked
         ? { "--c": "var(--color-locked)", "--d": "var(--color-locked-strong)", "--ink": "var(--color-locked-ink)" }
         : { "--c": "var(--color-sky)", "--d": "var(--color-primary-strong)", "--ink": "#06283a" };
-  const note = done ? "complete" : now ? "keep going!" : locked ? "finish the chapter before to unlock" : "in progress";
+  const note = isProject
+    ? done
+      ? "passed · level complete"
+      : now
+        ? "your level test · build it from scratch"
+        : "the test that completes this level"
+    : done
+      ? "complete"
+      : now
+        ? "keep going!"
+        : locked
+          ? "finish the chapter before to unlock"
+          : "in progress";
 
   return (
     <>
-      <div className="qr-rise mt-[34px] mb-2.5 flex items-center gap-3.5 rounded-[18px] border-2 border-line bg-card px-[18px] py-3.5" style={delay(Math.min(index + 1, 8))}>
+      <div className={`qr-rise mt-[34px] mb-2.5 flex items-center gap-3.5 rounded-[18px] border-2 bg-card px-[18px] py-3.5 ${isProject ? "border-amber/70" : "border-line"}`} style={delay(Math.min(index + 1, 8))}>
         <button type="button" onClick={onToggle} aria-expanded={open} className="flex min-w-0 flex-1 items-center gap-3.5 text-left">
           <span className="qr-num grid h-11 w-11 shrink-0 place-items-center rounded-[14px] text-lg font-black" style={badge as React.CSSProperties}>
-            {done ? "✓" : locked ? "🔒" : chapter.position}
+            {isProject ? "🏆" : done ? "✓" : locked ? "🔒" : chapter.position}
           </span>
           <span className="min-w-0">
             <span className="block truncate text-[17px] font-black">
-              Chapter {chapter.position} · {chapter.title}
+              {isProject ? chapter.title : `Chapter ${chapter.position} · ${chapter.title}`}
             </span>
             <span className="mt-0.5 block text-[13px] text-muted">
               {chapter.completed} of {total} lessons · {note}
@@ -163,7 +181,7 @@ function Chapter({
       {open && total > 0 && (
         <RoadMap
           ref={now ? currentRef : undefined}
-          nodes={chapter.lessons.map((l) => ({ key: l.id, title: l.title, status: l.status, chest: l.kind === "mastery" }))}
+          nodes={chapter.lessons.map((l) => ({ key: l.id, title: l.title, status: l.status, chest: l.kind === "mastery", trophy: l.kind === "project" }))}
           onPick={(i) => setPicked(picked === i ? null : i)}
           className="mt-6 mb-4"
         >
@@ -191,11 +209,21 @@ function LessonPopover({ lesson, style, onClose }: { lesson: LessonSummary; styl
         <X size={15} />
       </button>
       <span className="inline-block rounded-full bg-gem/20 px-2.5 py-[3px] text-[11px] font-extrabold text-gem">
-        {lesson.kind === "mastery" ? "MASTERY CHALLENGE" : "THEORY + PRACTICE"}
+        {lesson.kind === "project" ? "🏆 FINAL PROJECT" : lesson.kind === "mastery" ? "MASTERY CHALLENGE" : "THEORY + PRACTICE"}
       </span>
       <h4 className="mb-1 mt-2 pr-4 text-base font-black">{lesson.title}</h4>
       <p className="mb-3 text-[13px] text-muted">
-        {locked ? "Finish the lessons before this one to unlock it." : done ? "Completed · practice again for fun" : "Up next · earn XP and gems"}
+        {lesson.kind === "project"
+          ? locked
+            ? "Finish every lesson in this level to unlock your final project."
+            : done
+              ? "Passed · you completed this level"
+              : "Build a whole project from a brief. Pass every requirement to complete the level."
+          : locked
+            ? "Finish the lessons before this one to unlock it."
+            : done
+              ? "Completed · practice again for fun"
+              : "Up next · earn XP and gems"}
       </p>
       {locked ? (
         <span className="btn3d locked block w-full py-[11px] text-center text-sm">LOCKED</span>

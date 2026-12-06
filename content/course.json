@@ -10,6 +10,7 @@
       "slug": "javascript-fundamentals",
       "title": "JavaScript Fundamentals",
       "description": "Learn the building blocks of programming with JavaScript.",
+      "level": "beginner",
       "chapters": [
         {
           "slug": "introduction",
@@ -175,6 +176,13 @@
             "final-array-stats",
             "final-budget-check"
           ]
+        },
+        {
+          "slug": "final-project",
+          "title": "Final Project: Expense Tracker",
+          "lessons": [
+            "project-expense-tracker"
+          ]
         }
       ]
     },
@@ -183,6 +191,7 @@
       "slug": "arrays-objects",
       "title": "Arrays & Objects",
       "description": "Store and organise collections of data.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -190,6 +199,7 @@
       "slug": "browser-dom",
       "title": "The Browser & DOM",
       "description": "Make web pages interactive.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -197,6 +207,7 @@
       "slug": "async-javascript",
       "title": "Async JavaScript",
       "description": "Promises, async/await and fetching data.",
+      "level": "advanced",
       "chapters": []
     },
     {
@@ -204,6 +215,7 @@
       "slug": "data-structures",
       "title": "Data Structures",
       "description": "Stacks, queues, maps, trees and more.",
+      "level": "advanced",
       "chapters": []
     },
     {
@@ -211,6 +223,7 @@
       "slug": "algorithms",
       "title": "Algorithms",
       "description": "Searching, sorting and problem solving.",
+      "level": "expert",
       "chapters": []
     },
     {
@@ -218,6 +231,7 @@
       "slug": "capstone-projects",
       "title": "Capstone Projects",
       "description": "Build real projects for your portfolio.",
+      "level": "expert",
       "chapters": []
     }
   ],

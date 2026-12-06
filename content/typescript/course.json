@@ -11,6 +11,7 @@
       "slug": "typescript-fundamentals",
       "title": "TypeScript Fundamentals",
       "description": "Types, functions, objects, interfaces, unions, narrowing, generics and classes, with three projects.",
+      "level": "beginner",
       "chapters": [
         { "slug": "ts-introduction", "title": "Introduction", "lessons": ["ts-hello", "ts-type-errors", "ts-inference"] },
         { "slug": "ts-basic-types", "title": "Basic Types", "lessons": ["ts-primitive-types", "ts-array-types", "ts-tuples", "ts-any", "mastery-ts-basic-types"] },
@@ -27,7 +28,8 @@
         { "slug": "ts-classes", "title": "Classes", "lessons": ["ts-class-basics", "ts-access-modifiers", "ts-parameter-properties", "ts-implements", "recap-ts-classes"] },
         { "slug": "ts-project-quests", "title": "Project: Quest Board", "lessons": ["ts-quests-1", "ts-quests-2", "ts-quests-3", "ts-quests-4", "ts-quests-5"] },
         { "slug": "ts-safety", "title": "Assertions and Safety", "lessons": ["ts-assertions", "ts-non-null", "ts-satisfies", "recap-ts-safety"] },
-        { "slug": "ts-final", "title": "Final Challenges", "lessons": ["final-ts-inventory", "final-ts-events", "final-ts-store"] }
+        { "slug": "ts-final", "title": "Final Challenges", "lessons": ["final-ts-inventory", "final-ts-events", "final-ts-store"] },
+        { "slug": "ts-final-project", "title": "Final Project: Event Ticketing", "lessons": ["project-ts-tickets"] }
       ]
     },
     {
@@ -35,6 +37,7 @@
       "slug": "typescript-in-practice",
       "title": "TypeScript in Practice",
       "description": "Async code and promises, modules, working with JSON and APIs, and typing real projects.",
+      "level": "intermediate",
       "chapters": []
     },
     {
@@ -42,6 +45,15 @@
       "slug": "typescript-advanced-types",
       "title": "Advanced Types",
       "description": "Mapped types, conditional types, template literal types and building your own utility types.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "typescript-expert",
+      "title": "Expert TypeScript",
+      "description": "Type-level programming, typing libraries, strict project setup and large codebases.",
+      "level": "expert",
       "chapters": []
     }
   ]

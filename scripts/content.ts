@@ -10,6 +10,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { LessonTest } from "../lib/runner/harness.ts";
+import { LEVEL_KEYS, type LevelKey } from "../lib/levels.ts";
 
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
@@ -21,7 +22,8 @@ export type Language = "javascript" | "python" | "sql" | "react" | "typescript" 
 export type Lesson = {
   slug: string;
   position: number;
-  kind: "theory_practice" | "mastery";
+  /** "project" = a level's final project (the last lesson of every level). */
+  kind: "theory_practice" | "mastery" | "project";
   title: string;
   xp: number;
   gems: number;
@@ -36,7 +38,7 @@ export type Lesson = {
 };
 
 export type Chapter = { slug: string; title: string; position: number; cheatSheet: string; lessons: Lesson[] };
-export type Course = { step: number; slug: string; title: string; description: string; language: Language; chapters: Chapter[] };
+export type Course = { step: number; slug: string; title: string; description: string; language: Language; level: LevelKey; chapters: Chapter[] };
 export type Mission = { code: string; title: string; target: number; xp_reward: number; gem_reward: number };
 export type Content = {
   path: { slug: string; title: string; description: string };
@@ -75,6 +77,7 @@ export function parseLesson(slug: string, position: number, dir = ""): Lesson {
     });
 
   const kind = (meta.kind ?? "theory_practice") as Lesson["kind"];
+  if (!["theory_practice", "mastery", "project"].includes(kind)) throw new Error(`${slug}: unknown kind "${kind}"`);
   if (!meta.title) throw new Error(`${slug}: missing title`);
   if (!tests.length) throw new Error(`${slug}: no tests`);
   for (const s of ["theory", "task", "starter", "solution"]) {
@@ -86,8 +89,8 @@ export function parseLesson(slug: string, position: number, dir = ""): Lesson {
     position,
     kind,
     title: meta.title,
-    xp: Number(meta.xp ?? (kind === "mastery" ? 25 : 10)),
-    gems: Number(meta.gems ?? (kind === "mastery" ? 5 : 2)),
+    xp: Number(meta.xp ?? (kind === "project" ? 100 : kind === "mastery" ? 25 : 10)),
+    gems: Number(meta.gems ?? (kind === "project" ? 25 : kind === "mastery" ? 5 : 2)),
     theory: sections.theory,
     task: sections.task,
     hint: sections.hint ?? "",
@@ -98,7 +101,7 @@ export function parseLesson(slug: string, position: number, dir = ""): Lesson {
   };
 }
 
-type RawCourse = { step: number; slug: string; title: string; description: string; language?: Language; chapters: { slug: string; title: string; lessons: string[] }[] };
+type RawCourse = { step: number; slug: string; title: string; description: string; language?: Language; level?: string; chapters: { slug: string; title: string; lessons: string[] }[] };
 
 export function loadContent(dir = ""): Content {
   const root = join(contentRoot, dir);
@@ -109,6 +112,7 @@ export function loadContent(dir = ""): Content {
     courses: course.courses.map((c: RawCourse) => ({
       ...c,
       language: c.language ?? course.language ?? "javascript",
+      level: parseLevel(c),
       chapters: c.chapters.map((ch, ci) => {
         const sheet = join(root, "cheatsheets", `${ch.slug}.md`);
         return {
@@ -121,6 +125,42 @@ export function loadContent(dir = ""): Content {
       }),
     })),
   };
+}
+
+function parseLevel(c: RawCourse): LevelKey {
+  if (!c.level) throw new Error(`course ${c.slug}: missing "level" (one of ${LEVEL_KEYS.join(", ")})`);
+  if (!LEVEL_KEYS.includes(c.level as LevelKey)) throw new Error(`course ${c.slug}: unknown level "${c.level}"`);
+  return c.level as LevelKey;
+}
+
+/**
+ * Structural rules for levels: every journey has all four levels in order, and every
+ * level that has lessons ends with exactly one final project, as its last lesson.
+ * Returns a list of problems (empty when the journey is fine).
+ */
+export function checkLevels(content: Content): string[] {
+  const problems: string[] = [];
+  const name = content.path.slug;
+  const courses = [...content.courses].sort((a, b) => a.step - b.step);
+  let prev = -1;
+  for (const c of courses) {
+    const i = LEVEL_KEYS.indexOf(c.level);
+    if (i < prev) problems.push(`${name}: course ${c.slug} (${c.level}) comes after a higher level`);
+    prev = Math.max(prev, i);
+  }
+  for (const level of LEVEL_KEYS) {
+    const inLevel = courses.filter((c) => c.level === level);
+    if (!inLevel.length) {
+      problems.push(`${name}: no course for the ${level} level`);
+      continue;
+    }
+    const lessons = inLevel.flatMap((c) => c.chapters.flatMap((ch) => ch.lessons));
+    if (!lessons.length) continue; // level not written yet ("Coming soon")
+    const projects = lessons.filter((l) => l.kind === "project");
+    if (projects.length !== 1) problems.push(`${name}: the ${level} level has ${projects.length} final projects (needs exactly 1)`);
+    if (lessons.at(-1)?.kind !== "project") problems.push(`${name}: the ${level} level must end with its final project`);
+  }
+  return problems;
 }
 
 /** Every journey's content, in JOURNEY_DIRS order. */
