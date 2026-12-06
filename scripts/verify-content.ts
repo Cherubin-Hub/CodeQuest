@@ -14,7 +14,12 @@
 //      npm run content:verify -- --path tailwind a b (only these lessons from content/tailwind)
 //      npm run content:verify -- --path php a b      (only these lessons from content/php)
 //      npm run content:verify -- --path django a b   (only these lessons from content/django)
-//      npm run content:verify -- --path aspnet a b   (only these lessons from content/aspnet)
+//      npm run content:verify -- --path aspnet a b     (only these lessons from content/aspnet)
+//      npm run content:verify -- --path terminal a b   (only these lessons from content/terminal)
+//      npm run content:verify -- --path powershell a b (only these lessons from content/powershell)
+//      npm run content:verify -- --path git a b        (only these lessons from content/git)
+//      npm run content:verify -- --path docker a b     (only these lessons from content/docker)
+//      npm run content:verify -- --path kubernetes a b (only these lessons from content/kubernetes)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -33,6 +38,11 @@ import { compileVue } from "../lib/runner/compileVue.ts";
 import { PHP_RUNNER } from "../lib/runner/phpHarness.ts";
 import { DJANGO_RUNNER } from "../lib/runner/djangoHarness.ts";
 import { ASPNET_RUNNER } from "../lib/runner/aspnetHarness.ts";
+import { TERMINAL_RUNNER } from "../lib/runner/terminalHarness.ts";
+import { POWERSHELL_RUNNER } from "../lib/runner/powershellHarness.ts";
+import { GIT_RUNNER } from "../lib/runner/gitHarness.ts";
+import { DOCKER_RUNNER } from "../lib/runner/dockerHarness.ts";
+import { K8S_RUNNER } from "../lib/runner/k8sHarness.ts";
 import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
@@ -288,6 +298,27 @@ function getAspnetRunner(): Runner {
   });
 }
 
+function makeSandboxRunner(runnerSource: string, fnName: string, defKey: string, defaultSetup = "data.txt"): () => Runner {
+  let cached: Runner | null = null;
+  return () => {
+    if (cached) return cached;
+    const run = new Function(`${runnerSource}; return ${fnName};`)() as (
+      files: unknown[], source: string, tests: LessonTest[],
+    ) => Promise<RunResult>;
+    return (cached = (code, tests, setup) => {
+      const learner = splitFiles(code, DEFAULT_FILE[defKey]);
+      const fixtures = setup.trim() ? splitFiles(setup, defaultSetup) : [];
+      return run([...learner, ...fixtures], code, tests);
+    });
+  };
+}
+
+const getTerminalRunner = makeSandboxRunner(TERMINAL_RUNNER, "__cq_terminal_run", "terminal");
+const getPowershellRunner = makeSandboxRunner(POWERSHELL_RUNNER, "__cq_ps_run", "powershell");
+const getGitRunner = makeSandboxRunner(GIT_RUNNER, "__cq_git_run", "git", ".cq-setup.sh");
+const getDockerRunner = makeSandboxRunner(DOCKER_RUNNER, "__cq_docker_run", "docker", ".cq-setup.sh");
+const getK8sRunner = makeSandboxRunner(K8S_RUNNER, "__cq_k8s_run", "kubernetes", ".cq-setup.sh");
+
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
@@ -322,7 +353,7 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

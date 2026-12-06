@@ -50311,6 +50311,5280 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$aspnet-expert$cq$, $cq$Expert ASP.NET Core$cq$, $cq$Native AOT, custom source generators, high-throughput Kestrel tuning and distributed OpenTelemetry.$cq$, $cq$aspnet$cq$, $cq$expert$cq$ from public.paths where slug = $cq$aspnet$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$terminal$cq$, $cq$Terminal$cq$, $cq$Master the POSIX shell: navigate filesystems, manage permissions, chain pipes and redirections, filter text with grep/sed/awk, and automate tasks with Bash scripts.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$terminal-fundamentals$cq$, $cq$Terminal & Bash Fundamentals$cq$, $cq$Filesystem navigation, file permissions, streams & pipes, text processing with grep/sort/cut/sed/awk/find, Bash scripting, environment & curl, and the LogOps Toolkit project.$cq$, $cq$terminal$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$terminal$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$term-navigation$cq$, $cq$Shell Basics & Navigation$cq$, $cq$## Shell Basics & Navigation
+- `echo "text"` prints text (`-n` omits trailing newline, `-e` enables `\n` and `\t`).
+- `whoami`, `hostname`, and `pwd` inspect your current user, host, and working directory.
+- `cd dir` changes directories (`..` parent, `~` home, `-` previous directory).
+- `ls` lists entries (`-a` shows hidden dotfiles, `-l` shows permissions and sizes).
+- `mkdir -p a/b/c` creates nested directories; `touch file` creates empty files.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Shell$cq$, $cq$A shell script runs commands line by line from top to bottom. Lines starting with `#` are comments.
+
+Use `echo` to print text, `whoami` to print the current user, and `hostname` to print the machine name:
+```bash
+echo "Hello, Terminal!"
+whoami
+```$cq$, $cq$Write a shell script that prints three lines:
+1. `Shell Ready` (using `echo`)
+2. The current username (using `whoami`)
+3. The machine hostname (using `hostname`)$cq$, $cq$Run `echo "Shell Ready"`, `whoami`, and `hostname` on separate lines.$cq$, $cq$#!/usr/bin/env bash
+# Print Shell Ready, current user, and hostname$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints ready message, user, and hostname","value":"Shell Ready\\ndev\\ncodequest-vm"},{"type":"code","name":"Uses echo","value":"/\\becho\\b/"},{"type":"code","name":"Uses whoami and hostname","value":"/\\bwhoami\\b[\\s\\S]*\\bhostname\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-pwd-ls$cq$, $cq$theory_practice$cq$, $cq$Paths, pwd, cd, and ls$cq$, $cq$Every shell session tracks a current working directory:
+- `pwd` prints the current directory path (starts in `/workspace`).
+- `cd <dir>` changes directory (`..` moves up one level, `~` jumps to `/home/dev`, `-` returns to `$OLDPWD`).
+- `ls` lists directory contents; `ls -a` includes hidden dotfiles starting with `.`.$cq$, $cq$1. Change directory into `app` (`cd app`).
+2. Print the working directory with `pwd`.
+3. List all entries in `app`, including hidden files, with `ls -a`.$cq$, $cq$Use `cd app`, then `pwd`, then `ls -a`.$cq$, $cq$#!/usr/bin/env bash
+# Change into app, print pwd, and list all files including hidden ones$cq$, $cq$==> app/README.md <==
+# App
+==> app/.env <==
+PORT=3000
+==> app/src/main.sh <==
+echo ok$cq$, $cq$[{"type":"output","name":"Prints /workspace/app and lists .env, README.md, src","value":"/workspace/app\\n.env\\nREADME.md\\nsrc"},{"type":"expr","name":"Ends in /workspace/app","value":"$cwd() === \"/workspace/app\""},{"type":"code","name":"Uses ls -a","value":"/\\bls\\s+-[a-zA-Z]*a/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-mkdir-touch$cq$, $cq$theory_practice$cq$, $cq$Creating Directories and Files$cq$, $cq$Create directory trees and empty files from the command line:
+- `mkdir -p a/b/c` creates nested directories and succeeds cleanly even if parent directories do not exist yet.
+- `touch file.txt` creates an empty file if it does not exist.$cq$, $cq$1. Create the nested directory `workspace/logs/archive` in one command using `mkdir -p`.
+2. Create empty files `workspace/app.conf` and `workspace/logs/today.log` using `touch`.
+3. Print the contents of `workspace/logs` with `ls workspace/logs`.$cq$, $cq$Use `mkdir -p workspace/logs/archive`, then `touch workspace/app.conf workspace/logs/today.log`, then `ls workspace/logs`.$cq$, $cq$#!/usr/bin/env bash
+# Create workspace/logs/archive, two empty files, and list workspace/logs$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Creates workspace/logs/archive directory","value":"$isDir(\"workspace/logs/archive\")"},{"type":"expr","name":"Creates app.conf and today.log","value":"$exists(\"workspace/app.conf\") && $exists(\"workspace/logs/today.log\")"},{"type":"output","name":"Lists archive and today.log","value":"archive\\ntoday.log"},{"type":"code","name":"Uses mkdir -p","value":"/\\bmkdir\\s+-p\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-navigation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$term-files$cq$, $cq$Managing Files & Permissions$cq$, $cq$## Managing Files & Permissions
+- `cp src dst` copies files (`cp -r` for directories); `mv src dst` moves or renames.
+- `rm file` deletes files; `rm -rf dir` removes directories recursively without prompting.
+- `cat`, `head -n N`, `tail -n N`, and `wc -l` inspect file contents and line counts.
+- `chmod +x script.sh` or `chmod 755 script.sh` grants execute permissions (`600` = owner read/write only).
+- `ln -s target link` creates symlinks; `readlink -f`, `basename`, and `dirname` resolve paths.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-cp-mv-rm$cq$, $cq$theory_practice$cq$, $cq$Copying, Moving, and Removing$cq$, $cq$Manage files and directories cleanly with `cp`, `mv`, and `rm`:
+- `cp src dst` copies a file (`cp -r src_dir dst_dir` copies directories recursively).
+- `mv src dst` moves or renames a file or directory.
+- `rm file` removes a file (`rm -rf dir` removes a directory and its contents).$cq$, $cq$Starting from `inbox/`:
+1. Copy `inbox/draft.txt` to `inbox/final.txt`.
+2. Rename `inbox/notes/todo.txt` to `inbox/notes/tasks.txt`.
+3. Remove `inbox/temp.tmp`.
+4. List `inbox` with `ls inbox`.$cq$, $cq$Use `cp inbox/draft.txt inbox/final.txt`, `mv inbox/notes/todo.txt inbox/notes/tasks.txt`, and `rm inbox/temp.tmp`.$cq$, $cq$#!/usr/bin/env bash
+# Copy draft.txt, rename todo.txt, remove temp.tmp, and list inbox$cq$, $cq$==> inbox/draft.txt <==
+hello
+==> inbox/temp.tmp <==
+scratch
+==> inbox/notes/todo.txt <==
+ship it$cq$, $cq$[{"type":"expr","name":"Copies draft.txt to final.txt","value":"$file(\"inbox/final.txt\") === \"hello\" && $exists(\"inbox/draft.txt\")"},{"type":"expr","name":"Renames todo.txt to tasks.txt","value":"!$exists(\"inbox/notes/todo.txt\") && $file(\"inbox/notes/tasks.txt\") === \"ship it\""},{"type":"expr","name":"Removes temp.tmp","value":"!$exists(\"inbox/temp.tmp\")"},{"type":"output","name":"Lists inbox contents","value":"draft.txt\\nfinal.txt\\nnotes"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-cat-head-tail$cq$, $cq$theory_practice$cq$, $cq$Inspecting Files with cat, head, tail, and wc$cq$, $cq$Inspect text files quickly without opening an editor:
+- `cat file` prints the full file (`cat -n` adds line numbers).
+- `head -n N file` prints the first `N` lines; `tail -n N file` prints the last `N` lines.
+- `wc -w file` counts words (`-l` counts newlines, `-c` counts bytes).$cq$, $cq$Given `events.log`:
+1. Print the first 2 lines using `head -n 2 events.log`.
+2. Print the last 2 lines using `tail -n 2 events.log`.
+3. Print the word count using `wc -w events.log`.$cq$, $cq$Run `head -n 2 events.log`, `tail -n 2 events.log`, and `wc -w events.log`.$cq$, $cq$#!/usr/bin/env bash
+# Print first 2 lines, last 2 lines, and word count of events.log$cq$, $cq$==> events.log <==
+E01 boot
+E02 init
+E03 ready
+E04 request
+E05 cache-hit
+E06 shutdown$cq$, $cq$[{"type":"output","name":"Prints head, tail, and word count","value":"E01 boot\\nE02 init\\nE05 cache-hit\\nE06 shutdown\\n12 events.log"},{"type":"code","name":"Uses head and tail","value":"/\\bhead\\b[\\s\\S]*\\btail\\b/"},{"type":"code","name":"Uses wc -w","value":"/\\bwc\\s+-w\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-chmod$cq$, $cq$theory_practice$cq$, $cq$File Permissions and Executables$cq$, $cq$POSIX permissions control read (`4`), write (`2`), and execute (`1`) access for **owner**, **group**, and **others**:
+- `chmod 755 script.sh` (or `chmod +x script.sh`) makes a script executable (`rwxr-xr-x`).
+- `chmod 600 secrets.key` restricts a file to owner read/write only (`rw-------`).
+- Running `./script.sh` fails with `Permission denied` (exit code `126`) unless execute permission is set.$cq$, $cq$1. Make `bin/deploy.sh` executable (`755`).
+2. Restrict `secrets.key` to owner read/write only (`600`).
+3. Execute `./bin/deploy.sh`.$cq$, $cq$Use `chmod 755 bin/deploy.sh` (or `chmod +x bin/deploy.sh`), `chmod 600 secrets.key`, and `./bin/deploy.sh`.$cq$, $cq$#!/usr/bin/env bash
+# Fix permissions on bin/deploy.sh and secrets.key, then run ./bin/deploy.sh
+./bin/deploy.sh$cq$, $cq$==> bin/deploy.sh <==
+echo "Deploying v1"
+==> secrets.key <==
+super-secret
+==> .cq-setup.sh <==
+chmod 644 bin/deploy.sh$cq$, $cq$[{"type":"output","name":"Runs deploy.sh after chmod","value":"Deploying v1"},{"type":"expr","name":"bin/deploy.sh is executable (755)","value":"$perms(\"bin/deploy.sh\") === \"755\""},{"type":"expr","name":"secrets.key has 600 permissions","value":"$perms(\"secrets.key\") === \"600\""},{"type":"exitcode","name":"Exits 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$term-links$cq$, $cq$theory_practice$cq$, $cq$Symlinks, basename, and dirname$cq$, $cq$Symbolic links let a stable path point to a versioned target:
+- `ln -s target link_name` creates a symlink (`ln -sf` overwrites an existing link).
+- `readlink link` prints the symlink target (`readlink -f` resolves the full canonical path).
+- `basename path` strips directory prefixes; `dirname path` strips the trailing filename.$cq$, $cq$1. Create a symlink named `current` pointing to `releases/v2/app.txt`.
+2. Print `readlink current`.
+3. Print the filename of `/var/log/nginx/access.log` using `basename`.
+4. Print the contents of `current` with `cat`.$cq$, $cq$Use `ln -s releases/v2/app.txt current`, then `readlink current`, `basename /var/log/nginx/access.log`, and `cat current`.$cq$, $cq$#!/usr/bin/env bash
+# Link current -> releases/v2/app.txt, readlink, print basename, and cat current$cq$, $cq$==> releases/v2/app.txt <==
+release-2.0$cq$, $cq$[{"type":"output","name":"Resolves symlink and prints basename","value":"releases/v2/app.txt\\naccess.log\\nrelease-2.0"},{"type":"expr","name":"current symlink resolves to app.txt","value":"$exists(\"current\") && $file(\"current\") === \"release-2.0\""},{"type":"code","name":"Uses ln -s","value":"/\\bln\\s+-s\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-term-files$cq$, $cq$mastery$cq$, $cq$Challenge: Release Folder Setup$cq$, $cq$Combine directory creation, copying, permission hardening, symlinks, and script execution to prepare a release directory.$cq$, $cq$1. Create `releases/v1` with `mkdir -p`.
+2. Copy `template/config.env` and `template/run.sh` into `releases/v1/`.
+3. Set `releases/v1/run.sh` permissions to `755` and `releases/v1/config.env` permissions to `600`.
+4. Create a symlink `latest` pointing to `releases/v1`.
+5. List `releases/v1` with `ls`, then `cd latest` and run `APP_ENV=prod ./run.sh`.$cq$, $cq$Copy both files into `releases/v1/`, apply `chmod 755` and `chmod 600`, link `ln -s releases/v1 latest`, then run `ls releases/v1`, `cd latest`, and `APP_ENV=prod ./run.sh`.$cq$, $cq$#!/usr/bin/env bash
+# Prepare releases/v1 from template/, harden permissions, link latest, cd into latest, and run ./run.sh$cq$, $cq$==> template/config.env <==
+APP_ENV=prod
+==> template/run.sh <==
+echo "Running $APP_ENV"
+==> .cq-setup.sh <==
+chmod 644 template/run.sh$cq$, $cq$[{"type":"expr","name":"Sets 755 on run.sh and 600 on config.env","value":"$perms(\"/workspace/releases/v1/run.sh\") === \"755\" && $perms(\"/workspace/releases/v1/config.env\") === \"600\""},{"type":"expr","name":"Creates latest symlink to releases/v1","value":"$exists(\"/workspace/latest\") && $cwd() === \"/workspace/releases/v1\""},{"type":"output","name":"Lists release files and runs latest/run.sh","value":"config.env\\nrun.sh\\nRunning prod"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$term-redirection$cq$, $cq$Streams, Pipes and Redirection$cq$, $cq$## Streams, Pipes and Redirection
+- `>` overwrites a file with stdout; `>>` appends stdout to a file.
+- `2>` redirects stderr; `&>` redirects both stdout and stderr; `/dev/null` discards output.
+- `2>&1` merges stderr into stdout (place before `|` or after `> file` carefully: `cmd 2>&1 | grep ...`).
+- `cmd1 | cmd2` connects stdout of `cmd1` into stdin of `cmd2`.
+- `tee file` writes stdin to `file` while passing it onward (`tee -a` appends).$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-stdout-append$cq$, $cq$theory_practice$cq$, $cq$Redirecting Output and Appending$cq$, $cq$Every command writes standard output to file descriptor `1` (`stdout`). Redirection sends `stdout` to a file instead of the screen:
+- `cmd > file` creates or overwrites `file`.
+- `cmd >> file` appends to `file` without erasing existing lines.
+- `cat <<EOF > file` writes a multi-line heredoc into `file`.$cq$, $cq$1. Write `"header: v1"` into `report.txt` using `>`.
+2. Append `"status: ok"` into `report.txt` using `>>`.
+3. Print the contents of `report.txt` using `cat`.$cq$, $cq$Use `echo "header: v1" > report.txt`, `echo "status: ok" >> report.txt`, and `cat report.txt`.$cq$, $cq$#!/usr/bin/env bash
+# Write header: v1, append status: ok to report.txt, and print it$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints report.txt contents","value":"header: v1\\nstatus: ok"},{"type":"expr","name":"report.txt contains both lines","value":"$file(\"report.txt\") === \"header: v1\\nstatus: ok\\n\""},{"type":"code","name":"Uses both > and >>","value":"/>[^>][\\s\\S]*>>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-redirection$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-stderr-merge$cq$, $cq$theory_practice$cq$, $cq$Stderr Redirection and /dev/null$cq$, $cq$Commands separate normal output (`stdout`, fd `1`) from errors (`stderr`, fd `2`):
+- `cmd > out.log 2> err.log` splits stdout and stderr into separate files.
+- `cmd &> combined.log` captures both stdout and stderr in one file.
+- `cmd 2> /dev/null` discards error output cleanly.$cq$, $cq$Given `probe.sh` (which writes one line to stdout and triggers an `ls` error on stderr):
+1. Run `bash probe.sh > out.log 2> err.log`.
+2. Run `bash probe.sh &> combined.log`.
+3. Print `cat out.log` and `wc -l combined.log`.$cq$, $cq$Remember `> out.log 2> err.log` separates streams while `&> combined.log` captures both.$cq$, $cq$#!/usr/bin/env bash
+# Capture stdout/stderr separately, then together, and inspect results$cq$, $cq$==> probe.sh <==
+echo "OUT: healthy"
+ls nonexistent_path$cq$, $cq$[{"type":"expr","name":"out.log contains stdout only","value":"$file(\"out.log\") === \"OUT: healthy\\n\""},{"type":"expr","name":"err.log contains stderr error","value":"$file(\"err.log\").includes(\"nonexistent_path\")"},{"type":"expr","name":"combined.log captures both stdout and stderr","value":"$file(\"combined.log\").includes(\"OUT: healthy\") && $file(\"combined.log\").includes(\"nonexistent_path\")"},{"type":"output","name":"Prints out.log and line count of combined.log","value":"OUT: healthy\\n2 combined.log"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-redirection$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-pipes-tee$cq$, $cq$theory_practice$cq$, $cq$Pipelines and tee$cq$, $cq$The pipe operator `|` connects the stdout of one command directly into the stdin of the next:
+```bash
+cat items.txt | sort | head -n 3
+```
+Use `tee file` in the middle of a pipeline to save a copy to `file` while still passing the stream downstream (`tee -a` appends).$cq$, $cq$Given `items.txt`:
+1. Sort `items.txt`.
+2. Save the sorted stream to `sorted.txt` using `tee`.
+3. Pipe the stream onward to `head -n 2` so only the first two sorted lines are printed.$cq$, $cq$Chain `sort items.txt | tee sorted.txt | head -n 2`.$cq$, $cq$#!/usr/bin/env bash
+# Sort items.txt, save to sorted.txt via tee, and print top 2 lines$cq$, $cq$==> items.txt <==
+zebra
+apple
+mango
+apple
+banana$cq$, $cq$[{"type":"output","name":"Prints top 2 sorted items","value":"apple\\napple"},{"type":"expr","name":"sorted.txt has all 5 sorted items","value":"$file(\"sorted.txt\") === \"apple\\napple\\nbanana\\nmango\\nzebra\\n\""},{"type":"code","name":"Uses pipe and tee","value":"/\\|\\s*tee\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-redirection$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-term-streams$cq$, $cq$mastery$cq$, $cq$Recap: Stream Router Pipeline$cq$, $cq$Combine `>`, `2>`, `2>&1`, `tee -a`, and pipes to route mixed stdout/stderr streams cleanly without losing diagnostics.$cq$, $cq$Given `worker.sh`:
+1. Redirect `ls no_such_file 2> err.log` (capture the error into `err.log` without printing it).
+2. Write `"=== RUN ==="` to `run.log` with `>`.
+3. Run `bash worker.sh 2>&1 | tee -a run.log | grep "^OK:"` so `run.log` keeps both stdout and stderr while only `OK:` lines are printed.$cq$, $cq$Place `2>&1` right after `bash worker.sh` before the pipe `| tee -a run.log | grep "^OK:"`.$cq$, $cq$#!/usr/bin/env bash
+# Route ls error to err.log, initialize run.log, and tee worker.sh 2>&1 into grep$cq$, $cq$==> worker.sh <==
+echo "OK: job-1"
+echo "OK: job-2"
+ls missing-dir$cq$, $cq$[{"type":"output","name":"Prints only OK lines","value":"OK: job-1\\nOK: job-2"},{"type":"expr","name":"run.log captured header, OK lines, and missing-dir error","value":"$file(\"run.log\").includes(\"=== RUN ===\") && $file(\"run.log\").includes(\"OK: job-2\") && $file(\"run.log\").includes(\"missing-dir\")"},{"type":"expr","name":"err.log captured no_such_file error","value":"$file(\"err.log\").includes(\"no_such_file\")"},{"type":"exitcode","name":"Exits 0","value":"0"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$term-redirection$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$term-text$cq$, $cq$Sorting, Counting and Text Processing$cq$, $cq$## Sorting, Counting and Text Processing
+- `grep` searches lines (`-i` ignore case, `-v` invert, `-n` line numbers, `-c` count, `-r` recursive).
+- `sort` orders lines (`-n` numeric, `-r` reverse, `-u` unique, `-k N -t SEP` column sort).
+- `uniq` collapses adjacent duplicates (`-c` counts, `-d` duplicates only); always `sort` first.
+- `cut -d, -f1,3` extracts delimited fields; `tr 'a-z' 'A-Z'` translates or deletes (`-d`) characters.
+- `sed 's/old/new/g'` substitutes text (`-i` edits in place, `/pat/d` deletes matching lines).$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-grep$cq$, $cq$theory_practice$cq$, $cq$Searching Text with grep$cq$, $cq$`grep` searches text lines matching a pattern:
+- `-i` ignores case (`error` matches `ERROR` and `error`).
+- `-n` prefixes each match with its line number.
+- `-v` inverts the match (keeps non-matching lines).
+- `-c` prints only the count of matching lines.$cq$, $cq$Given `server.log`:
+1. Print all case-insensitive `"error"` matches with line numbers (`grep -in "error" server.log`).
+2. Print the count of lines that do NOT contain `"INFO"` (`grep -vc "INFO" server.log`).$cq$, $cq$Combine flags as `-in` and `-vc` on `server.log`.$cq$, $cq$#!/usr/bin/env bash
+# Print case-insensitive error lines with line numbers, then count non-INFO lines$cq$, $cq$==> server.log <==
+INFO Server started
+ERROR Database timeout
+WARN High memory
+error Retry failed
+INFO Health ok$cq$, $cq$[{"type":"output","name":"Finds errors with line numbers and counts non-INFO lines","value":"2:ERROR Database timeout\\n4:error Retry failed\\n3"},{"type":"code","name":"Uses grep with flags","value":"/\\bgrep\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-sort-uniq$cq$, $cq$theory_practice$cq$, $cq$Deduplicating and Ranking with sort and uniq$cq$, $cq$`uniq` collapses **adjacent** duplicate lines, so pair it with `sort`:
+```bash
+sort hits.txt | uniq -c | sort -rn
+```
+- `uniq -c` prefixes each unique line with its occurrence count.
+- `sort -n` sorts numerically; `-r` reverses to descending order; `-u` keeps unique lines directly.$cq$, $cq$Rank the routes in `hits.txt` by visit count descending:
+1. Sort `hits.txt`.
+2. Count duplicates with `uniq -c`.
+3. Sort numerically in reverse (`sort -rn`).$cq$, $cq$Pipe `sort hits.txt | uniq -c | sort -rn`.$cq$, $cq$#!/usr/bin/env bash
+# Count and rank routes in hits.txt from most frequent to least frequent$cq$, $cq$==> hits.txt <==
+/api
+/home
+/api
+/login
+/api
+/home$cq$, $cq$[{"type":"expr","name":"Ranks routes descending by count","value":"$logs().map(l => l.trim()).join(\"\\n\") === \"3 /api\\n2 /home\\n1 /login\""},{"type":"includes","name":"Top route is /api with count 3","value":"3 /api"},{"type":"code","name":"Uses sort and uniq -c","value":"/\\bsort\\b[\\s\\S]*\\buniq\\s+-c\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-cut-tr$cq$, $cq$theory_practice$cq$, $cq$Extracting Columns with cut and tr$cq$, $cq$Extract delimited fields and normalize characters in pipelines:
+- `cut -d, -f2,3 file.csv` splits on `,` and keeps fields `2` and `3` (`-f1-3` selects a range).
+- `tr 'a-z' 'A-Z'` translates lowercase letters to uppercase (`tr -d ' '` deletes spaces).$cq$, $cq$Given `users.csv`:
+1. Filter out the header line (`grep -v "^id," users.csv`).
+2. Extract fields `2` and `3` (`name` and `role`) using `cut -d, -f2,3`.
+3. Convert all letters to uppercase with `tr 'a-z' 'A-Z'`.$cq$, $cq$Chain `grep -v "^id," users.csv | cut -d, -f2,3 | tr 'a-z' 'A-Z'`.$cq$, $cq$#!/usr/bin/env bash
+# Skip CSV header, extract columns 2 and 3, and convert to uppercase$cq$, $cq$==> users.csv <==
+id,name,role
+1,ada,admin
+2,linus,dev
+3,grace,ops$cq$, $cq$[{"type":"output","name":"Prints uppercase name,role rows","value":"ADA,ADMIN\\nLINUS,DEV\\nGRACE,OPS"},{"type":"code","name":"Uses cut and tr","value":"/\\bcut\\b[\\s\\S]*\\btr\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$term-sed$cq$, $cq$theory_practice$cq$, $cq$Stream Editing with sed$cq$, $cq$`sed` transforms text streams line by line:
+- `sed 's/old/new/g'` substitutes every match on each line.
+- `sed -i 's/old/new/g' file` edits `file` in place.
+- `sed '/pattern/d' file` deletes lines matching `pattern`.
+- `sed -n '1,2p' file` prints only lines `1` through `2`.$cq$, $cq$Given `config.ini`:
+1. Edit `config.ini` in place (`sed -i`) to replace `dev` with `prod`.
+2. Print `config.ini` with all comment lines starting with `#` removed (`sed '/^#/d' config.ini`).$cq$, $cq$Run `sed -i 's/dev/prod/g' config.ini` followed by `sed '/^#/d' config.ini`.$cq$, $cq$#!/usr/bin/env bash
+# Replace dev with prod in config.ini in place, then print non-comment lines$cq$, $cq$==> config.ini <==
+host=localhost
+port=8080
+# debug=true
+mode=dev$cq$, $cq$[{"type":"output","name":"Prints non-comment lines with mode=prod","value":"host=localhost\\nport=8080\\nmode=prod"},{"type":"expr","name":"Updates config.ini in place","value":"$file(\"config.ini\").includes(\"mode=prod\") && !$file(\"config.ini\").includes(\"mode=dev\")"},{"type":"code","name":"Uses sed -i","value":"/\\bsed\\s+-i\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-term-text$cq$, $cq$mastery$cq$, $cq$Challenge: Access Log Top IPs$cq$, $cq$Combine `cut`, `sort`, `uniq -c`, and `head` to rank the busiest client IP addresses from an access log.$cq$, $cq$Given `access.log`:
+1. Extract the IP address (column 1, space-delimited) from every line.
+2. Count requests per IP and sort descending by count.
+3. Save the top 2 lines to `top_ips.txt`.
+4. Print `top_ips.txt` with `cat`.$cq$, $cq$Use `cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -n 2 > top_ips.txt`, then `cat top_ips.txt`.$cq$, $cq$#!/usr/bin/env bash
+# Extract client IPs, count and rank descending, keep top 2 in top_ips.txt, and print$cq$, $cq$==> access.log <==
+10.0.0.5 GET /login 200
+10.0.0.2 GET /home 200
+10.0.0.5 POST /pay 500
+10.0.0.8 GET /home 404
+10.0.0.5 GET /api 500
+10.0.0.2 GET /api 200$cq$, $cq$[{"type":"expr","name":"top_ips.txt has top 2 IPs ranked descending","value":"($file(\"top_ips.txt\") || \"\").trim().split(\"\\n\").map(l => l.trim()).join(\"\\n\") === \"3 10.0.0.5\\n2 10.0.0.2\""},{"type":"expr","name":"Outputs top 2 ranked IPs","value":"$logs().map(l => l.trim()).join(\"\\n\") === \"3 10.0.0.5\\n2 10.0.0.2\""},{"type":"code","name":"Uses cut, sort, uniq -c, and head","value":"/\\bcut\\b[\\s\\S]*\\buniq\\s+-c\\b[\\s\\S]*\\bhead\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-text$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$term-awk-find$cq$, $cq$Awk, Find and Archives$cq$, $cq$## Awk, Find and Archives
+- `awk -F, 'NR > 1 { sum += $2 } END { print sum }'` processes structured fields and aggregates totals.
+- `find dir -type f -name "*.log"` walks directory trees (`-type d` for dirs, `-maxdepth N` for depth).
+- `xargs` turns stdin lines/words into arguments (`xargs -I {} cmd {}` substitutes per line).
+- `tar -cf archive.tar dir` creates an archive; `tar -tf` lists contents; `tar -xf` extracts files.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-awk-fields$cq$, $cq$theory_practice$cq$, $cq$Field Processing and Sums with awk$cq$, $cq$`awk` processes delimited records into fields `$1`, `$2`, ..., `$NF`:
+- `-F,` sets `,` as the field separator.
+- `NR` tracks the current line number (`NR > 1` skips a CSV header).
+- `END { ... }` runs once after all lines have been processed, ideal for printing accumulated totals.$cq$, $cq$Given `sales.csv` (`item,qty,price`):
+Use a single `awk -F,` command that skips row `1` (`NR > 1`), adds `$2 * $3` to `sum`, prints `$1, $2 * $3` for each item row, and prints `"TOTAL", sum` in an `END` block.$cq$, $cq$Write: `awk -F, 'NR > 1 { sum += $2 * $3; print $1, $2 * $3 } END { print "TOTAL", sum }' sales.csv`.$cq$, $cq$#!/usr/bin/env bash
+# Print item subtotals and grand TOTAL from sales.csv using awk$cq$, $cq$==> sales.csv <==
+item,qty,price
+Keyboard,2,50
+Mouse,4,25
+Cable,5,10$cq$, $cq$[{"type":"output","name":"Prints item subtotals and grand total","value":"Keyboard 100\\nMouse 100\\nCable 50\\nTOTAL 250"},{"type":"code","name":"Uses awk -F, with NR and END","value":"/\\bawk\\s+-F[\\s\\S]*NR[\\s\\S]*END\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-awk-find$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-find$cq$, $cq$theory_practice$cq$, $cq$Locating Files with find$cq$, $cq$`find` walks a directory tree and filters entries by type, name, or depth:
+- `find src -type f -name "*.ts"` locates all `.ts` files inside `src`.
+- `-type d` matches directories only.
+- `-maxdepth N` limits how many directory levels `find` descends.$cq$, $cq$Given the `src/` and `docs/` tree:
+1. Find all `.ts` files under `src`, piped through `sort`.
+2. Find directories under `src` with `-maxdepth 1 -type d`, piped through `sort`.$cq$, $cq$Run `find src -type f -name "*.ts" | sort` and `find src -maxdepth 1 -type d | sort`.$cq$, $cq$#!/usr/bin/env bash
+# Find all .ts files under src (sorted), then directories under src up to depth 1 (sorted)$cq$, $cq$==> src/index.ts <==
+export {}
+==> src/utils/log.ts <==
+export {}
+==> src/old.bak <==
+tmp
+==> docs/guide.md <==
+# Guide$cq$, $cq$[{"type":"output","name":"Prints sorted .ts files and src directories","value":"src/index.ts\\nsrc/utils/log.ts\\nsrc\\nsrc/utils"},{"type":"code","name":"Uses find with -name and -type","value":"/\\bfind\\b[\\s\\S]*-name\\b[\\s\\S]*-type\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-awk-find$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-tar-xargs$cq$, $cq$theory_practice$cq$, $cq$Batch Actions with xargs and tar$cq$, $cq$Connect file discovery to batch commands and archives:
+- `xargs` turns lines from stdin into arguments for a command (for example `find ... | xargs wc -w`).
+- `tar -cf backup.tar dir` creates an archive of `dir`.
+- `tar -tf backup.tar` lists archive entries; `tar -xf backup.tar` extracts them.$cq$, $cq$Given `bundle/`:
+1. Create `backup.tar` from `bundle` using `tar -cf backup.tar bundle`.
+2. List all files inside `backup.tar` sorted alphabetically (`tar -tf backup.tar | sort`).
+3. Find all `*.txt` files inside `bundle`, sort their paths, and pipe them to `xargs wc -w`.$cq$, $cq$Use `tar -cf backup.tar bundle`, `tar -tf backup.tar | sort`, and `find bundle -type f -name "*.txt" | sort | xargs wc -w`.$cq$, $cq$#!/usr/bin/env bash
+# Create backup.tar, list its contents sorted, and run wc -w on *.txt files via xargs$cq$, $cq$==> bundle/a.txt <==
+alpha
+==> bundle/b.txt <==
+beta
+==> bundle/skip.log <==
+ignore$cq$, $cq$[{"type":"expr","name":"Creates backup.tar archive","value":"$exists(\"backup.tar\")"},{"type":"output","name":"Lists archive entries and counts words in .txt files","value":"bundle/a.txt\\nbundle/b.txt\\nbundle/skip.log\\n1 bundle/a.txt\\n1 bundle/b.txt"},{"type":"code","name":"Uses tar and xargs","value":"/\\btar\\b[\\s\\S]*\\bxargs\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-awk-find$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-term-tools$cq$, $cq$mastery$cq$, $cq$Recap: Log Archive and Summary$cq$, $cq$Combine `tar`, `find`, `xargs`, and `awk` to archive logs and summarize server errors in one pass.$cq$, $cq$Given `logs/`:
+1. Archive the `logs` directory into `logs-backup.tar` with `tar -cf logs-backup.tar logs`.
+2. List the archive contents sorted (`tar -tf logs-backup.tar | sort`).
+3. Find only `*.log` files under `logs` (ignoring `notes.txt`), sort their paths, pipe into `xargs cat`, and use `awk` to count lines where `$1 >= 500` and print `"Errors:", count` in `END`.$cq$, $cq$In step 3: `find logs -type f -name "*.log" | sort | xargs cat | awk '$1 >= 500 { count++ } END { print "Errors:", count }'`.$cq$, $cq$#!/usr/bin/env bash
+# Archive logs/, list archive contents, and count >= 500 status lines across *.log files$cq$, $cq$==> logs/api.log <==
+200 /health
+500 /pay
+500 /pay
+==> logs/auth.log <==
+200 /login
+401 /login
+==> logs/notes.txt <==
+ignore me$cq$, $cq$[{"type":"expr","name":"Creates logs-backup.tar","value":"$exists(\"logs-backup.tar\")"},{"type":"output","name":"Lists archive entries and prints Errors: 2","value":"logs/api.log\\nlogs/auth.log\\nlogs/notes.txt\\nErrors: 2"},{"type":"code","name":"Uses tar, find, xargs, and awk","value":"/\\btar\\b[\\s\\S]*\\bfind\\b[\\s\\S]*\\bxargs\\b[\\s\\S]*\\bawk\\b/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$term-awk-find$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$term-scripting$cq$, $cq$Bash Scripting Fundamentals$cq$, $cq$## Bash Scripting Fundamentals
+- Assign without spaces (`APP="LogOps"`); double-quote expansions (`"$APP"`), use `'...'` for literals.
+- `${VAR:-default}` supplies a fallback; `$(cmd)` captures stdout; `$((a + b))` runs integer math.
+- `if [ -f "$file" ]; then ... elif ... else ... fi` branches on file tests and `-eq`/`-gt`/`=`/`-z`/`-n`.
+- `for x in a b c; do ...; done` and `while read -r line; do ...; done < file` iterate cleanly.
+- Functions use `local var="$1"` for scope and `return 0`/`return 1` for status codes.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-vars-subst$cq$, $cq$theory_practice$cq$, $cq$Variables, Quotes, and Command Substitution$cq$, $cq$Bash variables hold strings with **no spaces** around `=`:
+- `APP="LogOps"` assigns a variable; `"$APP"` expands it while `'$APP'` stays literal.
+- `${PORT:-8080}` provides a default if `PORT` is unset or empty.
+- `$(command)` captures a command's stdout; `$((a + b))` evaluates integer arithmetic.$cq$, $cq$1. Assign `APP="LogOps"` and `PORT="${PORT:-8080}"`.
+2. Capture `TODAY=$(date +%Y-%m-%d)`.
+3. Compute `WORKERS=$((2 + 3))`.
+4. Print `"$APP on :$PORT ($WORKERS workers) @ $TODAY"`.$cq$, $cq$Double-quote the final `echo` string so every `$VAR` expands cleanly.$cq$, $cq$#!/usr/bin/env bash
+# Define APP, PORT with default 8080, TODAY via date, WORKERS via arithmetic, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted status line","value":"LogOps on :8080 (5 workers) @ 2026-12-06"},{"type":"code","name":"Uses parameter default and command substitution","value":"/\\$\\{PORT:-8080\\}[\\s\\S]*\\$\\(date/"},{"type":"code","name":"Uses arithmetic expansion","value":"/\\$\\(\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-conditionals$cq$, $cq$theory_practice$cq$, $cq$Conditionals with if, elif, and test$cq$, $cq$Branch on file checks, numbers, and exit statuses with `if ... then ... elif ... else ... fi`:
+- File tests inside `[ ... ]`: `-f` regular file, `-d` directory, `-s` non-empty file, `-x` executable.
+- Numeric comparisons: `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le`.
+- Short-circuit `||` runs a fallback only when the left command exits non-zero.$cq$, $cq$1. If `[ -s data/ready.flag ]`, print `"FLAG OK"`.
+2. Set `COUNT=3`; using `if ... elif ... else`, print `"HIGH"` if `COUNT -gt 5`, `"MEDIUM"` if `COUNT -ge 3`, otherwise `"LOW"`.
+3. Test `[ -d missing ] || echo "DIR MISSING"`.$cq$, $cq$Keep spaces inside `[ ... ]`, e.g. `[ "$COUNT" -gt 5 ]`.$cq$, $cq$#!/usr/bin/env bash
+# Check data/ready.flag, classify COUNT=3, and check missing directory fallback$cq$, $cq$==> data/ready.flag <==
+yes$cq$, $cq$[{"type":"output","name":"Evaluates file, numeric, and fallback checks","value":"FLAG OK\\nMEDIUM\\nDIR MISSING"},{"type":"code","name":"Uses if/elif/fi","value":"/\\bif\\b[\\s\\S]*\\belif\\b[\\s\\S]*\\bfi\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-loops$cq$, $cq$theory_practice$cq$, $cq$Loops: for and while read$cq$, $cq$Iterate over lists, brace ranges, and file lines:
+- `for n in {1..3}; do ...; done` loops over `1`, `2`, `3`.
+- `while read -r line; do ...; done < file.txt` reads a file line by line without mangling backslashes.$cq$, $cq$Given `services.txt`:
+1. Use a `for` loop over `{1..3}` to print `step-1`, `step-2`, `step-3`.
+2. Use `while read -r svc; do ...; done < services.txt` to print `svc:<name>` for each service.$cq$, $cq$Inside the `while` loop, run `echo "svc:$svc"`.$cq$, $cq$#!/usr/bin/env bash
+# Print step-1..step-3, then read services.txt line by line$cq$, $cq$==> services.txt <==
+auth
+billing
+search$cq$, $cq$[{"type":"output","name":"Prints steps 1..3 and each service","value":"step-1\\nstep-2\\nstep-3\\nsvc:auth\\nsvc:billing\\nsvc:search"},{"type":"code","name":"Uses for and while read","value":"/\\bfor\\b[\\s\\S]*\\bwhile\\b[\\s\\S]*\\bread\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$term-functions$cq$, $cq$theory_practice$cq$, $cq$Functions, local, and Exit Codes$cq$, $cq$Group reusable logic into shell functions:
+```bash
+greet() {
+  local name="$1"
+  echo "Hi $name"
+  return 0
+}
+```
+- Positional arguments inside a function are `$1`, `$2`, ... (`$#` is the argument count).
+- `local` scopes a variable to the function.
+- `return 0` signals success; non-zero (`return 1`) signals failure for `&&` / `||` or `if`.$cq$, $cq$1. Define `require_file()` taking `$1` into `local path="$1"`.
+2. If `[ -f "$path" ]`, print `"FOUND: $path"` and `return 0`.
+3. Otherwise print `"MISSING: $path"` and `return 1`.
+4. Call `require_file config.yml`, then `require_file nope.yml || echo "handled"`.$cq$, $cq$Remember `require_file nope.yml || echo "handled"` ensures the script exits `0` after handling the missing file.$cq$, $cq$#!/usr/bin/env bash
+# Define require_file() with local and return, then test config.yml and nope.yml$cq$, $cq$==> config.yml <==
+port: 3000$cq$, $cq$[{"type":"output","name":"Prints FOUND, MISSING, and handled","value":"FOUND: config.yml\\nMISSING: nope.yml\\nhandled"},{"type":"code","name":"Defines function with local and return","value":"/\\blocal\\b[\\s\\S]*\\breturn\\b/"},{"type":"exitcode","name":"Exits 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-term-scripting$cq$, $cq$mastery$cq$, $cq$Challenge: Directory Health Checker$cq$, $cq$Combine functions, `local`, `find`, `wc -l`, `while read`, and arithmetic to audit project directories listed in a manifest file.$cq$, $cq$Given `targets.txt` (`src`, `docs`, `tests`):
+1. Define `check_dir()`:
+   - Store `local dir="$1"`.
+   - If `[ -d "$dir" ]`, count regular files inside with `local count=$(find "$dir" -type f | wc -l)`, print `"OK $dir ($count)"`, and `return 0`.
+   - Otherwise print `"FAIL $dir"` and `return 1`.
+2. Initialize `missing=0` and loop over `targets.txt` with `while read -r dir`.
+3. Call `check_dir "$dir" || missing=$((missing + 1))`.
+4. After the loop, print `"Missing: $missing"`.$cq$, $cq$Read `targets.txt` with `done < targets.txt` so `$missing` updates in the main shell rather than a subshell.$cq$, $cq$#!/usr/bin/env bash
+# Define check_dir(), loop over targets.txt, and print Missing count$cq$, $cq$==> targets.txt <==
+src
+docs
+tests
+==> src/app.sh <==
+echo ok
+==> docs/readme.md <==
+hi$cq$, $cq$[{"type":"output","name":"Reports directory file counts and 1 missing","value":"OK src (1)\\nOK docs (1)\\nFAIL tests\\nMissing: 1"},{"type":"code","name":"Uses check_dir function and while loop","value":"/\\bcheck_dir\\b[\\s\\S]*\\bwhile\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$term-env-http$cq$, $cq$Environment and HTTP CLI$cq$, $cq$## Environment and HTTP CLI
+- `export KEY=value` passes variables to child scripts and processes; `printenv KEY` reads them; `unset KEY` removes them.
+- `( ... )` runs commands in an isolated subshell so variable or directory changes never leak out.
+- `curl -s URL` fetches quietly; `-I` requests headers only; `-i` includes headers with body; `-X POST` sets the HTTP method.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-env-export$cq$, $cq$theory_practice$cq$, $cq$Environment Variables and Subshells$cq$, $cq$Shell variables stay local to the current shell unless exported:
+- `export VAR="value"` passes `VAR` into child scripts (`bash child.sh`).
+- `printenv VAR` prints a single environment variable; `unset VAR` removes it.
+- `( ... )` runs commands in an isolated **subshell** so variable or directory changes never leak back to the parent shell.$cq$, $cq$Given `child.sh` (which prints `child=$APP_MODE`):
+1. `export APP_MODE="staging"` and run `bash child.sh`.
+2. Run a subshell `( APP_MODE="temp"; echo "sub=$APP_MODE" )`.
+3. Print the parent shell's value with `printenv APP_MODE`, then `unset APP_MODE`.
+4. Verify it is unset by running `printenv APP_MODE || echo "UNSET"`.$cq$, $cq$Use `export APP_MODE="staging"`, `bash child.sh`, `( APP_MODE="temp"; echo "sub=$APP_MODE" )`, `printenv APP_MODE`, `unset APP_MODE`, and `printenv APP_MODE || echo "UNSET"`.$cq$, $cq$#!/usr/bin/env bash
+# Export APP_MODE, invoke child.sh, test a subshell override, printenv, unset, and verify UNSET$cq$, $cq$==> child.sh <==
+echo "child=$APP_MODE"$cq$, $cq$[{"type":"output","name":"Exports to child, isolates subshell, reads parent env, and confirms unset","value":"child=staging\\nsub=temp\\nstaging\\nUNSET"},{"type":"exitcode","name":"Exits 0","value":"0"},{"type":"code","name":"Uses export, subshell, and unset","value":"/\\bexport\\b[\\s\\S]*\\([\\s\\S]*\\bunset\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-env-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-curl-http$cq$, $cq$theory_practice$cq$, $cq$Inspecting HTTP Endpoints with curl$cq$, $cq$`curl` makes HTTP requests directly from the terminal:
+- `curl -s URL` fetches the response body silently.
+- `curl -s -I URL` requests HTTP response headers only.
+- `curl -s -X POST URL` sends a `POST` request (combine with `-H` for headers and `-d` for body).
+- Redirect output with `> file.json` to save a response payload.$cq$, $cq$1. Fetch `https://api.example.com/health` with `curl -s` and save the JSON response to `health.json`.
+2. Fetch headers from `https://api.example.com/health` with `curl -s -I` and pipe to `head -n 1`.
+3. Send a `POST` request to `https://api.example.com/deploy` with `curl -s -X POST`.$cq$, $cq$Redirect the first `curl` call with `> health.json`, pipe the `-I` call to `head -n 1`, and print the `-X POST` call.$cq$, $cq$#!/usr/bin/env bash
+# Save /health to health.json, print status header with -I, and send POST /deploy$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Saves health.json","value":"$file(\"health.json\") === '{\"status\":\"healthy\",\"uptime\":99.9}\\n'"},{"type":"includes","name":"Prints HTTP 200 status line","value":"HTTP/1.1 200 OK"},{"type":"includes","name":"Prints POST JSON response","value":"\"method\":\"POST\""},{"type":"code","name":"Uses curl -I and -X POST","value":"/\\bcurl\\b[\\s\\S]*-I[\\s\\S]*-X\\s+POST/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-env-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$recap-term-ops$cq$, $cq$mastery$cq$, $cq$Recap: Environment-Driven API Probe$cq$, $cq$Combine `export`, child scripts, `curl`, `grep`, and file checks (`[ -s ... ]`) to drive an HTTP health probe via environment configuration.$cq$, $cq$Given `probe.sh` (which uses `$API_URL` to save `status.json` and grep `"Ada"` from `/users`):
+1. `export API_URL="https://api.example.com"`.
+2. Run `bash probe.sh`.
+3. Check `[ -s status.json ]` and print `cat status.json`.$cq$, $cq$Export `API_URL="https://api.example.com"` before calling `bash probe.sh`, then `if [ -s status.json ]; then cat status.json; fi`.$cq$, $cq$#!/usr/bin/env bash
+# Export API_URL, run probe.sh, verify status.json is non-empty, and print it$cq$, $cq$==> probe.sh <==
+curl -s "${API_URL}/health" > status.json
+curl -s "${API_URL}/users" | grep -o "Ada"$cq$, $cq$[{"type":"expr","name":"Saves status.json from API_URL","value":"$file(\"status.json\") === '{\"status\":\"healthy\",\"uptime\":99.9}\\n'"},{"type":"output","name":"Prints Ada and health JSON","value":"Ada\\n{\"status\":\"healthy\",\"uptime\":99.9}"},{"type":"code","name":"Exports API_URL and runs probe.sh","value":"/\\bexport\\s+API_URL=[\\s\\S]*bash\\s+probe\\.sh/"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$term-env-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$term-reading$cq$, $cq$Project Reading$cq$, $cq$## Reading Existing Shell Projects
+- Start at the entry script (`main.sh`, `cli.sh`) and trace every `bash lib/...` or `./bin/...` call.
+- Check file permissions (`chmod +x`) when `./script.sh` fails with exit code `126`.
+- Verify field delimiters (`cut -d,`) and regex filters (`grep`) against real sample data files.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$term-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-Script CLI Tool$cq$, $cq$Real shell projects split helpers into separate files under `lib/` or `bin/` and invoke them from an entry script (`main.sh`):
+- Inspect the entry script first to see what arguments or environment variables it expects to pass.
+- Read the helper script to see how `$1`, `${1:-default}`, or exit codes behave.$cq$, $cq$Read `lib/greet.sh` and `main.sh`, then update `main.sh` so it runs `bash lib/greet.sh "CodeQuest"`.$cq$, $cq$Replace the comment in `main.sh` with `bash lib/greet.sh "CodeQuest"`.$cq$, $cq$==> main.sh <==
+#!/usr/bin/env bash
+# Read lib/greet.sh, then invoke it with argument "CodeQuest"
+
+==> lib/greet.sh <==
+#!/usr/bin/env bash
+TARGET="${1:-World}"
+echo "Hello, $TARGET!"$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Greets CodeQuest","value":"Hello, CodeQuest!"},{"type":"code","name":"Invokes lib/greet.sh","value":"/lib\\/greet\\.sh/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$term-reading-2$cq$, $cq$theory_practice$cq$, $cq$Tracing a Broken Pipeline$cq$, $cq$When a pipeline prints wrong columns or empty output, compare each command's flags against the actual input file format:
+- Check the delimiter in `cut -d...` against the separator in the CSV/TSV file.
+- Verify `grep` patterns match the exact row structure.$cq$, $cq$Inspect `metrics.csv` (`service,ms,status`) and fix the delimiter bug in `script.sh` so the pipeline prints `pay,500`.$cq$, $cq$`metrics.csv` is comma-separated (`,`), not colon-separated (`:`). Update `-d:` to `-d,`.$cq$, $cq$#!/usr/bin/env bash
+# Goal: print the failing service and status (pay,500)
+grep ",500$" metrics.csv | cut -d: -f1,3$cq$, $cq$==> metrics.csv <==
+service,ms,status
+auth,120,200
+pay,450,500
+search,80,200$cq$, $cq$[{"type":"output","name":"Outputs pay,500","value":"pay,500"},{"type":"code","name":"Uses comma delimiter","value":"/\\bcut\\s+-d,/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$term-reading-3$cq$, $cq$theory_practice$cq$, $cq$Debugging Permissions and Exit Codes$cq$, $cq$When executing `./bin/audit.sh` directly, the kernel checks execute permissions (`x`). Without execute bits, the shell exits with status `126` (`Permission denied`).$cq$, $cq$`script.sh` currently fails because `bin/audit.sh` is not executable (`644`).
+Fix `script.sh` by granting execute permissions (`chmod +x bin/audit.sh` or `chmod 755 bin/audit.sh`) before running `./bin/audit.sh`.$cq$, $cq$Add `chmod +x bin/audit.sh` on the line before `./bin/audit.sh`.$cq$, $cq$#!/usr/bin/env bash
+# Fails with 126 Permission denied until bin/audit.sh has execute permissions
+./bin/audit.sh$cq$, $cq$==> bin/audit.sh <==
+echo "AUDIT_OK"
+==> .cq-setup.sh <==
+chmod 644 bin/audit.sh$cq$, $cq$[{"type":"output","name":"Runs audit script cleanly","value":"AUDIT_OK"},{"type":"exitcode","name":"Exits 0","value":"0"},{"type":"expr","name":"bin/audit.sh is executable","value":"$perms(\"bin/audit.sh\") === \"755\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$term-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$term-reading-4$cq$, $cq$theory_practice$cq$, $cq$Extending a Log Filter Script$cq$, $cq$When extending an existing script (`lib/summary.sh`), preserve its existing inputs (`$1`) and output lines, and add new summary metrics cleanly with command substitution `$(...)`.$cq$, $cq$Read `cli.sh`, `lib/summary.sh`, and `events.log`.
+Update `lib/summary.sh` so after printing matching `$LEVEL` lines from `events.log`, it captures `COUNT=$(grep -c "$LEVEL" events.log)` and prints `"Count: $COUNT"`.$cq$, $cq$Keep `grep "$LEVEL" events.log`, then add `COUNT=$(grep -c "$LEVEL" events.log)` and `echo "Count: $COUNT"`.$cq$, $cq$==> cli.sh <==
+#!/usr/bin/env bash
+bash lib/summary.sh "ERROR"
+
+==> lib/summary.sh <==
+#!/usr/bin/env bash
+LEVEL="${1:-INFO}"
+grep "$LEVEL" events.log
+# Capture COUNT with grep -c and print "Count: $COUNT"$cq$, $cq$==> events.log <==
+2026-12-06 INFO boot
+2026-12-06 WARN disk 85%
+2026-12-06 ERROR db timeout
+2026-12-06 ERROR cache miss$cq$, $cq$[{"type":"output","name":"Prints matching ERROR lines and Count: 2","value":"2026-12-06 ERROR db timeout\\n2026-12-06 ERROR cache miss\\nCount: 2"},{"type":"code","name":"Uses grep -c","value":"/\\bgrep\\s+-c\\b/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$term-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$term-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `awk -F,`, `sort`, and file redirection to audit structured CSV records.
+- Chain `find`, `xargs`, `grep`, `sort`, `uniq -c`, and `tar` to triage logs and archive evidence.
+- Build reusable shell functions (`mkdir -p`, heredocs/redirection, `chmod`, `ln -s`) to scaffold projects cleanly.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-term-csv-audit$cq$, $cq$mastery$cq$, $cq$Challenge: CSV Payroll Audit$cq$, $cq$Combine `awk -F,`, `printf`, `sort`, and redirection to filter, format, sort, and total active payroll records from a CSV file.$cq$, $cq$Given `staff.csv` (`name,dept,salary,active`):
+1. Use `awk -F,` to keep rows where `$4 == "true"` and format each line with `printf "%s (%s): %s\n", $1, $2, $3`, pipe to `sort`, and save the result to `active_staff.txt`.
+2. Print `cat active_staff.txt`.
+3. Use `awk -F,` to sum `$3` for rows where `$4 == "true"` and print `"Total:", total` in `END`.$cq$, $cq$Use `awk -F, '$4 == "true" { printf "%s (%s): %s\n", $1, $2, $3 }' staff.csv | sort > active_staff.txt` for step 1.$cq$, $cq$#!/usr/bin/env bash
+# Filter active staff into sorted active_staff.txt, print it, then print Total active salary$cq$, $cq$==> staff.csv <==
+name,dept,salary,active
+Ada,eng,140,true
+Bob,sales,90,false
+Linus,eng,160,true
+Grace,ops,150,true$cq$, $cq$[{"type":"expr","name":"active_staff.txt contains 3 sorted active employees","value":"$file(\"active_staff.txt\") === \"Ada (eng): 140\\nGrace (ops): 150\\nLinus (eng): 160\\n\""},{"type":"output","name":"Prints sorted active staff and Total: 450","value":"Ada (eng): 140\\nGrace (ops): 150\\nLinus (eng): 160\\nTotal: 450"},{"type":"code","name":"Uses awk -F, and sort","value":"/\\bawk\\s+-F[\\s\\S]*\\bsort\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-term-log-triage$cq$, $cq$mastery$cq$, $cq$Challenge: Multi-Service Log Triage$cq$, $cq$Unite `find`, `xargs`, `grep`, `sort`, `uniq -c`, and `tar` to triage errors across multiple service logs while ignoring `.tmp` files.$cq$, $cq$Given `logs/` (`api.log`, `web.log`, `debug.tmp`):
+1. Find all `*.log` files under `logs`, sort their paths, run `xargs -I {} grep '\[ERROR\]' {}` to extract error lines, rank unique errors descending (`sort | uniq -c | sort -rn`), and write the result to `triage.txt`.
+2. Archive only the `*.log` files into `logs.tar` (`find logs -type f -name "*.log" | sort | xargs tar -cf logs.tar`).
+3. Print `triage.txt` with `cat`.$cq$, $cq$Single-quote `'\[ERROR\]'` in `grep` so `[` and `]` match literally instead of as a character class.$cq$, $cq$#!/usr/bin/env bash
+# Triage [ERROR] lines across *.log files into triage.txt, archive *.log into logs.tar, and print triage.txt$cq$, $cq$==> logs/api.log <==
+[INFO] start
+[ERROR] timeout /pay
+[ERROR] timeout /pay
+==> logs/web.log <==
+[WARN] slow /home
+[ERROR] 502 /api
+==> logs/debug.tmp <==
+[ERROR] ignore tmp$cq$, $cq$[{"type":"expr","name":"triage.txt ranks [ERROR] timeout /pay first","value":"($file(\"triage.txt\") || \"\").trim().split(\"\\n\").map(l => l.trim()).join(\"\\n\") === \"2 [ERROR] timeout /pay\\n1 [ERROR] 502 /api\""},{"type":"expr","name":"logs.tar archives only .log files","value":"($file(\"logs.tar\") || \"\").includes(\"logs/api.log\") && !($file(\"logs.tar\") || \"\").includes(\"debug.tmp\")"},{"type":"expr","name":"Outputs ranked errors","value":"$logs().map(l => l.trim()).join(\"\\n\") === \"2 [ERROR] timeout /pay\\n1 [ERROR] 502 /api\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-term-scaffold$cq$, $cq$mastery$cq$, $cq$Challenge: Project Scaffold Builder$cq$, $cq$Automate repetitive directory scaffolding with a shell function, a `for` loop, file generation, `chmod`, and symlinks.$cq$, $cq$1. Define `make_module()` taking `$1` into `local mod="$1"`:
+   - Create `app/$mod` using `mkdir -p`.
+   - Write `"# $mod module"` to `"app/$mod/README.md"`.
+   - Write `"echo \"Module $mod ready\""` to `"app/$mod/run.sh"` and set permissions to `755`.
+2. Loop `for mod in auth api worker; do make_module "$mod"; done`.
+3. Create symlink `app/default` pointing to `api` (`ln -s api app/default`).
+4. Enter `app/default` in a subshell and run `./run.sh`: `( cd app/default && ./run.sh )`.$cq$, $cq$Remember `ln -s api app/default` resolves `api` relative to `app/`, pointing directly to `app/api`!$cq$, $cq$#!/usr/bin/env bash
+# Define make_module(), scaffold auth/api/worker, link app/default -> api, and run ./run.sh inside app/default$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Creates all 3 module directories and READMEs","value":"$isDir(\"/workspace/app/auth\") && $isDir(\"/workspace/app/api\") && $isDir(\"/workspace/app/worker\") && $file(\"/workspace/app/api/README.md\") === \"# api module\\n\""},{"type":"expr","name":"Sets 755 permissions on every run.sh","value":"$perms(\"/workspace/app/auth/run.sh\") === \"755\" && $perms(\"/workspace/app/api/run.sh\") === \"755\" && $perms(\"/workspace/app/worker/run.sh\") === \"755\""},{"type":"output","name":"Runs default module via symlink","value":"Module api ready"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$term-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$term-final-project$cq$, $cq$Final Project: LogOps Toolkit$cq$, $cq$## Final Project: LogOps Toolkit
+- Split responsibilities across focused scripts: `logops.sh` (orchestrator), `bin/collect.sh`, `bin/summarize.sh`, and `bin/package.sh`.
+- Pass configuration via `export` and positional parameters (`$1`, `$2`).
+- Produce clean artifacts (`dist/errors.log`, `dist/report.txt`, and `logops-bundle.tar` with `600` permissions) while exiting `0`.$cq$ from public.courses where slug = $cq$terminal-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-term-logops$cq$, $cq$project$cq$, $cq$Final Project: LogOps Toolkit$cq$, $cq$Unite everything from **Terminal & Bash Fundamentals** into a multi-script **LogOps Toolkit**:
+- `logops.sh` (entry point): configures `LOG_DIR="logs"` and `OUT_DIR="dist"`, creates `dist/`, orchestrates the three worker scripts in `bin/`, and prints the final report.
+- `bin/collect.sh`: discovers `*.log` files (skipping `.tmp`), filters `ERROR` lines, and writes `dist/errors.log`.
+- `bin/summarize.sh`: writes `=== LogOps Report ===`, ranks failing endpoints by frequency (`awk` + `sort` + `uniq -c` + `sort -rn`), and appends `Total: N`.
+- `bin/package.sh`: bundles `dist/` into `logops-bundle.tar` and restricts permissions to `600`.$cq$, $cq$Complete the four scripts in the toolkit:
+1. `logops.sh`:
+   - `export LOG_DIR="logs"` and `export OUT_DIR="dist"`.
+   - Ensure `$OUT_DIR` exists with `mkdir -p "$OUT_DIR"`.
+   - Run `bash bin/collect.sh "$LOG_DIR" "$OUT_DIR/errors.log"`.
+   - Run `bash bin/summarize.sh "$OUT_DIR/errors.log" "$OUT_DIR/report.txt"`.
+   - Run `bash bin/package.sh "$OUT_DIR" "logops-bundle.tar"`.
+   - Print `cat "$OUT_DIR/report.txt"`.
+2. `bin/collect.sh`:
+   - Find all `*.log` files under `$1`, sort paths, filter `ERROR` lines per file using `xargs -I {} grep "ERROR" {}`, and write to `$2`.
+3. `bin/summarize.sh`:
+   - Write `"=== LogOps Report ==="` to `$2` (`>`).
+   - Extract field `$4` (endpoint) from `$1` with `awk`, pipe through `sort | uniq -c | sort -rn`, and append to `$2` (`>>`).
+   - Capture `COUNT=$(wc -l < "$1")` and append `"Total: $COUNT"` to `$2` (`>>`).
+4. `bin/package.sh`:
+   - Archive `$1` into `$2` with `tar -cf "$2" "$1"`.
+   - Restrict `$2` permissions to `600` with `chmod 600 "$2"`.$cq$, $cq$Capture `COUNT=$(wc -l < "$IN_FILE")` in its own variable assignment before `echo "Total: $COUNT" >> "$OUT_FILE"`.$cq$, $cq$==> logops.sh <==
+#!/usr/bin/env bash
+export LOG_DIR="logs"
+export OUT_DIR="dist"
+
+# Create $OUT_DIR, invoke collect.sh, summarize.sh, package.sh, and print report.txt
+
+==> bin/collect.sh <==
+#!/usr/bin/env bash
+SRC_DIR="$1"
+DEST_FILE="$2"
+# Find *.log files in $SRC_DIR, grep ERROR lines, and write to $DEST_FILE
+
+==> bin/summarize.sh <==
+#!/usr/bin/env bash
+IN_FILE="$1"
+OUT_FILE="$2"
+# Write === LogOps Report ===, ranked endpoint counts, and Total: N to $OUT_FILE
+
+==> bin/package.sh <==
+#!/usr/bin/env bash
+SRC_DIR="$1"
+ARCHIVE="$2"
+# Archive $SRC_DIR into $ARCHIVE and chmod 600 $ARCHIVE$cq$, $cq$==> logs/gateway.log <==
+2026-12-06 ERROR 502 /checkout
+2026-12-06 INFO 200 /health
+2026-12-06 ERROR 500 /pay
+==> logs/billing.log <==
+2026-12-06 ERROR 500 /pay
+2026-12-06 WARN 429 /invoice
+==> logs/scratch.tmp <==
+2026-12-06 ERROR 500 /ignore$cq$, $cq$[{"type":"expr","name":"Collects 3 ERROR lines into dist/errors.log excluding .tmp","value":"($file(\"dist/errors.log\") || \"\").trim().split(\"\\n\").length === 3 && !($file(\"dist/errors.log\") || \"\").includes(\"/ignore\")"},{"type":"expr","name":"Generates dist/report.txt with ranked endpoints and Total: 3","value":"($file(\"dist/report.txt\") || \"\").includes(\"=== LogOps Report ===\") && ($file(\"dist/report.txt\") || \"\").includes(\"2 /pay\") && ($file(\"dist/report.txt\") || \"\").includes(\"1 /checkout\") && ($file(\"dist/report.txt\") || \"\").includes(\"Total: 3\")"},{"type":"expr","name":"Creates logops-bundle.tar with 600 permissions","value":"$exists(\"logops-bundle.tar\") && $perms(\"logops-bundle.tar\") === \"600\" && ($file(\"logops-bundle.tar\") || \"\").includes(\"dist/report.txt\")"},{"type":"includes","name":"Prints final report","value":"Total: 3"},{"type":"exitcode","name":"Exits cleanly with 0","value":"0"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$term-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$terminal-intermediate$cq$, $cq$Intermediate Shell & Automation$cq$, $cq$Process signals, job control, cron scheduling, SSH workflows, regex mastery and defensive Bash scripting.$cq$, $cq$terminal$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$terminal$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$terminal-advanced$cq$, $cq$Advanced Systems & Process Ops$cq$, $cq$Systemd services, resource monitoring, network diagnostics, stream multiplexing and deployment pipelines.$cq$, $cq$terminal$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$terminal$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$terminal-expert$cq$, $cq$Expert Shell Engineering$cq$, $cq$POSIX portability, security hardening, performance profiling and automated CLI test harnesses.$cq$, $cq$terminal$cq$, $cq$expert$cq$ from public.paths where slug = $cq$terminal$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$powershell$cq$, $cq$PowerShell$cq$, $cq$Automate tasks and build ops tooling with modern PowerShell 7: cmdlets, the object pipeline, files & regex, JSON/CSV transforms, functions and error handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$powershell-fundamentals$cq$, $cq$PowerShell Fundamentals$cq$, $cq$PowerShell 7 basics, arrays & custom objects, the object pipeline, files & Select-String, strings & formatting, JSON/CSV pipelines, flow control, functions and the OpsReporter Suite.$cq$, $cq$powershell$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$powershell$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$ps-intro$cq$, $cq$PowerShell Basics$cq$, $cq$## PowerShell Basics
+- **Output & variables**: `Write-Output "Hello, $name"` sends objects down the pipeline; `Write-Host` prints directly to the console.
+- **Verb-Noun cmdlets**: PowerShell commands follow `Verb-Noun` naming (`Get-Date`, `Get-Service`, `Get-Process`) with `-Parameter` flags.
+- **Operators**: Use `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le`, `-like` (wildcards `*`, `?`), and `-and`, `-or`, `-not` instead of `==`, `>`, or `&&`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, PowerShell$cq$, $cq$PowerShell variables start with `$` and expand automatically inside double-quoted strings (`"..."`), while single-quoted strings (`'...'`) stay literal. Use `Write-Output` to emit text or objects to the output stream:
+```powershell
+$greeting = "Hello"
+Write-Output "$greeting, PowerShell!"
+```$cq$, $cq$Write a PowerShell script that:
+1. Assigns `"PowerShell 7"` to `$shell`.
+2. Prints `"PowerShell 7 Ready"` using `$shell` inside double quotes.
+3. Prints `"Welcome to CodeQuest"` on a second line.$cq$, $cq$Use `$shell = "PowerShell 7"` followed by `Write-Output "$shell Ready"` and `Write-Output "Welcome to CodeQuest"`.$cq$, $cq$# Define $shell and print both welcome lines
+$shell = ""$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"PowerShell 7 Ready\\nWelcome to CodeQuest"},{"type":"expr","name":"Sets $shell variable to PowerShell 7","value":"$var(\"shell\") === \"PowerShell 7\""},{"type":"code","name":"Uses Write-Output or Write-Host","value":"/\\b(Write-Output|Write-Host)\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-cmdlets-params$cq$, $cq$theory_practice$cq$, $cq$Cmdlets and Parameters$cq$, $cq$PowerShell commands—called **cmdlets**—follow a consistent `Verb-Noun` naming convention such as `Get-Date`, `Get-Service`, and `Get-Process`.
+
+Pass options with named `-Parameter` flags:
+```powershell
+Get-Date -Format "yyyy"
+Get-Service -Name "docker"
+```$cq$, $cq$Write a script that:
+1. Prints the current date formatted as `"yyyy-MM-dd"` using `Get-Date -Format "yyyy-MM-dd"`.
+2. Retrieves the `"nginx"` service using `Get-Service -Name "nginx"`.$cq$, $cq$Call `Get-Date -Format "yyyy-MM-dd"` on line 1 and `Get-Service -Name "nginx"` on line 2.$cq$, $cq$# Print formatted date and query the nginx service$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints yyyy-MM-dd date","value":"2026-12-06"},{"type":"includes","name":"Displays nginx service details","value":"NGINX Web Server"},{"type":"code","name":"Calls Get-Date with -Format","value":"/\\bGet-Date\\b[\\s\\S]*-Format\\b/i"},{"type":"code","name":"Calls Get-Service with -Name","value":"/\\bGet-Service\\b[\\s\\S]*-Name\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-operators$cq$, $cq$theory_practice$cq$, $cq$Comparison and Logical Operators$cq$, $cq$Because `>` and `<` are reserved for file redirection in shells, PowerShell uses hyphenated operators for comparisons and logic:
+- Equality & ordering: `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le`
+- Wildcard matching: `-like` (supports `*` and `?`)
+- Boolean logic: `-and`, `-or`, `-not`
+
+```powershell
+$ok = ($score -ge 80) -and ($role -like "dev-*")
+```$cq$, $cq$Given `$cpu = 78` and `$hostName = "prod-web-01"`:
+1. Compute `$isHealthy = ($cpu -lt 85) -and ($hostName -like "prod-*")`.
+2. Compute `$headroom = 100 - $cpu`.
+3. Output `$isHealthy`, then output `"Headroom: $headroom%"`.$cq$, $cq$Use `-lt` and `-like` inside parentheses joined by `-and`, then subtract `$cpu` from `100`.$cq$, $cq$$cpu = 78
+$hostName = "prod-web-01"
+
+# Compute $isHealthy and $headroom, then output both$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints True and Headroom percentage","value":"True\\nHeadroom: 22%"},{"type":"expr","name":"Evaluates $isHealthy as true and $headroom as 22","value":"$var(\"isHealthy\") === true && $var(\"headroom\") === 22"},{"type":"code","name":"Uses -lt, -like, and -and","value":"/-lt[\\s\\S]*-and[\\s\\S]*-like|-like[\\s\\S]*-and[\\s\\S]*-lt/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$ps-collections$cq$, $cq$Arrays, Hashtables and Custom Objects$cq$, $cq$## Arrays, Hashtables and Custom Objects
+- **Arrays & ranges**: `@(1, 2, 3)`, `1..5`, `$arr[0]`, `$arr[-1]`, `$arr.Count`, `$arr += 4`, and `-contains` / `-in`.
+- **Hashtables**: `$cfg = @{ Host = "api.local"; Port = 8443 }` with lookup `$cfg["Port"]`, `$cfg.Host`, and `$cfg.ContainsKey("Port")`.
+- **Custom objects**: `[pscustomobject]@{ Name = "web-01"; CPU = 42 }` creates ordered, pipeline-ready records.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-arrays-ranges$cq$, $cq$theory_practice$cq$, $cq$Arrays and Ranges$cq$, $cq$Create PowerShell arrays with `@(...)` or comma-separated values, and generate integer sequences with the range operator `..`:
+```powershell
+$ports = @(80, 443)
+$ports += 8080
+$nums = 1..5
+```
+Index from the front with `$ports[0]` or from the end with `$ports[-1]`. Check membership with `-contains` (`$ports -contains 443`) or `-in` (`443 -in $ports`), and read length via `.Count`.$cq$, $cq$1. Create `$ports = @(80, 443, 8080)` and append `8443` using `+=`.
+2. Create `$nums = 1..5`.
+3. Check `$hasHttps = $ports -contains 443`.
+4. Output `"Count=$($ports.Count) Last=$($ports[-1]) Range=$($nums.Count) HTTPS=$hasHttps"`.$cq$, $cq$Use `$ports += 8443`, `$nums = 1..5`, and `$($ports[-1])` inside double quotes.$cq$, $cq$$ports = @(80, 443, 8080)
+# Append 8443, build $nums = 1..5, check $hasHttps, and output summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints array count, last element, range length, and HTTPS flag","value":"Count=4 Last=8443 Range=5 HTTPS=True"},{"type":"expr","name":"$ports has 4 items and $nums has 5","value":"Array.isArray($var(\"ports\")) && $var(\"ports\").length === 4 && $var(\"nums\").length === 5"},{"type":"code","name":"Uses range operator and -contains","value":"/\\.\\.[\\s\\S]*-contains/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-hashtables$cq$, $cq$theory_practice$cq$, $cq$Hashtables and Lookups$cq$, $cq$Hashtables store key-value pairs using `@{ key = value }` syntax (separated by newlines or semicolons):
+```powershell
+$config = @{ Env = "prod"; Port = 8443 }
+$config.Env        # dot access
+$config["Port"]    # bracket lookup
+$config.ContainsKey("Env")
+```
+You can also inspect `$config.Count`, `$config.Keys`, and `$config.Values`.$cq$, $cq$1. Create a hashtable `$server` with keys `Host = "api.local"`, `Port = 8443`, and `TLS = $true`.
+2. Store `$hasTls = $server.ContainsKey("TLS")`.
+3. Output `"$($server.Host):$($server['Port']) TLS=$hasTls Keys=$($server.Count)"`.$cq$, $cq$Remember to wrap expressions like `$($server.Host)` and `$($server['Port'])` inside `$(...)` when interpolating inside double quotes.$cq$, $cq$# Create $server hashtable and output connection summary
+$server = @{}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted server summary","value":"api.local:8443 TLS=True Keys=3"},{"type":"expr","name":"$server hashtable has Host, Port, and TLS","value":"$var(\"server\") && $var(\"server\").Host === \"api.local\" && $var(\"server\").Port === 8443 && $var(\"hasTls\") === true"},{"type":"code","name":"Uses ContainsKey","value":"/\\.ContainsKey\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-custom-objects$cq$, $cq$theory_practice$cq$, $cq$Custom Objects$cq$, $cq$Unlike hashtables (which are key-value dictionaries), **`[pscustomobject]`** creates structured records with ordered properties that format cleanly into tables and flow naturally through the PowerShell pipeline:
+```powershell
+$node = [pscustomobject]@{
+  Name = "web-01"
+  CPU  = 42
+}
+```$cq$, $cq$Create an array `$nodes` containing two `[pscustomobject]` entries:
+1. `Name = "web-01"`, `Role = "frontend"`, `CPU = 42`
+2. `Name = "db-01"`, `Role = "database"`, `CPU = 81`
+
+Then output `$nodes` so PowerShell renders them as a table.$cq$, $cq$Wrap both `[pscustomobject]@{ ... }` items inside `@( ... )` and finish with `$nodes` or `Write-Output $nodes`.$cq$, $cq$# Build $nodes array of [pscustomobject] items and output it
+$nodes = @()$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Renders Name, Role, CPU headers","value":"Name"},{"type":"includes","name":"Includes web-01 row","value":"web-01"},{"type":"includes","name":"Includes db-01 row","value":"db-01"},{"type":"expr","name":"$nodes contains 2 custom objects","value":"Array.isArray($var(\"nodes\")) && $var(\"nodes\").length === 2 && $var(\"nodes\")[1].CPU === 81"},{"type":"code","name":"Uses [pscustomobject] cast","value":"/\\[pscustomobject\\]/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-ps-data$cq$, $cq$mastery$cq$, $cq$Challenge: Cluster Inventory Snapshot$cq$, $cq$Combine arrays, hashtables, and `[pscustomobject]` records to model structured infrastructure data cleanly.$cq$, $cq$1. Create `$cluster` as an array of 3 `[pscustomobject]` servers:
+   - `Name = "api-01"`, `Region = "us-east"`, `Cores = 4`, `Active = $true`
+   - `Name = "api-02"`, `Region = "us-west"`, `Cores = 8`, `Active = $true`
+   - `Name = "job-01"`, `Region = "eu-central"`, `Cores = 4`, `Active = $false`
+2. Create `$meta = @{ Env = "staging"; NodeCount = $cluster.Count }`.
+3. Compute `$totalCores` across the 3 nodes (`16`).
+4. Print `"Env=$($meta.Env) Nodes=$($meta.NodeCount) Cores=$totalCores"`, then output `$cluster`.$cq$, $cq$You can compute `$totalCores` with a `foreach ($n in $cluster)` loop or by summing `$cluster[0].Cores + $cluster[1].Cores + $cluster[2].Cores`.$cq$, $cq$# Build $cluster, $meta, $totalCores and print the snapshot$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints metadata summary line","value":"Env=staging Nodes=3 Cores=16"},{"type":"includes","name":"Renders cluster table with job-01","value":"job-01"},{"type":"expr","name":"Verifies $cluster, $meta, and $totalCores","value":"$var(\"cluster\").length === 3 && $var(\"meta\").Env === \"staging\" && $var(\"totalCores\") === 16"},{"type":"code","name":"Uses [pscustomobject]","value":"/\\[pscustomobject\\]/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$ps-pipeline$cq$, $cq$The Object Pipeline$cq$, $cq$## The Object Pipeline
+- **Filter**: `Where-Object { $_.Status -eq "Running" }` or simplified `Where-Object Status -eq "Running"`.
+- **Shape & sort**: `Select-Object -Property Name, @{Name="MB"; Expression={...}} -First 3` and `Sort-Object -Property CPU -Descending`.
+- **Transform & aggregate**: `ForEach-Object { ... }`, `Group-Object Status`, and `Measure-Object -Property CPU -Sum -Average -Maximum`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-where-object$cq$, $cq$theory_practice$cq$, $cq$Filtering with Where-Object$cq$, $cq$PowerShell pipes **objects**, not plain text. Use `Where-Object` (alias `where` or `?`) to filter objects in the pipeline using `$_` (the current pipeline item):
+```powershell
+Get-Service | Where-Object { $_.Status -eq "Running" }
+```
+For simple single-property checks, PowerShell also supports comparison statement syntax without braces:
+```powershell
+Get-Service | Where-Object Status -eq "Running"
+```$cq$, $cq$1. Store all running services in `$running` using `Get-Service | Where-Object { $_.Status -eq "Running" }`.
+2. Store high-CPU processes (`CPU -gt 10`) in `$busy` using `Get-Process | Where-Object { $_.CPU -gt 10 }`.
+3. Output `"Running=$($running.Count) Busy=$($busy.Count)"` and then output `$busy`.$cq$, $cq$Inside the `Where-Object { ... }` scriptblock, reference properties on `$_` such as `$_.Status` and `$_.CPU`.$cq$, $cq$# Filter running services into $running and high-CPU processes into $busy$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints Running=3 Busy=2","value":"Running=3 Busy=2"},{"type":"includes","name":"Includes postgres in busy processes","value":"postgres"},{"type":"includes","name":"Includes node in busy processes","value":"node"},{"type":"expr","name":"$running has 3 items and $busy has 2 items","value":"$var(\"running\").length === 3 && $var(\"busy\").length === 2"},{"type":"code","name":"Uses Where-Object","value":"/\\bWhere-Object\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-pipeline$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-select-sort$cq$, $cq$theory_practice$cq$, $cq$Shaping and Sorting with Select-Object and Sort-Object$cq$, $cq$Use `Sort-Object` to order pipeline objects and `Select-Object` to pick properties, slice results (`-First`, `-Last`), or add calculated columns:
+```powershell
+Get-Process |
+  Sort-Object -Property CPU -Descending |
+  Select-Object -First 2 -Property ProcessName, @{Name="MemMB"; Expression={[math]::Round($_.WorkingSet64 / 1000000, 0)}}
+```$cq$, $cq$Build a pipeline starting from `Get-Process`:
+1. Sort descending by `CPU` (`Sort-Object -Property CPU -Descending`).
+2. Select the top 3 items (`-First 3`) with properties:
+   - `ProcessName`
+   - `CPU`
+   - A calculated property `MemMB` equal to `[math]::Round($_.WorkingSet64 / 1000000, 0)`
+3. Store the result in `$top` and output `$top`.$cq$, $cq$Pass `ProcessName, CPU, @{Name="MemMB"; Expression={[math]::Round($_.WorkingSet64 / 1000000, 0)}}` to `Select-Object -First 3 -Property ...`.$cq$, $cq$# Sort Get-Process by CPU descending and select top 3 with MemMB
+$top = @()
+$top$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Shows MemMB column","value":"MemMB"},{"type":"includes","name":"Top process is postgres (256 MB)","value":"256"},{"type":"expr","name":"$top has 3 items ordered by CPU descending","value":"$var(\"top\").length === 3 && $var(\"top\")[0].ProcessName === \"postgres\" && $var(\"top\")[0].MemMB === 256 && $var(\"top\")[2].ProcessName === \"dotnet\""},{"type":"code","name":"Uses Sort-Object and Select-Object","value":"/\\bSort-Object\\b[\\s\\S]*\\bSelect-Object\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-pipeline$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-foreach-object$cq$, $cq$theory_practice$cq$, $cq$Transforming with ForEach-Object$cq$, $cq$`ForEach-Object` (alias `foreach` or `%`) runs a scriptblock for every object passing through the pipeline, with `$_` (or `$PSItem`) representing the current item:
+```powershell
+1..3 | ForEach-Object { "Item #$_" }
+```
+Unlike `Select-Object`, `ForEach-Object` can emit formatted strings, run calculations, or build custom objects per item.$cq$, $cq$Pipe `Get-Service` into `Sort-Object Name`, then pipe into `ForEach-Object` to emit a string formatted as `"$($_.Name): $($_.Status)"` for each service. Store the list in `$lines` and output `$lines`.$cq$, $cq$Write `$lines = Get-Service | Sort-Object Name | ForEach-Object { "$($_.Name): $($_.Status)" }` then `$lines`.$cq$, $cq$# Format each service sorted by Name into "name: status"
+$lines = @()
+$lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all 4 services sorted alphabetically","value":"docker: Running\\nnginx: Running\\npostgresql: Running\\nredis: Stopped"},{"type":"expr","name":"$lines contains 4 formatted strings","value":"Array.isArray($var(\"lines\")) && $var(\"lines\").length === 4 && $var(\"lines\")[3] === \"redis: Stopped\""},{"type":"code","name":"Uses ForEach-Object","value":"/\\bForEach-Object\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-pipeline$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ps-group-measure$cq$, $cq$theory_practice$cq$, $cq$Grouping and Measuring with Group-Object and Measure-Object$cq$, $cq$PowerShell makes aggregation a one-liner:
+- `Group-Object -Property Status` groups items by property value and emits objects with `Count`, `Name`, and `Group`.
+- `Measure-Object -Property CPU -Sum -Average -Maximum -Minimum` calculates numeric statistics across pipeline items.$cq$, $cq$1. Group `Get-Service` by `Status` into `$groups` (`Get-Service | Group-Object Status`).
+2. Measure `Get-Process` on `CPU` with `-Sum -Maximum` into `$stats`.
+3. Print `"MaxCPU=$($stats.Maximum) SumCPU=$([math]::Round($stats.Sum, 2))"`.
+4. Output `$groups | Select-Object Name, Count`.$cq$, $cq$Access `$stats.Maximum` and `$stats.Sum` on the single object returned by `Measure-Object`.$cq$, $cq$# Group services by Status and measure process CPU$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints MaxCPU=24.1 SumCPU=50","value":"MaxCPU=24.1 SumCPU=50"},{"type":"includes","name":"Shows Running group count 3","value":"Running"},{"type":"includes","name":"Shows Stopped group count 1","value":"Stopped"},{"type":"expr","name":"$groups has 2 groups and $stats.Sum is 50","value":"$var(\"groups\").length === 2 && Math.abs($var(\"stats\").Sum - 50) < 0.001 && $var(\"stats\").Maximum === 24.1"},{"type":"code","name":"Uses Group-Object and Measure-Object","value":"/\\bGroup-Object\\b[\\s\\S]*\\bMeasure-Object\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-pipeline$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-ps-pipeline$cq$, $cq$mastery$cq$, $cq$Recap: Process Resource Triage$cq$, $cq$Combine `Where-Object`, `Sort-Object`, `Select-Object`, and `Measure-Object` into a complete pipeline triage report.$cq$, $cq$1. Starting from `Get-Process`, keep processes with `CPU -ge 5`.
+2. Sort them descending by `WorkingSet64`.
+3. Select `ProcessName`, `CPU`, and a calculated `MemMB` (`[math]::Round($_.WorkingSet64 / 1000000, 0)`), saving the result into `$topProcs`.
+4. Compute `$totalCpu = ($topProcs | Measure-Object CPU -Sum).Sum`.
+5. Output `"Count=$($topProcs.Count) TotalCPU=$totalCpu"`, then output `$topProcs`.$cq$, $cq$Notice `($topProcs | Measure-Object CPU -Sum).Sum` runs a sub-pipeline and grabs `.Sum` directly!$cq$, $cq$# Filter CPU >= 5, sort by WorkingSet64 descending, select ProcessName/CPU/MemMB, and summarize$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints Count=3 TotalCPU=45.4","value":"Count=3 TotalCPU=45.4"},{"type":"includes","name":"Lists postgres first","value":"postgres"},{"type":"expr","name":"Verifies 3 filtered processes and TotalCPU 45.4","value":"$var(\"topProcs\").length === 3 && $var(\"topProcs\")[0].ProcessName === \"postgres\" && Math.abs($var(\"totalCpu\") - 45.4) < 0.001"},{"type":"code","name":"Chains Where-Object, Sort-Object, Select-Object, and Measure-Object","value":"/\\bWhere-Object\\b[\\s\\S]*\\bSort-Object\\b[\\s\\S]*\\bSelect-Object\\b[\\s\\S]*\\bMeasure-Object\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-pipeline$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$ps-files$cq$, $cq$Files, Content and Search$cq$, $cq$## Files, Content and Search
+- **Browse & paths**: `Get-ChildItem -Path "src" -Filter "*.ps1" -Recurse`, `Test-Path`, `Join-Path`, `Split-Path`, and `New-Item`.
+- **Read & write**: `Get-Content -Path "app.log" -Tail 5` (`-Raw` for a single string), `Set-Content` (overwrite), `Add-Content` (append).
+- **Search**: `Select-String -Pattern "ERROR" -Path "logs/app.log"` returns match objects with `.LineNumber`, `.Line`, and `.Filename`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-filesystem$cq$, $cq$theory_practice$cq$, $cq$Navigating Files and Directories$cq$, $cq$PowerShell uses consistent cmdlets for filesystem navigation and path operations:
+- `Get-ChildItem -Path "src" -Filter "*.ps1"` lists files matching a wildcard filter (add `-Recurse`, `-File`, or `-Directory` as needed).
+- `New-Item -Path "out" -ItemType Directory` creates folders (or `-ItemType File`).
+- `Test-Path "out"` returns `$true` or `$false`.
+- `Join-Path "out" "app.log"` joins path segments safely.$cq$, $cq$1. List `.ps1` files inside `"src"` using `Get-ChildItem -Path "src" -Filter "*.ps1"`, saving into `$scripts`.
+2. Create a directory `"out"` using `New-Item -Path "out" -ItemType Directory`.
+3. Check `$exists = Test-Path "out"` and build `$logPath = Join-Path "out" "app.log"`.
+4. Output `"Scripts=$($scripts.Count) OutExists=$exists Log=$logPath"`.$cq$, $cq$Quote `"src"`, `"*.ps1"`, and `"out"` when passing paths or wildcard patterns to cmdlets.$cq$, $cq$# List .ps1 files in src, create out directory, and print path summary$cq$, $cq$==> src/app.ps1 <==
+Write-Output "app"
+==> src/lib.ps1 <==
+Write-Output "lib"
+==> docs/readme.md <==
+# Docs$cq$, $cq$[{"type":"output","name":"Prints script count, out folder check, and joined path","value":"Scripts=2 OutExists=True Log=out\\app.log"},{"type":"expr","name":"Creates directory out in workspace","value":"$isDir(\"out\") && $var(\"scripts\").length === 2"},{"type":"code","name":"Uses Get-ChildItem, New-Item, Test-Path, and Join-Path","value":"/\\bGet-ChildItem\\b[\\s\\S]*\\bNew-Item\\b[\\s\\S]*\\bTest-Path\\b[\\s\\S]*\\bJoin-Path\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-content-io$cq$, $cq$theory_practice$cq$, $cq$Reading and Writing File Content$cq$, $cq$Read text files line-by-line with `Get-Content` (or pass `-Raw` for a single string, `-TotalCount` for the head, `-Tail` for the end):
+```powershell
+$last = Get-Content -Path "notes.txt" -Tail 2
+$last | Set-Content -Path "summary.txt"
+Add-Content -Path "summary.txt" -Value "DONE"
+```
+`Set-Content` overwrites the target file, while `Add-Content` appends new lines.$cq$, $cq$1. Read the last 2 lines of `"notes.txt"` using `Get-Content -Path "notes.txt" -Tail 2` into `$tail`.
+2. Write `$tail` to `"summary.txt"` using `Set-Content`.
+3. Append `"DONE"` to `"summary.txt"` using `Add-Content`.
+4. Output the contents of `"summary.txt"` via `Get-Content -Path "summary.txt"`.$cq$, $cq$Pass `-Path "summary.txt"` and `-Value $tail` to `Set-Content` (or pipe `$tail | Set-Content -Path "summary.txt"`).$cq$, $cq$# Read last 2 lines of notes.txt, write summary.txt, append DONE, and output$cq$, $cq$==> notes.txt <==
+line 1: boot
+line 2: init
+line 3: migrate
+line 4: ready
+line 5: healthy$cq$, $cq$[{"type":"output","name":"Prints the last 2 lines followed by DONE","value":"line 4: ready\\nline 5: healthy\\nDONE"},{"type":"expr","name":"Writes summary.txt with 3 lines","value":"$exists(\"summary.txt\") && $file(\"summary.txt\").trim().split(\"\\n\").length === 3"},{"type":"code","name":"Uses Get-Content, Set-Content, and Add-Content","value":"/\\bGet-Content\\b[\\s\\S]*\\bSet-Content\\b[\\s\\S]*\\bAdd-Content\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-select-string$cq$, $cq$theory_practice$cq$, $cq$Searching Text with Select-String$cq$, $cq$`Select-String` searches files or piped lines using regex patterns (or literal text with `-SimpleMatch`) and emits structured match objects with `.LineNumber`, `.Line`, `.Filename`, and `.Pattern`:
+```powershell
+Select-String -Pattern "ERROR" -Path "logs/app.log"
+```$cq$, $cq$1. Search `"logs/app.log"` for `"ERROR"` using `Select-String -Pattern "ERROR" -Path "logs/app.log"`.
+2. Pipe the matches to `ForEach-Object` to format each match as `"L$($_.LineNumber): $($_.Line)"`.
+3. Store the formatted lines in `$matches` and output `$matches`.$cq$, $cq$Wrap `$_.LineNumber` and `$_.Line` inside `$(...)` in the double-quoted string: `"L$($_.LineNumber): $($_.Line)"`.$cq$, $cq$# Search logs/app.log for ERROR and format as "L<num>: <line>"
+$matches = @()
+$matches$cq$, $cq$==> logs/app.log <==
+2026-12-06 INFO  Server listening on 8080
+2026-12-06 WARN  Slow query 410ms
+2026-12-06 ERROR Database connection timeout
+2026-12-06 INFO  Retrying connection
+2026-12-06 ERROR Cache authentication failed$cq$, $cq$[{"type":"output","name":"Prints both ERROR lines with line numbers","value":"L3: 2026-12-06 ERROR Database connection timeout\\nL5: 2026-12-06 ERROR Cache authentication failed"},{"type":"expr","name":"Finds exactly 2 ERROR matches","value":"Array.isArray($var(\"matches\")) && $var(\"matches\").length === 2"},{"type":"code","name":"Uses Select-String","value":"/\\bSelect-String\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-ps-files$cq$, $cq$mastery$cq$, $cq$Challenge: Log Archive and Error Extractor$cq$, $cq$Combine `Get-ChildItem`, `Select-String`, `ForEach-Object`, and `Set-Content` to scan a log directory and build an error digest file.$cq$, $cq$1. List all `*.log` files in `"logs"` using `Get-ChildItem -Path "logs" -Filter "*.log"`.
+2. For each file, run `Select-String -Pattern "ERROR|CRITICAL" -Path "logs/$($file.Name)"` and collect formatted lines `"$($_.Filename):$($_.LineNumber) $($_.Line)"` into `$report`.
+3. Save `$report` to `"reports/errors.txt"` using `Set-Content`.
+4. Output `"TotalErrors=$($report.Count)"` and `$report`.$cq$, $cq$Use a `foreach ($file in (Get-ChildItem -Path "logs" -Filter "*.log"))` loop and append matches with `$report += ...`!$cq$, $cq$# Scan logs/*.log for ERROR or CRITICAL lines, write reports/errors.txt, and print count
+$report = @()$cq$, $cq$==> logs/api.log <==
+INFO Request /health 200
+ERROR Timeout calling auth
+WARN Retry 1
+==> logs/worker.log <==
+INFO Job started
+CRITICAL Queue disconnected
+ERROR Failed job #44$cq$, $cq$[{"type":"output","name":"Prints TotalErrors=3 and all 3 formatted lines","value":"TotalErrors=3\\napi.log:2 ERROR Timeout calling auth\\nworker.log:2 CRITICAL Queue disconnected\\nworker.log:3 ERROR Failed job #44"},{"type":"expr","name":"Writes reports/errors.txt with 3 lines","value":"$exists(\"reports/errors.txt\") && $file(\"reports/errors.txt\").trim().split(\"\\n\").length === 3"},{"type":"code","name":"Uses Get-ChildItem, Select-String, and Set-Content","value":"/\\bGet-ChildItem\\b[\\s\\S]*\\bSelect-String\\b[\\s\\S]*\\bSet-Content\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-files$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$ps-strings-env$cq$, $cq$Strings, Formatting and Environment$cq$, $cq$## Strings, Formatting and Environment
+- **String methods & ops**: `.Trim()`, `.ToUpper()`, `.ToLower()`, `.Replace("a", "b")`, `-split`, `-join`, `-match`, `-replace @("old", "new")`.
+- **Formatting**: `"{0:N2}" -f 3.14159`, `"{0} ({1})" -f @($name, $role)`, `Format-Table`, `Format-List`, and `Out-String`.
+- **Environment**: Read and set `$env:USERNAME`, `$env:APP_ENV = "prod"`, `$PWD`, `$HOME`, and `Get-Location`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-strings-regex$cq$, $cq$theory_practice$cq$, $cq$String Methods, Split, Join and Regex$cq$, $cq$PowerShell gives you both .NET string methods and dedicated string operators:
+- Methods: `.Trim()`, `.ToUpper()`, `.ToLower()`, `.Replace("old", "new")`, `.Contains("x")`, `.StartsWith("x")`
+- Operators: `-split ","`, `-join " | "`, `-match "regex"`, `-replace @("pattern", "replacement")`
+
+```powershell
+$clean = ("  a, b ,c  ".Trim() -split "," | ForEach-Object { $_.Trim() }) -join "-"
+```$cq$, $cq$Given `$raw = "  alpha, beta , gamma  "`:
+1. Trim `$raw`, split on `","`, trim each item via `ForEach-Object { $_.Trim() }`, and join with `" | "` into `$joined`.
+2. Replace `"beta"` with `"BETA"` using `.Replace("beta", "BETA")` into `$final`.
+3. Check `$hasBeta = $final -match "BETA"`.
+4. Output `$final` and `"HasBeta=$hasBeta"`.$cq$, $cq$Wrap the split/trim pipeline in parentheses `(...) -join " | "` so `-join` receives the full array of trimmed strings.$cq$, $cq$$raw = "  alpha, beta , gamma  "
+# Normalize $raw into $joined, replace beta with BETA into $final, check -match, and output$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints normalized string and match result","value":"alpha | BETA | gamma\\nHasBeta=True"},{"type":"expr","name":"Computes $final and $hasBeta","value":"$var(\"final\") === \"alpha | BETA | gamma\" && $var(\"hasBeta\") === true"},{"type":"code","name":"Uses -split, -join, and -match","value":"/-split[\\s\\S]*-join[\\s\\S]*-match/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-strings-env$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-format-table$cq$, $cq$theory_practice$cq$, $cq$Formatting with -f and Format-Table$cq$, $cq$Format strings cleanly with the `-f` format operator:
+```powershell
+"{0:N1}%" -f 98.456              # 98.5%
+"{0} ({1})" -f @("web-01", "OK") # web-01 (OK)
+```
+For object streams, `Format-Table` (alias `ft`) and `Format-List` (alias `fl`) control which columns appear in console output.$cq$, $cq$1. Format `$uptime = 99.946` to 2 decimal places using `"{0:N2}%" -f $uptime` into `$pct`.
+2. Format `$label = "{0} -> {1}" -f @("SLA", $pct)`.
+3. Output `$label`.
+4. Pipe `Get-Service | Sort-Object Name` into `Format-Table Name, Status`.$cq$, $cq$Pass `@("SLA", $pct)` as the array right-hand side of `-f` when there are two placeholders `{0}` and `{1}`.$cq$, $cq$$uptime = 99.946
+# Format $pct, $label, and display services with Format-Table$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints formatted SLA percentage","value":"SLA -> 99.95%"},{"type":"includes","name":"Renders Name and Status table","value":"docker"},{"type":"nocode","name":"Does not include DisplayName in Format-Table","value":"/Format-Table[\\s\\S]*DisplayName/i"},{"type":"code","name":"Uses -f operator and Format-Table","value":"/-f[\\s\\S]*\\bFormat-Table\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-strings-env$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-env-vars$cq$, $cq$theory_practice$cq$, $cq$Environment Variables and Locations$cq$, $cq$PowerShell exposes environment variables through the `$env:` namespace (`$env:USERNAME`, `$env:OS`, `$env:PWSH_VERSION`) and lets you assign new ones for the current session:
+```powershell
+$env:APP_ENV = "production"
+```
+Built-in automatic variables `$PWD` and `$HOME` (and `Get-Location`) tell you where your script is running.$cq$, $cq$1. Set `$env:APP_ENV = "production"`.
+2. Read `$user = $env:USERNAME` and `$ver = $env:PWSH_VERSION`.
+3. Capture the current path from `(Get-Location).Path` into `$loc`.
+4. Output `"$user@$($env:APP_ENV) pwsh=$ver cwd=$loc"`.$cq$, $cq$Use `$env:APP_ENV = "production"` and `(Get-Location).Path` (note the parentheses around `Get-Location`).$cq$, $cq$# Set APP_ENV and print environment + current location summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints user, APP_ENV, pwsh version, and cwd","value":"dev@production pwsh=7.4 cwd=C:\\workspace"},{"type":"expr","name":"Sets APP_ENV in environment","value":"$env(\"APP_ENV\") === \"production\""},{"type":"code","name":"Uses $env: and Get-Location","value":"/\\$env:APP_ENV[\\s\\S]*\\bGet-Location\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-strings-env$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-ps-strings$cq$, $cq$mastery$cq$, $cq$Recap: Release Tag Normalizer$cq$, $cq$Combine string normalization, `-match`, `ForEach-Object`, `-f`, and `-join` to sanitize deployment tags.$cq$, $cq$Given `$tags = @("  v1.2.0-rc1 ", " v1.2.0-prod ", " v1.3.0-dev ", " v2.0.0-prod ")`:
+1. Trim and uppercase every tag using `.Trim().ToUpper()`.
+2. Keep only tags matching `"PROD|RC"` via `Where-Object { $_ -match "PROD|RC" }`.
+3. Store the filtered tags in `$valid`, and format each with `"[{0}]" -f $_`.
+4. Join them with `", "` into `$summary` and output `"Count=$($valid.Count) Tags=$summary"`.$cq$, $cq$Notice inside `Where-Object { $_ -match "PROD|RC" }`, `$_` already holds the trimmed uppercase string from the previous `ForEach-Object` stage!$cq$, $cq$$tags = @("  v1.2.0-rc1 ", " v1.2.0-prod ", " v1.3.0-dev ", " v2.0.0-prod ")
+# Normalize, filter PROD|RC, format, join, and output$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Count=3 and formatted release tags","value":"Count=3 Tags=[V1.2.0-RC1], [V1.2.0-PROD], [V2.0.0-PROD]"},{"type":"expr","name":"$valid holds 3 normalized tags","value":"$var(\"valid\").length === 3 && $var(\"valid\")[1] === \"V1.2.0-PROD\""},{"type":"code","name":"Uses -match, -f, and -join","value":"/-match[\\s\\S]*-f[\\s\\S]*-join/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-strings-env$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$ps-formats$cq$, $cq$JSON and CSV Pipelines$cq$, $cq$## JSON and CSV Pipelines
+- **JSON**: `Get-Content "config.json" -Raw | ConvertFrom-Json` parses JSON into PowerShell objects; `ConvertTo-Json -Compress` serializes back.
+- **CSV**: `Import-Csv "inventory.csv"` loads rows as objects (`-Delimiter ";"` supported); `Export-Csv "out.csv" -NoTypeInformation` writes CSV cleanly.
+- **Combine**: Pipe `Import-Csv` through `Where-Object`, `Select-Object`, `Group-Object`, and `ConvertTo-Json` for instant ETL pipelines.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-json$cq$, $cq$theory_practice$cq$, $cq$Working with JSON Pipelines$cq$, $cq$PowerShell natively converts between JSON text and objects:
+- `Get-Content -Path "config.json" -Raw | ConvertFrom-Json` parses JSON into PowerShell objects.
+- `ConvertTo-Json -Compress` serializes objects back into compact JSON.$cq$, $cq$1. Load `"config.json"` using `Get-Content -Path "config.json" -Raw | ConvertFrom-Json` into `$cfg`.
+2. Extract the names of enabled features into `$enabled = $cfg.features | Where-Object { $_.enabled } | Select-Object -ExpandProperty name`.
+3. Build `$summary = [pscustomobject]@{ app = $cfg.app; port = $cfg.port; activeFeatures = $enabled }`.
+4. Convert `$summary` to compact JSON (`ConvertTo-Json -Compress`), save it to `"summary.json"` with `Set-Content`, and output the JSON string.$cq$, $cq$Use `Select-Object -ExpandProperty name` to turn feature objects into plain string names!$cq$, $cq$# Parse config.json, filter enabled features, and write compact JSON to summary.json$cq$, $cq$==> config.json <==
+{
+  "app": "billing-api",
+  "port": 8080,
+  "features": [
+    { "name": "webhooks", "enabled": true },
+    { "name": "legacy-xml", "enabled": false },
+    { "name": "audit-log", "enabled": true }
+  ]
+}$cq$, $cq$[{"type":"expr","name":"Prints valid JSON with 2 activeFeatures","value":"(() => { const d = JSON.parse($out()); return d.app === \"billing-api\" && d.port === 8080 && JSON.stringify(d.activeFeatures) === '[\"webhooks\",\"audit-log\"]'; })()"},{"type":"expr","name":"Writes summary.json to workspace","value":"$exists(\"summary.json\") && JSON.parse($file(\"summary.json\")).activeFeatures.length === 2"},{"type":"code","name":"Uses ConvertFrom-Json and ConvertTo-Json","value":"/\\bConvertFrom-Json\\b[\\s\\S]*\\bConvertTo-Json\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-formats$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-csv$cq$, $cq$theory_practice$cq$, $cq$Processing CSV Data$cq$, $cq$`Import-Csv` parses a CSV file into objects whose properties match the header columns. Filter, transform, and sort them just like any pipeline object, then write the result back with `Export-Csv -NoTypeInformation`:
+```powershell
+Import-Csv -Path "inventory.csv" |
+  Where-Object { $_.Stock -gt 0 } |
+  Export-Csv -Path "in_stock.csv" -NoTypeInformation
+```$cq$, $cq$1. Import `"inventory.csv"` using `Import-Csv`.
+2. Keep only items where `Stock -gt 0`.
+3. Select `Sku`, `Name`, and a calculated `TotalValue` equal to `$_.Price * $_.Stock`.
+4. Sort descending by `TotalValue`, store in `$result`, export to `"in_stock.csv"` with `Export-Csv -Path "in_stock.csv" -NoTypeInformation`, and output `$result`.$cq$, $cq$Remember `Select-Object -Property Sku, Name, @{Name="TotalValue"; Expression={$_.Price * $_.Stock}}` before `Sort-Object -Property TotalValue -Descending`.$cq$, $cq$# Import inventory.csv, filter Stock > 0, add TotalValue, sort descending, and export to in_stock.csv$cq$, $cq$==> inventory.csv <==
+Sku,Name,Price,Stock
+KB-1,Keyboard,80,3
+MN-2,Monitor,300,0
+MS-3,Mouse,40,5
+DK-4,Dock,150,2$cq$, $cq$[{"type":"includes","name":"Includes Dock with TotalValue 300 first","value":"Dock"},{"type":"nocode","name":"Does not hardcode Monitor in solution","value":"/Monitor/"},{"type":"expr","name":"Excludes out-of-stock Monitor and sorts descending","value":"$var(\"result\").length === 3 && $var(\"result\")[0].Sku === \"DK-4\" && $var(\"result\")[0].TotalValue === 300 && $var(\"result\")[2].TotalValue === 200"},{"type":"expr","name":"Writes in_stock.csv with header and 3 rows","value":"$exists(\"in_stock.csv\") && $file(\"in_stock.csv\").trim().split(\"\\n\").length === 4"},{"type":"code","name":"Uses Import-Csv and Export-Csv","value":"/\\bImport-Csv\\b[\\s\\S]*\\bExport-Csv\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-formats$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$recap-ps-formats$cq$, $cq$mastery$cq$, $cq$Recap: CSV-to-JSON Revenue Bridge$cq$, $cq$PowerShell shines as a data bridge: read structured CSV rows with `Import-Csv`, aggregate them with `Group-Object` and `Measure-Object`, and emit JSON with `ConvertTo-Json`.$cq$, $cq$1. Import `"orders.csv"` with `Import-Csv`.
+2. Group rows by `Region` using `Group-Object -Property Region`.
+3. Transform each group with `ForEach-Object` into `[pscustomobject]@{ Region = $_.Name; Orders = $_.Count; Revenue = ($_.Group | Measure-Object Amount -Sum).Sum }`.
+4. Sort by `Region` ascending into `$summary`.
+5. Convert `$summary` to compact JSON (`ConvertTo-Json -InputObject $summary -Compress`), save to `"revenue.json"`, and output the JSON string.$cq$, $cq$Access `$_.Group` on each `Group-Object` output item and pipe it to `Measure-Object -Property Amount -Sum`.$cq$, $cq$# Group orders.csv by Region, aggregate Orders and Revenue, and write revenue.json$cq$, $cq$==> orders.csv <==
+OrderId,Region,Amount
+101,us-east,120
+102,eu-west,80
+103,us-east,230
+104,eu-west,70$cq$, $cq$[{"type":"expr","name":"Prints JSON array with eu-west (150) and us-east (350)","value":"(() => { const d = JSON.parse($out()); return d.length === 2 && d[0].Region === \"eu-west\" && d[0].Revenue === 150 && d[1].Region === \"us-east\" && d[1].Revenue === 350; })()"},{"type":"expr","name":"Saves revenue.json in workspace","value":"$exists(\"revenue.json\") && JSON.parse($file(\"revenue.json\"))[1].Orders === 2"},{"type":"code","name":"Uses Import-Csv, Group-Object, Measure-Object, and ConvertTo-Json","value":"/\\bImport-Csv\\b[\\s\\S]*\\bGroup-Object\\b[\\s\\S]*\\bMeasure-Object\\b[\\s\\S]*\\bConvertTo-Json\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-formats$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$ps-scripting$cq$, $cq$Flow Control and Functions$cq$, $cq$## Flow Control and Functions
+- **Conditionals & errors**: `if / elseif / else`, `switch -Wildcard ($val) { ... default { ... } }`, and `try { ... } catch { $_.Exception.Message }`.
+- **Loops**: `foreach ($x in $list) { ... }`, `for ($i = 0; $i -lt 5; $i++) { ... }`, `while`, `break`, and `continue`.
+- **Functions**: `param([Parameter(Mandatory=$true)]$Name, $Level = "INFO")` and pipeline functions with `ValueFromPipeline=$true` plus `begin / process / end`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-if-switch$cq$, $cq$theory_practice$cq$, $cq$Conditionals, Switch and Try/Catch$cq$, $cq$PowerShell provides `if / elseif / else`, pattern-aware `switch` (`-Wildcard` or `-Regex`), and `try / catch / finally` for handling errors cleanly:
+```powershell
+switch -Wildcard ($code) {
+  "5*" { $tier = "ServerError" }
+  "4*" { $tier = "ClientError" }
+  default { $tier = "OK" }
+}
+```
+Inside `catch`, `$_.Exception.Message` holds the error message.$cq$, $cq$1. Given `$code = "503"`, use `switch -Wildcard ($code)` to set `$tier` to `"ServerError"` for `"5*"`, `"ClientError"` for `"4*"`, and `"OK"` for `default`.
+2. Wrap `Get-Content -Path "missing.conf" -Raw` in `try { ... } catch { ... }` so that on failure `$fallback` is set to `"DefaultConfig"`.
+3. Output `"Tier=$tier Config=$fallback"`.$cq$, $cq$Remember to place `{` on the same line as `switch -Wildcard ($code) {`, `try {`, and `catch {`.$cq$, $cq$$code = "503"
+$tier = ""
+$fallback = ""
+
+# Write switch -Wildcard and try/catch blocks, then output "Tier=$tier Config=$fallback"$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Tier=ServerError Config=DefaultConfig","value":"Tier=ServerError Config=DefaultConfig"},{"type":"expr","name":"Sets $tier and $fallback properly","value":"$var(\"tier\") === \"ServerError\" && $var(\"fallback\") === \"DefaultConfig\""},{"type":"code","name":"Uses switch -Wildcard and try/catch","value":"/switch\\s+-Wildcard[\\s\\S]*\\btry\\b[\\s\\S]*\\bcatch\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-loops$cq$, $cq$theory_practice$cq$, $cq$Loops: foreach, for, while, break and continue$cq$, $cq$PowerShell supports three statement loops:
+- `foreach ($item in $list) { ... }` iterates collections cleanly
+- `for ($i = 1; $i -le 10; $i++) { ... }` handles indexed loops
+- `while ($cond) { ... }` loops until a condition becomes false
+
+Use `continue` to skip to the next iteration and `break` to exit early.$cq$, $cq$1. Use a `for ($i = 1; $i -le 10; $i++)` loop to accumulate `$sum`:
+   - Skip multiples of `3` (`$i % 3 -eq 0`) with `continue`.
+   - Add `$i` to `$sum`.
+   - Stop the loop with `break` as soon as `$sum -gt 20`.
+2. Use a `foreach ($svc in @("api", "db", "cache"))` loop to build `$labels` by appending `"svc-$svc"` to an array.
+3. Output `"Sum=$sum Labels=$($labels -join ',')"` .$cq$, $cq$Start with `$sum = 0` and `$labels = @()`. Inside `foreach`, use `$labels += "svc-$svc"`.$cq$, $cq$$sum = 0
+$labels = @()
+
+# Write the for loop and foreach loop, then output Sum and Labels$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Sum=27 and joined service labels","value":"Sum=27 Labels=svc-api,svc-db,svc-cache"},{"type":"expr","name":"Stops at Sum=27 and builds 3 labels","value":"$var(\"sum\") === 27 && $var(\"labels\").length === 3"},{"type":"code","name":"Uses for, foreach, continue, and break","value":"/\\bfor\\b[\\s\\S]*\\bcontinue\\b[\\s\\S]*\\bbreak\\b[\\s\\S]*\\bforeach\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-functions-params$cq$, $cq$theory_practice$cq$, $cq$Functions and Parameter Blocks$cq$, $cq$PowerShell functions use `Verb-Noun` names and a `param(...)` block for defaults and validation attributes like `[Parameter(Mandatory=$true)]`:
+```powershell
+function Format-Alert {
+  param(
+    [Parameter(Mandatory=$true)]$Service,
+    $Level = "WARN"
+  )
+  return "[$Level] $Service"
+}
+```
+Notice PowerShell calls functions like commands—spaces separate arguments, not parentheses: `Format-Alert -Service "redis" -Level "CRIT"`.$cq$, $cq$1. Define a function `Format-Alert` with a `param(...)` block:
+   - `[Parameter(Mandatory=$true)]$Service`
+   - `$Level = "WARN"` (default)
+   - Return `"[$Level] $Service"`
+2. Call `Format-Alert -Service "redis" -Level "CRIT"` and `Format-Alert "nginx"`, outputting both lines.$cq$, $cq$Call `Format-Alert -Service "redis" -Level "CRIT"` without parentheses or commas between arguments.$cq$, $cq$# Define Format-Alert with param() and call it twice$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both formatted alert lines","value":"[CRIT] redis\\n[WARN] nginx"},{"type":"code","name":"Uses Mandatory parameter and default value","value":"/param\\([\\s\\S]*Mandatory[\\s\\S]*\\$Level\\s*=\\s*[\"']WARN[\"']/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ps-pipeline-functions$cq$, $cq$theory_practice$cq$, $cq$Pipeline Functions with begin, process, end$cq$, $cq$To accept piped input, mark a parameter with `[Parameter(ValueFromPipeline=$true)]` and split the body into `begin`, `process`, and `end` blocks:
+```powershell
+function ConvertTo-Slug {
+  param([Parameter(ValueFromPipeline=$true)]$Text)
+  begin { }
+  process {
+    $_.Trim().ToLower().Replace(" ", "-")
+  }
+  end { }
+}
+```
+`begin` runs once before the stream starts, `process` runs for every piped object (accessible via `$_`), and `end` runs once after all items finish.$cq$, $cq$1. Define `ConvertTo-Slug` with `param([Parameter(ValueFromPipeline=$true)]$Text)`, `begin {}`, `process { $_.Trim().ToLower().Replace(" ", "-") }`, and `end {}`.
+2. Pipe `@(" Hello World ", " PowerShell 7 ", " Ops Tooling ")` into `ConvertTo-Slug`, save into `$slugs`, and output `$slugs`.$cq$, $cq$Place `begin { }`, `process { ... }`, and `end { }` inside `function ConvertTo-Slug { ... }` after `param(...)`, using `$_` inside `process`.$cq$, $cq$# Implement pipeline function ConvertTo-Slug and pipe 3 strings into it
+$slugs = @()
+$slugs$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints 3 kebab-case slugs","value":"hello-world\\npowershell-7\\nops-tooling"},{"type":"code","name":"Uses ValueFromPipeline and process block","value":"/ValueFromPipeline[\\s\\S]*\\bprocess\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-ps-functions$cq$, $cq$mastery$cq$, $cq$Challenge: Health Check Evaluator$cq$, $cq$Build a reusable pipeline function that evaluates endpoint latency objects and feeds downstream filtering and counting.$cq$, $cq$1. Define `Test-EndpointHealth` with:
+   - `param([Parameter(ValueFromPipeline=$true)]$Endpoint, $MaxMs = 200)`
+   - `begin {}`
+   - `process { ... }`: set `$st = "OK"`, or `"SLOW"` if `$_.LatencyMs -gt $MaxMs`, then emit `[pscustomobject]@{ Name = $_.Name; LatencyMs = $_.LatencyMs; Status = $st }`.
+   - `end {}`
+2. Pipe these 3 endpoints into `Test-EndpointHealth -MaxMs 150` and save in `$results`:
+   - `auth` (`95`), `billing` (`240`), `search` (`150`)
+3. Compute `$slowCount = @($results | Where-Object { $_.Status -eq "SLOW" }).Count`.
+4. Print `"Slow=$slowCount"` and output `$results`.$cq$, $cq$Notice `150` is not `-gt 150`, so `search` should evaluate to `"OK"` and only `billing` should be `"SLOW"`. Wrap `Where-Object` in `@(...).Count` so single-item results still have `.Count`.$cq$, $cq$# Implement Test-EndpointHealth, pipe the 3 endpoints with -MaxMs 150, and summarize Slow count$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints Slow=1","value":"Slow=1"},{"type":"includes","name":"Marks billing as SLOW","value":"SLOW"},{"type":"expr","name":"Verifies status of all 3 endpoints","value":"/auth\\s+95\\s+OK/.test($out()) && /billing\\s+240\\s+SLOW/.test($out()) && /search\\s+150\\s+OK/.test($out())"},{"type":"code","name":"Defines Test-EndpointHealth with ValueFromPipeline","value":"/function\\s+Test-EndpointHealth[\\s\\S]*ValueFromPipeline/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-scripting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$ps-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- **Trace the pipeline**: Follow data from source (`Get-Content`, `Import-Csv`, `Get-Service`) through each `|` stage to the sink.
+- **Watch PowerShell gotchas**: `>` is file redirection (use `-gt` for greater-than); use `"$($obj.Prop)"` inside double quotes.
+- **Guard boundaries**: Wrap risky file/JSON reads in `Test-Path` or `try { ... } catch { ... }` and check function `param()` defaults.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$ps-reading-1$cq$, $cq$theory_practice$cq$, $cq$Read & Trace: Service Monitor Script$cq$, $cq$When reading an existing PowerShell automation script, trace the object shape at each pipeline stage:
+1. `Get-Content -Raw | ConvertFrom-Json` produces structured objects.
+2. `Where-Object` narrows the stream.
+3. `Select-Object -ExpandProperty` extracts scalar values before `ConvertTo-Json`.$cq$, $cq$Read `script.ps1` and `services.json`. The script already loads `services.json` and filters enabled stopped services into `$down`.
+Complete the final two lines so that `$downNames` extracts each service's `name` (`Select-Object -ExpandProperty name`), converts it with `ConvertTo-Json -InputObject $downNames -Compress`, and outputs the JSON string.$cq$, $cq$Notice `legacy` has `"enabled": false`, so `$down` only contains `mailer` and `billing`.$cq$, $cq$$services = Get-Content -Path "services.json" -Raw | ConvertFrom-Json
+$down = $services | Where-Object { ($_.enabled -eq $true) -and ($_.status -eq "stopped") }
+
+# Extract names into $downNames and output compact JSON
+$downNames = @()$cq$, $cq$==> services.json <==
+[
+  { "name": "auth", "enabled": true, "status": "running" },
+  { "name": "mailer", "enabled": true, "status": "stopped" },
+  { "name": "legacy", "enabled": false, "status": "stopped" },
+  { "name": "billing", "enabled": true, "status": "stopped" }
+]$cq$, $cq$[{"type":"expr","name":"Prints JSON array [\"mailer\",\"billing\"]","value":"(() => { const d = JSON.parse($out()); return JSON.stringify(d) === '[\"mailer\",\"billing\"]'; })()"},{"type":"expr","name":"Filters out disabled legacy service","value":"$var(\"downNames\").length === 2"},{"type":"code","name":"Uses Select-Object -ExpandProperty name","value":"/-ExpandProperty\\s+name/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$ps-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the Operator and Interpolation Bugs$cq$, $cq$Two of the most common bugs when reading PowerShell scripts are:
+1. Using `>` instead of `-gt` inside `Where-Object` (`>` redirects output to a file instead of comparing numbers!).
+2. Writing `"$_.Host"` inside double quotes without `$(...)`—PowerShell only expands `$var` directly, so property access requires `"$($_.Host)"`.$cq$, $cq$Inspect `script.ps1` and fix both PowerShell bugs:
+1. Replace `$_.Cpu > 70` with `$_.Cpu -gt 70`.
+2. Replace `"$_.Host=$_.Cpu"` with `"$($_.Host)=$($_.Cpu)"`.$cq$, $cq$Look inside both `Where-Object { ... }` and `ForEach-Object { ... }`.$cq$, $cq$$alerts = Import-Csv -Path "metrics.csv" |
+  Where-Object { $_.Cpu > 70 } |
+  ForEach-Object { "$_.Host=$_.Cpu" }
+
+$alerts$cq$, $cq$==> metrics.csv <==
+Host,Cpu
+web-01,45
+web-02,88
+db-01,92$cq$, $cq$[{"type":"output","name":"Prints web-02=88 and db-01=92","value":"web-02=88\\ndb-01=92"},{"type":"expr","name":"Produces 2 alert strings","value":"Array.isArray($var(\"alerts\")) && $var(\"alerts\").length === 2"},{"type":"code","name":"Uses -gt comparison operator","value":"/-gt\\s+70/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$ps-reading-3$cq$, $cq$theory_practice$cq$, $cq$Fix the Function Default and Error Guard$cq$, $cq$Reading helper functions carefully means checking two things:
+1. Do default parameter values match the specification?
+2. Are file reads wrapped in `try { ... } catch { ... }` (or `Test-Path`) so missing files degrade gracefully instead of crashing the script?$cq$, $cq$Read `Get-ConfigPort` in `script.ps1` and fix its two bugs:
+1. Change the default `$FallbackPort` from `80` to `8080`.
+2. Wrap `Get-Content -Path $Path -Raw | ConvertFrom-Json` inside `try { ... } catch { return $FallbackPort }` so a missing file returns `$FallbackPort`.$cq$, $cq$Check what happens when `Get-ConfigPort -Path "missing.json"` runs without `try / catch`: `Get-Content` throws a path-not-found error!$cq$, $cq$function Get-ConfigPort {
+  param(
+    [Parameter(Mandatory=$true)]$Path,
+    $FallbackPort = 80
+  )
+  $cfg = Get-Content -Path $Path -Raw | ConvertFrom-Json
+  return $cfg.port
+}
+
+$p1 = Get-ConfigPort -Path "app.json"
+$p2 = Get-ConfigPort -Path "missing.json"
+Write-Output "$p1,$p2"$cq$, $cq$==> app.json <==
+{ "port": 9090 }$cq$, $cq$[{"type":"output","name":"Prints 9090,8080","value":"9090,8080"},{"type":"code","name":"Uses try/catch and FallbackPort = 8080","value":"/\\$FallbackPort\\s*=\\s*8080[\\s\\S]*\\btry\\b[\\s\\S]*\\bcatch\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$ps-reading-4$cq$, $cq$theory_practice$cq$, $cq$Extend the Log Triage Pipeline$cq$, $cq$Existing scripts often extract raw matches into a variable first, leaving aggregation and export as the next step. Read how each match object is shaped before appending new pipeline stages.$cq$, $cq$Read `script.ps1`. It already extracts `ERROR` lines from `"logs/deploy.log"` into `$errors`.
+Extend the script to:
+1. Extract the service name from each match (`($_.Line -split " ")[1]`).
+2. Group by service name (`Group-Object`) and transform each group into `[pscustomobject]@{ Service = $_.Name; Errors = $_.Count }`.
+3. Sort descending by `Errors` into `$summary`, export to `"error_summary.csv"` with `Export-Csv -NoTypeInformation`, and output `$summary`.$cq$, $cq$Pipe `$errors | ForEach-Object { ($_.Line -split " ")[1] } | Group-Object | ...`!$cq$, $cq$$errors = Select-String -Pattern "ERROR" -Path "logs/deploy.log"
+
+# Group errors by service (($_.Line -split " ")[1]), export to error_summary.csv, and output $summary
+$summary = @()
+$summary$cq$, $cq$==> logs/deploy.log <==
+INFO auth deploy-ok
+ERROR auth timeout
+ERROR db connection-refused
+WARN cache cold-start
+ERROR auth invalid-token$cq$, $cq$[{"type":"includes","name":"Lists auth with 2 errors","value":"auth"},{"type":"expr","name":"Summarizes auth=2 and db=1","value":"$var(\"summary\").length === 2 && $var(\"summary\")[0].Service === \"auth\" && $var(\"summary\")[0].Errors === 2"},{"type":"expr","name":"Exports error_summary.csv","value":"$exists(\"error_summary.csv\") && $file(\"error_summary.csv\").includes(\"auth,2\")"},{"type":"code","name":"Uses Group-Object and Export-Csv","value":"/\\bGroup-Object\\b[\\s\\S]*\\bExport-Csv\\b/i"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$ps-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$ps-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- **Service auditing**: `Get-Service` + `Where-Object` + `Start-Service` automates service remediation cleanly.
+- **Reporting pipelines**: Combine `Import-Csv`, calculated `Select-Object` properties, `Group-Object`, `Measure-Object`, and `ConvertTo-Json`.
+- **Log triage**: `Select-String` feeds structured match objects straight into `[pscustomobject]` summaries and JSON/CSV files.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-ps-service-audit$cq$, $cq$mastery$cq$, $cq$Challenge: Service Audit and Recovery$cq$, $cq$Put `Get-Service`, `Where-Object`, `Start-Service`, `Sort-Object`, `Select-Object`, and `Export-Csv` together to automate service remediation and auditing.$cq$, $cq$1. Find all stopped services with `Get-Service | Where-Object { $_.Status -eq "Stopped" }` and start them using `Start-Service`.
+2. Capture all services sorted alphabetically by `Name` with properties `Name, Status, DisplayName` into `$audit`.
+3. Export `$audit` to `"audit.csv"` using `Export-Csv -Path "audit.csv" -NoTypeInformation`.
+4. Count running services into `$runningCount = ($audit | Where-Object { $_.Status -eq "Running" }).Count`.
+5. Output `"Running=$runningCount"` and `$audit`.$cq$, $cq$`Get-Service | Where-Object { $_.Status -eq "Stopped" } | Start-Service` starts any stopped service directly from the pipeline!$cq$, $cq$# Start stopped services, export sorted audit.csv, and print Running count$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Prints Running=4 after recovery","value":"Running=4"},{"type":"includes","name":"Shows redis as Running","value":"redis"},{"type":"nocode","name":"Does not hardcode Start-Service -Name redis","value":"/Start-Service[\\s\\S]*redis/i"},{"type":"expr","name":"Exports audit.csv with all 4 services Running","value":"$exists(\"audit.csv\") && $file(\"audit.csv\").includes(\"redis,Running\") && $var(\"runningCount\") === 4"},{"type":"code","name":"Uses Start-Service and Export-Csv","value":"/\\bStart-Service\\b[\\s\\S]*\\bExport-Csv\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-ps-sales-summary$cq$, $cq$mastery$cq$, $cq$Challenge: Sales Aggregation Pipeline$cq$, $cq$Combine `Import-Csv`, calculated properties, `Group-Object`, `Measure-Object`, `Sort-Object`, and `ConvertTo-Json` to transform raw transactions into an executive summary.$cq$, $cq$1. Import `"sales.csv"` and keep only rows with `Status -eq "Completed"`.
+2. Add calculated property `Total` equal to `$_.Qty * $_.Price` along with `Region`.
+3. Group by `Region`, then build `[pscustomobject]@{ Region = $_.Name; Orders = $_.Count; Revenue = ($_.Group | Measure-Object Total -Sum).Sum }`.
+4. Sort descending by `Revenue` into `$report`.
+5. Save compact JSON (`ConvertTo-Json -InputObject $report -Compress`) to `"sales_summary.json"` and output `"TopRegion=$($report[0].Region) Revenue=$($report[0].Revenue)"`.$cq$, $cq$Only 4 rows have `Status -eq "Completed"` (OrderId 2 is `Cancelled`).$cq$, $cq$# Aggregate completed sales by Region, save sales_summary.json, and print top region$cq$, $cq$==> sales.csv <==
+OrderId,Region,Product,Qty,Price,Status
+1,APAC,Router,2,120,Completed
+2,EMEA,Switch,1,300,Cancelled
+3,APAC,Cable,5,20,Completed
+4,AMER,Router,3,120,Completed
+5,EMEA,Router,2,120,Completed$cq$, $cq$[{"type":"output","name":"Prints TopRegion=AMER Revenue=360","value":"TopRegion=AMER Revenue=360"},{"type":"expr","name":"Writes sales_summary.json with 3 regions sorted by Revenue","value":"$exists(\"sales_summary.json\") && (() => { const d = JSON.parse($file(\"sales_summary.json\")); return d.length === 3 && d[0].Region === \"AMER\" && d[0].Revenue === 360 && d[1].Region === \"APAC\" && d[1].Revenue === 340 && d[2].Region === \"EMEA\" && d[2].Revenue === 240; })()"},{"type":"code","name":"Uses Import-Csv, Group-Object, Measure-Object, and ConvertTo-Json","value":"/\\bImport-Csv\\b[\\s\\S]*\\bGroup-Object\\b[\\s\\S]*\\bMeasure-Object\\b[\\s\\S]*\\bConvertTo-Json\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-ps-log-json$cq$, $cq$mastery$cq$, $cq$Challenge: Incident Log to JSON Report$cq$, $cq$Convert unstructured log matches from `Select-String` into typed `[pscustomobject]` incident records and export them to JSON.$cq$, $cq$1. Search `"logs/incidents.log"` with `Select-String -Pattern "ERROR|WARN"`.
+2. For each match, determine `$sev`: `"ERROR"` if `$_.Line -match "^ERROR"` else `"WARN"`.
+3. Emit `[pscustomobject]@{ Line = $_.LineNumber; Severity = $sev; Message = $_.Line }` into `$incidents`.
+4. Count `$errCount` (`Severity -eq "ERROR"`) and `$warnCount` (`Severity -eq "WARN"`).
+5. Save compact JSON (`ConvertTo-Json -InputObject $incidents -Compress`) to `"incidents.json"` and output `"Errors=$errCount Warnings=$warnCount"`.$cq$, $cq$Inside `ForEach-Object`, check `if ($_.Line -match "^ERROR") { $sev = "ERROR" }` before building `[pscustomobject]`.$cq$, $cq$# Extract ERROR and WARN lines from logs/incidents.log into incidents.json$cq$, $cq$==> logs/incidents.log <==
+INFO Boot complete
+WARN Disk usage 82%
+ERROR Payment gateway timeout
+INFO Health check OK
+WARN High memory pressure
+ERROR Token signature invalid$cq$, $cq$[{"type":"output","name":"Prints Errors=2 Warnings=2","value":"Errors=2 Warnings=2"},{"type":"expr","name":"Saves incidents.json with 4 incident objects","value":"$exists(\"incidents.json\") && (() => { const d = JSON.parse($file(\"incidents.json\")); return d.length === 4 && d[0].Line === 2 && d[0].Severity === \"WARN\" && d[1].Severity === \"ERROR\"; })()"},{"type":"code","name":"Uses Select-String and ConvertTo-Json","value":"/\\bSelect-String\\b[\\s\\S]*\\bConvertTo-Json\\b/i"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$ps-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$ps-final-project$cq$, $cq$Final Project: OpsReporter Suite$cq$, $cq$## Final Project: OpsReporter Suite
+- **Config-driven**: Load `config.json` with `ConvertFrom-Json` and set environment context via `$env:OPS_ENV`.
+- **Reusable pipeline function**: Classify CSV rows through a `begin / process / end` function and export to `reports/servers_status.csv`.
+- **Unified summary**: Remediate stopped services, count `Select-String` log errors, and emit `reports/ops_report.json`.$cq$ from public.courses where slug = $cq$powershell-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-ps-opsreporter$cq$, $cq$project$cq$, $cq$Final Project: OpsReporter Suite$cq$, $cq$Unite everything from **PowerShell Fundamentals** into the **OpsReporter Suite**—an automated operations pipeline that reads configuration, evaluates server telemetry, remediates critical services, scans logs, and exports both CSV and JSON reports:
+- `config.json` → environment name, latency threshold, and critical service list
+- `inventory/servers.csv` → server CPU and latency metrics
+- `logs/system.log` → system event stream
+- Outputs: `reports/servers_status.csv` and `reports/ops_report.json`$cq$, $cq$Complete `script.ps1` to build the OpsReporter Suite:
+1. Load `"config.json"` with `Get-Content -Path "config.json" -Raw | ConvertFrom-Json` into `$config`, and set `$env:OPS_ENV = $config.env`.
+2. Implement pipeline function `Get-ServerStatus` accepting `[Parameter(ValueFromPipeline=$true)]$Server` and `$Threshold = 150` (`begin`, `process`, `end`):
+   - Set `$status = "HEALTHY"`, or `"ALERT"` if `($_.CpuPct -ge 80) -or ($_.LatencyMs -gt $Threshold)`.
+   - Emit `[pscustomobject]@{ Host = $_.Host; Region = $_.Region; CpuPct = $_.CpuPct; LatencyMs = $_.LatencyMs; Status = $status }`.
+3. Import `"inventory/servers.csv"`, pipe into `Get-ServerStatus -Threshold $config.latencyThresholdMs`, sort descending by `CpuPct` into `$serverReport`, and export to `"reports/servers_status.csv"` (`Export-Csv -NoTypeInformation`).
+4. Ensure every service in `$config.criticalServices` is running: iterate over `$config.criticalServices`, query `Get-Service -Name $svc`, and if its `Status -eq "Stopped"`, run `Start-Service -Name $svc`.
+5. Scan `"logs/system.log"` with `Select-String -Pattern "ERROR"` to compute `$errorCount`.
+6. Build `$opsReport = [pscustomobject]@{ Env = $env:OPS_ENV; Date = (Get-Date -Format "yyyy-MM-dd"); AlertCount = $alertCount; HealthyServers = $healthyCount; ErrorCount = $errorCount; ServicesRunning = $runningCritical }`, save JSON via `ConvertTo-Json` to `"reports/ops_report.json"`, and output `"[$($env:OPS_ENV)] Alerts=$alertCount Errors=$errorCount Services=$runningCritical"`.$cq$, $cq$Use `($serverReport | Where-Object { $_.Status -eq "ALERT" }).Count` for `$alertCount` and `($serverReport | Where-Object { $_.Status -eq "HEALTHY" }).Count` for `$healthyCount`.$cq$, $cq$# 1. Load config.json and set $env:OPS_ENV
+
+# 2. Define pipeline function Get-ServerStatus
+function Get-ServerStatus {
+  param(
+    [Parameter(ValueFromPipeline=$true)]$Server,
+    $Threshold = 150
+  )
+  begin { }
+  process {
+    # Classify HEALTHY vs ALERT and emit [pscustomobject]
+  }
+  end { }
+}
+
+# 3. Evaluate inventory/servers.csv and export reports/servers_status.csv
+
+# 4. Audit and start any stopped critical services from $config.criticalServices
+
+# 5. Count ERROR lines in logs/system.log
+
+# 6. Build $opsReport, write reports/ops_report.json, and print summary$cq$, $cq$==> config.json <==
+{
+  "env": "prod-eu",
+  "latencyThresholdMs": 150,
+  "criticalServices": ["nginx", "postgresql", "redis"]
+}
+==> inventory/servers.csv <==
+Host,Region,CpuPct,MemPct,LatencyMs
+web-01,eu-west,45,60,90
+web-02,eu-west,86,74,110
+api-01,eu-central,62,55,195
+db-01,eu-central,91,88,210
+worker-01,eu-west,34,40,75
+==> logs/system.log <==
+2026-12-06 INFO  Scheduler started
+2026-12-06 WARN  Cache hit ratio below 85%
+2026-12-06 ERROR Upstream api-01 latency spike
+2026-12-06 INFO  Backup completed
+2026-12-06 ERROR Database connection pool exhausted$cq$, $cq$[{"type":"output","name":"Prints [prod-eu] Alerts=3 Errors=2 Services=3","value":"[prod-eu] Alerts=3 Errors=2 Services=3"},{"type":"expr","name":"Sets OPS_ENV and writes reports/servers_status.csv sorted by CpuPct","value":"$env(\"OPS_ENV\") === \"prod-eu\" && $exists(\"reports/servers_status.csv\") && $file(\"reports/servers_status.csv\").includes(\"db-01,eu-central,91,210,ALERT\") && $file(\"reports/servers_status.csv\").includes(\"web-01,eu-west,45,90,HEALTHY\")"},{"type":"expr","name":"Writes reports/ops_report.json with accurate counts","value":"$exists(\"reports/ops_report.json\") && (() => { const r = JSON.parse($file(\"reports/ops_report.json\")); return r.Env === \"prod-eu\" && r.Date === \"2026-12-06\" && r.AlertCount === 3 && r.HealthyServers === 2 && r.ErrorCount === 2 && r.ServicesRunning === 3; })()"},{"type":"code","name":"Uses pipeline function Get-ServerStatus and Start-Service","value":"/function\\s+Get-ServerStatus[\\s\\S]*ValueFromPipeline[\\s\\S]*\\bStart-Service\\b/i"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$ps-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$powershell-intermediate$cq$, $cq$Intermediate PowerShell$cq$, $cq$Reusable script modules, Pester unit testing, splatting, script parameters and advanced error handling.$cq$, $cq$powershell$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$powershell$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$powershell-advanced$cq$, $cq$PowerShell Automation & Modules$cq$, $cq$REST API automation with Invoke-RestMethod, PowerShell classes, parallel jobs and CI/CD task runners.$cq$, $cq$powershell$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$powershell$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$powershell-expert$cq$, $cq$Expert PowerShell$cq$, $cq$Custom DSC resources, AST analysis, remoting over SSH and hardened enterprise runbooks.$cq$, $cq$powershell$cq$, $cq$expert$cq$ from public.paths where slug = $cq$powershell$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$git$cq$, $cq$Git$cq$, $cq$Master version control with Git: staging, commits, diffs, branching, merging & conflict resolution, undoing safely, rebasing, stashing, tags, and remote collaboration.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$git-fundamentals$cq$, $cq$Git Fundamentals$cq$, $cq$Repositories & config, staging & commits, diffs & .gitignore, branching & switching, merging & conflicts, safe undo tools, stashing/rebasing/tags, remotes & Team Release Workflow.$cq$, $cq$git$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$git$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$git-basics$cq$, $cq$Repositories and First Commits$cq$, $cq$## Repositories and First Commits
+- `git init -b main` initializes a new Git repository with `main` as the initial branch.
+- `git config user.name "Name"` and `git config user.email "you@example.com"` set commit author metadata.
+- `git status` (or `git status -s`) inspects staged, modified, and untracked files.
+- `git add <file>` (or `git add .`) stages working-tree changes into the index.
+- `git commit -m "Message"` snapshots staged changes into history; `git log --oneline` displays compact commit history.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-init-config$cq$, $cq$theory_practice$cq$, $cq$Initializing a Repository and Config$cq$, $cq$Git tracks project history inside a hidden `.git/` directory. Before creating commits, initialize a repository and configure your author identity:
+```sh
+git init -b main
+git config user.name "Ada Lovelace"
+git config user.email "ada@codequest.dev"
+```
+- `git init -b main` creates a new repository with `main` as the initial branch.
+- `git config` stores `user.name` and `user.email` so every commit records who authored it.$cq$, $cq$Initialize a new Git repository on branch `main`, then configure:
+1. `user.name` to `"Ada Lovelace"`
+2. `user.email` to `"ada@codequest.dev"`
+3. Print `git config user.name`.$cq$, $cq$Run `git init -b main`, then `git config user.name "Ada Lovelace"`, `git config user.email "ada@codequest.dev"`, and `git config user.name`.$cq$, $cq$# Initialize a Git repo on branch main and set user.name and user.email$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initializes a Git repository","value":"$git.initialized()"},{"type":"expr","name":"Sets initial branch to main","value":"$git.branch() === \"main\""},{"type":"expr","name":"Sets user.name and user.email","value":"$git.config(\"user.name\") === \"Ada Lovelace\" && $git.config(\"user.email\") === \"ada@codequest.dev\""},{"type":"includes","name":"Prints configured user.name","value":"Ada Lovelace"},{"type":"code","name":"Uses git init and git config","value":"/\\bgit\\s+init\\b[\\s\\S]*\\bgit\\s+config\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-status-add$cq$, $cq$theory_practice$cq$, $cq$Checking Status and Staging Files$cq$, $cq$Git uses a **staging area** (the index) between your working directory and commit history:
+- `git status` shows untracked, modified, and staged files (`git status -s` prints compact codes like `??` for untracked and `A ` for newly staged).
+- `git add <file>` (or `git add .`) copies changes into the staging area ready for the next commit.$cq$, $cq$The workspace already has an initialized repository with untracked `README.md` and `index.js`:
+1. Inspect the repository with `git status`.
+2. Stage both `README.md` and `index.js` using `git add`.
+3. Print the compact status with `git status -s`.$cq$, $cq$Run `git status`, then `git add README.md index.js`, and finish with `git status -s`.$cq$, $cq$# Inspect status, stage README.md and index.js, then print git status -s$cq$, $cq$==> .cq-setup.sh <==
+git init -b main
+==> README.md <==
+# CodeQuest App
+==> index.js <==
+console.log("hello");$cq$, $cq$[{"type":"expr","name":"Stages README.md and index.js","value":"$git.staged().includes(\"README.md\") && $git.staged().includes(\"index.js\")"},{"type":"includes","name":"Prints short status for staged files","value":"A  README.md"},{"type":"code","name":"Runs git status and git add","value":"/\\bgit\\s+status\\b[\\s\\S]*\\bgit\\s+add\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-commit-log$cq$, $cq$theory_practice$cq$, $cq$Committing and Viewing History$cq$, $cq$A **commit** permanently snapshots everything currently in the staging area along with a descriptive message:
+```sh
+git commit -m "Initial commit"
+git log --oneline
+```
+- `git commit -m "..."` records a snapshot and advances the current branch pointer.
+- `git log --oneline` prints each commit's short hash and message.$cq$, $cq$`README.md` is already staged in this repository:
+1. Commit it with the message `"Initial commit"`.
+2. Create `app.txt` containing `v1` (`echo "v1" > app.txt`), stage it, and commit with `"Add app.txt"`.
+3. Print `git log --oneline`.$cq$, $cq$Commit the staged file first with `git commit -m "Initial commit"`, then create, `git add`, and commit `app.txt`, and end with `git log --oneline`.$cq$, $cq$# Commit staged README.md, add & commit app.txt, and print git log --oneline$cq$, $cq$git init -b main
+echo "# App" > README.md
+git add README.md$cq$, $cq$[{"type":"expr","name":"Creates 2 commits on main","value":"$git.log().length === 2"},{"type":"expr","name":"Latest commit message is Add app.txt","value":"$git.headMessage() === \"Add app.txt\""},{"type":"expr","name":"Initial commit contains README.md","value":"$git.fileAt(\"HEAD~1\", \"README.md\") === \"# App\\n\""},{"type":"includes","name":"Prints commit history with Initial commit","value":"Initial commit"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-git-basics$cq$, $cq$mastery$cq$, $cq$Challenge: Bootstrap a Versioned Repo$cq$, $cq$Combine repository initialization, author configuration, file creation, staging, and committing to bootstrap a clean project history from scratch.$cq$, $cq$Starting from an empty workspace:
+1. Initialize a Git repository on branch `main`.
+2. Configure `user.name` as `"Linus"` and `user.email` as `"linus@kernel.org"`.
+3. Create `src/app.js` containing `console.log("ready");`, stage it, and commit `"Bootstrap app"`.
+4. Create `README.md` containing `# Ready`, stage it, and commit `"Add README"`.
+5. Print `git log --oneline`.$cq$, $cq$Remember `mkdir -p src` before writing `src/app.js`, or `echo 'console.log("ready");' > src/app.js` creates parent directories automatically in the sandbox.$cq$, $cq$# Bootstrap the repo, configure author, make 2 commits, and print git log --oneline$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initialized on main with Linus author config","value":"$git.initialized() && $git.branch() === \"main\" && $git.config(\"user.name\") === \"Linus\" && $git.config(\"user.email\") === \"linus@kernel.org\""},{"type":"expr","name":"Has 2 commits with src/app.js and README.md","value":"$git.log().length === 2 && $git.headMessage() === \"Add README\" && $git.fileAt(\"HEAD\", \"src/app.js\") !== null && $git.fileAt(\"HEAD\", \"README.md\") !== null"},{"type":"includes","name":"Prints compact log containing Bootstrap app","value":"Bootstrap app"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$git-inspect$cq$, $cq$Diffs, History and Ignoring Files$cq$, $cq$## Diffs, History and Ignoring Files
+- `git diff` compares unstaged working-tree edits against the index; `git diff --staged` compares staged changes against `HEAD`.
+- `.gitignore` lists patterns (`*.log`, `.env`, `dist/`, `node_modules/`) for files Git should not track.
+- `git rm --cached <file>` untracks a committed file while keeping it on disk; `git rm <file>` deletes it from both index and disk.
+- `git mv <old> <new>` renames or moves a tracked file and stages the rename.
+- `git show <rev>` prints commit metadata and details for `HEAD` or any revision.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-diff$cq$, $cq$theory_practice$cq$, $cq$Inspecting Changes with git diff$cq$, $cq$Before committing, review exact line-by-line edits with `git diff`:
+- `git diff` compares your **working directory** against the **staging area** (unstaged edits).
+- `git diff --staged` (or `--cached`) compares the **staging area** against `HEAD` (what will enter the next commit).$cq$, $cq$In this repo, `config.env` has a staged change (`port=8080`) while `flags.env` has an unstaged change (`debug=true`):
+1. Print staged changes with `git diff --staged`.
+2. Print unstaged changes with `git diff`.
+3. Commit only the staged change with `"Update port to 8080"`.$cq$, $cq$Run `git diff --staged`, then `git diff`, then `git commit -m "Update port to 8080"` (do not stage `flags.env`).$cq$, $cq$# Inspect staged and unstaged diffs, then commit only the staged change$cq$, $cq$git init -b main
+echo "port=3000" > config.env
+echo "debug=false" > flags.env
+git add .
+git commit -m "Initial config"
+echo "port=8080" > config.env
+git add config.env
+echo "debug=true" > flags.env$cq$, $cq$[{"type":"includes","name":"Shows staged diff for config.env","value":"+port=8080"},{"type":"includes","name":"Shows unstaged diff for flags.env","value":"+debug=true"},{"type":"expr","name":"Commits config.env while leaving flags.env at debug=false in HEAD","value":"$git.headMessage() === \"Update port to 8080\" && $git.fileAt(\"HEAD\", \"config.env\") === \"port=8080\\n\" && $git.fileAt(\"HEAD\", \"flags.env\") === \"debug=false\\n\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-inspect$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-gitignore$cq$, $cq$theory_practice$cq$, $cq$Ignoring Files with .gitignore$cq$, $cq$A `.gitignore` file lists filename patterns (like `*.log`, `.env`, and `dist/`) that Git should never track:
+- Patterns prevent secrets and build artifacts from cluttering `git status` or being staged accidentally.
+- If a sensitive file like `.env` was *already* committed earlier, `.gitignore` alone will not untrack it—run `git rm --cached <file>` to remove it from the index while keeping it on disk.$cq$, $cq$This repo accidentally committed `.env`, now has an updated `app.js`, and has an untracked `server.log`:
+1. Edit `.gitignore` so it contains rules for `*.log`, `.env`, and `dist/`.
+2. In `commands.sh`, untrack `.env` with `git rm --cached .env` (keep it in the workspace).
+3. Stage `.gitignore` and `app.js` (leaving `server.log` uncommitted) and commit `"Ignore secrets and logs"`.$cq$, $cq$Put `*.log`, `.env`, and `dist/` on separate lines in `.gitignore`, then run `git rm --cached .env`, `git add .gitignore app.js`, and `git commit -m "Ignore secrets and logs"`.$cq$, $cq$==> commands.sh <==
+# Untrack .env, stage .gitignore and app.js, and commit
+
+==> .gitignore <==
+# Add ignore rules for *.log, .env, and dist/$cq$, $cq$==> .cq-setup.sh <==
+git init -b main
+echo "console.log(1);" > app.js
+echo "SECRET=123" > .env
+echo "error" > server.log
+git add app.js .env
+git commit -m "Initial commit"
+echo "console.log(2);" > app.js$cq$, $cq$[{"type":"expr","name":".gitignore defines *.log, .env, and dist/","value":"($file(\".gitignore\") || \"\").includes(\"*.log\") && ($file(\".gitignore\") || \"\").includes(\".env\") && ($file(\".gitignore\") || \"\").includes(\"dist/\")"},{"type":"expr","name":".env is untracked from HEAD but preserved on disk","value":"$git.fileAt(\"HEAD\", \".env\") === null && $exists(\".env\")"},{"type":"expr","name":"Commits .gitignore and updated app.js without server.log","value":"$git.headMessage() === \"Ignore secrets and logs\" && $git.fileAt(\"HEAD\", \".gitignore\") !== null && $git.fileAt(\"HEAD\", \"server.log\") === null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-inspect$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-mv-rm$cq$, $cq$theory_practice$cq$, $cq$Moving, Removing and Inspecting Commits$cq$, $cq$Git provides built-in commands to rename or delete tracked files cleanly in both the working directory and staging area:
+- `git mv <old> <new>` moves/renames a tracked file and stages the change.
+- `git rm <file>` deletes a file from the working tree and stages its removal.
+- `git show <rev>` prints full metadata for a commit (defaulting to `HEAD`).$cq$, $cq$Given tracked `utils.js` and `scratch.txt`:
+1. Move `utils.js` to `src/helpers.js` with `git mv`.
+2. Delete `scratch.txt` with `git rm`.
+3. Commit with message `"Reorganize files"` and inspect the new commit using `git show HEAD`.$cq$, $cq$Run `mkdir -p src` (or `git mv utils.js src/helpers.js`), `git rm scratch.txt`, `git commit -m "Reorganize files"`, and `git show HEAD`.$cq$, $cq$# Rename utils.js -> src/helpers.js, remove scratch.txt, commit, and run git show HEAD$cq$, $cq$git init -b main
+echo "old utils" > utils.js
+echo "temp notes" > scratch.txt
+git add .
+git commit -m "Add initial files"$cq$, $cq$[{"type":"expr","name":"Renames utils.js to src/helpers.js in HEAD","value":"$git.fileAt(\"HEAD\", \"src/helpers.js\") === \"old utils\\n\" && $git.fileAt(\"HEAD\", \"utils.js\") === null"},{"type":"expr","name":"Deletes scratch.txt from HEAD and working directory","value":"$git.fileAt(\"HEAD\", \"scratch.txt\") === null && !$exists(\"scratch.txt\")"},{"type":"includes","name":"Prints commit details via git show HEAD","value":"Reorganize files"},{"type":"code","name":"Uses git mv, git rm, and git show","value":"/\\bgit\\s+mv\\b[\\s\\S]*\\bgit\\s+rm\\b[\\s\\S]*\\bgit\\s+show\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-inspect$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-git-inspect$cq$, $cq$mastery$cq$, $cq$Recap: Clean Repository Audit$cq$, $cq$Combine `.gitignore`, `git rm --cached`, `git rm`, `git mv`, and `git diff --staged` to audit a messy repository before committing.$cq$, $cq$This repo has tracked `.env`, obsolete `old.js`, modified `index.js`, and untracked `app.log`:
+1. Untrack `.env` with `git rm --cached .env` (keep `.env` on disk).
+2. Remove `old.js` with `git rm old.js`.
+3. Move `index.js` to `src/index.js` with `git mv`.
+4. Update `.gitignore` to ignore `*.log` and `.env`, stage `.gitignore` and `src/index.js`, inspect `git diff --staged`, and commit `"Audit and clean repository"`.$cq$, $cq$Notice `git mv index.js src/index.js` moves the modified `v2` file and stages it; remember to stage `.gitignore` too and leave `app.log` untracked.$cq$, $cq$==> commands.sh <==
+# Clean up .env, old.js, move index.js -> src/index.js, stage .gitignore, run git diff --staged, and commit
+
+==> .gitignore <==
+# Ignore *.log and .env$cq$, $cq$==> .cq-setup.sh <==
+git init -b main
+echo "v1" > index.js
+echo "legacy" > old.js
+echo "KEY=abc" > .env
+git add .
+git commit -m "Seed repo"
+echo "v2" > index.js
+echo "debug" > app.log$cq$, $cq$[{"type":"expr","name":"Moves v2 index.js to src/index.js","value":"$git.fileAt(\"HEAD\", \"src/index.js\") === \"v2\\n\" && $git.fileAt(\"HEAD\", \"index.js\") === null"},{"type":"expr","name":"Deletes old.js and untracks .env while keeping .env on disk","value":"$git.fileAt(\"HEAD\", \"old.js\") === null && $git.fileAt(\"HEAD\", \".env\") === null && $exists(\".env\")"},{"type":"expr","name":"Commits .gitignore and excludes app.log","value":"($git.fileAt(\"HEAD\", \".gitignore\") || \"\").includes(\"*.log\") && $git.fileAt(\"HEAD\", \"app.log\") === null && $git.headMessage() === \"Audit and clean repository\""},{"type":"includes","name":"Inspects staged changes with git diff --staged","value":"diff --git"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$git-inspect$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$git-branches$cq$, $cq$Branching and Switching$cq$, $cq$## Branching and Switching
+- `git branch` lists local branches (`*` marks the active branch); `git branch <name>` creates a branch without switching.
+- `git switch <name>` switches to an existing branch; `git switch -c <name>` creates and switches in one step (legacy: `git checkout -b`).
+- `git branch -m <old> <new>` renames a branch.
+- `git branch -d <name>` deletes a merged branch (`-D` force-deletes). You cannot delete the branch you are currently on.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-branch-create$cq$, $cq$theory_practice$cq$, $cq$Creating and Listing Branches$cq$, $cq$A **branch** in Git is a lightweight movable pointer to a commit:
+- `git branch` lists local branches, marking the active branch with `*`.
+- `git branch <name>` creates a new branch pointing at `HEAD` without switching away from your current branch.$cq$, $cq$Starting on `main`:
+1. Create two branches named `feature/login` and `hotfix/typo` using `git branch` (stay on `main`).
+2. List all branches with `git branch`.$cq$, $cq$Run `git branch feature/login`, `git branch hotfix/typo`, and `git branch`.$cq$, $cq$# Create feature/login and hotfix/typo while staying on main, then list branches$cq$, $cq$git init -b main
+echo "base" > app.js
+git add app.js
+git commit -m "Initial commit"$cq$, $cq$[{"type":"expr","name":"Remains on main branch","value":"$git.branch() === \"main\""},{"type":"expr","name":"Creates feature/login and hotfix/typo at HEAD","value":"$git.branches().includes(\"feature/login\") && $git.branches().includes(\"hotfix/typo\") && $git.log(\"feature/login\")[0].hash === $git.head()"},{"type":"includes","name":"Lists active branch with asterisk","value":"* main"},{"type":"code","name":"Uses git branch to create branches","value":"/\\bgit\\s+branch\\s+feature\\/login\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-branches$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-switch-checkout$cq$, $cq$theory_practice$cq$, $cq$Switching Branches and Isolated Work$cq$, $cq$Use `git switch` (or `git checkout`) to move `HEAD` between branches:
+```sh
+git switch -c feature/search
+# ...edit, stage, commit...
+git switch main
+```
+- `git switch -c <name>` creates a new branch and immediately switches to it (`git checkout -b <name>` is the older equivalent).
+- Commits made on `feature/search` do not touch `main` until merged.$cq$, $cq$1. Create and switch to `feature/search` using `git switch -c feature/search`.
+2. Create `search.js` containing `search()` (`echo "search()" > search.js`), stage it, and commit `"Add search"`.
+3. Switch back to `main` with `git switch main`.$cq$, $cq$After committing on `feature/search`, run `git switch main` so `main` stays untouched and `search.js` only exists on `feature/search`.$cq$, $cq$# Create & switch to feature/search, commit search.js, then switch back to main$cq$, $cq$git init -b main
+echo "home" > page.txt
+git add page.txt
+git commit -m "Home page"$cq$, $cq$[{"type":"expr","name":"Switches back to main at the end","value":"$git.branch() === \"main\""},{"type":"expr","name":"feature/search has Add search commit with search.js","value":"$git.log(\"feature/search\").length === 2 && $git.fileAt(\"feature/search\", \"search.js\") === \"search()\\n\""},{"type":"expr","name":"main remains clean without search.js","value":"$git.fileAt(\"main\", \"search.js\") === null && !$exists(\"search.js\")"},{"type":"code","name":"Uses git switch","value":"/\\bgit\\s+switch\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-branches$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-branch-delete$cq$, $cq$theory_practice$cq$, $cq$Renaming and Deleting Branches$cq$, $cq$Clean up branches as features evolve or finish:
+- `git branch -m <old> <new>` renames a branch (omit `<old>` to rename the current branch).
+- `git branch -d <name>` deletes a merged branch (`-D` force-deletes unmerged branches).
+- Git refuses to delete whichever branch is currently checked out (`HEAD`).$cq$, $cq$This repo has branches `main`, `old-name`, and `temp-branch`:
+1. Rename `old-name` to `feature/api` using `git branch -m`.
+2. Delete `temp-branch` using `git branch -d`.
+3. List the remaining branches with `git branch`.$cq$, $cq$Run `git branch -m old-name feature/api`, then `git branch -d temp-branch`, then `git branch`.$cq$, $cq$# Rename old-name to feature/api, delete temp-branch, and list branches$cq$, $cq$git init -b main
+echo "init" > README.md
+git add README.md
+git commit -m "Init"
+git branch temp-branch
+git branch old-name$cq$, $cq$[{"type":"expr","name":"Renames old-name to feature/api","value":"$git.branches().includes(\"feature/api\") && !$git.branches().includes(\"old-name\")"},{"type":"expr","name":"Deletes temp-branch","value":"!$git.branches().includes(\"temp-branch\")"},{"type":"includes","name":"Lists feature/api in branch output","value":"feature/api"},{"type":"code","name":"Uses git branch -m and git branch -d","value":"/\\bgit\\s+branch\\s+-m\\b[\\s\\S]*\\bgit\\s+branch\\s+-d\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-branches$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-git-branches$cq$, $cq$mastery$cq$, $cq$Challenge: Parallel Feature Branches$cq$, $cq$Teams develop features on separate branches rooted at `main` so unfinished work never interferes with teammates' code.$cq$, $cq$Starting from `main` (which has `"Core v1"`):
+1. Create and switch to `feature/auth`, create `auth.js` with `auth=true`, stage it, and commit `"Add auth"`.
+2. Switch back to `main`, create and switch to `feature/ui`, create `ui.js` with `theme=dark`, stage it, and commit `"Add UI"`.
+3. Switch back to `main`, create a temporary branch `draft`, delete `draft` with `git branch -d draft`, and stay on `main`.$cq$, $cq$Always switch back to `main` before creating the next independent feature branch (`feature/ui`) so `feature/ui` does not include `auth.js`.$cq$, $cq$# Build isolated feature/auth and feature/ui branches from main, clean up draft, and end on main$cq$, $cq$git init -b main
+echo "v1" > core.js
+git add core.js
+git commit -m "Core v1"$cq$, $cq$[{"type":"expr","name":"Ends on main with only the Core v1 commit","value":"$git.branch() === \"main\" && $git.log(\"main\").length === 1"},{"type":"expr","name":"feature/auth contains auth.js and not ui.js","value":"$git.fileAt(\"feature/auth\", \"auth.js\") === \"auth=true\\n\" && $git.fileAt(\"feature/auth\", \"ui.js\") === null"},{"type":"expr","name":"feature/ui contains ui.js and not auth.js","value":"$git.fileAt(\"feature/ui\", \"ui.js\") === \"theme=dark\\n\" && $git.fileAt(\"feature/ui\", \"auth.js\") === null"},{"type":"expr","name":"draft branch is deleted","value":"!$git.branches().includes(\"draft\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-branches$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$git-merging$cq$, $cq$Merging and Conflict Resolution$cq$, $cq$## Merging and Conflict Resolution
+- `git merge <branch>` fast-forwards when the current branch has no new commits (`--no-ff` forces a merge commit).
+- When both branches have new commits on different files, Git creates a 3-way merge commit with two parents.
+- Conflicting edits insert `<<<<<<< HEAD`, `=======`, and `>>>>>>> <branch>` markers.
+- Resolve conflicts by editing the file to remove markers, staging with `git add <file>`, and finishing with `git commit` (or `git merge --continue`; cancel with `git merge --abort`).$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-merge-ff$cq$, $cq$theory_practice$cq$, $cq$Fast-Forward Merges$cq$, $cq$When you merge a branch into `main` and `main` has **no new commits** since the branch was created, Git performs a **fast-forward merge**:
+- Instead of creating a merge commit, Git simply moves the `main` pointer forward to match the feature branch.
+- Use `git merge --no-ff <branch>` when you explicitly want a merge commit even if a fast-forward is possible.$cq$, $cq$You are on `main`, and `feature/footer` is one commit ahead (`"Add footer"`):
+1. Merge `feature/footer` into `main` using `git merge feature/footer`.
+2. Delete the merged `feature/footer` branch with `git branch -d feature/footer`.$cq$, $cq$Run `git merge feature/footer` while on `main`, then `git branch -d feature/footer`.$cq$, $cq$# Fast-forward merge feature/footer into main and delete the merged branch$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Base app"
+git switch -c feature/footer
+echo "footer" > footer.html
+git add footer.html
+git commit -m "Add footer"
+git switch main$cq$, $cq$[{"type":"expr","name":"main fast-forwards to Add footer with footer.html","value":"$git.branch() === \"main\" && $git.headMessage() === \"Add footer\" && $git.fileAt(\"main\", \"footer.html\") === \"footer\\n\""},{"type":"expr","name":"Deletes merged feature/footer branch","value":"!$git.branches().includes(\"feature/footer\")"},{"type":"includes","name":"Prints Fast-forward merge output","value":"Fast-forward"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-merging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-merge-3way$cq$, $cq$theory_practice$cq$, $cq$Three-Way Merges$cq$, $cq$When both `main` and a feature branch have added new commits since they diverged, Git cannot fast-forward. Instead, it performs a **three-way merge**:
+- Git compares the common ancestor commit (merge base) with both branch tips.
+- If they modified **different files** (or non-overlapping regions), Git automatically combines them and creates a **merge commit** with **two parents**.$cq$, $cq$Both `main` (added `styles.css`) and `feature/nav` (added `nav.html`) diverged from `"Initial site"`:
+1. Merge `feature/nav` into `main` with `git merge feature/nav`.
+2. Print `git log --oneline`.$cq$, $cq$On `main`, run `git merge feature/nav` and then `git log --oneline`.$cq$, $cq$# Merge feature/nav into main (3-way merge) and print git log --oneline$cq$, $cq$git init -b main
+echo "base" > index.html
+git add index.html
+git commit -m "Initial site"
+git switch -c feature/nav
+echo "<nav>Menu</nav>" > nav.html
+git add nav.html
+git commit -m "Add navbar"
+git switch main
+echo "body { margin: 0; }" > styles.css
+git add styles.css
+git commit -m "Add styles"$cq$, $cq$[{"type":"expr","name":"Merge commit on main has 2 parents","value":"$git.log(\"main\")[0].parents.length === 2"},{"type":"expr","name":"main includes both nav.html and styles.css","value":"$git.fileAt(\"main\", \"nav.html\") !== null && $git.fileAt(\"main\", \"styles.css\") !== null"},{"type":"includes","name":"Reports automatic merge","value":"Merge made"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-merging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-merge-conflicts$cq$, $cq$theory_practice$cq$, $cq$Resolving Merge Conflicts$cq$, $cq$When two branches edit the same file differently since their common ancestor, Git pauses the merge and writes conflict markers into the file:
+```text
+<<<<<<< HEAD
+{"port": 3000}
+=======
+{"port": 8080}
+>>>>>>> feature/port
+```
+To resolve a conflict:
+1. Edit the file to keep the desired final content and remove all `<<<<<<<`, `=======`, and `>>>>>>>` markers.
+2. Stage the resolved file with `git add <file>`.
+3. Complete the merge commit with `git commit -m "..."` (or `git merge --continue`).$cq$, $cq$`git merge feature/port` is already in progress with a conflict in `config.json`:
+1. Edit `config.json` to keep `{"port": 8080}` (removing all conflict markers).
+2. In `commands.sh`, stage `config.json` with `git add config.json` and complete the merge commit (`git commit -m "Resolve port conflict"`).$cq$, $cq$Replace the entire contents of `config.json` with `{"port": 8080}`, then run `git add config.json` and `git commit -m "Resolve port conflict"`.$cq$, $cq$==> commands.sh <==
+# Stage resolved config.json and finish the merge commit
+
+==> config.json <==
+<<<<<<< HEAD
+{"port": 3000}
+=======
+{"port": 8080}
+>>>>>>> feature/port$cq$, $cq$==> .cq-setup.sh <==
+git init -b main
+echo '{"port": 80}' > config.json
+git add config.json
+git commit -m "Default port"
+git switch -c feature/port
+echo '{"port": 8080}' > config.json
+git add config.json
+git commit -m "Use port 8080"
+git switch main
+echo '{"port": 3000}' > config.json
+git add config.json
+git commit -m "Use port 3000"
+git merge feature/port$cq$, $cq$[{"type":"expr","name":"Clears all merge conflicts","value":"$git.conflicts().length === 0"},{"type":"expr","name":"config.json keeps 8080 without conflict markers","value":"($git.fileAt(\"HEAD\", \"config.json\") || \"\").includes(\"8080\") && !($git.fileAt(\"HEAD\", \"config.json\") || \"\").includes(\"<<<<<<<\")"},{"type":"expr","name":"Creates a 2-parent merge commit on main","value":"$git.log(\"main\")[0].parents.length === 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$git-merging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-git-merging$cq$, $cq$mastery$cq$, $cq$Recap: Integrate Two Feature Branches$cq$, $cq$Real releases often combine clean 3-way merges with conflicting merges before cleaning up finished feature branches.$cq$, $cq$On `main`, integrate both `feature/logging` and `feature/rename`:
+1. Merge `feature/logging` into `main` (clean 3-way merge).
+2. Merge `feature/rename` into `main` (triggers a conflict in `settings.txt`), resolve `settings.txt` so it contains only `APP_NAME=CodeQuest Pro`, stage `settings.txt`, and commit `"Merge feature/rename keeping Pro"`.
+3. Delete both `feature/logging` and `feature/rename`.$cq$, $cq$Use `echo "APP_NAME=CodeQuest Pro" > settings.txt` after `git merge feature/rename`, then `git add settings.txt` and `git commit -m "..."`, followed by `git branch -d feature/logging feature/rename` (or two separate `git branch -d` calls).$cq$, $cq$# Merge feature/logging, merge & resolve feature/rename, and delete both branches$cq$, $cq$git init -b main
+echo "APP_NAME=Quest" > settings.txt
+git add settings.txt
+git commit -m "Initial settings"
+git switch -c feature/logging
+echo "LOG_LEVEL=info" > logging.txt
+git add logging.txt
+git commit -m "Add logging"
+git switch main
+git switch -c feature/rename
+echo "APP_NAME=CodeQuest" > settings.txt
+git add settings.txt
+git commit -m "Rename app"
+git switch main
+echo "APP_NAME=CodeQuest Pro" > settings.txt
+git add settings.txt
+git commit -m "Pro branding"$cq$, $cq$[{"type":"expr","name":"No conflicts remain and both feature branches are deleted","value":"$git.conflicts().length === 0 && !$git.branches().includes(\"feature/logging\") && !$git.branches().includes(\"feature/rename\")"},{"type":"expr","name":"main has logging.txt and CodeQuest Pro in settings.txt","value":"$git.fileAt(\"main\", \"logging.txt\") === \"LOG_LEVEL=info\\n\" && ($git.fileAt(\"main\", \"settings.txt\") || \"\").trim() === \"APP_NAME=CodeQuest Pro\""},{"type":"expr","name":"HEAD is a 2-parent merge commit","value":"$git.log(\"main\")[0].parents.length === 2"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$git-merging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$git-undo$cq$, $cq$Undoing Mistakes Safely$cq$, $cq$## Undoing Mistakes Safely
+- `git restore --staged <file>` unstages changes without discarding working-tree edits; `git restore <file>` discards unstaged edits.
+- `git commit --amend -m "New message"` replaces the latest commit with updated staged files and/or message.
+- `git reset --soft <rev>` moves `HEAD` while keeping changes staged; `--mixed` (default) unstages them; `--hard` resets working tree and index.
+- `git revert <rev>` creates a new inverse commit—safe for shared branches because it never rewrites history.
+- `git reflog` records where `HEAD` has pointed locally for recovery.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-restore$cq$, $cq$theory_practice$cq$, $cq$Unstaging and Discarding Edits with git restore$cq$, $cq$`git restore` safely undoes uncommitted changes without touching commit history:
+- `git restore --staged <file>` removes a file from the staging area while **keeping** your edits in the working directory.
+- `git restore <file>` discards unstaged working-directory edits by restoring the file from the index.$cq$, $cq$In this repository, `notes.txt` is staged (`v2 draft`) and `app.js` has an unwanted unstaged edit (`broken`):
+1. Unstage `notes.txt` with `git restore --staged notes.txt` (keep `"v2 draft"` in the working directory).
+2. Discard the broken edit in `app.js` with `git restore app.js`.$cq$, $cq$Run `git restore --staged notes.txt` and `git restore app.js`.$cq$, $cq$# Unstage notes.txt (keep working tree edits) and restore app.js to clean$cq$, $cq$git init -b main
+echo "clean" > app.js
+echo "v1" > notes.txt
+git add .
+git commit -m "Baseline"
+echo "broken" > app.js
+echo "v2 draft" > notes.txt
+git add notes.txt$cq$, $cq$[{"type":"expr","name":"Unstages notes.txt while keeping v2 draft on disk","value":"$git.staged().length === 0 && $file(\"notes.txt\") === \"v2 draft\\n\""},{"type":"expr","name":"Restores app.js working tree back to clean","value":"$file(\"app.js\") === \"clean\\n\""},{"type":"code","name":"Uses git restore --staged and git restore","value":"/\\bgit\\s+restore\\s+--staged\\b[\\s\\S]*\\bgit\\s+restore\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-undo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-amend$cq$, $cq$theory_practice$cq$, $cq$Amending the Latest Commit$cq$, $cq$Forgot to stage a file or made a typo in your most recent commit message? Replace the tip commit locally with `--amend`:
+```sh
+git add forgotten.js
+git commit --amend -m "Corrected message"
+```
+- `--amend` creates a replacement commit with the same parent as `HEAD`, keeping your commit log clean.
+- Only amend local commits that have not been pushed to a shared branch.$cq$, $cq$The latest commit `"Add indexx"` has a typo and forgot to include `index.test.js`:
+1. Stage `index.test.js` with `git add index.test.js`.
+2. Amend the last commit with the message `"Add index and tests"`.$cq$, $cq$Run `git add index.test.js` followed by `git commit --amend -m "Add index and tests"`.$cq$, $cq$# Stage index.test.js and amend the latest commit message to "Add index and tests"$cq$, $cq$git init -b main
+echo "init" > README.md
+git add README.md
+git commit -m "Initial commit"
+echo "code" > index.js
+echo "test" > index.test.js
+git add index.js
+git commit -m "Add indexx"$cq$, $cq$[{"type":"expr","name":"Keeps commit count at 2","value":"$git.log().length === 2"},{"type":"expr","name":"Updates latest commit message","value":"$git.headMessage() === \"Add index and tests\""},{"type":"expr","name":"Includes both index.js and index.test.js in HEAD","value":"$git.fileAt(\"HEAD\", \"index.js\") !== null && $git.fileAt(\"HEAD\", \"index.test.js\") !== null"},{"type":"code","name":"Uses git commit --amend","value":"/\\bgit\\s+commit\\b[\\s\\S]*--amend/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-undo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-reset$cq$, $cq$theory_practice$cq$, $cq$Resetting Local Commits$cq$, $cq$`git reset` moves the current branch pointer backward to an earlier commit, with three modes controlling the staging area and working directory:
+- `git reset --soft HEAD~1`: moves `HEAD` back 1 commit, keeping changes **staged**.
+- `git reset --mixed HEAD~1` (default): moves `HEAD` back and unstages changes, keeping them in the **working tree**.
+- `git reset --hard HEAD~1`: moves `HEAD` back and **discards** changes from both the index and working tree.$cq$, $cq$This repo has three commits: `"Stable v1"`, `"WIP scratch"` (`wip.txt`), and `"Accidental commit"` (`bad.txt`):
+1. Run `git reset --hard HEAD~1` to completely remove `"Accidental commit"` and `bad.txt`.
+2. Run `git reset --soft HEAD~1` to undo `"WIP scratch"` while keeping `wip.txt` staged for a cleaner commit later.$cq$, $cq$Execute `git reset --hard HEAD~1` first, then `git reset --soft HEAD~1`.$cq$, $cq$# Hard-reset Accidental commit, then soft-reset WIP scratch$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Stable v1"
+echo "wip" > wip.txt
+git add wip.txt
+git commit -m "WIP scratch"
+echo "bad" > bad.txt
+git add bad.txt
+git commit -m "Accidental commit"$cq$, $cq$[{"type":"expr","name":"Moves HEAD back to Stable v1","value":"$git.log().length === 1 && $git.headMessage() === \"Stable v1\""},{"type":"expr","name":"Removes bad.txt from working tree and index","value":"!$exists(\"bad.txt\") && !$git.staged().includes(\"bad.txt\")"},{"type":"expr","name":"Keeps wip.txt staged after --soft reset","value":"$git.staged().includes(\"wip.txt\") && $exists(\"wip.txt\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-undo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$git-revert$cq$, $cq$theory_practice$cq$, $cq$Reverting Shared History Safely$cq$, $cq$Unlike `git reset` (which rewrites local history), `git revert <commit>` creates a **new commit** that applies the exact opposite changes of an earlier commit:
+```sh
+git revert HEAD~1
+```
+Because it never rewrites existing commits, `git revert` is safe to use on `main` and shared branches already pushed to teammates.$cq$, $cq$Commit `HEAD~1` (`"Introduce bug"`) changed `server.js` from `"ok"` to `"buggy"`, followed by `"Add README"`:
+1. Safely undo `"Introduce bug"` using `git revert HEAD~1`.
+2. Print `git log --oneline`.$cq$, $cq$Run `git revert HEAD~1` and `git log --oneline`.$cq$, $cq$# Revert HEAD~1 safely and print git log --oneline$cq$, $cq$git init -b main
+echo "ok" > server.js
+git add server.js
+git commit -m "Start server"
+echo "buggy" > server.js
+git add server.js
+git commit -m "Introduce bug"
+echo "docs" > README.md
+git add README.md
+git commit -m "Add README"$cq$, $cq$[{"type":"expr","name":"Adds a 4th Revert commit without erasing history","value":"$git.log().length === 4 && $git.headMessage().startsWith(\"Revert\")"},{"type":"expr","name":"Restores server.js to ok while keeping README.md","value":"$git.fileAt(\"HEAD\", \"server.js\") === \"ok\\n\" && $git.fileAt(\"HEAD\", \"README.md\") === \"docs\\n\""},{"type":"code","name":"Uses git revert","value":"/\\bgit\\s+revert\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-undo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-git-undo$cq$, $cq$mastery$cq$, $cq$Challenge: Surgical History Repair$cq$, $cq$Choose the right undo tool for each layer: `git restore` for uncommitted edits, `git revert` for shared commits, and `git reflog` to audit every `HEAD` movement.$cq$, $cq$Repair this repository cleanly:
+1. Unstage `readme.md` (`git restore --staged readme.md`).
+2. Discard the `"noise"` edit to `app.js` (`git restore app.js`).
+3. Safely revert `"Bad commit"` (`HEAD~1`, which committed `secret.key`) using `git revert HEAD~1` while preserving `"Feature v2"`.
+4. Print `git reflog`.$cq$, $cq$Handle the working tree and index first (`git restore --staged readme.md` and `git restore app.js`), then run `git revert HEAD~1` and `git reflog`.$cq$, $cq$# Unstage readme.md, restore app.js, revert HEAD~1, and print git reflog$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Release v1"
+echo "oops-secret" > secret.key
+git add secret.key
+git commit -m "Bad commit"
+echo "v2" > app.js
+git add app.js
+git commit -m "Feature v2"
+echo "typo" > readme.md
+git add readme.md
+echo "noise" > app.js$cq$, $cq$[{"type":"expr","name":"Clears staging area and restores app.js to v2","value":"$git.staged().length === 0 && $file(\"app.js\") === \"v2\\n\""},{"type":"expr","name":"Reverts Bad commit so secret.key is absent from HEAD","value":"$git.fileAt(\"HEAD\", \"secret.key\") === null && $git.log().length === 4 && $git.headMessage().startsWith(\"Revert\")"},{"type":"includes","name":"Prints reflog entries","value":"HEAD@{0}"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-undo$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$git-advanced-local$cq$, $cq$Stashing, Rebasing, Tags and Cherry-Pick$cq$, $cq$## Stashing, Rebasing, Tags and Cherry-Pick
+- `git stash push -m "msg"` saves uncommitted changes cleanly; `git stash list` inspects stashes; `git stash pop` reapplies and drops `stash@{0}`.
+- `git cherry-pick <rev>` copies a single commit from another branch onto the current `HEAD`.
+- `git rebase <branch>` replays your branch's commits linearly onto `<branch>` (avoid rebasing shared public branches).
+- `git tag <name>` creates a lightweight tag; `git tag -a <name> -m "msg"` creates an annotated release tag; `git tag -d <name>` deletes a tag.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-stash$cq$, $cq$theory_practice$cq$, $cq$Saving Work in Progress with git stash$cq$, $cq$Need to switch branches immediately without committing half-finished work? Use the **stash**:
+```sh
+git stash push -m "cart wip"
+git stash list
+git stash pop
+```
+- `git stash push -m "..."` saves your staged and working-tree changes onto a stack and cleans the working tree.
+- `git stash pop` reapplies the latest stash (`stash@{0}`) and removes it from the stack (`apply` keeps it).$cq$, $cq$You are on `feature/cart` with uncommitted `cart.js` in the index:
+1. Stash your work with `git stash push -m "cart wip"`.
+2. Switch to `main`, create `hotfix.txt` (`echo "fixed" > hotfix.txt`), stage it, and commit `"Urgent fix"`.
+3. Switch back to `feature/cart`, restore your stash with `git stash pop`, and commit `"Complete cart"`.$cq$, $cq$After `git stash pop` on `feature/cart`, `cart.js` is restored in the index—run `git commit -m "Complete cart"` (or `git add cart.js && git commit -m "Complete cart"`).$cq$, $cq$# Stash feature/cart WIP, commit hotfix on main, pop stash on feature/cart, and commit$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Base app"
+git switch -c feature/cart
+echo "wip cart" > cart.js
+git add cart.js$cq$, $cq$[{"type":"expr","name":"Ends on feature/cart with empty stash stack","value":"$git.branch() === \"feature/cart\" && $git.stashes().length === 0"},{"type":"expr","name":"main receives Urgent fix with hotfix.txt","value":"$git.fileAt(\"main\", \"hotfix.txt\") === \"fixed\\n\" && $git.log(\"main\")[0].message === \"Urgent fix\""},{"type":"expr","name":"feature/cart commits cart.js","value":"$git.fileAt(\"feature/cart\", \"cart.js\") === \"wip cart\\n\" && $git.headMessage() === \"Complete cart\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-advanced-local$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-cherry-pick$cq$, $cq$theory_practice$cq$, $cq$Copying Specific Commits with cherry-pick$cq$, $cq$Sometimes another branch contains an important bugfix you need on `main` right now, mixed among unfinished experimental commits. Instead of merging the whole branch, copy just that commit with `git cherry-pick`:
+```sh
+git cherry-pick dev~1
+```
+`git cherry-pick <rev>` replays the diff of `<rev>` onto your current branch as a brand-new commit.$cq$, $cq$Branch `dev` has three commits after `"Base"`:
+- `"Experimental feature"` (`exp.js`)
+- `"Patch auth bug"` (`security.txt`) — at `dev~1`
+- `"Work in progress"` (`wip.txt`) — at `dev`
+
+On `main`:
+1. Cherry-pick only `"Patch auth bug"` using `git cherry-pick dev~1`.
+2. Print `git log --oneline`.$cq$, $cq$Run `git cherry-pick dev~1` while on `main`, then `git log --oneline`.$cq$, $cq$# Cherry-pick Patch auth bug (dev~1) onto main and print git log --oneline$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Base"
+git switch -c dev
+echo "exp1" > exp.js
+git add exp.js
+git commit -m "Experimental feature"
+echo "fix" > security.txt
+git add security.txt
+git commit -m "Patch auth bug"
+echo "draft" > wip.txt
+git add wip.txt
+git commit -m "Work in progress"
+git switch main$cq$, $cq$[{"type":"expr","name":"main receives Patch auth bug commit and security.txt","value":"$git.branch() === \"main\" && $git.headMessage() === \"Patch auth bug\" && $git.fileAt(\"main\", \"security.txt\") === \"fix\\n\""},{"type":"expr","name":"main does not pull Experimental feature or WIP","value":"$git.fileAt(\"main\", \"exp.js\") === null && $git.fileAt(\"main\", \"wip.txt\") === null && $git.log(\"main\").length === 2"},{"type":"code","name":"Uses git cherry-pick","value":"/\\bgit\\s+cherry-pick\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-advanced-local$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-rebase$cq$, $cq$theory_practice$cq$, $cq$Linear History with git rebase$cq$, $cq$`git rebase <target>` replays your current branch's commits one by one on top of `<target>`, producing a clean linear history without extra merge commits:
+```sh
+git switch feature/ui
+git rebase main
+```
+**Golden rule:** Only rebase private/local branches—never rebase commits that teammates have already pulled from a shared branch.$cq$, $cq$You are on `feature/ui` (`"Add button"`), which branched off `"Base"`, while `main` advanced with `"Core update"`:
+1. Rebase `feature/ui` onto `main` using `git rebase main`.
+2. Print `git log --oneline`.$cq$, $cq$Run `git rebase main` while on `feature/ui`, then `git log --oneline`.$cq$, $cq$# Rebase feature/ui onto main and print git log --oneline$cq$, $cq$git init -b main
+echo "v1" > base.txt
+git add base.txt
+git commit -m "Base"
+git switch -c feature/ui
+echo "btn" > button.js
+git add button.js
+git commit -m "Add button"
+git switch main
+echo "v2" > core.txt
+git add core.txt
+git commit -m "Core update"
+git switch feature/ui$cq$, $cq$[{"type":"expr","name":"feature/ui has 3 linear commits","value":"$git.branch() === \"feature/ui\" && $git.log(\"feature/ui\").length === 3 && $git.log(\"feature/ui\")[0].parents.length === 1"},{"type":"expr","name":"Add button sits directly on top of Core update","value":"$git.log(\"feature/ui\")[0].message === \"Add button\" && $git.log(\"feature/ui\")[1].message === \"Core update\""},{"type":"includes","name":"Prints rebase confirmation","value":"Successfully rebased"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-advanced-local$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$git-tags$cq$, $cq$theory_practice$cq$, $cq$Release Milestones with git tag$cq$, $cq$Tags pin meaningful human-readable names (like `v1.0.0`) to specific release commits:
+- `git tag v1.0.0` creates a lightweight tag pointing to `HEAD`.
+- `git tag -a v1.0.0 -m "First release"` creates an **annotated** tag storing tagger metadata and a message.
+- `git tag` lists all tags; `git tag -d <name>` deletes a tag.$cq$, $cq$On `main`:
+1. Create an annotated tag `v1.0.0` with message `"First release"` at `HEAD`.
+2. Create a temporary lightweight tag `temp-rc`, then delete it with `git tag -d temp-rc`.
+3. Print all tags with `git tag`.$cq$, $cq$Run `git tag -a v1.0.0 -m "First release"`, `git tag temp-rc`, `git tag -d temp-rc`, and `git tag`.$cq$, $cq$# Create annotated tag v1.0.0, create & delete temp-rc, and list tags$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Release candidate"
+echo "draft" > notes.txt
+git add notes.txt
+git commit -m "Update notes"$cq$, $cq$[{"type":"expr","name":"Tag v1.0.0 exists and temp-rc is deleted","value":"$git.tags().includes(\"v1.0.0\") && !$git.tags().includes(\"temp-rc\")"},{"type":"includes","name":"Lists v1.0.0","value":"v1.0.0"},{"type":"code","name":"Uses annotated tag and deletes temp tag","value":"/\\bgit\\s+tag\\s+-a\\b[\\s\\S]*\\bgit\\s+tag\\s+-d\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-advanced-local$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$git-remotes$cq$, $cq$Remotes, Push, Pull and Clone$cq$, $cq$## Remotes, Push, Pull and Clone
+- `git remote add origin <url>` connects a local repo to a remote; `git remote -v` inspects configured URLs.
+- `git push -u origin <branch>` uploads commits to the remote; `git push origin --tags` pushes local tags.
+- `git fetch origin` downloads remote commits without modifying your working branch; `git pull origin <branch>` fetches and merges.
+- `git clone <url> [dir]` copies a remote repository, configures `origin`, and checks out the default branch.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-remote-add$cq$, $cq$theory_practice$cq$, $cq$Adding and Inspecting Remotes$cq$, $cq$A **remote** is a named bookmark to a repository hosted on a server (conventionally named `origin`):
+```sh
+git remote add origin https://github.com/codequest/starter-app.git
+git remote -v
+```
+- `git remote add <name> <url>` registers a remote repository.
+- `git remote -v` lists each remote along with its fetch and push URLs.$cq$, $cq$This local repository has one commit on `main` and no remotes yet:
+1. Add a remote named `origin` pointing to `https://github.com/codequest/starter-app.git`.
+2. Print configured remotes with `git remote -v`.$cq$, $cq$Run `git remote add origin https://github.com/codequest/starter-app.git` and then `git remote -v`.$cq$, $cq$# Add origin remote and inspect with git remote -v$cq$, $cq$git init -b main
+echo "# Local" > README.md
+git add README.md
+git commit -m "Initial commit"$cq$, $cq$[{"type":"expr","name":"Configures origin remote with exact URL","value":"$git.remotes().origin && $git.remotes().origin.url === \"https://github.com/codequest/starter-app.git\""},{"type":"includes","name":"Prints origin fetch URL","value":"https://github.com/codequest/starter-app.git (fetch)"},{"type":"code","name":"Uses git remote add and git remote -v","value":"/\\bgit\\s+remote\\s+add\\s+origin\\b[\\s\\S]*\\bgit\\s+remote\\s+-v\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-remotes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-push$cq$, $cq$theory_practice$cq$, $cq$Pushing Branches and Tags to origin$cq$, $cq$Once `origin` is configured, share your local commits and release tags using `git push`:
+```sh
+git push -u origin main
+git push origin --tags
+```
+- `git push -u origin main` uploads `main` and sets up tracking (`-u`).
+- `git push origin --tags` pushes local tags, since `git push` does not upload tags automatically.$cq$, $cq$Remote `origin` (`https://github.com/codequest/api-repo.git`) is already configured and `main` has `"Initial API"`:
+1. Create a tag `v1.0.0` on `HEAD` (`git tag -a v1.0.0 -m "v1.0.0 release"`).
+2. Push `main` to `origin` with `git push -u origin main`.
+3. Push tags with `git push origin --tags`.$cq$, $cq$Run `git tag -a v1.0.0 -m "v1.0.0 release"`, `git push -u origin main`, and `git push origin --tags`.$cq$, $cq$# Tag HEAD as v1.0.0, push main to origin, and push tags$cq$, $cq$==> .cq-remotes.json <==
+{
+  "https://github.com/codequest/api-repo.git": {
+    "url": "https://github.com/codequest/api-repo.git",
+    "defaultBranch": "main",
+    "branches": {},
+    "commits": {},
+    "tags": {}
+  }
+}
+==> .cq-setup.sh <==
+git init -b main
+echo "api v1" > server.js
+git add server.js
+git commit -m "Initial API"
+git remote add origin https://github.com/codequest/api-repo.git$cq$, $cq$[{"type":"expr","name":"Pushes main branch to origin","value":"$git.remoteBranch(\"origin\", \"main\") === $git.head()"},{"type":"expr","name":"Pushes v1.0.0 tag to origin","value":"$git.remoteTags(\"origin\").includes(\"v1.0.0\")"},{"type":"includes","name":"Prints push summary for main","value":"main -> main"},{"type":"code","name":"Uses git push with --tags","value":"/\\bgit\\s+push\\b[\\s\\S]*--tags/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-remotes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-fetch-pull$cq$, $cq$theory_practice$cq$, $cq$Fetching and Pulling Remote Updates$cq$, $cq$Stay in sync with teammates using two complementary commands:
+- `git fetch origin`: downloads remote commits and metadata without altering your working branch—safe for inspecting changes first.
+- `git pull origin main`: fetches remote commits and immediately merges `origin/main` into your current branch.$cq$, $cq$Your local `main` is at `"Init docs"`, while `origin/main` is one commit ahead (`"Add guide"` with `guide.md`):
+1. Fetch remote updates safely with `git fetch origin`.
+2. Inspect the fetched remote commit with `git show origin/main`.
+3. Pull `origin` `main` (`git pull origin main`) so local `main` receives `guide.md`.$cq$, $cq$Run `git fetch origin`, `git show origin/main`, and `git pull origin main`.$cq$, $cq$# Fetch origin, inspect origin/main with git show, then pull origin main$cq$, $cq$==> .cq-remotes.json <==
+{
+  "https://github.com/codequest/docs.git": {
+    "url": "https://github.com/codequest/docs.git",
+    "defaultBranch": "main",
+    "branches": { "main": "c000002" },
+    "commits": {
+      "c000001": {
+        "hash": "c000001",
+        "message": "Init docs",
+        "parents": [],
+        "tree": { "README.md": "# Docs\n" },
+        "author": "CodeQuest <bot@codequest.local>",
+        "seq": 1
+      },
+      "c000002": {
+        "hash": "c000002",
+        "message": "Add guide",
+        "parents": ["c000001"],
+        "tree": { "README.md": "# Docs\n", "guide.md": "# Guide\n" },
+        "author": "CodeQuest <bot@codequest.local>",
+        "seq": 2
+      }
+    },
+    "tags": {}
+  }
+}
+==> .cq-setup.sh <==
+git clone https://github.com/codequest/docs.git .
+git reset --hard c000001$cq$, $cq$[{"type":"expr","name":"Local main fast-forwards to origin/main (c000002)","value":"$git.head() === \"c000002\" && $git.fileAt(\"main\", \"guide.md\") === \"# Guide\\n\""},{"type":"includes","name":"Inspects origin/main commit message","value":"Add guide"},{"type":"includes","name":"Fast-forwards local main","value":"Fast-forward"},{"type":"code","name":"Uses git fetch and git pull","value":"/\\bgit\\s+fetch\\b[\\s\\S]*\\bgit\\s+pull\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-remotes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$git-clone$cq$, $cq$theory_practice$cq$, $cq$Cloning a Repository with git clone$cq$, $cq$To start working on an existing remote project, clone it:
+```sh
+git clone https://github.com/codequest/starter-app.git my-app
+```
+`git clone <url> <dir>` creates `<dir>`, initializes `.git/`, configures `origin`, downloads all commits, and checks out the default branch. *(In this sandbox, `git clone` places you directly inside the cloned directory—no `cd` needed.)*$cq$, $cq$1. Clone `https://github.com/codequest/starter-app.git` into `my-app`.
+2. Inside the cloned repo, create `feature.txt` containing `hello` (`echo "hello" > feature.txt`).
+3. Stage `feature.txt` and commit with `"Add feature note"`.$cq$, $cq$Run `git clone https://github.com/codequest/starter-app.git my-app`, then `echo "hello" > feature.txt`, `git add feature.txt`, and `git commit -m "Add feature note"`.$cq$, $cq$# Clone starter-app into my-app, create feature.txt, stage and commit$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clones starter-app with origin remote configured","value":"$git.initialized() && $git.remotes().origin && $git.remotes().origin.url === \"https://github.com/codequest/starter-app.git\""},{"type":"expr","name":"Commits feature.txt on top of Initial commit","value":"$git.log().length === 2 && $git.headMessage() === \"Add feature note\" && $git.fileAt(\"HEAD\", \"README.md\") !== null && $git.fileAt(\"HEAD\", \"feature.txt\") === \"hello\\n\""},{"type":"includes","name":"Prints Cloning into my-app","value":"Cloning into 'my-app'..."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-remotes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$git-reading$cq$, $cq$Project Reading$cq$, $cq$## Reading Existing Repositories
+- Inspect state before acting: `git status`, `git branch`, `git log --oneline`, and `git remote -v`.
+- Read staged vs unstaged diffs (`git diff --staged`, `git diff`) to verify what will enter the next commit.
+- When resolving conflicts, inspect `<<<<<<< HEAD ... ======= ... >>>>>>>` markers carefully before staging.
+- Check `git stash list` and `git reflog` before resetting or discarding local work.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$git-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading Repo History & Branches$cq$, $cq$When stepping into an unfamiliar repository, inspect its current state before running mutating commands:
+- `git status` shows staged and unstaged work.
+- `git diff --staged` reveals what is already queued in the index.
+- `git branch` and `git log --oneline` reveal parallel branches and recent commits.$cq$, $cq$This repository already has staged edits in `README.md` on `main` and a completed `feature/billing` branch:
+1. Run `git status`, `git branch`, and `git diff --staged` to inspect what is waiting.
+2. Commit the staged `README.md` edit with `"Update docs"`.
+3. Merge `feature/billing` into `main` so `billing.js` is integrated.$cq$, $cq$Inspect first with `git status`, `git branch`, and `git diff --staged`, then run `git commit -m "Update docs"` and `git merge feature/billing`.$cq$, $cq$git status
+git branch
+git diff --staged
+# Commit staged README.md ("Update docs") and merge feature/billing into main$cq$, $cq$git init -b main
+echo "# App" > README.md
+git add README.md
+git commit -m "Base"
+git switch -c feature/billing
+echo "export const tax = 0.1;" > billing.js
+git add billing.js
+git commit -m "Add billing module"
+git switch main
+echo "# Billing Docs" > README.md
+git add README.md$cq$, $cq$[{"type":"includes","name":"Inspects staged diff for Billing Docs","value":"+# Billing Docs"},{"type":"expr","name":"main has both updated README.md and billing.js","value":"$git.fileAt(\"main\", \"README.md\") === \"# Billing Docs\\n\" && $git.fileAt(\"main\", \"billing.js\") !== null"},{"type":"expr","name":"Merge commit integrates feature/billing","value":"$git.log(\"main\")[0].parents.length === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$git-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Merge Conflict$cq$, $cq$When a teammate's merge fails partway through, read `git status` and the conflict markers carefully to understand what both branches changed:
+- `<<<<<<< HEAD` shows your current branch's version.
+- `=======` separates the two versions.
+- `>>>>>>> <branch>` shows the incoming branch's version.$cq$, $cq$A merge from `release/1.3` paused with a conflict in `package.json`:
+1. Read `package.json` and update it to keep `"version": "1.3.0"` (valid JSON, no conflict markers).
+2. In `commands.sh`, inspect `git status`, stage `package.json`, and finish the merge with `git commit -m "Accept release 1.3.0 version"`.$cq$, $cq$Keep `{ "name": "codequest", "version": "1.3.0" }` in `package.json`, then run `git status`, `git add package.json`, and `git commit -m "Accept release 1.3.0 version"`.$cq$, $cq$==> commands.sh <==
+git status
+# Stage resolved package.json and complete the merge commit
+
+==> package.json <==
+<<<<<<< HEAD
+{ "name": "codequest", "version": "1.2.0" }
+=======
+{ "name": "codequest", "version": "1.3.0" }
+>>>>>>> release/1.3$cq$, $cq$==> .cq-setup.sh <==
+git init -b main
+echo '{ "name": "codequest", "version": "1.1.0" }' > package.json
+git add package.json
+git commit -m "Init package.json"
+git switch -c release/1.3
+echo '{ "name": "codequest", "version": "1.3.0" }' > package.json
+git add package.json
+git commit -m "Bump to 1.3.0"
+git switch main
+echo '{ "name": "codequest", "version": "1.2.0" }' > package.json
+git add package.json
+git commit -m "Bump to 1.2.0"
+git merge release/1.3$cq$, $cq$[{"type":"expr","name":"Clears all unmerged conflicts","value":"$git.conflicts().length === 0"},{"type":"expr","name":"package.json on HEAD keeps 1.3.0 without conflict markers","value":"($git.fileAt(\"HEAD\", \"package.json\") || \"\").includes(\"1.3.0\") && !($git.fileAt(\"HEAD\", \"package.json\") || \"\").includes(\"<<<<<<<\")"},{"type":"expr","name":"Completes 2-parent merge commit","value":"$git.log(\"main\")[0].parents.length === 2"},{"type":"includes","name":"Inspects unmerged paths via git status","value":"Unmerged paths:"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$git-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading Stashes and Reflog$cq$, $cq$When recovering work in a local repository, combine `git log --oneline` and `git stash list` to see both committed history and shelved work-in-progress before resetting or popping.$cq$, $cq$This repo has an accidental `"Debug print"` commit on `main` (`debug.txt`) AND saved work (`feature.js`) sitting in `stash@{0}`:
+1. Run `git log --oneline` and `git stash list` to inspect both.
+2. Remove `"Debug print"` with `git reset --hard HEAD~1`.
+3. Reapply the stashed work with `git stash pop`, stage `feature.js`, and commit `"Restore stashed feature"`.$cq$, $cq$Notice `git reset --hard HEAD~1` discards `"Debug print"` cleanly so `git stash pop` can restore `feature.js` onto `"Base"`.$cq$, $cq$git log --oneline
+git stash list
+# Reset Debug print, pop stash@{0}, and commit "Restore stashed feature"$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Base"
+echo "export const feature = true;" > feature.js
+git add feature.js
+git stash push -m "feature wip"
+echo "debug" > debug.txt
+git add debug.txt
+git commit -m "Debug print"$cq$, $cq$[{"type":"expr","name":"Removes debug.txt and restores feature.js in HEAD","value":"$git.fileAt(\"HEAD\", \"debug.txt\") === null && $git.fileAt(\"HEAD\", \"feature.js\") !== null"},{"type":"expr","name":"Empties stash list and sets HEAD message","value":"$git.stashes().length === 0 && $git.headMessage() === \"Restore stashed feature\""},{"type":"includes","name":"Lists stash entry before popping","value":"stash@{0}"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$git-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading Remote & Tag State$cq$, $cq$Before deploying or tagging a release, verify your remote configuration and check whether `origin` has newer commits:
+- `git remote -v` confirms where `origin` points.
+- `git fetch origin` + `git show origin/main` lets you read incoming remote commits before merging them with `git pull origin main`.$cq$, $cq$Local `main` is behind `origin/main`:
+1. Inspect the remote with `git remote -v`.
+2. Fetch `origin` and read the remote tip with `git show origin/main`.
+3. Pull `origin main` and tag the updated `HEAD` with annotated tag `v2.0.0` (`-m "Release 2.0.0"`).$cq$, $cq$Run `git remote -v`, `git fetch origin`, `git show origin/main`, `git pull origin main`, and `git tag -a v2.0.0 -m "Release 2.0.0"`.$cq$, $cq$git remote -v
+# Fetch origin, inspect origin/main with git show, pull origin main, and tag v2.0.0$cq$, $cq$==> .cq-remotes.json <==
+{
+  "https://github.com/codequest/web.git": {
+    "url": "https://github.com/codequest/web.git",
+    "defaultBranch": "main",
+    "branches": { "main": "d000002" },
+    "commits": {
+      "d000001": {
+        "hash": "d000001",
+        "message": "Init web",
+        "parents": [],
+        "tree": { "index.html": "<h1>Web</h1>\n" },
+        "author": "CodeQuest <bot@codequest.local>",
+        "seq": 1
+      },
+      "d000002": {
+        "hash": "d000002",
+        "message": "Update API URL",
+        "parents": ["d000001"],
+        "tree": { "index.html": "<h1>Web</h1>\n", "api.js": "export const URL = 'https://api.codequest.dev';\n" },
+        "author": "CodeQuest <bot@codequest.local>",
+        "seq": 2
+      }
+    },
+    "tags": {}
+  }
+}
+==> .cq-setup.sh <==
+git clone https://github.com/codequest/web.git .
+git reset --hard d000001$cq$, $cq$[{"type":"expr","name":"Syncs local main to d000002 with api.js","value":"$git.head() === \"d000002\" && $git.fileAt(\"main\", \"api.js\") !== null"},{"type":"expr","name":"Tags synced commit with v2.0.0","value":"$git.tags().includes(\"v2.0.0\")"},{"type":"includes","name":"Inspects Update API URL commit on origin/main","value":"Update API URL"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$git-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$git-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Git Workflows
+- Stash work-in-progress before switching to an urgent hotfix branch, tag the release, then pop your stash back on the feature branch.
+- Use `git cherry-pick <rev>` to pull a single bugfix without merging unfinished work.
+- Keep feature branches tidy with `.gitignore`, `git branch -D`, and `git rebase main` before fast-forwarding `main`.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-git-hotfix$cq$, $cq$mastery$cq$, $cq$Challenge: Emergency Production Hotfix$cq$, $cq$Combine stashing, branch switching, hotfix committing, annotated tagging, and stash restoration to handle an urgent production bug without losing in-progress feature work.$cq$, $cq$You are on `feature/dashboard` with uncommitted `dashboard.js` (`"wip"`) in the working tree:
+1. Stash your work with `git stash push -m "dashboard wip"`.
+2. Switch to `main`, create `config.js` containing `timeout=5000` (`echo "timeout=5000" > config.js`), stage it, and commit `"Increase timeout"`.
+3. Tag `main` at `HEAD` with annotated tag `v1.0.1` (`-m "Hotfix timeout"`).
+4. Switch back to `feature/dashboard`, restore your stash with `git stash pop`, stage `dashboard.js`, and commit `"WIP dashboard"`.$cq$, $cq$Remember to `git stash push -m "dashboard wip"` before switching to `main`, and commit `dashboard.js` after `git stash pop` back on `feature/dashboard`.$cq$, $cq$# Stash feature/dashboard, ship hotfix + v1.0.1 tag on main, then pop & commit on feature/dashboard$cq$, $cq$git init -b main
+echo "timeout=1000" > config.js
+git add config.js
+git commit -m "Initial config"
+git switch -c feature/dashboard
+echo "wip" > dashboard.js
+git add dashboard.js$cq$, $cq$[{"type":"expr","name":"main has updated config.js and tag v1.0.1","value":"$git.fileAt(\"main\", \"config.js\") === \"timeout=5000\\n\" && $git.tags().includes(\"v1.0.1\") && $git.fileAt(\"v1.0.1\", \"config.js\") === \"timeout=5000\\n\""},{"type":"expr","name":"feature/dashboard commits dashboard.js and clears stash","value":"$git.branch() === \"feature/dashboard\" && $git.fileAt(\"feature/dashboard\", \"dashboard.js\") === \"wip\\n\" && $git.stashes().length === 0"},{"type":"expr","name":"main does not contain dashboard.js","value":"$git.fileAt(\"main\", \"dashboard.js\") === null"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-git-conflict-release$cq$, $cq$mastery$cq$, $cq$Challenge: Conflict-Free Release Cherry-Pick$cq$, $cq$Prepare a clean release by cherry-picking an isolated bugfix from `dev`, merging a release branch with conflict resolution, and tagging the release commit.$cq$, $cq$Starting on `main`:
+1. Cherry-pick only `"Fix crash"` (`dev`) from `dev` (`git cherry-pick dev`), leaving `"Experimental UI"` behind.
+2. Merge `release/1.1` into `main` (which conflicts on `env.txt`), resolve `env.txt` to `MODE=prod`, stage `env.txt`, and commit `"Release 1.1 with prod mode"`.
+3. Tag `HEAD` as `v1.1.0` (`git tag -a v1.1.0 -m "Release 1.1.0"`).$cq$, $cq$Use `git cherry-pick dev` (since `"Fix crash"` is at the tip of `dev`), then `git merge release/1.1`, overwrite `env.txt` with `echo "MODE=prod" > env.txt`, `git add env.txt`, `git commit -m "Release 1.1 with prod mode"`, and `git tag -a v1.1.0 -m "Release 1.1.0"`.$cq$, $cq$# Cherry-pick dev tip onto main, merge & resolve release/1.1, and tag v1.1.0$cq$, $cq$git init -b main
+echo "MODE=dev" > env.txt
+echo "v1" > app.js
+git add .
+git commit -m "Base"
+git switch -c dev
+echo "ui" > ui.js
+git add ui.js
+git commit -m "Experimental UI"
+echo "patched" > crashfix.js
+git add crashfix.js
+git commit -m "Fix crash"
+git switch main
+git switch -c release/1.1
+echo "MODE=staging" > env.txt
+git add env.txt
+git commit -m "Staging env"
+git switch main
+echo "MODE=prod" > env.txt
+git add env.txt
+git commit -m "Prod env"$cq$, $cq$[{"type":"expr","name":"main gets crashfix.js without ui.js","value":"$git.fileAt(\"main\", \"crashfix.js\") === \"patched\\n\" && $git.fileAt(\"main\", \"ui.js\") === null"},{"type":"expr","name":"Resolves env.txt conflict to MODE=prod with 2-parent merge commit","value":"$git.conflicts().length === 0 && ($git.fileAt(\"main\", \"env.txt\") || \"\").trim() === \"MODE=prod\" && $git.log(\"main\")[0].parents.length === 2"},{"type":"expr","name":"Tags release commit as v1.1.0","value":"$git.tags().includes(\"v1.1.0\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-git-cleanup$cq$, $cq$mastery$cq$, $cq$Challenge: Repo Cleanup and Rebase$cq$, $cq$Before merging a feature branch into `main`, remove stale branches, commit `.gitignore` rules without tracking log files, and rebase onto `main` for a spotless linear history.$cq$, $cq$You are on `feature/search` (`"Add search"`), `main` is ahead with `"Core refactor"`, `debug.log` is untracked, and stale branch `old-exp` exists:
+1. Force-delete `old-exp` (`git branch -D old-exp`).
+2. Create `.gitignore` containing `*.log` (`echo "*.log" > .gitignore`), stage only `.gitignore`, and commit `"Ignore log files"`.
+3. Rebase `feature/search` onto `main` (`git rebase main`).
+4. Switch to `main` and fast-forward merge `feature/search`.$cq$, $cq$Do not run `git add .` (which would stage `debug.log`); stage `.gitignore` explicitly with `git add .gitignore`.$cq$, $cq$# Delete old-exp, commit .gitignore on feature/search, rebase onto main, and fast-forward main$cq$, $cq$git init -b main
+echo "v1" > app.js
+git add app.js
+git commit -m "Base"
+git branch old-exp
+git switch -c feature/search
+echo "search()" > search.js
+git add search.js
+git commit -m "Add search"
+git switch main
+echo "core()" > core.js
+git add core.js
+git commit -m "Core refactor"
+git switch feature/search
+echo "trace" > debug.log$cq$, $cq$[{"type":"expr","name":"Deletes old-exp branch","value":"!$git.branches().includes(\"old-exp\")"},{"type":"expr","name":"main has linear 4-commit history with no merge commit","value":"$git.branch() === \"main\" && $git.log(\"main\").length === 4 && $git.log(\"main\")[0].parents.length === 1"},{"type":"expr","name":"main includes .gitignore, search.js, and core.js without debug.log","value":"($git.fileAt(\"main\", \".gitignore\") || \"\").includes(\"*.log\") && $git.fileAt(\"main\", \"search.js\") !== null && $git.fileAt(\"main\", \"core.js\") !== null && $git.fileAt(\"main\", \"debug.log\") === null"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$git-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$git-final-project$cq$, $cq$Final Project: Team Release Workflow$cq$, $cq$## Final Project: Team Release Workflow
+- Audit branches and undo accidental commits cleanly with `git reset --hard HEAD~1` and `git branch -D`.
+- Protect build artifacts and secrets with `.gitignore` before integrating features.
+- Rebase feature branches onto `main` for linear history, resolve release conflicts cleanly, tag with `git tag -a`, and push branches and tags with `git push`.$cq$ from public.courses where slug = $cq$git-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-git-release$cq$, $cq$project$cq$, $cq$Final Project: Team Release Workflow$cq$, $cq$Unite every skill from **Git Fundamentals** to ship a clean release in a cloned team repository:
+- Audit and repair local `main` history (`git reset --hard`, `git branch -D`)
+- Protect secrets and temporary artifacts (`.gitignore`)
+- Rebase and fast-forward a feature branch (`git rebase`, `git merge`)
+- Resolve a release conflict (`git merge`, conflict cleanup, `git commit`)
+- Tag and publish the release (`git tag -a`, `git push`)$cq$, $cq$Complete the end-to-end release workflow in `commands.sh`:
+1. **Clean local `main`**:
+   - Undo the accidental `"Temp debug"` commit (`git reset --hard HEAD~1`).
+   - Delete the stale `old-spike` branch (`git branch -D old-spike`).
+2. **Add ignore rules**:
+   - Write `*.tmp` and `.env` to `.gitignore` (`printf "*.tmp\n.env\n" > .gitignore`), stage `.gitignore`, and commit `"Add gitignore"`.
+3. **Integrate `feature/metrics`**:
+   - Switch to `feature/metrics`, rebase it onto `main`, switch back to `main`, fast-forward merge `feature/metrics`, and delete `feature/metrics`.
+4. **Resolve `release/prep` conflict**:
+   - Merge `release/prep` into `main`, resolve the conflict in `version.txt` to `1.1.0`, stage `version.txt`, and commit `"Release v1.1.0"`.
+5. **Tag and push**:
+   - Create an annotated tag `v1.1.0` (`-m "Release 1.1.0"`).
+   - Push `main` (`git push origin main`) and tags (`git push origin --tags`) to `origin`, then print `git log --oneline`.$cq$, $cq$Follow the 5 stages in exact order. Remember to create `.gitignore` *after* `git reset --hard HEAD~1` so the hard reset does not wipe it, and use `echo "1.1.0" > version.txt` to replace the conflict markers cleanly before `git add version.txt` and `git commit -m "Release v1.1.0"`.$cq$, $cq$# 1. Reset Temp debug commit (HEAD~1) and delete old-spike
+# 2. Create .gitignore (*.tmp and .env) and commit "Add gitignore"
+# 3. Rebase feature/metrics onto main, fast-forward main, and delete feature/metrics
+# 4. Merge release/prep, resolve version.txt to 1.1.0, and commit "Release v1.1.0"
+# 5. Tag v1.1.0, push main and tags to origin, and print git log --oneline$cq$, $cq$==> .cq-remotes.json <==
+{
+  "https://github.com/codequest/release-hub.git": {
+    "url": "https://github.com/codequest/release-hub.git",
+    "defaultBranch": "main",
+    "branches": { "main": "c100001" },
+    "commits": {
+      "c100001": {
+        "hash": "c100001",
+        "message": "Initial release hub",
+        "parents": [],
+        "tree": {
+          "README.md": "# Release Hub\n",
+          "version.txt": "1.0.0\n"
+        },
+        "author": "CodeQuest <bot@codequest.local>",
+        "seq": 1
+      }
+    },
+    "tags": {}
+  }
+}
+==> .cq-setup.sh <==
+git clone https://github.com/codequest/release-hub.git .
+git switch -c feature/metrics
+echo "export const track = () => {};" > metrics.js
+git add metrics.js
+git commit -m "Add metrics module"
+git switch main
+git switch -c release/prep
+echo "1.1.0-rc1" > version.txt
+git add version.txt
+git commit -m "Bump rc1 version"
+git switch main
+git branch old-spike
+echo "1.0.1" > version.txt
+git add version.txt
+git commit -m "Prepare patch version"
+echo "debug" > debug.tmp
+git add debug.tmp
+git commit -m "Temp debug"$cq$, $cq$[{"type":"expr","name":"Removes Temp debug commit and deletes old-spike & feature/metrics","value":"!$git.branches().includes(\"old-spike\") && !$git.branches().includes(\"feature/metrics\") && $git.fileAt(\"main\", \"debug.tmp\") === null"},{"type":"expr","name":"Commits .gitignore ignoring *.tmp and .env","value":"($git.fileAt(\"main\", \".gitignore\") || \"\").includes(\"*.tmp\") && ($git.fileAt(\"main\", \".gitignore\") || \"\").includes(\".env\")"},{"type":"expr","name":"Integrates metrics.js and resolves version.txt to 1.1.0 without conflicts","value":"$git.conflicts().length === 0 && $git.fileAt(\"main\", \"metrics.js\") !== null && ($git.fileAt(\"main\", \"version.txt\") || \"\").trim() === \"1.1.0\" && $git.log(\"main\")[0].parents.length === 2"},{"type":"expr","name":"Tags v1.1.0 and pushes main and tags to origin","value":"$git.tags().includes(\"v1.1.0\") && $git.remoteBranch(\"origin\", \"main\") === $git.head() && $git.remoteTags(\"origin\").includes(\"v1.1.0\")"},{"type":"includes","name":"Prints pushed main ref and log","value":"Release v1.1.0"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$git-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$git-intermediate$cq$, $cq$Intermediate Git Workflows$cq$, $cq$Interactive rebase concepts, bisecting regressions, reflog recovery, worktrees, submodules and clean pull-request histories.$cq$, $cq$git$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$git$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$git-advanced$cq$, $cq$Advanced Git Collaboration$cq$, $cq$Git hooks, signed commits & tags, trunk-based vs release-branch strategies, monorepo sparse checkouts and CI automation.$cq$, $cq$git$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$git$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$git-expert$cq$, $cq$Expert Git Internals$cq$, $cq$Blobs, trees, commit objects, packfiles, plumbing commands, filter-repo history rewrites and custom merge drivers.$cq$, $cq$git$cq$, $cq$expert$cq$ from public.paths where slug = $cq$git$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$docker$cq$, $cq$Docker$cq$, $cq$Containerize applications with Docker: write lean Dockerfiles, optimize layer caches and multi-stage builds, manage containers, volumes, and networks, and orchestrate stacks with Docker Compose.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$docker-fundamentals$cq$, $cq$Docker Fundamentals$cq$, $cq$Dockerfiles, .dockerignore, non-root users & healthchecks, multi-stage builds, Docker CLI lifecycle, volumes & networks, Docker Compose stacks, debugging, and a Microservice Stack project.$cq$, $cq$docker$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$docker$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$dk-intro$cq$, $cq$Images, Containers and Dockerfiles$cq$, $cq$## Images, Containers and Dockerfiles
+- Every `Dockerfile` starts with `FROM <image>` (for example `FROM node:20-alpine`).
+- `WORKDIR /app` sets the working directory inside the image for subsequent instructions.
+- `COPY <src> <dst>` copies files from the build context into the image; `RUN <cmd>` executes commands at build time.
+- `EXPOSE <port>` documents the port the container listens on.
+- `ENTRYPOINT` defines the fixed executable (`["node"]`), while `CMD` supplies default arguments (`["server.js"]`) or the full command (`["node", "server.js"]`).
+- Prefer exec form (`["cmd", "arg"]`) over shell form so signals (`SIGTERM`) reach your process directly.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-first-dockerfile$cq$, $cq$theory_practice$cq$, $cq$Your First Dockerfile$cq$, $cq$A `Dockerfile` is a recipe for building a container image layer by layer. Four essential instructions get almost any app running:
+- `FROM <image>` picks the base image (every `Dockerfile` starts with `FROM`).
+- `WORKDIR <dir>` sets the working directory inside the image for later commands.
+- `COPY <src> <dst>` copies files from your workspace build context into the image.
+- `CMD ["exec", "arg"]` sets the default command to run when a container starts.
+
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY index.js .
+CMD ["node", "index.js"]
+```$cq$, $cq$Complete `Dockerfile` to package `index.js` into a Node image:
+1. Start from `node:20-alpine`.
+2. Set `WORKDIR /app`.
+3. `COPY index.js .` into the working directory.
+4. Set `CMD ["node", "index.js"]` in exec form.$cq$, $cq$Start with `FROM node:20-alpine`, then add `WORKDIR /app`, `COPY index.js .`, and `CMD ["node", "index.js"]`.$cq$, $cq$# Build a minimal Node.js image for index.js
+FROM node:20-alpine
+# Set WORKDIR, COPY index.js, and configure CMD$cq$, $cq$==> index.js <==
+console.log("Hello from Docker");$cq$, $cq$[{"type":"expr","name":"Uses node:20-alpine base image","value":"$image()?.baseImage === \"node:20-alpine\""},{"type":"expr","name":"Sets WORKDIR to /app","value":"$image()?.workdir === \"/app\""},{"type":"expr","name":"Copies index.js into the image","value":"$image()?.copiedFiles.includes(\"index.js\")"},{"type":"expr","name":"Sets exec-form CMD [\"node\", \"index.js\"]","value":"$image()?.cmd?.form === \"exec\" && $image()?.cmd?.value.join(\" \") === \"node index.js\""},{"type":"includes","name":"Image builds successfully","value":"Successfully built"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-copy-run$cq$, $cq$theory_practice$cq$, $cq$Installing Dependencies With COPY and RUN$cq$, $cq$Use `RUN` to execute commands at **image build time** (like installing packages or creating directories) and `EXPOSE` to document which network port the containerized server listens on:
+- `RUN npm install --omit=dev` runs during `docker build` and snapshots the installed dependencies into an image layer.
+- `EXPOSE 3000` records port `3000` in image metadata.
+
+Notice that any file passed to `COPY` must exist in the build context (`package.json`, `server.js`).$cq$, $cq$Update `Dockerfile` to install dependencies and copy the server:
+1. Use `FROM node:20-alpine` and `WORKDIR /usr/src/app`.
+2. Copy `package.json` into `.` and run `RUN npm install --omit=dev`.
+3. Copy `server.js` into `.`.
+4. Document port `3000` with `EXPOSE 3000`.
+5. Start the server with `CMD ["node", "server.js"]`.$cq$, $cq$Put `COPY package.json .` and `RUN npm install --omit=dev` before `COPY server.js .`, then add `EXPOSE 3000` and `CMD ["node", "server.js"]`.$cq$, $cq$FROM node:20-alpine
+WORKDIR /usr/src/app
+# Copy package.json, run npm install --omit=dev, copy server.js, EXPOSE 3000, and set CMD$cq$, $cq$==> package.json <==
+{"name":"api","version":"1.0.0"}
+==> server.js <==
+console.log("Listening on 3000");$cq$, $cq$[{"type":"expr","name":"Sets WORKDIR to /usr/src/app","value":"$image()?.workdir === \"/usr/src/app\""},{"type":"expr","name":"Copies both package.json and server.js","value":"$image()?.copiedFiles.includes(\"package.json\") && $image()?.copiedFiles.includes(\"server.js\")"},{"type":"expr","name":"Runs npm install --omit=dev","value":"$image()?.runs.some(r => r.includes(\"npm install --omit=dev\"))"},{"type":"expr","name":"Exposes port 3000","value":"$image()?.expose.includes(\"3000\")"},{"type":"expr","name":"Uses exec-form CMD [\"node\", \"server.js\"]","value":"$image()?.cmd?.form === \"exec\" && $image()?.cmd?.value.join(\" \") === \"node server.js\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-cmd-entrypoint$cq$, $cq$theory_practice$cq$, $cq$ENTRYPOINT vs CMD$cq$, $cq$Both `ENTRYPOINT` and `CMD` define what runs when a container starts, and they work best together in **exec form** (`["executable", "arg"]`):
+- `ENTRYPOINT` fixes the main executable (so the container behaves like a CLI or runner).
+- `CMD` provides default arguments to `ENTRYPOINT` that callers can override at `docker run` time.
+
+For example, combining `ENTRYPOINT ["python"]` with `CMD ["app.py"]` executes `python app.py` by default, while `docker run my-img cli.py` runs `python cli.py`.$cq$, $cq$Configure `Dockerfile` for a Python script runner:
+1. Start from `python:3.12-alpine` and set `WORKDIR /app`.
+2. `COPY app.py .` into `/app`.
+3. Set `ENTRYPOINT ["python"]` in exec form.
+4. Set `CMD ["app.py"]` as the default argument in exec form.$cq$, $cq$Use JSON array syntax for both: `ENTRYPOINT ["python"]` and `CMD ["app.py"]`.$cq$, $cq$FROM python:3.12-alpine
+WORKDIR /app
+COPY app.py .
+# Configure exec-form ENTRYPOINT and CMD$cq$, $cq$==> app.py <==
+print("Runner ready")$cq$, $cq$[{"type":"expr","name":"Uses python:3.12-alpine base image","value":"$image()?.baseImage === \"python:3.12-alpine\""},{"type":"expr","name":"Sets exec-form ENTRYPOINT [\"python\"]","value":"$image()?.entrypoint?.form === \"exec\" && $image()?.entrypoint?.value.join(\" \") === \"python\""},{"type":"expr","name":"Sets exec-form CMD [\"app.py\"]","value":"$image()?.cmd?.form === \"exec\" && $image()?.cmd?.value.join(\" \") === \"app.py\""},{"type":"expr","name":"Copies app.py into the image","value":"$image()?.copiedFiles.includes(\"app.py\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$dk-config$cq$, $cq$Environment, Args and Ignore Rules$cq$, $cq$## Environment, Args and Ignore Rules
+- `ARG NAME=default` defines build-time variables (passed with `--build-arg NAME=val`); `ENV KEY=val` sets runtime environment variables.
+- Put `.dockerignore` in your build context root to exclude files (`node_modules`, `.git`, `.env`, `*.log`) from `COPY . .`.
+- `USER <name>` switches away from `root` so the container runs with least privilege.
+- `HEALTHCHECK --interval=30s --timeout=5s CMD <check>` lets Docker monitor whether the containerized app is actually healthy.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-env-arg$cq$, $cq$theory_practice$cq$, $cq$Build Arguments and Environment Variables$cq$, $cq$Docker separates **build-time** variables from **runtime** environment variables:
+- `ARG NAME=default` exists only during `docker build` (and can be overridden with `--build-arg NAME=value`).
+- `ENV KEY=value` persists inside the built image and is available to running containers.
+- You can promote a build argument into runtime configuration:
+
+```dockerfile
+ARG APP_VERSION=1.0.0
+ENV RELEASE=$APP_VERSION
+```$cq$, $cq$Configure build and runtime variables in `Dockerfile`:
+1. Start from `node:20-alpine`.
+2. Declare `ARG APP_VERSION=1.0.0`.
+3. Set `ENV NODE_ENV=production` and `ENV APP_PORT=8080` (single or multiple `ENV` lines).
+4. Set `ENV RELEASE=$APP_VERSION` so the build arg value flows into runtime `ENV`.
+5. Set `WORKDIR /app`, `COPY server.js .`, `EXPOSE $APP_PORT`, and `CMD ["node", "server.js"]`.$cq$, $cq$Place `ARG APP_VERSION=1.0.0` after `FROM node:20-alpine`, then reference `$APP_VERSION` in `ENV RELEASE=$APP_VERSION` and `$APP_PORT` in `EXPOSE $APP_PORT`.$cq$, $cq$FROM node:20-alpine
+WORKDIR /app
+COPY server.js .
+# Declare ARG APP_VERSION=1.0.0, set ENV defaults, EXPOSE $APP_PORT, and set CMD$cq$, $cq$==> server.js <==
+console.log("App running");$cq$, $cq$[{"type":"expr","name":"Declares ARG APP_VERSION=1.0.0","value":"$image()?.args?.APP_VERSION === \"1.0.0\""},{"type":"expr","name":"Sets ENV NODE_ENV=production and APP_PORT=8080","value":"$image()?.env?.NODE_ENV === \"production\" && $image()?.env?.APP_PORT === \"8080\""},{"type":"expr","name":"Expands APP_VERSION into ENV RELEASE","value":"$image()?.env?.RELEASE === \"1.0.0\""},{"type":"expr","name":"Expands APP_PORT in EXPOSE","value":"$image()?.expose.includes(\"8080\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-dockerignore$cq$, $cq$theory_practice$cq$, $cq$Excluding Files With .dockerignore$cq$, $cq$When you run `COPY . .`, Docker sends the build context to the daemon. Without a `.dockerignore` file, local secrets (`.env`), huge dependency folders (`node_modules`), and transient logs (`*.log`) get copied into the image!
+
+`.dockerignore` uses glob patterns (one per line) to exclude paths before `COPY` runs:
+```text
+node_modules
+.git
+.env
+*.log
+```$cq$, $cq$Update `.dockerignore` alongside `Dockerfile` so `COPY . .` copies `index.js` and `package.json`, while excluding:
+1. `node_modules`
+2. `.env`
+3. `*.log`
+4. `.git`$cq$, $cq$Add `node_modules`, `.env`, `*.log`, and `.git` on separate lines inside `.dockerignore`.$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+CMD ["node", "index.js"]
+
+==> .dockerignore <==
+# Add ignore rules to keep secrets, dependencies, and logs out of the image$cq$, $cq$==> package.json <==
+{"name":"web"}
+==> index.js <==
+console.log("clean");
+==> .env <==
+DB_PASS=supersecret
+==> debug.log <==
+trace line
+==> node_modules/pkg/index.js <==
+module.exports = {};
+==> .git/HEAD <==
+ref: refs/heads/main$cq$, $cq$[{"type":"expr","name":"Copies index.js and package.json","value":"$image()?.copiedFiles.includes(\"index.js\") && $image()?.copiedFiles.includes(\"package.json\")"},{"type":"expr","name":"Excludes node_modules, .env, .git, and *.log","value":"!$image()?.copiedFiles.some(f => f === \".env\" || f === \"debug.log\" || f.startsWith(\"node_modules\") || f.startsWith(\".git\"))"},{"type":"expr","name":".dockerignore lists ignore patterns","value":"($file(\".dockerignore\") || \"\").includes(\"node_modules\") && ($file(\".dockerignore\") || \"\").includes(\".env\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-user-healthcheck$cq$, $cq$theory_practice$cq$, $cq$Non-Root USER and HEALTHCHECK$cq$, $cq$Containers run as `root` by default, which increases risk if an app is compromised. Hardening your `Dockerfile` takes two key additions:
+- Create an unprivileged user and switch to it with `USER <name>`:
+  ```dockerfile
+  RUN addgroup -S app && adduser -S app -G app
+  USER app
+  ```
+- Define a `HEALTHCHECK` so Docker knows whether the process inside is healthy, not just alive:
+  ```dockerfile
+  HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://localhost:3000/health || exit 1
+  ```$cq$, $cq$Harden `Dockerfile`:
+1. Keep `FROM node:20-alpine`, `WORKDIR /app`, and `COPY server.js .`.
+2. Add `RUN addgroup -S app && adduser -S app -G app` and switch to `USER app`.
+3. Add `EXPOSE 3000`.
+4. Configure `HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://localhost:3000/health || exit 1`.
+5. End with `CMD ["node", "server.js"]`.$cq$, $cq$Create the `app` group and user with `RUN` before `USER app`, then add `HEALTHCHECK --interval=30s --timeout=5s CMD ...`.$cq$, $cq$FROM node:20-alpine
+WORKDIR /app
+COPY server.js .
+# Create non-root user app, switch USER, add EXPOSE 3000 and HEALTHCHECK
+CMD ["node", "server.js"]$cq$, $cq$==> server.js <==
+console.log("healthy");$cq$, $cq$[{"type":"expr","name":"Runs container as non-root user app","value":"$image()?.user === \"app\""},{"type":"expr","name":"Creates non-root user in RUN step","value":"$image()?.runs.some(r => r.includes(\"adduser\") && r.includes(\"app\"))"},{"type":"expr","name":"Defines HEALTHCHECK with interval and CMD","value":"!!$image()?.healthcheck && $image().healthcheck.includes(\"--interval=30s\") && $image().healthcheck.includes(\"CMD\")"},{"type":"expr","name":"Exposes port 3000","value":"$image()?.expose.includes(\"3000\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-dk-dockerfile$cq$, $cq$mastery$cq$, $cq$Challenge: Production-Ready Node Dockerfile$cq$, $cq$Combine everything from this chapter—`ARG`, `ENV`, `.dockerignore`, dependency installation, non-root `USER`, `EXPOSE`, `HEALTHCHECK`, and exec-form `CMD`—to ship a secure production image.$cq$, $cq$Complete both `Dockerfile` and `.dockerignore`:
+1. In `Dockerfile`:
+   - `FROM node:20-alpine`
+   - `ARG BUILD_ENV=production`
+   - `ENV NODE_ENV=$BUILD_ENV PORT=4000`
+   - `WORKDIR /app`
+   - `COPY package.json .` and `RUN npm ci --omit=dev`
+   - `COPY src src`
+   - Create user `svc` (`RUN addgroup -S svc && adduser -S svc -G svc`) and switch with `USER svc`
+   - `EXPOSE 4000`
+   - `HEALTHCHECK --interval=15s --timeout=3s CMD wget -qO- http://localhost:4000/health || exit 1`
+   - `CMD ["node", "src/index.js"]`
+2. In `.dockerignore`: exclude `node_modules`, `.env`, and `*.log` (or `logs`).$cq$, $cq$Remember `ARG BUILD_ENV=production` goes after `FROM`, and `ENV NODE_ENV=$BUILD_ENV PORT=4000` passes the build arg value into `NODE_ENV`.$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+# Add ARG, ENV, COPY package.json, RUN npm ci --omit=dev, COPY src, USER svc, EXPOSE, HEALTHCHECK, CMD
+
+==> .dockerignore <==
+# Exclude local secrets, dependencies, and logs$cq$, $cq$==> package.json <==
+{"name":"svc","version":"1.0.0"}
+==> src/index.js <==
+console.log("svc ready");
+==> .env <==
+API_SECRET=topsecret
+==> logs/app.log <==
+started
+==> node_modules/dep/index.js <==
+module.exports = {};$cq$, $cq$[{"type":"expr","name":"Sets NODE_ENV=production and PORT=4000 via ARG/ENV","value":"$image()?.env?.NODE_ENV === \"production\" && $image()?.env?.PORT === \"4000\""},{"type":"expr","name":"Installs production dependencies and copies src/index.js","value":"$image()?.runs.some(r => r.includes(\"npm ci\")) && $image()?.copiedFiles.includes(\"src/index.js\")"},{"type":"expr","name":"Uses non-root USER svc and HEALTHCHECK","value":"$image()?.user === \"svc\" && !!$image()?.healthcheck && $image().healthcheck.includes(\"4000/health\")"},{"type":"expr","name":"Exposes 4000 and sets exec-form CMD","value":"$image()?.expose.includes(\"4000\") && $image()?.cmd?.value.join(\" \") === \"node src/index.js\""},{"type":"expr","name":".dockerignore excludes .env, logs, and node_modules","value":"($file(\".dockerignore\") || \"\").includes(\".env\") && ($file(\".dockerignore\") || \"\").includes(\"node_modules\") && (($file(\".dockerignore\") || \"\").includes(\"*.log\") || ($file(\".dockerignore\") || \"\").includes(\"logs\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$dk-multistage$cq$, $cq$Multi-Stage Builds and Caching$cq$, $cq$## Multi-Stage Builds and Caching
+- Order `Dockerfile` instructions from least-frequently changed to most-frequently changed: copy `package*.json` and `RUN npm ci` before `COPY . .`.
+- Name build stages with `FROM <image> AS builder`, then copy only build artifacts into a slim runtime stage via `COPY --from=builder /app/dist ./dist`.
+- `LABEL key="value"` attaches OCI/image metadata (maintainer, version, description).
+- `VOLUME ["/data"]` declares a mount point for persistent data outside the container's writable layer.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-layer-order$cq$, $cq$theory_practice$cq$, $cq$Layer Ordering for Build Caching$cq$, $cq$Docker caches each `Dockerfile` step as a layer. Whenever a layer changes, **every layer after it must be rebuilt**.
+Copying all source files before installing dependencies breaks caching on every code edit:
+```dockerfile
+# Slow: any edit to src/ invalidates npm ci!
+COPY . .
+RUN npm ci
+```
+Instead, place stable layers first: copy `package*.json`, install dependencies, and copy application source last.$cq$, $cq$Refactor `Dockerfile` to maximize build cache hits:
+1. Keep `FROM node:20-alpine` and `WORKDIR /app`.
+2. Copy manifests first with `COPY package*.json ./`.
+3. Install dependencies with `RUN npm ci --omit=dev`.
+4. Copy the rest of the workspace afterward with `COPY . .`.
+5. Keep `CMD ["node", "src/app.js"]`.$cq$, $cq$Move `COPY package*.json ./` and `RUN npm ci --omit=dev` above `COPY . .`.$cq$, $cq$FROM node:20-alpine
+WORKDIR /app
+COPY . .
+RUN npm ci --omit=dev
+CMD ["node", "src/app.js"]$cq$, $cq$==> package.json <==
+{"name":"cached-app"}
+==> package-lock.json <==
+{"lockfileVersion":3}
+==> src/app.js <==
+console.log("cached");$cq$, $cq$[{"type":"expr","name":"Copies package*.json before running npm ci","value":"(() => { const L = $image()?.layers || []; const iPkg = L.findIndex(x => x.includes(\"COPY package\")); const iRun = L.findIndex(x => x.includes(\"RUN npm ci\")); const iAll = L.findIndex(x => x.includes(\"COPY . .\")); return iPkg !== -1 && iRun > iPkg && iAll > iRun; })()"},{"type":"expr","name":"Copies all app files including src/app.js","value":"$image()?.copiedFiles.includes(\"src/app.js\")"},{"type":"expr","name":"Uses exec-form CMD [\"node\", \"src/app.js\"]","value":"$image()?.cmd?.value.join(\" \") === \"node src/app.js\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-multistage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-multistage-build$cq$, $cq$theory_practice$cq$, $cq$Multi-Stage Builds$cq$, $cq$Compilers, TypeScript toolchains, and devDependencies bloat production images. **Multi-stage builds** let you compile in a `builder` stage and copy only the compiled output into a clean runtime stage:
+
+```dockerfile
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package.json .
+RUN npm ci
+COPY src src
+RUN npm run build
+
+FROM node:20-alpine AS runtime
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+CMD ["node", "dist/index.js"]
+```$cq$, $cq$Write a two-stage `Dockerfile`:
+1. Stage 1 (`FROM node:20-alpine AS builder`):
+   - `WORKDIR /app`
+   - `COPY package.json .` and `RUN npm ci`
+   - `COPY src src` and `RUN npm run build`
+2. Stage 2 (`FROM node:20-alpine AS runtime`):
+   - `WORKDIR /app`
+   - `COPY --from=builder /app/dist ./dist`
+   - `CMD ["node", "dist/index.js"]`$cq$, $cq$Name the first stage `AS builder`, run `npm run build`, then start a second `FROM node:20-alpine AS runtime` and use `COPY --from=builder /app/dist ./dist`.$cq$, $cq$FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package.json .
+RUN npm ci
+COPY src src
+RUN npm run build
+
+# Add the second runtime stage copying /app/dist from builder$cq$, $cq$==> package.json <==
+{"name":"ts-api"}
+==> src/index.ts <==
+console.log("compiled");$cq$, $cq$[{"type":"expr","name":"Defines 2 build stages named builder and runtime","value":"$image()?.stagesCount === 2 && $dockerfile()?.stages[0]?.name === \"builder\" && $dockerfile()?.stages[1]?.name === \"runtime\""},{"type":"expr","name":"Copies /app/dist from builder into runtime stage","value":"$image()?.copiedFiles.includes(\"/app/dist\") && $image()?.fs[\"/app/dist/index.js\"] !== undefined"},{"type":"expr","name":"Runtime stage runs dist/index.js","value":"$image()?.cmd?.value.join(\" \") === \"node dist/index.js\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-multistage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-labels-volumes$cq$, $cq$theory_practice$cq$, $cq$Metadata With LABEL and VOLUME$cq$, $cq$Two additional `Dockerfile` instructions make images easier to catalog and operate:
+- `LABEL key="value"` embeds searchable metadata (service name, version, owner) directly in the image manifest.
+- `VOLUME ["/data"]` declares a mount point so Docker creates an anonymous or named volume instead of writing persistent state into the container's ephemeral layer.$cq$, $cq$Complete `Dockerfile` with metadata and volume declarations:
+1. Start from `node:20-alpine`.
+2. Add `LABEL org.opencontainers.image.title="catalog-api" version="1.2.0"`.
+3. Set `WORKDIR /app` and `COPY server.js .`.
+4. Declare `VOLUME ["/data"]`.
+5. Set `CMD ["node", "server.js"]`.$cq$, $cq$Use key=value pairs for `LABEL` and JSON array syntax for `VOLUME ["/data"]`.$cq$, $cq$FROM node:20-alpine
+WORKDIR /app
+COPY server.js .
+# Add LABEL metadata and VOLUME ["/data"]
+CMD ["node", "server.js"]$cq$, $cq$==> server.js <==
+console.log("catalog");$cq$, $cq$[{"type":"expr","name":"Sets OCI title and version labels","value":"$image()?.labels[\"org.opencontainers.image.title\"] === \"catalog-api\" && $image()?.labels?.version === \"1.2.0\""},{"type":"expr","name":"Declares VOLUME /data","value":"$image()?.volumes.includes(\"/data\")"},{"type":"expr","name":"Copies server.js and sets CMD","value":"$image()?.copiedFiles.includes(\"server.js\") && $image()?.cmd?.value.join(\" \") === \"node server.js\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-multistage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-dk-images$cq$, $cq$mastery$cq$, $cq$Recap: Slim Multi-Stage Go Image$cq$, $cq$Go binaries compile into a single static executable, making Go a classic fit for multi-stage builds: compile with the full SDK in `builder`, then ship only the compiled binary in a tiny `alpine` runtime stage with a non-root user, `LABEL`, `VOLUME`, and `EXPOSE`.$cq$, $cq$Build a two-stage Go `Dockerfile`:
+1. `builder` stage (`FROM golang:1.22-alpine AS builder`):
+   - `WORKDIR /src`
+   - `COPY go.mod .` and `COPY main.go .`
+   - `RUN go build -o server .`
+2. Runtime stage (`FROM alpine:3.20`):
+   - `LABEL service="edge-gateway"`
+   - `WORKDIR /app`
+   - `COPY --from=builder /src/server .`
+   - `RUN adduser -D -H appuser` and `USER appuser`
+   - `EXPOSE 8080`
+   - `VOLUME ["/var/cache"]`
+   - `CMD ["./server"]`$cq$, $cq$Notice `RUN go build -o server .` inside `WORKDIR /src` produces `/src/server`, so the second stage uses `COPY --from=builder /src/server .`.$cq$, $cq$FROM golang:1.22-alpine AS builder
+WORKDIR /src
+# Copy go.mod and main.go, then run go build -o server .
+
+# Add alpine:3.20 runtime stage copying /src/server, non-root appuser, LABEL, EXPOSE, VOLUME, CMD$cq$, $cq$==> go.mod <==
+module edge-gateway
+==> main.go <==
+package main
+func main() {}$cq$, $cq$[{"type":"expr","name":"Uses 2 stages starting from golang:1.22-alpine AS builder to alpine:3.20","value":"$image()?.stagesCount === 2 && $dockerfile()?.stages[0]?.baseImage === \"golang:1.22-alpine\" && $image()?.baseImage === \"alpine:3.20\""},{"type":"expr","name":"Copies compiled /src/server binary from builder","value":"$image()?.copiedFiles.includes(\"/src/server\") && $image()?.fs[\"/src/server\"] !== undefined"},{"type":"expr","name":"Configures LABEL, non-root USER, EXPOSE 8080, VOLUME, and CMD","value":"$image()?.labels?.service === \"edge-gateway\" && $image()?.user === \"appuser\" && $image()?.expose.includes(\"8080\") && $image()?.volumes.includes(\"/var/cache\") && $image()?.cmd?.value.join(\" \") === \"./server\""}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dk-multistage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$dk-cli$cq$, $cq$Managing Containers With the CLI$cq$, $cq$## Managing Containers With the CLI
+- Build and tag images: `docker build -t my-app:1.0 .` (`-f` custom Dockerfile, `--target` stage, `--build-arg K=V`).
+- Alias and list images: `docker tag src:tag dst:tag`, `docker images`, `docker rmi <image>`.
+- Run containers: `docker run -d --name api -p 8080:3000 -e NODE_ENV=production my-app:1.0`.
+- Inspect running state: `docker ps` (`-a` includes stopped), `docker logs <name>`, `docker exec <name> <cmd>`.
+- Lifecycle control: `docker stop`, `docker start`, `docker restart`, and `docker rm <name>`.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-build-tag$cq$, $cq$theory_practice$cq$, $cq$Building and Tagging Images$cq$, $cq$The Docker CLI turns a `Dockerfile` into a named image and lets you apply multiple version tags:
+- `docker build -t web-api:1.0 --build-arg APP_ENV=staging .` builds the image from `.`, passes a build arg, and tags it `web-api:1.0`.
+- `docker tag web-api:1.0 web-api:latest` creates an additional tag pointing to the same image.
+- `docker images` lists local images with their repository, tag, and ID.$cq$, $cq$Write `commands.sh` to build, tag, and list the image from the workspace `Dockerfile`:
+1. Build the current directory `.` with tag `web-api:1.0` and `--build-arg APP_ENV=staging`.
+2. Tag `web-api:1.0` as `web-api:latest`.
+3. List all images with `docker images`.$cq$, $cq$Pass `--build-arg APP_ENV=staging` and `-t web-api:1.0` before `.` in `docker build`.$cq$, $cq$==> commands.sh <==
+# Build web-api:1.0 with APP_ENV=staging, tag as web-api:latest, and run docker images$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine
+ARG APP_ENV=dev
+ENV MODE=$APP_ENV
+WORKDIR /app
+COPY app.js .
+CMD ["node", "app.js"]
+==> app.js <==
+console.log("api");$cq$, $cq$[{"type":"expr","name":"Builds web-api:1.0 with APP_ENV=staging","value":"$image(\"web-api:1.0\")?.env?.MODE === \"staging\""},{"type":"expr","name":"Tags web-api:latest pointing to same image","value":"$image(\"web-api:latest\")?.id === $image(\"web-api:1.0\")?.id"},{"type":"includes","name":"Lists web-api in docker images output","value":"web-api"},{"type":"exitcode","name":"Exits with code 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-run-ports$cq$, $cq$theory_practice$cq$, $cq$Running Containers and Publishing Ports$cq$, $cq$`docker run` creates and starts a container from an image. Common runtime flags include:
+- `-d` (detach): runs the container in the background and prints its container ID.
+- `--name <name>`: assigns a human-readable name instead of a random one.
+- `-p <hostPort>:<containerPort>`: publishes a container port to the host.
+- `-e KEY=VALUE`: injects runtime environment variables.
+
+```bash
+docker run -d --name gateway -p 8080:80 -e API_TIER=public web:1.0
+```$cq$, $cq$In `commands.sh`, launch a detached container from the pre-built `web:1.0` image:
+1. Run in detached mode (`-d`).
+2. Name the container `gateway` (`--name gateway`).
+3. Publish port `8080:80` (`-p 8080:80`).
+4. Set environment variable `API_TIER=public` (`-e API_TIER=public`).$cq$, $cq$Use `docker run -d --name gateway -p 8080:80 -e API_TIER=public web:1.0`.$cq$, $cq$==> commands.sh <==
+# Run detached container named gateway from web:1.0 on port 8080:80 with API_TIER=public$cq$, $cq$==> .cq-setup.sh <==
+docker build -t web:1.0 .
+==> Dockerfile <==
+FROM nginx:alpine
+EXPOSE 80$cq$, $cq$[{"type":"expr","name":"Container gateway is running from web:1.0","value":"$container(\"gateway\")?.running === true && $container(\"gateway\")?.image === \"web:1.0\""},{"type":"expr","name":"Publishes port 8080:80","value":"$container(\"gateway\")?.ports.includes(\"8080:80\")"},{"type":"expr","name":"Sets API_TIER=public environment variable","value":"$container(\"gateway\")?.env?.API_TIER === \"public\""},{"type":"code","name":"Uses detached mode (-d or --detach)","value":"/(?:-d|--detach)\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-ps-logs-exec$cq$, $cq$theory_practice$cq$, $cq$Listing, Logs and Executing Commands$cq$, $cq$Once a container is running in the background, three commands let you observe and interact with it:
+- `docker ps`: lists active containers (`-a` shows stopped ones too).
+- `docker logs <name>`: prints stdout/stderr logs emitted by the container.
+- `docker exec <name> <cmd>`: runs a one-off command inside a running container (for example `docker exec worker env`).$cq$, $cq$A container named `worker` is already running. In `commands.sh`:
+1. List running containers with `docker ps`.
+2. Print logs from `worker` with `docker logs worker`.
+3. Inspect its runtime environment by executing `env` inside `worker` (`docker exec worker env`).$cq$, $cq$Run the three commands on separate lines: `docker ps`, `docker logs worker`, and `docker exec worker env`.$cq$, $cq$==> commands.sh <==
+# List running containers, view worker logs, and inspect worker's env$cq$, $cq$docker run -d --name worker -e JOB_MODE=fast -e QUEUE=emails alpine:3.20$cq$, $cq$[{"type":"includes","name":"Prints running worker in docker ps output","value":"worker"},{"type":"includes","name":"Prints worker startup log","value":"[worker] started from alpine:3.20"},{"type":"includes","name":"Prints environment variables from docker exec","value":"JOB_MODE=fast"},{"type":"includes","name":"Includes QUEUE=emails from docker exec","value":"QUEUE=emails"},{"type":"exitcode","name":"Exits cleanly with 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dk-lifecycle$cq$, $cq$theory_practice$cq$, $cq$Container and Image Lifecycle$cq$, $cq$You control container state and clean up unused artifacts with lifecycle commands:
+- `docker stop <name>` gracefully stops a running container (`docker start` starts a stopped one, `docker restart` restarts it).
+- `docker rm <name>` deletes a container.
+- `docker rmi <image>` untags/removes an image.
+- `docker ps -a` shows both running and exited containers.$cq$, $cq$Two containers (`legacy` using `old-app:1.0` and `api` using `new-app:2.0`) are already running. In `commands.sh`:
+1. Stop `legacy` (`docker stop legacy`) and remove it (`docker rm legacy`).
+2. Remove the old image `old-app:1.0` (`docker rmi old-app:1.0`).
+3. Restart `api` (`docker restart api`).
+4. List all containers with `docker ps -a`.$cq$, $cq$Stop `legacy` before `docker rm legacy`, remove `old-app:1.0` with `docker rmi old-app:1.0`, then `docker restart api` and `docker ps -a`.$cq$, $cq$==> commands.sh <==
+# Stop and remove legacy, remove old-app:1.0, restart api, and list all containers$cq$, $cq$==> .cq-setup.sh <==
+docker build -t old-app:1.0 -f Dockerfile.old .
+docker build -t new-app:2.0 -f Dockerfile.new .
+docker run -d --name legacy old-app:1.0
+docker run -d --name api new-app:2.0
+==> Dockerfile.old <==
+FROM alpine:3.20
+==> Dockerfile.new <==
+FROM alpine:3.20$cq$, $cq$[{"type":"expr","name":"Removes container legacy","value":"$container(\"legacy\") === null"},{"type":"expr","name":"Removes image old-app:1.0","value":"$image(\"old-app:1.0\") === null"},{"type":"expr","name":"Keeps api running after restart","value":"$container(\"api\")?.running === true"},{"type":"includes","name":"Shows api in docker ps -a output","value":"api"},{"type":"exitcode","name":"Exits with 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dk-cli$cq$, $cq$mastery$cq$, $cq$Challenge: Build, Tag and Ship With the CLI$cq$, $cq$Combine image targeting (`--target`, `--build-arg`), tagging, container launching, and runtime verification in one clean release script.$cq$, $cq$The workspace contains a multi-stage `Dockerfile` (with `builder` and `runtime` stages) and `server.js`. Write `commands.sh` to:
+1. Build target `runtime` with `--build-arg PORT=8000` and tag `-t svc-api:1.0`.
+2. Tag `svc-api:1.0` as `svc-api:prod`.
+3. Start a detached container named `svc` from `svc-api:prod` mapping `-p 8000:8000` and `-e NODE_ENV=production`.
+4. Verify `svc` environment with `docker exec svc env` and list running containers with `docker ps`.$cq$, $cq$Use `docker build --target runtime --build-arg PORT=8000 -t svc-api:1.0 .` first, then `docker tag`, `docker run`, `docker exec`, and `docker ps`.$cq$, $cq$==> commands.sh <==
+# Build target runtime with PORT=8000 as svc-api:1.0, tag as svc-api:prod, run svc, exec env, and ps$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY server.js .
+
+FROM node:20-alpine AS runtime
+ARG PORT=3000
+ENV APP_PORT=$PORT
+WORKDIR /app
+COPY --from=builder /app/server.js .
+EXPOSE $APP_PORT
+CMD ["node", "server.js"]
+==> server.js <==
+console.log("svc");$cq$, $cq$[{"type":"expr","name":"Built runtime image with APP_PORT=8000","value":"$image(\"svc-api:1.0\")?.env?.APP_PORT === \"8000\" && $image(\"svc-api:prod\")?.id === $image(\"svc-api:1.0\")?.id"},{"type":"expr","name":"Container svc is running on 8000:8000 with NODE_ENV=production","value":"$container(\"svc\")?.running === true && $container(\"svc\")?.ports.includes(\"8000:8000\") && $container(\"svc\")?.env?.NODE_ENV === \"production\""},{"type":"includes","name":"Prints NODE_ENV=production from docker exec","value":"NODE_ENV=production"},{"type":"includes","name":"Lists svc in docker ps","value":"svc"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-cli$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$dk-storage-net$cq$, $cq$Volumes and Container Networking$cq$, $cq$## Volumes and Container Networking
+- Create and mount named volumes so data survives container replacement: `docker volume create pgdata` and `docker run -v pgdata:/var/lib/postgresql/data ...`.
+- Create custom bridge networks for isolated service discovery: `docker network create app-net`.
+- Attach containers at launch (`docker run --network app-net ...`) or dynamically (`docker network connect app-net <container>`).
+- Set restart resilience (`--restart unless-stopped`) and inspect full container/image metadata with `docker inspect <target>`.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-volumes$cq$, $cq$theory_practice$cq$, $cq$Persistent Data With Docker Volumes$cq$, $cq$A container's writable layer disappears when the container is removed. **Named volumes** let Docker manage persistent storage independently of any container's lifecycle:
+- `docker volume create dbdata` creates a named local volume.
+- `docker run -d --name db -v dbdata:/var/lib/postgresql/data pg:16` mounts `dbdata` inside the container.
+- `docker volume ls` lists all volumes.$cq$, $cq$In `commands.sh`, persist database state using a named volume:
+1. Create a volume named `dbdata`.
+2. Start a detached container named `db` from `pg:16` with `-v dbdata:/var/lib/postgresql/data`.
+3. List volumes with `docker volume ls`.$cq$, $cq$Run `docker volume create dbdata`, then `docker run -d --name db -v dbdata:/var/lib/postgresql/data pg:16`, then `docker volume ls`.$cq$, $cq$==> commands.sh <==
+# Create volume dbdata, mount it into container db from pg:16, and list volumes$cq$, $cq$==> .cq-setup.sh <==
+docker build -t pg:16 .
+==> Dockerfile <==
+FROM postgres:16-alpine$cq$, $cq$[{"type":"expr","name":"Creates named volume dbdata","value":"$volume(\"dbdata\")?.name === \"dbdata\""},{"type":"expr","name":"Mounts dbdata into db container","value":"$container(\"db\")?.running === true && $container(\"db\")?.mounts.includes(\"dbdata:/var/lib/postgresql/data\")"},{"type":"includes","name":"Lists dbdata in docker volume ls","value":"dbdata"},{"type":"exitcode","name":"Exits with 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-storage-net$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-networks$cq$, $cq$theory_practice$cq$, $cq$Custom Container Networks$cq$, $cq$Containers on the default `bridge` network cannot resolve each other by name, whereas containers on a **user-defined bridge network** get automatic DNS resolution by container name:
+- `docker network create backend-net` creates a bridge network.
+- `docker run -d --name cache --network backend-net redis:7` launches a container directly onto `backend-net`.
+- `docker network connect backend-net api` attaches an already-running container to `backend-net`.
+- `docker network ls` lists networks.$cq$, $cq$Wire `cache` and `api` together on a custom network in `commands.sh`:
+1. Create network `backend-net`.
+2. Run detached container `cache` (`redis:7`) attached to `--network backend-net`.
+3. Run detached container `api` (`app:1.0`) on the default network, then attach it with `docker network connect backend-net api`.
+4. List networks with `docker network ls`.$cq$, $cq$Note the argument order for `docker network connect` is `<network> <container>`: `docker network connect backend-net api`.$cq$, $cq$==> commands.sh <==
+# Create backend-net, run cache on backend-net, run api, connect api to backend-net, and list networks$cq$, $cq$==> .cq-setup.sh <==
+docker build -t app:1.0 .
+==> Dockerfile <==
+FROM node:20-alpine$cq$, $cq$[{"type":"expr","name":"Creates bridge network backend-net","value":"$network(\"backend-net\")?.driver === \"bridge\""},{"type":"expr","name":"Runs cache on backend-net","value":"$container(\"cache\")?.networks.includes(\"backend-net\")"},{"type":"expr","name":"Connects api to backend-net","value":"$container(\"api\")?.networks.includes(\"backend-net\")"},{"type":"includes","name":"Lists backend-net in docker network ls","value":"backend-net"},{"type":"exitcode","name":"Exits with 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-storage-net$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-restart-inspect$cq$, $cq$theory_practice$cq$, $cq$Restart Policies and Inspecting Metadata$cq$, $cq$In production, containers should recover automatically from crashes or daemon restarts, and you need deep inspection tools to verify their runtime settings:
+- `--restart unless-stopped` restarts a container automatically unless you explicitly ran `docker stop`.
+- `docker inspect <name>` outputs full JSON configuration (image, ports, env, restart policy, mounts, networks).
+- `docker ps -a` shows both active and exited containers.$cq$, $cq$In `commands.sh`:
+1. Run a detached container named `edge` from `nginx:alpine` with `--restart unless-stopped` and `-p 80:80`.
+2. Inspect `edge` using `docker inspect edge`.
+3. Run `docker ps -a` to confirm both `edge` and the pre-existing stopped container `cache` appear.$cq$, $cq$Use `docker run -d --name edge --restart unless-stopped -p 80:80 nginx:alpine`, then `docker inspect edge` and `docker ps -a`.$cq$, $cq$==> commands.sh <==
+# Run edge with --restart unless-stopped on 80:80, inspect edge, and run docker ps -a$cq$, $cq$docker run -d --name cache redis:7
+docker stop cache$cq$, $cq$[{"type":"expr","name":"edge runs with restart policy unless-stopped and port 80:80","value":"$container(\"edge\")?.running === true && $container(\"edge\")?.restart === \"unless-stopped\" && $container(\"edge\")?.ports.includes(\"80:80\")"},{"type":"includes","name":"Prints JSON metadata from docker inspect","value":"\"unless-stopped\""},{"type":"includes","name":"Lists stopped cache container in docker ps -a","value":"Exited (0)"},{"type":"exitcode","name":"Exits with 0","value":"0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-storage-net$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-dk-infra$cq$, $cq$mastery$cq$, $cq$Recap: Networked App and Database Containers$cq$, $cq$Tie images, volumes, networks, restart policies, and inspection together by launching a stateful `db` container and a `web` application container that communicates with it over a dedicated bridge network.$cq$, $cq$Write `commands.sh` to deploy the two-container stack from the workspace `Dockerfile`:
+1. Create network `app-net` and volume `app-data`.
+2. Build the workspace image as `web-svc:1.0`.
+3. Start `db` (`postgres:16-alpine`) in detached mode on `--network app-net`, mounting `-v app-data:/var/lib/data`, with `--restart unless-stopped`.
+4. Start `web` (`web-svc:1.0`) in detached mode on `--network app-net`, publishing `-p 8080:3000`, setting `-e DB_HOST=db`, with `--restart unless-stopped`.
+5. Run `docker inspect web` and `docker ps`.$cq$, $cq$Create `app-net` and `app-data` first, build `web-svc:1.0`, launch `db` and `web` with `--network app-net`, then inspect `web` and run `docker ps`.$cq$, $cq$==> commands.sh <==
+# Create app-net and app-data, build web-svc:1.0, start db and web, inspect web, and list ps$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+COPY index.js .
+EXPOSE 3000
+CMD ["node", "index.js"]
+==> index.js <==
+console.log("web-svc");$cq$, $cq$[{"type":"expr","name":"Creates network app-net and volume app-data","value":"$network(\"app-net\") !== null && $volume(\"app-data\") !== null"},{"type":"expr","name":"Builds web-svc:1.0 image","value":"$image(\"web-svc:1.0\") !== null"},{"type":"expr","name":"Runs db on app-net with persistent volume and restart policy","value":"$container(\"db\")?.running === true && $container(\"db\")?.networks.includes(\"app-net\") && $container(\"db\")?.mounts.includes(\"app-data:/var/lib/data\") && $container(\"db\")?.restart === \"unless-stopped\""},{"type":"expr","name":"Runs web on app-net with port 8080:3000 and DB_HOST=db","value":"$container(\"web\")?.running === true && $container(\"web\")?.networks.includes(\"app-net\") && $container(\"web\")?.ports.includes(\"8080:3000\") && $container(\"web\")?.env?.DB_HOST === \"db\""},{"type":"includes","name":"Inspects web metadata","value":"\"DB_HOST\": \"db\""}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dk-storage-net$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$dk-compose$cq$, $cq$Docker Compose Stacks$cq$, $cq$## Docker Compose Stacks
+- Define multi-container stacks in `compose.yaml` under top-level `services:`, `volumes:`, and `networks:`.
+- Use `build:` (either `.` or `{ context, dockerfile, target, args }`) for local images and `image:` for registry images.
+- Configure runtime behavior per service with `ports:`, `environment:`, `volumes:`, `networks:`, `restart:`, `healthcheck:`, and `depends_on:`.
+- Manage the stack with `docker compose config`, `docker compose up -d`, `docker compose ps`, and `docker compose down` (`-v` also removes named volumes).$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-compose-basics$cq$, $cq$theory_practice$cq$, $cq$Your First Docker Compose File$cq$, $cq$Managing multi-container apps with manual `docker run` commands quickly becomes repetitive. **Docker Compose** describes an entire stack declaratively in `compose.yaml`:
+
+```yaml
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+  redis:
+    image: redis:7-alpine
+```
+
+Running `docker compose up -d` creates the stack's network and starts every service together.$cq$, $cq$Write `compose.yaml` defining two services under `services:`:
+1. `web` using image `nginx:alpine`, mapping port `"8080:80"`, with `container_name: web`.
+2. `redis` using image `redis:7-alpine`, mapping port `"6379:6379"`, with `container_name: redis`.$cq$, $cq$Use 2-space indentation in YAML (never tabs) and quote port mappings like `"8080:80"`.$cq$, $cq$==> compose.yaml <==
+services:
+  # Define web and redis services$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Defines web and redis services in compose.yaml","value":"!!$compose()?.services?.web && !!$compose()?.services?.redis"},{"type":"expr","name":"Starts web container on port 8080:80","value":"$container(\"web\")?.running === true && $container(\"web\")?.image === \"nginx:alpine\" && $container(\"web\")?.ports.includes(\"8080:80\")"},{"type":"expr","name":"Starts redis container on port 6379:6379","value":"$container(\"redis\")?.running === true && $container(\"redis\")?.image === \"redis:7-alpine\" && $container(\"redis\")?.ports.includes(\"6379:6379\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-compose$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-compose-build-env$cq$, $cq$theory_practice$cq$, $cq$Building Images and Passing Env in Compose$cq$, $cq$Instead of pulling a pre-built `image:`, a Compose service can build directly from your local `Dockerfile` using `build:` and inject runtime configuration using `environment:`:
+
+```yaml
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PORT: 4000
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: info
+```$cq$, $cq$Complete `compose.yaml` alongside `Dockerfile`:
+1. In `compose.yaml`, configure service `api` to build from `context: .`, `dockerfile: Dockerfile`, passing `args: { APP_PORT: 4000 }`.
+2. Map port `"4000:4000"`.
+3. Set `environment:` with `NODE_ENV: production` and `LOG_LEVEL: info`.
+4. Ensure `Dockerfile` uses `ARG APP_PORT=3000`, `ENV PORT=$APP_PORT`, copies `server.js`, exposes `$PORT`, and runs `CMD ["node", "server.js"]`.$cq$, $cq$Under `api:`, indent `build:` with `context: .`, `dockerfile: Dockerfile`, and `args:` -> `APP_PORT: 4000`.$cq$, $cq$==> compose.yaml <==
+services:
+  api:
+    # Configure build (with APP_PORT: 4000), ports, and environment
+
+==> Dockerfile <==
+FROM node:20-alpine
+ARG APP_PORT=3000
+ENV PORT=$APP_PORT
+WORKDIR /app
+COPY server.js .
+EXPOSE $PORT
+CMD ["node", "server.js"]$cq$, $cq$==> server.js <==
+console.log("api");$cq$, $cq$[{"type":"expr","name":"Builds api image with APP_PORT=4000","value":"$image(\"api:latest\")?.env?.PORT === \"4000\""},{"type":"expr","name":"Starts api container with port 4000:4000","value":"$container(\"api\")?.running === true && $container(\"api\")?.ports.includes(\"4000:4000\")"},{"type":"expr","name":"Injects NODE_ENV and LOG_LEVEL into api container","value":"$container(\"api\")?.env?.NODE_ENV === \"production\" && $container(\"api\")?.env?.LOG_LEVEL === \"info\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-compose$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-compose-volumes-nets$cq$, $cq$theory_practice$cq$, $cq$Compose Volumes and Custom Networks$cq$, $cq$In `compose.yaml`, named volumes and custom networks are declared at the top level (`volumes:` and `networks:`) and then attached to individual services:
+
+```yaml
+services:
+  db:
+    image: postgres:16-alpine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+volumes:
+  pgdata: {}
+networks:
+  appnet: {}
+```$cq$, $cq$Complete `compose.yaml`:
+1. Declare top-level `volumes:` containing `pgdata: {}` and top-level `networks:` containing `appnet: {}`.
+2. Define service `db` (`image: postgres:16-alpine`) mounting `pgdata:/var/lib/postgresql/data` on network `appnet`.
+3. Define service `api` (`image: node:20-alpine`) attached to network `appnet`.$cq$, $cq$Put `volumes:` and `networks:` at root indentation (0 spaces) below `services:`.$cq$, $cq$==> compose.yaml <==
+services:
+  db:
+    image: postgres:16-alpine
+    # Attach pgdata volume and appnet network
+  api:
+    image: node:20-alpine
+    # Attach appnet network
+
+# Declare top-level volumes and networks$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Declares and creates volume pgdata and network appnet","value":"$volume(\"pgdata\") !== null && $network(\"appnet\") !== null"},{"type":"expr","name":"Mounts pgdata on db and puts db on appnet","value":"$container(\"db\")?.mounts.includes(\"pgdata:/var/lib/postgresql/data\") && $container(\"db\")?.networks.includes(\"appnet\")"},{"type":"expr","name":"Attaches api to appnet","value":"$container(\"api\")?.networks.includes(\"appnet\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-compose$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dk-compose-depends$cq$, $cq$theory_practice$cq$, $cq$Startup Order With depends_on and Healthchecks$cq$, $cq$A database container starting up is not immediately ready for queries. Compose lets you define a `healthcheck:` on `db` and gate `api` startup with `depends_on:` + `condition: service_healthy`:
+
+```yaml
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  api:
+    image: node:20-alpine
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+```$cq$, $cq$Update `compose.yaml` so `api` waits for a healthy `db`:
+1. On `db`: set `restart: unless-stopped` and add `healthcheck:` with `test: ["CMD-SHELL", "pg_isready -U postgres"]`, `interval: 10s`, `timeout: 5s`, `retries: 5`.
+2. On `api`: set `restart: on-failure` and `depends_on:` requiring `db` with `condition: service_healthy`.$cq$, $cq$Nest `db:` under `depends_on:` and `condition: service_healthy` under `db:`.$cq$, $cq$==> compose.yaml <==
+services:
+  db:
+    image: postgres:16-alpine
+    # Add restart: unless-stopped and healthcheck
+
+  api:
+    image: node:20-alpine
+    # Add restart: on-failure and depends_on db (service_healthy)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Configures db healthcheck and restart policy","value":"$compose()?.services?.db?.healthcheck?.retries === 5 && $container(\"db\")?.restart === \"unless-stopped\""},{"type":"expr","name":"Configures api depends_on db condition service_healthy","value":"$compose()?.services?.api?.depends_on?.db?.condition === \"service_healthy\""},{"type":"expr","name":"Configures api restart on-failure","value":"$container(\"api\")?.restart === \"on-failure\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-compose$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dk-compose$cq$, $cq$mastery$cq$, $cq$Challenge: Full-Stack Compose Blueprint$cq$, $cq$Design a complete Compose stack combining a custom-built `api` service (`Dockerfile`), a stateful `postgres` database, named storage, an isolated network, health checks, and dependency ordering.$cq$, $cq$Complete `compose.yaml` and `Dockerfile`:
+1. `Dockerfile`:
+   - `FROM node:20-alpine`
+   - `WORKDIR /app`
+   - `COPY package.json .`, `RUN npm ci --omit=dev`, `COPY src src`
+   - `EXPOSE 3000`
+   - `CMD ["node", "src/server.js"]`
+2. `compose.yaml`:
+   - Service `postgres`: `image: postgres:16-alpine`, `environment: { POSTGRES_DB: appdb }`, `volumes: ["dbdata:/var/lib/postgresql/data"]`, `networks: ["backend"]`, `restart: unless-stopped`, `healthcheck:` (`test: ["CMD-SHELL", "pg_isready -U postgres"]`, `interval: 10s`, `timeout: 5s`, `retries: 5`).
+   - Service `api`: `build: .`, `ports: ["3000:3000"]`, `environment: { NODE_ENV: production, DB_HOST: postgres }`, `networks: ["backend"]`, `depends_on: { postgres: { condition: service_healthy } }`, `restart: unless-stopped`.
+   - Top-level `volumes: { dbdata: {} }` and `networks: { backend: {} }`.$cq$, $cq$Make sure both `postgres` and `api` list `backend` under `networks:`, and `api` uses `depends_on: postgres: condition: service_healthy`.$cq$, $cq$==> compose.yaml <==
+services:
+  postgres:
+    image: postgres:16-alpine
+    # Add environment, volume dbdata, network backend, restart, and healthcheck
+
+  api:
+    # Build from ., expose 3000:3000, set environment, network backend, depends_on postgres, restart
+
+# Declare top-level volumes and networks
+
+==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+# Copy package.json, install prod deps, copy src, EXPOSE 3000, CMD ["node", "src/server.js"]$cq$, $cq$==> package.json <==
+{"name":"fullstack-api"}
+==> src/server.js <==
+console.log("api");$cq$, $cq$[{"type":"expr","name":"Builds api image and runs api on 3000:3000","value":"$image(\"api:latest\")?.expose.includes(\"3000\") && $container(\"api\")?.running === true && $container(\"api\")?.ports.includes(\"3000:3000\")"},{"type":"expr","name":"Configures postgres with dbdata volume, POSTGRES_DB, and healthcheck","value":"$volume(\"dbdata\") !== null && $container(\"postgres\")?.mounts.includes(\"dbdata:/var/lib/postgresql/data\") && $container(\"postgres\")?.env?.POSTGRES_DB === \"appdb\" && !!$compose()?.services?.postgres?.healthcheck"},{"type":"expr","name":"Connects both services to backend and gates api on postgres health","value":"$network(\"backend\") !== null && $container(\"api\")?.networks.includes(\"backend\") && $container(\"postgres\")?.networks.includes(\"backend\") && $compose()?.services?.api?.depends_on?.postgres?.condition === \"service_healthy\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-compose$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$dk-troubleshooting$cq$, $cq$Inspecting and Hardening Containers$cq$, $cq$## Inspecting and Hardening Containers
+- Debug misbehaving containers by checking `docker ps -a`, reading `docker logs <name>`, inspecting config with `docker inspect <name>`, and running checks via `docker exec`.
+- Harden images with `.dockerignore` (never leak `.env` or secrets), a non-root `USER`, and a `HEALTHCHECK`.
+- Harden Compose services with explicit `restart: unless-stopped`, isolated networks, and health checks before `depends_on`.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-inspect-debug$cq$, $cq$theory_practice$cq$, $cq$Diagnosing Stopped and Isolated Containers$cq$, $cq$When a container fails or cannot reach another service, inspect its state systematically:
+1. `docker ps -a` shows stopped/exited containers alongside running ones.
+2. `docker logs <name>` reveals startup messages or errors.
+3. `docker start <name>` brings a stopped container back up.
+4. `docker network connect <net> <name>` attaches an isolated container to the right bridge network.
+5. `docker inspect <name>` confirms networks, ports, and environment variables.$cq$, $cq$Two containers exist in the workspace: `broken-api` (stopped) and `api-live` (running on default `bridge`, disconnected from `internal-net`). Write `commands.sh` to diagnose and fix both:
+1. Run `docker ps -a` and `docker logs broken-api`.
+2. Restart the stopped container with `docker start broken-api`.
+3. Connect `api-live` to `internal-net` (`docker network connect internal-net api-live`).
+4. Inspect `api-live` with `docker inspect api-live`.$cq$, $cq$Remember `docker network connect` takes `<network>` first and `<container>` second: `docker network connect internal-net api-live`.$cq$, $cq$==> commands.sh <==
+# Diagnose broken-api (ps -a, logs), start it, connect api-live to internal-net, and inspect api-live$cq$, $cq$==> .cq-setup.sh <==
+docker network create internal-net
+docker build -t api:1.0 .
+docker run -d --name db --network internal-net postgres:16-alpine
+docker run -d --name broken-api -e PORT=9000 api:1.0
+docker stop broken-api
+docker run -d --name api-live -p 3000:3000 api:1.0
+==> Dockerfile <==
+FROM node:20-alpine$cq$, $cq$[{"type":"expr","name":"Restarts broken-api so it is running","value":"$container(\"broken-api\")?.running === true"},{"type":"expr","name":"Connects api-live to internal-net","value":"$container(\"api-live\")?.networks.includes(\"internal-net\")"},{"type":"includes","name":"Prints exited status before starting broken-api","value":"Exited (0)"},{"type":"includes","name":"Prints broken-api logs","value":"[broken-api] started from api:1.0"},{"type":"includes","name":"Inspects api-live showing internal-net","value":"\"internal-net\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-troubleshooting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-nonroot-compose$cq$, $cq$theory_practice$cq$, $cq$Hardening Dockerfiles and Compose Stacks$cq$, $cq$Before shipping containers to production, close three common security and reliability gaps:
+1. **Context leaks**: add `.dockerignore` so `.env` and `*.log` never enter `COPY . .`.
+2. **Root privileges**: create and switch to a non-root `USER`, plus add a `HEALTHCHECK`.
+3. **Resilience**: set `restart: unless-stopped` and place services on an explicit custom `networks:` entry in `compose.yaml`.$cq$, $cq$Harden the starter `Dockerfile`, `.dockerignore`, and `compose.yaml`:
+1. In `.dockerignore`: exclude `.env` and `*.log`.
+2. In `Dockerfile`: create non-root user `app` (`RUN addgroup -S app && adduser -S app -G app`), switch with `USER app`, and add `HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://localhost:3000/health || exit 1`.
+3. In `compose.yaml`: add `restart: unless-stopped` and `networks: [secure-net]` to `api`, and declare top-level `networks: { secure-net: {} }`.$cq$, $cq$Put `USER app` and `HEALTHCHECK` before `CMD` in `Dockerfile`, and list `.env` and `*.log` in `.dockerignore`.$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+EXPOSE 3000
+CMD ["node", "index.js"]
+
+==> .dockerignore <==
+# Exclude .env and *.log
+
+==> compose.yaml <==
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: "no"$cq$, $cq$==> package.json <==
+{"name":"hardened"}
+==> index.js <==
+console.log("ok");
+==> .env <==
+JWT_SECRET=dont_leak_me
+==> error.log <==
+warn$cq$, $cq$[{"type":"expr","name":"Excludes .env and error.log from image build","value":"!$image(\"api:latest\")?.copiedFiles.some(f => f === \".env\" || f === \"error.log\") && $image(\"api:latest\")?.copiedFiles.includes(\"index.js\")"},{"type":"expr","name":"Runs image as non-root user app with HEALTHCHECK","value":"$image(\"api:latest\")?.user === \"app\" && !!$image(\"api:latest\")?.healthcheck"},{"type":"expr","name":"Configures restart unless-stopped and secure-net in Compose","value":"$container(\"api\")?.restart === \"unless-stopped\" && $network(\"secure-net\") !== null && $container(\"api\")?.networks.includes(\"secure-net\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-troubleshooting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$recap-dk-ops$cq$, $cq$mastery$cq$, $cq$Recap: Stack Verification and Clean Redeploy$cq$, $cq$Operators validate Compose configurations before deployment, verify running services via logs and `exec`, and cleanly tear down stale stacks (including volumes with `-v`) before redeploying.$cq$, $cq$The workspace contains `compose.yaml`, `Dockerfile`, and `app.js`. Write `commands.sh` to run the full operational cycle:
+1. Validate the Compose file with `docker compose config`.
+2. Bring up the stack with `docker compose up -d`.
+3. Inspect running stack status (`docker compose ps`), view `api` logs (`docker logs api`), and check `api` environment (`docker exec api env`).
+4. Tear down the stack and volumes (`docker compose down -v`), then redeploy with `docker compose up -d`.$cq$, $cq$Run the seven Compose/Docker commands in order in `commands.sh`, ending with `docker compose up -d` so the stack is running at completion.$cq$, $cq$==> commands.sh <==
+# Validate compose config, up -d, ps, logs api, exec api env, down -v, and up -d again$cq$, $cq$==> compose.yaml <==
+services:
+  db:
+    image: postgres:16-alpine
+    volumes:
+      - dbvol:/var/lib/postgresql/data
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      APP_MODE: live
+volumes:
+  dbvol: {}
+==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+COPY app.js .
+CMD ["node", "app.js"]
+==> app.js <==
+console.log("redeployed");$cq$, $cq$[{"type":"includes","name":"Validates compose config JSON","value":"\"APP_MODE\": \"live\""},{"type":"includes","name":"Prints api startup log","value":"[api] started from api:latest"},{"type":"includes","name":"Prints APP_MODE=live from docker exec","value":"APP_MODE=live"},{"type":"includes","name":"Tears down stack and volumes before redeploy","value":"Compose stack stopped"},{"type":"expr","name":"Leaves api and db running with dbvol recreated","value":"$container(\"api\")?.running === true && $container(\"db\")?.running === true && $volume(\"dbvol\") !== null"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dk-troubleshooting$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$dk-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- For a `Dockerfile`, read top-to-bottom per stage: base `FROM`, `WORKDIR`, dependency install order, `COPY --from` targets, `USER`, `EXPOSE`, and `CMD`/`ENTRYPOINT`.
+- Check `.dockerignore` alongside `COPY . .` to verify what stays out of the build context.
+- For `compose.yaml`, trace each service's `build`/`image`, `environment`, `ports`, `volumes`, and `networks` against top-level `volumes:` and `networks:`.
+- For release scripts (`commands.sh`), verify image tags, `--target`, `--build-arg`, port mappings, and container names match.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dk-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Service Dockerfile$cq$, $cq$When onboarding onto a containerized repository, read its `Dockerfile` from `FROM` downward to see:
+- Which runtime and working directory it uses (`FROM`, `WORKDIR`)
+- How dependencies and source files are copied (`COPY`, `RUN`)
+- Which port and launch command are missing or misconfigured (`EXPOSE`, `CMD`)$cq$, $cq$Read the starter `Dockerfile` and workspace files (`requirements.txt`, `app.py`). Add the missing `EXPOSE 8000` and exec-form `CMD ["python", "app.py"]` instructions at the bottom of `Dockerfile`.$cq$, $cq$Add `EXPOSE 8000` followed by `CMD ["python", "app.py"]` after `COPY app.py .`.$cq$, $cq$FROM python:3.12-alpine
+WORKDIR /srv/app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+# Add missing EXPOSE 8000 and exec-form CMD ["python", "app.py"]$cq$, $cq$==> requirements.txt <==
+flask==3.0.0
+==> app.py <==
+print("Flask service on 8000")$cq$, $cq$[{"type":"expr","name":"Preserves WORKDIR /srv/app and copied files","value":"$image()?.workdir === \"/srv/app\" && $image()?.copiedFiles.includes(\"app.py\")"},{"type":"expr","name":"Exposes port 8000","value":"$image()?.expose.includes(\"8000\")"},{"type":"expr","name":"Sets exec-form CMD [\"python\", \"app.py\"]","value":"$image()?.cmd?.form === \"exec\" && $image()?.cmd?.value.join(\" \") === \"python app.py\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dk-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-Stage Build and Ignore File$cq$, $cq$Multi-stage builds frequently fail for two subtle reasons:
+1. `COPY --from=<stage>` references a misspelled stage name that does not match `FROM ... AS <stage>`.
+2. `.dockerignore` forgets to ignore local secrets like `.env`, allowing `COPY . .` in the builder stage to leak them.$cq$, $cq$Read `Dockerfile` and `.dockerignore`, then fix two bugs:
+1. In `Dockerfile`: fix `COPY --from=build` so it references the declared `builder` stage (`COPY --from=builder /app/dist ./dist`).
+2. In `.dockerignore`: add `.env` so local secrets are excluded during `COPY . .`.$cq$, $cq$Change `--from=build` to `--from=builder` in `Dockerfile`, and add `.env` on a new line in `.dockerignore`.$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine AS runtime
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+CMD ["node", "dist/index.js"]
+
+==> .dockerignore <==
+node_modules$cq$, $cq$==> package.json <==
+{"name":"web-dist"}
+==> src/main.ts <==
+export const ready = true;
+==> .env <==
+SECRET_TOKEN=abc123
+==> node_modules/lib/index.js <==
+module.exports = {};$cq$, $cq$[{"type":"expr","name":"Fixes COPY --from=builder and builds runtime image","value":"$image()?.stagesCount === 2 && $image()?.copiedFiles.includes(\"/app/dist\") && $image()?.fs[\"/app/dist/index.js\"] !== undefined"},{"type":"expr","name":"Excludes .env in .dockerignore","value":"($file(\".dockerignore\") || \"\").includes(\".env\") && !$image()?.copiedFiles.includes(\".env\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dk-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading a Compose Stack Definition$cq$, $cq$When debugging an unfamiliar `compose.yaml`, trace each service against the top-level `networks:` and `volumes:` sections and verify required `environment:` variables are passed to every dependent service.$cq$, $cq$Read `compose.yaml` and wire the two missing pieces:
+1. Attach service `worker` to network `appnet` (currently only `db` and `api` are on `appnet`).
+2. Add `DATABASE_URL: postgres://db:5432/app` under `api`'s `environment:`.$cq$, $cq$Add `networks:` -> `- appnet` under `worker:`, and add `DATABASE_URL: postgres://db:5432/app` under `api.environment`.$cq$, $cq$==> compose.yaml <==
+services:
+  db:
+    image: postgres:16-alpine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+  api:
+    image: node:20-alpine
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      # Add DATABASE_URL: postgres://db:5432/app
+    networks:
+      - appnet
+  worker:
+    image: node:20-alpine
+    environment:
+      NODE_ENV: production
+    # Attach worker to appnet
+
+volumes:
+  pgdata: {}
+
+networks:
+  appnet: {}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Wires worker onto appnet","value":"$container(\"worker\")?.networks.includes(\"appnet\")"},{"type":"expr","name":"Injects DATABASE_URL into api environment","value":"$container(\"api\")?.env?.DATABASE_URL === \"postgres://db:5432/app\""},{"type":"expr","name":"Keeps db volume pgdata mounted","value":"$container(\"db\")?.mounts.includes(\"pgdata:/var/lib/postgresql/data\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dk-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading a Container Release Script$cq$, $cq$Deployment scripts (`commands.sh`) coordinate `docker build` flags (`--target`, `--build-arg`, `-t`) with `docker run` flags (`-d`, `--name`, `-p`). Reading the `Dockerfile` alongside `commands.sh` reveals mismatched build args or missing published ports.$cq$, $cq$Read the workspace `Dockerfile` and `commands.sh`, then update `commands.sh`:
+1. Pass `--target runtime` and `--build-arg APP_ENV=production` when building `api:v1`.
+2. Add `-p 8080:3000` to `docker run` so host port `8080` maps to container port `3000`.$cq$, $cq$Update line 1 to `docker build --target runtime --build-arg APP_ENV=production -t api:v1 .` and line 2 to `docker run -d --name api -p 8080:3000 api:v1`.$cq$, $cq$==> commands.sh <==
+docker build -t api:v1 .
+docker run -d --name api api:v1
+docker ps$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY index.js .
+
+FROM node:20-alpine AS runtime
+ARG APP_ENV=dev
+ENV NODE_ENV=$APP_ENV
+WORKDIR /app
+COPY --from=builder /app/index.js .
+EXPOSE 3000
+CMD ["node", "index.js"]
+==> index.js <==
+console.log("api");$cq$, $cq$[{"type":"expr","name":"Builds runtime stage with APP_ENV=production","value":"$image(\"api:v1\")?.env?.NODE_ENV === \"production\" && $image(\"api:v1\")?.stageName === \"runtime\""},{"type":"expr","name":"Publishes 8080:3000 on api container","value":"$container(\"api\")?.running === true && $container(\"api\")?.ports.includes(\"8080:3000\")"},{"type":"includes","name":"Lists api in docker ps output","value":"api"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dk-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$dk-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine multi-stage builds, `.dockerignore`, caching order, `ARG`/`ENV`, `USER`, and `HEALTHCHECK` for lean, secure images.
+- Orchestrate builds, tags, custom networks, named volumes, and container diagnostics cleanly from CLI scripts.
+- Wire full multi-service Compose stacks with build targets, dependencies, health checks, and isolated networks.$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-dk-multistage-api$cq$, $cq$mastery$cq$, $cq$Challenge: Multi-Stage Production API Image$cq$, $cq$Put all image-authoring best practices together: strict `.dockerignore`, cache-friendly dependency ordering, multi-stage `builder` → `runtime` separation, `ARG`/`ENV`, `LABEL`, non-root `USER`, `EXPOSE`, and `HEALTHCHECK`.$cq$, $cq$Author `Dockerfile` and `.dockerignore` for the `orders-api` TypeScript service:
+1. `.dockerignore`: ignore `node_modules`, `.git`, `.env`, and `*.log`.
+2. `Dockerfile` stage 1 (`FROM node:20-alpine AS builder`):
+   - `WORKDIR /app`
+   - `COPY package*.json ./` and `RUN npm ci`
+   - `COPY src src` and `RUN npm run build`
+3. `Dockerfile` stage 2 (`FROM node:20-alpine AS runtime`):
+   - `ARG APP_VERSION=2.0.0`
+   - `ENV NODE_ENV=production VERSION=$APP_VERSION PORT=3000`
+   - `LABEL service="orders-api" version="2.0.0"`
+   - `WORKDIR /app`
+   - `COPY --from=builder /app/dist ./dist`
+   - `COPY package*.json ./` and `RUN npm ci --omit=dev`
+   - Create and switch to non-root user `nodeapp` (`RUN addgroup -S nodeapp && adduser -S nodeapp -G nodeapp`, `USER nodeapp`)
+   - `EXPOSE 3000`
+   - `HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://localhost:3000/health || exit 1`
+   - `CMD ["node", "dist/index.js"]`$cq$, $cq$Copy `package*.json` before `RUN npm ci --omit=dev` in both stages, and place `ARG APP_VERSION=2.0.0` right after `FROM node:20-alpine AS runtime`.$cq$, $cq$==> Dockerfile <==
+# Write a 2-stage Dockerfile (builder -> runtime) for orders-api
+
+==> .dockerignore <==
+# Exclude node_modules, .git, .env, *.log$cq$, $cq$==> package.json <==
+{"name":"orders-api","version":"2.0.0"}
+==> package-lock.json <==
+{"lockfileVersion":3}
+==> src/server.ts <==
+console.log("orders");
+==> .env <==
+DB_PASS=secret
+==> debug.log <==
+log
+==> node_modules/pkg/index.js <==
+module.exports = {};
+==> .git/HEAD <==
+ref: refs/heads/main$cq$, $cq$[{"type":"expr","name":"Uses 2 stages named builder and runtime","value":"$image()?.stagesCount === 2 && $dockerfile()?.stages[0]?.name === \"builder\" && $dockerfile()?.stages[1]?.name === \"runtime\""},{"type":"expr","name":"Copies compiled /app/dist artifact and ignores .env/.git/node_modules","value":"$image()?.copiedFiles.includes(\"/app/dist\") && $image()?.fs[\"/app/dist/index.js\"] !== undefined && !$image()?.copiedFiles.some(f => f === \".env\" || f === \"debug.log\" || f.startsWith(\"node_modules\") || f.startsWith(\".git\"))"},{"type":"expr","name":"Configures ENV, LABEL, non-root USER nodeapp, EXPOSE 3000, HEALTHCHECK, and CMD","value":"$image()?.env?.NODE_ENV === \"production\" && $image()?.env?.VERSION === \"2.0.0\" && $image()?.labels?.service === \"orders-api\" && $image()?.user === \"nodeapp\" && $image()?.expose.includes(\"3000\") && !!$image()?.healthcheck && $image()?.cmd?.value.join(\" \") === \"node dist/index.js\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-dk-networked-cli$cq$, $cq$mastery$cq$, $cq$Challenge: Networked CLI Deployment$cq$, $cq$Automate a full multi-container deployment using only the Docker CLI: provision isolated networking and persistent storage, build and tag a targeted image, launch services with restart policies, and run post-deploy diagnostics.$cq$, $cq$Write `commands.sh` to orchestrate the workspace `Dockerfile`:
+1. Create custom bridge network `prod-net` and named volume `cache-vol`.
+2. Build target `runtime` with `--build-arg APP_TIER=production` and tag `-t gateway:2.0`, then tag `gateway:2.0` as `gateway:latest`.
+3. Launch `redis` (`redis:7-alpine`) detached on `--network prod-net`, mounting `-v cache-vol:/data`, with `--restart unless-stopped`.
+4. Launch `gateway` (`gateway:latest`) detached on `--network prod-net`, mapping `-p 8443:3000`, setting `-e REDIS_HOST=redis`, with `--restart unless-stopped`.
+5. Verify with `docker exec gateway env`, `docker logs gateway`, `docker inspect gateway`, and `docker ps`.$cq$, $cq$Create `prod-net` and `cache-vol` before calling `docker run`, and tag `gateway:2.0` as `gateway:latest` before launching `gateway`.$cq$, $cq$==> commands.sh <==
+# Create prod-net and cache-vol, build & tag gateway, launch redis and gateway, and inspect/ps$cq$, $cq$==> Dockerfile <==
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY app.js .
+
+FROM node:20-alpine AS runtime
+ARG APP_TIER=dev
+ENV TIER=$APP_TIER
+WORKDIR /app
+COPY --from=builder /app/app.js .
+EXPOSE 3000
+CMD ["node", "app.js"]
+==> app.js <==
+console.log("gateway");$cq$, $cq$[{"type":"expr","name":"Provisions prod-net and cache-vol","value":"$network(\"prod-net\") !== null && $volume(\"cache-vol\") !== null"},{"type":"expr","name":"Builds gateway:2.0 with TIER=production and tags gateway:latest","value":"$image(\"gateway:2.0\")?.env?.TIER === \"production\" && $image(\"gateway:latest\")?.id === $image(\"gateway:2.0\")?.id"},{"type":"expr","name":"Runs redis on prod-net with cache-vol and unless-stopped","value":"$container(\"redis\")?.running === true && $container(\"redis\")?.networks.includes(\"prod-net\") && $container(\"redis\")?.mounts.includes(\"cache-vol:/data\") && $container(\"redis\")?.restart === \"unless-stopped\""},{"type":"expr","name":"Runs gateway on prod-net with 8443:3000 and REDIS_HOST=redis","value":"$container(\"gateway\")?.running === true && $container(\"gateway\")?.networks.includes(\"prod-net\") && $container(\"gateway\")?.ports.includes(\"8443:3000\") && $container(\"gateway\")?.env?.REDIS_HOST === \"redis\""},{"type":"includes","name":"Verifies REDIS_HOST=redis in exec output","value":"REDIS_HOST=redis"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-dk-compose-prod$cq$, $cq$mastery$cq$, $cq$Challenge: Production Compose Architecture$cq$, $cq$Real microservice backends combine an HTTP `api`, a background `worker`, a `postgres` database, and a `redis` broker in one `compose.yaml`—wired over a private network with health checks, dependency ordering, and hardened Docker builds.$cq$, $cq$Create `compose.yaml`, `Dockerfile`, and `.dockerignore`:
+1. `.dockerignore`: exclude `node_modules`, `.env`, and `*.log`.
+2. `Dockerfile`: `FROM node:20-alpine`, `WORKDIR /app`, `COPY package.json .`, `RUN npm ci --omit=dev`, `COPY src src`, create/switch to non-root `USER app`, `EXPOSE 3000`, `CMD ["node", "src/api.js"]`.
+3. `compose.yaml`:
+   - `postgres`: `image: postgres:16-alpine`, `volumes: ["pgdata:/var/lib/postgresql/data"]`, `networks: ["core"]`, `restart: unless-stopped`, `healthcheck:` (`test: ["CMD-SHELL", "pg_isready -U postgres"]`, `interval: 10s`, `timeout: 5s`, `retries: 5`).
+   - `redis`: `image: redis:7-alpine`, `networks: ["core"]`, `restart: unless-stopped`, `healthcheck:` (`test: ["CMD", "redis-cli", "ping"]`, `interval: 10s`, `timeout: 5s`, `retries: 5`).
+   - `api`: `build: .`, `ports: ["3000:3000"]`, `environment: { NODE_ENV: production, DB_HOST: postgres, REDIS_HOST: redis }`, `networks: ["core"]`, `depends_on:` waiting on `postgres` (`service_healthy`) and `redis` (`service_healthy`), `restart: unless-stopped`.
+   - `worker`: `build: .`, `environment: { NODE_ENV: production, REDIS_HOST: redis }`, `networks: ["core"]`, `depends_on:` waiting on `redis` (`service_healthy`), `restart: unless-stopped`.
+   - Top-level `volumes: { pgdata: {} }` and `networks: { core: {} }`.$cq$, $cq$Both `api` and `worker` share `build: .`, and `api` lists both `postgres` and `redis` with `condition: service_healthy` under `depends_on:`.$cq$, $cq$==> compose.yaml <==
+services:
+  # Define postgres, redis, api, and worker services, plus top-level volumes and networks
+
+==> Dockerfile <==
+FROM node:20-alpine
+WORKDIR /app
+# Install deps, copy src, switch to non-root USER app, EXPOSE 3000, CMD
+
+==> .dockerignore <==
+# Exclude node_modules, .env, *.log$cq$, $cq$==> package.json <==
+{"name":"prod-stack"}
+==> src/api.js <==
+console.log("api");
+==> src/worker.js <==
+console.log("worker");
+==> .env <==
+SECRET=hidden
+==> app.log <==
+boot
+==> node_modules/dep/index.js <==
+module.exports = {};$cq$, $cq$[{"type":"expr","name":"Hardens Dockerfile with non-root app user and clean context","value":"$image(\"api:latest\")?.user === \"app\" && !$image(\"api:latest\")?.copiedFiles.some(f => f === \".env\" || f === \"app.log\")"},{"type":"expr","name":"Provisions core network and pgdata volume","value":"$network(\"core\") !== null && $volume(\"pgdata\") !== null"},{"type":"expr","name":"Starts all 4 services on core network with restart policies","value":"[\"postgres\", \"redis\", \"api\", \"worker\"].every(s => $container(s)?.running === true && $container(s)?.networks.includes(\"core\") && $container(s)?.restart === \"unless-stopped\")"},{"type":"expr","name":"Gates api on postgres & redis healthchecks and worker on redis healthcheck","value":"$compose()?.services?.api?.depends_on?.postgres?.condition === \"service_healthy\" && $compose()?.services?.api?.depends_on?.redis?.condition === \"service_healthy\" && $compose()?.services?.worker?.depends_on?.redis?.condition === \"service_healthy\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dk-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$dk-final-project$cq$, $cq$Final Project: Containerized Microservice Stack$cq$, $cq$## Final Project: Containerized Microservice Stack
+- Pair a multi-stage `Dockerfile` (`builder` → `runtime`) with a strict `.dockerignore` so the final image is small, non-root, and health-checked.
+- Define `api` and `db` services in `compose.yaml` wired via a dedicated network, named database volume, `depends_on`, and `restart: unless-stopped`.
+- Validate and launch the stack from `commands.sh` (`docker compose config`, `docker compose up -d`, `docker compose ps`, `docker build`, `docker logs`, `docker exec`).$cq$ from public.courses where slug = $cq$docker-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-dk-microservice$cq$, $cq$project$cq$, $cq$Final Project: Containerized Microservice Stack$cq$, $cq$Unite everything from **Docker Fundamentals** into a production-ready **Containerized Microservice Stack** across four files:
+- `.dockerignore`: keeps `node_modules`, `.git`, `.env`, and `*.log` out of the build context.
+- `Dockerfile`: multi-stage `builder` → `runtime` Node/TypeScript build with layer-cached `package*.json` install, `ARG`/`ENV`, `LABEL`, non-root `USER`, `EXPOSE 8080`, `HEALTHCHECK`, and exec-form `CMD`.
+- `compose.yaml`: orchestrates `db` (`postgres:16-alpine` with named volume `dbdata` and `healthcheck`) and `api` (built from `Dockerfile` target `runtime` with `depends_on`, `ports`, `environment`, `restart: unless-stopped`) on isolated network `micro-net`.
+- `commands.sh`: builds and tags `micro-api:1.0` / `micro-api:latest`, validates `docker compose config`, launches `docker compose up -d`, and verifies status, logs, and environment.$cq$, $cq$Complete all four project files:
+1. `.dockerignore`: exclude `node_modules`, `.git`, `.env`, and `*.log`.
+2. `Dockerfile`:
+   - Stage 1 (`FROM node:20-alpine AS builder`): `WORKDIR /app`, `COPY package*.json ./`, `RUN npm ci`, `COPY src src`, `RUN npm run build`.
+   - Stage 2 (`FROM node:20-alpine AS runtime`): `ARG APP_ENV=production`, `ENV NODE_ENV=$APP_ENV PORT=8080`, `LABEL service="microservice-api" tier="backend"`, `WORKDIR /app`, `COPY --from=builder /app/dist ./dist`, `COPY package*.json ./`, `RUN npm ci --omit=dev`, create/switch to non-root `USER appuser` (`RUN addgroup -S appuser && adduser -S appuser -G appuser`), `EXPOSE 8080`, `HEALTHCHECK --interval=20s --timeout=5s CMD wget -qO- http://localhost:8080/health || exit 1`, `CMD ["node", "dist/index.js"]`.
+3. `compose.yaml`:
+   - Top-level `volumes: { dbdata: {} }` and `networks: { micro-net: {} }`.
+   - `db`: `image: postgres:16-alpine`, `environment: { POSTGRES_DB: microdb, POSTGRES_USER: app }`, `volumes: ["dbdata:/var/lib/postgresql/data"]`, `networks: ["micro-net"]`, `restart: unless-stopped`, `healthcheck:` (`test: ["CMD-SHELL", "pg_isready -U app"]`, `interval: 10s`, `timeout: 5s`, `retries: 5`).
+   - `api`: `build:` (`context: .`, `dockerfile: Dockerfile`, `target: runtime`, `args: { APP_ENV: production }`), `ports: ["8080:8080"]`, `environment: { NODE_ENV: production, DB_HOST: db, LOG_LEVEL: info }`, `networks: ["micro-net"]`, `depends_on: { db: { condition: service_healthy } }`, `restart: unless-stopped`.
+4. `commands.sh`:
+   - `docker build --target runtime --build-arg APP_ENV=production -t micro-api:1.0 .`
+   - `docker tag micro-api:1.0 micro-api:latest`
+   - `docker compose config`
+   - `docker compose up -d`
+   - `docker compose ps`
+   - `docker logs api`
+   - `docker exec api env`$cq$, $cq$Remember that when `commands.sh` is present, it controls execution—so make sure `commands.sh` explicitly runs `docker compose up -d` after `docker compose config`!$cq$, $cq$==> Dockerfile <==
+# Stage 1: builder (node:20-alpine AS builder)
+
+# Stage 2: runtime (node:20-alpine AS runtime)
+
+==> .dockerignore <==
+# Ignore node_modules, .git, .env, *.log
+
+==> compose.yaml <==
+services:
+  # Define db and api services
+
+# Declare dbdata volume and micro-net network
+
+==> commands.sh <==
+# Build & tag micro-api, validate & launch compose stack, and verify ps/logs/env$cq$, $cq$==> package.json <==
+{"name":"microservice-api","version":"1.0.0"}
+==> package-lock.json <==
+{"lockfileVersion":3}
+==> src/index.ts <==
+console.log("Microservice API");
+==> .env <==
+DB_PASSWORD=topsecret
+==> debug.log <==
+local debug
+==> node_modules/pkg/index.js <==
+module.exports = {};
+==> .git/HEAD <==
+ref: refs/heads/main$cq$, $cq$[{"type":"expr","name":"Multi-stage Dockerfile builds lean non-root runtime image with HEALTHCHECK","value":"$image(\"micro-api:1.0\")?.stagesCount === 2 && $image(\"micro-api:1.0\")?.user === \"appuser\" && $image(\"micro-api:1.0\")?.expose.includes(\"8080\") && !!$image(\"micro-api:1.0\")?.healthcheck && $image(\"micro-api:latest\")?.id === $image(\"micro-api:1.0\")?.id"},{"type":"expr","name":"Excludes secrets and build noise via .dockerignore","value":"$image(\"micro-api:1.0\")?.copiedFiles.includes(\"/app/dist\") && !$image(\"micro-api:1.0\")?.copiedFiles.some(f => f === \".env\" || f === \"debug.log\" || f.startsWith(\"node_modules\") || f.startsWith(\".git\"))"},{"type":"expr","name":"Compose provisions dbdata volume, micro-net network, and db healthcheck dependency","value":"$volume(\"dbdata\") !== null && $network(\"micro-net\") !== null && $compose()?.services?.api?.depends_on?.db?.condition === \"service_healthy\""},{"type":"expr","name":"Both db and api containers are running on micro-net with correct ports and env","value":"$container(\"db\")?.running === true && $container(\"db\")?.mounts.includes(\"dbdata:/var/lib/postgresql/data\") && $container(\"api\")?.running === true && $container(\"api\")?.ports.includes(\"8080:8080\") && $container(\"api\")?.env?.DB_HOST === \"db\" && $container(\"api\")?.networks.includes(\"micro-net\")"},{"type":"includes","name":"Logs and exec confirm live api environment","value":"DB_HOST=db"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$dk-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$docker-intermediate$cq$, $cq$Intermediate Docker & BuildKit$cq$, $cq$BuildKit cache mounts, secret mounts, multi-platform builds with buildx, custom bridge DNS and Compose profiles.$cq$, $cq$docker$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$docker$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$docker-advanced$cq$, $cq$Production Container Architecture$cq$, $cq$Distroless base images, vulnerability scanning, rootless Docker, logging drivers and resource limits.$cq$, $cq$docker$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$docker$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$docker-expert$cq$, $cq$Expert Container Engineering$cq$, $cq$Container runtime internals (namespaces, cgroups, overlayfs), OCI image specs, SBOM attestation and CI/CD registries.$cq$, $cq$docker$cq$, $cq$expert$cq$ from public.paths where slug = $cq$docker$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$kubernetes$cq$, $cq$Kubernetes$cq$, $cq$Orchestrate containerized workloads with Kubernetes: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes, storage, batch Jobs, and kubectl operations.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$kubernetes-fundamentals$cq$, $cq$Kubernetes Fundamentals$cq$, $cq$Pods & labels, Deployments & rolling updates, Services & Ingress networking, ConfigMaps & Secrets, health probes, persistent storage, Jobs, kubectl workflows, and the Scalable Web Platform project.$cq$, $cq$kubernetes$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$kubernetes$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$k8s-intro$cq$, $cq$Pods and Manifests$cq$, $cq$## Pods & Manifests
+- Every manifest needs four root fields: `apiVersion`, `kind`, `metadata` (`name`, `namespace`, `labels`), and `spec`.
+- Separate multiple YAML manifests in one file with `---`.
+- **Pod**: `apiVersion: v1`, `kind: Pod`; `spec.containers[]` sets `name`, `image`, `ports` (`containerPort`), `command`, `args`, and `resources` (`requests`/`limits`).
+- **Namespace**: `apiVersion: v1`, `kind: Namespace` isolates workloads logically inside the cluster.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-first-pod$cq$, $cq$theory_practice$cq$, $cq$Your First Pod Manifest$cq$, $cq$A **Pod** is the smallest deployable unit in Kubernetes—it wraps one or more containers that share networking and storage.
+
+Every Kubernetes YAML manifest uses four top-level fields:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+    - name: app
+      image: nginx:1.25
+```$cq$, $cq$Complete `pod.yaml` to define a `Pod` named `hello-pod` with one container named `web` running image `nginx:1.25`.$cq$, $cq$Set `kind: Pod`, `metadata.name: hello-pod`, and under `spec.containers` add `- name: web` and `image: nginx:1.25`.$cq$, $cq$==> pod.yaml <==
+apiVersion: v1
+kind: # Pod
+metadata:
+  name: # hello-pod
+spec:
+  containers:
+    - name: web
+      # Add image: nginx:1.25$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Creates pod/hello-pod","value":"pod/hello-pod created"},{"type":"expr","name":"Pod hello-pod runs container web with nginx:1.25","value":"(() => { const p = $k8s.get(\"Pod\", \"hello-pod\"); return !!p && p.status.phase === \"Running\" && p.spec.containers.some(c => c.name === \"web\" && c.image === \"nginx:1.25\"); })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-labels-namespaces$cq$, $cq$theory_practice$cq$, $cq$Labels and Namespaces$cq$, $cq$**Namespaces** divide a cluster into isolated environments (`dev`, `staging`, `prod`), while **labels** attach key-value metadata (`app: api`, `env: staging`) so controllers and Services can group Pods.
+
+You can place multiple manifests in one YAML file by separating them with `---`:
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod
+  namespace: staging
+  labels:
+    app: api
+```$cq$, $cq$In `pod.yaml`, write a multi-document YAML manifest (separated by `---`) that creates:
+1. A `Namespace` named `staging`.
+2. A `Pod` named `api-pod` in `namespace: staging` with labels `app: api` and `env: staging`, running container `api` with image `node:20-alpine`.$cq$, $cq$Put the `Namespace` manifest first, then `---`, then the `Pod` manifest with `metadata.namespace: staging` and `metadata.labels`.$cq$, $cq$==> pod.yaml <==
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod
+  # Set namespace: staging and labels (app: api, env: staging)
+spec:
+  containers:
+    - name: api
+      image: node:20-alpine$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Namespace staging exists","value":"$k8s.namespaces().includes(\"staging\")"},{"type":"expr","name":"Pod api-pod is in staging with app=api and env=staging labels","value":"(() => { const p = $k8s.get(\"Pod\", \"api-pod\", \"staging\"); return !!p && p.metadata.labels.app === \"api\" && p.metadata.labels.env === \"staging\" && p.spec.containers[0].image === \"node:20-alpine\"; })()"},{"type":"code","name":"Uses multi-document separator ---","value":"/^---$/m"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-ports-commands$cq$, $cq$theory_practice$cq$, $cq$Container Ports, Commands and Resources$cq$, $cq$Inside `spec.containers[]`, you can declare listening ports, override the container entrypoint (`command`/`args`), and bound CPU/memory usage (`resources.requests` and `resources.limits`):
+```yaml
+containers:
+  - name: worker
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args: ["echo started && sleep 3600"]
+    ports:
+      - containerPort: 8080
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+```$cq$, $cq$Update `pod.yaml` for `Pod` `worker-pod` (container `worker`, image `busybox:1.36`):
+1. Expose `containerPort: 8080` under `ports`.
+2. Set `command: ["sh", "-c"]` and `args: ["echo ready && sleep 3600"]`.
+3. Add `resources.limits` with `cpu: "200m"` and `memory: "128Mi"`.$cq$, $cq$Remember `ports` is a YAML list (`- containerPort: 8080`), while `resources.limits` is a nested map with `cpu` and `memory`.$cq$, $cq$==> pod.yaml <==
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker-pod
+spec:
+  containers:
+    - name: worker
+      image: busybox:1.36
+      # Add ports, command, args, and resources.limits$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Exposes containerPort 8080","value":"(() => { const c = $k8s.get(\"Pod\", \"worker-pod\")?.spec?.containers?.[0]; return !!c && c.ports?.[0]?.containerPort === 8080; })()"},{"type":"expr","name":"Sets command and args","value":"(() => { const c = $k8s.get(\"Pod\", \"worker-pod\")?.spec?.containers?.[0]; return !!c && c.command?.[0] === \"sh\" && c.command?.[1] === \"-c\" && c.args?.[0] === \"echo ready && sleep 3600\"; })()"},{"type":"expr","name":"Sets cpu 200m and memory 128Mi limits","value":"(() => { const lim = $k8s.get(\"Pod\", \"worker-pod\")?.spec?.containers?.[0]?.resources?.limits; return !!lim && lim.cpu === \"200m\" && lim.memory === \"128Mi\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-k8s-pods$cq$, $cq$mastery$cq$, $cq$Challenge: Multi-Container Sidecar Pod$cq$, $cq$A **sidecar** container runs alongside the main application container inside the same Pod—for example, a log collector tailing files produced by `nginx`.$cq$, $cq$In `pod.yaml`, write a multi-document manifest (`---`) containing:
+1. `Namespace` named `observability`.
+2. `Pod` named `web-with-sidecar` in `namespace: observability` with labels `app: web` and `tier: frontend`, running two containers:
+   - `nginx`: image `nginx:1.25`, `containerPort: 80`
+   - `log-agent`: image `busybox:1.36`, `args: ["tail", "-f", "/var/log/app.log"]`, and `resources.limits.memory: "64Mi"`.$cq$, $cq$List both `- name: nginx` and `- name: log-agent` under `spec.containers:` at the same indentation level.$cq$, $cq$==> pod.yaml <==
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-with-sidecar
+  # Add namespace, labels, and both containers
+spec:
+  containers: []$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Creates observability namespace","value":"$k8s.namespaces().includes(\"observability\")"},{"type":"expr","name":"Pod has app=web and tier=frontend labels","value":"(() => { const p = $k8s.get(\"Pod\", \"web-with-sidecar\", \"observability\"); return !!p && p.metadata.labels.app === \"web\" && p.metadata.labels.tier === \"frontend\"; })()"},{"type":"expr","name":"Runs nginx on port 80 and log-agent sidecar with 64Mi limit","value":"(() => { const cs = $k8s.get(\"Pod\", \"web-with-sidecar\", \"observability\")?.spec?.containers || []; const n = cs.find(c => c.name === \"nginx\"); const a = cs.find(c => c.name === \"log-agent\"); return !!n && n.image === \"nginx:1.25\" && n.ports?.[0]?.containerPort === 80 && !!a && a.image === \"busybox:1.36\" && a.args?.[0] === \"tail\" && a.resources?.limits?.memory === \"64Mi\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$k8s-deployments$cq$, $cq$Deployments and Replicas$cq$, $cq$## Deployments & Replicas
+- **Deployment**: `apiVersion: apps/v1`, `kind: Deployment` manages a `ReplicaSet` to maintain `spec.replicas` Pods.
+- `spec.selector.matchLabels` must match every key-value pair in `spec.template.metadata.labels`.
+- **Rolling updates**: `spec.strategy.type: RollingUpdate` with `rollingUpdate.maxSurge` and `rollingUpdate.maxUnavailable` controls zero-downtime rollouts.
+- `spec.revisionHistoryLimit` caps how many old ReplicaSets are retained for rollbacks.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-deployment-basics$cq$, $cq$theory_practice$cq$, $cq$Deployments and Replicas$cq$, $cq$Standalone Pods do not restart on another node if a node fails. A **Deployment** (`apiVersion: apps/v1`) declares a desired replica count (`spec.replicas`) and a Pod `template`, automatically creating and replacing Pods to match:
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+```$cq$, $cq$Complete `deployment.yaml` to create a `Deployment` named `web-deploy` with `replicas: 3`, matching label `app: web`, and container `web` running `nginx:1.25` on `containerPort: 80`.$cq$, $cq$Notice `apiVersion` for a Deployment is `apps/v1` (not `v1`), and `selector.matchLabels` must match `template.metadata.labels`.$cq$, $cq$apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+          # Set containerPort 80 and update replicas to 3$cq$, $cq$$cq$, $cq$[{"type":"includes","name":"Creates deployment.apps/web-deploy","value":"deployment.apps/web-deploy created"},{"type":"expr","name":"Reconciles 3 ready Pods with label app=web","value":"(() => { const d = $k8s.get(\"Deployment\", \"web-deploy\"); return !!d && d.spec.replicas === 3 && d.status.readyReplicas === 3 && $k8s.pods(\"default\", { app: \"web\" }).length === 3; })()"},{"type":"expr","name":"Container web exposes port 80","value":"$k8s.get(\"Deployment\", \"web-deploy\")?.spec?.template?.spec?.containers?.[0]?.ports?.[0]?.containerPort === 80"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-deployments$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-selector-matching$cq$, $cq$theory_practice$cq$, $cq$Fixing Selector and Label Mismatches$cq$, $cq$Kubernetes validates that every key-value pair in `spec.selector.matchLabels` is present in `spec.template.metadata.labels`. If they disagree, the API server immediately rejects the `Deployment`:
+```
+Deployment.apps "api-deploy" is invalid: spec.template.metadata.labels: selector does not match template labels
+```$cq$, $cq$The starter `deployment.yaml` fails validation and has the wrong replica count. Fix it so `api-deploy` creates `2` running Pods with labels `app: billing` and `tier: backend`, running container `api` (`ghcr.io/codequest/billing:1.0`) on `containerPort: 3000`.$cq$, $cq$Make `selector.matchLabels` match `template.metadata.labels` (`app: billing`, `tier: backend`) and set `replicas: 2`.$cq$, $cq$apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bill
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: billing
+        tier: backend
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/codequest/billing:1.0
+          ports:
+            - containerPort: 3000$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Deployment api-deploy applies cleanly with 2 ready Pods","value":"(() => { const d = $k8s.get(\"Deployment\", \"api-deploy\"); return !!d && d.spec.replicas === 2 && d.status.readyReplicas === 2; })()"},{"type":"expr","name":"Both selector and Pods have app=billing and tier=backend","value":"(() => { const pods = $k8s.pods(\"default\", { app: \"billing\", tier: \"backend\" }); return pods.length === 2 && pods[0].spec.containers[0].ports[0].containerPort === 3000; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-deployments$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-rolling-strategy$cq$, $cq$theory_practice$cq$, $cq$Rolling Update Strategy$cq$, $cq$Deployments perform zero-downtime releases with a **RollingUpdate** strategy:
+- `maxSurge`: how many extra Pods can be created above `replicas` during an update (`1` or `"25%"`).
+- `maxUnavailable`: how many Pods can be unavailable during the update (`0` keeps full capacity).
+- `revisionHistoryLimit`: how many past ReplicaSets to retain for `kubectl rollout undo`.
+
+```yaml
+spec:
+  replicas: 4
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+```$cq$, $cq$Update `deployment.yaml` for `checkout-deploy` (`replicas: 4`) to add:
+1. `revisionHistoryLimit: 5`
+2. `strategy.type: RollingUpdate` with `maxSurge: 1` and `maxUnavailable: 0`.$cq$, $cq$Put `revisionHistoryLimit` and `strategy` directly under `spec:` alongside `replicas` and `selector`.$cq$, $cq$apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-deploy
+spec:
+  replicas: 4
+  # Add revisionHistoryLimit: 5 and strategy (RollingUpdate, maxSurge: 1, maxUnavailable: 0)
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: checkout
+          image: node:20-alpine
+          ports:
+            - containerPort: 4000$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sets RollingUpdate with maxSurge 1 and maxUnavailable 0","value":"(() => { const s = $k8s.get(\"Deployment\", \"checkout-deploy\")?.spec?.strategy; return !!s && s.type === \"RollingUpdate\" && s.rollingUpdate?.maxSurge === 1 && s.rollingUpdate?.maxUnavailable === 0; })()"},{"type":"expr","name":"Sets revisionHistoryLimit 5 and 4 ready Pods","value":"(() => { const d = $k8s.get(\"Deployment\", \"checkout-deploy\"); return !!d && d.spec.revisionHistoryLimit === 5 && d.status.readyReplicas === 4; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-deployments$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-k8s-deploy$cq$, $cq$mastery$cq$, $cq$Challenge: Production Ledger Deployment$cq$, $cq$Combine everything from **Deployments and Replicas**—an isolated `Namespace`, multi-label selectors, zero-downtime `RollingUpdate`, and resource bounds—into a production-ready Deployment manifest.$cq$, $cq$In `deployment.yaml`, create a multi-document manifest (`---`) containing:
+1. `Namespace` named `payments`.
+2. `Deployment` named `ledger-api` in `namespace: payments`:
+   - `replicas: 3`
+   - `RollingUpdate` strategy with `maxSurge: 1` and `maxUnavailable: 0`
+   - `selector.matchLabels` and `template.metadata.labels` both matching `app: ledger` and `env: prod`
+   - Container `ledger` running `python:3.12-slim` on `containerPort: 8000`
+   - `resources.requests.cpu: "100m"` and `resources.limits.memory: "256Mi"`.$cq$, $cq$Put `namespace: payments` in `Deployment.metadata.namespace`, and keep both `app: ledger` and `env: prod` in `matchLabels` and `template.metadata.labels`.$cq$, $cq$apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledger-api
+  # Add namespace: payments and complete spec
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ledger
+  template:
+    metadata:
+      labels:
+        app: ledger
+    spec:
+      containers:
+        - name: ledger
+          image: python:3.12-slim$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Creates payments namespace and 3 ready ledger Pods","value":"$k8s.namespaces().includes(\"payments\") && $k8s.pods(\"payments\", { app: \"ledger\", env: \"prod\" }).length === 3"},{"type":"expr","name":"Configures RollingUpdate (maxSurge 1, maxUnavailable 0)","value":"(() => { const s = $k8s.get(\"Deployment\", \"ledger-api\", \"payments\")?.spec?.strategy; return !!s && s.type === \"RollingUpdate\" && s.rollingUpdate?.maxSurge === 1 && s.rollingUpdate?.maxUnavailable === 0; })()"},{"type":"expr","name":"Sets containerPort 8000, cpu request 100m, memory limit 256Mi","value":"(() => { const c = $k8s.get(\"Deployment\", \"ledger-api\", \"payments\")?.spec?.template?.spec?.containers?.[0]; return !!c && c.ports?.[0]?.containerPort === 8000 && c.resources?.requests?.cpu === \"100m\" && c.resources?.limits?.memory === \"256Mi\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-deployments$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$k8s-services$cq$, $cq$Services and Cluster Networking$cq$, $cq$## Services & Cluster Networking
+- **Service**: `apiVersion: v1`, `kind: Service` provides a stable DNS name and virtual IP for Pods matching `spec.selector`.
+- `ClusterIP` (default) is internal-only; `NodePort` exposes a static node port (`30000`–`32767`); `LoadBalancer` adds a cloud LB.
+- `ports[]` maps `port` (Service port) to `targetPort` (container port).
+- **Ingress**: `apiVersion: networking.k8s.io/v1` routes HTTP `host` + `path` (`pathType: Prefix`) to backend `service.name` and `service.port.number`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-service-clusterip$cq$, $cq$theory_practice$cq$, $cq$ClusterIP Services and Selectors$cq$, $cq$Pods receive temporary IP addresses whenever they are replaced. A **Service** (`apiVersion: v1`, `kind: Service`) gives a group of Pods a stable virtual IP (`ClusterIP` by default) and DNS name.
+
+Unlike Deployments, a Service's `spec.selector` is a flat map of labels:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8080
+```$cq$, $cq$A `web-deploy` Deployment (2 Pods with label `app: web` listening on port `8080`) is already running in the cluster.
+Complete `service.yaml` to create a `ClusterIP` Service named `web-svc` that selects `app: web` and routes `port: 80` to `targetPort: 8080`.$cq$, $cq$Set `spec.selector.app: web` and under `spec.ports` add `- port: 80` and `targetPort: 8080`.$cq$, $cq$==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  type: ClusterIP
+  # Add selector (app: web) and ports (port: 80, targetPort: 8080)$cq$, $cq$==> .cq-app.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+          ports:
+            - containerPort: 8080$cq$, $cq$[{"type":"includes","name":"Creates service/web-svc","value":"service/web-svc created"},{"type":"expr","name":"Service web-svc maps port 80 to targetPort 8080","value":"(() => { const s = $k8s.get(\"Service\", \"web-svc\"); return !!s && (s.spec.type || \"ClusterIP\") === \"ClusterIP\" && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 8080; })()"},{"type":"expr","name":"Routes to both web-deploy Pod endpoints","value":"$k8s.endpoints(\"web-svc\").length === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-service-nodeport$cq$, $cq$theory_practice$cq$, $cq$Exposing Traffic With NodePort$cq$, $cq$While `ClusterIP` is reachable only inside the cluster, **`NodePort`** opens a static port (`30000`–`32767`) on every cluster node and forwards traffic to the Service's `port` and `targetPort`:
+```yaml
+spec:
+  type: NodePort
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 3000
+      nodePort: 30080
+```
+(`type: LoadBalancer` builds on `NodePort` by provisioning an external cloud load balancer.)$cq$, $cq$An `api-deploy` Deployment (2 Pods with `app: api` listening on `3000`) is running in the cluster.
+Complete `service.yaml` to create a `NodePort` Service named `api-public` selecting `app: api` with `port: 80`, `targetPort: 3000`, and `nodePort: 30080`.$cq$, $cq$Set `spec.type: NodePort`, `selector: { app: api }`, and include `port: 80`, `targetPort: 3000`, `nodePort: 30080` in `ports`.$cq$, $cq$==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-public
+spec:
+  type: ClusterIP
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 3000$cq$, $cq$==> .cq-app.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: node:20-alpine
+          ports:
+            - containerPort: 3000$cq$, $cq$[{"type":"expr","name":"Service api-public uses NodePort 30080","value":"(() => { const s = $k8s.get(\"Service\", \"api-public\"); return !!s && s.spec.type === \"NodePort\" && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 3000 && s.spec.ports?.[0]?.nodePort === 30080; })()"},{"type":"expr","name":"Service api-public selects 2 api Pod endpoints","value":"$k8s.endpoints(\"api-public\").length === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-ingress$cq$, $cq$theory_practice$cq$, $cq$HTTP Routing With Ingress$cq$, $cq$An **Ingress** (`apiVersion: networking.k8s.io/v1`) routes external HTTP/HTTPS requests by hostname and URL path to internal `ClusterIP` Services:
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-svc
+                port:
+                  number: 80
+```$cq$, $cq$Services `web-svc` (port `80`) and `api-svc` (port `8080`) are already deployed.
+Complete `ingress.yaml` to create `Ingress` `app-ingress` with `ingressClassName: nginx` and a rule for `host: shop.local` routing:
+1. `/` (`pathType: Prefix`) → `web-svc` port `80`
+2. `/api` (`pathType: Prefix`) → `api-svc` port `8080`$cq$, $cq$Add a second list item under `http.paths:` for `path: /api`, `pathType: Prefix`, and `backend.service` pointing to `api-svc` port `8080`.$cq$, $cq$==> ingress.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-svc
+                port:
+                  number: 80
+          # Add /api Prefix path routing to api-svc port 8080$cq$, $cq$==> .cq-app.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-svc
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 8080
+      targetPort: 8080$cq$, $cq$[{"type":"expr","name":"Ingress app-ingress sets ingressClassName nginx and host shop.local","value":"(() => { const ing = $k8s.get(\"Ingress\", \"app-ingress\"); return !!ing && ing.spec.ingressClassName === \"nginx\" && ing.spec.rules?.[0]?.host === \"shop.local\"; })()"},{"type":"expr","name":"Routes / to web-svc:80 and /api to api-svc:8080","value":"(() => { const paths = $k8s.get(\"Ingress\", \"app-ingress\")?.spec?.rules?.[0]?.http?.paths || []; const p1 = paths.find(p => p.path === \"/\"); const p2 = paths.find(p => p.path === \"/api\"); return !!p1 && p1.pathType === \"Prefix\" && p1.backend?.service?.name === \"web-svc\" && p1.backend?.service?.port?.number === 80 && !!p2 && p2.pathType === \"Prefix\" && p2.backend?.service?.name === \"api-svc\" && p2.backend?.service?.port?.number === 8080; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-k8s-networking$cq$, $cq$mastery$cq$, $cq$Challenge: End-to-End Portal Networking$cq$, $cq$Wire a **Deployment**, **Service**, and **Ingress** across three manifest files so external HTTP requests flow cleanly all the way to running Pods.$cq$, $cq$Complete all three manifests:
+1. `deployment.yaml`: `Deployment` named `portal` (`replicas: 2`), labels `app: portal` and `tier: web` in both `selector.matchLabels` and `template.metadata.labels`, container `portal` (`nginx:1.25`) on `containerPort: 8080`.
+2. `service.yaml`: `ClusterIP` Service `portal-svc` selecting `app: portal` with `port: 80` and `targetPort: 8080`.
+3. `ingress.yaml`: `Ingress` `portal-ingress` (`ingressClassName: nginx`) routing `host: portal.codequest.dev` path `/` (`pathType: Prefix`) to `portal-svc` port `80`.$cq$, $cq$Keep `app: portal` consistent across `Deployment` labels and `Service` selector, and match `containerPort: 8080` with `Service.targetPort: 8080`.$cq$, $cq$==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portal
+  template:
+    metadata:
+      labels:
+        app: portal
+    spec:
+      containers:
+        - name: portal
+          image: nginx:1.25
+
+==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-svc
+spec:
+  # Add selector and ports
+
+==> ingress.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portal-ingress
+spec:
+  # Add ingressClassName and rule for portal.codequest.dev$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Deployment portal runs 2 ready Pods on port 8080","value":"(() => { const d = $k8s.get(\"Deployment\", \"portal\"); const pods = $k8s.pods(\"default\", { app: \"portal\", tier: \"web\" }); return !!d && d.status.readyReplicas === 2 && pods.length === 2 && pods[0].spec.containers[0].ports?.[0]?.containerPort === 8080; })()"},{"type":"expr","name":"Service portal-svc exposes 2 Pod endpoints","value":"(() => { const s = $k8s.get(\"Service\", \"portal-svc\"); return !!s && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 8080 && $k8s.endpoints(\"portal-svc\").length === 2; })()"},{"type":"expr","name":"Ingress routes portal.codequest.dev / to portal-svc:80","value":"(() => { const ing = $k8s.get(\"Ingress\", \"portal-ingress\"); const rule = ing?.spec?.rules?.[0]; const path = rule?.http?.paths?.[0]; return !!ing && ing.spec.ingressClassName === \"nginx\" && rule.host === \"portal.codequest.dev\" && path?.path === \"/\" && path?.backend?.service?.name === \"portal-svc\" && path?.backend?.service?.port?.number === 80; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-services$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$k8s-config$cq$, $cq$ConfigMaps and Secrets$cq$, $cq$## ConfigMaps & Secrets
+- **ConfigMap** (`apiVersion: v1`, `data:`): stores non-sensitive key-value pairs or config files.
+- **Secret** (`apiVersion: v1`, `type: Opaque`, `stringData:` or base64 `data:`): stores credentials and tokens.
+- Inject all keys with `envFrom: [{ configMapRef: { name } }]` (or `secretRef`), or one key via `env[].valueFrom.configMapKeyRef` / `secretKeyRef`.
+- Mount config files with `spec.volumes[].configMap` and `container.volumeMounts[]` (`mountPath`, `readOnly: true`, optional `subPath`).$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-configmap-env$cq$, $cq$theory_practice$cq$, $cq$Injecting ConfigMaps as Environment Variables$cq$, $cq$A **ConfigMap** (`apiVersion: v1`) stores non-sensitive configuration separately from container images. You can inject every key from a ConfigMap into a container's environment using `envFrom`:
+```yaml
+containers:
+  - name: app
+    image: node:20-alpine
+    envFrom:
+      - configMapRef:
+          name: app-config
+```
+If a Pod references a missing ConfigMap, Kubernetes blocks container startup with **`CreateContainerConfigError`**.$cq$, $cq$Complete `config.yaml` and `deployment.yaml`:
+1. In `config.yaml`, define `ConfigMap` `app-config` with `data` keys `APP_ENV: "production"` and `LOG_LEVEL: "info"`.
+2. In `deployment.yaml`, attach `app-config` to container `app` in `Deployment` `app-deploy` using `envFrom[].configMapRef.name`.$cq$, $cq$Remember to quote `"production"` and `"info"` (or write them cleanly under `data:`), and verify `configMapRef.name: app-config` matches `ConfigMap.metadata.name`.$cq$, $cq$==> config.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # Add APP_ENV: "production" and LOG_LEVEL: "info"
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+        - name: app
+          image: node:20-alpine
+          # Inject app-config using envFrom$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ConfigMap app-config defines APP_ENV and LOG_LEVEL","value":"(() => { const cm = $k8s.get(\"ConfigMap\", \"app-config\"); return !!cm && cm.data?.APP_ENV === \"production\" && cm.data?.LOG_LEVEL === \"info\"; })()"},{"type":"expr","name":"Deployment app-deploy injects app-config via envFrom and Pod is Running","value":"(() => { const d = $k8s.get(\"Deployment\", \"app-deploy\"); const c = d?.spec?.template?.spec?.containers?.[0]; return !!d && d.status.readyReplicas === 1 && c?.envFrom?.[0]?.configMapRef?.name === \"app-config\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-secret-env$cq$, $cq$theory_practice$cq$, $cq$Secrets and secretKeyRef$cq$, $cq$Use a **Secret** (`apiVersion: v1`, `type: Opaque`) for passwords, API keys, and tokens. In YAML manifests, `stringData:` accepts plain strings (while `data:` holds base64).
+
+To inject a single Secret key under a chosen environment variable name, use `valueFrom.secretKeyRef`:
+```yaml
+env:
+  - name: DATABASE_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: db-secret
+        key: DB_PASS
+```$cq$, $cq$Complete `secret.yaml` and `deployment.yaml`:
+1. In `secret.yaml`, create `Secret` `db-secret` (`type: Opaque`) with `stringData` containing `DB_USER: "appuser"` and `DB_PASS: "s3cr3t"`.
+2. In `deployment.yaml`, update `worker-deploy` so container `worker` defines environment variable `DATABASE_PASSWORD` sourced from `db-secret` key `DB_PASS` via `valueFrom.secretKeyRef`.$cq$, $cq$Check the exact nesting: `env` → `- name: DATABASE_PASSWORD` → `valueFrom:` → `secretKeyRef:` → `name: db-secret` and `key: DB_PASS`.$cq$, $cq$==> secret.yaml <==
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+type: Opaque
+stringData:
+  # Add DB_USER: "appuser" and DB_PASS: "s3cr3t"
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: python:3.12-slim
+          # Map DATABASE_PASSWORD from db-secret key DB_PASS$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Secret db-secret stores DB_USER and DB_PASS","value":"(() => { const s = $k8s.get(\"Secret\", \"db-secret\"); return !!s && s.type === \"Opaque\" && s.stringData?.DB_USER === \"appuser\" && s.stringData?.DB_PASS === \"s3cr3t\"; })()"},{"type":"expr","name":"Deployment worker-deploy maps DATABASE_PASSWORD via secretKeyRef and runs cleanly","value":"(() => { const d = $k8s.get(\"Deployment\", \"worker-deploy\"); const e = d?.spec?.template?.spec?.containers?.[0]?.env?.[0]; return !!d && d.status.readyReplicas === 1 && e?.name === \"DATABASE_PASSWORD\" && e?.valueFrom?.secretKeyRef?.name === \"db-secret\" && e?.valueFrom?.secretKeyRef?.key === \"DB_PASS\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-config-volumes$cq$, $cq$theory_practice$cq$, $cq$Mounting ConfigMaps as Volumes$cq$, $cq$Beyond environment variables, you can mount a `ConfigMap` as files inside a container:
+1. Declare a volume under `spec.volumes[]` pointing to `configMap.name`.
+2. Mount that volume into a container via `volumeMounts[]` with `name`, `mountPath`, and `readOnly: true`:
+```yaml
+spec:
+  containers:
+    - name: proxy
+      image: nginx:1.25
+      volumeMounts:
+        - name: conf-vol
+          mountPath: /etc/nginx/conf.d
+          readOnly: true
+  volumes:
+    - name: conf-vol
+      configMap:
+        name: nginx-conf
+```$cq$, $cq$Complete `configmap.yaml` and `deployment.yaml`:
+1. In `configmap.yaml`, create `ConfigMap` `nginx-conf` with key `default.conf` set to `"server { listen 80; }"`.
+2. In `deployment.yaml`, mount `nginx-conf` via volume `conf-vol` into container `proxy` at `mountPath: /etc/nginx/conf.d` with `readOnly: true`.$cq$, $cq$`volumes` sits under Pod `template.spec` (same level as `containers`), while `volumeMounts` sits inside the container item.$cq$, $cq$==> configmap.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-conf
+data:
+  default.conf: "server { listen 80; }"
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: proxy
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      containers:
+        - name: proxy
+          image: nginx:1.25
+          # Add volumeMounts for conf-vol -> /etc/nginx/conf.d (readOnly: true)
+      # Add volumes for conf-vol referencing ConfigMap nginx-conf$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ConfigMap nginx-conf holds default.conf","value":"$k8s.get(\"ConfigMap\", \"nginx-conf\")?.data?.[\"default.conf\"] === \"server { listen 80; }\""},{"type":"expr","name":"Deployment proxy-deploy mounts conf-vol at /etc/nginx/conf.d readOnly","value":"(() => { const ps = $k8s.get(\"Deployment\", \"proxy-deploy\")?.spec?.template?.spec; const vm = ps?.containers?.[0]?.volumeMounts?.[0]; const vol = ps?.volumes?.[0]; return !!vm && vm.name === \"conf-vol\" && vm.mountPath === \"/etc/nginx/conf.d\" && vm.readOnly === true && !!vol && vol.name === \"conf-vol\" && vol.configMap?.name === \"nginx-conf\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-k8s-config$cq$, $cq$mastery$cq$, $cq$Challenge: Configured API Stack$cq$, $cq$Combine `ConfigMap` (`envFrom` + mounted file with `subPath`) and `Secret` (`secretKeyRef`) into a clean multi-file API deployment.$cq$, $cq$Complete `config.yaml` and `deployment.yaml`:
+1. `config.yaml` (multi-doc with `---`):
+   - `ConfigMap` `api-settings` with `PORT: "8080"`, `FEATURE_FLAG: "on"`, and `rules.json: '{"rateLimit": 100}'`
+   - `Secret` `api-keys` (`type: Opaque`) with `stringData` key `API_TOKEN: "tok-999"`.
+2. `deployment.yaml`:
+   - `Deployment` `api-server` (`replicas: 2`, label `app: api`) running container `api` (`node:20-alpine`)
+   - Inject `api-settings` via `envFrom`
+   - Map `API_TOKEN` from Secret `api-keys` (`secretKeyRef`)
+   - Mount `api-settings` via volume `rules-vol` at `mountPath: /etc/api/rules.json` with `subPath: rules.json` and `readOnly: true`.$cq$, $cq$Use `subPath: rules.json` on the `volumeMounts` entry so only `rules.json` is mounted at `/etc/api/rules.json`.$cq$, $cq$==> config.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-settings
+data:
+  PORT: "8080"
+  # Add FEATURE_FLAG and rules.json
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: api-keys
+type: Opaque
+stringData:
+  # Add API_TOKEN
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: node:20-alpine
+          # Add envFrom, env (API_TOKEN), volumeMounts, and volumes$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ConfigMap api-settings and Secret api-keys exist with required keys","value":"(() => { const cm = $k8s.get(\"ConfigMap\", \"api-settings\"); const sec = $k8s.get(\"Secret\", \"api-keys\"); return !!cm && cm.data?.PORT === \"8080\" && cm.data?.FEATURE_FLAG === \"on\" && !!cm.data?.[\"rules.json\"] && !!sec && sec.stringData?.API_TOKEN === \"tok-999\"; })()"},{"type":"expr","name":"Deployment api-server has 2 ready Pods with envFrom and secretKeyRef","value":"(() => { const d = $k8s.get(\"Deployment\", \"api-server\"); const c = d?.spec?.template?.spec?.containers?.[0]; return !!d && d.status.readyReplicas === 2 && c?.envFrom?.[0]?.configMapRef?.name === \"api-settings\" && c?.env?.[0]?.name === \"API_TOKEN\" && c?.env?.[0]?.valueFrom?.secretKeyRef?.name === \"api-keys\"; })()"},{"type":"expr","name":"Mounts rules.json with subPath and readOnly true","value":"(() => { const ps = $k8s.get(\"Deployment\", \"api-server\")?.spec?.template?.spec; const vm = ps?.containers?.[0]?.volumeMounts?.[0]; const vol = ps?.volumes?.[0]; return !!vm && vm.mountPath === \"/etc/api/rules.json\" && vm.subPath === \"rules.json\" && vm.readOnly === true && vol?.configMap?.name === \"api-settings\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-config$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$k8s-workloads$cq$, $cq$Probes, Storage and Batch Jobs$cq$, $cq$## Probes, Storage & Batch Jobs
+- **Probes**: `readinessProbe` gates Service traffic; `livenessProbe` restarts hung containers (`httpGet: { path, port }`, `initialDelaySeconds`, `periodSeconds`).
+- **Storage**: `PersistentVolumeClaim` (`ReadWriteOnce`, `resources.requests.storage`) attaches via `volumes[].persistentVolumeClaim.claimName`.
+- **Batch**: `Job` (`apiVersion: batch/v1`, `restartPolicy: OnFailure` or `Never`) runs once to completion; `CronJob` schedules Jobs via `spec.schedule`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-probes$cq$, $cq$theory_practice$cq$, $cq$Liveness and Readiness Probes$cq$, $cq$Kubernetes uses health probes on containers to keep traffic reliable:
+- **`readinessProbe`**: marks a Pod ready to receive `Service` traffic once the app passes.
+- **`livenessProbe`**: restarts the container if the app deadlocks or stops responding.
+
+```yaml
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8080
+  initialDelaySeconds: 5
+  periodSeconds: 5
+```$cq$, $cq$Update `deployment.yaml` for container `web` in `web-deploy` to configure:
+1. `readinessProbe`: `httpGet` path `/ready`, port `8080`, `initialDelaySeconds: 5`, `periodSeconds: 5`.
+2. `livenessProbe`: `httpGet` path `/healthz`, port `8080`, `initialDelaySeconds: 15`, `periodSeconds: 10`.$cq$, $cq$Both `readinessProbe` and `livenessProbe` sit directly under the container object alongside `name`, `image`, and `ports`.$cq$, $cq$apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/codequest/web:1.0
+          ports:
+            - containerPort: 8080
+          # Add readinessProbe (/ready) and livenessProbe (/healthz)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Configures readinessProbe on /ready:8080","value":"(() => { const rp = $k8s.get(\"Deployment\", \"web-deploy\")?.spec?.template?.spec?.containers?.[0]?.readinessProbe; return !!rp && rp.httpGet?.path === \"/ready\" && rp.httpGet?.port === 8080 && rp.initialDelaySeconds === 5 && rp.periodSeconds === 5; })()"},{"type":"expr","name":"Configures livenessProbe on /healthz:8080","value":"(() => { const lp = $k8s.get(\"Deployment\", \"web-deploy\")?.spec?.template?.spec?.containers?.[0]?.livenessProbe; return !!lp && lp.httpGet?.path === \"/healthz\" && lp.httpGet?.port === 8080 && lp.initialDelaySeconds === 15 && lp.periodSeconds === 10; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-workloads$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-pvc-storage$cq$, $cq$theory_practice$cq$, $cq$PersistentVolumeClaims and Storage$cq$, $cq$Container filesystems disappear when a Pod restarts. A **PersistentVolumeClaim** (`PVC`, `apiVersion: v1`) requests durable disk storage that outlives individual Pods:
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pg-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 5Gi
+```
+Mount the PVC inside a Pod using `volumes[].persistentVolumeClaim.claimName` and `volumeMounts[]`.$cq$, $cq$Complete `storage.yaml` and `deployment.yaml`:
+1. In `storage.yaml`, define `PersistentVolumeClaim` `pg-data` with `accessModes: ["ReadWriteOnce"]`, `storageClassName: standard`, and `resources.requests.storage: 5Gi`.
+2. In `deployment.yaml`, mount `pg-data` via volume `data-vol` into container `postgres` at `mountPath: /var/lib/postgresql/data`.$cq$, $cq$Use `persistentVolumeClaim:` with `claimName: pg-data` under `template.spec.volumes[]`.$cq$, $cq$==> storage.yaml <==
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pg-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # Add storageClassName: standard and resources.requests.storage: 5Gi
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          # Mount data-vol at /var/lib/postgresql/data
+      # Add volumes referencing persistentVolumeClaim claimName pg-data$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"PVC pg-data requests 5Gi ReadWriteOnce on standard","value":"(() => { const pvc = $k8s.get(\"PersistentVolumeClaim\", \"pg-data\"); return !!pvc && pvc.spec.accessModes?.[0] === \"ReadWriteOnce\" && pvc.spec.storageClassName === \"standard\" && pvc.spec.resources?.requests?.storage === \"5Gi\"; })()"},{"type":"expr","name":"Deployment postgres mounts pg-data at /var/lib/postgresql/data","value":"(() => { const ps = $k8s.get(\"Deployment\", \"postgres\")?.spec?.template?.spec; const vm = ps?.containers?.[0]?.volumeMounts?.[0]; const vol = ps?.volumes?.[0]; return !!vm && vm.name === \"data-vol\" && vm.mountPath === \"/var/lib/postgresql/data\" && vol?.persistentVolumeClaim?.claimName === \"pg-data\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-workloads$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-job-cronjob$cq$, $cq$theory_practice$cq$, $cq$Batch Workloads With Job and CronJob$cq$, $cq$Deployments keep long-running services alive forever. For tasks that run to completion, Kubernetes provides `apiVersion: batch/v1`:
+- **`Job`**: runs a Pod until it exits cleanly (`restartPolicy: OnFailure` or `Never`, plus `backoffLimit`).
+- **`CronJob`**: spawns a `Job` on a cron schedule (`spec.schedule: "0 2 * * *"`) using `spec.jobTemplate`.$cq$, $cq$Complete `batch.yaml` with two resources separated by `---`:
+1. `Job` named `db-migrate` (`backoffLimit: 3`) whose Pod template uses `restartPolicy: OnFailure` and container `migrate` (`alpine:3.19`, `command: ["sh", "-c", "echo migrated"]`).
+2. `CronJob` named `nightly-backup` with `schedule: "0 2 * * *"` whose `jobTemplate` runs `restartPolicy: OnFailure` and container `backup` (`alpine:3.19`, `command: ["sh", "-c", "echo backup"]`).$cq$, $cq$Remember to quote `"0 2 * * *"` in `schedule` so YAML parses it as a string. Both `Job` and `CronJob` use `apiVersion: batch/v1`.$cq$, $cq$==> batch.yaml <==
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: alpine:3.19
+          command: ["sh", "-c", "echo migrated"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+spec:
+  # Add schedule: "0 2 * * *" and jobTemplate$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Job db-migrate succeeds with backoffLimit 3","value":"(() => { const j = $k8s.get(\"Job\", \"db-migrate\"); return !!j && j.spec.backoffLimit === 3 && j.spec.template?.spec?.restartPolicy === \"OnFailure\" && j.status?.succeeded === 1; })()"},{"type":"expr","name":"CronJob nightly-backup schedules backup at 0 2 * * *","value":"(() => { const cj = $k8s.get(\"CronJob\", \"nightly-backup\"); const ps = cj?.spec?.jobTemplate?.spec?.template?.spec; return !!cj && cj.spec.schedule === \"0 2 * * *\" && ps?.restartPolicy === \"OnFailure\" && ps?.containers?.[0]?.name === \"backup\" && ps?.containers?.[0]?.image === \"alpine:3.19\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-workloads$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-k8s-reliability$cq$, $cq$mastery$cq$, $cq$Challenge: Resilient Media Service$cq$, $cq$Combine durable **storage**, a one-off initialization **Job**, and **health probes** across three manifests to build a resilient media service.$cq$, $cq$Complete `pvc.yaml`, `job.yaml`, and `deployment.yaml`:
+1. `pvc.yaml`: `PersistentVolumeClaim` `uploads-pvc` (`ReadWriteOnce`, `storage: 10Gi`).
+2. `job.yaml`: `Job` `seed-uploads` (`restartPolicy: Never`) with container `seed` (`alpine:3.19`, `command: ["sh", "-c", "echo seeded"]`).
+3. `deployment.yaml`: `Deployment` `media-api` (`replicas: 2`, label `app: media`), container `media` (`nginx:1.25`, `containerPort: 8080`):
+   - `readinessProbe`: `httpGet` `/ready` on port `8080`
+   - `livenessProbe`: `httpGet` `/healthz` on port `8080`
+   - Mount `uploads-pvc` via volume `uploads` at `mountPath: /data/uploads`.$cq$, $cq$Use `claimName: uploads-pvc` under `volumes` and match the volume name `uploads` in `volumeMounts`.$cq$, $cq$==> pvc.yaml <==
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+
+==> job.yaml <==
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-uploads
+spec:
+  # Complete Job template with restartPolicy: Never and alpine:3.19
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: media-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: media
+  template:
+    metadata:
+      labels:
+        app: media
+    spec:
+      containers:
+        - name: media
+          image: nginx:1.25
+          ports:
+            - containerPort: 8080
+          # Add readinessProbe, livenessProbe, and volumeMounts
+      # Add volumes referencing uploads-pvc$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"PVC uploads-pvc requests 10Gi and Job seed-uploads succeeds","value":"(() => { const pvc = $k8s.get(\"PersistentVolumeClaim\", \"uploads-pvc\"); const job = $k8s.get(\"Job\", \"seed-uploads\"); return !!pvc && pvc.spec.resources?.requests?.storage === \"10Gi\" && !!job && job.spec.template?.spec?.restartPolicy === \"Never\" && job.status?.succeeded === 1; })()"},{"type":"expr","name":"Deployment media-api runs 2 Pods with probes and uploads mount","value":"(() => { const d = $k8s.get(\"Deployment\", \"media-api\"); const ps = d?.spec?.template?.spec; const c = ps?.containers?.[0]; return !!d && d.status.readyReplicas === 2 && c?.readinessProbe?.httpGet?.path === \"/ready\" && c?.livenessProbe?.httpGet?.path === \"/healthz\" && c?.volumeMounts?.[0]?.mountPath === \"/data/uploads\" && ps?.volumes?.[0]?.persistentVolumeClaim?.claimName === \"uploads-pvc\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-workloads$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$k8s-kubectl$cq$, $cq$Cluster Operations With kubectl$cq$, $cq$## Cluster Operations With `kubectl`
+- `kubectl apply -f <file> [-n ns]` applies YAML manifests; `kubectl get <kind> [-n ns] [-l k=v]` lists resources.
+- `kubectl describe <kind> <name>` shows status, labels, and Service endpoints; `kubectl logs <pod|deploy/name> --tail=N` prints logs.
+- `kubectl scale deployment/<name> --replicas=N` resizes; `kubectl expose deployment/<name> --port=80 --target-port=8080 --type=NodePort` creates a Service.
+- `kubectl set image deployment/<name> <container>=<image>` triggers a rollout; `kubectl rollout history|status|undo deployment/<name>` manages revisions.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-kubectl-apply-get$cq$, $cq$theory_practice$cq$, $cq$Applying and Querying With kubectl$cq$, $cq$The `kubectl` CLI talks to the Kubernetes API server:
+- `kubectl apply -f <file> [-n <ns>]` applies a YAML manifest (creating or updating resources).
+- `kubectl get pods -n <ns> -l <key>=<val>` lists Pods filtered by namespace and label selector.$cq$, $cq$The workspace contains `app.yaml` defining Deployment `shop` (`replicas: 2`, label `app: shop`).
+Complete `commands.sh` to:
+1. Apply `app.yaml` into namespace `dev`.
+2. List Pods in namespace `dev` matching label `app=shop`.$cq$, $cq$Run `kubectl apply -f app.yaml -n dev` followed by `kubectl get pods -n dev -l app=shop`.$cq$, $cq$==> commands.sh <==
+# Apply app.yaml to namespace dev, then list pods with label app=shop
+
+==> app.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: shop
+          image: nginx:1.25$cq$, $cq$$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Applies Deployment shop with 2 Pods in dev","value":"(() => { const d = $k8s.get(\"Deployment\", \"shop\", \"dev\"); return !!d && $k8s.pods(\"dev\", { app: \"shop\" }).length === 2; })()"},{"type":"includes","name":"Prints shop Pods from kubectl get","value":"shop-pod-1"},{"type":"includes","name":"Lists second replica","value":"shop-pod-2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-kubectl$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-kubectl-describe-logs$cq$, $cq$theory_practice$cq$, $cq$Inspecting Resources With describe and logs$cq$, $cq$When debugging a cluster issue, two commands give immediate visibility:
+- `kubectl describe <kind> <name>` prints metadata, status, and Service `Endpoints`.
+- `kubectl logs <pod> --tail=<N>` streams the latest `N` log lines from a Pod (or `kubectl logs deploy/<name>`).$cq$, $cq$Deployment `api` and Service `api-svc` are running in `default`.
+In `commands.sh`:
+1. Run `kubectl describe svc api-svc` to inspect its endpoints.
+2. Run `kubectl logs api-pod-1 --tail=2` to inspect only the last 2 log lines of `api-pod-1`.$cq$, $cq$Use `--tail=2` on `kubectl logs api-pod-1`.$cq$, $cq$==> commands.sh <==
+# Describe svc api-svc and print the last 2 log lines of api-pod-1$cq$, $cq$==> .cq-init.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: node:20-alpine
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-svc
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 3000
+==> .cq-podlogs.json <==
+{
+  "default/api-pod-1": [
+    "2026-12-06T10:00:00Z INFO booting server",
+    "2026-12-06T10:00:01Z INFO connected to postgres",
+    "2026-12-06T10:00:02Z INFO listening on :3000",
+    "2026-12-06T10:00:03Z INFO ready for traffic"
+  ]
+}$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"includes","name":"Shows api-svc endpoints","value":"Endpoints: api-pod-1"},{"type":"includes","name":"Prints last 2 log lines","value":"listening on :3000"},{"type":"expr","name":"Tails only last 2 lines (omits boot line)","value":"$out().includes(\"ready for traffic\") && !$out().includes(\"booting server\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-kubectl$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-kubectl-scale-expose$cq$, $cq$theory_practice$cq$, $cq$Scaling and Exposing Deployments$cq$, $cq$You can resize and publish a Deployment imperatively from the CLI:
+- `kubectl scale deployment/<name> --replicas=<N>` changes replica count immediately.
+- `kubectl expose deployment/<name> --port=<svcPort> --target-port=<podPort> --type=<Type>` creates a matching `Service` using the Deployment's selector.$cq$, $cq$Deployment `web` is running with `1` replica on `containerPort: 8080`.
+In `commands.sh`:
+1. Scale `deployment/web` to `3` replicas.
+2. Expose `deployment/web` on `--port=80` and `--target-port=8080` with `--type=NodePort`.
+3. Run `kubectl get svc web`.$cq$, $cq$Use `kubectl scale deployment/web --replicas=3`, then `kubectl expose deployment/web --port=80 --target-port=8080 --type=NodePort`, then `kubectl get svc web`.$cq$, $cq$==> commands.sh <==
+# Scale deployment/web to 3 replicas, expose as NodePort (80 -> 8080), and get svc web$cq$, $cq$==> .cq-init.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+          ports:
+            - containerPort: 8080$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Scales deployment web to 3 Pods","value":"$k8s.pods(\"default\", { app: \"web\" }).length === 3"},{"type":"expr","name":"Exposes NodePort Service web with 3 endpoints","value":"(() => { const s = $k8s.get(\"Service\", \"web\"); return !!s && s.spec.type === \"NodePort\" && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 8080 && $k8s.endpoints(\"web\").length === 3; })()"},{"type":"includes","name":"Prints web Service summary","value":"NodePort"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-kubectl$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$k8s-kubectl-rollouts$cq$, $cq$theory_practice$cq$, $cq$Managing Rollouts and Rollbacks$cq$, $cq$Deployments track revision history so you can ship updates and roll back safely:
+- `kubectl set image deployment/<name> <container>=<image>` updates the image and creates a new revision.
+- `kubectl rollout status deployment/<name>` checks rollout completion.
+- `kubectl rollout undo deployment/<name>` reverts to the previous revision.
+- `kubectl rollout history deployment/<name>` lists all recorded revisions.$cq$, $cq$Deployment `portal` (container `portal`) starts on `nginx:1.25`.
+In `commands.sh`:
+1. Update `deployment/portal` container `portal` to `nginx:1.26-broken`.
+2. Undo the rollout with `kubectl rollout undo deployment/portal`.
+3. Run `kubectl rollout status deployment/portal` and `kubectl rollout history deployment/portal`.$cq$, $cq$Start with `kubectl set image deployment/portal portal=nginx:1.26-broken`, then `kubectl rollout undo deployment/portal`.$cq$, $cq$==> commands.sh <==
+# Update portal image to nginx:1.26-broken, roll back, then check status and history$cq$, $cq$==> .cq-init.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: portal
+  template:
+    metadata:
+      labels:
+        app: portal
+    spec:
+      containers:
+        - name: portal
+          image: nginx:1.25$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Reverts image back to nginx:1.25 across 3 revisions","value":"$k8s.get(\"Deployment\", \"portal\")?.spec?.template?.spec?.containers?.[0]?.image === \"nginx:1.25\" && $k8s.revisions(\"portal\").length === 3"},{"type":"includes","name":"Reports rollback and rollout status","value":"rolled back"},{"type":"includes","name":"Prints rollout status","value":"successfully rolled out"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-kubectl$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-k8s-ops$cq$, $cq$mastery$cq$, $cq$Challenge: Imperative Cluster Operations$cq$, $cq$Combine imperative `kubectl` commands (`create`, `apply`, `scale`, `label`, `get`) to provision and verify an isolated workload in a single runbook script.$cq$, $cq$The workspace provides `worker.yaml` (Deployment `worker` + Service `worker-svc`).
+Complete `commands.sh` to:
+1. Create namespace `ops`.
+2. Create ConfigMap `worker-cfg` in namespace `ops` with `--from-literal=MODE=fast`.
+3. Apply `worker.yaml` into namespace `ops`.
+4. Scale `deployment/worker` in `ops` to `3` replicas.
+5. Label `deployment/worker` in `ops` with `team=platform`.
+6. Run `kubectl get pods -n ops`.$cq$, $cq$Pass `-n ops` on every command after creating the namespace so all resources land in `ops`.$cq$, $cq$==> commands.sh <==
+# 1. Create namespace ops
+# 2. Create configmap worker-cfg with MODE=fast in ops
+# 3. Apply worker.yaml in ops
+# 4. Scale deployment/worker to 3 replicas in ops
+# 5. Label deployment/worker with team=platform in ops
+# 6. List pods in ops
+
+==> worker.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: busybox:1.36
+          envFrom:
+            - configMapRef:
+                name: worker-cfg
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-svc
+spec:
+  selector:
+    app: worker
+  ports:
+    - port: 80
+      targetPort: 8080$cq$, $cq$$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Namespace ops and ConfigMap worker-cfg exist","value":"$k8s.namespaces().includes(\"ops\") && $k8s.get(\"ConfigMap\", \"worker-cfg\", \"ops\")?.data?.MODE === \"fast\""},{"type":"expr","name":"Worker scaled to 3 Running Pods with label team=platform and 3 endpoints","value":"(() => { const d = $k8s.get(\"Deployment\", \"worker\", \"ops\"); return !!d && d.metadata.labels?.team === \"platform\" && d.status.readyReplicas === 3 && $k8s.endpoints(\"worker-svc\", \"ops\").length === 3; })()"},{"type":"includes","name":"Prints worker-pod-3 in ops","value":"worker-pod-3"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-kubectl$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$k8s-scaling$cq$, $cq$Autoscaling, Network Policies & Contexts$cq$, $cq$## Autoscaling, Network Policies & Contexts
+- **HPA**: `apiVersion: autoscaling/v2`, `kind: HorizontalPodAutoscaler` scales `scaleTargetRef` between `minReplicas` and `maxReplicas` using CPU/memory metrics.
+- **NetworkPolicy**: `apiVersion: networking.k8s.io/v1` locks down `podSelector` ingress/egress by `from[].podSelector` and `ports[]`.
+- **ServiceAccount**: `apiVersion: v1`, `kind: ServiceAccount` provides Pod identity (`spec.serviceAccountName`).
+- **Contexts**: `kubectl config current-context`, `use-context <name>`, and `set-context --current --namespace=<ns>`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-hpa$cq$, $cq$theory_practice$cq$, $cq$Horizontal Pod Autoscaling (HPA)$cq$, $cq$A **HorizontalPodAutoscaler** (`apiVersion: autoscaling/v2`) automatically adjusts a Deployment's replica count between `minReplicas` and `maxReplicas` based on CPU or memory utilization:
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+```$cq$, $cq$Deployment `web` is already running with CPU requests configured.
+Complete `hpa.yaml` to create `HorizontalPodAutoscaler` `web-hpa` targeting `Deployment` `web`, scaling between `minReplicas: 2` and `maxReplicas: 8` at `averageUtilization: 70` CPU.$cq$, $cq$Set `scaleTargetRef` (`apiVersion: apps/v1`, `kind: Deployment`, `name: web`), `minReplicas: 2`, `maxReplicas: 8`, and the `Resource` CPU metric with `averageUtilization: 70`.$cq$, $cq$==> hpa.yaml <==
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 1
+  maxReplicas: 2
+  # Update minReplicas: 2, maxReplicas: 8, and add CPU Utilization 70% metric$cq$, $cq$==> .cq-init.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+          resources:
+            requests:
+              cpu: "100m"$cq$, $cq$[{"type":"expr","name":"HPA web-hpa targets Deployment web with min 2 and max 8","value":"(() => { const h = $k8s.get(\"HorizontalPodAutoscaler\", \"web-hpa\"); return !!h && h.spec.scaleTargetRef?.kind === \"Deployment\" && h.spec.scaleTargetRef?.name === \"web\" && h.spec.minReplicas === 2 && h.spec.maxReplicas === 8; })()"},{"type":"expr","name":"Targets 70% average CPU utilization","value":"(() => { const m = $k8s.get(\"HorizontalPodAutoscaler\", \"web-hpa\")?.spec?.metrics?.[0]; return !!m && m.type === \"Resource\" && m.resource?.name === \"cpu\" && m.resource?.target?.type === \"Utilization\" && m.resource?.target?.averageUtilization === 70; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-scaling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-netpol$cq$, $cq$theory_practice$cq$, $cq$Restricting Traffic With NetworkPolicy$cq$, $cq$By default, every Pod in a cluster can connect to every other Pod. A **NetworkPolicy** (`apiVersion: networking.k8s.io/v1`) acts as a Pod-level firewall:
+- `spec.podSelector.matchLabels`: which Pods the policy protects.
+- `spec.policyTypes`: `["Ingress"]`, `["Egress"]`, or both.
+- `spec.ingress[]`: allowed sources (`from[].podSelector`) and destination `ports[]`.$cq$, $cq$Complete `netpol.yaml` to create `NetworkPolicy` `db-allow-api` protecting Pods with `app: postgres` (`policyTypes: ["Ingress"]`) so only Pods matching `app: api` can reach TCP port `5432`.$cq$, $cq$Under `ingress[0]`, define `from:` with `- podSelector: { matchLabels: { app: api } }` and `ports:` with `- protocol: TCP` and `port: 5432`.$cq$, $cq$==> netpol.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-allow-api
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres
+  policyTypes:
+    - Ingress
+  ingress:
+    # Allow only app: api on TCP port 5432$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Protects app=postgres Pods with Ingress policyType","value":"(() => { const np = $k8s.get(\"NetworkPolicy\", \"db-allow-api\"); return !!np && np.spec.podSelector?.matchLabels?.app === \"postgres\" && (np.spec.policyTypes || []).includes(\"Ingress\"); })()"},{"type":"expr","name":"Allows only app=api Pods on TCP port 5432","value":"(() => { const rule = $k8s.get(\"NetworkPolicy\", \"db-allow-api\")?.spec?.ingress?.[0]; return !!rule && rule.from?.[0]?.podSelector?.matchLabels?.app === \"api\" && rule.ports?.[0]?.protocol === \"TCP\" && rule.ports?.[0]?.port === 5432; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-scaling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-sa-contexts$cq$, $cq$theory_practice$cq$, $cq$ServiceAccounts and Kubeconfig Contexts$cq$, $cq$A **ServiceAccount** (`apiVersion: v1`, `kind: ServiceAccount`) provides an identity for Pods talking to the Kubernetes API.
+
+On your workstation, **kubeconfig contexts** determine which cluster and default namespace `kubectl` targets:
+- `kubectl config get-contexts` / `current-context`
+- `kubectl config use-context <name>`
+- `kubectl config set-context --current --namespace=<ns>`$cq$, $cq$Complete `sa.yaml` and `commands.sh`:
+1. In `sa.yaml`, define `ServiceAccount` `deployer-sa` (with `apiVersion: v1`).
+2. In `commands.sh`:
+   - Switch context to `staging-cluster`.
+   - Set the default namespace on the current context to `staging`.
+   - Apply `sa.yaml` (it will land in `staging` automatically!).
+   - Print `kubectl config current-context` and `kubectl get sa`.$cq$, $cq$Use `kubectl config use-context staging-cluster`, then `kubectl config set-context --current --namespace=staging`, then `kubectl apply -f sa.yaml`.$cq$, $cq$==> commands.sh <==
+# Switch to staging-cluster, set default namespace to staging, apply sa.yaml, then verify context and sa
+
+==> sa.yaml <==
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  # Set name: deployer-sa$cq$, $cq$$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Switches context to staging-cluster","value":"$k8s.context() === \"staging-cluster\""},{"type":"expr","name":"Creates ServiceAccount deployer-sa in staging namespace","value":"!!$k8s.get(\"ServiceAccount\", \"deployer-sa\", \"staging\")"},{"type":"includes","name":"Prints staging-cluster context","value":"staging-cluster"},{"type":"includes","name":"Lists deployer-sa in default staging namespace","value":"deployer-sa"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-scaling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$k8s-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading Checklist
+- Trace **labels** across files: `Deployment.spec.template.metadata.labels` must satisfy both `Deployment.spec.selector.matchLabels` and `Service.spec.selector`.
+- Trace **ports**: `containerPort` -> `Service.targetPort` -> `Service.port` -> `Ingress.backend.service.port.number`.
+- Trace **names & namespaces**: `ConfigMap`/`Secret` names in `envFrom`/`valueFrom` and `Service`/`Ingress` objects must match in the same `metadata.namespace`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$k8s-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Workload$cq$, $cq$When reading an existing Kubernetes repository, always trace two connections across `deployment.yaml` and `service.yaml`:
+1. `Deployment.spec.template.metadata.labels` → `Service.spec.selector`
+2. `container.ports[].containerPort` → `Service.spec.ports[].targetPort`$cq$, $cq$Read `deployment.yaml` carefully, then fix the two mismatched fields in `service.yaml` so `catalog-svc` routes traffic on port `80` to `catalog-deploy` (`2` Pods on port `8080`). Keep `deployment.yaml` unchanged.$cq$, $cq$In `deployment.yaml`, Pods carry label `app: catalog-api` and listen on `containerPort: 8080`. Update `service.yaml` to match both!$cq$, $cq$==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-api
+  template:
+    metadata:
+      labels:
+        app: catalog-api
+    spec:
+      containers:
+        - name: catalog
+          image: ghcr.io/codequest/catalog:1.2
+          ports:
+            - containerPort: 8080
+
+==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: catalog
+  ports:
+    - port: 80
+      targetPort: 8000$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Service catalog-svc resolves 2 endpoints on targetPort 8080","value":"(() => { const s = $k8s.get(\"Service\", \"catalog-svc\"); return !!s && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 8080 && $k8s.endpoints(\"catalog-svc\").length === 2; })()"},{"type":"expr","name":"Keeps Deployment catalog-deploy intact","value":"$k8s.get(\"Deployment\", \"catalog-deploy\")?.spec?.template?.metadata?.labels?.app === \"catalog-api\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$k8s-reading-2$cq$, $cq$theory_practice$cq$, $cq$Tracing ConfigMap and Secret Wiring$cq$, $cq$When a Pod fails with `CreateContainerConfigError`, inspect `config.yaml` and `secret.yaml` and compare every `configMapRef`, `secretRef`, and `key` in `deployment.yaml` against the actual resource names and keys.$cq$, $cq$Read `config.yaml`, `secret.yaml`, and `deployment.yaml`. Fix the broken reference names in `deployment.yaml` so `auth-deploy` stops reporting `CreateContainerConfigError` and runs `2` ready Pods. Keep `config.yaml` and `secret.yaml` unchanged.$cq$, $cq$`config.yaml` defines `auth-config`, and `secret.yaml` defines `auth-secrets` with key `JWT_KEY`.$cq$, $cq$==> config.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+data:
+  TOKEN_TTL: "3600"
+
+==> secret.yaml <==
+apiVersion: v1
+kind: Secret
+metadata:
+  name: auth-secrets
+type: Opaque
+stringData:
+  JWT_KEY: "super-secret-jwt"
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+        - name: auth
+          image: node:20-alpine
+          envFrom:
+            - configMapRef:
+                name: auth-cfg
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: JWT_TOKEN$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Auth Pods transition to Running (readyReplicas === 2)","value":"(() => { const d = $k8s.get(\"Deployment\", \"auth-deploy\"); return !!d && d.status.readyReplicas === 2 && $k8s.pods(\"default\", { app: \"auth\" }).every(p => p.status.phase === \"Running\"); })()"},{"type":"expr","name":"References auth-config and auth-secrets key JWT_KEY","value":"(() => { const c = $k8s.get(\"Deployment\", \"auth-deploy\")?.spec?.template?.spec?.containers?.[0]; return c?.envFrom?.[0]?.configMapRef?.name === \"auth-config\" && c?.env?.[0]?.valueFrom?.secretKeyRef?.name === \"auth-secrets\" && c?.env?.[0]?.valueFrom?.secretKeyRef?.key === \"JWT_KEY\"; })()"},{"type":"expr","name":"Original ConfigMap and Secret names unchanged","value":"!!$k8s.get(\"ConfigMap\", \"auth-config\") && !!$k8s.get(\"Secret\", \"auth-secrets\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$k8s-reading-3$cq$, $cq$theory_practice$cq$, $cq$Auditing Ingress and Namespace Scope$cq$, $cq$An `Ingress` can only route to Services in the **same namespace**, and `backend.service.port.number` must match the Service's `port` (not necessarily the Pod's `targetPort`).$cq$, $cq$Read `namespace.yaml`, `service.yaml`, and `ingress.yaml`. Fix `ingress.yaml` so `shop-ingress`:
+1. Lives in namespace `shop` (matching `service.yaml`).
+2. Routes `/checkout` (`pathType: Prefix`) to `checkout-svc` on port `80`.$cq$, $cq$Add `namespace: shop` to `shop-ingress` metadata, and change `backend.service.port.number` from `8080` to `80` (the Service port in `service.yaml`).$cq$, $cq$==> namespace.yaml <==
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+
+==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-svc
+  namespace: shop
+spec:
+  selector:
+    app: checkout
+  ports:
+    - port: 80
+      targetPort: 8080
+
+==> ingress.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.example.com
+      http:
+        paths:
+          - path: /checkout
+            pathType: Prefix
+            backend:
+              service:
+                name: checkout-svc
+                port:
+                  number: 8080$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Ingress shop-ingress is in namespace shop","value":"!!$k8s.get(\"Ingress\", \"shop-ingress\", \"shop\") && !$k8s.get(\"Ingress\", \"shop-ingress\", \"default\")"},{"type":"expr","name":"Routes /checkout to checkout-svc port 80","value":"(() => { const p = $k8s.get(\"Ingress\", \"shop-ingress\", \"shop\")?.spec?.rules?.[0]?.http?.paths?.[0]; return !!p && p.path === \"/checkout\" && p.backend?.service?.name === \"checkout-svc\" && p.backend?.service?.port?.number === 80; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$k8s-reading-4$cq$, $cq$theory_practice$cq$, $cq$Tracing a Deployment Script$cq$, $cq$CI/CD pipelines often pair manifest directories (`manifests/app.yaml`) with a `kubectl` deploy script that applies the base manifest, bumps the container image tag, scales capacity, and verifies rollout status.$cq$, $cq$Read `manifests/app.yaml` to find the Deployment name and container name, then complete `commands.sh` to:
+1. Apply `manifests/app.yaml`.
+2. Update the container image to `ghcr.io/codequest/orders:2.1`.
+3. Scale the Deployment to `3` replicas.
+4. Check `kubectl rollout status` for the Deployment.$cq$, $cq$In `manifests/app.yaml`, the Deployment is `orders` and the container is `orders`—so run `kubectl set image deployment/orders orders=ghcr.io/codequest/orders:2.1`.$cq$, $cq$==> commands.sh <==
+# Read manifests/app.yaml, then apply it, update image to :2.1, scale to 3, and check rollout status
+
+==> manifests/app.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      containers:
+        - name: orders
+          image: ghcr.io/codequest/orders:2.0
+          ports:
+            - containerPort: 8080$cq$, $cq$$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"expr","name":"Updates orders image to 2.1 and scales to 3 Pods","value":"(() => { const d = $k8s.get(\"Deployment\", \"orders\"); return !!d && d.spec.template?.spec?.containers?.[0]?.image === \"ghcr.io/codequest/orders:2.1\" && d.status.readyReplicas === 3 && $k8s.revisions(\"orders\").length === 2; })()"},{"type":"includes","name":"Verifies rollout status","value":"successfully rolled out"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$k8s-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$k8s-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges Checklist
+- **Zero endpoints?** Verify `Service.spec.selector`, `Deployment.spec.template.metadata.labels`, `targetPort`, and matching `metadata.namespace`.
+- **CreateContainerConfigError?** Verify every `configMapRef`, `secretRef`, `configMapKeyRef`, and `secretKeyRef` name and namespace exists.
+- **Incident rollback**: inspect `kubectl logs`, revert with `kubectl rollout undo`, scale capacity, and verify `kubectl describe svc`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-k8s-fix-endpoints$cq$, $cq$mastery$cq$, $cq$Challenge: Repair Broken Service Endpoints$cq$, $cq$Diagnose and repair a broken multi-file stack where mismatched namespaces, Deployment selectors, Service selectors, and Ingress ports leave the application unreachable.$cq$, $cq$Fix `deployment.yaml`, `service.yaml`, and `ingress.yaml` in namespace `prod`:
+1. `deployment.yaml`: `Deployment` `cart-api` in `namespace: prod` with `replicas: 3`, matching labels `app: cart` and `tier: api`, and container `cart` (`ghcr.io/codequest/cart:1.0`) exposing `containerPort: 9000`.
+2. `service.yaml`: `ClusterIP` Service `cart-svc` in `namespace: prod` selecting `app: cart` and `tier: api`, mapping `port: 80` to `targetPort: 9000`.
+3. `ingress.yaml`: `Ingress` `cart-ingress` in `namespace: prod` (`ingressClassName: nginx`) routing `host: api.store.local` path `/` (`pathType: Prefix`) to `cart-svc` port `80`.$cq$, $cq$Align all three resources in `namespace: prod`, make `Deployment.spec.selector.matchLabels` match `template.metadata.labels`, align `Service.spec.selector` + `targetPort: 9000`, and point Ingress to `cart-svc` port `80`.$cq$, $cq$==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-api
+  namespace: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart-wrong
+      tier: api
+  template:
+    metadata:
+      labels:
+        app: cart
+        tier: api
+    spec:
+      containers:
+        - name: cart
+          image: ghcr.io/codequest/cart:1.0
+          ports:
+            - containerPort: 9000
+
+==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: cart-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: cart
+    tier: web
+  ports:
+    - port: 80
+      targetPort: 8080
+
+==> ingress.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cart-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.store.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cart-svc
+                port:
+                  number: 9000$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Deployment cart-api runs 3 ready Pods in prod","value":"(() => { const d = $k8s.get(\"Deployment\", \"cart-api\", \"prod\"); return !!d && d.status.readyReplicas === 3 && $k8s.pods(\"prod\", { app: \"cart\", tier: \"api\" }).length === 3; })()"},{"type":"expr","name":"Service cart-svc in prod resolves 3 endpoints on targetPort 9000","value":"(() => { const s = $k8s.get(\"Service\", \"cart-svc\", \"prod\"); return !!s && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 9000 && $k8s.endpoints(\"cart-svc\", \"prod\").length === 3; })()"},{"type":"expr","name":"Ingress cart-ingress in prod routes / to cart-svc:80","value":"(() => { const ing = $k8s.get(\"Ingress\", \"cart-ingress\", \"prod\"); const p = ing?.spec?.rules?.[0]?.http?.paths?.[0]; return !!ing && ing.spec.rules?.[0]?.host === \"api.store.local\" && p?.path === \"/\" && p?.backend?.service?.name === \"cart-svc\" && p?.backend?.service?.port?.number === 80; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-k8s-config-secret$cq$, $cq$mastery$cq$, $cq$Challenge: Zero-Leak Config and Secret Stack$cq$, $cq$Keep sensitive credentials isolated in a `Secret`, non-sensitive settings and templates in a `ConfigMap`, and wire both into a `Deployment` without hardcoding secrets in plaintext env vars.$cq$, $cq$Complete `config.yaml` and `deployment.yaml`:
+1. `config.yaml` (multi-doc with `---`):
+   - `ConfigMap` `mailer-cfg` with `SMTP_HOST: "smtp.internal"`, `SMTP_PORT: "587"`, and `template.txt: "Hello!"`.
+   - `Secret` `mailer-creds` (`type: Opaque`) with `stringData` key `SMTP_PASS: "vault-token-42"`.
+2. `deployment.yaml`:
+   - `Deployment` `mailer` (`replicas: 2`, label `app: mailer`) running container `mailer` (`ghcr.io/codequest/mailer:1.0`).
+   - Import `mailer-cfg` via `envFrom`.
+   - Map `MAIL_PASS` from Secret `mailer-creds` key `SMTP_PASS` via `valueFrom.secretKeyRef`.
+   - Mount `mailer-cfg` via volume `tpl-vol` at `mountPath: /etc/mailer` with `readOnly: true`.$cq$, $cq$Put `SMTP_PASS` inside `Secret` `mailer-creds` (not in `mailer-cfg`), then wire `envFrom`, `env`, `volumeMounts`, and `volumes` in `deployment.yaml`.$cq$, $cq$==> config.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mailer-cfg
+data:
+  SMTP_HOST: "smtp.internal"
+  # Add SMTP_PORT and template.txt
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mailer-creds
+type: Opaque
+stringData:
+  # Add SMTP_PASS
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mailer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mailer
+  template:
+    metadata:
+      labels:
+        app: mailer
+    spec:
+      containers:
+        - name: mailer
+          image: ghcr.io/codequest/mailer:1.0
+          # Add envFrom, env (MAIL_PASS), volumeMounts, and volumes$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ConfigMap mailer-cfg and Secret mailer-creds have expected keys","value":"(() => { const cm = $k8s.get(\"ConfigMap\", \"mailer-cfg\"); const sec = $k8s.get(\"Secret\", \"mailer-creds\"); return !!cm && cm.data?.SMTP_HOST === \"smtp.internal\" && cm.data?.SMTP_PORT === \"587\" && cm.data?.[\"template.txt\"] === \"Hello!\" && !cm.data?.SMTP_PASS && !!sec && sec.stringData?.SMTP_PASS === \"vault-token-42\"; })()"},{"type":"expr","name":"Deployment mailer runs 2 Pods with envFrom, secretKeyRef, and readOnly mount","value":"(() => { const d = $k8s.get(\"Deployment\", \"mailer\"); const ps = d?.spec?.template?.spec; const c = ps?.containers?.[0]; return !!d && d.status.readyReplicas === 2 && c?.envFrom?.[0]?.configMapRef?.name === \"mailer-cfg\" && c?.env?.[0]?.name === \"MAIL_PASS\" && c?.env?.[0]?.valueFrom?.secretKeyRef?.name === \"mailer-creds\" && c?.env?.[0]?.valueFrom?.secretKeyRef?.key === \"SMTP_PASS\" && c?.volumeMounts?.[0]?.mountPath === \"/etc/mailer\" && c?.volumeMounts?.[0]?.readOnly === true && ps?.volumes?.[0]?.configMap?.name === \"mailer-cfg\"; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-k8s-rollout-ops$cq$, $cq$mastery$cq$, $cq$Challenge: Emergency Rollback and Scale$cq$, $cq$During a production incident, engineers use `kubectl` to inspect failing logs, roll back a broken release, scale healthy capacity, and verify Service endpoints.$cq$, $cq$Deployment `checkout` was updated from `ghcr.io/codequest/checkout:v1.0` (revision 1) to `ghcr.io/codequest/checkout:v1.1-bad` (revision 2) and is logging errors.
+Complete `commands.sh` to recover:
+1. Print the latest log line with `kubectl logs deployment/checkout --tail=1`.
+2. Roll back `deployment/checkout` to revision 1 with `kubectl rollout undo deployment/checkout`.
+3. Scale `deployment/checkout` to `4` replicas.
+4. Expose `deployment/checkout` as a `ClusterIP` Service (`--port=80 --target-port=8080 --type=ClusterIP`).
+5. Inspect endpoints with `kubectl describe svc checkout`.$cq$, $cq$Run the five `kubectl` commands in order: `logs`, `rollout undo`, `scale`, `expose`, and `describe svc checkout`.$cq$, $cq$==> commands.sh <==
+# 1. Check last log line of deployment/checkout
+# 2. Roll back deployment/checkout
+# 3. Scale deployment/checkout to 4 replicas
+# 4. Expose deployment/checkout on port 80 -> target-port 8080 (ClusterIP)
+# 5. Describe svc checkout$cq$, $cq$==> .cq-podlogs.json <==
+{
+  "default/checkout-pod-1": [
+    "2026-12-06T11:58:00Z INFO starting v1.1-bad",
+    "2026-12-06T11:59:00Z ERROR panic: null pointer in payment handler"
+  ]
+}
+==> .cq-setup.sh <==
+kubectl create deployment checkout --image=ghcr.io/codequest/checkout:v1.0 --replicas=2
+kubectl set image deployment/checkout checkout=ghcr.io/codequest/checkout:v1.1-bad$cq$, $cq$[{"type":"exitcode","name":"Exits cleanly with 0","value":"0"},{"type":"includes","name":"Logs panic error line","value":"panic: null pointer in payment handler"},{"type":"includes","name":"Confirms rollback","value":"rolled back"},{"type":"expr","name":"Reverts checkout to v1.0 and scales to 4 endpoints","value":"(() => { const d = $k8s.get(\"Deployment\", \"checkout\"); return !!d && d.spec.template?.spec?.containers?.[0]?.image === \"ghcr.io/codequest/checkout:v1.0\" && d.status.readyReplicas === 4 && $k8s.endpoints(\"checkout\").length === 4; })()"},{"type":"includes","name":"Describes Service checkout endpoints","value":"Endpoints: checkout-pod-1"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$k8s-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$k8s-final-project$cq$, $cq$Final Project: Scalable Web Platform$cq$, $cq$## Final Project: Scalable Web Platform
+- `namespace.yaml`: isolated `platform` namespace.
+- `config.yaml`: `ConfigMap` `web-config` + `Secret` `web-secret` separated by `---`.
+- `deployment.yaml`: `Deployment` `web-platform` with rolling strategy, `envFrom`, `secretKeyRef`, readiness/liveness probes, and resource limits.
+- `service.yaml` + `ingress.yaml`: `ClusterIP` Service `web-platform-svc` and `Ingress` `web-platform-ingress` routing `platform.codequest.dev` `/`.$cq$ from public.courses where slug = $cq$kubernetes-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-k8s-platform$cq$, $cq$project$cq$, $cq$Final Project: Scalable Web Platform$cq$, $cq$Unite everything from **Kubernetes Fundamentals** into a production-ready, five-manifest **Scalable Web Platform** stack inside namespace `platform`:
+- `namespace.yaml`: isolated `Namespace` `platform`.
+- `config.yaml`: `ConfigMap` `web-config` + `Secret` `web-secret` separated by `---`.
+- `deployment.yaml`: `Deployment` `web-platform` with rolling update strategy, `envFrom`, `secretKeyRef`, readiness/liveness probes, and CPU/memory resource bounds.
+- `service.yaml`: `ClusterIP` Service `web-platform-svc` selecting the platform Pods.
+- `ingress.yaml`: `Ingress` `web-platform-ingress` routing external HTTP traffic to `web-platform-svc`.$cq$, $cq$Complete all five manifests in namespace `platform`:
+1. `namespace.yaml`:
+   - `Namespace` named `platform`.
+2. `config.yaml` (multi-document YAML with `---`, both in `namespace: platform`):
+   - `ConfigMap` `web-config` with `APP_NAME: "CodeQuest Platform"` and `PORT: "8080"`.
+   - `Secret` `web-secret` (`type: Opaque`) with `stringData` key `SESSION_KEY: "cq-prod-key"`.
+3. `deployment.yaml`:
+   - `Deployment` `web-platform` in `namespace: platform` with `replicas: 3`.
+   - `strategy.type: RollingUpdate` (`maxSurge: 1`, `maxUnavailable: 0`).
+   - Matching labels `app: web-platform` and `tier: frontend` in both `selector.matchLabels` and `template.metadata.labels`.
+   - Container `web` running `nginx:1.25` with `containerPort: 8080`.
+   - Inject `web-config` via `envFrom` and `SESSION_SECRET` from `web-secret` key `SESSION_KEY` via `valueFrom.secretKeyRef`.
+   - Add `readinessProbe` (`httpGet` `/ready` port `8080`) and `livenessProbe` (`httpGet` `/healthz` port `8080`).
+   - Set `resources.requests.cpu: "100m"` and `resources.limits.memory: "128Mi"`.
+4. `service.yaml`:
+   - `ClusterIP` Service `web-platform-svc` in `namespace: platform` selecting `app: web-platform` and `tier: frontend`, exposing `port: 80` → `targetPort: 8080`.
+5. `ingress.yaml`:
+   - `Ingress` `web-platform-ingress` in `namespace: platform` (`ingressClassName: nginx`) routing `host: platform.codequest.dev` path `/` (`pathType: Prefix`) to `web-platform-svc` port `80`.$cq$, $cq$Keep `namespace: platform` on every namespaced resource (`ConfigMap`, `Secret`, `Deployment`, `Service`, `Ingress`) so `envFrom`, `secretKeyRef`, `Service` endpoints, and `Ingress` backend all resolve in the same namespace.$cq$, $cq$==> namespace.yaml <==
+apiVersion: v1
+kind: Namespace
+metadata:
+  # Set name: platform
+
+==> config.yaml <==
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: platform
+data:
+  # Add APP_NAME and PORT
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: web-secret
+  namespace: platform
+type: Opaque
+stringData:
+  # Add SESSION_KEY
+
+==> deployment.yaml <==
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-platform
+  namespace: platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-platform
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: web-platform
+        tier: frontend
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25
+          # Complete ports, envFrom, env, probes, and resources
+
+==> service.yaml <==
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-platform-svc
+  namespace: platform
+spec:
+  # Complete type, selector, and ports
+
+==> ingress.yaml <==
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-platform-ingress
+  namespace: platform
+spec:
+  # Complete ingressClassName and rules$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Namespace platform, ConfigMap web-config, and Secret web-secret exist","value":"(() => { const cm = $k8s.get(\"ConfigMap\", \"web-config\", \"platform\"); const sec = $k8s.get(\"Secret\", \"web-secret\", \"platform\"); return $k8s.namespaces().includes(\"platform\") && !!cm && cm.data?.APP_NAME === \"CodeQuest Platform\" && cm.data?.PORT === \"8080\" && !!sec && sec.stringData?.SESSION_KEY === \"cq-prod-key\"; })()"},{"type":"expr","name":"Deployment web-platform runs 3 ready Pods with RollingUpdate","value":"(() => { const d = $k8s.get(\"Deployment\", \"web-platform\", \"platform\"); const s = d?.spec?.strategy; return !!d && d.status.readyReplicas === 3 && s?.type === \"RollingUpdate\" && s?.rollingUpdate?.maxSurge === 1 && s?.rollingUpdate?.maxUnavailable === 0 && $k8s.pods(\"platform\", { app: \"web-platform\", tier: \"frontend\" }).length === 3; })()"},{"type":"expr","name":"Container web wires envFrom, secretKeyRef, probes, and resources","value":"(() => { const c = $k8s.get(\"Deployment\", \"web-platform\", \"platform\")?.spec?.template?.spec?.containers?.[0]; return !!c && c.ports?.[0]?.containerPort === 8080 && c.envFrom?.[0]?.configMapRef?.name === \"web-config\" && c.env?.[0]?.name === \"SESSION_SECRET\" && c.env?.[0]?.valueFrom?.secretKeyRef?.name === \"web-secret\" && c.env?.[0]?.valueFrom?.secretKeyRef?.key === \"SESSION_KEY\" && c.readinessProbe?.httpGet?.path === \"/ready\" && c.livenessProbe?.httpGet?.path === \"/healthz\" && c.resources?.requests?.cpu === \"100m\" && c.resources?.limits?.memory === \"128Mi\"; })()"},{"type":"expr","name":"Service web-platform-svc resolves 3 endpoints on 80 -> 8080","value":"(() => { const s = $k8s.get(\"Service\", \"web-platform-svc\", \"platform\"); return !!s && (s.spec.type || \"ClusterIP\") === \"ClusterIP\" && s.spec.ports?.[0]?.port === 80 && s.spec.ports?.[0]?.targetPort === 8080 && $k8s.endpoints(\"web-platform-svc\", \"platform\").length === 3; })()"},{"type":"expr","name":"Ingress routes platform.codequest.dev / to web-platform-svc:80","value":"(() => { const ing = $k8s.get(\"Ingress\", \"web-platform-ingress\", \"platform\"); const r = ing?.spec?.rules?.[0]; const p = r?.http?.paths?.[0]; return !!ing && ing.spec.ingressClassName === \"nginx\" && r?.host === \"platform.codequest.dev\" && p?.path === \"/\" && p?.pathType === \"Prefix\" && p?.backend?.service?.name === \"web-platform-svc\" && p?.backend?.service?.port?.number === 80; })()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$k8s-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$kubernetes-intermediate$cq$, $cq$Intermediate Kubernetes$cq$, $cq$StatefulSets, DaemonSets, init containers, RBAC roles & bindings, PodDisruptionBudgets and Helm chart fundamentals.$cq$, $cq$kubernetes$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$kubernetes$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$kubernetes-advanced$cq$, $cq$Advanced Cluster Architecture$cq$, $cq$Custom Resource Definitions, operators, Kustomize overlays, node affinity, taints/tolerations and observability.$cq$, $cq$kubernetes$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$kubernetes$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$kubernetes-expert$cq$, $cq$Expert Kubernetes Engineering$cq$, $cq$Multi-cluster GitOps, service meshes, admission webhooks, runtime security and production disaster recovery.$cq$, $cq$kubernetes$cq$, $cq$expert$cq$ from public.paths where slug = $cq$kubernetes$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

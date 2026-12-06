@@ -1,0 +1,139 @@
+{
+  "path": {
+    "slug": "docker",
+    "title": "Docker",
+    "description": "Containerize applications with Docker: write lean Dockerfiles, optimize layer caches and multi-stage builds, manage containers, volumes, and networks, and orchestrate stacks with Docker Compose."
+  },
+  "language": "docker",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "docker-fundamentals",
+      "title": "Docker Fundamentals",
+      "description": "Dockerfiles, .dockerignore, non-root users & healthchecks, multi-stage builds, Docker CLI lifecycle, volumes & networks, Docker Compose stacks, debugging, and a Microservice Stack project.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "dk-intro",
+          "title": "Images, Containers and Dockerfiles",
+          "lessons": [
+            "dk-first-dockerfile",
+            "dk-copy-run",
+            "dk-cmd-entrypoint"
+          ]
+        },
+        {
+          "slug": "dk-config",
+          "title": "Environment, Args and Ignore Rules",
+          "lessons": [
+            "dk-env-arg",
+            "dk-dockerignore",
+            "dk-user-healthcheck",
+            "mastery-dk-dockerfile"
+          ]
+        },
+        {
+          "slug": "dk-multistage",
+          "title": "Multi-Stage Builds and Caching",
+          "lessons": [
+            "dk-layer-order",
+            "dk-multistage-build",
+            "dk-labels-volumes",
+            "recap-dk-images"
+          ]
+        },
+        {
+          "slug": "dk-cli",
+          "title": "Managing Containers With the CLI",
+          "lessons": [
+            "dk-build-tag",
+            "dk-run-ports",
+            "dk-ps-logs-exec",
+            "dk-lifecycle",
+            "mastery-dk-cli"
+          ]
+        },
+        {
+          "slug": "dk-storage-net",
+          "title": "Volumes and Container Networking",
+          "lessons": [
+            "dk-volumes",
+            "dk-networks",
+            "dk-restart-inspect",
+            "recap-dk-infra"
+          ]
+        },
+        {
+          "slug": "dk-compose",
+          "title": "Docker Compose Stacks",
+          "lessons": [
+            "dk-compose-basics",
+            "dk-compose-build-env",
+            "dk-compose-volumes-nets",
+            "dk-compose-depends",
+            "mastery-dk-compose"
+          ]
+        },
+        {
+          "slug": "dk-troubleshooting",
+          "title": "Inspecting and Hardening Containers",
+          "lessons": [
+            "dk-inspect-debug",
+            "dk-nonroot-compose",
+            "recap-dk-ops"
+          ]
+        },
+        {
+          "slug": "dk-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "dk-reading-1",
+            "dk-reading-2",
+            "dk-reading-3",
+            "dk-reading-4"
+          ]
+        },
+        {
+          "slug": "dk-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-dk-multistage-api",
+            "final-dk-networked-cli",
+            "final-dk-compose-prod"
+          ]
+        },
+        {
+          "slug": "dk-final-project",
+          "title": "Final Project: Containerized Microservice Stack",
+          "lessons": [
+            "project-dk-microservice"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "docker-intermediate",
+      "title": "Intermediate Docker & BuildKit",
+      "description": "BuildKit cache mounts, secret mounts, multi-platform builds with buildx, custom bridge DNS and Compose profiles.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "docker-advanced",
+      "title": "Production Container Architecture",
+      "description": "Distroless base images, vulnerability scanning, rootless Docker, logging drivers and resource limits.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "docker-expert",
+      "title": "Expert Container Engineering",
+      "description": "Container runtime internals (namespaces, cgroups, overlayfs), OCI image specs, SBOM attestation and CI/CD registries.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

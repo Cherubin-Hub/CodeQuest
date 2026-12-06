@@ -1,0 +1,139 @@
+{
+  "path": {
+    "slug": "kubernetes",
+    "title": "Kubernetes",
+    "description": "Orchestrate containerized workloads with Kubernetes: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes, storage, batch Jobs, and kubectl operations."
+  },
+  "language": "kubernetes",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "kubernetes-fundamentals",
+      "title": "Kubernetes Fundamentals",
+      "description": "Pods & labels, Deployments & rolling updates, Services & Ingress networking, ConfigMaps & Secrets, health probes, persistent storage, Jobs, kubectl workflows, and the Scalable Web Platform project.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "k8s-intro",
+          "title": "Pods and Manifests",
+          "lessons": [
+            "k8s-first-pod",
+            "k8s-labels-namespaces",
+            "k8s-ports-commands",
+            "mastery-k8s-pods"
+          ]
+        },
+        {
+          "slug": "k8s-deployments",
+          "title": "Deployments and Replicas",
+          "lessons": [
+            "k8s-deployment-basics",
+            "k8s-selector-matching",
+            "k8s-rolling-strategy",
+            "recap-k8s-deploy"
+          ]
+        },
+        {
+          "slug": "k8s-services",
+          "title": "Services and Cluster Networking",
+          "lessons": [
+            "k8s-service-clusterip",
+            "k8s-service-nodeport",
+            "k8s-ingress",
+            "mastery-k8s-networking"
+          ]
+        },
+        {
+          "slug": "k8s-config",
+          "title": "ConfigMaps and Secrets",
+          "lessons": [
+            "k8s-configmap-env",
+            "k8s-secret-env",
+            "k8s-config-volumes",
+            "recap-k8s-config"
+          ]
+        },
+        {
+          "slug": "k8s-workloads",
+          "title": "Probes, Storage and Batch Jobs",
+          "lessons": [
+            "k8s-probes",
+            "k8s-pvc-storage",
+            "k8s-job-cronjob",
+            "mastery-k8s-reliability"
+          ]
+        },
+        {
+          "slug": "k8s-kubectl",
+          "title": "Cluster Operations With kubectl",
+          "lessons": [
+            "k8s-kubectl-apply-get",
+            "k8s-kubectl-describe-logs",
+            "k8s-kubectl-scale-expose",
+            "k8s-kubectl-rollouts",
+            "recap-k8s-ops"
+          ]
+        },
+        {
+          "slug": "k8s-scaling",
+          "title": "Autoscaling, Network Policies & Contexts",
+          "lessons": [
+            "k8s-hpa",
+            "k8s-netpol",
+            "k8s-sa-contexts"
+          ]
+        },
+        {
+          "slug": "k8s-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "k8s-reading-1",
+            "k8s-reading-2",
+            "k8s-reading-3",
+            "k8s-reading-4"
+          ]
+        },
+        {
+          "slug": "k8s-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-k8s-fix-endpoints",
+            "final-k8s-config-secret",
+            "final-k8s-rollout-ops"
+          ]
+        },
+        {
+          "slug": "k8s-final-project",
+          "title": "Final Project: Scalable Web Platform",
+          "lessons": [
+            "project-k8s-platform"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "kubernetes-intermediate",
+      "title": "Intermediate Kubernetes",
+      "description": "StatefulSets, DaemonSets, init containers, RBAC roles & bindings, PodDisruptionBudgets and Helm chart fundamentals.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "kubernetes-advanced",
+      "title": "Advanced Cluster Architecture",
+      "description": "Custom Resource Definitions, operators, Kustomize overlays, node affinity, taints/tolerations and observability.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "kubernetes-expert",
+      "title": "Expert Kubernetes Engineering",
+      "description": "Multi-cluster GitOps, service meshes, admission webhooks, runtime security and production disaster recovery.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

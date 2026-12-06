@@ -19,14 +19,14 @@ export default function MultiFileEditor({
 }: {
   value: string;
   onChange: (v: string) => void;
-  language: "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet";
+  language: "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes";
   setup: string;
   /** The lesson's starter code: its files can't be deleted (Reset brings everything back anyway). */
   starter: string;
 }) {
   const def = DEFAULT_FILE[language];
   const files = useMemo(() => splitFiles(value, def), [value, def]);
-  const fixtures = useMemo(() => (setup.trim() ? splitFiles(setup, "data.txt") : []), [setup]);
+  const fixtures = useMemo(() => (setup.trim() ? splitFiles(setup, "data.txt").filter((f) => !f.name.startsWith(".cq-")) : []), [setup]);
   const [active, setActive] = useState<string>(() => files[0]?.name ?? def);
   const [adding, setAdding] = useState(false);
   const [draftName, setDraftName] = useState("");
@@ -49,7 +49,7 @@ export default function MultiFileEditor({
     const name = cleanName(draftName);
     const taken = files.some((f) => f.name === name) || fixtures.some((f) => f.name === name);
     if (!name) return setAdding(false);
-    if (!/^[\w@.()[\]\-/]+\.[a-z]+$/i.test(name) || /\/\//.test(name)) return setNameError("Use a path like app/about/page.jsx");
+    if (!/^(?:[\w@.()[\]\-/]+\.[\w]+|[\w./-]+)$/.test(name) || /\/\//.test(name) || name.endsWith("/")) return setNameError("Use a filename like config.yaml or Dockerfile");
     if (taken) return setNameError("That file already exists");
     onChange(joinFiles([...files, { name, content: "" }], def));
     setActive(name);
@@ -110,7 +110,7 @@ export default function MultiFileEditor({
               }}
               onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
               onBlur={() => !draftName && setAdding(false)}
-              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : language === "php" ? "src/Helper.php" : language === "django" ? "models.py" : language === "aspnet" ? "Models/Todo.cs" : "utils.js"}
+              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : language === "php" ? "src/Helper.php" : language === "django" ? "models.py" : language === "aspnet" ? "Models/Todo.cs" : language === "terminal" ? "deploy.sh" : language === "powershell" ? "Report.ps1" : language === "git" ? ".gitignore" : language === "docker" ? "compose.yaml" : language === "kubernetes" ? "service.yaml" : "utils.js"}
               aria-label="New file name"
               className="w-44 rounded border border-line bg-sunken px-1.5 py-0.5 text-ink outline-none focus:border-primary"
             />

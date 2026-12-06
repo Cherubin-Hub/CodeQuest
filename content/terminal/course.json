@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "terminal",
+    "title": "Terminal",
+    "description": "Master the POSIX shell: navigate filesystems, manage permissions, chain pipes and redirections, filter text with grep/sed/awk, and automate tasks with Bash scripts."
+  },
+  "language": "terminal",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "terminal-fundamentals",
+      "title": "Terminal & Bash Fundamentals",
+      "description": "Filesystem navigation, file permissions, streams & pipes, text processing with grep/sort/cut/sed/awk/find, Bash scripting, environment & curl, and the LogOps Toolkit project.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "term-navigation",
+          "title": "Shell Basics & Navigation",
+          "lessons": [
+            "term-hello",
+            "term-pwd-ls",
+            "term-mkdir-touch"
+          ]
+        },
+        {
+          "slug": "term-files",
+          "title": "Managing Files & Permissions",
+          "lessons": [
+            "term-cp-mv-rm",
+            "term-cat-head-tail",
+            "term-chmod",
+            "term-links",
+            "mastery-term-files"
+          ]
+        },
+        {
+          "slug": "term-redirection",
+          "title": "Streams, Pipes and Redirection",
+          "lessons": [
+            "term-stdout-append",
+            "term-stderr-merge",
+            "term-pipes-tee",
+            "recap-term-streams"
+          ]
+        },
+        {
+          "slug": "term-text",
+          "title": "Sorting, Counting and Text Processing",
+          "lessons": [
+            "term-grep",
+            "term-sort-uniq",
+            "term-cut-tr",
+            "term-sed",
+            "mastery-term-text"
+          ]
+        },
+        {
+          "slug": "term-awk-find",
+          "title": "Awk, Find and Archives",
+          "lessons": [
+            "term-awk-fields",
+            "term-find",
+            "term-tar-xargs",
+            "recap-term-tools"
+          ]
+        },
+        {
+          "slug": "term-scripting",
+          "title": "Bash Scripting Fundamentals",
+          "lessons": [
+            "term-vars-subst",
+            "term-conditionals",
+            "term-loops",
+            "term-functions",
+            "mastery-term-scripting"
+          ]
+        },
+        {
+          "slug": "term-env-http",
+          "title": "Environment and HTTP CLI",
+          "lessons": [
+            "term-env-export",
+            "term-curl-http",
+            "recap-term-ops"
+          ]
+        },
+        {
+          "slug": "term-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "term-reading-1",
+            "term-reading-2",
+            "term-reading-3",
+            "term-reading-4"
+          ]
+        },
+        {
+          "slug": "term-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-term-csv-audit",
+            "final-term-log-triage",
+            "final-term-scaffold"
+          ]
+        },
+        {
+          "slug": "term-final-project",
+          "title": "Final Project: LogOps Toolkit",
+          "lessons": [
+            "project-term-logops"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "terminal-intermediate",
+      "title": "Intermediate Shell & Automation",
+      "description": "Process signals, job control, cron scheduling, SSH workflows, regex mastery and defensive Bash scripting.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "terminal-advanced",
+      "title": "Advanced Systems & Process Ops",
+      "description": "Systemd services, resource monitoring, network diagnostics, stream multiplexing and deployment pipelines.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "terminal-expert",
+      "title": "Expert Shell Engineering",
+      "description": "POSIX portability, security hardening, performance profiling and automated CLI test harnesses.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

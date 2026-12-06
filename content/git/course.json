@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "git",
+    "title": "Git",
+    "description": "Master version control with Git: staging, commits, diffs, branching, merging & conflict resolution, undoing safely, rebasing, stashing, tags, and remote collaboration."
+  },
+  "language": "git",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "git-fundamentals",
+      "title": "Git Fundamentals",
+      "description": "Repositories & config, staging & commits, diffs & .gitignore, branching & switching, merging & conflicts, safe undo tools, stashing/rebasing/tags, remotes & Team Release Workflow.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "git-basics",
+          "title": "Repositories and First Commits",
+          "lessons": [
+            "git-init-config",
+            "git-status-add",
+            "git-commit-log",
+            "mastery-git-basics"
+          ]
+        },
+        {
+          "slug": "git-inspect",
+          "title": "Diffs, History and Ignoring Files",
+          "lessons": [
+            "git-diff",
+            "git-gitignore",
+            "git-mv-rm",
+            "recap-git-inspect"
+          ]
+        },
+        {
+          "slug": "git-branches",
+          "title": "Branching and Switching",
+          "lessons": [
+            "git-branch-create",
+            "git-switch-checkout",
+            "git-branch-delete",
+            "mastery-git-branches"
+          ]
+        },
+        {
+          "slug": "git-merging",
+          "title": "Merging and Conflict Resolution",
+          "lessons": [
+            "git-merge-ff",
+            "git-merge-3way",
+            "git-merge-conflicts",
+            "recap-git-merging"
+          ]
+        },
+        {
+          "slug": "git-undo",
+          "title": "Undoing Mistakes Safely",
+          "lessons": [
+            "git-restore",
+            "git-amend",
+            "git-reset",
+            "git-revert",
+            "mastery-git-undo"
+          ]
+        },
+        {
+          "slug": "git-advanced-local",
+          "title": "Stashing, Rebasing, Tags and Cherry-Pick",
+          "lessons": [
+            "git-stash",
+            "git-cherry-pick",
+            "git-rebase",
+            "git-tags"
+          ]
+        },
+        {
+          "slug": "git-remotes",
+          "title": "Remotes, Push, Pull and Clone",
+          "lessons": [
+            "git-remote-add",
+            "git-push",
+            "git-fetch-pull",
+            "git-clone"
+          ]
+        },
+        {
+          "slug": "git-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "git-reading-1",
+            "git-reading-2",
+            "git-reading-3",
+            "git-reading-4"
+          ]
+        },
+        {
+          "slug": "git-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-git-hotfix",
+            "final-git-conflict-release",
+            "final-git-cleanup"
+          ]
+        },
+        {
+          "slug": "git-final-project",
+          "title": "Final Project: Team Release Workflow",
+          "lessons": [
+            "project-git-release"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "git-intermediate",
+      "title": "Intermediate Git Workflows",
+      "description": "Interactive rebase concepts, bisecting regressions, reflog recovery, worktrees, submodules and clean pull-request histories.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "git-advanced",
+      "title": "Advanced Git Collaboration",
+      "description": "Git hooks, signed commits & tags, trunk-based vs release-branch strategies, monorepo sparse checkouts and CI automation.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "git-expert",
+      "title": "Expert Git Internals",
+      "description": "Blobs, trees, commit objects, packfiles, plumbing commands, filter-repo history rewrites and custom merge drivers.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

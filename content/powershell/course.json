@@ -1,0 +1,139 @@
+{
+  "path": {
+    "slug": "powershell",
+    "title": "PowerShell",
+    "description": "Automate tasks and build ops tooling with modern PowerShell 7: cmdlets, the object pipeline, files & regex, JSON/CSV transforms, functions and error handling."
+  },
+  "language": "powershell",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "powershell-fundamentals",
+      "title": "PowerShell Fundamentals",
+      "description": "PowerShell 7 basics, arrays & custom objects, the object pipeline, files & Select-String, strings & formatting, JSON/CSV pipelines, flow control, functions and the OpsReporter Suite.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "ps-intro",
+          "title": "PowerShell Basics",
+          "lessons": [
+            "ps-hello",
+            "ps-cmdlets-params",
+            "ps-operators"
+          ]
+        },
+        {
+          "slug": "ps-collections",
+          "title": "Arrays, Hashtables and Custom Objects",
+          "lessons": [
+            "ps-arrays-ranges",
+            "ps-hashtables",
+            "ps-custom-objects",
+            "mastery-ps-data"
+          ]
+        },
+        {
+          "slug": "ps-pipeline",
+          "title": "The Object Pipeline",
+          "lessons": [
+            "ps-where-object",
+            "ps-select-sort",
+            "ps-foreach-object",
+            "ps-group-measure",
+            "recap-ps-pipeline"
+          ]
+        },
+        {
+          "slug": "ps-files",
+          "title": "Files, Content and Search",
+          "lessons": [
+            "ps-filesystem",
+            "ps-content-io",
+            "ps-select-string",
+            "mastery-ps-files"
+          ]
+        },
+        {
+          "slug": "ps-strings-env",
+          "title": "Strings, Formatting and Environment",
+          "lessons": [
+            "ps-strings-regex",
+            "ps-format-table",
+            "ps-env-vars",
+            "recap-ps-strings"
+          ]
+        },
+        {
+          "slug": "ps-formats",
+          "title": "JSON and CSV Pipelines",
+          "lessons": [
+            "ps-json",
+            "ps-csv",
+            "recap-ps-formats"
+          ]
+        },
+        {
+          "slug": "ps-scripting",
+          "title": "Flow Control and Functions",
+          "lessons": [
+            "ps-if-switch",
+            "ps-loops",
+            "ps-functions-params",
+            "ps-pipeline-functions",
+            "mastery-ps-functions"
+          ]
+        },
+        {
+          "slug": "ps-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "ps-reading-1",
+            "ps-reading-2",
+            "ps-reading-3",
+            "ps-reading-4"
+          ]
+        },
+        {
+          "slug": "ps-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-ps-service-audit",
+            "final-ps-sales-summary",
+            "final-ps-log-json"
+          ]
+        },
+        {
+          "slug": "ps-final-project",
+          "title": "Final Project: OpsReporter Suite",
+          "lessons": [
+            "project-ps-opsreporter"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "powershell-intermediate",
+      "title": "Intermediate PowerShell",
+      "description": "Reusable script modules, Pester unit testing, splatting, script parameters and advanced error handling.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "powershell-advanced",
+      "title": "PowerShell Automation & Modules",
+      "description": "REST API automation with Invoke-RestMethod, PowerShell classes, parallel jobs and CI/CD task runners.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "powershell-expert",
+      "title": "Expert PowerShell",
+      "description": "Custom DSC resources, AST analysis, remoting over SSH and hardened enterprise runbooks.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

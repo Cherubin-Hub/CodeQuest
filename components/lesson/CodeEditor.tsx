@@ -37,6 +37,11 @@ const EXTENSIONS = {
   php: [html(), theme],
   django: [python(), theme],
   aspnet: [javascript({ typescript: true }), theme],
+  terminal: [theme],
+  powershell: [theme],
+  git: [theme],
+  docker: [theme],
+  kubernetes: [theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],

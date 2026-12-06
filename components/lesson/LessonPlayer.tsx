@@ -14,6 +14,11 @@ import { runTailwind } from "@/lib/runner/runTailwind";
 import { runPhp } from "@/lib/runner/runPhp";
 import { runDjango, warmUpDjango } from "@/lib/runner/runDjango";
 import { runAspnet } from "@/lib/runner/runAspnet";
+import { runTerminal } from "@/lib/runner/runTerminal";
+import { runPowershell } from "@/lib/runner/runPowershell";
+import { runGit } from "@/lib/runner/runGit";
+import { runDocker } from "@/lib/runner/runDocker";
+import { runK8s } from "@/lib/runner/runK8s";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
@@ -71,8 +76,13 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isPhp = lesson.language === "php";
   const isDjango = lesson.language === "django";
   const isAspnet = lesson.language === "aspnet";
+  const isTerminal = lesson.language === "terminal";
+  const isPowershell = lesson.language === "powershell";
+  const isGit = lesson.language === "git";
+  const isDocker = lesson.language === "docker";
+  const isK8s = lesson.language === "kubernetes";
   // Multi-file editors (one tab per file).
-  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet;
+  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s;
   // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular and Vue.
   const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
@@ -98,6 +108,16 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           ? runDjango(src, lesson.setup_code, tests)
           : isAspnet
           ? runAspnet(src, lesson.setup_code, tests)
+          : isTerminal
+          ? runTerminal(src, lesson.setup_code, tests)
+          : isPowershell
+          ? runPowershell(src, lesson.setup_code, tests)
+          : isGit
+          ? runGit(src, lesson.setup_code, tests)
+          : isDocker
+          ? runDocker(src, lesson.setup_code, tests)
+          : isK8s
+          ? runK8s(src, lesson.setup_code, tests)
           : isHtml
           ? Promise.resolve(runHtml(src, tests))
           : isTailwind
@@ -109,7 +129,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isNext, isAngular, isVue, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isNext, isAngular, isVue, lesson.setup_code],
   );
 
   // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -309,7 +329,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -327,7 +347,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -413,6 +433,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isPhp && " Your PHP script runs like `php index.php`. Routes can be tested by the lesson checks."}
                     {isDjango && " Django runs on Python (first run downloads Pyodide). Models, templates, forms & views are tested automatically."}
                     {isAspnet && " Your ASP.NET Core (C#) app compiles and handles Minimal API, Controller & DI requests."}
+                    {isTerminal && " Your shell script runs in a sandboxed POSIX filesystem with standard CLI utilities."}
+                    {isPowershell && " Your PowerShell script runs in a sandboxed object pipeline with cmdlets & virtual files."}
+                    {isGit && " Your Git commands run against a sandboxed repository with branches, commits, stashes & remotes."}
+                    {isDocker && " Dockerfiles, Compose files & CLI commands run against a sandboxed container daemon."}
+                    {isK8s && " Kubernetes YAML manifests & kubectl commands reconcile against a sandboxed cluster."}
                   </p>
                 )
               ) : result ? (

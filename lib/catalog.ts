@@ -49,6 +49,11 @@ export const JOURNEY_ICONS: Record<string, string> = {
   php: "🐘",
   django: "🎸",
   aspnet: "🟣",
+  terminal: "⌨️",
+  powershell: "💠",
+  git: "🔀",
+  docker: "🐳",
+  kubernetes: "☸️",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -167,11 +172,11 @@ export const SECTIONS: CatalogSection[] = [
     title: "Tools & DevOps",
     blurb: "The command line and the tools every developer works with.",
     topics: [
-      { slug: "terminal", title: "Terminal", badge: ">_", color: "#263238", ink: "#4ade80" },
-      { slug: "powershell", title: "PowerShell", badge: "PS", color: "#2671be" },
-      { slug: "git", title: "Git", badge: "Git", color: "#f05033" },
-      { slug: "docker", title: "Docker", badge: "Dk", color: "#2496ed" },
-      { slug: "kubernetes", title: "Kubernetes", badge: "K8s", color: "#326ce5" },
+      { slug: "terminal", title: "Terminal", badge: ">_", color: "#263238", ink: "#4ade80", available: true, journey: "terminal" },
+      { slug: "powershell", title: "PowerShell", badge: "PS", color: "#2671be", available: true, journey: "powershell" },
+      { slug: "git", title: "Git", badge: "Git", color: "#f05033", available: true, journey: "git" },
+      { slug: "docker", title: "Docker", badge: "Dk", color: "#2496ed", available: true, journey: "docker" },
+      { slug: "kubernetes", title: "Kubernetes", badge: "K8s", color: "#326ce5", available: true, journey: "kubernetes" },
     ],
   },
 ];
