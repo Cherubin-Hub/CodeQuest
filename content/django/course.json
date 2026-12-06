@@ -1,0 +1,152 @@
+{
+  "path": {
+    "slug": "django",
+    "title": "Django",
+    "description": "Build full-featured Python web apps with Django: URL routing, function and class-based views, Django templates, ORM models and QuerySets, forms, middleware and JSON APIs."
+  },
+  "language": "django",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "django-fundamentals",
+      "title": "Django Fundamentals",
+      "description": "URLs & path converters, views & redirects, templates & filters, ORM models & QuerySets, Forms & ModelForms, middleware, sessions & password hashing, and an Event Hub.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "dj-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "dj-hello",
+            "dj-http-response",
+            "dj-json-response"
+          ]
+        },
+        {
+          "slug": "dj-routing",
+          "title": "URLs and Routing",
+          "lessons": [
+            "dj-urlpatterns",
+            "dj-path-converters",
+            "dj-named-urls",
+            "dj-include-urls",
+            "mastery-dj-routing"
+          ]
+        },
+        {
+          "slug": "dj-templates",
+          "title": "Templates and Context",
+          "lessons": [
+            "dj-render-templates",
+            "dj-template-tags",
+            "dj-template-filters",
+            "dj-template-inheritance",
+            "recap-dj-templates"
+          ]
+        },
+        {
+          "slug": "dj-models",
+          "title": "Models and QuerySets",
+          "lessons": [
+            "dj-models-fields",
+            "dj-create-all",
+            "dj-filter-exclude",
+            "dj-get-order",
+            "dj-foreign-keys",
+            "mastery-dj-models"
+          ]
+        },
+        {
+          "slug": "dj-views",
+          "title": "Views and Shortcuts",
+          "lessons": [
+            "dj-function-views",
+            "dj-redirects-404",
+            "dj-class-views",
+            "recap-dj-views"
+          ]
+        },
+        {
+          "slug": "dj-forms",
+          "title": "Forms and Validation",
+          "lessons": [
+            "dj-forms-intro",
+            "dj-form-validation",
+            "dj-clean-methods",
+            "dj-model-forms",
+            "mastery-dj-forms"
+          ]
+        },
+        {
+          "slug": "dj-security",
+          "title": "Middleware, Sessions and Auth Helpers",
+          "lessons": [
+            "dj-middleware",
+            "dj-sessions-cookies",
+            "dj-password-hashing",
+            "recap-dj-security"
+          ]
+        },
+        {
+          "slug": "dj-api",
+          "title": "JSON Endpoints With Django",
+          "lessons": [
+            "dj-api-list",
+            "dj-api-create",
+            "dj-api-detail"
+          ]
+        },
+        {
+          "slug": "dj-project-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "dj-reading-1",
+            "dj-reading-2",
+            "dj-reading-3",
+            "dj-reading-4"
+          ]
+        },
+        {
+          "slug": "dj-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-dj-blog-views",
+            "final-dj-inventory-models",
+            "final-dj-booking-form"
+          ]
+        },
+        {
+          "slug": "dj-final-project",
+          "title": "Final Project: Event Hub App",
+          "lessons": [
+            "project-dj-events"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "django-intermediate",
+      "title": "Intermediate Django",
+      "description": "Django REST Framework, permissions & JWT auth, signals, custom managers and PostgreSQL optimizations.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "django-advanced",
+      "title": "Django Production Systems",
+      "description": "Celery background tasks, Redis caching, multi-app architectures and automated pytest suites.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "django-expert",
+      "title": "Expert Django",
+      "description": "Custom ORM expressions, async ASGI views, Channels WebSockets and security hardening.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

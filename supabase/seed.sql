@@ -46700,6 +46700,3617 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$tailwind-expert$cq$, $cq$Expert Tailwind CSS$cq$, $cq$Custom variants, design-token pipelines, performance tuning and full product UI suites.$cq$, $cq$tailwind$cq$, $cq$expert$cq$ from public.paths where slug = $cq$tailwind$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$php$cq$, $cq$PHP$cq$, $cq$Build server-side web apps with modern PHP 8: types, arrays, closures, promoted OOP properties, enums, exceptions, HTTP routing and HTML escaping.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$php-fundamentals$cq$, $cq$PHP Fundamentals$cq$, $cq$Modern PHP 8 syntax, arrays & helpers, typed functions, OOP classes/interfaces/traits, HTTP superglobals, templates & escaping, and a multi-file Task Manager.$cq$, $cq$php$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$php$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$php-introduction$cq$, $cq$Introduction$cq$, $cq$## Introduction to PHP
+- Always open PHP scripts with `<?php` and end statements with `;`.
+- Print with `echo "Hello\n";` or concatenate strings with `.`: `"Hi " . $name`.
+- All variables start with `$` (`$title = "CodeQuest";`).
+- Double quotes interpolate variables (`"Hello $name"`); single quotes keep text literal (`'Hello $name'`).
+- Multi-line strings can use heredoc: `<<<EOT ... EOT;`.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, PHP$cq$, $cq$PHP scripts run on the server inside `<?php ... ?>` tags. Use `echo` to print text, ending every statement with a semicolon `;`:
+```php
+<?php
+echo "Hello, World!\n";
+```$cq$, $cq$Write a PHP script that prints two lines:
+1. `PHP 8 Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Use `echo "PHP 8 Ready\n";` followed by `echo "Welcome to CodeQuest";` (or combine `\n`).$cq$, $cq$<?php
+// Print the two lines here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"PHP 8 Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses echo","value":"/\\becho\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-variables$cq$, $cq$theory_practice$cq$, $cq$Variables & Interpolation$cq$, $cq$Every PHP variable begins with `$`:
+- `$framework = "Laravel";`
+- Join strings with the dot `.` operator (`$a . $b`)
+- Double-quoted strings expand variables automatically (`"Using $framework"`) while single-quoted strings treat text literally (`'Using $framework'`)$cq$, $cq$Declare `$name = "Ada"`, `$xp = 120`, and `$badge = "Pro"`:
+1. Print `<name> earned <xp> XP` using double-quote interpolation.
+2. Print `Rank: Pro` on the second line using `.` string concatenation.$cq$, $cq$Remember `"$name earned $xp XP\n"` expands variables automatically, while `"Rank: " . $badge` concatenates with `.`.$cq$, $cq$<?php
+$name = "Ada";
+// Declare $xp and $badge and print both lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints XP and rank lines","value":"Ada earned 120 XP\\nRank: Pro"},{"type":"expr","name":"Stores expected variables","value":"$var(\"name\") === \"Ada\" && $var(\"xp\") === 120 && $var(\"badge\") === \"Pro\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-strings-heredoc$cq$, $cq$theory_practice$cq$, $cq$Constants & Heredoc Strings$cq$, $cq$Use `const` for compile-time constants (no `$` prefix) and **heredoc** (`<<<EOT ... EOT;`) when writing multi-line interpolated blocks:
+```php
+<?php
+const APP_NAME = "CodeQuest";
+$msg = <<<EOT
+Welcome to PHP
+EOT;
+```$cq$, $cq$1. Define constant `SITE_NAME = "CodeQuest"`.
+2. Build `$banner` with a two-line heredoc interpolating `$role = "Developer"`:
+   Line 1: `Account: Developer`
+   Line 2: `Status: Active`
+3. Print `SITE_NAME . "\n" . $banner`.$cq$, $cq$Remember the closing `EOT;` must sit at column 0 at the end of the heredoc block.$cq$, $cq$<?php
+// Define SITE_NAME and $role, then build $banner using heredoc$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints site name and two heredoc lines","value":"CodeQuest\\nAccount: Developer\\nStatus: Active"},{"type":"code","name":"Defines constant and uses heredoc","value":"/const\\s+SITE_NAME[\\s\\S]*<<<\\w+/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$php-control-flow$cq$, $cq$Control Flow and Match$cq$, $cq$## Control Flow & Match
+- **Strict equality**: Prefer `===` and `!==` over loose `==`.
+- **`elseif` / `else`**: Branches conditionally; `<=>` spaceship compares `<`, `=`, `>` as `-1`, `0`, `1`.
+- **`match ($x)` (PHP 8)**: Expression returning a value using strict comparison without fall-through:
+  ```php
+  $label = match ($code) {
+    200, 201 => "OK",
+    404 => "Not Found",
+    default => "Error",
+  };
+  ```
+- **Null coalescing**: `$name = $_GET['name'] ?? 'Guest';` (`??=` assigns only if `null`).$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-conditionals$cq$, $cq$theory_practice$cq$, $cq$Conditionals & Strict Equality$cq$, $cq$PHP supports both loose (`==`) and **strict** (`===`, `!==`) comparisons. Always prefer `===` so `"42"` never silently equals `42` or `0 == ""` bugs. Multi-branch chains use `elseif` (one word in PHP).$cq$, $cq$Write a grading function `gradeScore(int $score): string` (or check `$score = 86`):
+1. `>= 90` → `"A"`
+2. `>= 80` → `"B"`
+3. `>= 70` → `"C"`
+4. otherwise → `"Keep practicing"`
+Print `gradeScore(86)` on line 1 and `gradeScore(94)` on line 2.$cq$, $cq$Use `if ($score >= 90) ... elseif ($score >= 80) ...` and strict logic cleanly.$cq$, $cq$<?php
+function gradeScore(int $score): string {
+  // Return "A", "B", "C", or "Keep practicing"
+  return "";
+}
+
+echo gradeScore(86) . "\n";
+echo gradeScore(94);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints B then A","value":"B\\nA"},{"type":"expr","name":"Handles boundary and fallback scores","value":"$call(\"gradeScore\", 90) === \"A\" && $call(\"gradeScore\", 75) === \"C\" && $call(\"gradeScore\", 60) === \"Keep practicing\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-match-switch$cq$, $cq$theory_practice$cq$, $cq$Match Expressions & Switch$cq$, $cq$PHP 8 introduced `match ($val) { ... }` — an expression (it returns a value!) using strict `===` checks with **no fall-through bugs** and multiple comma-separated arms:
+```php
+<?php
+$label = match ($status) {
+  200, 201 => "Success",
+  404 => "Missing",
+  default => "Unknown",
+};
+```$cq$, $cq$Implement `statusLabel(int $code): string` using a `match` expression:
+- `200`, `201` → `"OK"`
+- `400`, `422` → `"Invalid Request"`
+- `404` → `"Not Found"`
+- `default` → `"Server Error"`
+Print `statusLabel(201)` and `statusLabel(404)` on separate lines.$cq$, $cq$Return directly from `return match ($code) { ... };` cleanly!$cq$, $cq$<?php
+function statusLabel(int $code): string {
+  return "";
+}
+
+echo statusLabel(201) . "\n";
+echo statusLabel(404);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints OK and Not Found","value":"OK\\nNot Found"},{"type":"code","name":"Uses PHP 8 match expression","value":"/\\bmatch\\s*\\(/"},{"type":"expr","name":"Maps all expected status groups","value":"$call(\"statusLabel\", 200) === \"OK\" && $call(\"statusLabel\", 422) === \"Invalid Request\" && $call(\"statusLabel\", 503) === \"Server Error\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-loops$cq$, $cq$theory_practice$cq$, $cq$Loops & Control$cq$, $cq$PHP provides standard `for`, `while`, `do ... while`, and `foreach` loops with `break` and `continue`:
+- `for ($i = 1; $i <= 5; $i++)`
+- `foreach ($items as $item)` or `foreach ($map as $key => $val)`$cq$, $cq$1. Use a `for` loop from `1` to `10`, summing only even numbers (skip odd numbers with `continue`) into `$evenSum` (`30`).
+2. Iterate `$langs = ["PHP", "SQL", "HTML"]` with `foreach` and echo each on its own line (`PHP`, `SQL`, `HTML`), then echo `Even Sum: 30`.$cq$, $cq$Check `$i % 2 !== 0` with `continue;` inside your `for` loop, then add `$i` to `$evenSum`.$cq$, $cq$<?php
+$evenSum = 0;
+// Sum even numbers 1..10
+
+$langs = ["PHP", "SQL", "HTML"];
+// Echo each language and Even Sum$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints languages and even sum","value":"PHP\\nSQL\\nHTML\\nEven Sum: 30"},{"type":"expr","name":"$evenSum equals 30","value":"$var(\"evenSum\") === 30"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$php-null-coalescing$cq$, $cq$theory_practice$cq$, $cq$Null Coalescing & Ternary$cq$, $cq$PHP handles missing keys or `null` cleanly without undefined warnings using `??` and `??=`:
+- `$host = $config['host'] ?? 'localhost';` returns `'localhost'` only if the key is missing or `null`
+- `$opts['port'] ??= 8080;` assigns `8080` in-place when `'port'` is missing or `null`$cq$, $cq$Given `$input = ["user" => "sam", "role" => null]`:
+1. Use `??` to set `$username = $input["user"] ?? "guest"` and `$role = $input["role"] ?? "member"`.
+2. Use `??=` to ensure `$input["theme"] ??= "dark"`.
+3. Echo `"$username:$role:{$input['theme']}"`.$cq$, $cq$Notice `"{$input['theme']}"` interpolates array lookups inside double quotes cleanly!$cq$, $cq$<?php
+$input = ["user" => "sam", "role" => null];
+// Set $username, $role, default theme with ??=, and echo output$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sam:member:dark","value":"sam:member:dark"},{"type":"code","name":"Uses ??= null coalescing assignment","value":"/\\?\\?=/"},{"type":"expr","name":"Mutated input includes theme = dark","value":"$var(\"input\").theme === \"dark\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-php-flow$cq$, $cq$mastery$cq$, $cq$Challenge: Access Policy Evaluator$cq$, $cq$Combine `match`, `??`, `foreach`, and strict comparisons into a clean **Access Policy Evaluator**.$cq$, $cq$Implement `describeAccess(?string $role, bool $suspended = false): string`:
+1. If `$suspended` is `true`, return `"Blocked"` immediately.
+2. Otherwise `match ($role ?? "guest")`:
+   - `"admin"` → `"Full Access"`
+   - `"editor"`, `"author"` → `"Write Access"`
+   - `"viewer"` → `"Read Only"`
+   - `default` → `"Guest Preview"`
+3. Print results for `("admin")`, `("editor", true)`, and `(null)` on separate lines.$cq$, $cq$Handle `if ($suspended) return "Blocked";` before `return match ($role ?? "guest") { ... };`.$cq$, $cq$<?php
+function describeAccess(?string $role, bool $suspended = false): string {
+  // Implement suspended check + match($role ?? "guest")
+  return "";
+}
+
+echo describeAccess("admin") . "\n";
+echo describeAccess("editor", true) . "\n";
+echo describeAccess(null);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints expected roles","value":"Full Access\\nBlocked\\nGuest Preview"},{"type":"expr","name":"Handles all role branches cleanly","value":"$call(\"describeAccess\", \"author\") === \"Write Access\" && $call(\"describeAccess\", \"viewer\") === \"Read Only\" && $call(\"describeAccess\", \"admin\", true) === \"Blocked\" && $call(\"describeAccess\", null) === \"Guest Preview\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$php-arrays$cq$, $cq$Arrays and Built-in Helpers$cq$, $cq$## Arrays & Built-in Helpers
+- **Indexed & associative**: `$nums = [1, 2, 3];` and `$user = ["name" => "Ada", "role" => "dev"];`.
+- Append cleanly with `$nums[] = 4;` and iterate via `foreach ($user as $k => $v)`.
+- **Functional transforms**: `array_map(fn($x) => ..., $arr)`, `array_filter($arr, fn($x) => ...)`, `array_reduce(...)`, `array_merge(...)`.
+- **Strings & JSON**: `explode(",", $csv)`, `implode("-", $parts)`, `json_encode($data)`, `json_decode($json, true)`.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-indexed-arrays$cq$, $cq$theory_practice$cq$, $cq$Indexed Arrays & Spread$cq$, $cq$PHP arrays hold ordered elements cleanly with square brackets `[]`:
+- `$items = ["PHP", "SQL"];`
+- Append with `$items[] = "Vue";` (or `array_push($items, "Vue")`)
+- Count items with `count($items)`
+- Unpack with `[...$a, ...$b]` or `[$first, $second] = $items;`$cq$, $cq$1. Start with `$langs = ["PHP", "JS"]`.
+2. Append `"Python"` using `$langs[] = "Python";`.
+3. Build `$all = [...$langs, "Go"]`.
+4. Echo `implode(", ", $all)` (`PHP, JS, Python, Go`).$cq$, $cq$Use `$langs[] = "Python";` then `[...$langs, "Go"]`.$cq$, $cq$<?php
+$langs = ["PHP", "JS"];
+// Append "Python", spread with "Go" into $all, and echo comma-separated list$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints comma-separated languages","value":"PHP, JS, Python, Go"},{"type":"expr","name":"Array has expected count and items","value":"$var(\"all\").length === 4 && $var(\"all\")[2] === \"Python\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-arrays$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-assoc-arrays$cq$, $cq$theory_practice$cq$, $cq$Associative Arrays$cq$, $cq$PHP's key-value maps use `=>` inside `[...]`:
+```php
+<?php
+$user = ["name" => "Ada", "role" => "Engineer"];
+foreach ($user as $key => $val) {
+  echo "$key=$val\n";
+}
+```
+Check keys safely with `array_key_exists($key, $arr)` or `$arr[$key] ?? "default"`.$cq$, $cq$1. Create `$course = ["title" => "PHP 8", "level" => "Beginner"]`.
+2. Update `$course["lessons"] = 43;`.
+3. Iterate with `foreach ($course as $k => $v)` and print `$k: $v` on each line.$cq$, $cq$Remember `foreach ($course as $k => $v) { echo "$k: $v\n"; }`.$cq$, $cq$<?php
+$course = ["title" => "PHP 8", "level" => "Beginner"];
+// Add "lessons" => 43 and print each key: value line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints title, level, and lessons lines","value":"title: PHP 8\\nlevel: Beginner\\nlessons: 43"},{"type":"expr","name":"Course map contains lessons = 43","value":"$var(\"course\").lessons === 43"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-arrays$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-array-helpers$cq$, $cq$theory_practice$cq$, $cq$Array Map, Filter & Reduce$cq$, $cq$Transform collections without boilerplate loops:
+- `array_map($fn, $arr)` transforms every item
+- `array_filter($arr, $fn)` keeps items matching a predicate (wrap with `array_values(...)` to re-index!)
+- `array_reduce($arr, $fn, $initial)` folds items into one value (`array_sum` sums numbers)$cq$, $cq$Given `$prices = [10, 25, 8, 40]`:
+1. Filter prices `>= 20` into `$premium` using `array_values(array_filter(...))`.
+2. Double every price in `$premium` using `array_map(fn($p) => $p * 2, $premium)` into `$doubled`.
+3. Compute `$total = array_sum($doubled)` and echo `"Total: $total"`.$cq$, $cq$Notice `array_values(array_filter(...))` re-indexes filtered keys (`0, 1, ...`) cleanly!$cq$, $cq$<?php
+$prices = [10, 25, 8, 40];
+// Filter >= 20, double them, and echo Total$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Total: 130","value":"Total: 130"},{"type":"expr","name":"Verified intermediate and final arrays","value":"JSON.stringify($var(\"premium\")) === \"[25,40]\" && JSON.stringify($var(\"doubled\")) === \"[50,80]\" && $var(\"total\") === 130"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-arrays$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$php-string-json$cq$, $cq$theory_practice$cq$, $cq$String Helpers & JSON$cq$, $cq$PHP includes rich string and JSON serialization utilities out of the box:
+- `trim($s)`, `strtolower($s)`, `str_contains($s, "php")`, `explode(",", $csv)`
+- `json_encode($data)` turns arrays/objects into JSON text
+- `json_decode($raw, true)` parses JSON text back into associative arrays$cq$, $cq$1. Parse `$raw = "  Ada, Lin, Sam  "` using `trim`, `explode(",", ...)`, and `array_map(fn($s) => trim($s), ...)` into `$names`.
+2. Build `$payload = ["count" => count($names), "users" => $names]`.
+3. Echo `json_encode($payload)`.$cq$, $cq$Remember `array_map(fn($n) => trim($n), explode(",", trim($raw)))` cleans spaces around every comma!$cq$, $cq$<?php
+$raw = "  Ada, Lin, Sam  ";
+// Clean names into $names, create $payload, and echo json_encode($payload)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Decoded JSON output matches expected count and users","value":"(() => { const d = JSON.parse($out()); return d.count === 3 && JSON.stringify(d.users) === '[\"Ada\",\"Lin\",\"Sam\"]'; })()"},{"type":"code","name":"Uses json_encode","value":"/json_encode\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-arrays$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-php-arrays$cq$, $cq$mastery$cq$, $cq$Recap: Catalog Report Pipeline$cq$, $cq$Combine associative arrays, `array_filter`, `array_map`, `array_reduce`, and `json_encode` to summarize product inventory.$cq$, $cq$Given `$catalog`:
+1. Keep only items with `"stock" > 0` in `$inStock = array_values(array_filter(...))`.
+2. Extract `"title"` strings into `$titles = array_map(...)`.
+3. Compute `$value = array_reduce($inStock, fn($sum, $item) => $sum + ($item["price"] * $item["stock"]), 0)`.
+4. Echo `json_encode(["titles" => $titles, "value" => $value])`.$cq$, $cq$Remember `$sum` is the first argument passed to your `array_reduce` callback!$cq$, $cq$<?php
+$catalog = [
+  ["title" => "Keyboard", "price" => 80, "stock" => 2],
+  ["title" => "Monitor", "price" => 300, "stock" => 0],
+  ["title" => "Mouse", "price" => 40, "stock" => 3],
+];
+// Compute $inStock, $titles, $value and echo JSON$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Prints JSON report with active titles and total stock value 280","value":"(() => { const d = JSON.parse($out()); return JSON.stringify(d.titles) === '[\"Keyboard\",\"Mouse\"]' && d.value === 280; })()"},{"type":"expr","name":"Filters out zero-stock Monitor","value":"$var(\"inStock\").length === 2"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$php-arrays$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$php-functions$cq$, $cq$Functions and Closures$cq$, $cq$## Functions & Closures
+- Type hints document & enforce contracts: `function greet(string $name, ?int $age = null): string`.
+- Rest parameters accept variadics: `function sum(int ...$nums): int`.
+- **Closures & Arrow Functions**:
+  - Multi-line: `function ($x) use ($factor) { return $x * $factor; }`
+  - Single-expression auto-capture: `fn($x) => $x * $factor`$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-functions$cq$, $cq$theory_practice$cq$, $cq$Functions & Default Parameters$cq$, $cq$Declare reusable functions with `function name($a, $b = default)` — parameters with defaults let callers omit optional arguments cleanly.$cq$, $cq$Write `formatPrice(float $amount, string $currency = "USD"): string` returning `sprintf("%s %.2f", $currency, $amount)`:
+1. Call `formatPrice(19.5)` (`USD 19.50`).
+2. Call `formatPrice(42, "EUR")` (`EUR 42.00`).
+Print both on separate lines.$cq$, $cq$`sprintf("%s %.2f", $currency, $amount)` formats numbers to 2 decimal places cleanly!$cq$, $cq$<?php
+// Define formatPrice and print both calls$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Formats USD default and EUR override","value":"USD 19.50\\nEUR 42.00"},{"type":"expr","name":"formatPrice returns formatted string","value":"$call(\"formatPrice\", 9.9, \"GBP\") === \"GBP 9.90\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-typed-params$cq$, $cq$theory_practice$cq$, $cq$Typed Parameters, Variadics & Nullable Returns$cq$, $cq$Modern PHP 8 functions accept:
+- Type hints (`string`, `int`, `array`, nullable `?string`)
+- Variadic spread parameters (`int ...$nums`), which pack arguments into a standard array$cq$, $cq$1. Write `average(int ...$nums): float` returning `0.0` when empty or `array_sum($nums) / count($nums)`.
+2. Write `findTag(array $tags, string $prefix): ?string` returning the first tag starting with `$prefix` (`str_starts_with`) or `null` if none matches.
+3. Echo `average(10, 20, 30)` and `findTag(["web", "php-8", "sql"], "php-") ?? "none"`.$cq$, $cq$Remember `...$nums` gives you a normal PHP array `$nums` inside the function!$cq$, $cq$<?php
+function average(int ...$nums): float {
+  return 0.0;
+}
+
+function findTag(array $tags, string $prefix): ?string {
+  return null;
+}
+
+echo average(10, 20, 30) . "\n";
+echo (findTag(["web", "php-8", "sql"], "php-") ?? "none");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints average 20 and matched tag php-8","value":"20\\nphp-8"},{"type":"expr","name":"Handles empty variadic and missing tag null","value":"$call(\"average\") === 0 && $call(\"findTag\", [\"js\", \"css\"], \"php-\") === null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-arrow-closures$cq$, $cq$theory_practice$cq$, $cq$Closures & Arrow Functions$cq$, $cq$PHP supports two anonymous function forms:
+- **Closure (`function (...) use ($outer) { ... }`)**: multi-line body; explicitly imports outer variables with `use (...)`
+- **Arrow function (`fn($x) => $x * $factor`)**: single expression; captures outer variables by value **automatically**!$cq$, $cq$1. Write `makeMultiplier(int $factor)` returning `fn(int $x): int => $x * $factor`.
+2. Build `$triple = makeMultiplier(3);`.
+3. Write a closure `$formatLine = function (string $label, int $val) use ($triple): string { return "$label => " . $triple($val); };`.
+4. Echo `$formatLine("score", 7)` (`score => 21`).$cq$, $cq$Notice `fn(int $x): int => $x * $factor` captures `$factor` automatically without `use ($factor)`.$cq$, $cq$<?php
+function makeMultiplier(int $factor) {
+  // Return arrow function
+}
+
+$triple = makeMultiplier(3);
+// Build closure $formatLine using $triple and print $formatLine("score", 7)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints score => 21","value":"score => 21"},{"type":"code","name":"Uses arrow fn and closure with use()","value":"/\\bfn\\s*\\([\\s\\S]*\\buse\\s*\\(/"},{"type":"expr","name":"Multiplier factory scales dynamically","value":"$evalPhp('$double = makeMultiplier(2); return $double(15);') === 30"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-php-functions$cq$, $cq$mastery$cq$, $cq$Challenge: Array Pipeline Builder$cq$, $cq$Combine typed functions, variadics, closures, and `array_reduce` to create a clean higher-order **Pipeline**.$cq$, $cq$1. Implement `pipe($value, callable ...$steps)` iterating through `$steps` (`foreach`) and passing the accumulated result `$value = $step($value);` at each stage.
+2. Call `pipe("  Hello PHP World  ", fn($s) => trim($s), fn($s) => strtolower($s), fn($s) => str_replace(" ", "-", $s))` into `$slug`.
+3. Echo `$slug` (`hello-php-world`).$cq$, $cq$Inside `pipe($value, ...$steps)`, a `foreach ($steps as $step)` updating `$value = $step($value);` keeps it clean and readable!$cq$, $cq$<?php
+function pipe($value, callable ...$steps) {
+  // Apply each $step sequentially to $value
+  return $value;
+}
+
+$slug = "";
+echo $slug;$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints kebab-case slug","value":"hello-php-world"},{"type":"expr","name":"Pipeline applies custom multi-step transforms","value":"$evalPhp('return pipe(5, fn($n) => $n + 3, fn($n) => $n * 2);') === 16"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$php-oop$cq$, $cq$Object-Oriented PHP 8$cq$, $cq$## Object-Oriented PHP 8
+- **Promoted constructor properties**:
+  ```php
+  class User {
+    public function __construct(public string $name, private int $age = 0) {}
+  }
+  ```
+- Access members via `$this->prop` and `$obj->method()`, statics via `self::$count` / `ClassName::CONST`.
+- Reuse contracts via `interface` + `implements` and shared methods via `trait` + `use`.
+- **Enums (PHP 8.1+)**: `enum Status { case Pending; case Paid; }` accessed via `Status::Paid`.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-classes$cq$, $cq$theory_practice$cq$, $cq$Classes, Properties & Methods$cq$, $cq$Define blueprints with `class`, declare typed properties, initialize inside `__construct`, and access members with `$this->`:
+```php
+<?php
+class Counter {
+  public int $count = 0;
+  public function increment(): void {
+    $this->count++;
+  }
+}
+```$cq$, $cq$Build a `BankAccount` class:
+1. Declare `private float $balance` (starting at `0`) set inside `__construct(float $initial)`.
+2. Add `public function deposit(float $amount): void` adding `$amount` to `$this->balance`.
+3. Add `public function getBalance(): float` returning `$this->balance`.
+Create `$acct = new BankAccount(100);`, call `$acct->deposit(45);`, and echo `$acct->getBalance()` (`145`).$cq$, $cq$Use `$this->balance = $initial;` in `__construct` and `$this->balance += $amount;` in `deposit`.$cq$, $cq$<?php
+class BankAccount {
+  private float $balance = 0;
+
+  public function __construct(float $initial) {
+    // Initialize balance
+  }
+
+  public function deposit(float $amount): void {
+    // Add amount
+  }
+
+  public function getBalance(): float {
+    return 0;
+  }
+}
+
+$acct = new BankAccount(100);
+$acct->deposit(45);
+echo $acct->getBalance();$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints updated balance 145","value":"145"},{"type":"expr","name":"Deposit mutates balance across multiple calls","value":"$evalPhp('$a = new BankAccount(25); $a->deposit(10); $a->deposit(15); return $a->getBalance();') === 50"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-promoted-props$cq$, $cq$theory_practice$cq$, $cq$Promoted Constructor Properties$cq$, $cq$**PHP 8 Constructor Property Promotion** cuts boilerplate in half — adding `public`, `private`, or `readonly` directly to constructor parameters declares and assigns the properties automatically:
+```php
+<?php
+class Product {
+  public function __construct(
+    public readonly string $sku,
+    public float $price,
+  ) {}
+}
+```$cq$, $cq$Write a `User` class using promoted constructor properties:
+1. Promote `public readonly string $username`, `public string $role = "member"`, and `private int $points = 0`.
+2. Add `public function addPoints(int $pts): void` adding `$pts` to `$this->points`.
+3. Add `public function summary(): string` returning `"{$this->username} ({$this->role}) - {$this->points} pts"`.
+Create `$u = new User("lin", "admin");`, call `$u->addPoints(50);`, and echo `$u->summary()`.$cq$, $cq$Notice empty constructor braces `{}` follow promoted parameter lists when no extra setup logic is needed!$cq$, $cq$<?php
+class User {
+  // Declare promoted properties in __construct
+
+  public function addPoints(int $pts): void {
+  }
+
+  public function summary(): string {
+    return "";
+  }
+}
+
+$u = new User("lin", "admin");
+$u->addPoints(50);
+echo $u->summary();$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints user summary line","value":"lin (admin) - 50 pts"},{"type":"code","name":"Uses constructor property promotion","value":"/__construct\\s*\\([\\s\\S]*public\\s+(?:readonly\\s+)?string\\s+\\$username/"},{"type":"expr","name":"Default role works when omitted","value":"$evalPhp('$m = new User(\"sam\"); return $m->summary();') === \"sam (member) - 0 pts\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-inheritance$cq$, $cq$theory_practice$cq$, $cq$Inheritance & parent:: Calls$cq$, $cq$Classes specialize behavior with `extends` and reuse parent logic via `parent::__construct(...)` or `parent::method()`:
+```php
+<?php
+class Admin extends User {
+  public function __construct(string $name, public string $department) {
+    parent::__construct($name);
+  }
+}
+```$cq$, $cq$Create a `Vehicle` base class and `ElectricCar` subclass:
+1. `Vehicle` has `public function __construct(public string $make) {}` and `describe(): string` returning `$this->make`.
+2. `ElectricCar extends Vehicle` adds `public int $rangeKm` in `__construct(string $make, public int $rangeKm)`, calls `parent::__construct($make)`, and overrides `describe(): string` returning `parent::describe() . " ({$this->rangeKm}km)"`.
+Create `$ev = new ElectricCar("Polestar", 480);` and echo `$ev->describe()`.$cq$, $cq$Call `parent::__construct($make);` as the first line in `ElectricCar::__construct`.$cq$, $cq$<?php
+class Vehicle {
+  public function __construct(public string $make) {}
+
+  public function describe(): string {
+    return $this->make;
+  }
+}
+
+class ElectricCar extends Vehicle {
+  // Accept $make and promoted $rangeKm, call parent::__construct, override describe()
+}
+
+$ev = new ElectricCar("Polestar", 480);
+echo $ev->describe();$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Polestar (480km)","value":"Polestar (480km)"},{"type":"expr","name":"ElectricCar is an instance of Vehicle","value":"$evalPhp('$e = new ElectricCar(\"Rivian\", 510); return $e instanceof Vehicle && $e->describe() === \"Rivian (510km)\";')"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$php-interfaces-traits$cq$, $cq$theory_practice$cq$, $cq$Interfaces & Traits$cq$, $cq$- **Interfaces (`interface`)** define method contracts a class promises to provide (`implements`).
+- **Traits (`trait`)** inject reusable methods directly into unrelated classes (`use TraitName;`) without needing single-parent inheritance.$cq$, $cq$1. Define `interface Exportable { public function toArray(): array; }`.
+2. Define `trait Timestamped` with method `public function stamp(): string { return "2026-12-06"; }`.
+3. Implement `class Article implements Exportable` with `use Timestamped;`, promoted `public string $title`, and `toArray(): array` returning `["title" => $this->title, "date" => $this->stamp()]`.
+Create `$a = new Article("PHP 8 Traits");` and echo `json_encode($a->toArray())`.$cq$, $cq$Remember `use Timestamped;` goes inside `class Article { ... }`.$cq$, $cq$<?php
+interface Exportable {
+  public function toArray(): array;
+}
+
+trait Timestamped {
+  // Add stamp() returning "2026-12-06"
+}
+
+class Article implements Exportable {
+  // Use Timestamped, accept $title, implement toArray()
+}
+
+$a = new Article("PHP 8 Traits");
+echo json_encode($a->toArray());$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Prints serialized article with trait timestamp","value":"(() => { const d = JSON.parse($out()); return d.title === \"PHP 8 Traits\" && d.date === \"2026-12-06\"; })()"},{"type":"expr","name":"Article implements Exportable","value":"$evalPhp('$x = new Article(\"Test\"); return $x instanceof Exportable;')"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$php-enums$cq$, $cq$theory_practice$cq$, $cq$PHP 8 Enums$cq$, $cq$PHP 8.1+ introduces first-class `enum` types that eliminate typo-prone magic strings and pair cleanly with `match`:
+```php
+<?php
+enum OrderStatus {
+  case Pending;
+  case Shipped;
+  case Delivered;
+}
+```
+Access enum cases with `OrderStatus::Pending` and inspect their name with `$status->name`.$cq$, $cq$1. Define `enum Priority { case Low; case Medium; case High; }`.
+2. Write `slaHours(Priority $p): int` using `match ($p)`:
+   - `Priority::High` → `2`
+   - `Priority::Medium` → `12`
+   - `Priority::Low` → `48`
+3. Echo `Priority::High->name . ": " . slaHours(Priority::High) . "h"` (`High: 2h`).$cq$, $cq$Because PHP enum cases are singletons, strict `match ($p)` compares `Priority::High` directly!$cq$, $cq$<?php
+// Define enum Priority and slaHours(Priority $p): int$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints High: 2h","value":"High: 2h"},{"type":"expr","name":"Enum match returns SLA for every case","value":"$evalPhp('return slaHours(Priority::Medium) === 12 && slaHours(Priority::Low) === 48;')"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-php-oop$cq$, $cq$mastery$cq$, $cq$Recap: Support Ticket Domain Model$cq$, $cq$Unite PHP 8 **Enums**, **Interfaces**, **Promoted Properties**, and `match` into a clean OOP domain model.$cq$, $cq$1. Define `enum TicketState { case Open; case Closed; }`.
+2. Define `interface Summarizable { public function summary(): string; }`.
+3. Define `class Ticket implements Summarizable` with promoted `public readonly int $id`, `public string $title`, and `public TicketState $state = TicketState::Open`.
+4. Add `public function close(): void` setting `$this->state = TicketState::Closed;`, and implement `summary()` returning `"#{$this->id} [{$this->state->name}] {$this->title}"`.
+5. Create `$t = new Ticket(7, "Fix login");`, call `$t->close()`, and echo `$t->summary()`.$cq$, $cq$Check exact format: `"#7 [Closed] Fix login"`.$cq$, $cq$<?php
+enum TicketState {
+  case Open;
+  case Closed;
+}
+
+interface Summarizable {
+  public function summary(): string;
+}
+
+// Implement class Ticket implements Summarizable
+
+$t = new Ticket(7, "Fix login");
+$t->close();
+echo $t->summary();$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints closed ticket summary","value":"#7 [Closed] Fix login"},{"type":"expr","name":"Ticket implements Summarizable and tracks Open -> Closed state","value":"$evalPhp('$n = new Ticket(1, \"API bug\"); return $n instanceof Summarizable && $n->summary() === \"#1 [Open] API bug\";')"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$php-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$php-modules-errors$cq$, $cq$Exceptions and Modules$cq$, $cq$## Exceptions & Modules
+- Throw errors with `throw new InvalidArgumentException("msg");` and catch with `try { ... } catch (Exception $e) { ... } finally { ... }`.
+- Load another PHP file once using `require_once "src/helpers.php";` (`require_once` fails loudly if missing).
+- Inspect inputs safely using `isset()`, `empty()`, `is_array()`, `is_int()`, `is_numeric()`, and `filter` checks.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-exceptions$cq$, $cq$theory_practice$cq$, $cq$Exceptions & try/catch/finally$cq$, $cq$Signal invalid states explicitly with `throw new InvalidArgumentException(...)` and handle them cleanly using `try { ... } catch (Exception $e) { ... } finally { ... }`.$cq$, $cq$1. Implement `divide(float $a, float $b): float` throwing `new InvalidArgumentException("Division by zero")` when `$b === 0.0`.
+2. Wrap `divide(10, 0)` in `try/catch (InvalidArgumentException $e)` printing `"Error: " . $e->getMessage()` in `catch`, and `"Done"` in `finally`.$cq$, $cq$Notice `$b == 0` handles both integer `0` and float `0.0` cleanly inside `divide`.$cq$, $cq$<?php
+function divide(float $a, float $b): float {
+  // Throw InvalidArgumentException when $b is 0
+  return $a / $b;
+}
+
+try {
+  echo divide(10, 0) . "\n";
+} catch (InvalidArgumentException $e) {
+  // Print Error: message
+} finally {
+  // Print Done
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches division error and runs finally","value":"Error: Division by zero\\nDone"},{"type":"expr","name":"Valid division returns quotient","value":"$call(\"divide\", 15, 3) === 5"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-include-require$cq$, $cq$theory_practice$cq$, $cq$Splitting Files With require_once$cq$, $cq$Real PHP applications split helpers, classes, and routes into separate `.php` files and load them cleanly with `require_once`:
+- `require_once "src/math.php";` loads the file at most once and throws immediately if it's missing (safer than `include`).$cq$, $cq$1. In `src/helpers.php`, write `slugify(string $text): string` that trims, lowercases, and replaces spaces with `"-"`.
+2. In `index.php`, `require_once "src/helpers.php";` and echo `slugify("  Modern PHP Modules  ")` (`modern-php-modules`).$cq$, $cq$Check the tab bar in the editor: switch between `index.php` and `src/helpers.php` to edit both files!$cq$, $cq$==> index.php <==
+<?php
+// Require src/helpers.php and echo slugify("  Modern PHP Modules  ")
+
+==> src/helpers.php <==
+<?php
+function slugify(string $text): string {
+  return "";
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints slugified title","value":"modern-php-modules"},{"type":"code","name":"Loads module with require_once","value":"/require_once\\s+[\"']src\\/helpers\\.php[\"']/"},{"type":"expr","name":"slugify handles custom phrases","value":"$call(\"slugify\", \" Hello World \") === \"hello-world\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-type-checks$cq$, $cq$theory_practice$cq$, $cq$Input Validation & Type Checks$cq$, $cq$Before using untrusted array payloads, validate keys and types safely with:
+- `isset($data['email'])` — exists and is not `null`
+- `empty($val)` — `""`, `0`, `"0"`, `null`, `[]`, or `false`
+- `is_string()`, `is_int()`, `is_numeric()`, `intval()`$cq$, $cq$Implement `validateSignup(array $data): array` returning `$errors` (an indexed list of error strings):
+1. If `empty(trim($data["name"] ?? ""))`, add `"Name required"`.
+2. If `!str_contains($data["email"] ?? "", "@")`, add `"Valid email required"`.
+3. If `!is_numeric($data["age"] ?? "") || intval($data["age"]) < 13`, add `"Must be 13+"`.
+Echo `json_encode(validateSignup(["name" => "", "email" => "bad", "age" => "10"]))`.$cq$, $cq$Notice `$data["name"] ?? ""` prevents missing-key errors cleanly before `trim(...)`.$cq$, $cq$<?php
+function validateSignup(array $data): array {
+  $errors = [];
+  // Validate name, email, and age
+  return $errors;
+}
+
+echo json_encode(validateSignup(["name" => "", "email" => "bad", "age" => "10"]));$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Invalid payload produces all 3 validation messages","value":"JSON.stringify($call(\"validateSignup\", { name: \"\", email: \"bad\", age: \"10\" })) === '[\"Name required\",\"Valid email required\",\"Must be 13+\"]'"},{"type":"expr","name":"Valid signup returns empty error array","value":"$call(\"validateSignup\", { name: \"Ada\", email: \"ada@php.net\", age: \"22\" }).length === 0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$php-http$cq$, $cq$HTTP Requests and Routing$cq$, $cq$## HTTP Requests & Routing
+- Read method & path from `$_SERVER['REQUEST_METHOD']` and `$_SERVER['REQUEST_URI']` (`PATH_INFO`).
+- Read query parameters from `$_GET` and form fields from `$_POST`; read JSON request bodies via `json_decode(file_get_contents('php://input'), true)`.
+- Set status code with `http_response_code(404)` and response headers with `header('Content-Type: application/json')`.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-server-get$cq$, $cq$theory_practice$cq$, $cq$$_SERVER & $_GET Query Strings$cq$, $cq$PHP populates global associative arrays (**superglobals**) automatically for every HTTP request:
+- `$_SERVER['REQUEST_METHOD']` (`"GET"`, `"POST"`, ...)
+- `$_SERVER['PATH_INFO']` (or `parse_url` / path before `?`)
+- `$_GET['name']` holds URL query parameters like `/hello?name=Ada`$cq$, $cq$In `index.php`:
+1. Read `$method = $_SERVER["REQUEST_METHOD"] ?? "GET";`.
+2. Read `$name = trim($_GET["name"] ?? "Guest");` (defaulting to `"Guest"` if empty).
+3. Echo `"$method: Hello, $name!"`.$cq$, $cq$Use `$_GET["name"] ?? "Guest"` safely so a plain `GET /` prints `GET: Hello, Guest!`.$cq$, $cq$<?php
+// Read $_SERVER['REQUEST_METHOD'] and $_GET['name'] and echo greeting$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Default boot greets Guest","value":"GET: Hello, Guest!"},{"type":"expr","name":"Query string ?name=Ada greets Ada","value":"$req(\"GET\", \"/?name=Ada\").body === \"GET: Hello, Ada!\""},{"type":"expr","name":"Handles empty name parameter gracefully","value":"$req(\"GET\", \"/?name=\").body === \"GET: Hello, Guest!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-post-json$cq$, $cq$theory_practice$cq$, $cq$POST Payloads & JSON Bodies$cq$, $cq$Read submitted form values from `$_POST` or raw JSON payloads using `file_get_contents("php://input")` + `json_decode(..., true)`:
+```php
+<?php
+$body = json_decode(file_get_contents("php://input"), true) ?? $_POST;
+```$cq$, $cq$In `index.php`, handle requests:
+- When `$_SERVER["REQUEST_METHOD"] === "POST"`:
+  1. Decode JSON body from `file_get_contents("php://input")` (`?? $_POST`).
+  2. Set `http_response_code(201); header("Content-Type: application/json");`.
+  3. Echo `json_encode(["created" => $data["title"] ?? "Untitled"])`.
+- Otherwise (`GET`): echo `json_encode(["status" => "ready"])`.$cq$, $cq$Use `file_get_contents("php://input")` with `json_decode($raw, true) ?? $_POST`.$cq$, $cq$<?php
+header("Content-Type: application/json");
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+
+// Handle POST with 201 and GET ready response$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET returns ready JSON","value":"$req(\"GET\", \"/\").json().status === \"ready\""},{"type":"expr","name":"POST returns 201 status and created title","value":"(() => { const r = $req(\"POST\", \"/\", { title: \"Deploy PHP\" }); return r.status === 201 && r.json().created === \"Deploy PHP\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-http-status$cq$, $cq$theory_practice$cq$, $cq$Status Codes & Response Headers$cq$, $cq$Always send headers and HTTP status codes **before** outputting body text:
+- `http_response_code(404);`
+- `header("Content-Type: application/json");`
+- `header("X-Powered-By: CodeQuest-PHP");`$cq$, $cq$In `index.php`:
+1. Add custom header `header("X-Api-Version: 1");` and `header("Content-Type: application/json");`.
+2. Check `$path = $_SERVER["PATH_INFO"] ?? "/";`:
+   - If `$path === "/health"`, respond `200` with `json_encode(["ok" => true])`.
+   - Otherwise respond `http_response_code(404)` with `json_encode(["error" => "Not Found"])`.$cq$, $cq$Notice `$_SERVER["PATH_INFO"]` strips any query string automatically!$cq$, $cq$<?php
+// Set headers and dispatch /health vs 404$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /health returns 200 ok:true and X-Api-Version header","value":"(() => { const r = $req(\"GET\", \"/health\"); return r.status === 200 && r.json().ok === true && r.headers[\"x-api-version\"] === \"1\"; })()"},{"type":"expr","name":"Unknown route returns 404 JSON error","value":"(() => { const r = $req(\"GET\", \"/nope\"); return r.status === 404 && r.json().error === \"Not Found\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$php-mini-router$cq$, $cq$theory_practice$cq$, $cq$Building a Mini Router$cq$, $cq$A lightweight **front controller** matches `REQUEST_METHOD` + `PATH_INFO` against a route table (`match` or `preg_match`) and returns clean JSON or `404`!$cq$, $cq$Build a clean front controller across routes in `index.php`:
+1. `GET /` → `200` `json_encode(["service" => "Notes API"])`
+2. `GET /notes` → `200` `json_encode([["id" => 1, "text" => "Learn PHP"], ["id" => 2, "text" => "Ship API"]])`
+3. Any other route → `404` `json_encode(["error" => "Route not found"])`
+Always send `header("Content-Type: application/json");`.$cq$, $cq$Combine `match ("$method $path")` for ultra-clean dispatch!$cq$, $cq$<?php
+header("Content-Type: application/json");
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+// Route GET / and GET /notes cleanly$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET / returns service name","value":"$req(\"GET\", \"/\").json().service === \"Notes API\""},{"type":"expr","name":"GET /notes returns 2 note items","value":"$req(\"GET\", \"/notes\").json().length === 2"},{"type":"expr","name":"Unknown method or path returns 404","value":"$req(\"POST\", \"/notes\").status === 404 && $req(\"GET\", \"/other\").status === 404"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$php-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-php-http$cq$, $cq$mastery$cq$, $cq$Challenge: Book Catalog HTTP Endpoint$cq$, $cq$Build a filterable JSON HTTP endpoint using `$_SERVER`, `$_GET`, status codes, and `array_filter`.$cq$, $cq$In `index.php` (always returning `Content-Type: application/json`):
+1. `GET /books`:
+   - If `?author=` is provided, filter `$books` case-insensitively (`strtolower($b["author"]) === strtolower($author)`), re-indexed with `array_values`.
+   - Return `200` JSON array of matching books.
+2. `POST /books`:
+   - Read JSON body `{ "title": ..., "author": ... }`.
+   - If empty `title`, return `400` `json_encode(["error" => "Title required"])`.
+   - Otherwise return `201` `json_encode(["id" => 3, "title" => $title, "author" => $body["author"] ?? "Unknown"])`.
+3. Anything else (including `GET /`) returns `404`.$cq$, $cq$Check `$path = $_SERVER["PATH_INFO"] ?? "/";` and branch on `"$method $path"`.$cq$, $cq$<?php
+header("Content-Type: application/json");
+$books = [
+  ["id" => 1, "title" => "Clean PHP", "author" => "Ada"],
+  ["id" => 2, "title" => "Modern Web", "author" => "Lin"],
+];
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+// Handle GET /books (with optional ?author=) and POST /books$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /books returns all 2 books","value":"$req(\"GET\", \"/books\").json().length === 2"},{"type":"expr","name":"GET /books?author=ada filters case-insensitively","value":"(() => { const r = $req(\"GET\", \"/books?author=ada\").json(); return r.length === 1 && r[0].title === \"Clean PHP\"; })()"},{"type":"expr","name":"POST /books validates title (400) and creates (201)","value":"$req(\"POST\", \"/books\", { title: \"\" }).status === 400 && (() => { const r = $req(\"POST\", \"/books\", { title: \"PHP Patterns\", author: \"Sam\" }); return r.status === 201 && r.json().id === 3; })()"},{"type":"expr","name":"Other paths return 404","value":"$req(\"GET\", \"/unknown\").status === 404"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-http$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$php-web$cq$, $cq$Templates, Escaping and State$cq$, $cq$## Templates, Escaping & State
+- Embed PHP values in HTML safely with `<?= htmlspecialchars($value) ?>` to block XSS attacks.
+- Track user sessions with `session_start()` + `$_SESSION['user']` and cookies with `setcookie('theme', 'dark')` + `$_COOKIE`.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-html-templates$cq$, $cq$theory_practice$cq$, $cq$Mixing PHP With HTML Templates$cq$, $cq$PHP began as a template language — you can close `?>` to write HTML and reopen `<?= $expr ?>` (short echo tag) or `<?php foreach (...): ?>`!$cq$, $cq$Given `$title = "Daily Menu"` and `$items = ["Espresso", "Matcha", "Chai"]`:
+Render an HTML fragment using `<?= ... ?>` and a PHP `foreach` loop outputting:
+`<h1>Daily Menu</h1>` followed by `<ul>` with one `<li>...</li>` per drink.$cq$, $cq$You can mix `<?php foreach ($items as $item) { ?><li><?= $item ?></li><?php } ?>` cleanly!$cq$, $cq$<?php
+$title = "Daily Menu";
+$items = ["Espresso", "Matcha", "Chai"];
+?>
+<!-- Render <h1> and <ul> with <li> items -->$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses short echo tag <?=","value":"/<\\?=/"},{"type":"expr","name":"Output renders heading and all 3 drink list items","value":"$out().includes(\"<h1>Daily Menu</h1>\") && $out().includes(\"<li>Espresso</li>\") && $out().includes(\"<li>Matcha</li>\") && $out().includes(\"<li>Chai</li>\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-web$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-htmlspecialchars$cq$, $cq$theory_practice$cq$, $cq$XSS Protection With htmlspecialchars$cq$, $cq$Never echo raw user input directly inside HTML! If an attacker sets `?bio=<script>alert(1)</script>`, echoing it raw executes arbitrary JavaScript (**XSS**).
+Wrap dynamic HTML values in `htmlspecialchars($val)`:
+```php
+<?php
+echo "<p>" . htmlspecialchars($bio) . "</p>";
+```$cq$, $cq$Given `$comment = $_GET["comment"] ?? "<script>alert(1)</script>Nice!";`:
+Render `<p class="comment">...</p>` safely escaped with `htmlspecialchars($comment)` so `<script>` turns into `&lt;script&gt;`.$cq$, $cq$Use `echo '<p class="comment">' . htmlspecialchars($comment) . '</p>';`.$cq$, $cq$<?php
+$comment = $_GET["comment"] ?? "<script>alert(1)</script>Nice!";
+// Echo safely escaped comment inside <p class="comment">...</p>$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Never renders unescaped input directly","value":"/echo\\s+\\$comment/"},{"type":"expr","name":"Escapes script tags into HTML entities","value":"$out().includes(\"&lt;script&gt;alert(1)&lt;/script&gt;Nice!\") && !$out().includes(\"<script>\")"},{"type":"expr","name":"Safely escapes query input on GET","value":"$req(\"GET\", \"/?comment=<b>Hi</b>\").body.includes(\"&lt;b&gt;Hi&lt;/b&gt;\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-web$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-sessions-cookies$cq$, $cq$theory_practice$cq$, $cq$Sessions & Cookies$cq$, $cq$HTTP is stateless, so PHP persists per-user state across requests via:
+- **Sessions**: call `session_start();` then read/write `$_SESSION['visits']`
+- **Cookies**: `setcookie('theme', 'dark')` and read `$_COOKIE['theme']` on later requests$cq$, $cq$In `index.php`:
+1. Call `session_start();`.
+2. Initialize/increment visit counter `$_SESSION["visits"] = ($_SESSION["visits"] ?? 0) + 1;`.
+3. If `$_GET["theme"]` is set, store it via `setcookie("theme", $_GET["theme"]);` and `$theme = $_GET["theme"]`; otherwise read `$theme = $_COOKIE["theme"] ?? "light";`.
+4. Echo `json_encode(["visits" => $_SESSION["visits"], "theme" => $theme])`.$cq$, $cq$Each simulated HTTP request via `$req(...)` preserves session and cookie values automatically!$cq$, $cq$<?php
+header("Content-Type: application/json");
+session_start();
+// Track visits in $_SESSION and theme cookie$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tracks incremented session visits and persists theme cookie across requests","value":"(() => { const r1 = $req(\"GET\", \"/?theme=dark\").json(); const r2 = $req(\"GET\", \"/\").json(); return r1.theme === \"dark\" && r2.theme === \"dark\" && r2.visits === r1.visits + 1; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-web$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-php-web$cq$, $cq$mastery$cq$, $cq$Recap: Safe Guestbook Page$cq$, $cq$Unite PHP HTTP routing, sessions, `POST` input handling, and `htmlspecialchars` escaping into a **Safe Guestbook Page**.$cq$, $cq$In `index.php`:
+1. Start session (`session_start();`) and initialize `$_SESSION["entries"] ??= [];`.
+2. On `POST /sign`: append trimmed `$msg = trim($_POST["msg"] ?? "")` (or JSON body) to `$_SESSION["entries"]` if non-empty.
+3. Render HTML `<ul>` containing `<li><?= htmlspecialchars($entry) ?></li>` for every entry in `$_SESSION["entries"]` (plus `<h1>Guestbook</h1>`).$cq$, $cq$Check `$body = json_decode(file_get_contents("php://input"), true) ?? $_POST;` so both JSON and form POSTs work cleanly!$cq$, $cq$<?php
+session_start();
+$_SESSION["entries"] ??= [];
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+// Handle POST /sign and render escaped <h1>Guestbook</h1> + <ul> entries$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Persists escaped guestbook entries across POST and GET","value":"(() => { $req(\"POST\", \"/sign\", { msg: \"Hello <script>x</script>\" }); const r = $req(\"GET\", \"/\").body; return r.includes(\"<h1>Guestbook</h1>\") && r.includes(\"<li>Hello &lt;script&gt;x&lt;/script&gt;</li>\") && !r.includes(\"<script>\"); })()"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$php-web$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$php-project-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading (PHP)
+- Trace request lifecycle: `index.php` router → helper/service files (`require_once`) → HTTP response headers/JSON/HTML output.
+- Verify null-safe handling (`??`, `isset()`), strict comparisons (`===`), and escaped template output (`htmlspecialchars()`).$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$php-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Router App$cq$, $cq$When inspecting an unfamiliar PHP codebase, start at `index.php` and trace every `require_once`:
+- `src/Products.php` holds catalog data and lookup logic
+- `index.php` reads `$_SERVER['PATH_INFO']` and dispatches JSON responses$cq$, $cq$Read `src/Products.php` and `index.php`, then wire the missing `/products/count` route in `index.php` so `GET /products/count` returns `json_encode(["count" => ProductCatalog::count()])`.$cq$, $cq$Notice `ProductCatalog::count()` is already implemented in `src/Products.php`!$cq$, $cq$==> index.php <==
+<?php
+header("Content-Type: application/json");
+require_once "src/Products.php";
+
+$path = $_SERVER["PATH_INFO"] ?? "/";
+if ($path === "/products") {
+  echo json_encode(ProductCatalog::all());
+} elseif ($path === "/products/count") {
+  // Return count JSON
+} else {
+  http_response_code(404);
+  echo json_encode(["error" => "Not Found"]);
+}
+
+==> src/Products.php <==
+<?php
+class ProductCatalog {
+  public static function all(): array {
+    return [
+      ["id" => 1, "name" => "Desk Lamp"],
+      ["id" => 2, "name" => "Webcam"],
+    ];
+  }
+
+  public static function count(): int {
+    return count(self::all());
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /products returns 2 items","value":"$req(\"GET\", \"/products\").json().length === 2"},{"type":"expr","name":"GET /products/count returns count: 2","value":"$req(\"GET\", \"/products/count\").json().count === 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$php-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$php-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the Loose Comparison Bug$cq$, $cq$In older PHP code, loose `==` comparisons caused subtle security and lookup bugs (`0 == "admin"` or `strpos($haystack, "php") == false` when `"php"` starts at index `0`!).
+In PHP 8, use strict `===` or `str_contains(...)` instead.$cq$, $cq$Inspect `canPublish` and `hasPhpPrefix` in `index.php`:
+1. Fix `canPublish($role)`: change loose `==` to strict `===` (`$role === "admin"`).
+2. Fix `hasPhpTag(string $tag)`: replace broken `strpos($tag, "php") == true` with `str_contains($tag, "php")` (so index `0` returns `true`!).$cq$, $cq$Notice `strpos("php-8", "php")` returns `0`, which fails `== true` and `!= false` checks if typed loosely! `str_contains` always returns an exact bool.$cq$, $cq$<?php
+function canPublish($role): bool {
+  return $role == "admin";
+}
+
+function hasPhpTag(string $tag): bool {
+  return strpos($tag, "php") == true;
+}
+
+echo json_encode([
+  "zeroAdmin" => canPublish(0),
+  "realAdmin" => canPublish("admin"),
+  "prefix" => hasPhpTag("php-8"),
+]);$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Checks strict admin equality and index-0 substring match","value":"(() => { const d = JSON.parse($out()); return d.zeroAdmin === false && d.realAdmin === true && d.prefix === true; })()"},{"type":"code","name":"Uses strict === comparison","value":"/=== \"admin\"|=== 'admin'/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$php-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$php-reading-3$cq$, $cq$theory_practice$cq$, $cq$Refactor Duplicated Formatting Into a Trait$cq$, $cq$Both `Invoice` and `Receipt` classes copy the exact same `formatCents(int $cents): string` helper (`"$12.50"`). Extract it into a reusable `trait MoneyFormatting` and `use MoneyFormatting;` inside both classes.$cq$, $cq$1. Define `trait MoneyFormatting` with `public function formatCents(int $cents): string` returning `"$" . number_format($cents / 100, 2)`.
+2. Have both `Invoice` and `Receipt` `use MoneyFormatting;`, removing duplicated methods, and implement `label(): string` calling `$this->formatCents($this->cents)`.$cq$, $cq$Put `use MoneyFormatting;` inside both classes and drop any manual `number_format` duplication from each class!$cq$, $cq$<?php
+// Define trait MoneyFormatting
+
+class Invoice {
+  public function __construct(public int $cents) {}
+  public function label(): string {
+    return "Invoice: $" . number_format($this->cents / 100, 2);
+  }
+}
+
+class Receipt {
+  public function __construct(public int $cents) {}
+  public function label(): string {
+    return "Receipt: $" . number_format($this->cents / 100, 2);
+  }
+}
+
+echo (new Invoice(1950))->label() . "\n";
+echo (new Receipt(400))->label();$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted Invoice and Receipt labels","value":"Invoice: $19.50\\nReceipt: $4.00"},{"type":"code","name":"Extracts shared logic into MoneyFormatting trait","value":"/trait\\s+MoneyFormatting[\\s\\S]*use\\s+MoneyFormatting[\\s\\S]*use\\s+MoneyFormatting/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$php-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$php-reading-4$cq$, $cq$theory_practice$cq$, $cq$Extend an API With Input Validation$cq$, $cq$This starter API accepts `POST /reviews` without validating fields or clamping ratings (`1..5`). Add validation cleanly so bad requests fail early with `400` and valid submissions return `201`.$cq$, $cq$In `index.php` under `POST /reviews`:
+1. Trim `author` and parse `rating = intval($body["rating"] ?? 0)`.
+2. Return `400` JSON `["error" => "Invalid review"]` if `$author === ""` or `$rating < 1 || $rating > 5`.
+3. Otherwise return `201` JSON `["accepted" => true, "author" => $author, "rating" => $rating]`.$cq$, $cq$Return `http_response_code(400)` immediately when either check fails!$cq$, $cq$<?php
+header("Content-Type: application/json");
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+if ($method === "POST" && $path === "/reviews") {
+  $body = json_decode(file_get_contents("php://input"), true) ?? $_POST;
+  // Validate author & rating 1..5
+  http_response_code(201);
+  echo json_encode(["accepted" => true, "author" => $body["author"] ?? "", "rating" => $body["rating"] ?? 0]);
+} else {
+  echo json_encode(["status" => "ok"]);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects empty author or out-of-range rating with 400","value":"$req(\"POST\", \"/reviews\", { author: \"\", rating: 5 }).status === 400 && $req(\"POST\", \"/reviews\", { author: \"Sam\", rating: 7 }).status === 400"},{"type":"expr","name":"Accepts valid review with 201 JSON","value":"(() => { const r = $req(\"POST\", \"/reviews\", { author: \"Ada\", rating: 5 }); return r.status === 201 && r.json().accepted === true && r.json().author === \"Ada\"; })()"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$php-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$php-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges (PHP)
+Apply typed PHP 8 classes/enums, array pipelines, `$req` route dispatching, and JSON serialization cleanly across real tasks.$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-php-invoice$cq$, $cq$mastery$cq$, $cq$Challenge: Invoice Calculator$cq$, $cq$Unite PHP 8 classes, promoted properties, enums, and array reductions to build an **Invoice Calculator**.$cq$, $cq$1. Define `enum TaxRate { case Standard; case Zero; }`.
+2. Define `class LineItem` with promoted `public string $title`, `public int $qty`, and `public float $unitPrice`, plus `subtotal(): float` returning `$this->qty * $this->unitPrice`.
+3. Implement `invoiceTotal(array $items, TaxRate $tax): float`:
+   - Sum line-item subtotals using `array_reduce`.
+   - Apply tax multiplier via `match ($tax)` (`TaxRate::Standard => 1.1`, `TaxRate::Zero => 1.0`).
+   - Return `round($sum * $mult, 2)`.
+4. Compute `$total = invoiceTotal([new LineItem("Hosting", 2, 15.0), new LineItem("Domain", 1, 10.0)], TaxRate::Standard);` (`44`) and echo `"Total: $total"`.$cq$, $cq$`invoiceTotal` computes `(2 * 15 + 1 * 10) * 1.1 = 44`.$cq$, $cq$<?php
+enum TaxRate {
+  case Standard;
+  case Zero;
+}
+
+// Implement LineItem and invoiceTotal(array $items, TaxRate $tax): float$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Total: 44","value":"Total: 44"},{"type":"expr","name":"TaxRate::Zero skips tax markup","value":"$evalPhp('return invoiceTotal([new LineItem(\"Audit\", 1, 50.0)], TaxRate::Zero);') === 50"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-php-router$cq$, $cq$mastery$cq$, $cq$Challenge: Closure-Based Router Class$cq$, $cq$Combine OOP methods, associative arrays, closures, and `$_SERVER` superglobals into a reusable `Router` class.$cq$, $cq$In `index.php`:
+1. Build `class Router`:
+   - `private array $routes = [];`
+   - `public function get(string $path, callable $handler): void` storing `$this->routes["GET $path"] = $handler;`
+   - `public function post(string $path, callable $handler): void` storing `$this->routes["POST $path"] = $handler;`
+   - `public function dispatch(string $method, string $path): void`: finds matching handler in `$this->routes` (`?? null`); if missing sets `http_response_code(404)` and echoes `json_encode(["error" => "Not Found"])`; otherwise invokes `$handler()`.
+2. Register `GET /` returning `["ok" => true]`, `GET /ping` returning `["pong" => 1]`, and `POST /echo` returning decoded JSON body (`echo json_encode(...)`), then call `$router->dispatch($_SERVER["REQUEST_METHOD"] ?? "GET", $_SERVER["PATH_INFO"] ?? "/")`.$cq$, $cq$Remember closures inside `Router` handlers can be invoked directly with `$handler()`.$cq$, $cq$<?php
+header("Content-Type: application/json");
+
+class Router {
+  private array $routes = [];
+
+  public function get(string $path, callable $handler): void {}
+  public function post(string $path, callable $handler): void {}
+  public function dispatch(string $method, string $path): void {}
+}
+
+$router = new Router();
+// Register GET /, GET /ping, POST /echo and dispatch$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET / and GET /ping dispatch registered closures","value":"$req(\"GET\", \"/\").json().ok === true && $req(\"GET\", \"/ping\").json().pong === 1"},{"type":"expr","name":"POST /echo returns payload JSON and unknown routes return 404","value":"$req(\"POST\", \"/echo\", { msg: \"hi\" }).json().msg === \"hi\" && $req(\"GET\", \"/missing\").status === 404"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-php-cart$cq$, $cq$mastery$cq$, $cq$Challenge: Session Shopping Cart$cq$, $cq$Combine `session_start()`, JSON payloads, `http_response_code`, and associative arrays to build a **Session Shopping Cart**.$cq$, $cq$In `index.php` (`Content-Type: application/json`):
+1. Call `session_start();` and initialize `$_SESSION["cart"] ??= [];`.
+2. `POST /cart/add`: read JSON `{ "sku": ..., "qty": ... }`. Validate non-empty `sku` and `qty > 0` (else `400`). Increment `$_SESSION["cart"][$sku] = ($_SESSION["cart"][$sku] ?? 0) + intval($qty);` and return `200` `json_encode($_SESSION["cart"])`.
+3. `GET /cart`: return `200` `json_encode($_SESSION["cart"])`.
+4. `POST /cart/clear`: reset `$_SESSION["cart"] = [];` and return `json_encode(["cleared" => true])`.$cq$, $cq$Notice `$_SESSION["cart"]` persists across consecutive `$req(...)` calls in the same browser/client session!$cq$, $cq$<?php
+header("Content-Type: application/json");
+session_start();
+$_SESSION["cart"] ??= [];
+
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+// Implement GET /cart, POST /cart/add, and POST /cart/clear$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Cart accumulates quantities across POST requests and clears cleanly","value":"(() => { $req(\"POST\", \"/cart/add\", { sku: \"MUG\", qty: 2 }); $req(\"POST\", \"/cart/add\", { sku: \"MUG\", qty: 1 }); const c = $req(\"GET\", \"/cart\").json(); const bad = $req(\"POST\", \"/cart/add\", { sku: \"\", qty: 0 }).status; const cl = $req(\"POST\", \"/cart/clear\").json(); return c.MUG === 3 && bad === 400 && cl.cleared === true && Object.keys($req(\"GET\", \"/cart\").json()).length === 0; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$php-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$php-final-project$cq$, $cq$Final Project: Task Board App$cq$, $cq$## Final Project: Task Board App
+Build a multi-file PHP 8 **Task Board** uniting:
+- `src/Task.php` (`TaskStatus` enum + `Task` class with promoted constructor properties)
+- `src/TaskStore.php` (in-memory/session-backed list, filtering & status updates)
+- `index.php` (`GET /tasks`, `POST /tasks` returning `201` JSON, `POST /tasks/complete`, and an escaped HTML summary at `/`)$cq$ from public.courses where slug = $cq$php-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-php-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Board App$cq$, $cq$Unite everything from **PHP Beginner** into a multi-file **Task Board** web application:
+- `src/Task.php` defining `enum TaskStatus` (`Open`, `Done`) and `class Task` with promoted properties
+- `src/TaskStore.php` managing session-persisted tasks cleanly
+- `index.php` dispatching:
+  - `GET /` → escaped HTML dashboard (`<h1>Task Board</h1>` + list of tasks via `htmlspecialchars`)
+  - `GET /tasks` → JSON array of tasks
+  - `POST /tasks` → creates validated task (`400` if blank title, `201` with created task array)
+  - `POST /tasks/complete` → marks `{ "id": ... }` as `"Done"` (`404` if missing, `200` updated task)$cq$, $cq$Complete the three project files:
+1. `src/Task.php`:
+   - `enum TaskStatus { case Open; case Done; }`
+   - `class Task` with promoted `public readonly int $id`, `public string $title`, and `public TaskStatus $status = TaskStatus::Open`, plus `toArray(): array` returning `["id" => $this->id, "title" => $this->title, "status" => $this->status->name]`.
+2. `src/TaskStore.php`:
+   - Uses `$_SESSION["tasks"]` to persist an array of task associative arrays, seeding `[["id" => 1, "title" => "Setup PHP", "status" => "Open"]]` if unset.
+   - Implement `all(): array`, `add(string $title): array`, and `complete(int $id): ?array`.
+3. `index.php`:
+   - Calls `session_start();`, loads `src/Task.php` and `src/TaskStore.php` with `require_once`.
+   - Routes `GET /` (escaped HTML), `GET /tasks` (JSON), `POST /tasks` (`201`/`400` JSON), and `POST /tasks/complete` (`200`/`404` JSON), returning `404` for unknown routes.$cq$, $cq$Notice storing associative arrays from `$task->toArray()` in `$_SESSION["tasks"]` makes both JSON responses and HTML templates super clean!$cq$, $cq$==> index.php <==
+<?php
+session_start();
+require_once "src/Task.php";
+require_once "src/TaskStore.php";
+
+$store = new TaskStore();
+$method = $_SERVER["REQUEST_METHOD"] ?? "GET";
+$path = $_SERVER["PATH_INFO"] ?? "/";
+
+// Route GET /, GET /tasks, POST /tasks, POST /tasks/complete
+
+==> src/Task.php <==
+<?php
+enum TaskStatus {
+  case Open;
+  case Done;
+}
+
+class Task {
+  // Promoted properties $id, $title, $status + toArray()
+}
+
+==> src/TaskStore.php <==
+<?php
+class TaskStore {
+  public function __construct() {
+    $_SESSION["tasks"] ??= [
+      ["id" => 1, "title" => "Setup PHP", "status" => "Open"],
+    ];
+  }
+
+  public function all(): array {
+    return $_SESSION["tasks"];
+  }
+
+  public function add(string $title): array {
+    return [];
+  }
+
+  public function complete(int $id): ?array {
+    return null;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /tasks seeds 1 initial Open task","value":"(() => { const r = $req(\"GET\", \"/tasks\"); return r.status === 200 && r.json().length === 1 && r.json()[0].status === \"Open\"; })()"},{"type":"expr","name":"POST /tasks validates blank title (400) and creates new task (201)","value":"$req(\"POST\", \"/tasks\", { title: \"\" }).status === 400 && (() => { const r = $req(\"POST\", \"/tasks\", { title: \"<script>Ship</script>\" }); return r.status === 201 && r.json().id === 2 && r.json().status === \"Open\"; })()"},{"type":"expr","name":"POST /tasks/complete marks task Done and returns 404 for unknown ID","value":"$req(\"POST\", \"/tasks/complete\", { id: 99 }).status === 404 && (() => { const r = $req(\"POST\", \"/tasks/complete\", { id: 2 }); return r.status === 200 && r.json().status === \"Done\"; })()"},{"type":"expr","name":"GET / renders escaped HTML with updated task list","value":"(() => { const html = $req(\"GET\", \"/\").body; return html.includes(\"<h1>Task Board</h1>\") && html.includes(\"&lt;script&gt;Ship&lt;/script&gt; [Done]\") && !html.includes(\"<script>\"); })()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$php-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$php-intermediate$cq$, $cq$Intermediate PHP$cq$, $cq$PDO databases, Composer & PSR-4 autoloading, automated testing with PHPUnit and clean MVC architecture.$cq$, $cq$php$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$php$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$php-advanced$cq$, $cq$PHP & Laravel Projects$cq$, $cq$Build production REST APIs, queued jobs, authentication and multi-tenant web applications.$cq$, $cq$php$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$php$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$php-expert$cq$, $cq$Expert PHP$cq$, $cq$OPcache tuning, async PHP fibers, static analysis with PHPStan and security auditing.$cq$, $cq$php$cq$, $cq$expert$cq$ from public.paths where slug = $cq$php$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$django$cq$, $cq$Django$cq$, $cq$Build full-featured Python web apps with Django: URL routing, function and class-based views, Django templates, ORM models and QuerySets, forms, middleware and JSON APIs.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$django-fundamentals$cq$, $cq$Django Fundamentals$cq$, $cq$URLs & path converters, views & redirects, templates & filters, ORM models & QuerySets, Forms & ModelForms, middleware, sessions & password hashing, and an Event Hub.$cq$, $cq$django$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$django$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$dj-introduction$cq$, $cq$Introduction$cq$, $cq$## Introduction to Django
+- Django views take an `HttpRequest` (`request`) and return an `HttpResponse` or `JsonResponse`.
+- Import response classes from `django.http`:
+  ```python
+  from django.http import HttpResponse, JsonResponse
+  ```
+- Inspect `request.method`, `request.path`, `request.GET`, `request.POST`, and `request.body`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-hello$cq$, $cq$theory_practice$cq$, $cq$Your First Django View$cq$, $cq$A **Django view** is simply a Python function taking an `HttpRequest` (`request`) and returning an `HttpResponse`:
+```python
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Hello, Django!")
+```$cq$, $cq$In `views.py`, write a view function `home(request)` returning `HttpResponse("Welcome to CodeQuest Django!")`, and wire `""` to `views.home` inside `urls.py`.$cq$, $cq$Notice `path("", views.home)` matches the root URL `"/"`!$cq$, $cq$==> views.py <==
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("")
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("", views.home),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET / returns status 200 and welcome text","value":"client.get(\"/\").status_code == 200 and client.get(\"/\").text == \"Welcome to CodeQuest Django!\""},{"type":"code","name":"Imports HttpResponse","value":"/from\\s+django\\.http\\s+import\\s+HttpResponse/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-http-response$cq$, $cq$theory_practice$cq$, $cq$Reading HttpRequest & Status Codes$cq$, $cq$Every Django `request` carries metadata and query parameters:
+- `request.method` (`"GET"`, `"POST"`, ...)
+- `request.GET.get("lang", "en")`
+- `HttpResponse(..., status=201)` sets custom status codes$cq$, $cq$In `views.py`, write `greet(request)`:
+1. Read `name = request.GET.get("name", "Guest")`.
+2. Return `HttpResponse(f"{request.method}: Hello {name}", status=200)`.$cq$, $cq$Use `request.GET.get("name", "Guest")` cleanly inside `greet(request)`.$cq$, $cq$==> views.py <==
+from django.http import HttpResponse
+
+def greet(request):
+    return HttpResponse("")
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("greet/", views.greet),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /greet/ defaults name to Guest","value":"client.get(\"/greet/\").text == \"GET: Hello Guest\""},{"type":"expr","name":"GET /greet/?name=Ada interpolates name","value":"client.get(\"/greet/?name=Ada\").text == \"GET: Hello Ada\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-json-response$cq$, $cq$theory_practice$cq$, $cq$Returning JsonResponse$cq$, $cq$Django's `JsonResponse` serializes Python dicts to JSON and sets `Content-Type: application/json` automatically:
+```python
+from django.http import JsonResponse
+
+def status(request):
+    return JsonResponse({"ok": True, "version": 5})
+```$cq$, $cq$In `views.py`, write `health(request)` returning `JsonResponse({"status": "ok", "framework": "django"})`, and wire `"health/"` in `urls.py`.$cq$, $cq$Pass the Python dict directly to `JsonResponse(...)`!$cq$, $cq$==> views.py <==
+from django.http import JsonResponse
+
+def health(request):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("health/", views.health),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET /health/ returns JSON with status ok and framework django","value":"client.get(\"/health/\").status_code == 200 and client.get(\"/health/\").json() == {\"status\": \"ok\", \"framework\": \"django\"}"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$dj-routing$cq$, $cq$URLs and Routing$cq$, $cq$## URLs & Routing
+- Define routes in `urls.py` using `urlpatterns = [path(...)]`.
+- Capture typed segments with `<int:id>`, `<str:name>`, or `<slug:slug>`.
+- Name routes (`name="detail"`) to resolve URLs dynamically via `reverse("detail", kwargs={"id": 5})`.
+- Mount sub-app routes cleanly via `path("blog/", include("blog.urls"))`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-urlpatterns$cq$, $cq$theory_practice$cq$, $cq$Mapping URLs With urlpatterns$cq$, $cq$`urls.py` connects URL paths to view callables inside `urlpatterns`. Unmatched paths automatically return `404 Not Found`.$cq$, $cq$In `urls.py`, wire all three views from `views.py`:
+1. `""` → `views.index` (`"Home"`)
+2. `"about/"` → `views.about` (`"About Django"`)
+3. `"contact/"` → `views.contact` (`"Contact Us"`)$cq$, $cq$Add `path("about/", views.about)` and `path("contact/", views.contact)` into `urlpatterns`.$cq$, $cq$==> views.py <==
+from django.http import HttpResponse
+
+def index(request):
+    return HttpResponse("Home")
+
+def about(request):
+    return HttpResponse("About Django")
+
+def contact(request):
+    return HttpResponse("Contact Us")
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("", views.index),
+    # Wire about/ and contact/
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"All three routes respond 200 and unknown route returns 404","value":"client.get(\"/\").text == \"Home\" and client.get(\"/about/\").text == \"About Django\" and client.get(\"/contact/\").text == \"Contact Us\" and client.get(\"/missing/\").status_code == 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-path-converters$cq$, $cq$theory_practice$cq$, $cq$Path Converters (<int:>, <slug:>)$cq$, $cq$Capture dynamic URL segments with typed path converters:
+- `path("posts/<int:post_id>/", views.post_detail)` passes integer `post_id` directly to your view
+- `<slug:slug>` matches URL-safe strings (`hello-world-2`)$cq$, $cq$1. In `urls.py`, add:
+   - `"users/<int:user_id>/"` → `views.user_detail`
+   - `"tags/<slug:tag>/"` → `views.tag_posts`
+2. In `views.py`, implement `user_detail(request, user_id)` returning `HttpResponse(f"User #{user_id}")` and `tag_posts(request, tag)` returning `HttpResponse(f"Tag: {tag}")`.$cq$, $cq$Parameter names in `views.py` (`user_id`, `tag`) must match the converter names inside `<...>` in `urls.py`!$cq$, $cq$==> views.py <==
+from django.http import HttpResponse
+
+def user_detail(request, user_id):
+    return HttpResponse("")
+
+def tag_posts(request, tag):
+    return HttpResponse("")
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    # Add users/<int:user_id>/ and tags/<slug:tag>/
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"<int:user_id> resolves digits and rejects non-digits with 404","value":"client.get(\"/users/42/\").text == \"User #42\" and client.get(\"/users/abc/\").status_code == 404"},{"type":"expr","name":"<slug:tag> resolves slug strings","value":"client.get(\"/tags/python-web/\").text == \"Tag: python-web\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-named-urls$cq$, $cq$theory_practice$cq$, $cq$Named URLs & reverse()$cq$, $cq$Hardcoding URLs like `"/articles/5/"` everywhere makes route refactoring brittle. Give patterns a `name=` and compute URLs dynamically with `reverse()`:
+```python
+path("articles/<int:id>/", views.detail, name="article-detail")
+reverse("article-detail", kwargs={"id": 5})  # "/articles/5/"
+```$cq$, $cq$1. In `urls.py`, name `"articles/<int:id>/"` as `name="article-detail"` and `""` as `name="home"`.
+2. In `views.py`, implement `go_article(request, id)` returning `JsonResponse({"url": reverse("article-detail", kwargs={"id": id})})`.$cq$, $cq$Import `reverse` from `django.urls` in `views.py`!$cq$, $cq$==> views.py <==
+from django.http import HttpResponse, JsonResponse
+from django.urls import reverse
+
+def home(request):
+    return HttpResponse("Home")
+
+def article_detail(request, id):
+    return HttpResponse(f"Article {id}")
+
+def go_article(request, id):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("", views.home),
+    path("articles/<int:id>/", views.article_detail),
+    path("go/<int:id>/", views.go_article),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"reverse resolves home and parameterized article-detail URL","value":"client.get(\"/go/7/\").json()[\"url\"] == \"/articles/7/\" and views.reverse(\"home\") == \"/\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dj-include-urls$cq$, $cq$theory_practice$cq$, $cq$Splitting Routes With include()$cq$, $cq$Large Django projects split URLs per app (`blog/urls.py`, `shop/urls.py`) and mount them in root `urls.py` using `include()`:
+```python
+path("blog/", include("blog.urls"))
+```$cq$, $cq$1. In `blog/urls.py`, define `urlpatterns` mapping `""` to `list_posts` and `"<slug:slug>/"` to `post_detail`.
+2. In root `urls.py`, mount `blog/urls.py` cleanly under `"blog/"` via `include("blog.urls")`.$cq$, $cq$Notice inside `blog/urls.py` the patterns do NOT repeat `"blog/"` — the prefix comes from root `urls.py`!$cq$, $cq$==> urls.py <==
+from django.urls import path, include
+
+urlpatterns = [
+    # Include blog.urls under "blog/"
+]
+
+==> blog/urls.py <==
+from django.urls import path
+from django.http import HttpResponse
+
+def list_posts(request):
+    return HttpResponse("All Blog Posts")
+
+def post_detail(request, slug):
+    return HttpResponse(f"Post: {slug}")
+
+urlpatterns = [
+    # Add "" and "<slug:slug>/"
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Included /blog/ and /blog/hello-django/ resolve cleanly","value":"client.get(\"/blog/\").text == \"All Blog Posts\" and client.get(\"/blog/hello-django/\").text == \"Post: hello-django\""},{"type":"code","name":"Uses include(\"blog.urls\")","value":"/include\\s*\\(\\s*[\"']blog\\.urls[\"']\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dj-routing$cq$, $cq$mastery$cq$, $cq$Challenge: Docs Portal Router$cq$, $cq$Combine `include()`, typed path converters, named URLs, `reverse()`, and `JsonResponse` into a modular **Docs Portal Router**.$cq$, $cq$1. In `docs/urls.py`:
+   - Wire `""` (`name="docs-home"`) returning `JsonResponse({"section": "docs"})`.
+   - Wire `"<slug:topic>/<int:step>/"` (`name="docs-step"`) returning `JsonResponse({"topic": topic, "step": step, "self": reverse("docs-step", kwargs={"topic": topic, "step": step})})`.
+2. In root `urls.py`: include `docs.urls` at `"docs/"` cleanly.$cq$, $cq$Notice how `reverse("docs-step", ...)` automatically includes the mounted `"docs/"` prefix!$cq$, $cq$==> urls.py <==
+from django.urls import path, include
+
+urlpatterns = [
+    # Mount docs.urls under "docs/"
+]
+
+==> docs/urls.py <==
+from django.urls import path, reverse
+from django.http import JsonResponse
+
+def docs_home(request):
+    return JsonResponse({})
+
+def docs_step(request, topic, step):
+    return JsonResponse({})
+
+urlpatterns = []$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Docs home and nested topic step resolve with integer type & reverse self link","value":"client.get(\"/docs/\").json() == {\"section\": \"docs\"} and client.get(\"/docs/models/3/\").json() == {\"topic\": \"models\", \"step\": 3, \"self\": \"/docs/models/3/\"} and client.get(\"/docs/models/abc/\").status_code == 404"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$dj-templates$cq$, $cq$Templates and Context$cq$, $cq$## Templates & Context
+- Render templates with `render(request, "home.html", {"title": "News"})`.
+- Output variables with `{{ var }}` and chain filters like `{{ name|upper }}`, `{{ items|length }}`, `{{ bio|default:"N/A" }}`.
+- Loop and branch safely with `{% for item in items %} ... {% empty %} ... {% endfor %}` and `{% if %} ... {% else %} ... {% endif %}`.
+- Reuse layouts cleanly using `{% extends "base.html" %}` + `{% block content %}{% endblock %}`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-render-templates$cq$, $cq$theory_practice$cq$, $cq$Rendering Templates With render()$cq$, $cq$Django renders HTML templates cleanly using `render(request, template_name, context)` from `django.shortcuts`:
+```python
+from django.shortcuts import render
+
+def home(request):
+    return render(request, "home.html", {"course": "Django 5"})
+```
+Inside `templates/home.html`, `{{ course }}` prints the context value.$cq$, $cq$1. In `templates/welcome.html`, display `<h1>Welcome, {{ user }}!</h1>` and `<p>Role: {{ role }}</p>`.
+2. In `views.py`, call `render(request, "welcome.html", {"user": "Ada", "role": "Mentor"})`.$cq$, $cq$Look at `templates/welcome.html` tab — make sure the variable names `user` and `role` match the context dictionary keys in `views.py`!$cq$, $cq$==> views.py <==
+from django.shortcuts import render
+
+def welcome(request):
+    return render(request, "welcome.html", {})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("", views.welcome),
+]
+
+==> templates/welcome.html <==
+<h1>Welcome!</h1>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders welcome template with interpolated user and role","value":"\"<h1>Welcome, Ada!</h1>\" in client.get(\"/\").text and \"<p>Role: Mentor</p>\" in client.get(\"/\").text"},{"type":"code","name":"Uses django.shortcuts.render","value":"/from\\s+django\\.shortcuts\\s+import\\s+render/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-template-tags$cq$, $cq$theory_practice$cq$, $cq$Template Tags ({% for %} & {% if %})$cq$, $cq$Django templates support looping and branching with `{% ... %}` tags:
+- Loop over lists with an empty fallback:
+  `{% for item in items %} ... {% empty %} No items {% endfor %}`
+- Conditional blocks:
+  `{% if user.is_pro %} Pro {% else %} Free {% endif %}`$cq$, $cq$Complete `templates/tasks.html` to render `tasks` (`[{"title": "Deploy", "done": True}, {"title": "Docs", "done": False}]`):
+1. Loop with `{% for t in tasks %}` rendering `<li>{{ t.title }} - {% if t.done %}Done{% else %}Open{% endif %}</li>`.
+2. Add an `{% empty %}<p>No tasks yet</p>{% endfor %}` fallback.$cq$, $cq$Close both `{% endif %}` and `{% endfor %}` carefully inside `<ul>`.$cq$, $cq$==> views.py <==
+from django.shortcuts import render
+
+def task_list(request):
+    tasks = [
+        {"title": "Deploy", "done": True},
+        {"title": "Docs", "done": False},
+    ]
+    return render(request, "tasks.html", {"tasks": tasks})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("tasks/", views.task_list),
+]
+
+==> templates/tasks.html <==
+<h1>Tasks</h1>
+<ul>
+  <!-- Loop over tasks with if/else and empty -->
+</ul>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders each task with Done/Open badge","value":"\"<li>Deploy - Done</li>\" in client.get(\"/tasks/\").text and \"<li>Docs - Open</li>\" in client.get(\"/tasks/\").text"},{"type":"expr","name":"Empty tag uses {% empty %}","value":"\"{% empty %}\" in client.get(\"/tasks/\").text or \"{% empty %}\" in open(\"/tmp/cq_dj_app/templates/tasks.html\").read()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-template-filters$cq$, $cq$theory_practice$cq$, $cq$Template Filters & {% url %}$cq$, $cq$Transform values right inside `{{ ... }}` using pipes (`|`), and generate named route links cleanly with `{% url %}`:
+- `{{ name|upper }}`, `{{ title|title }}`, `{{ items|length }}`
+- `{{ bio|default:"No bio yet" }}`
+- `<a href="{% url 'profile' 'ada' %}">View</a>`$cq$, $cq$In `templates/profile.html`:
+1. Render `<h1>{{ username|upper }}</h1>`.
+2. Render `<p>{{ bio|default:"No bio provided" }}</p>`.
+3. Render `<p>Badges: {{ badges|length }}</p>`.
+4. Render `<a href="{% url 'home' %}">Back</a>`.$cq$, $cq$Notice quotes around `'No bio provided'` and `'home'` inside template tags!$cq$, $cq$==> views.py <==
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Home")
+
+def profile(request):
+    return render(request, "profile.html", {
+        "username": "lin",
+        "bio": "",
+        "badges": ["Python", "Django", "SQL"],
+    })
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("profile/", views.profile, name="profile"),
+]
+
+==> templates/profile.html <==
+<!-- Format username, bio default, badges length, and home URL -->$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Applies upper, default, length filters and {% url %} tag","value":"(lambda t: \"<h1>LIN</h1>\" in t and \"<p>No bio provided</p>\" in t and \"<p>Badges: 3</p>\" in t and '<a href=\"/\">Back</a>' in t)(client.get(\"/profile/\").text)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dj-template-inheritance$cq$, $cq$theory_practice$cq$, $cq$Template Inheritance ({% extends %})$cq$, $cq$Avoid repeating `<header>`, navigation, and `<footer>` in every page by defining a parent layout `base.html` with `{% block name %}` slots and inheriting it via `{% extends "base.html" %}`!$cq$, $cq$1. In `templates/base.html`, define `<nav>CodeQuest</nav>` and `<main>{% block content %}{% endblock %}</main>`.
+2. In `templates/feed.html`, extend `"base.html"` (`{% extends "base.html" %}`) and override `{% block content %}<h2>Latest Posts</h2>{% endblock %}`.$cq$, $cq$`{% extends "base.html" %}` must be the first tag in `templates/feed.html`!$cq$, $cq$==> views.py <==
+from django.shortcuts import render
+
+def feed(request):
+    return render(request, "feed.html")
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("feed/", views.feed),
+]
+
+==> templates/base.html <==
+<nav>CodeQuest</nav>
+<main>{% block content %}{% endblock %}</main>
+
+==> templates/feed.html <==
+<h2>Latest Posts</h2>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rendered feed includes shared nav and overridden block content","value":"\"<nav>CodeQuest</nav>\" in client.get(\"/feed/\").text and \"<main><h2>Latest Posts</h2></main>\" in client.get(\"/feed/\").text"},{"type":"code","name":"Uses {% extends \"base.html\" %}","value":"/\\{%\\s*extends\\s+[\"']base\\.html[\"']\\s*%\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-dj-templates$cq$, $cq$mastery$cq$, $cq$Recap: Catalog Page Template$cq$, $cq$Combine template inheritance, `{% for ... %}` loops, filters (`|title`, `|length`), and `{% url %}` into a clean catalog page.$cq$, $cq$1. Complete `templates/catalog.html` extending `"base.html"`:
+   - In `{% block content %}`: render `<h1>Courses ({{ courses|length }})</h1>`.
+   - Render `<ul>` with `{% for c in courses %}` containing `<li>{{ c.title|title }} ({{ c.level }})</li>` and `{% empty %}<li>Empty</li>{% endfor %}`.
+2. In `views.py`, pass `courses = [{"title": "django basics", "level": "Beginner"}, {"title": "sql queries", "level": "Intermediate"}]` to `render(request, "catalog.html", ...)`.$cq$, $cq$Notice `{{ c.title|title }}` capitalizes `"django basics"` to `"Django Basics"`!$cq$, $cq$==> views.py <==
+from django.shortcuts import render
+
+def catalog(request):
+    return render(request, "catalog.html", {"courses": []})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("catalog/", views.catalog, name="catalog"),
+]
+
+==> templates/base.html <==
+<header>Academy</header>
+<section>{% block content %}{% endblock %}</section>
+
+==> templates/catalog.html <==
+{% extends "base.html" %}
+{% block content %}
+  <!-- Add count heading and course list -->
+{% endblock %}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Catalog inherits base.html and renders formatted titles and count","value":"(lambda t: \"<header>Academy</header>\" in t and \"<h1>Courses (2)</h1>\" in t and \"<li>Django Basics (Beginner)</li>\" in t and \"<li>Sql Queries (Intermediate)</li>\" in t)(client.get(\"/catalog/\").text)"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dj-templates$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$dj-models$cq$, $cq$Models and QuerySets$cq$, $cq$## Models & QuerySets
+- Define database models by subclassing `models.Model` (`CharField`, `TextField`, `IntegerField`, `BooleanField`, `ForeignKey`).
+- Query via `<Model>.objects`: `.create(...)`, `.all()`, `.filter(...)`, `.exclude(...)`, `.order_by("-id")`, `.get(...)`, `.count()`, `.exists()`.
+- Use lookup suffixes like `title__icontains="django"` or `price__gte=20`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-models-fields$cq$, $cq$theory_practice$cq$, $cq$Defining Django Models$cq$, $cq$Django models are Python classes subclassing `models.Model` (`from django.db import models`) where each attribute describes a database column (`CharField`, `IntegerField`, `BooleanField`, `TextField`).$cq$, $cq$In `models.py`, define `class Book(models.Model)` with:
+1. `title = models.CharField(max_length=120)`
+2. `pages = models.IntegerField(default=100)`
+3. `published = models.BooleanField(default=True)`
+4. `__str__(self)` returning `f"{self.title} ({self.pages}p)"`$cq$, $cq$Subclass `models.Model` and declare class attributes directly (`title = models.CharField(...)`).$cq$, $cq$==> models.py <==
+from django.db import models
+
+# Define class Book(models.Model)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Book creates instance with defaults and custom __str__","value":"str(Book.objects.create(title=\"Two Scoops\")) == \"Two Scoops (100p)\" and Book.objects.count() == 1"},{"type":"code","name":"Subclasses models.Model","value":"/class\\s+Book\\s*\\(\\s*models\\.Model\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-create-all$cq$, $cq$theory_practice$cq$, $cq$Creating & Listing With .objects$cq$, $cq$Every `models.Model` gets a `Model.objects` manager automatically:
+- `Article.objects.create(title="Hello")` saves a new row immediately with an auto-incrementing `id` (`pk`)
+- `Article.objects.all()` fetches all rows
+- `Article.objects.count()` counts rows$cq$, $cq$In `models.py`, define `Task(models.Model)` with `title = models.CharField(max_length=100)` and `done = models.BooleanField(default=False)`.
+Then create 2 tasks via `Task.objects.create(...)` (`"Setup"` and `"Test"`, with `"Setup"` having `done=True`), and print `"Total: " + str(Task.objects.count())`.$cq$, $cq$Notice `Task.objects.create(title="Setup", done=True)` sets `id = 1` automatically!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Task(models.Model):
+    title = models.CharField(max_length=100)
+    done = models.BooleanField(default=False)
+
+# Create Setup (done=True) and Test, then print Total: N$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Total: 2","value":"Total: 2"},{"type":"expr","name":"Seeded tasks exist in Task.objects","value":"Task.objects.count() == 2 and Task.objects.first().id == 1 and Task.objects.first().done is True"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-filter-exclude$cq$, $cq$theory_practice$cq$, $cq$QuerySets: filter(), exclude() & Lookups$cq$, $cq$Django QuerySets let you filter rows lazily and readably using field lookups (`__icontains`, `__gte`, `__lt`):
+- `Product.objects.filter(category="gear", price__gte=20)`
+- `Product.objects.exclude(in_stock=False)`$cq$, $cq$Given `Product` in `models.py` with 3 seeded products:
+1. Build `affordable = Product.objects.filter(price__lt=50).exclude(in_stock=False)`.
+2. Build `keyboards = Product.objects.filter(name__icontains="key")`.
+3. Print `[p.name for p in affordable]` and `keyboards.count()`.$cq$, $cq$Notice `price__lt=50` filters under `50`, and `.exclude(in_stock=False)` omits out-of-stock items!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=80)
+    price = models.IntegerField()
+    in_stock = models.BooleanField(default=True)
+
+Product.objects.create(name="Mechanical Keycap", price=25, in_stock=True)
+Product.objects.create(name="Key Switch Pack", price=35, in_stock=False)
+Product.objects.create(name="4K Monitor", price=350, in_stock=True)
+
+# Define affordable and keyboards querysets
+affordable = Product.objects.all()
+keyboards = Product.objects.all()$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"affordable finds only in-stock items under 50","value":"[p.name for p in affordable] == [\"Mechanical Keycap\"]"},{"type":"expr","name":"keyboards matches case-insensitive icontains lookup","value":"keyboards.count() == 2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dj-get-order$cq$, $cq$theory_practice$cq$, $cq$get(), order_by() & Updating Rows$cq$, $cq$Fetch a single record with `.get(pk=...)`, sort results with `.order_by("-score")`, and update or remove records via `.save()` / `.delete()`:
+```python
+item = Score.objects.get(id=1)
+item.points = 99
+item.save()
+```$cq$, $cq$Given 3 `Post` rows:
+1. Fetch the post with `id=2`, update its `views` to `500`, and call `.save()`.
+2. Store `ranked = Post.objects.order_by("-views")` (highest views first).
+3. Verify `Post.objects.get(id=2).views == 500` and `ranked.first().id == 2`.$cq$, $cq$Prefix a field name with `"-"` in `.order_by("-views")` for descending order!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Post(models.Model):
+    title = models.CharField(max_length=100)
+    views = models.IntegerField(default=0)
+
+Post.objects.create(title="Intro", views=120)
+Post.objects.create(title="Signals", views=90)
+Post.objects.create(title="Forms", views=210)
+
+# Update Post id=2 views to 500, save(), and order_by("-views") into ranked
+ranked = Post.objects.all()$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Post 2 views updated to 500 and ranked puts it first","value":"Post.objects.get(id=2).views == 500 and ranked.first().id == 2 and [p.views for p in ranked] == [500, 210, 120]"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$dj-foreign-keys$cq$, $cq$theory_practice$cq$, $cq$Model Relationships (ForeignKey)$cq$, $cq$Link models in a one-to-many relationship using `models.ForeignKey(ParentModel, on_delete=models.CASCADE)`:
+```python
+class Comment(models.Model):
+    article = models.ForeignKey(Article, on_delete=models.CASCADE)
+    body = models.TextField()
+```
+Filter related rows cleanly via `Comment.objects.filter(article=article)` or `article_id=1`.$cq$, $cq$1. Define `Author(models.Model)` with `name = models.CharField(max_length=80)`.
+2. Define `Course(models.Model)` with `title = models.CharField(max_length=120)` and `author = models.ForeignKey(Author, on_delete=models.CASCADE)`.
+3. Create `ada = Author.objects.create(name="Ada")`, create two courses authored by `ada`, and store `ada_courses = Course.objects.filter(author=ada)`.$cq$, $cq$Pass `author=ada` into `Course.objects.create(title=..., author=ada)`.$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=80)
+
+# Define Course with ForeignKey to Author, seed Ada + 2 courses, and filter ada_courses
+ada_courses = []$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Two courses belong to Ada via ForeignKey","value":"ada_courses.count() == 2 and ada_courses.first().author.name == \"Ada\""},{"type":"code","name":"Uses models.ForeignKey","value":"/models\\.ForeignKey\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$mastery-dj-models$cq$, $cq$mastery$cq$, $cq$Challenge: Support Ticket ORM Queries$cq$, $cq$Build an `Agent` + `Ticket` relational model in `models.py` and query active high-priority tickets cleanly.$cq$, $cq$In `models.py`:
+1. `Agent(models.Model)` with `name = models.CharField(max_length=60)`.
+2. `Ticket(models.Model)` with `title = models.CharField(max_length=120)`, `priority = models.IntegerField(default=1)`, `open = models.BooleanField(default=True)`, and `agent = models.ForeignKey(Agent, on_delete=models.CASCADE)`.
+3. Seed `sam = Agent.objects.create(name="Sam")` and 3 tickets (2 open with priorities `3` and `2`, 1 closed with priority `5`).
+4. Set `urgent_open = Ticket.objects.filter(open=True, priority__gte=2).order_by("-priority")`.$cq$, $cq$Chain `.filter(open=True, priority__gte=2).order_by("-priority")` directly!$cq$, $cq$==> models.py <==
+from django.db import models
+
+# Define Agent and Ticket, seed records, and compute urgent_open
+urgent_open = []$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Urgent open excludes closed ticket and sorts priority 3 before 2","value":"urgent_open.count() == 2 and [t.priority for t in urgent_open] == [3, 2] and urgent_open.first().agent.name == \"Sam\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-models$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$dj-views$cq$, $cq$Views and Shortcuts$cq$, $cq$## Views & Shortcuts
+- Use `get_object_or_404(Article, id=pk)` to raise `Http404` automatically instead of manual `try/except DoesNotExist`.
+- Return redirects cleanly via `redirect("route-name")` or `redirect("/target/")`.
+- Organize method handlers cleanly with class-based views (`View`, `ListView`, `DetailView`) wired via `.as_view()`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-function-views$cq$, $cq$theory_practice$cq$, $cq$HTTP Method Dispatch & Decorators$cq$, $cq$Protect views from unexpected HTTP verbs using `@require_http_methods(["GET", "POST"])` (from `django.views.decorators.http`) — disallowed methods automatically receive `405 Method Not Allowed`:
+```python
+from django.views.decorators.http import require_http_methods
+
+@require_http_methods(["POST"])
+def submit_item(request):
+    ...
+```$cq$, $cq$In `views.py`:
+1. Decorate `create_note(request)` with `@require_http_methods(["POST"])`.
+2. Read `text = request.POST.get("text", "").strip()` and return `JsonResponse({"note": text}, status=201)` (or `400` if empty).$cq$, $cq$Import `require_http_methods` from `django.views.decorators.http`.$cq$, $cq$==> views.py <==
+from django.http import JsonResponse
+
+def create_note(request):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("notes/create/", views.create_note),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET receives 405 Method Not Allowed while POST returns 201 JSON","value":"client.get(\"/notes/create/\").status_code == 405 and client.post(\"/notes/create/\", {\"text\": \"Ship Django\"}).status_code == 201 and client.post(\"/notes/create/\", {\"text\": \"Ship Django\"}).json() == {\"note\": \"Ship Django\"}"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-views$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-redirects-404$cq$, $cq$theory_practice$cq$, $cq$get_object_or_404 & redirect()$cq$, $cq$Two shortcuts remove repetitive boilerplate inside Django views:
+- `get_object_or_404(Article, id=pk)` returns the record or raises `Http404` automatically (`404` response)
+- `redirect("route-name")` redirects cleanly via HTTP `302`$cq$, $cq$In `views.py`:
+1. In `post_detail(request, id)`: use `get_object_or_404(Article, id=id)` and return `JsonResponse({"id": art.id, "title": art.title})`.
+2. In `latest_redirect(request)`: return `redirect("article-detail", id=1)`.$cq$, $cq$Both `get_object_or_404` and `redirect` live in `django.shortcuts`!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Article(models.Model):
+    title = models.CharField(max_length=120)
+
+Article.objects.create(title="First Article")
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Article
+
+def post_detail(request, id):
+    return JsonResponse({})
+
+def latest_redirect(request):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("articles/<int:id>/", views.post_detail, name="article-detail"),
+    path("latest/", views.latest_redirect),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Valid ID returns article JSON and missing ID returns 404","value":"client.get(\"/articles/1/\").json() == {\"id\": 1, \"title\": \"First Article\"} and client.get(\"/articles/99/\").status_code == 404"},{"type":"expr","name":"/latest/ redirects cleanly to /articles/1/","value":"client.get(\"/latest/\").status_code == 302 and client.get(\"/latest/\").url == \"/articles/1/\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-views$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-class-views$cq$, $cq$theory_practice$cq$, $cq$Class-Based Views (View, ListView, DetailView)$cq$, $cq$Class-based views (`ListView`, `DetailView`, or base `View`) let you structure common CRUD pages declaratively and wire them in `urls.py` with `.as_view()`:
+```python
+class PostListView(ListView):
+    model = Post
+    template_name = "posts.html"
+    context_object_name = "posts"
+```$cq$, $cq$1. In `views.py`, build `CourseListView(ListView)` with `model = Course`, `template_name = "courses.html"`, and `context_object_name = "courses"`, plus `CourseDetailView(DetailView)` with `model = Course`, `template_name = "course_detail.html"`, and `context_object_name = "course"`.
+2. Wire `"courses/"` to `views.CourseListView.as_view()` and `"courses/<int:pk>/"` to `views.CourseDetailView.as_view()` in `urls.py`.$cq$, $cq$Notice `DetailView` expects `<int:pk>` (or `<int:id>`) cleanly in `urls.py`, and `.as_view()` converts the class into a Django view callable!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Course(models.Model):
+    title = models.CharField(max_length=100)
+
+Course.objects.create(title="Django Views")
+Course.objects.create(title="Django Models")
+
+==> views.py <==
+from django.views.generic import ListView, DetailView
+from models import Course
+
+# Define CourseListView and CourseDetailView
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    # Wire courses/ and courses/<int:pk>/ using .as_view()
+]
+
+==> templates/courses.html <==
+<ul>{% for c in courses %}<li>{{ c.title }}</li>{% endfor %}</ul>
+
+==> templates/course_detail.html <==
+<h1>{{ course.title }}</h1>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ListView and DetailView render courses and individual detail page","value":"\"<li>Django Views</li>\" in client.get(\"/courses/\").text and \"<h1>Django Models</h1>\" in client.get(\"/courses/2/\").text and client.get(\"/courses/99/\").status_code == 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-views$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-dj-views$cq$, $cq$mastery$cq$, $cq$Recap: Bookshop View Suite$cq$, $cq$Combine `View.as_view()`, `get_object_or_404`, `redirect`, and `JsonResponse` inside a clean multi-view suite.$cq$, $cq$In `views.py`:
+1. Implement `BooksView(View)` with `.get(self, request)` returning `JsonResponse({"titles": [b.title for b in Book.objects.all()]})` and `.post(self, request)` creating `Book.objects.create(title=request.POST.get("title", "Untitled"))` and returning `JsonResponse({"id": b.id, "title": b.title}, status=201)`.
+2. Implement `book_detail(request, id)` using `get_object_or_404(Book, id=id)` returning `JsonResponse({"id": b.id, "title": b.title})`.
+3. Wire `"books/"` to `BooksView.as_view()` and `"books/<int:id>/"` to `views.book_detail` in `urls.py`.$cq$, $cq$Subclass `from django.views import View` so `get` and `post` handle separate HTTP verbs cleanly!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Book(models.Model):
+    title = models.CharField(max_length=120)
+
+Book.objects.create(title="Django Design")
+
+==> views.py <==
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.views import View
+from models import Book
+
+# Implement BooksView(View) and book_detail
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = []$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET/POST /books/ and /books/2/ + 404 work end-to-end","value":"client.get(\"/books/\").json() == {\"titles\": [\"Django Design\"]} and client.post(\"/books/\", {\"title\": \"Python Mastery\"}).status_code == 201 and client.get(\"/books/2/\").json()[\"title\"] == \"Python Mastery\" and client.get(\"/books/99/\").status_code == 404"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dj-views$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$dj-forms$cq$, $cq$Forms and Validation$cq$, $cq$## Forms & Validation
+- Subclass `forms.Form` (`CharField`, `IntegerField`, `EmailField`, `BooleanField`) or `forms.ModelForm`.
+- Check `if form.is_valid():` before reading `form.cleaned_data`; inspect failures via `form.errors`.
+- Enforce custom business rules with `clean_<field>(self)` or `clean(self)` raising `forms.ValidationError`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-forms-intro$cq$, $cq$theory_practice$cq$, $cq$Django Forms & is_valid()$cq$, $cq$Django `forms.Form` subclasses validate incoming user dictionaries safely before your view ever touches the data:
+```python
+from django import forms
+
+class ContactForm(forms.Form):
+    name = forms.CharField(min_length=2)
+    email = forms.EmailField()
+```
+Calling `form.is_valid()` validates every field and populates `form.cleaned_data` (or `form.errors`).$cq$, $cq$In `forms.py`, define `ContactForm(forms.Form)` with:
+1. `name = forms.CharField(min_length=2, max_length=60)`
+2. `email = forms.EmailField()`
+3. `message = forms.CharField(min_length=5)`$cq$, $cq$Bind a test dict via `ContactForm(data)` and inspect `.is_valid()` and `.cleaned_data`!$cq$, $cq$==> forms.py <==
+from django import forms
+
+# Define ContactForm(forms.Form) with name, email, and message$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts valid input into cleaned_data and rejects bad email","value":"ContactForm({\"name\": \"Ada\", \"email\": \"ada@py.org\", \"message\": \"Hello there\"}).is_valid() is True and ContactForm({\"name\": \"A\", \"email\": \"nope\", \"message\": \"hi\"}).is_valid() is False"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-form-validation$cq$, $cq$theory_practice$cq$, $cq$Using Forms Inside Views$cq$, $cq$Inside a POST view, pass `request.POST` to your Form class:
+- When `form.is_valid()` is `True`, read typed values cleanly from `form.cleaned_data` and respond `201` (or redirect)
+- Otherwise respond `400` with `form.errors`$cq$, $cq$In `views.py`, build `signup(request)` using `SignupForm` from `forms.py`:
+- On `POST`: validate `SignupForm(request.POST)`; if valid return `JsonResponse({"joined": form.cleaned_data["username"], "age": form.cleaned_data["age"]}, status=201)`, else return `JsonResponse({"errors": form.errors}, status=400)`.$cq$, $cq$Notice `IntegerField` automatically converts `"24"` into the Python integer `24` inside `form.cleaned_data["age"]`!$cq$, $cq$==> forms.py <==
+from django import forms
+
+class SignupForm(forms.Form):
+    username = forms.CharField(min_length=3)
+    age = forms.IntegerField(min_value=13)
+
+==> views.py <==
+from django.http import JsonResponse
+from forms import SignupForm
+
+def signup(request):
+    return JsonResponse({}, status=400)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("signup/", views.signup),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Valid POST returns 201 with int age and underage POST returns 400 errors","value":"client.post(\"/signup/\", {\"username\": \"ada\", \"age\": \"21\"}).status_code == 201 and client.post(\"/signup/\", {\"username\": \"ada\", \"age\": \"21\"}).json() == {\"joined\": \"ada\", \"age\": 21} and client.post(\"/signup/\", {\"username\": \"x\", \"age\": \"10\"}).status_code == 400"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-clean-methods$cq$, $cq$theory_practice$cq$, $cq$Custom clean_<field>() Validation$cq$, $cq$Beyond `min_length` or `min_value`, add domain validation hooks directly on your Form:
+- `clean_username(self)` checks `self.cleaned_data["username"]` and raises `forms.ValidationError("...")` if disallowed
+- `clean(self)` validates relationships across multiple fields$cq$, $cq$In `forms.py`, implement `HandleForm(forms.Form)` with `handle = forms.CharField(min_length=2)`:
+1. Add `clean_handle(self)` converting `val = self.cleaned_data["handle"].lower()`.
+2. If `val in ("admin", "root", "system")`, raise `forms.ValidationError("Reserved handle.")`.
+3. Otherwise return `val`.$cq$, $cq$Notice `clean_handle(self)` must return the cleaned string when valid so `form.cleaned_data["handle"]` receives the lowercased value!$cq$, $cq$==> forms.py <==
+from django import forms
+
+class HandleForm(forms.Form):
+    handle = forms.CharField(min_length=2)
+
+    # Add clean_handle(self) blocking admin, root, system$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects reserved handles case-insensitively and lowercases valid handles","value":"HandleForm({\"handle\": \"Admin\"}).is_valid() is False and (lambda f: f.is_valid() and f.cleaned_data[\"handle\"] == \"coder99\")(HandleForm({\"handle\": \"Coder99\"}))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dj-model-forms$cq$, $cq$theory_practice$cq$, $cq$ModelForm & .save()$cq$, $cq$Why rewrite model fields inside a form when `forms.ModelForm` derives fields straight from your `Model` and gives you `.save()` for free?
+```python
+class NoteForm(forms.ModelForm):
+    class Meta:
+        model = Note
+        fields = ["title", "pinned"]
+```$cq$, $cq$1. In `models.py`, `Note(models.Model)` has `title = models.CharField(max_length=80)` and `pinned = models.BooleanField(default=False)`.
+2. In `forms.py`, define `NoteForm(forms.ModelForm)` with `Meta.model = Note` and `Meta.fields = ["title", "pinned"]`.$cq$, $cq$Inside `NoteForm`, declare nested `class Meta:` setting `model = Note` and `fields = ["title", "pinned"]`.$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Note(models.Model):
+    title = models.CharField(max_length=80)
+    pinned = models.BooleanField(default=False)
+
+==> forms.py <==
+from django import forms
+from models import Note
+
+# Define NoteForm(forms.ModelForm)$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"ModelForm validates and saves Note row into database","value":"(lambda f: f.is_valid() and f.save().title == \"Ship App\" and models.Note.objects.count() == 1)(forms.NoteForm({\"title\": \"Ship App\", \"pinned\": True})) and forms.NoteForm({\"title\": \"\"}).is_valid() is False"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-dj-forms$cq$, $cq$mastery$cq$, $cq$Challenge: Ticket Submission Flow$cq$, $cq$Connect `models.py`, custom `forms.py`, and `views.py` together into a validated **Ticket Submission Flow**.$cq$, $cq$1. In `models.py`, `Issue(models.Model)` defines `subject` (`CharField`) and `severity` (`IntegerField`).
+2. In `forms.py`, define `IssueForm(forms.Form)` with `subject = forms.CharField(min_length=4)` and `severity = forms.IntegerField(min_value=1, max_value=5)`. Add `clean_subject(self)` rejecting subjects containing `"test"` (case-insensitive) via `forms.ValidationError`.
+3. In `views.py`, `submit_issue(request)` validates `IssueForm(request.POST)`; on success calls `Issue.objects.create(**form.cleaned_data)` and returns `JsonResponse({"id": item.id, "subject": item.subject}, status=201)`; on failure returns `JsonResponse({"errors": form.errors}, status=400)`.$cq$, $cq$Pass `**form.cleaned_data` straight into `Issue.objects.create(...)` once `form.is_valid()` succeeds!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Issue(models.Model):
+    subject = models.CharField(max_length=120)
+    severity = models.IntegerField(default=1)
+
+==> forms.py <==
+from django import forms
+
+# Define IssueForm with subject, severity, and clean_subject
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Issue
+from forms import IssueForm
+
+def submit_issue(request):
+    return JsonResponse({}, status=400)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("issues/", views.submit_issue),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Blocks test placeholders and out-of-range severity with 400, saves valid issue with 201","value":"client.post(\"/issues/\", {\"subject\": \"Test bug\", \"severity\": 3}).status_code == 400 and client.post(\"/issues/\", {\"subject\": \"Login fails\", \"severity\": 9}).status_code == 400 and client.post(\"/issues/\", {\"subject\": \"Login fails\", \"severity\": 4}).status_code == 201 and models.Issue.objects.count() == 1"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$dj-security$cq$, $cq$Middleware, Sessions and Auth Helpers$cq$, $cq$## Middleware, Sessions & Auth Helpers
+- Middleware wraps requests/responses cleanly: `class HeaderMiddleware: def __init__(self, get_response): ... def __call__(self, request): ...`.
+- Store per-user state in `request.session["key"]` and read/set cookies on responses (`response.set_cookie(...)`, `request.COOKIES`).
+- Never store raw passwords: hash with `make_password(raw)` and verify with `check_password(raw, hashed)`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-middleware$cq$, $cq$theory_practice$cq$, $cq$Custom Request Middleware$cq$, $cq$Django **middleware** wraps every view in your app — letting you inspect requests, block unauthorized traffic, or attach response headers in one place:
+```python
+class TimingHeaderMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.headers["X-App"] = "Django"
+        return response
+```
+Wire it via `MIDDLEWARE = ["middleware.TimingHeaderMiddleware"]` in `settings.py`.$cq$, $cq$1. In `middleware.py`, implement `ApiTagMiddleware`:
+   - `__init__(self, get_response)` saves `self.get_response`.
+   - `__call__(self, request)` calls `resp = self.get_response(request)`, sets `resp.headers["X-Framework"] = "Django"`, and returns `resp`.
+2. In `settings.py`, register `MIDDLEWARE = ["middleware.ApiTagMiddleware"]`.$cq$, $cq$Return `resp` after setting `resp.headers["X-Framework"] = "Django"`!$cq$, $cq$==> middleware.py <==
+class ApiTagMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        return self.get_response(request)
+
+==> settings.py <==
+MIDDLEWARE = []
+
+==> views.py <==
+from django.http import JsonResponse
+
+def ping(request):
+    return JsonResponse({"pong": True})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("ping/", views.ping),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Middleware attaches X-Framework header to view responses","value":"client.get(\"/ping/\").headers.get(\"X-Framework\") == \"Django\" and client.get(\"/ping/\").json() == {\"pong\": True}"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-security$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-sessions-cookies$cq$, $cq$theory_practice$cq$, $cq$Sessions & Cookies$cq$, $cq$Persist per-visitor state across requests using `request.session` (a server-side dict) and cookies (`response.set_cookie(key, value)` + `request.COOKIES.get(key)`).$cq$, $cq$In `views.py`, build `track_visit(request)`:
+1. Increment `request.session["visits"] = request.session.get("visits", 0) + 1`.
+2. Read `theme = request.GET.get("theme") or request.COOKIES.get("theme", "light")`.
+3. Build `resp = JsonResponse({"visits": request.session["visits"], "theme": theme})`.
+4. If `request.GET.get("theme")`, call `resp.set_cookie("theme", theme)`.
+Return `resp`.$cq$, $cq$`client` automatically carries cookies and session values from one `client.get(...)` call to the next!$cq$, $cq$==> views.py <==
+from django.http import JsonResponse
+
+def track_visit(request):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("visit/", views.track_visit),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Session visits increment and theme cookie persists across requests","value":"client.get(\"/visit/?theme=dark\").json() == {\"visits\": 1, \"theme\": \"dark\"} and client.get(\"/visit/\").json() == {\"visits\": 2, \"theme\": \"dark\"}"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-security$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-password-hashing$cq$, $cq$theory_practice$cq$, $cq$Password Hashing & Auth Helpers$cq$, $cq$Django never stores plain-text passwords. Hash passwords on registration with `make_password(raw)` and verify on login with `check_password(raw, stored_hash)` (from `django.contrib.auth.hashers`).$cq$, $cq$1. In `models.py`, define `Account(models.Model)` with `username = models.CharField(max_length=50)` and `password_hash = models.CharField(max_length=200)`.
+2. In `views.py`:
+   - `register(request)`: saves `Account.objects.create(username=u, password_hash=make_password(pw))` and returns `JsonResponse({"username": u}, status=201)`.
+   - `login(request)`: checks `Account.objects.filter(username=u).first()`; returns `JsonResponse({"ok": True})` if `acct and check_password(pw, acct.password_hash)`, else `JsonResponse({"ok": False}, status=401)`.$cq$, $cq$Import `make_password` and `check_password` cleanly from `django.contrib.auth.hashers`!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Account(models.Model):
+    username = models.CharField(max_length=50)
+    password_hash = models.CharField(max_length=200)
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Account
+
+def register(request):
+    return JsonResponse({}, status=400)
+
+def login(request):
+    return JsonResponse({"ok": False}, status=401)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("register/", views.register),
+    path("login/", views.login),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Register stores hashed password (not plaintext) and login verifies it","value":"client.post(\"/register/\", {\"username\": \"ada\", \"password\": \"secret99\"}).status_code == 201 and models.Account.objects.first().password_hash != \"secret99\" and client.post(\"/login/\", {\"username\": \"ada\", \"password\": \"secret99\"}).json()[\"ok\"] is True and client.post(\"/login/\", {\"username\": \"ada\", \"password\": \"wrong\"}).status_code == 401"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-security$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-dj-security$cq$, $cq$mastery$cq$, $cq$Recap: Protected Route Middleware$cq$, $cq$Combine **Middleware**, **Sessions**, and **Views** to guard `/secret/` unless `request.session.get("authed")` is `True`!$cq$, $cq$1. In `middleware.py`, build `AuthGateMiddleware`: if `request.path.startswith("/secret/")` and not `request.session.get("authed")`, immediately return `JsonResponse({"error": "Unauthorized"}, status=401)` without calling `get_response(request)`.
+2. In `settings.py`, enable `MIDDLEWARE = ["middleware.AuthGateMiddleware"]`.
+3. In `views.py`, `unlock(request)` sets `request.session["authed"] = True` and returns `JsonResponse({"unlocked": True})`; `secret_data(request)` returns `JsonResponse({"flag": "django-ok"})`.$cq$, $cq$Checking `if request.path.startswith("/secret/") and not request.session.get("authed"):` inside `__call__` lets `/unlock/` succeed first!$cq$, $cq$==> middleware.py <==
+from django.http import JsonResponse
+
+class AuthGateMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        # Block /secret/ when not authed in session
+        return self.get_response(request)
+
+==> settings.py <==
+MIDDLEWARE = ["middleware.AuthGateMiddleware"]
+
+==> views.py <==
+from django.http import JsonResponse
+
+def unlock(request):
+    return JsonResponse({})
+
+def secret_data(request):
+    return JsonResponse({"flag": "django-ok"})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("unlock/", views.unlock),
+    path("secret/", views.secret_data),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects /secret/ before /unlock/, then grants access afterward","value":"client.get(\"/secret/\").status_code == 401 and client.post(\"/unlock/\").status_code == 200 and client.get(\"/secret/\").status_code == 200 and client.get(\"/secret/\").json() == {\"flag\": \"django-ok\"}"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$dj-security$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$dj-api$cq$, $cq$JSON Endpoints With Django$cq$, $cq$## JSON Endpoints With Django
+- Return `JsonResponse({"items": ...})` (or `JsonResponse(list_data, safe=False)`).
+- Enforce allowed methods cleanly with `@require_http_methods(["GET", "POST"])` or `if request.method == "POST":`.
+- Parse JSON request bodies with `json.loads(request.body.decode("utf-8"))`.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-api-list$cq$, $cq$theory_practice$cq$, $cq$JSON Collection Endpoint$cq$, $cq$Django serves lightweight JSON APIs cleanly directly from `Model.objects` using `.values(...)` inside `JsonResponse({"items": list(...)})`.$cq$, $cq$In `views.py`, build `api_todos(request)` mapped to `"api/todos/"`:
+1. Filter `Todo.objects.all()` (plus optional `?done=true` or `?done=false` query parameter).
+2. Return `JsonResponse({"todos": list(qs.values("id", "title", "done"))})`.$cq$, $cq$Notice `list(qs.values("id", "title", "done"))` turns a QuerySet directly into a JSON-serializable list of dicts!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Todo(models.Model):
+    title = models.CharField(max_length=120)
+    done = models.BooleanField(default=False)
+
+Todo.objects.create(title="Write URLs", done=True)
+Todo.objects.create(title="Add API", done=False)
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Todo
+
+def api_todos(request):
+    return JsonResponse({"todos": []})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("api/todos/", views.api_todos),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Lists all todos and filters ?done=true cleanly","value":"len(client.get(\"/api/todos/\").json()[\"todos\"]) == 2 and client.get(\"/api/todos/?done=true\").json()[\"todos\"][0][\"title\"] == \"Write URLs\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-api-create$cq$, $cq$theory_practice$cq$, $cq$JSON POST Creation Endpoint$cq$, $cq$In a JSON API, `POST` requests deliver a JSON body via `request.body`. Parse it with `json.loads(request.body.decode("utf-8"))`, validate required fields, save a Model row, and return HTTP `201 Created`.$cq$, $cq$In `views.py`, finish `todos_endpoint(request)`:
+- On `GET`: return `JsonResponse({"todos": list(Todo.objects.values("id", "title", "done"))})`.
+- On `POST`: parse JSON body (`json.loads(request.body.decode("utf-8") or "{}")`). If `title` stripped is empty, return `400`; otherwise create `Todo.objects.create(title=title)` and return `JsonResponse({"id": t.id, "title": t.title, "done": t.done}, status=201)`.$cq$, $cq$Handle both invalid JSON (`try/except`) and empty `title` safely!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Todo(models.Model):
+    title = models.CharField(max_length=120)
+    done = models.BooleanField(default=False)
+
+==> views.py <==
+import json
+from django.http import JsonResponse
+from models import Todo
+
+def todos_endpoint(request):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("api/todos/", views.todos_endpoint),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST creates todo (201) and GET includes it","value":"client.post(\"/api/todos/\", {\"title\": \"\"}, content_type=\"application/json\").status_code == 400 and client.post(\"/api/todos/\", {\"title\": \"Deploy API\"}, content_type=\"application/json\").status_code == 201 and client.get(\"/api/todos/\").json()[\"todos\"][0][\"title\"] == \"Deploy API\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-api-detail$cq$, $cq$theory_practice$cq$, $cq$Item Detail, PUT & DELETE Endpoint$cq$, $cq$Combine `<int:id>` path parameters, `get_object_or_404`, and `request.method` to handle `GET`, `PUT`, and `DELETE` cleanly on `/api/todos/<int:id>/`.$cq$, $cq$In `views.py`, finish `todo_detail(request, id)`:
+1. Look up `t = get_object_or_404(Todo, id=id)`.
+2. On `GET`: return `JsonResponse({"id": t.id, "title": t.title, "done": t.done})`.
+3. On `PUT`: parse JSON body, update `t.done` (`bool(...)`) and/or `t.title`, call `t.save()`, return `200` updated dict.
+4. On `DELETE`: call `t.delete()` and return `JsonResponse({"deleted": id}, status=200)`.$cq$, $cq$Calling `t.delete()` removes the row from `Todo.objects` so any later `GET` raises `Http404` (`404`) automatically!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Todo(models.Model):
+    title = models.CharField(max_length=120)
+    done = models.BooleanField(default=False)
+
+Todo.objects.create(title="Learn REST", done=False)
+
+==> views.py <==
+import json
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from models import Todo
+
+def todo_detail(request, id):
+    t = get_object_or_404(Todo, id=id)
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("api/todos/<int:id>/", views.todo_detail),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET, PUT toggle done=True, and DELETE -> 404 all succeed","value":"client.get(\"/api/todos/1/\").json()[\"done\"] is False and client.put(\"/api/todos/1/\", {\"done\": True}).json()[\"done\"] is True and client.delete(\"/api/todos/1/\").status_code == 200 and client.get(\"/api/todos/1/\").status_code == 404"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dj-api$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$dj-project-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading (Django)
+- Trace a request from `urls.py` → `views.py` → `models.py` / `forms.py` → `templates/*.html` or `JsonResponse`.
+- Watch for wrong path converters (`<str:>` vs `<int:>`), missing `get_object_or_404`, and missing `.is_valid()` checks.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$dj-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Blog App$cq$, $cq$Explore an existing Django project across `models.py`, `views.py`, `urls.py`, and `templates/post.html`. Read how each piece connects before wiring the missing detail view.$cq$, $cq$In `views.py` and `urls.py`, wire `post_detail(request, id)` so `GET /posts/<int:id>/` fetches `post = get_object_or_404(Post, id=id)` and renders `"post.html"` with `{"post": post}`.$cq$, $cq$Notice `templates/post.html` already reads `{{ post.title }}` and `{{ post.body }}`!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Post(models.Model):
+    title = models.CharField(max_length=120)
+    body = models.TextField()
+
+Post.objects.create(title="Django Architecture", body="Clean separation of models, views, and templates.")
+
+==> views.py <==
+from django.shortcuts import render, get_object_or_404
+from models import Post
+
+def post_list(request):
+    return render(request, "list.html", {"posts": Post.objects.all()})
+
+# Add post_detail(request, id)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("posts/", views.post_list),
+    # Wire posts/<int:id>/
+]
+
+==> templates/list.html <==
+<ul>{% for p in posts %}<li>{{ p.title }}</li>{% endfor %}</ul>
+
+==> templates/post.html <==
+<h1>{{ post.title }}</h1><p>{{ post.body }}</p>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"/posts/1/ renders detail page and /posts/99/ returns 404","value":"\"<h1>Django Architecture</h1>\" in client.get(\"/posts/1/\").text and client.get(\"/posts/99/\").status_code == 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$dj-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$dj-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the URL Converter & Filter Bug$cq$, $cq$This broken Django search endpoint fails to parse numeric category IDs and mistakenly ignores published flags!
+- `<str:id>` passes a string `'2'` instead of integer `2`, or clashes cleanly.
+- `.filter(published=False)` returns drafts instead of published articles (`published=True`).$cq$, $cq$Find and fix both bugs across `urls.py` and `views.py`:
+1. In `urls.py`: change `"category/<str:cat_id>/"` to `"category/<int:cat_id>/"`.
+2. In `views.py`: fix `Item.objects.filter(published=False, category_id=cat_id)` to filter `published=True`!$cq$, $cq$Using `<int:cat_id>` guarantees `cat_id` arrives as a Python `int` and non-numeric paths return `404` automatically!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Item(models.Model):
+    title = models.CharField(max_length=100)
+    category_id = models.IntegerField()
+    published = models.BooleanField(default=True)
+
+Item.objects.create(title="Live Item", category_id=2, published=True)
+Item.objects.create(title="Draft Item", category_id=2, published=False)
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Item
+
+def by_category(request, cat_id):
+    qs = Item.objects.filter(published=False, category_id=cat_id)
+    return JsonResponse({"titles": [x.title for x in qs]})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("category/<str:cat_id>/", views.by_category),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Only published items return for integer category ID and non-digits return 404","value":"client.get(\"/category/2/\").json() == {\"titles\": [\"Live Item\"]} and client.get(\"/category/abc/\").status_code == 404"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dj-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$dj-reading-3$cq$, $cq$theory_practice$cq$, $cq$Replace Manual Try/Except With get_object_or_404$cq$, $cq$Verbose `try: ... except Model.DoesNotExist: return HttpResponseNotFound()` blocks clutter Django views when `get_object_or_404` handles both lookup and 404 in one clean line.$cq$, $cq$Refactor `order_status` in `views.py` to remove the manual `try / except` and use `get_object_or_404(Order, id=id)` instead!$cq$, $cq$Import `get_object_or_404` from `django.shortcuts` and call `order = get_object_or_404(Order, id=id)`.$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Order(models.Model):
+    code = models.CharField(max_length=30)
+    status = models.CharField(max_length=30)
+
+Order.objects.create(code="ORD-10", status="shipped")
+
+==> views.py <==
+from django.http import JsonResponse, HttpResponseNotFound
+from models import Order
+
+def order_status(request, id):
+    try:
+        order = Order.objects.get(id=id)
+    except Order.DoesNotExist:
+        return HttpResponseNotFound("Not Found")
+    return JsonResponse({"code": order.code, "status": order.status})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("orders/<int:id>/", views.order_status),
+]$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses get_object_or_404 and removes manual try/except","value":"/get_object_or_404\\s*\\(\\s*Order/"},{"type":"nocode","name":"No manual DoesNotExist catch","value":"/DoesNotExist/"},{"type":"expr","name":"Returns order JSON and 404 on missing ID","value":"client.get(\"/orders/1/\").json() == {\"code\": \"ORD-10\", \"status\": \"shipped\"} and client.get(\"/orders/99/\").status_code == 404"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dj-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$dj-reading-4$cq$, $cq$theory_practice$cq$, $cq$Add Search Filtering to a Working Endpoint$cq$, $cq$Extending an existing view cleanly means reading optional query parameters (`request.GET.get("q", "").strip()`) and chaining `.filter(...)` on the base QuerySet only when present.$cq$, $cq$In `views.py`, extend `job_board(request)` so:
+1. If `?q=` is provided, filter `jobs` with `title__icontains=q`.
+2. If `?remote=true`, filter `jobs` with `remote=True`.
+3. Return `JsonResponse({"jobs": list(jobs.values("id", "title", "remote"))})`.$cq$, $cq$Chain `if q: jobs = jobs.filter(title__icontains=q)` and `if request.GET.get("remote") == "true": jobs = jobs.filter(remote=True)` cleanly!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Job(models.Model):
+    title = models.CharField(max_length=120)
+    remote = models.BooleanField(default=True)
+
+Job.objects.create(title="Backend Django Engineer", remote=True)
+Job.objects.create(title="Frontend UI Lead", remote=False)
+Job.objects.create(title="Django Platform Dev", remote=False)
+
+==> views.py <==
+from django.http import JsonResponse
+from models import Job
+
+def job_board(request):
+    jobs = Job.objects.all()
+    # Filter by ?q= and ?remote=true
+    return JsonResponse({"jobs": list(jobs.values("id", "title", "remote"))})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("jobs/", views.job_board),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Combines ?q=django and ?remote=true filters accurately","value":"len(client.get(\"/jobs/?q=django\").json()[\"jobs\"]) == 2 and len(client.get(\"/jobs/?q=django&remote=true\").json()[\"jobs\"]) == 1 and client.get(\"/jobs/?q=django&remote=true\").json()[\"jobs\"][0][\"title\"] == \"Backend Django Engineer\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$dj-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$dj-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges (Django)
+Combine URL converters, ORM QuerySets, custom Form validation, templates, and JSON views cleanly across multi-file projects.$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-dj-blog-views$cq$, $cq$mastery$cq$, $cq$Challenge: Multi-View Microblog$cq$, $cq$Combine `models.py`, `templates/`, `render()`, `get_object_or_404`, and `urls.py` converters into a **Multi-View Microblog**.$cq$, $cq$Complete the microblog across its files:
+1. `urls.py`: wire `""` (`name="post-list"`), `"posts/<slug:slug>/"` (`name="post-detail"`), and `"api/posts/"`.
+2. `views.py`:
+   - `post_list(request)`: renders `"feed.html"` with `posts = Post.objects.filter(published=True).order_by("-id")`.
+   - `post_detail(request, slug)`: fetches `post = get_object_or_404(Post, slug=slug, published=True)` and renders `"detail.html"` with `{"post": post}`.
+   - `api_posts(request)`: returns `JsonResponse({"posts": list(Post.objects.filter(published=True).values("title", "slug"))})`.$cq$, $cq$Notice `Post.objects.filter(published=True)` ensures draft posts never leak onto public routes or JSON feeds!$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Post(models.Model):
+    title = models.CharField(max_length=120)
+    slug = models.SlugField()
+    published = models.BooleanField(default=True)
+
+Post.objects.create(title="Intro to Django", slug="intro-django", published=True)
+Post.objects.create(title="Secret Draft", slug="secret-draft", published=False)
+
+==> views.py <==
+from django.http import JsonResponse
+from django.shortcuts import render, get_object_or_404
+from models import Post
+
+def post_list(request):
+    return render(request, "feed.html", {"posts": []})
+
+def post_detail(request, slug):
+    return JsonResponse({})
+
+def api_posts(request):
+    return JsonResponse({"posts": []})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = []
+
+==> templates/feed.html <==
+<ul>{% for p in posts %}<li>{{ p.title }}</li>{% endfor %}</ul>
+
+==> templates/detail.html <==
+<h1>{{ post.title }}</h1>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hides draft posts across feed HTML, detail 404, and JSON API","value":"\"Intro to Django\" in client.get(\"/\").text and \"Secret Draft\" not in client.get(\"/\").text and client.get(\"/posts/intro-django/\").status_code == 200 and client.get(\"/posts/secret-draft/\").status_code == 404 and client.get(\"/api/posts/\").json() == {\"posts\": [{\"title\": \"Intro to Django\", \"slug\": \"intro-django\"}]}"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-dj-inventory-models$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Models & Views$cq$, $cq$Combine `ForeignKey` relations, QuerySet filters (`stock__gt=0`), and JSON views to manage a **Warehouse Inventory** API.$cq$, $cq$1. In `models.py`: define `Category` (`name`) and `Sku` (`code`, `stock`, `category = ForeignKey(Category, CASCADE)`).
+2. Seed `tech = Category.objects.create(name="Tech")` with `KB-1` (`stock=5`) and `HD-2` (`stock=0`).
+3. In `views.py`:
+   - `in_stock(request)`: returns `JsonResponse({"codes": [s.code for s in Sku.objects.filter(stock__gt=0)]})`.
+   - `adjust_stock(request, code)`: on `POST`, adds `int(request.POST.get("delta", 0))` to `sku.stock`, calls `sku.save()`, and returns `JsonResponse({"code": sku.code, "stock": sku.stock})`.$cq$, $cq$Use `get_object_or_404(Sku, code=code)` inside `adjust_stock(request, code)`.$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Category(models.Model):
+    name = models.CharField(max_length=60)
+
+class Sku(models.Model):
+    code = models.CharField(max_length=20)
+    stock = models.IntegerField(default=0)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+
+# Seed tech category + KB-1 (stock=5) and HD-2 (stock=0)
+
+==> views.py <==
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from models import Sku
+
+def in_stock(request):
+    return JsonResponse({"codes": []})
+
+def adjust_stock(request, code):
+    return JsonResponse({})
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("inventory/", views.in_stock),
+    path("inventory/<slug:code>/adjust/", views.adjust_stock),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Filters zero stock out initially, then adjusting HD-2 reveals it in /inventory/","value":"client.get(\"/inventory/\").json() == {\"codes\": [\"KB-1\"]} and client.post(\"/inventory/HD-2/adjust/\", {\"delta\": 4}).json() == {\"code\": \"HD-2\", \"stock\": 4} and client.get(\"/inventory/\").json() == {\"codes\": [\"KB-1\", \"HD-2\"]}"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-dj-booking-form$cq$, $cq$mastery$cq$, $cq$Challenge: Validated Room Reservation Form$cq$, $cq$Implement cross-field `clean()` validation on a `forms.Form` and wire it cleanly into a Django endpoint.$cq$, $cq$1. In `forms.py`, build `BookingForm(forms.Form)` with:
+   - `guest = forms.CharField(min_length=2)`
+   - `email = forms.EmailField()`
+   - `nights = forms.IntegerField(min_value=1, max_value=14)`
+   - `vip = forms.BooleanField(required=False)`
+   - Override `clean(self)`: if `self.cleaned_data.get("vip") and self.cleaned_data.get("nights", 0) < 2`, raise `forms.ValidationError("VIP bookings require at least 2 nights.")`. Return `self.cleaned_data`.
+2. In `views.py`, handle `POST /reserve/` returning `201` `{"reserved": guest, "nights": nights}` when valid or `400` `{"errors": form.errors}` when invalid.$cq$, $cq$Check `self.cleaned_data.get("vip")` safely inside `clean(self)`!$cq$, $cq$==> forms.py <==
+from django import forms
+
+# Define BookingForm with guest, email, nights, vip, and clean()
+
+==> views.py <==
+from django.http import JsonResponse
+from forms import BookingForm
+
+def reserve(request):
+    return JsonResponse({}, status=400)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    path("reserve/", views.reserve),
+]$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Enforces field bounds and cross-field VIP minimum nights rule","value":"client.post(\"/reserve/\", {\"guest\": \"Ada\", \"email\": \"ada@hotel.io\", \"nights\": 1, \"vip\": True}).status_code == 400 and client.post(\"/reserve/\", {\"guest\": \"Ada\", \"email\": \"ada@hotel.io\", \"nights\": 3, \"vip\": True}).status_code == 201 and client.post(\"/reserve/\", {\"guest\": \"Sam\", \"email\": \"bad-email\", \"nights\": 2}).status_code == 400"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$dj-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$dj-final-project$cq$, $cq$Final Project: Event Hub App$cq$, $cq$## Final Project: Event Hub App
+Build a multi-file Django **Event Hub** combining:
+- `models.py`: `Event` model (`title`, `city`, `capacity`, `published`)
+- `forms.py`: `BookingForm` with custom `clean_seats` validation (`1 <= seats <= 10`)
+- `templates/base.html` & `templates/events.html`: template inheritance + `{% for %}` loop
+- `views.py` & `urls.py`: `/` HTML event list, `/events/<int:id>/` detail with `get_object_or_404`, `/api/events/` JSON feed, and `/events/<int:id>/book/` validated POST booking!$cq$ from public.courses where slug = $cq$django-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-dj-events$cq$, $cq$project$cq$, $cq$Final Project: Event Hub App$cq$, $cq$Unite everything from **Django Beginner** to build **Event Hub**:
+- `models.py`: `Event` model (`title`, `city`, `capacity`, `published`)
+- `forms.py`: `BookingForm` validating `attendee` (`min_length=2`), `email` (`EmailField`), and `seats` (`1 <= seats <= 10`)
+- `templates/base.html` & `templates/events.html`: template inheritance + `{% for %}` loop
+- `views.py` & `urls.py`:
+  - `GET /` (`name="event-list"`) rendering `"events.html"` for published events
+  - `GET /events/<int:id>/` (`name="event-detail"`) rendering detail via `get_object_or_404`
+  - `GET /api/events/` returning JSON list of published events
+  - `POST /events/<int:id>/book/` validating `BookingForm`, reducing `event.capacity` (400 if insufficient capacity or invalid form), saving, and returning `201` confirmation JSON!$cq$, $cq$Complete all files cleanly:
+1. In `models.py`, finish `Event(models.Model)` and verify the 2 seeded published events + 1 hidden unpublished event (`"Draft Workshop"`).
+2. In `forms.py`, finish `BookingForm(forms.Form)` with `attendee`, `email`, and `seats` (`min_value=1`, `max_value=10`).
+3. In `templates/events.html`, extend `"base.html"` (`{% extends "base.html" %}`) and render `<li>{{ e.title }} ({{ e.city }} · {{ e.capacity }} seats)</li>` inside `<ul>` for `events`.
+4. In `views.py`, implement `event_list`, `event_detail`, `api_events`, and `book_event` cleanly, and wire every route in `urls.py`.$cq$, $cq$In `book_event(request, id)`, check `if form.is_valid():` first, then check `if seats > event.capacity:` returning `400` before updating `event.capacity -= seats; event.save()`.$cq$, $cq$==> models.py <==
+from django.db import models
+
+class Event(models.Model):
+    title = models.CharField(max_length=120)
+    city = models.CharField(max_length=60)
+    capacity = models.IntegerField(default=20)
+    published = models.BooleanField(default=True)
+
+Event.objects.create(title="Django Summit", city="Remote", capacity=15, published=True)
+Event.objects.create(title="ORM Workshop", city="Berlin", capacity=8, published=True)
+Event.objects.create(title="Draft Workshop", city="NYC", capacity=10, published=False)
+
+==> forms.py <==
+from django import forms
+
+class BookingForm(forms.Form):
+    # Define attendee, email, and seats (1..10)
+    pass
+
+==> views.py <==
+from django.http import JsonResponse
+from django.shortcuts import render, get_object_or_404
+from django.views.decorators.http import require_http_methods
+from models import Event
+from forms import BookingForm
+
+def event_list(request):
+    return render(request, "events.html", {"events": []})
+
+def event_detail(request, id):
+    return JsonResponse({})
+
+def api_events(request):
+    return JsonResponse({"events": []})
+
+@require_http_methods(["POST"])
+def book_event(request, id):
+    return JsonResponse({}, status=400)
+
+==> urls.py <==
+from django.urls import path
+import views
+
+urlpatterns = [
+    # Wire "", events/<int:id>/, api/events/, and events/<int:id>/book/
+]
+
+==> templates/base.html <==
+<header>Event Hub</header>
+<main>{% block content %}{% endblock %}</main>
+
+==> templates/events.html <==
+{% extends "base.html" %}
+{% block content %}
+<h1>Upcoming Events</h1>
+<ul></ul>
+{% endblock %}
+
+==> templates/event_detail.html <==
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<p>{{ event.city }} · {{ event.capacity }} seats left</p>
+{% endblock %}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home page renders inherited header and published events only","value":"(lambda t: \"<header>Event Hub</header>\" in t and \"Django Summit (Remote · 15 seats)\" in t and \"Draft Workshop\" not in t)(client.get(\"/\").text)"},{"type":"expr","name":"Detail route returns 200 for published event and 404 for unpublished/missing","value":"client.get(\"/events/2/\").status_code == 200 and \"ORM Workshop\" in client.get(\"/events/2/\").text and client.get(\"/events/3/\").status_code == 404 and client.get(\"/events/99/\").status_code == 404"},{"type":"expr","name":"Booking POST validates form, checks capacity, decrements seats, and updates JSON API","value":"client.get(\"/events/2/book/\").status_code == 405 and client.post(\"/events/2/book/\", {\"attendee\": \"Ada\", \"email\": \"bad\", \"seats\": 2}).status_code == 400 and client.post(\"/events/2/book/\", {\"attendee\": \"Ada\", \"email\": \"ada@py.dev\", \"seats\": 9}).status_code == 400 and client.post(\"/events/2/book/\", {\"attendee\": \"Ada\", \"email\": \"ada@py.dev\", \"seats\": 3}).json() == {\"confirmed\": \"Ada\", \"event\": \"ORM Workshop\", \"remaining\": 5} and client.get(\"/api/events/\").json()[\"events\"][1][\"capacity\"] == 5"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$dj-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$django-intermediate$cq$, $cq$Intermediate Django$cq$, $cq$Django REST Framework, permissions & JWT auth, signals, custom managers and PostgreSQL optimizations.$cq$, $cq$django$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$django$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$django-advanced$cq$, $cq$Django Production Systems$cq$, $cq$Celery background tasks, Redis caching, multi-app architectures and automated pytest suites.$cq$, $cq$django$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$django$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$django-expert$cq$, $cq$Expert Django$cq$, $cq$Custom ORM expressions, async ASGI views, Channels WebSockets and security hardening.$cq$, $cq$django$cq$, $cq$expert$cq$ from public.paths where slug = $cq$django$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$aspnet$cq$, $cq$ASP.NET Core$cq$, $cq$Build fast, strongly typed C# web APIs with .NET Minimal APIs, records, LINQ, Dependency Injection, middleware pipelines, Controllers, DataAnnotations and EF Core.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$aspnet-fundamentals$cq$, $cq$ASP.NET Core Fundamentals$cq$, $cq$C# basics & records, collections & LINQ, Minimal APIs & route groups, Dependency Injection lifetimes, middleware, Controllers, validation, EF Core DbContext, and a Helpdesk API.$cq$, $cq$aspnet$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$aspnet$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$cs-introduction$cq$, $cq$C# Essentials for .NET$cq$, $cq$## C# Essentials for .NET
+- Top-level statements run directly inside `Program.cs`.
+- Print with `Console.WriteLine($"Hello {name}");` using string interpolation (`$"..."`).
+- Modern C# models immutable DTOs concisely with `record`:
+  ```csharp
+  public record Todo(int Id, string Title, bool Done = false);
+  ```
+- Copy a record with changes using `with`: `var updated = todo with { Done = true };`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$cs-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, C# and .NET$cq$, $cq$Modern **.NET** (`Program.cs`) runs top-level statements immediately — no mandatory `class Program { static void Main(...) }` boilerplate needed for small programs or Minimal APIs:
+```csharp
+Console.WriteLine("Hello, .NET!");
+```$cq$, $cq$Write C# statements in `Program.cs` printing two lines:
+1. `ASP.NET Core Ready`
+2. `Welcome to C#`$cq$, $cq$Call `Console.WriteLine("...");` twice in order.$cq$, $cq$// Print both welcome lines with Console.WriteLine$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"ASP.NET Core Ready\\nWelcome to C#"},{"type":"code","name":"Uses Console.WriteLine","value":"/Console\\.WriteLine\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$cs-variables-interpolation$cq$, $cq$theory_practice$cq$, $cq$Types, var & String Interpolation$cq$, $cq$C# is statically typed, yet lets local variables infer their type cleanly via `var`:
+- `string framework = "ASP.NET Core";`
+- `var port = 5000;`
+- `$"Running {framework} on {port}"` interpolates expressions cleanly inside `$"..."` strings
+- Use null-coalescing `??` when working with nullable values (`string?`).$cq$, $cq$In `Program.cs`:
+1. Declare `var appName = "CodeQuest API";`, `int version = 9;`, and `string? region = null;`.
+2. Compute `var activeRegion = region ?? "us-east";`.
+3. Print `$"{appName} v{version} ({activeRegion})"` using string interpolation.$cq$, $cq$Use `region ?? "us-east"` and `Console.WriteLine($"{appName} v{version} ({activeRegion})");`.$cq$, $cq$var appName = "CodeQuest API";
+int version = 9;
+string? region = null;
+
+// Set activeRegion with ?? and print interpolated line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted status string","value":"CodeQuest API v9 (us-east)"},{"type":"code","name":"Uses $ string interpolation and ??","value":"/\\?\\?[\\s\\S]*\\$\"/"},{"type":"expr","name":"Stores expected variables","value":"$var(\"version\") === 9 && $var(\"activeRegion\") === \"us-east\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$cs-records-types$cq$, $cq$theory_practice$cq$, $cq$Records, Enums & with Expressions$cq$, $cq$ASP.NET Core uses C# `record` types heavily for concise DTOs and models, paired with `with` expressions for non-destructive updates:
+```csharp
+public record TodoItem(int Id, string Title, bool Done = false);
+var doneItem = item with { Done = true };
+```$cq$, $cq$1. Define `enum Role { Viewer, Editor, Admin }` and `public record UserDto(int Id, string Name, Role Role = Role.Viewer);`.
+2. Create `var u = new UserDto(1, "Ada");` and `var promoted = u with { Role = Role.Admin };`.
+3. Print `$"{u.Name}: {u.Role}"` on line 1 and `$"{promoted.Name}: {promoted.Role}"` on line 2.$cq$, $cq$Notice `u` remains `Viewer` while `promoted` has `Role = Role.Admin`!$cq$, $cq$enum Role { Viewer, Editor, Admin }
+// Define UserDto record, create u and promoted with Role.Admin, then print both$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints original Viewer and promoted Admin","value":"Ada: Viewer\\nAda: Admin"},{"type":"code","name":"Uses record and with expression","value":"/\\brecord\\s+UserDto[\\s\\S]*\\bwith\\s*\\{/"},{"type":"expr","name":"Original u stays immutable with Viewer role","value":"$var(\"u\").Role === \"Viewer\" && $var(\"promoted\").Role === \"Admin\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$cs-linq$cq$, $cq$Collections and LINQ$cq$, $cq$## Collections & LINQ
+- Collections: `List<T>` (`new()` or `[1, 2, 3]`) and `Dictionary<TKey, TValue>` (`.ContainsKey`, `.TryGetValue(key, out var val)`).
+- Query cleanly with **LINQ**:
+  - `.Where(x => ...)` filters items
+  - `.Select(x => ...)` projects fields
+  - `.OrderBy(x => ...)` / `.OrderByDescending(x => ...)` sorts
+  - `.FirstOrDefault(x => ...)`, `.Any(x => ...)`, `.Count()`, `.Sum(x => ...)`, `.ToList()`$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$cs-lists-dicts$cq$, $cq$theory_practice$cq$, $cq$List<T> and Dictionary<K, V>$cq$, $cq$Two generic collections cover almost all in-memory backend state:
+- `var tags = new List<string> { "dotnet", "api" };` (`tags.Add("cs")`, `tags.Count`)
+- `var scores = new Dictionary<string, int> { ["ada"] = 95 };` (`scores.TryGetValue("ada", out var val)`)$cq$, $cq$1. Create `var tags = new List<string> { "csharp", "web" };` and call `tags.Add("linq");`.
+2. Create `var ports = new Dictionary<string, int> { ["http"] = 80, ["https"] = 443 };`.
+3. Look up `"https"` safely via `ports.TryGetValue("https", out var port)` and print `$"Count={tags.Count}, HTTPS={port}"`.$cq$, $cq$Remember `if (ports.TryGetValue("https", out var port))` binds `port` cleanly in scope!$cq$, $cq$var tags = new List<string> { "csharp", "web" };
+// Add "linq", build ports Dictionary, use TryGetValue("https", out var port), and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Count=3, HTTPS=443","value":"Count=3, HTTPS=443"},{"type":"expr","name":"Tags list has 3 items","value":"$var(\"tags\").length === 3 && $var(\"tags\")[2] === \"linq\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$cs-linq-where-select$cq$, $cq$theory_practice$cq$, $cq$LINQ: Where, Select & FirstOrDefault$cq$, $cq$**LINQ** gives C# expressive, SQL-like query methods on every `List<T>` or `DbSet<T>`:
+- `.Where(x => x.Active)` filters matching items
+- `.Select(x => x.Title)` maps/projects fields
+- `.FirstOrDefault(x => x.Id == 2)` returns the first match or `null`$cq$, $cq$Given `users` of `record Person(int Id, string Name, bool Active)`:
+1. Filter active names into `var activeNames = users.Where(u => u.Active).Select(u => u.Name).ToList();`.
+2. Find `var lin = users.FirstOrDefault(u => u.Name == "Lin");`.
+3. Print `string.Join(", ", activeNames)` on line 1 and `lin?.Name ?? "none"` on line 2.$cq$, $cq$Remember to call `.ToList()` at the end of `.Where(...).Select(...)` when building a concrete `List<string>`.$cq$, $cq$public record Person(int Id, string Name, bool Active);
+
+var users = new List<Person> {
+  new Person(1, "Ada", true),
+  new Person(2, "Lin", false),
+  new Person(3, "Sam", true),
+};
+
+// Compute activeNames and lin, then print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Ada, Sam and Lin","value":"Ada, Sam\\nLin"},{"type":"expr","name":"activeNames contains only Ada and Sam","value":"JSON.stringify($var(\"activeNames\")) === '[\"Ada\",\"Sam\"]'"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$cs-linq-order-agg$cq$, $cq$theory_practice$cq$, $cq$LINQ: OrderBy, Any & Sum$cq$, $cq$Sort and aggregate collections cleanly with LINQ:
+- `.OrderByDescending(x => x.Price)` sorts highest first
+- `.Any(x => x.Stock == 0)` tests if any item matches
+- `.Sum(x => x.Price)` sums projected numbers$cq$, $cq$Given `items` of `record Product(string Name, int Price, int Stock)`:
+1. Compute `var topName = items.OrderByDescending(p => p.Price).First().Name;`.
+2. Compute `var hasOutOfStock = items.Any(p => p.Stock == 0);`.
+3. Compute `var totalValue = items.Sum(p => p.Price * p.Stock);`.
+Print `$"{topName} | Out={hasOutOfStock} | Value={totalValue}"`.$cq$, $cq$Notice `$"{hasOutOfStock}"` prints `True` / `False` in C#!$cq$, $cq$public record Product(string Name, int Price, int Stock);
+
+var items = new List<Product> {
+  new Product("Mouse", 40, 3),
+  new Product("Monitor", 300, 1),
+  new Product("Desk", 200, 0),
+};
+
+// Compute topName, hasOutOfStock, and totalValue, then print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Monitor with Out=True and Value=420","value":"Monitor | Out=True | Value=420"},{"type":"expr","name":"Computed values match LINQ aggregates","value":"$var(\"topName\") === \"Monitor\" && $var(\"hasOutOfStock\") === true && $var(\"totalValue\") === 420"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$cs-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-cs-linq$cq$, $cq$mastery$cq$, $cq$Challenge: Leaderboard LINQ Query$cq$, $cq$Chain `Where`, `OrderByDescending`, `Take`, `Select`, and `Average` into a complete leaderboard report.$cq$, $cq$Given `players` (`record Player(string Name, int Xp, bool Banned)`):
+1. Build `var topTwo = players.Where(p => !p.Banned).OrderByDescending(p => p.Xp).Take(2).Select(p => p.Name).ToList();`.
+2. Compute `var avgValidXp = players.Where(p => !p.Banned).Average(p => p.Xp);`.
+3. Print `string.Join(" > ", topTwo)` on line 1 and `$"Avg: {avgValidXp}"` on line 2.$cq$, $cq$Filter out banned players (`!p.Banned`) BEFORE calling `OrderByDescending` and `Take(2)`.$cq$, $cq$public record Player(string Name, int Xp, bool Banned);
+
+var players = new List<Player> {
+  new Player("Ada", 250, false),
+  new Player("Cheater", 999, true),
+  new Player("Sam", 150, false),
+  new Player("Lin", 350, false),
+};
+
+// Compute topTwo and avgValidXp, then print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Excludes banned player and prints top 2 + average 250","value":"Lin > Ada\\nAvg: 250"},{"type":"expr","name":"Top two contains Lin then Ada","value":"JSON.stringify($var(\"topTwo\")) === '[\"Lin\",\"Ada\"]' && $var(\"avgValidXp\") === 250"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$cs-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$as-minimal$cq$, $cq$Minimal APIs Basics$cq$, $cq$## Minimal APIs Basics
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+app.MapGet("/items/{id}", (int id, string? filter) => Results.Ok(new { id, filter }));
+app.Run();
+```
+- Return typed HTTP status codes via `Results.Ok()`, `Results.Created()`, `Results.NotFound()`, `Results.BadRequest()`, and `Results.NoContent()`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-minimal-hello$cq$, $cq$theory_practice$cq$, $cq$Your First Minimal API$cq$, $cq$**ASP.NET Core Minimal APIs** let you build fast HTTP services right inside `Program.cs` in just a few lines:
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/", () => "Hello, ASP.NET Core!");
+
+app.Run();
+```$cq$, $cq$Complete `Program.cs`:
+1. `GET /` returns `"Welcome to CodeQuest .NET"`.
+2. `GET /health` returns an anonymous JSON object `new { status = "ok", runtime = "dotnet" }`.
+3. Call `app.Run();`.$cq$, $cq$Remember anonymous objects (`new { status = "ok" }`) serialize cleanly to JSON automatically!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Add MapGet for "/" and "/health"
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"GET / returns welcome text","value":"(await $req(\"GET\", \"/\")).status === 200 && (await $req(\"GET\", \"/\")).body === \"Welcome to CodeQuest .NET\""},{"type":"expr","name":"GET /health returns ok JSON","value":"(() => $req(\"GET\", \"/health\").then(r => r.json().status === \"ok\" && r.json().runtime === \"dotnet\"))()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-minimal$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-route-params$cq$, $cq$theory_practice$cq$, $cq$Route Parameters in Minimal APIs$cq$, $cq$Capture dynamic path values using `{name}` in your route template, and declare matching handler parameters:
+```csharp
+app.MapGet("/users/{id}", (int id) => new { id, role = "member" });
+```$cq$, $cq$In `Program.cs`:
+1. `GET /users/{id}` accepts `int id` and returns `new { id, profile = $"User-{id}" }`.
+2. `GET /orgs/{org}/repos/{repo}` accepts `string org, string repo` and returns `$"{org}/{repo}"`.$cq$, $cq$Match handler parameter names (`id`, `org`, `repo`) directly to `{id}`, `{org}`, and `{repo}` in the route template!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Add /users/{id} and /orgs/{org}/repos/{repo}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Extracts integer user ID and string org/repo params","value":"(await $req(\"GET\", \"/users/42\")).json().id === 42 && (await $req(\"GET\", \"/users/42\")).json().profile === \"User-42\" && (await $req(\"GET\", \"/orgs/dotnet/repos/runtime\")).body === \"dotnet/runtime\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-minimal$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-query-strings$cq$, $cq$theory_practice$cq$, $cq$Query Strings in Handlers$cq$, $cq$Any simple handler parameter NOT in the route template is automatically bound from the URL query string (`?q=...&limit=...`):
+```csharp
+app.MapGet("/search", (string? q) => new { query = q ?? "all" });
+```$cq$, $cq$In `Program.cs`, wire `GET /courses` taking `string? level, string? q`:
+- Filter `courses` (`List<Course>`) where `level == null` OR `c.Level == level` (case-insensitive via `c.Level.ToLower() == level.ToLower()`) AND `q == null` OR `c.Title.ToLower().Contains(q.ToLower())`.
+- Return the filtered list via `.ToList()`.$cq$, $cq$Chain `.Where(...)` checks using `string.IsNullOrWhiteSpace(level)` safely!$cq$, $cq$public record Course(int Id, string Title, string Level);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var courses = new List<Course> {
+  new Course(1, "C# Basics", "Beginner"),
+  new Course(2, "EF Core Deep Dive", "Intermediate"),
+  new Course(3, "Minimal APIs", "Beginner"),
+};
+
+// MapGet /courses accepting optional string? level and string? q
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Filters courses cleanly by ?level=beginner and ?q=api","value":"(await $req(\"GET\", \"/courses\")).json().length === 3 && (await $req(\"GET\", \"/courses?level=beginner\")).json().length === 2 && (await $req(\"GET\", \"/courses?level=beginner&q=api\")).json()[0].title === \"Minimal APIs\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-minimal$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$as-results-status$cq$, $cq$theory_practice$cq$, $cq$Typed Results & HTTP Status Codes$cq$, $cq$To return `404 Not Found`, `400 Bad Request`, or `201 Created`, use ASP.NET Core's `Results` factory:
+- `Results.Ok(value)` (`200`)
+- `Results.Created($"/items/{item.Id}", item)` (`201` + `Location` header)
+- `Results.NotFound()` (`404`)
+- `Results.BadRequest(err)` (`400`)$cq$, $cq$In `Program.cs`, implement `GET /books/{id}` reading from `books`:
+- Look up `var book = books.FirstOrDefault(b => b.Id == id);`.
+- Return `Results.NotFound(new { error = "Book not found" })` when `book is null`; otherwise return `Results.Ok(book)`.$cq$, $cq$Use `return book is null ? Results.NotFound(...) : Results.Ok(book);`!$cq$, $cq$public record Book(int Id, string Title);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var books = new List<Book> { new Book(1, "CLR via C#"), new Book(2, "C# in Depth") };
+
+// MapGet /books/{id} returning Results.Ok or Results.NotFound
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Existing ID returns 200 JSON and missing ID returns 404","value":"(await $req(\"GET\", \"/books/2\")).status === 200 && (await $req(\"GET\", \"/books/2\")).json().title === \"C# in Depth\" && (await $req(\"GET\", \"/books/99\")).status === 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-minimal$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-as-minimal$cq$, $cq$mastery$cq$, $cq$Recap: Weather & Forecast Minimal API$cq$, $cq$Combine Minimal API route params, query strings, LINQ filtering, and `Results.Ok` / `Results.NotFound`.$cq$, $cq$In `Program.cs`:
+1. `GET /forecasts`: accepts optional `int? minTemp` filtering `forecasts.Where(f => minTemp is null || f.TempC >= minTemp).ToList()` wrapped in `Results.Ok(...)`.
+2. `GET /forecasts/{city}`: looks up case-insensitive `f.City.ToLower() == city.ToLower()` returning `Results.Ok(hit)` or `Results.NotFound()`.$cq$, $cq$Notice `Results.Ok(...)` and `Results.NotFound()` share a single clean expression body when returning `IResult`!$cq$, $cq$public record Forecast(string City, int TempC);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var forecasts = new List<Forecast> {
+  new Forecast("Seattle", 14),
+  new Forecast("Tokyo", 22),
+  new Forecast("Austin", 31),
+};
+
+// Implement /forecasts and /forecasts/{city}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Filters forecasts by minTemp=20 and looks up city case-insensitively with 404 fallback","value":"(await $req(\"GET\", \"/forecasts?minTemp=20\")).json().length === 2 && (await $req(\"GET\", \"/forecasts/tokyo\")).json().tempC === 22 && (await $req(\"GET\", \"/forecasts/mars\")).status === 404"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$as-minimal$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$as-crud$cq$, $cq$Request Bodies and Route Groups$cq$, $cq$## Request Bodies & Route Groups
+- Handle writes with `app.MapPost`, `app.MapPut`, and `app.MapDelete` — ASP.NET binds JSON bodies cleanly into C# record/class parameters.
+- Group related endpoints under a common prefix using `var group = app.MapGroup("/api/todos");` then `group.MapGet("/", ...)`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-map-post$cq$, $cq$theory_practice$cq$, $cq$POST Bodies & Created()$cq$, $cq$Minimal APIs deserialize incoming JSON request bodies straight into C# records or classes automatically:
+```csharp
+public record CreateNote(string Text);
+app.MapPost("/notes", (CreateNote dto) => Results.Created("/notes/1", dto));
+```$cq$, $cq$In `Program.cs`:
+1. Declare `public record CreateTaskDto(string Title);` and `public record TaskItem(int Id, string Title, bool Done = false);`.
+2. Add `POST /tasks` taking `CreateTaskDto dto`:
+   - If `string.IsNullOrWhiteSpace(dto.Title)`, return `Results.BadRequest(new { error = "Title required" })`.
+   - Otherwise create `var item = new TaskItem(tasks.Count + 1, dto.Title.Trim());`, `tasks.Add(item);`, and return `Results.Created($"/tasks/{item.Id}", item)`.$cq$, $cq$Check `string.IsNullOrWhiteSpace(dto.Title)` before creating and adding `item`!$cq$, $cq$public record CreateTaskDto(string Title);
+public record TaskItem(int Id, string Title, bool Done = false);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var tasks = new List<TaskItem>();
+
+app.MapGet("/tasks", () => Results.Ok(tasks));
+// Add MapPost /tasks
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"POST /tasks rejects blank title with 400 and creates item with 201","value":"(await $req(\"POST\", \"/tasks\", { title: \"\" })).status === 400 && (() => $req(\"POST\", \"/tasks\", { title: \"Learn .NET\" }).then(r => r.status === 201 && r.json().id === 1 && r.headers.location === \"/tasks/1\"))()"},{"type":"expr","name":"GET /tasks lists newly created item","value":"(await $req(\"POST\", \"/tasks\", { title: \"Ship\" }), (await $req(\"GET\", \"/tasks\")).json().some((t) => t.title === \"Ship\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-crud$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-map-put-delete$cq$, $cq$theory_practice$cq$, $cq$PUT Updates & DELETE Removal$cq$, $cq$Complete CRUD endpoints cleanly with `app.MapPut` and `app.MapDelete`:
+- On `PUT`, find the matching item, update it (`item with { ... }` or mutate), and return `Results.Ok(...)` or `Results.NotFound()`.
+- On `DELETE`, remove it and return `Results.NoContent()` (`204`) or `Results.NotFound()`.$cq$, $cq$In `Program.cs`, given seeded `notes`:
+1. `PUT /notes/{id}` taking `(int id, UpdateNote dto)`: replace matching note using `dto.Text` and return `Results.Ok(updated)` (or `Results.NotFound()` if missing).
+2. `DELETE /notes/{id}` taking `int id`: remove matching note (via `RemoveAll`) and return `Results.NoContent()` when removed > 0 or `Results.NotFound()` when 0.$cq$, $cq$Remember `notes.FindIndex` or looping by index lets you swap an immutable `record` inside `notes` cleanly — or `notes.RemoveAll(n => n.Id == id)` returns the deleted count!$cq$, $cq$public record Note(int Id, string Text);
+public record UpdateNote(string Text);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var notes = new List<Note> { new Note(1, "Initial Note") };
+
+app.MapGet("/notes", () => Results.Ok(notes));
+// Add MapPut /notes/{id} and MapDelete /notes/{id}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"PUT updates text and DELETE returns 204 then 404","value":"(await $req(\"PUT\", \"/notes/1\", { text: \"Updated\" })).json().text === \"Updated\" && (await $req(\"PUT\", \"/notes/99\", { text: \"x\" })).status === 404 && (await $req(\"DELETE\", \"/notes/1\")).status === 204 && (await $req(\"DELETE\", \"/notes/1\")).status === 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-crud$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-map-group$cq$, $cq$theory_practice$cq$, $cq$Route Organization With MapGroup$cq$, $cq$Instead of repeating `"/api/v1/items"` on every endpoint, group routes under one prefix with `app.MapGroup("/api/v1/items")`:
+```csharp
+var todos = app.MapGroup("/api/todos");
+todos.MapGet("/", () => Results.Ok(list));
+todos.MapGet("/{id}", (int id) => ...);
+```$cq$, $cq$In `Program.cs`:
+1. Create `var api = app.MapGroup("/api/items");`.
+2. Register `api.MapGet("/", ...)` returning all `items`, and `api.MapGet("/{id}", (int id) => ...)` returning `Results.Ok(item)` or `Results.NotFound()`.$cq$, $cq$Notice paths inside `api` omit `"/api/items"` and start at `"/"` and `"/{id}"`!$cq$, $cq$public record Item(int Id, string Name);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var items = new List<Item> { new Item(1, "Keyboard"), new Item(2, "Monitor") };
+
+// Create MapGroup "/api/items" and map "/" and "/{id}"
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Grouped routes serve /api/items and /api/items/2","value":"(await $req(\"GET\", \"/api/items\")).json().length === 2 && (await $req(\"GET\", \"/api/items/2\")).json().name === \"Monitor\" && (await $req(\"GET\", \"/api/items/9\")).status === 404"},{"type":"code","name":"Uses app.MapGroup","value":"/app\\.MapGroup\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-crud$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-as-crud$cq$, $cq$mastery$cq$, $cq$Challenge: Bookmarks Minimal API$cq$, $cq$Build a full CRUD `/api/bookmarks` service using `MapGroup`, records, validation, and `Results`.$cq$, $cq$In `Program.cs`:
+1. Define `public record Bookmark(int Id, string Title, string Url);` and `public record CreateBookmark(string Title, string Url);`.
+2. Seed `1` bookmark (`Id: 1, Title: "DotNet Docs", Url: "https://learn.microsoft.com"`).
+3. Use `var group = app.MapGroup("/api/bookmarks");`:
+   - `GET /`: returns all bookmarks (`Results.Ok(...)`).
+   - `POST /`: validates non-empty `Title` & `Url` starting with `"http"` (`Results.BadRequest()` if invalid), assigns incrementing ID (`nextId++`), returns `Results.Created($"/api/bookmarks/{b.Id}", b)`.
+   - `DELETE /{id}`: removes by ID and returns `Results.NoContent()` or `Results.NotFound()`.$cq$, $cq$Use `var nextId = 2;` outside the route lambdas so deleted items never cause duplicate IDs!$cq$, $cq$public record Bookmark(int Id, string Title, string Url);
+public record CreateBookmark(string Title, string Url);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var bookmarks = new List<Bookmark> { new Bookmark(1, "DotNet Docs", "https://learn.microsoft.com") };
+var nextId = 2;
+
+// Add MapGroup "/api/bookmarks" with GET /, POST /, DELETE /{id}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Full CRUD lifecycle on /api/bookmarks passes validation, creation, listing, and deletion","value":"(await $req(\"POST\", \"/api/bookmarks\", { title: \"Bad\", url: \"ftp://x\" })).status === 400 && (await $req(\"POST\", \"/api/bookmarks\", { title: \"CodeQuest\", url: \"https://codequest.dev\" })).status === 201 && (await $req(\"GET\", \"/api/bookmarks\")).json().length === 2 && (await $req(\"DELETE\", \"/api/bookmarks/1\")).status === 204 && (await $req(\"DELETE\", \"/api/bookmarks/1\")).status === 404"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$as-crud$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$as-di$cq$, $cq$Dependency Injection$cq$, $cq$## Dependency Injection
+- Register services on `builder.Services` BEFORE `builder.Build()`:
+  - `AddSingleton<IStore, Store>()`: shared across entire app lifetime
+  - `AddScoped<IUnit, Unit>()`: created once per HTTP request
+  - `AddTransient<IClock, Clock>()`: fresh instance per injection
+- Minimal APIs and Controller constructors receive registered services automatically.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-di-services$cq$, $cq$theory_practice$cq$, $cq$Registering Services With DI$cq$, $cq$ASP.NET Core ships a built-in **Dependency Injection (DI)** container on `builder.Services`. Register an interface and implementation before `builder.Build()`, then accept the interface directly in any handler:
+```csharp
+builder.Services.AddSingleton<IGreeter, Greeter>();
+var app = builder.Build();
+app.MapGet("/hi", (IGreeter greeter) => greeter.SayHi());
+```$cq$, $cq$1. Define `interface IClock { string Today(); }` and `class FixedClock : IClock` returning `"2026-12-06"`.
+2. Register `builder.Services.AddSingleton<IClock, FixedClock>();`.
+3. Map `GET /date` accepting `(IClock clock)` and returning `new { date = clock.Today() }`.$cq$, $cq$Register services BEFORE calling `builder.Build()`!$cq$, $cq$public interface IClock {
+  string Today();
+}
+
+// Implement FixedClock : IClock
+
+var builder = WebApplication.CreateBuilder(args);
+// Register IClock -> FixedClock
+var app = builder.Build();
+
+// MapGet /date injecting IClock
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"DI container registers and injects IClock into /date handler","value":"$hasService(\"IClock\") && (await $req(\"GET\", \"/date\")).json().date === \"2026-12-06\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-di$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-di-lifetimes$cq$, $cq$theory_practice$cq$, $cq$DI Lifetimes: Singleton vs Scoped vs Transient$cq$, $cq$Choosing the right DI lifetime controls how often instances are created:
+- **`AddSingleton`**: one shared instance for the entire app lifetime (great for caches or counters)
+- **`AddScoped`**: one fresh instance per HTTP request
+- **`AddTransient`**: brand-new instance every time it's requested$cq$, $cq$1. Keep `class HitCounter` (holds `int Total = 0;` and `Next()` returning `++Total`) and `class RequestTag` (holds `int Seq` or increments static tracker).
+2. Register `HitCounter` as `Singleton` (`AddSingleton<HitCounter>()`) and `RequestContext` as `Scoped` (`AddScoped<RequestContext>()`), where `RequestContext.Hits` starts at `0` on every new request!
+3. Wire `GET /stats`: increment `counter.Next()` and `reqCtx.Mark()`, returning `new { appTotal = counter.Current(), reqCount = reqCtx.Count }`.$cq$, $cq$Notice across two `GET /stats` calls: `appTotal` climbs (`1` → `2`), while `reqCount` stays `1` on each fresh request!$cq$, $cq$public class HitCounter {
+  private int _count = 0;
+  public int Next() { _count++; return _count; }
+  public int Current() => _count;
+}
+
+public class RequestContext {
+  public int Count = 0;
+  public int Mark() { Count++; return Count; }
+}
+
+var builder = WebApplication.CreateBuilder(args);
+// Register HitCounter (Singleton) and RequestContext (Scoped)
+var app = builder.Build();
+
+app.MapGet("/stats", (HitCounter counter, RequestContext reqCtx) => {
+  counter.Next();
+  reqCtx.Mark();
+  return new { appTotal = counter.Current(), reqCount = reqCtx.Count };
+});
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Singleton counter persists across requests while Scoped context resets per request","value":"(await $req(\"GET\", \"/stats\")).json().appTotal === 1 && (() => $req(\"GET\", \"/stats\").then(r => r.json().appTotal === 2 && r.json().reqCount === 1))()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-di$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-service-pattern$cq$, $cq$theory_practice$cq$, $cq$Multi-File Service Layer Pattern$cq$, $cq$Keep `Program.cs` clean by putting business logic in `Services/*.cs` and models in `Models/*.cs`, then wiring them cleanly via constructor or Minimal API injection!$cq$, $cq$1. Complete `Services/QuoteService.cs` with `interface IQuoteService` and `class QuoteService : IQuoteService` exposing `GetQuotes()` and `AddQuote(string text)`.
+2. In `Program.cs`, register `builder.Services.AddSingleton<IQuoteService, QuoteService>();` and wire `GET /quotes` and `POST /quotes`.$cq$, $cq$Check `Services/QuoteService.cs` tab — `QuoteService` can keep an internal `List<Quote>` starting with `"Keep shipping"`.$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register IQuoteService -> QuoteService
+var app = builder.Build();
+
+app.MapGet("/quotes", (IQuoteService svc) => Results.Ok(svc.GetQuotes()));
+app.MapPost("/quotes", (IQuoteService svc, QuoteInput input) => Results.Created("/quotes", svc.AddQuote(input.Text)));
+
+app.Run();
+
+==> Models/Quote.cs <==
+public record Quote(int Id, string Text);
+public record QuoteInput(string Text);
+
+==> Services/QuoteService.cs <==
+public interface IQuoteService {
+  List<Quote> GetQuotes();
+  Quote AddQuote(string text);
+}
+
+// Implement QuoteService : IQuoteService$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Injected QuoteService lists initial quote and persists posted quote","value":"(await $req(\"GET\", \"/quotes\")).json().length === 1 && (await $req(\"POST\", \"/quotes\", { text: \"Clean DI\" })).status === 201 && (await $req(\"GET\", \"/quotes\")).json().length === 2"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$as-di$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-as-di$cq$, $cq$mastery$cq$, $cq$Recap: Dependency-Injected Inventory API$cq$, $cq$Combine `Services/InventoryService.cs` + `Program.cs` constructor/handler DI + `Results` status codes into an injected **Inventory Service**.$cq$, $cq$1. In `Services/InventoryService.cs`: define `IInventoryService` + `InventoryService` with seeded items `("KB-1", 10)` and `("MS-2", 4)`, exposing `Find(string sku)` returning `StockItem?` and `Reserve(string sku, int qty)` returning `bool` (`false` if missing or `qty > Stock`, else decrements `Stock` and returns `true`).
+2. In `Program.cs`: register `IInventoryService` as Singleton and wire `GET /stock/{sku}` (`200` or `404`) and `POST /stock/{sku}/reserve?qty=2` (`200` updated item or `400`).$cq$, $cq$Notice `Reserve` returns `false` cleanly when `qty <= 0` or `qty > item.Stock`!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register IInventoryService -> InventoryService
+var app = builder.Build();
+
+app.MapGet("/stock/{sku}", (string sku, IInventoryService inv) => {
+  var item = inv.Find(sku);
+  return item is null ? Results.NotFound() : Results.Ok(item);
+});
+
+app.MapPost("/stock/{sku}/reserve", (string sku, int qty, IInventoryService inv) => {
+  if (!inv.Reserve(sku, qty)) return Results.BadRequest(new { error = "Insufficient stock" });
+  return Results.Ok(inv.Find(sku));
+});
+
+app.Run();
+
+==> Services/InventoryService.cs <==
+public class StockItem {
+  public string Sku { get; set; } = "";
+  public int Stock { get; set; }
+}
+
+public interface IInventoryService {
+  StockItem? Find(string sku);
+  bool Reserve(string sku, int qty);
+}
+
+// Implement InventoryService$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reserves valid qty (10 -> 7), blocks over-reserve (400), and returns 404 for unknown SKU","value":"(await $req(\"GET\", \"/stock/UNKNOWN\")).status === 404 && (await $req(\"POST\", \"/stock/KB-1/reserve?qty=3\")).json().stock === 7 && (await $req(\"POST\", \"/stock/KB-1/reserve?qty=20\")).status === 400"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$as-di$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$as-middleware$cq$, $cq$Middleware Pipeline$cq$, $cq$## Middleware Pipeline
+- Register inline middleware with `app.Use(async (context, next) => { ... await next(); });`.
+- Each middleware runs in registration order on the way IN, then after `await next()` on the way OUT.
+- Short-circuit bad/unauthenticated requests cleanly by setting `context.Response.StatusCode = 401` and skipping `await next()`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-middleware-use$cq$, $cq$theory_practice$cq$, $cq$Middleware With app.Use$cq$, $cq$Middleware forms an execution pipeline around your endpoints. Register custom middleware cleanly using `app.Use(async (context, next) => { ... await next(); });`:
+- Set response headers before or after `await next()`
+- Read `context.Request.Method` and `context.Request.Path`$cq$, $cq$In `Program.cs`:
+1. Register middleware calling `context.Response.Headers["X-Served-By"] = "AspNetCore";` and `await next();`.
+2. Add `app.MapGet("/hello", () => "Hi Middleware");`.$cq$, $cq$Place `app.Use(...)` BEFORE your route handlers cleanly!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Add app.Use middleware setting X-Served-By header
+
+app.MapGet("/hello", () => "Hi Middleware");
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Middleware attaches x-served-by header alongside endpoint response","value":"(() => $req(\"GET\", \"/hello\").then(r => r.headers[\"x-served-by\"] === \"AspNetCore\" && r.body === \"Hi Middleware\"))()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-middleware-order$cq$, $cq$theory_practice$cq$, $cq$Pipeline Order & Short-Circuiting$cq$, $cq$Middleware runs in the exact order registered on `app`. Any middleware can **short-circuit** the pipeline by setting `StatusCode` and skipping `await next()` — for example, checking an `X-Api-Key` header!$cq$, $cq$In `Program.cs`:
+1. First `app.Use`: trace header `context.Response.Headers["X-Step-1"] = "ok"; await next();`.
+2. Second `app.Use`: guard `/admin`: if `context.Request.Path == "/admin"` and `!context.Request.Headers.TryGetValue("x-api-key", out var key) || key != "secret"`, set `context.Response.StatusCode = 401; await context.Response.WriteAsync("Unauthorized"); return;`. Otherwise call `await next();`.
+3. Map `GET /public` (`"Public OK"`) and `GET /admin` (`"Admin OK"`).$cq$, $cq$Compare lowercase `"x-api-key"` cleanly on `context.Request.Headers`!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Register X-Step-1 middleware and /admin API-key guard middleware
+
+app.MapGet("/public", () => "Public OK");
+app.MapGet("/admin", () => "Admin OK");
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"/public passes while /admin requires x-api-key: secret","value":"(await $req(\"GET\", \"/public\")).body === \"Public OK\" && (await $req(\"GET\", \"/admin\")).status === 401 && (await $req(\"GET\", \"/admin\", null, { \"x-api-key\": \"secret\" })).status === 200 && (await $req(\"GET\", \"/admin\", null, { \"x-api-key\": \"secret\" })).body === \"Admin OK\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-error-middleware$cq$, $cq$theory_practice$cq$, $cq$Exception-Handling Middleware$cq$, $cq$Wrap `await next()` inside a `try / catch` in an outer error middleware so unhandled exceptions across ANY downstream route return clean JSON `500` instead of crashing!$cq$, $cq$In `Program.cs`:
+1. Add outer `app.Use` wrapping `await next();` in `try { await next(); } catch (Exception ex) { context.Response.StatusCode = 500; await context.Response.WriteAsync($"{{\"error\":\"{ex.Message}\"}}"); }`.
+2. Map `GET /boom` throwing `new InvalidOperationException("Database offline")` and `GET /ok` returning `"Healthy"`.$cq$, $cq$Notice `try { await next(); } catch (Exception ex)` catches downstream errors cleanly!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Add exception-catching middleware around await next()
+
+app.MapGet("/ok", () => "Healthy");
+app.MapGet("/boom", () => {
+  throw new InvalidOperationException("Database offline");
+});
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Catches thrown exception into HTTP 500 JSON error while /ok returns 200","value":"(await $req(\"GET\", \"/ok\")).status === 200 && (await $req(\"GET\", \"/boom\")).status === 500 && (await $req(\"GET\", \"/boom\")).json().error === \"Database offline\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$as-middleware$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$as-controllers$cq$, $cq$Controllers and Model Binding$cq$, $cq$## Controllers & Model Binding
+- Subclass `ControllerBase` with `[ApiController]` and `[Route("api/[controller]")]`, and enable with `builder.Services.AddControllers();` + `app.MapControllers();`.
+- Decorate actions with `[HttpGet]`, `[HttpGet("{id}")]`, `[HttpPost]`, `[HttpPut("{id}")]`, `[HttpDelete("{id}")]`.
+- Bind parameters explicitly with `[FromRoute]`, `[FromQuery]`, and `[FromBody]`, and return `Ok()`, `Created(...)`, `NotFound()`, `BadRequest()`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-controller-base$cq$, $cq$theory_practice$cq$, $cq$ApiController & Route Attributes$cq$, $cq$Beyond Minimal APIs, ASP.NET Core supports structured **Controllers** subclassing `ControllerBase`:
+```csharp
+[ApiController]
+[Route("api/[controller]")]
+public class HealthController : ControllerBase {
+  [HttpGet]
+  public IActionResult Check() => Ok(new { ok = true });
+}
+```
+Notice `[controller]` is replaced automatically with `"health"`. Wire controllers in `Program.cs` with `builder.Services.AddControllers();` and `app.MapControllers();`.$cq$, $cq$1. In `Controllers/ProductsController.cs`, add `[ApiController]`, `[Route("api/[controller]")]`, and `public class ProductsController : ControllerBase` with `[HttpGet] public IActionResult GetAll()` returning `Ok(new { count = 2, category = "hardware" })`.
+2. In `Program.cs`, ensure `builder.Services.AddControllers();` and `app.MapControllers();` are wired.$cq$, $cq$Notice `ProductsController` maps `[controller]` -> `"products"`, so `[HttpGet]` serves `GET /api/products`!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register controllers
+var app = builder.Build();
+// Map controllers
+app.Run();
+
+==> Controllers/ProductsController.cs <==
+// Add [ApiController], [Route("api/[controller]")], class ProductsController : ControllerBase$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Controller responds at /api/products with JSON ok payload","value":"(await $req(\"GET\", \"/api/products\")).status === 200 && (await $req(\"GET\", \"/api/products\")).json().category === \"hardware\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-controllers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-controller-verbs$cq$, $cq$theory_practice$cq$, $cq$HTTP Verbs & ActionResults in Controllers$cq$, $cq$Inside a `ControllerBase`, decorate actions with `[HttpGet("{id}")]`, `[HttpPost]`, `[HttpPut("{id}")]`, and `[HttpDelete("{id}")]`, and return `Ok(...)`, `Created(...)`, `NotFound()`, or `NoContent()`.$cq$, $cq$Complete `UsersController` in `Controllers/UsersController.cs`:
+1. Keep static/shared list `_users = new List<User> { new User(1, "Ada"), new User(2, "Lin") }` (marked `static` so requests share state across controller instances!).
+2. Implement:
+   - `[HttpGet]` `GetAll()` returning `Ok(_users)`.
+   - `[HttpGet("{id}")]` `GetById(int id)` returning `Ok(user)` or `NotFound()`.
+   - `[HttpPost]` `Create([FromBody] CreateUserDto dto)` appending a new `User` and returning `Created($"/api/users/{u.Id}", u)`.$cq$, $cq$Notice controller instances are created per request, so `private static readonly List<User> _users` keeps items alive across requests when not using a DI service!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Controllers/UsersController.cs <==
+public record User(int Id, string Name);
+public record CreateUserDto(string Name);
+
+[ApiController]
+[Route("api/[controller]")]
+public class UsersController : ControllerBase {
+  private static readonly List<User> _users = new List<User> {
+    new User(1, "Ada"),
+    new User(2, "Lin"),
+  };
+
+  // Add [HttpGet], [HttpGet("{id}")], and [HttpPost]
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Controller GET, GET {id}, 404, and POST 201 all succeed","value":"(await $req(\"GET\", \"/api/users\")).json().length === 2 && (await $req(\"GET\", \"/api/users/2\")).json().name === \"Lin\" && (await $req(\"GET\", \"/api/users/99\")).status === 404 && (await $req(\"POST\", \"/api/users\", { name: \"Sam\" })).status === 201"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-controllers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-from-bindings$cq$, $cq$theory_practice$cq$, $cq$Model Binding ([FromRoute], [FromQuery], [FromBody])$cq$, $cq$Explicit binding attributes clarify exactly where each controller parameter comes from:
+- `[FromRoute]`: URL segments (`{org}`)
+- `[FromQuery]`: query strings (`?limit=5`)
+- `[FromBody]`: JSON request payload$cq$, $cq$In `Controllers/ReportsController.cs`:
+1. Add `[HttpPost("{org}/export")]` action `Export([FromRoute] string org, [FromQuery] string? format, [FromBody] ExportOptions opts)`.
+2. Return `Ok(new { org, format = format ?? "csv", includeArchived = opts.IncludeArchived })`.$cq$, $cq$Make sure `[FromRoute] string org`, `[FromQuery] string? format`, and `[FromBody] ExportOptions opts` match the request URL & JSON keys!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Controllers/ReportsController.cs <==
+public record ExportOptions(bool IncludeArchived);
+
+[ApiController]
+[Route("api/[controller]")]
+public class ReportsController : ControllerBase {
+  // Add [HttpPost("{org}/export")] action using [FromRoute], [FromQuery], [FromBody]
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Binds route, query, and JSON body cleanly","value":"(() => $req(\"POST\", \"/api/reports/acme/export?format=json\", { includeArchived: true }).then(r => r.status === 200 && r.json().org === \"acme\" && r.json().format === \"json\" && r.json().includeArchived === true))()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-controllers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-as-controllers$cq$, $cq$mastery$cq$, $cq$Challenge: Controller With Injected Service$cq$, $cq$Best practice keeps controllers thin by injecting a service via **constructor injection** (`public NotesController(INotesService svc)`).$cq$, $cq$1. In `Services/NotesService.cs`, keep `INotesService` and `NotesService` (`GetAll()`, `Add(string text)`).
+2. In `Program.cs`, register `AddSingleton<INotesService, NotesService>()`, `AddControllers()`, and `MapControllers()`.
+3. In `Controllers/NotesController.cs`, inject `INotesService` in `NotesController`'s constructor (`_notes = notes;`), and wire `[HttpGet]` and `[HttpPost]`.$cq$, $cq$Notice constructor injection (`public NotesController(INotesService notes)`) resolves `INotesService` automatically on every request!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register INotesService and AddControllers
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Services/NotesService.cs <==
+public record NoteDto(int Id, string Text);
+public record CreateNoteDto(string Text);
+
+public interface INotesService {
+  List<NoteDto> GetAll();
+  NoteDto Add(string text);
+}
+
+public class NotesService : INotesService {
+  private readonly List<NoteDto> _items = new List<NoteDto> { new NoteDto(1, "Controller DI") };
+  public List<NoteDto> GetAll() => _items;
+  public NoteDto Add(string text) {
+    var n = new NoteDto(_items.Count + 1, text);
+    _items.Add(n);
+    return n;
+  }
+}
+
+==> Controllers/NotesController.cs <==
+[ApiController]
+[Route("api/[controller]")]
+public class NotesController : ControllerBase {
+  // Inject INotesService via constructor and wire [HttpGet] and [HttpPost]
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Constructor-injected NotesService serves GET and persists POST","value":"(await $req(\"GET\", \"/api/notes\")).json().length === 1 && (await $req(\"POST\", \"/api/notes\", { text: \"Clean Layers\" })).status === 201 && (await $req(\"GET\", \"/api/notes\")).json().length === 2"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$as-controllers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$as-data$cq$, $cq$Validation, EF Core and Async$cq$, $cq$## Validation, EF Core & Async
+- Validate DTOs declaratively with `[Required]`, `[StringLength(100, MinimumLength = 3)]`, `[Range(1, 5)]`, `[EmailAddress]` and check `ModelState.IsValid`.
+- Define a `DbContext` with `DbSet<T>` properties and register `builder.Services.AddDbContext<AppDbContext>();` to inject `AppDbContext db` directly into endpoints!$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-data-annotations$cq$, $cq$theory_practice$cq$, $cq$DataAnnotations & ModelState Validation$cq$, $cq$Annotate C# DTO classes with `[Required]`, `[StringLength(50, MinimumLength = 3)]`, `[Range(1, 5)]`, and `[EmailAddress]` — then check `if (!ModelState.IsValid) return BadRequest(ModelState);` inside your controller!$cq$, $cq$1. In `Models/ReviewInput.cs`: annotate `Reviewer` with `[Required]` and `[StringLength(40, MinimumLength = 2)]`, `Email` with `[Required]` and `[EmailAddress]`, and `Rating` with `[Range(1, 5)]`.
+2. In `Controllers/ReviewsController.cs`: check `if (!ModelState.IsValid) return BadRequest(ModelState.Errors);`, otherwise return `Created("/api/reviews", dto)`.$cq$, $cq$Put each attribute cleanly right above its property inside `public class ReviewInput`.$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Models/ReviewInput.cs <==
+public class ReviewInput {
+  public string Reviewer { get; set; } = "";
+  public string Email { get; set; } = "";
+  public int Rating { get; set; }
+}
+
+==> Controllers/ReviewsController.cs <==
+[ApiController]
+[Route("api/[controller]")]
+public class ReviewsController : ControllerBase {
+  [HttpPost]
+  public IActionResult Submit([FromBody] ReviewInput dto) {
+    // Check ModelState.IsValid
+    return Created("/api/reviews", dto);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects invalid email or out-of-range rating with 400 and accepts valid DTO with 201","value":"(await $req(\"POST\", \"/api/reviews\", { reviewer: \"A\", email: \"bad\", rating: 9 })).status === 400 && (await $req(\"POST\", \"/api/reviews\", { reviewer: \"Ada\", email: \"ada@dotnet.org\", rating: 5 })).status === 201"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-dbcontext$cq$, $cq$theory_practice$cq$, $cq$EF Core DbContext & DbSet<T>$cq$, $cq$**Entity Framework Core (EF Core)** maps your C# entity classes (`Todo`) to tables via a `DbContext` holding `DbSet<Todo>` properties:
+```csharp
+public class AppDbContext : DbContext {
+  public DbSet<Todo> Todos { get; set; }
+}
+```
+Register with `builder.Services.AddDbContext<AppDbContext>();` and call `.Add(entity)` + `.SaveChanges()`.$cq$, $cq$1. In `Data/AppDbContext.cs`: define `class AppDbContext : DbContext` with `public DbSet<Todo> Todos { get; set; }`.
+2. In `Program.cs`: register `builder.Services.AddDbContext<AppDbContext>();`, then map `GET /todos` (`db.Todos.ToList()`) and `POST /todos` (`db.Todos.Add(todo); db.SaveChanges(); return Results.Created(...)`).$cq$, $cq$Calling `db.Todos.Add(todo)` assigns an incremental `Id` cleanly!$cq$, $cq$==> Models/Todo.cs <==
+public class Todo {
+  public int Id { get; set; }
+  public string Title { get; set; } = "";
+  public bool Done { get; set; }
+}
+
+==> Data/AppDbContext.cs <==
+// Define class AppDbContext : DbContext with DbSet<Todo> Todos
+
+==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register AppDbContext
+var app = builder.Build();
+
+// Add GET /todos and POST /todos using AppDbContext db
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"DbContext persists new Todo with auto-assigned Id and returns via GET","value":"(await $req(\"POST\", \"/todos\", { title: \"Configure EF Core\" })).status === 201 && (await $req(\"GET\", \"/todos\")).json()[0].id === 1 && (await $req(\"GET\", \"/todos\")).json()[0].title === \"Configure EF Core\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-dbset-linq$cq$, $cq$theory_practice$cq$, $cq$Querying, Updating & Deleting With DbSet<T>$cq$, $cq$Once your entities live in a `DbSet<T>`, query and mutate records cleanly using:
+- `db.Products.Find(id)` -> finds by primary key or returns `null`
+- `db.Products.Where(p => p.InStock).OrderBy(p => p.Name).ToList()`
+- `db.Products.Remove(entity); db.SaveChanges();`$cq$, $cq$In `Program.cs` (given seeded `StoreContext`):
+1. `GET /products`: filter `InStock` (`?inStock=true` only returns `p.InStock`) and order by `Name`.
+2. `GET /products/{id}`: look up `db.Products.Find(id)`, return `Ok` or `NotFound`.
+3. `DELETE /products/{id}`: find by ID, return `NotFound` if null, else `db.Products.Remove(item); db.SaveChanges(); return Results.NoContent();`.$cq$, $cq$Notice `db.Products.Find(id)` checks the entity's `Id` property cleanly!$cq$, $cq$==> Models/Product.cs <==
+public class Product {
+  public int Id { get; set; }
+  public string Name { get; set; } = "";
+  public bool InStock { get; set; }
+}
+
+==> Data/StoreContext.cs <==
+public class StoreContext : DbContext {
+  public DbSet<Product> Products { get; set; }
+}
+
+==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<StoreContext>();
+var app = builder.Build();
+
+var seedDb = app.Services.GetService(typeof(StoreContext));
+// Handler logic below:
+
+app.MapGet("/products", (StoreContext db, bool? inStock) => {
+  return Results.Ok(db.Products.ToList());
+});
+
+app.MapPost("/products", (StoreContext db, Product p) => {
+  db.Products.Add(p);
+  db.SaveChanges();
+  return Results.Created($"/products/{p.Id}", p);
+});
+
+// Add GET /products/{id} and DELETE /products/{id}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"DbSet adds, filters inStock, finds by ID, and deletes cleanly","value":"(await $req(\"POST\", \"/products\", { name: \"Keyboard\", inStock: true })).status === 201 && (await $req(\"POST\", \"/products\", { name: \"Stand\", inStock: false })).status === 201 && (await $req(\"GET\", \"/products?inStock=true\")).json().length === 1 && (await $req(\"GET\", \"/products/1\")).json().name === \"Keyboard\" && (await $req(\"DELETE\", \"/products/1\")).status === 204 && (await $req(\"GET\", \"/products/1\")).status === 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$as-async-handlers$cq$, $cq$theory_practice$cq$, $cq$Async Endpoints & SaveChangesAsync$cq$, $cq$Database and I/O calls shouldn't block worker threads. Use `async` handlers with `await db.SaveChangesAsync()` (or `await Task.CompletedTask`) cleanly in both Minimal APIs and Controllers!$cq$, $cq$1. Define `LogContext : DbContext` with `DbSet<AuditEntry> Entries`.
+2. Wire `POST /audit` as an `async` handler taking `(LogContext db, AuditEntry entry)`:
+   - Reject blank `entry.Action` (`Results.BadRequest()`).
+   - Call `db.Entries.Add(entry); await db.SaveChangesAsync();` and return `Results.Created($"/audit/{entry.Id}", entry)`.
+3. Wire `GET /audit` returning `Results.Ok(db.Entries.ToList())`.$cq$, $cq$Mark the route lambda `async (LogContext db, AuditEntry entry) => { ... }` and call `await db.SaveChangesAsync();`!$cq$, $cq$==> Models/AuditEntry.cs <==
+public class AuditEntry {
+  public int Id { get; set; }
+  public string Action { get; set; } = "";
+}
+
+==> Data/LogContext.cs <==
+public class LogContext : DbContext {
+  public DbSet<AuditEntry> Entries { get; set; }
+}
+
+==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<LogContext>();
+var app = builder.Build();
+
+app.MapGet("/audit", (LogContext db) => Results.Ok(db.Entries.ToList()));
+// Add async POST /audit calling await db.SaveChangesAsync()
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses async and await SaveChangesAsync","value":"/\\basync\\b[\\s\\S]*await\\s+db\\.SaveChangesAsync/"},{"type":"expr","name":"Async POST saves entry and GET lists it","value":"(await $req(\"POST\", \"/audit\", { action: \"\" })).status === 400 && (await $req(\"POST\", \"/audit\", { action: \"UserLogin\" })).status === 201 && (await $req(\"GET\", \"/audit\")).json()[0].action === \"UserLogin\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-as-data$cq$, $cq$mastery$cq$, $cq$Recap: Validated Member Directory$cq$, $cq$Unite **DataAnnotations** validation, a **DbContext**, and a **Controller** into a clean Member Directory API.$cq$, $cq$1. In `Models/Member.cs`: add `[Required]`, `[StringLength(50, MinimumLength = 2)]` on `Name`, and `[Required]`, `[EmailAddress]` on `Email`.
+2. In `Controllers/MembersController.cs`:
+   - Inject `DirectoryContext _db` via constructor.
+   - `[HttpGet]` returns `Ok(_db.Members.ToList())`.
+   - `[HttpPost]` validates `ModelState.IsValid` (400 if invalid), adds `_db.Members.Add(member); _db.SaveChanges();`, and returns `Created($"/api/members/{member.Id}", member)`.$cq$, $cq$Notice `AddDbContext<DirectoryContext>()` registers `DirectoryContext` in DI so `MembersController`'s constructor receives it automatically!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<DirectoryContext>();
+builder.Services.AddControllers();
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Models/Member.cs <==
+public class Member {
+  public int Id { get; set; }
+  public string Name { get; set; } = "";
+  public string Email { get; set; } = "";
+}
+
+==> Data/DirectoryContext.cs <==
+public class DirectoryContext : DbContext {
+  public DbSet<Member> Members { get; set; }
+}
+
+==> Controllers/MembersController.cs <==
+[ApiController]
+[Route("api/[controller]")]
+public class MembersController : ControllerBase {
+  // Inject DirectoryContext and implement [HttpGet] and validated [HttpPost]
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects bad member data (400), persists valid member (201), and lists via GET","value":"(await $req(\"POST\", \"/api/members\", { name: \"A\", email: \"nope\" })).status === 400 && (await $req(\"POST\", \"/api/members\", { name: \"Ada\", email: \"ada@dotnet.dev\" })).status === 201 && (await $req(\"GET\", \"/api/members\")).json()[0].id === 1"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$as-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$as-project-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading (ASP.NET Core)
+- Trace startup in `Program.cs`: DI registrations → middleware ordering → Minimal APIs / `MapControllers()`.
+- Watch for wrong DI lifetimes (request state in a Singleton), reversed middleware order, or missing null checks before `Results.NotFound()`.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$as-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Service & Endpoint App$cq$, $cq$Explore an existing ASP.NET Core project split across `Models/Course.cs`, `Services/CourseStore.cs`, and `Program.cs`. Follow DI registrations in `Program.cs` down to the service implementation before wiring the missing endpoint.$cq$, $cq$In `Program.cs`, `ICourseStore` is registered as a Singleton and `GET /api/courses` already works. Add the missing `GET /api/courses/{id}` endpoint returning `Results.Ok(course)` or `Results.NotFound()`.$cq$, $cq$Notice `CourseStore` already implements `Find(int id)` returning `Course?`!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<ICourseStore, CourseStore>();
+var app = builder.Build();
+
+app.MapGet("/api/courses", (ICourseStore store) => Results.Ok(store.All()));
+// Add MapGet /api/courses/{id}
+
+app.Run();
+
+==> Models/Course.cs <==
+public record Course(int Id, string Title, string Level);
+
+==> Services/CourseStore.cs <==
+public interface ICourseStore {
+  List<Course> All();
+  Course? Find(int id);
+}
+
+public class CourseStore : ICourseStore {
+  private readonly List<Course> _items = new List<Course> {
+    new Course(1, "Minimal APIs", "Beginner"),
+    new Course(2, "EF Core Patterns", "Intermediate"),
+  };
+  public List<Course> All() => _items;
+  public Course? Find(int id) => _items.FirstOrDefault(c => c.Id == id);
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns course 2 and 404 for unknown ID","value":"(await $req(\"GET\", \"/api/courses\")).json().length === 2 && (await $req(\"GET\", \"/api/courses/2\")).json().title === \"EF Core Patterns\" && (await $req(\"GET\", \"/api/courses/99\")).status === 404"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$as-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$as-reading-2$cq$, $cq$theory_practice$cq$, $cq$Fix the DI Lifetime & Missing 404 Bug$cq$, $cq$This broken API registers `NoteStore` as `AddTransient` — wiping out created notes on every new request! It also returns `200 null` instead of `404 NotFound` when an ID doesn't exist.$cq$, $cq$Fix both bugs in `Program.cs`:
+1. Change `builder.Services.AddTransient<NoteStore>();` to `builder.Services.AddSingleton<NoteStore>();`.
+2. In `GET /notes/{id}`: return `Results.NotFound()` when `note is null` instead of `Results.Ok(note)`.$cq$, $cq$Only changing those two lines makes posted notes persist across requests and unknown IDs return `404`!$cq$, $cq$public record NoteItem(int Id, string Body);
+public record CreateBody(string Body);
+
+public class NoteStore {
+  private readonly List<NoteItem> _notes = new List<NoteItem>();
+  public NoteItem Add(string body) {
+    var n = new NoteItem(_notes.Count + 1, body);
+    _notes.Add(n);
+    return n;
+  }
+  public NoteItem? Get(int id) => _notes.FirstOrDefault(n => n.Id == id);
+}
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddTransient<NoteStore>();
+var app = builder.Build();
+
+app.MapPost("/notes", (NoteStore store, CreateBody dto) => Results.Created("/notes", store.Add(dto.Body)));
+app.MapGet("/notes/{id}", (NoteStore store, int id) => {
+  var note = store.Get(id);
+  return Results.Ok(note);
+});
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Posted note persists across requests and missing ID returns 404","value":"(await $req(\"POST\", \"/notes\", { body: \"Remember DI lifetimes\" })).status === 201 && (await $req(\"GET\", \"/notes/1\")).status === 200 && (await $req(\"GET\", \"/notes/1\")).json().body === \"Remember DI lifetimes\" && (await $req(\"GET\", \"/notes/99\")).status === 404"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$as-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$as-reading-3$cq$, $cq$theory_practice$cq$, $cq$Refactor Repeated Routes With MapGroup$cq$, $cq$This working API repeats `"/api/v1/todos"` across all three route mappings. Group them cleanly under `var group = app.MapGroup("/api/v1/todos");` without altering any endpoint behavior!$cq$, $cq$Refactor `Program.cs` to use `var api = app.MapGroup("/api/v1/todos");` and move `MapGet`, `MapPost`, and `MapDelete` onto `api` (`"/"` and `"/{id}"`).$cq$, $cq$Remember paths on `api` omit `"/api/v1/todos"` completely!$cq$, $cq$public record TaskDto(int Id, string Title);
+public record NewTaskDto(string Title);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var items = new List<TaskDto> { new TaskDto(1, "Refactor API") };
+
+app.MapGet("/api/v1/todos", () => Results.Ok(items));
+app.MapPost("/api/v1/todos", (NewTaskDto dto) => {
+  var item = new TaskDto(items.Count + 1, dto.Title);
+  items.Add(item);
+  return Results.Created($"/api/v1/todos/{item.Id}", item);
+});
+app.MapDelete("/api/v1/todos/{id}", (int id) => items.RemoveAll(x => x.Id == id) > 0 ? Results.NoContent() : Results.NotFound());
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses app.MapGroup(\"/api/v1/todos\")","value":"/app\\.MapGroup\\s*\\(\\s*[\"']\\/api\\/v1\\/todos[\"']\\s*\\)/"},{"type":"expr","name":"All grouped endpoints continue serving /api/v1/todos cleanly","value":"(await $req(\"GET\", \"/api/v1/todos\")).json().length === 1 && (await $req(\"POST\", \"/api/v1/todos\", { title: \"Ship\" })).status === 201 && (await $req(\"DELETE\", \"/api/v1/todos/1\")).status === 204"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$as-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$as-reading-4$cq$, $cq$theory_practice$cq$, $cq$Add Middleware Auth Guard to Existing API$cq$, $cq$Instead of copying token checks into every endpoint, add one auth guard middleware protecting write verbs (`POST`, `DELETE`) while leaving read-only `GET` endpoints public!$cq$, $cq$In `Program.cs`, insert `app.Use(async (context, next) => { ... });` before the routes:
+- If `context.Request.Method != "GET"` and `(!context.Request.Headers.TryGetValue("authorization", out var token) || token != "Bearer dev-secret")`, set `context.Response.StatusCode = 401; await context.Response.WriteAsync("Unauthorized"); return;`.
+- Otherwise call `await next();`.$cq$, $cq$Notice `GET /articles` keeps working anonymously while `POST /articles` requires header `"authorization": "Bearer dev-secret"`.$cq$, $cq$public record Article(int Id, string Title);
+public record CreateArticle(string Title);
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var list = new List<Article> { new Article(1, "Public Post") };
+
+// Add auth guard middleware for non-GET requests
+
+app.MapGet("/articles", () => Results.Ok(list));
+app.MapPost("/articles", (CreateArticle dto) => {
+  var a = new Article(list.Count + 1, dto.Title);
+  list.Add(a);
+  return Results.Created($"/articles/{a.Id}", a);
+});
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Allows anonymous GET, blocks unauthorized POST with 401, and allows authorized POST","value":"(await $req(\"GET\", \"/articles\")).status === 200 && (await $req(\"POST\", \"/articles\", { title: \"Blocked\" })).status === 401 && (await $req(\"POST\", \"/articles\", { title: \"Allowed\" }, { authorization: \"Bearer dev-secret\" })).status === 201"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$as-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$as-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges (ASP.NET Core)
+Combine Minimal APIs, DI lifetimes, middleware short-circuiting, records, and LINQ queries into real backend services.$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-as-url-shortener$cq$, $cq$mastery$cq$, $cq$Challenge: URL Shortener Service$cq$, $cq$Combine `Dictionary<string, string>`, DI `Singleton`, Minimal API validation, and `Results` into a **URL Shortener Service**.$cq$, $cq$1. Implement `ShortenerService` (registered Singleton) with `Create(string targetUrl)` returning a code (`"s" + (_urls.Count + 1)`) and `Resolve(string code)` returning `string?`.
+2. In `Program.cs`:
+   - `POST /shorten` taking `ShortenInput(string Url)`: return `Results.BadRequest()` unless `dto.Url.StartsWith("http")`; otherwise `Results.Created($"/go/{code}", new { code, url = dto.Url })`.
+   - `GET /go/{code}`: return `Results.Ok(new { code, url = target })` if found, else `Results.NotFound()`.$cq$, $cq$Use `TryGetValue(code, out var val)` inside `ShortenerService.Resolve(string code)`.$cq$, $cq$public record ShortenInput(string Url);
+
+public class ShortenerService {
+  private readonly Dictionary<string, string> _urls = new Dictionary<string, string>();
+  public string Create(string targetUrl) => "";
+  public string? Resolve(string code) => null;
+}
+
+var builder = WebApplication.CreateBuilder(args);
+// Register ShortenerService and build
+var app = builder.Build();
+
+// Add POST /shorten and GET /go/{code}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shortens valid URL, rejects invalid URL (400), and resolves /go/{code} + 404","value":"(await $req(\"POST\", \"/shorten\", { url: \"not-a-url\" })).status === 400 && (() => $req(\"POST\", \"/shorten\", { url: \"https://dotnet.microsoft.com\" }).then(r => r.status === 201 && r.json().code === \"s1\"))() && (await $req(\"GET\", \"/go/s1\")).json().url === \"https://dotnet.microsoft.com\" && (await $req(\"GET\", \"/go/none\")).status === 404"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$as-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-as-middleware-rate$cq$, $cq$mastery$cq$, $cq$Challenge: API Rate Limiter Middleware$cq$, $cq$Protect API endpoints from burst traffic by tracking per-path request counts inside middleware and rejecting excess calls with HTTP `429`.$cq$, $cq$In `Program.cs`:
+1. Maintain `var hits = new Dictionary<string, int>();`.
+2. Add `app.Use(async (context, next) => { ... });`:
+   - Read `var key = context.Request.Path;`.
+   - Count `var count = hits.ContainsKey(key) ? hits[key] + 1 : 1; hits[key] = count;`.
+   - Set `context.Response.Headers["X-RateLimit-Count"] = $"{count}";`.
+   - If `count > 2`, set `context.Response.StatusCode = 429; await context.Response.WriteAsync("Too Many Requests"); return;`.
+   - Otherwise `await next();`.
+3. Map `GET /data` returning `new { value = "ok" }`.$cq$, $cq$Notice calling `GET /data` a 3rd time returns `429` with `x-ratelimit-count: "3"`!$cq$, $cq$var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var hits = new Dictionary<string, int>();
+
+// Add rate-limiter middleware (limit 2 hits per path, 3rd+ returns 429)
+
+app.MapGet("/data", () => new { value = "ok" });
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Allows first 2 requests with counter header and blocks 3rd with 429","value":"(await $req(\"GET\", \"/data\")).status === 200 && (await $req(\"GET\", \"/data\")).headers[\"x-ratelimit-count\"] === \"2\" && (await $req(\"GET\", \"/data\")).status === 429"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$as-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-as-catalog-api$cq$, $cq$mastery$cq$, $cq$Challenge: Product Catalog Search API$cq$, $cq$Combine `DbContext`, LINQ filtering & sorting, and `ControllerBase` + `DataAnnotations` validation cleanly across files.$cq$, $cq$1. In `Models/CatalogItem.cs`: decorate `Title` with `[Required]` and `[StringLength(60, MinimumLength = 2)]`, and `Price` with `[Range(1, 10000)]`.
+2. In `Controllers/CatalogController.cs` (`[Route("api/[controller]")]`):
+   - Inject `CatalogContext db`.
+   - `[HttpGet]`: optional `[FromQuery] string? q`, returning `Ok(list)` sorted by `Price` (`OrderBy(x => x.Price)`) and filtered by `Title.ToLower().Contains(q.ToLower())` if `q` is provided.
+   - `[HttpPost]`: check `ModelState.IsValid` (400 if invalid), add & `SaveChanges()`, return `Created($"/api/catalog/{item.Id}", item)`.$cq$, $cq$Notice `OrderBy(x => x.Price).ToList()` keeps the lowest-priced item first!$cq$, $cq$==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<CatalogContext>();
+builder.Services.AddControllers();
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+==> Models/CatalogItem.cs <==
+public class CatalogItem {
+  public int Id { get; set; }
+  public string Title { get; set; } = "";
+  public int Price { get; set; }
+}
+
+==> Data/CatalogContext.cs <==
+public class CatalogContext : DbContext {
+  public DbSet<CatalogItem> Items { get; set; }
+}
+
+==> Controllers/CatalogController.cs <==
+[ApiController]
+[Route("api/[controller]")]
+public class CatalogController : ControllerBase {
+  // Inject CatalogContext and add [HttpGet] (?q=) and validated [HttpPost]
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Validates inputs (400), persists items, filters ?q=, and sorts by Price ascending","value":"(await $req(\"POST\", \"/api/catalog\", { title: \"X\", price: 0 })).status === 400 && (await $req(\"POST\", \"/api/catalog\", { title: \"Pro Desk\", price: 450 })).status === 201 && (await $req(\"POST\", \"/api/catalog\", { title: \"Mini Desk\", price: 180 })).status === 201 && (await $req(\"GET\", \"/api/catalog?q=desk\")).json()[0].title === \"Mini Desk\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$as-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$as-final-project$cq$, $cq$Final Project: Helpdesk API$cq$, $cq$## Final Project: Helpdesk API
+Build a multi-file **Helpdesk API** uniting:
+- `Models/Ticket.cs`: `TicketStatus` enum (`Open`, `Resolved`), `Ticket` record/class, `CreateTicketRequest` DTO with `[Required]` / `[StringLength]`
+- `Data/HelpdeskContext.cs`: `DbContext` holding `DbSet<Ticket> Tickets`
+- `Program.cs`: Request logging/header middleware, `AddDbContext<HelpdeskContext>()`, `app.MapGroup("/api/tickets")` CRUD + status filtering (`?status=Open`), resolving tickets, and `404`/`400` responses!$cq$ from public.courses where slug = $cq$aspnet-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-as-helpdesk$cq$, $cq$project$cq$, $cq$Final Project: Helpdesk API$cq$, $cq$Build your **ASP.NET Core Beginner Capstone** — a multi-file **Helpdesk Ticket API** uniting:
+- `Models/Ticket.cs`: `TicketStatus` enum (`Open`, `Resolved`), `Ticket` entity, and `CreateTicketRequest` DTO
+- `Data/HelpdeskContext.cs`: EF Core `DbContext` with `DbSet<Ticket> Tickets`
+- `Program.cs`: Request header middleware (`X-Service: Helpdesk-API`), `AddDbContext<HelpdeskContext>()`, `app.MapGroup("/api/tickets")` CRUD + `?status=Open` LINQ filter + `POST /api/tickets/{id}/resolve` (`200` / `404`) + `DELETE /api/tickets/{id}` (`204` / `404`)$cq$, $cq$Complete all three project files cleanly:
+1. In `Models/Ticket.cs`: keep `enum TicketStatus { Open, Resolved }`, `class Ticket` (`Id`, `Title`, `Priority`, `Status`), and `record CreateTicketRequest(string Title, int Priority = 2)`.
+2. In `Data/HelpdeskContext.cs`: define `class HelpdeskContext : DbContext` with `public DbSet<Ticket> Tickets { get; set; }`.
+3. In `Program.cs`:
+   - Register `builder.Services.AddDbContext<HelpdeskContext>();`.
+   - Add middleware setting `context.Response.Headers["X-Service"] = "Helpdesk-API"; await next();`.
+   - Under `var tickets = app.MapGroup("/api/tickets");`:
+     - `GET /`: optional `string? status`, returning `db.Tickets` ordered by `Priority` descending (`OrderByDescending(t => t.Priority)`), filtered by `t.Status.ToString().ToLower() == status.ToLower()` if `status` provided.
+     - `POST /`: reject blank `Title` or `Priority < 1 || Priority > 5` with `Results.BadRequest()`; otherwise create `new Ticket { Title = dto.Title.Trim(), Priority = dto.Priority, Status = TicketStatus.Open }`, add + `SaveChanges()`, return `Results.Created($"/api/tickets/{t.Id}", t)`.
+     - `GET /{id}`: return `Results.Ok(t)` or `Results.NotFound()`.
+     - `POST /{id}/resolve`: find by ID (`404` if null), set `t.Status = TicketStatus.Resolved; await db.SaveChangesAsync();`, return `Results.Ok(t)`.
+     - `DELETE /{id}`: find by ID (`404` if null), `db.Tickets.Remove(t); db.SaveChanges();`, return `Results.NoContent()`.$cq$, $cq$Notice `TicketStatus` enum serializes to `"Open"` / `"Resolved"` in JSON automatically!$cq$, $cq$==> Models/Ticket.cs <==
+public enum TicketStatus { Open, Resolved }
+
+public class Ticket {
+  public int Id { get; set; }
+  public string Title { get; set; } = "";
+  public int Priority { get; set; } = 2;
+  public TicketStatus Status { get; set; } = TicketStatus.Open;
+}
+
+public record CreateTicketRequest(string Title, int Priority = 2);
+
+==> Data/HelpdeskContext.cs <==
+// Define class HelpdeskContext : DbContext with DbSet<Ticket> Tickets
+
+==> Program.cs <==
+var builder = WebApplication.CreateBuilder(args);
+// Register HelpdeskContext
+var app = builder.Build();
+
+// Add X-Service middleware
+
+var tickets = app.MapGroup("/api/tickets");
+// Implement GET /, POST /, GET /{id}, POST /{id}/resolve, DELETE /{id}
+
+app.Run();$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Middleware sets X-Service header and POST validates priority/title then persists Ticket","value":"(await $req(\"POST\", \"/api/tickets\", { title: \"\", priority: 3 })).status === 400 && (await $req(\"POST\", \"/api/tickets\", { title: \"Bad Prio\", priority: 9 })).status === 400 && (() => $req(\"POST\", \"/api/tickets\", { title: \"VPN Down\", priority: 5 }).then(r => r.status === 201 && r.headers[\"x-service\"] === \"Helpdesk-API\" && r.json().status === \"Open\"))()"},{"type":"expr","name":"Resolves ticket status to Resolved and filters GET /api/tickets?status=open cleanly","value":"(await $req(\"POST\", \"/api/tickets\", { title: \"Printer jam\", priority: 2 }), (await $req(\"POST\", \"/api/tickets/1/resolve\")).json().status === \"Resolved\" && (await $req(\"GET\", \"/api/tickets?status=open\")).json().length === 1 && (await $req(\"GET\", \"/api/tickets?status=open\")).json()[0].title === \"Printer jam\")"},{"type":"expr","name":"Handles 404 on unknown ticket and deletes cleanly with 204","value":"(await $req(\"GET\", \"/api/tickets/99\")).status === 404 && (await $req(\"POST\", \"/api/tickets/99/resolve\")).status === 404 && (await $req(\"DELETE\", \"/api/tickets/2\")).status === 204 && (await $req(\"GET\", \"/api/tickets/2\")).status === 404"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$as-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$aspnet-intermediate$cq$, $cq$Intermediate ASP.NET Core$cq$, $cq$JWT Bearer authentication, Policy Authorization, OpenAPI / Swagger, PostgreSQL EF Core migrations and xUnit integration tests.$cq$, $cq$aspnet$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$aspnet$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$aspnet-advanced$cq$, $cq$Production .NET Services$cq$, $cq$Clean Architecture, MediatR, BackgroundService workers, SignalR real-time hubs and health checks.$cq$, $cq$aspnet$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$aspnet$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$aspnet-expert$cq$, $cq$Expert ASP.NET Core$cq$, $cq$Native AOT, custom source generators, high-throughput Kestrel tuning and distributed OpenTelemetry.$cq$, $cq$aspnet$cq$, $cq$expert$cq$ from public.paths where slug = $cq$aspnet$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

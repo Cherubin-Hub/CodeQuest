@@ -1,0 +1,149 @@
+{
+  "path": {
+    "slug": "aspnet",
+    "title": "ASP.NET Core",
+    "description": "Build fast, strongly typed C# web APIs with .NET Minimal APIs, records, LINQ, Dependency Injection, middleware pipelines, Controllers, DataAnnotations and EF Core."
+  },
+  "language": "aspnet",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "aspnet-fundamentals",
+      "title": "ASP.NET Core Fundamentals",
+      "description": "C# basics & records, collections & LINQ, Minimal APIs & route groups, Dependency Injection lifetimes, middleware, Controllers, validation, EF Core DbContext, and a Helpdesk API.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "cs-introduction",
+          "title": "C# Essentials for .NET",
+          "lessons": [
+            "cs-hello",
+            "cs-variables-interpolation",
+            "cs-records-types"
+          ]
+        },
+        {
+          "slug": "cs-linq",
+          "title": "Collections and LINQ",
+          "lessons": [
+            "cs-lists-dicts",
+            "cs-linq-where-select",
+            "cs-linq-order-agg",
+            "mastery-cs-linq"
+          ]
+        },
+        {
+          "slug": "as-minimal",
+          "title": "Minimal APIs Basics",
+          "lessons": [
+            "as-minimal-hello",
+            "as-route-params",
+            "as-query-strings",
+            "as-results-status",
+            "recap-as-minimal"
+          ]
+        },
+        {
+          "slug": "as-crud",
+          "title": "Request Bodies and Route Groups",
+          "lessons": [
+            "as-map-post",
+            "as-map-put-delete",
+            "as-map-group",
+            "mastery-as-crud"
+          ]
+        },
+        {
+          "slug": "as-di",
+          "title": "Dependency Injection",
+          "lessons": [
+            "as-di-services",
+            "as-di-lifetimes",
+            "as-service-pattern",
+            "recap-as-di"
+          ]
+        },
+        {
+          "slug": "as-middleware",
+          "title": "Middleware Pipeline",
+          "lessons": [
+            "as-middleware-use",
+            "as-middleware-order",
+            "as-error-middleware"
+          ]
+        },
+        {
+          "slug": "as-controllers",
+          "title": "Controllers and Model Binding",
+          "lessons": [
+            "as-controller-base",
+            "as-controller-verbs",
+            "as-from-bindings",
+            "mastery-as-controllers"
+          ]
+        },
+        {
+          "slug": "as-data",
+          "title": "Validation, EF Core and Async",
+          "lessons": [
+            "as-data-annotations",
+            "as-dbcontext",
+            "as-dbset-linq",
+            "as-async-handlers",
+            "recap-as-data"
+          ]
+        },
+        {
+          "slug": "as-project-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "as-reading-1",
+            "as-reading-2",
+            "as-reading-3",
+            "as-reading-4"
+          ]
+        },
+        {
+          "slug": "as-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-as-url-shortener",
+            "final-as-middleware-rate",
+            "final-as-catalog-api"
+          ]
+        },
+        {
+          "slug": "as-final-project",
+          "title": "Final Project: Helpdesk API",
+          "lessons": [
+            "project-as-helpdesk"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "aspnet-intermediate",
+      "title": "Intermediate ASP.NET Core",
+      "description": "JWT Bearer authentication, Policy Authorization, OpenAPI / Swagger, PostgreSQL EF Core migrations and xUnit integration tests.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "aspnet-advanced",
+      "title": "Production .NET Services",
+      "description": "Clean Architecture, MediatR, BackgroundService workers, SignalR real-time hubs and health checks.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "aspnet-expert",
+      "title": "Expert ASP.NET Core",
+      "description": "Native AOT, custom source generators, high-throughput Kestrel tuning and distributed OpenTelemetry.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

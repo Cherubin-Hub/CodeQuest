@@ -1,0 +1,152 @@
+{
+  "path": {
+    "slug": "php",
+    "title": "PHP",
+    "description": "Build server-side web apps with modern PHP 8: types, arrays, closures, promoted OOP properties, enums, exceptions, HTTP routing and HTML escaping."
+  },
+  "language": "php",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "php-fundamentals",
+      "title": "PHP Fundamentals",
+      "description": "Modern PHP 8 syntax, arrays & helpers, typed functions, OOP classes/interfaces/traits, HTTP superglobals, templates & escaping, and a multi-file Task Manager.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "php-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "php-hello",
+            "php-variables",
+            "php-strings-heredoc"
+          ]
+        },
+        {
+          "slug": "php-control-flow",
+          "title": "Control Flow and Match",
+          "lessons": [
+            "php-conditionals",
+            "php-match-switch",
+            "php-loops",
+            "php-null-coalescing",
+            "mastery-php-flow"
+          ]
+        },
+        {
+          "slug": "php-arrays",
+          "title": "Arrays and Built-in Helpers",
+          "lessons": [
+            "php-indexed-arrays",
+            "php-assoc-arrays",
+            "php-array-helpers",
+            "php-string-json",
+            "recap-php-arrays"
+          ]
+        },
+        {
+          "slug": "php-functions",
+          "title": "Functions and Closures",
+          "lessons": [
+            "php-functions",
+            "php-typed-params",
+            "php-arrow-closures",
+            "mastery-php-functions"
+          ]
+        },
+        {
+          "slug": "php-oop",
+          "title": "Object-Oriented PHP 8",
+          "lessons": [
+            "php-classes",
+            "php-promoted-props",
+            "php-inheritance",
+            "php-interfaces-traits",
+            "php-enums",
+            "recap-php-oop"
+          ]
+        },
+        {
+          "slug": "php-modules-errors",
+          "title": "Exceptions and Modules",
+          "lessons": [
+            "php-exceptions",
+            "php-include-require",
+            "php-type-checks"
+          ]
+        },
+        {
+          "slug": "php-http",
+          "title": "HTTP Requests and Routing",
+          "lessons": [
+            "php-server-get",
+            "php-post-json",
+            "php-http-status",
+            "php-mini-router",
+            "mastery-php-http"
+          ]
+        },
+        {
+          "slug": "php-web",
+          "title": "Templates, Escaping and State",
+          "lessons": [
+            "php-html-templates",
+            "php-htmlspecialchars",
+            "php-sessions-cookies",
+            "recap-php-web"
+          ]
+        },
+        {
+          "slug": "php-project-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "php-reading-1",
+            "php-reading-2",
+            "php-reading-3",
+            "php-reading-4"
+          ]
+        },
+        {
+          "slug": "php-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-php-invoice",
+            "final-php-router",
+            "final-php-cart"
+          ]
+        },
+        {
+          "slug": "php-final-project",
+          "title": "Final Project: Task Board App",
+          "lessons": [
+            "project-php-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "php-intermediate",
+      "title": "Intermediate PHP",
+      "description": "PDO databases, Composer & PSR-4 autoloading, automated testing with PHPUnit and clean MVC architecture.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "php-advanced",
+      "title": "PHP & Laravel Projects",
+      "description": "Build production REST APIs, queued jobs, authentication and multi-tenant web applications.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "php-expert",
+      "title": "Expert PHP",
+      "description": "OPcache tuning, async PHP fibers, static analysis with PHPStan and security auditing.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

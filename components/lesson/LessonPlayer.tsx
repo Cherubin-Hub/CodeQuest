@@ -11,6 +11,9 @@ import { runPython, warmUpPython } from "@/lib/runner/runPython";
 import { runTypeScript, warmUpTypeScript } from "@/lib/runner/runTypeScript";
 import { runHtml } from "@/lib/runner/runHtml";
 import { runTailwind } from "@/lib/runner/runTailwind";
+import { runPhp } from "@/lib/runner/runPhp";
+import { runDjango, warmUpDjango } from "@/lib/runner/runDjango";
+import { runAspnet } from "@/lib/runner/runAspnet";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
@@ -65,8 +68,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isNext = lesson.language === "nextjs";
   const isAngular = lesson.language === "angular";
   const isVue = lesson.language === "vue";
-  // Node.js, Next.js, Angular and Vue lessons can have several files (tabs in the editor).
-  const isMulti = isNode || isNext || isAngular || isVue;
+  const isPhp = lesson.language === "php";
+  const isDjango = lesson.language === "django";
+  const isAspnet = lesson.language === "aspnet";
+  // Multi-file editors (one tab per file).
+  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet;
   // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular and Vue.
   const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
@@ -86,6 +92,12 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         ? preview.current.run(src, tests, lesson.setup_code)
         : isNode
           ? runNode(src, lesson.setup_code, tests)
+          : isPhp
+          ? runPhp(src, lesson.setup_code, tests)
+          : isDjango
+          ? runDjango(src, lesson.setup_code, tests)
+          : isAspnet
+          ? runAspnet(src, lesson.setup_code, tests)
           : isHtml
           ? Promise.resolve(runHtml(src, tests))
           : isTailwind
@@ -97,15 +109,16 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isNext, isAngular, isVue, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isNext, isAngular, isVue, lesson.setup_code],
   );
 
-  // Python (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
+  // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
   useEffect(() => {
     if (isPython) warmUpPython();
+    if (isDjango) warmUpDjango();
     if (isSql) warmUpSql();
     if (isTs) warmUpTypeScript();
-  }, [isPython, isSql, isTs]);
+  }, [isPython, isDjango, isSql, isTs]);
 
   // SQL lessons: show the starting tables so learners know what they can query.
   useEffect(() => {
@@ -296,7 +309,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -314,7 +327,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -397,6 +410,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isNext && " Your app appears in the Preview tab. Output from Server Components is marked [server]."}
                     {isAngular && " Your Angular app appears in the Preview tab."}
                     {isVue && " Your Vue app appears in the Preview tab."}
+                    {isPhp && " Your PHP script runs like `php index.php`. Routes can be tested by the lesson checks."}
+                    {isDjango && " Django runs on Python (first run downloads Pyodide). Models, templates, forms & views are tested automatically."}
+                    {isAspnet && " Your ASP.NET Core (C#) app compiles and handles Minimal API, Controller & DI requests."}
                   </p>
                 )
               ) : result ? (

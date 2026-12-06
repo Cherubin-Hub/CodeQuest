@@ -12,6 +12,9 @@
 //      npm run content:verify -- --path angular a b  (only these lessons from content/angular)
 //      npm run content:verify -- --path vue a b      (only these lessons from content/vue)
 //      npm run content:verify -- --path tailwind a b (only these lessons from content/tailwind)
+//      npm run content:verify -- --path php a b      (only these lessons from content/php)
+//      npm run content:verify -- --path django a b   (only these lessons from content/django)
+//      npm run content:verify -- --path aspnet a b   (only these lessons from content/aspnet)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -27,6 +30,9 @@ import { NEXT_RUNNER } from "../lib/runner/nextHarness.ts";
 import { ANGULAR_RUNNER } from "../lib/runner/angularHarness.ts";
 import { VUE_RUNNER } from "../lib/runner/vueHarness.ts";
 import { compileVue } from "../lib/runner/compileVue.ts";
+import { PHP_RUNNER } from "../lib/runner/phpHarness.ts";
+import { DJANGO_RUNNER } from "../lib/runner/djangoHarness.ts";
+import { ASPNET_RUNNER } from "../lib/runner/aspnetHarness.ts";
 import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
@@ -47,12 +53,20 @@ async function getSqlRunner(): Promise<Runner> {
   return sqlRunner;
 }
 
+let sharedPyodide: Promise<unknown> | null = null;
+function getPyodideInstance(): Promise<unknown> {
+  if (!sharedPyodide) {
+    const require = createRequire(import.meta.url);
+    const { loadPyodide } = require("pyodide") as typeof import("pyodide");
+    sharedPyodide = loadPyodide();
+  }
+  return sharedPyodide;
+}
+
 let pyRunner: Runner | null = null;
 async function getPyRunner(): Promise<Runner> {
   if (pyRunner) return pyRunner;
-  const require = createRequire(import.meta.url);
-  const { loadPyodide } = require("pyodide") as typeof import("pyodide");
-  const py = await loadPyodide();
+  const py = (await getPyodideInstance()) as { runPython: (s: string) => void; globals: { get: (k: string) => unknown } };
   py.runPython(PY_RUNNER);
   const run = py.globals.get("__cq_run") as (code: string, tests: string) => string;
   pyRunner = (code, tests) => {
@@ -60,6 +74,21 @@ async function getPyRunner(): Promise<Runner> {
     return { ...r, error: r.error ?? undefined };
   };
   return pyRunner;
+}
+
+let djangoRunner: Runner | null = null;
+async function getDjangoRunner(): Promise<Runner> {
+  if (djangoRunner) return djangoRunner;
+  const py = (await getPyodideInstance()) as { runPython: (s: string) => void; globals: { get: (k: string) => unknown } };
+  py.runPython(DJANGO_RUNNER);
+  const run = py.globals.get("__cq_dj_run") as (files: string, source: string, tests: string) => string;
+  djangoRunner = (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.django);
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+    const r = JSON.parse(run(JSON.stringify([...learner, ...fixtures]), code, JSON.stringify(tests)));
+    return { ...r, error: r.error ?? undefined };
+  };
+  return djangoRunner;
 }
 
 // One jsdom page shared by the React and React Native runners (React needs a single set of DOM globals).
@@ -233,6 +262,32 @@ function getVueRunner(): Runner {
   });
 }
 
+let phpRunner: Runner | null = null;
+function getPhpRunner(): Runner {
+  if (phpRunner) return phpRunner;
+  const run = new Function(`${PHP_RUNNER}; return __cq_php_run;`)() as (
+    files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult>;
+  return (phpRunner = (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.php);
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+    return run([...learner, ...fixtures], code, tests);
+  });
+}
+
+let aspnetRunner: Runner | null = null;
+function getAspnetRunner(): Runner {
+  if (aspnetRunner) return aspnetRunner;
+  const run = new Function(`${ASPNET_RUNNER}; return __cq_aspnet_run;`)() as (
+    files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult>;
+  return (aspnetRunner = (code, tests, setup) => {
+    const learner = splitFiles(code, DEFAULT_FILE.aspnet);
+    const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
+    return run([...learner, ...fixtures], code, tests);
+  });
+}
+
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
@@ -267,7 +322,7 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

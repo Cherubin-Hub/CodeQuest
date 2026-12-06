@@ -8,6 +8,9 @@
 //   content/angular/      → Angular (standalone components, signals & router)
 //   content/vue/          → Vue (Composition API, <script setup> & router)
 //   content/tailwind/     → Tailwind CSS (utility-first styling & responsive design)
+//   content/php/          → PHP (PHP 8, OOP, templates & HTTP routing)
+//   content/django/       → Django (Python URLs, views, models, templates & forms)
+//   content/aspnet/       → ASP.NET Core (C# Minimal APIs, DI, middleware & controllers)
 // with course.json + lessons/*.md + cheatsheets/*.md inside.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -18,9 +21,9 @@ import { LEVEL_KEYS, type LevelKey } from "../lib/levels.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind", "php", "django", "aspnet"];
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet";
 
 export type Lesson = {
   slug: string;

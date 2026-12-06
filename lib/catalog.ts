@@ -46,6 +46,9 @@ export const JOURNEY_ICONS: Record<string, string> = {
   angular: "🅰️",
   vue: "💚",
   tailwind: "🌊",
+  php: "🐘",
+  django: "🎸",
+  aspnet: "🟣",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -88,10 +91,10 @@ export const SECTIONS: CatalogSection[] = [
       { slug: "angular", title: "Angular", badge: "A", color: "#c3002f", available: true, journey: "angular" },
       { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883", available: true, journey: "vue" },
       { slug: "tailwind", title: "Tailwind CSS", badge: "~", color: "#0f172a", ink: "#38bdf8", available: true, journey: "tailwind" },
-      { slug: "php", title: "PHP", badge: "php", color: "#777bb4" },
-      { slug: "django", title: "Django", badge: "dj", color: "#0c4b33" },
+      { slug: "php", title: "PHP", badge: "php", color: "#777bb4", available: true, journey: "php" },
+      { slug: "django", title: "Django", badge: "dj", color: "#0c4b33", available: true, journey: "django" },
       { slug: "nodejs", title: "Node.js", badge: "N", color: "#3c873a", available: true, journey: "nodejs" },
-      { slug: "aspnet", title: "ASP.NET Core", badge: ".N", color: "#512bd4" },
+      { slug: "aspnet", title: "ASP.NET Core", badge: ".N", color: "#512bd4", available: true, journey: "aspnet" },
     ],
   },
   {

@@ -34,10 +34,15 @@ const EXTENSIONS = {
   nextjs: [javascript({ jsx: true }), theme],
   angular: [javascript({ typescript: true }), theme],
   vue: [html(), theme],
+  php: [html(), theme],
+  django: [python(), theme],
+  aspnet: [javascript({ typescript: true }), theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],
   tsx: [javascript({ jsx: true, typescript: true }), theme],
+  py: [python(), theme],
+  cs: [javascript({ typescript: true }), theme],
   css: [css(), theme],
   text: [theme],
 };
@@ -51,7 +56,9 @@ export function languageForFile(name: string): EditorLanguage {
   if (/\.ts$/.test(name)) return "ts";
   if (/\.tsx$/.test(name)) return "tsx";
   if (/\.css$/.test(name)) return "css";
-  if (/\.html?$/.test(name) || /\.vue$/.test(name)) return "html";
+  if (/\.py$/.test(name)) return "py";
+  if (/\.cs$/.test(name)) return "cs";
+  if (/\.html?$/.test(name) || /\.vue$/.test(name) || /\.php$/.test(name)) return "html";
   return "text";
 }
 
