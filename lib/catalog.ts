@@ -44,6 +44,8 @@ export const JOURNEY_ICONS: Record<string, string> = {
   nodejs: "🟩",
   nextjs: "▲",
   angular: "🅰️",
+  vue: "💚",
+  tailwind: "🌊",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -84,8 +86,8 @@ export const SECTIONS: CatalogSection[] = [
       { slug: "react", title: "React", badge: "⚛", color: "#20232a", ink: "#61dafb", available: true, journey: "react" },
       { slug: "nextjs", title: "Next.js", badge: "N", color: "#000000", available: true, journey: "nextjs" },
       { slug: "angular", title: "Angular", badge: "A", color: "#c3002f", available: true, journey: "angular" },
-      { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883" },
-      { slug: "tailwind", title: "Tailwind CSS", badge: "~", color: "#0f172a", ink: "#38bdf8" },
+      { slug: "vue", title: "Vue", badge: "V", color: "#35495e", ink: "#41b883", available: true, journey: "vue" },
+      { slug: "tailwind", title: "Tailwind CSS", badge: "~", color: "#0f172a", ink: "#38bdf8", available: true, journey: "tailwind" },
       { slug: "php", title: "PHP", badge: "php", color: "#777bb4" },
       { slug: "django", title: "Django", badge: "dj", color: "#0c4b33" },
       { slug: "nodejs", title: "Node.js", badge: "N", color: "#3c873a", available: true, journey: "nodejs" },

@@ -5,6 +5,7 @@ import type { LessonTest, RunResult } from "@/lib/runner/harness";
 import { LOAD_TIMEOUT_MS, RUN_TIMEOUT_MS, sandboxDocument, type SandboxMessage } from "@/lib/runner/reactSandbox";
 import { nextSandboxDocument } from "@/lib/runner/nextSandbox";
 import { angularSandboxDocument } from "@/lib/runner/angularSandbox";
+import { vueSandboxDocument } from "@/lib/runner/vueSandbox";
 import { splitFiles, DEFAULT_FILE } from "@/lib/runner/files";
 
 export type ReactPreviewHandle = { run: (code: string, tests: LessonTest[], setup?: string) => Promise<RunResult> };
@@ -24,6 +25,7 @@ export function ReactPreview({
   native = false,
   next = false,
   angular = false,
+  vue = false,
 }: {
   ref: Ref<ReactPreviewHandle>;
   onLog: (line: string) => void;
@@ -33,16 +35,18 @@ export function ReactPreview({
   next?: boolean;
   /** Angular lessons: standalone component & router simulation with a small browser bar. */
   angular?: boolean;
+  /** Vue lessons: Composition API & Vue Router simulation with a small browser bar. */
+  vue?: boolean;
 }) {
   const [frameKey, setFrameKey] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const pending = useRef<Pending | null>(null);
   const srcDoc = useMemo(
-    () => (angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
-    [native, next, angular],
+    () => (vue ? vueSandboxDocument() : angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
+    [native, next, angular, vue],
   );
-  // Next.js and Angular runs start a fresh app for every test, so they get a little longer.
-  const runTimeout = next || angular ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
+  // Next.js, Angular and Vue runs start a fresh app for every test, so they get a little longer.
+  const runTimeout = next || angular || vue ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
   const loadTimeout = angular ? 2 * LOAD_TIMEOUT_MS : LOAD_TIMEOUT_MS;
   const onLogRef = useRef(onLog);
   useEffect(() => {
@@ -85,7 +89,10 @@ export function ReactPreview({
     () => ({
       run: async (code, tests, setup = "") => {
         let request: RunRequest;
-        if (angular) {
+        if (vue) {
+          const { compileVue } = await import("@/lib/runner/compileVue");
+          request = { files: compileVue(code, setup), source: code, tests };
+        } else if (angular) {
           const learner = splitFiles(code, DEFAULT_FILE.angular).map((f) => ({ ...f, learner: true }));
           const fixtures = setup.trim() ? splitFiles(setup, "data.txt").map((f) => ({ ...f, learner: false })) : [];
           request = { files: [...learner, ...fixtures], source: code, tests };
@@ -101,14 +108,14 @@ export function ReactPreview({
         return new Promise<RunResult>((resolve) => {
           const timer = setTimeout(() => {
             setFrameKey((k) => k + 1);
-            settle(failed(tests, `${angular ? "Angular" : "React"} took too long to load. Check your connection and try again.`, true));
+            settle(failed(tests, `${vue ? "Vue" : angular ? "Angular" : "React"} took too long to load. Check your connection and try again.`, true));
           }, loadTimeout);
           pending.current = { request, resolve, timer, ready: false };
           setFrameKey((k) => k + 1); // a new key mounts a fresh iframe, which posts cq-ready
         });
       },
     }),
-    [settle, next, angular, loadTimeout],
+    [settle, next, angular, vue, loadTimeout],
   );
 
   if (frameKey === 0) {

@@ -42288,6 +42288,4418 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$angular-expert$cq$, $cq$Expert Angular$cq$, $cq$Server-side rendering, hydration, micro-frontends and production workspace architecture.$cq$, $cq$angular$cq$, $cq$expert$cq$ from public.paths where slug = $cq$angular$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$vue$cq$, $cq$Vue$cq$, $cq$Build reactive web interfaces with Vue 3 Single-File Components, the Composition API, slots, composables and Vue Router.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$vue-fundamentals$cq$, $cq$Vue Fundamentals$cq$, $cq$Single-File Components, template binding, events, conditionals and lists, reactivity, v-model forms, props and emits, slots, lifecycle hooks, composables and Vue Router.$cq$, $cq$vue$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$vue$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$vue-introduction$cq$, $cq$Introduction$cq$, $cq$## Single-File Component (`.vue`)
+```vue
+<script setup>
+import { ref } from "vue";
+
+const title = ref("Hello, Vue!");
+</script>
+
+<template>
+  <h1>{{ title }}</h1>
+</template>
+
+<style scoped>
+h1 {
+  color: #41b883;
+}
+</style>
+```
+- `<script setup>` exposes top-level variables and functions to `<template>`.
+- `ref()` values unwrap automatically inside `<template>` (no `.value` needed there).
+- `<style scoped>` limits styles to the current component.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Vue!$cq$, $cq$**Vue** is a progressive JavaScript framework for building interactive web interfaces.
+
+Most Vue apps are written in **Single-File Components (`.vue`)** that group markup, logic, and styles together in one file:
+
+```vue
+<template>
+  <h1>Ready to build!</h1>
+</template>
+```
+
+Press **Run** to see your `App.vue` rendered live in the **Preview** tab!$cq$, $cq$Update `<template>` in `App.vue` so it renders an `<h1>` heading with the text `Hello, Vue!`.$cq$, $cq$Put `<h1>Hello, Vue!</h1>` inside the `<template>...</template>` tags.$cq$, $cq$<template>
+  <!-- Add your <h1> heading here -->
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses a <template> block","value":"/<template>[\\s\\S]*<\\/template>/"},{"type":"expr","name":"Renders an h1 heading","value":"$(\"h1\") !== null"},{"type":"expr","name":"The heading says Hello, Vue!","value":"$text(\"h1\") === \"Hello, Vue!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-interpolation$cq$, $cq$theory_practice$cq$, $cq$Text Interpolation$cq$, $cq$To display JavaScript values inside `<template>`, add a `<script setup>` block and use double curly braces `{{ ... }}` (called **mustache syntax**):
+
+```vue
+<script setup>
+const appName = "CodeQuest";
+const level = 4;
+</script>
+
+<template>
+  <h1>{{ appName }}</h1>
+  <p>Level {{ level + 1 }}</p>
+</template>
+```
+
+Any top-level variable or function declared in `<script setup>` is automatically available inside `<template>`, and `{{ ... }}` supports any valid JavaScript expression!$cq$, $cq$In `App.vue`:
+1. In `<script setup>`, declare `const planet = "Mars"` and `const distance = 225`.
+2. In `<template>`, render `<h1>{{ planet }}</h1>`, `<p class="km">{{ distance }} million km</p>`, and `<p class="upper">{{ planet.toUpperCase() }}</p>`.$cq$, $cq$Declare `const planet = "Mars";` and `const distance = 225;` inside `<script setup>`, then use `{{ planet }}`, `{{ distance }}`, and `{{ planet.toUpperCase() }}` inside `<template>`.$cq$, $cq$<script setup>
+// Declare planet and distance here
+</script>
+
+<template>
+  <h1></h1>
+  <p class="km"></p>
+  <p class="upper"></p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses <script setup>","value":"/<script\\s+setup>/"},{"type":"expr","name":"Displays Mars in h1","value":"$text(\"h1\") === \"Mars\""},{"type":"expr","name":"Displays distance and uppercased planet","value":"$text(\".km\") === \"225 million km\" && $text(\".upper\") === \"MARS\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-scoped-styles$cq$, $cq$theory_practice$cq$, $cq$Scoped Styles$cq$, $cq$A `.vue` file can also include a `<style>` block right below `<template>`. Adding the **`scoped`** attribute ensures those CSS rules apply **only** to elements in that component:
+
+```vue
+<style scoped>
+.card {
+  border: 2px solid #41b883;
+  padding: 16px;
+}
+</style>
+```
+
+Scoped styles keep components independent so styling a `.title` in one component never accidentally breaks `.title` somewhere else.$cq$, $cq$In `App.vue`:
+1. Keep `<div class="card"><h2>{{ heading }}</h2></div>`.
+2. Add a `<style scoped>` block that sets `.card` to `border: 2px solid #41b883;` and `padding: 16px;`, and sets `h2` to `color: #35495e;`.$cq$, $cq$Write `<style scoped>` at the bottom of `App.vue` with CSS rules for `.card` and `h2`.$cq$, $cq$<script setup>
+const heading = "Vue Card";
+</script>
+
+<template>
+  <div class="card">
+    <h2>{{ heading }}</h2>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses <style scoped>","value":"/<style\\s+scoped>/"},{"type":"code","name":"Styles .card border and h2 color","value":"/\\.card\\s*\\{[^}]*#41b883[\\s\\S]*h2\\s*\\{[^}]*#35495e/is"},{"type":"expr","name":"Renders the card heading","value":"$text(\"h2\") === \"Vue Card\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-ref-intro$cq$, $cq$theory_practice$cq$, $cq$Reactive State with ref()$cq$, $cq$Plain variables in `<script setup>` never trigger a screen update if you change them. To make a value **reactive**, wrap it with **`ref()`** from `"vue"`:
+
+```vue
+<script setup>
+import { ref } from "vue";
+
+const count = ref(0);
+function inc() {
+  count.value++;
+}
+</script>
+
+<template>
+  <p>{{ count }}</p>
+</template>
+```
+
+Notice the golden rule of `ref()`:
+- In **`<script setup>`**, read and write via **`.value`** (`count.value++`)
+- In **`<template>`**, Vue **unwraps** it automatically (`{{ count }}`, no `.value`!)$cq$, $cq$In `App.vue`:
+1. Import `ref` from `"vue"`.
+2. Create `const energy = ref(100)` and `const status = ref("Ready")`.
+3. Render `<p class="energy">Energy: {{ energy }}</p>` and `<p class="status">{{ status }}</p>`.
+4. Add `<button @click="boost()">Boost</button>` where `boost()` adds `10` to `energy.value` and sets `status.value = "Boosted"`.$cq$, $cq$Remember `energy.value += 10` inside `<script setup>`, and `{{ energy }}` (without `.value`) in `<template>`.$cq$, $cq$<script setup>
+// Import ref and create energy and status refs
+</script>
+
+<template>
+  <p class="energy">Energy: </p>
+  <p class="status"></p>
+  <button>Boost</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ref() from vue","value":"/import\\s*\\{[^}]*\\bref\\b[^}]*\\}\\s*from\\s*[\"']vue[\"']/"},{"type":"expr","name":"Starts at Energy: 100 and Ready","value":"$text(\".energy\") === \"Energy: 100\" && $text(\".status\") === \"Ready\""},{"type":"expr","name":"Clicking Boost updates energy to 110 and status to Boosted","value":"(await $click(\"button\"), $text(\".energy\") === \"Energy: 110\" && $text(\".status\") === \"Boosted\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$vue-binding$cq$, $cq$Attribute and Class Binding$cq$, $cq$## `v-bind` shorthand `:`
+```html
+<img :src="avatarUrl" :alt="userName" />
+<button :disabled="isLoading">Save</button>
+<div v-bind="attrsObj">Multi-bind</div>
+```
+## Dynamic `:class` and `:style`
+| Syntax | Example |
+|---|---|
+| Object class | `:class="{ active: isSelected, error: hasError }"` |
+| Array class | `:class="[baseClass, { bold: isBold }]"` |
+| Object style | `:style="{ color: accent, fontSize: size + 'px' }"` |$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-v-bind$cq$, $cq$theory_practice$cq$, $cq$Attribute Binding with v-bind$cq$, $cq$Mustache syntax `{{ }}` only works inside element text — not inside HTML attributes! To bind an attribute dynamically, use **`v-bind:`** or its shorthand **`:`**:
+
+```vue
+<template>
+  <img :src="logoUrl" :alt="logoAlt" />
+  <button :disabled="isLoading">Save</button>
+</template>
+```
+
+For boolean attributes like `disabled`, Vue includes the attribute when the value is truthy and omits it completely when `false`.$cq$, $cq$Update `<template>` in `App.vue`:
+1. Bind `<img>` with `:src="posterUrl"` and `:alt="posterAlt"`.
+2. Bind `<button>` with `:disabled="isLocked"`.
+3. Add a toggle button `<button class="unlock" @click="isLocked = false">Unlock</button>`.$cq$, $cq$Use `:src="posterUrl"`, `:alt="posterAlt"`, and `:disabled="isLocked"` on the elements in `<template>`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const posterUrl = "https://vuejs.org/images/logo.png";
+const posterAlt = "Vue Logo";
+const isLocked = ref(true);
+</script>
+
+<template>
+  <img />
+  <button class="submit">Submit</button>
+  <button class="unlock" @click="isLocked = false">Unlock</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses :src, :alt, and :disabled","value":"/:src[\\s\\S]*:alt[\\s\\S]*:disabled/"},{"type":"expr","name":"Image attributes are bound","value":"$(\"img\")?.getAttribute(\"src\") === \"https://vuejs.org/images/logo.png\" && $(\"img\")?.getAttribute(\"alt\") === \"Vue Logo\""},{"type":"expr","name":"Submit starts disabled and enables on Unlock","value":"$(\"button.submit\")?.disabled === true && (await $click(\"button.unlock\"), $(\"button.submit\")?.disabled === false)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-binding$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-class-binding$cq$, $cq$theory_practice$cq$, $cq$Class Binding$cq$, $cq$Vue gives `:class` superpowers so you can toggle CSS classes cleanly with objects or arrays:
+
+```vue
+<!-- Object syntax: keys are class names, values are booleans -->
+<div class="pill" :class="{ active: isSelected, error: hasError }">
+  Status
+</div>
+
+<!-- Array syntax -->
+<div :class="[baseClass, isLarge ? 'lg' : 'sm']">Box</div>
+```
+
+Static `class="pill"` and dynamic `:class="{ ... }"` combine automatically!$cq$, $cq$In `App.vue`:
+1. Start with `isActive = ref(false)` and `hasError = ref(false)`.
+2. Bind `:class="{ active: isActive, error: hasError }"` on `<div class="box">`.
+3. Wire `.toggle-active` to flip `isActive = !isActive` and `.toggle-error` to flip `hasError = !hasError`.$cq$, $cq$Put `:class="{ active: isActive, error: hasError }"` directly on `<div class="box">`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const isActive = ref(false);
+const hasError = ref(false);
+</script>
+
+<template>
+  <div class="box">Box</div>
+  <button class="toggle-active" @click="isActive = !isActive">Toggle Active</button>
+  <button class="toggle-error" @click="hasError = !hasError">Toggle Error</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses :class object syntax","value":"/:class\\s*=\\s*[\"']\\s*\\{/"},{"type":"expr","name":"Box starts with neither active nor error","value":"$(\".box\")?.classList.contains(\"active\") === false && $(\".box\")?.classList.contains(\"error\") === false"},{"type":"expr","name":"Toggling buttons adds active and error classes","value":"(await $click(\".toggle-active\"), await $click(\".toggle-error\"), $(\".box\")?.classList.contains(\"active\") === true && $(\".box\")?.classList.contains(\"error\") === true)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-binding$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-style-binding$cq$, $cq$theory_practice$cq$, $cq$Style Binding$cq$, $cq$Just like `:class`, **`:style`** accepts a JavaScript object mapping CSS properties to reactive values:
+
+```vue
+<p :style="{ color: textColor, fontSize: size + 'px' }">
+  Resizable text
+</p>
+```
+
+You can use camelCase property names (`fontSize`, `backgroundColor`) or quoted kebab-case (`'font-size'`).$cq$, $cq$In `App.vue`:
+1. Start with `accent = ref("#35495e")` and `fontSize = ref(16)`.
+2. Bind `:style="{ color: accent, fontSize: fontSize + 'px' }"` on `<p class="sample">Styled text</p>`.
+3. Wire `<button class="grow" @click="fontSize += 4">Bigger</button>` and `<button class="green" @click="accent = '#41b883'">Green</button>`.$cq$, $cq$Remember to append `+ 'px'` to `fontSize` inside `:style` so it becomes a valid CSS length like `'20px'`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const accent = ref("#35495e");
+const fontSize = ref(16);
+</script>
+
+<template>
+  <p class="sample">Styled text</p>
+  <button class="grow" @click="fontSize += 4">Bigger</button>
+  <button class="green" @click="accent = '#41b883'">Green</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses :style binding","value":"/:style\\s*=/"},{"type":"expr","name":"Starts with 16px font size","value":"$(\".sample\")?.style.fontSize === \"16px\" && !!$(\".sample\")?.style.color"},{"type":"expr","name":"Clicking Bigger updates fontSize to 20px","value":"(await $click(\".grow\"), $(\".sample\")?.style.fontSize === \"20px\")"},{"type":"expr","name":"Clicking Green changes color","value":"(await $click(\".green\"), $(\".sample\")?.style.color !== \"rgb(53, 73, 94)\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-binding$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-v-bind-object$cq$, $cq$theory_practice$cq$, $cq$Binding Multiple Attributes$cq$, $cq$If you have an object of attributes in `<script setup>`, you can apply **all** of them at once using `v-bind` without an argument:
+
+```vue
+<script setup>
+const buttonAttrs = {
+  id: "primary-btn",
+  class: "cta",
+  type: "button",
+};
+</script>
+
+<template>
+  <button v-bind="buttonAttrs">Continue</button>
+</template>
+```
+
+Every key in `buttonAttrs` becomes an attribute on `<button>`.$cq$, $cq$In `App.vue`:
+1. Define `const linkAttrs = { href: "https://vuejs.org", target: "_blank", rel: "noopener" }`.
+2. Bind `v-bind="linkAttrs"` onto `<a class="docs">Read Vue Docs</a>`.$cq$, $cq$Write `<a class="docs" v-bind="linkAttrs">Read Vue Docs</a>` in `<template>`.$cq$, $cq$<script setup>
+// Define linkAttrs here
+</script>
+
+<template>
+  <a class="docs">Read Vue Docs</a>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-bind=\"linkAttrs\"","value":"/v-bind\\s*=\\s*[\"']linkAttrs[\"']/"},{"type":"expr","name":"Sets href, target, and rel on the link","value":"$(\"a.docs\")?.getAttribute(\"href\") === \"https://vuejs.org\" && $(\"a.docs\")?.getAttribute(\"target\") === \"_blank\" && $(\"a.docs\")?.getAttribute(\"rel\") === \"noopener\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-binding$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-vue-binding$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Put interpolation, `ref()`, `:src`, `:alt`, `:disabled`, `:class`, and `:style` together to build an interactive **Product Card**!$cq$, $cq$Complete `App.vue`:
+1. Keep `inStock = ref(true)`, `featured = ref(true)`, `accent = ref("#41b883")`, and `imageUrl = "https://example.com/keyboard.png"`, `title = "Mechanical Keyboard"`, `price = 89`.
+2. On `<div class="product">`, bind `:class="{ featured: featured, soldout: !inStock }"` and `:style="{ borderColor: accent }"`.
+3. Render `<img :src="imageUrl" :alt="title" />`, `<h2>{{ title }}</h2>`, `<p class="price">{{ price }} USD</p>`.
+4. Render `<button class="buy" :disabled="!inStock">{{ inStock ? "Add to Cart" : "Out of Stock" }}</button>` and `<button class="toggle" @click="inStock = !inStock">Toggle Stock</button>`.$cq$, $cq$Notice both `:disabled="!inStock"` and the `soldout: !inStock` class key react when `inStock` flips!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const title = "Mechanical Keyboard";
+const price = 89;
+const imageUrl = "https://example.com/keyboard.png";
+const inStock = ref(true);
+const featured = ref(true);
+const accent = ref("#41b883");
+</script>
+
+<template>
+  <div class="product">
+    <img />
+    <h2>{{ title }}</h2>
+    <p class="price">{{ price }} USD</p>
+    <button class="buy">Add to Cart</button>
+    <button class="toggle" @click="inStock = !inStock">Toggle Stock</button>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts featured, in stock, with bound image and border color","value":"$(\".product\")?.classList.contains(\"featured\") === true && $(\".product\")?.classList.contains(\"soldout\") === false && !!$(\".product\")?.style.borderColor && $(\"img\")?.getAttribute(\"src\") === \"https://example.com/keyboard.png\" && $(\"button.buy\")?.disabled === false"},{"type":"expr","name":"Toggling stock adds soldout class and disables Buy button","value":"(await $click(\"button.toggle\"), $(\".product\")?.classList.contains(\"soldout\") === true && $(\"button.buy\")?.disabled === true && $text(\"button.buy\") === \"Out of Stock\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-binding$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$vue-events$cq$, $cq$Events and Modifiers$cq$, $cq$## Event binding `@`
+```html
+<button @click="increment">+1</button>
+<button @click="add(5)">+5</button>
+<input @input="onType($event)" />
+```
+## Modifiers
+| Modifier | Effect |
+|---|---|
+| `.prevent` | Calls `event.preventDefault()` |
+| `.stop` | Calls `event.stopPropagation()` |
+| `.once` | Fires the listener at most once |
+| `.enter` / `.esc` | Runs only on that key |$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-event-click$cq$, $cq$theory_practice$cq$, $cq$Click Events with @click$cq$, $cq$To listen to DOM events in Vue, use `v-on:` or its **`@`** shorthand:
+
+```vue
+<button @click="count++">Add 1</button>
+<button @click="reset">Reset</button>
+```
+
+Notice that `@click` works with **both**:
+- **Inline statements**: `@click="count++"`
+- **Method names**: `@click="reset"` (or `@click="reset()"`)$cq$, $cq$Build a score counter in `App.vue`:
+1. Start with `score = ref(0)`.
+2. Write `addPoints(amount)` to add `amount` to `score.value`, and `reset()` to set `score.value = 0`.
+3. Render `<p class="score">Score: {{ score }}</p>`, `<button class="p1" @click="addPoints(1)">+1</button>`, `<button class="p5" @click="addPoints(5)">+5</button>`, and `<button class="reset" @click="reset">Reset</button>`.$cq$, $cq$Both `@click="reset"` and `@click="reset()"` call `reset` when clicked.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const score = ref(0);
+</script>
+
+<template>
+  <p class="score">Score: {{ score }}</p>
+  <button class="p1">+1</button>
+  <button class="p5">+5</button>
+  <button class="reset">Reset</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Score: 0","value":"$text(\".score\") === \"Score: 0\""},{"type":"expr","name":"+1 and +5 buttons add to score","value":"(await $click(\".p1\"), await $click(\".p5\"), $text(\".score\") === \"Score: 6\")"},{"type":"expr","name":"Reset returns score to 0","value":"(await $click(\".p5\"), await $click(\".reset\"), $text(\".score\") === \"Score: 0\")"},{"type":"code","name":"Uses @click bindings","value":"/@click\\s*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-event-object$cq$, $cq$theory_practice$cq$, $cq$Passing Arguments and $event$cq$, $cq$When calling a handler with custom arguments, you can also access the original DOM event using Vue's special **`$event`** variable:
+
+```vue
+<input @input="handleInput($event)" />
+<button @click="select('pro', $event)">Choose Pro</button>
+```
+
+And if a handler takes only the event (`@input="onType"`), Vue passes the DOM event automatically as the first argument!$cq$, $cq$In `App.vue`:
+1. Start with `text = ref("")` and `lastTag = ref("none")`.
+2. Write `onType(event)` to set `text.value = event.target.value`.
+3. Write `pickTag(tag, event)` to set `lastTag.value = tag + ":" + event.target.tagName`.
+4. Bind `@input="onType($event)"` on `<input>`, and `@click="pickTag('vue', $event)"` on `<button class="pick">Pick Vue</button>`.
+5. Render `<p class="typed">{{ text }}</p>` and `<p class="picked">{{ lastTag }}</p>`.$cq$, $cq$Remember `event.target.tagName` on a `<button>` is `"BUTTON"`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const text = ref("");
+const lastTag = ref("none");
+</script>
+
+<template>
+  <input type="text" placeholder="Type here" />
+  <button class="pick">Pick Vue</button>
+  <p class="typed">{{ text }}</p>
+  <p class="picked">{{ lastTag }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Passes $event in template","value":"/\\$event/"},{"type":"expr","name":"Typing updates typed paragraph","value":"(await $type(\"input\", \"Composition\"), $text(\".typed\") === \"Composition\")"},{"type":"expr","name":"Clicking button passes argument and $event","value":"(await $click(\".pick\"), $text(\".picked\") === \"vue:BUTTON\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-event-modifiers$cq$, $cq$theory_practice$cq$, $cq$Event Modifiers$cq$, $cq$Instead of calling `event.preventDefault()` or `event.stopPropagation()` inside every handler, Vue lets you chain **event modifiers** right onto `@event`:
+
+- `.prevent` → calls `event.preventDefault()` (essential for `@submit.prevent`)
+- `.stop` → calls `event.stopPropagation()` (stops clicks from bubbling up to a parent)
+- `.once` → runs the handler only on the first trigger
+
+```vue
+<form @submit.prevent="onSubmit">
+  <button type="submit">Save</button>
+</form>
+
+<div @click="outerClicked()">
+  <button @click.stop="innerClicked()">Only Inner</button>
+</div>
+```$cq$, $cq$In `App.vue`:
+1. Wire `<form @submit.prevent="submitForm">` with `<input type="text" @input="draft = $event.target.value" />` and `<button type="submit">Save</button>` so submitting sets `saved.value = draft.value`.
+2. Add `<div class="outer" @click="outerCount++">` containing `<button class="inner" @click.stop="innerCount++">Inner</button>`.
+3. Add `<button class="bonus" @click.once="bonus += 10">Claim once</button>`.
+4. Render `.saved`, `.counts` (`{{ outerCount }} / {{ innerCount }}`), and `.bonus` (`Bonus: {{ bonus }}`).$cq$, $cq$Put `@submit.prevent="submitForm"`, `@click.stop="innerCount++"`, and `@click.once="bonus += 10"` on the matching elements.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const draft = ref("");
+const saved = ref("none");
+const outerCount = ref(0);
+const innerCount = ref(0);
+const bonus = ref(0);
+
+function submitForm() {
+  saved.value = draft.value;
+}
+</script>
+
+<template>
+  <form>
+    <input type="text" @input="draft = $event.target.value" />
+    <button type="submit">Save</button>
+  </form>
+  <p class="saved">{{ saved }}</p>
+
+  <div class="outer" @click="outerCount++">
+    <button class="inner">Inner</button>
+  </div>
+  <p class="counts">{{ outerCount }} / {{ innerCount }}</p>
+
+  <button class="bonus-btn">Claim once</button>
+  <p class="bonus">Bonus: {{ bonus }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses .prevent, .stop, and .once modifiers","value":"/@submit\\.prevent[\\s\\S]*@click\\.stop[\\s\\S]*@click\\.once/"},{"type":"expr","name":"Submitting form saves draft","value":"(await $type(\"input\", \"Vue 3\"), await $submit(\"form\"), $text(\".saved\") === \"Vue 3\")"},{"type":"expr","name":"Clicking Inner increments innerCount without bubbling to outer","value":"(await $click(\".inner\"), $text(\".counts\") === \"0 / 1\")"},{"type":"expr","name":"Clicking Claim once multiple times only adds 10 once","value":"(await $click(\".bonus-btn\"), await $click(\".bonus-btn\"), $text(\".bonus\") === \"Bonus: 10\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-key-modifiers$cq$, $cq$theory_practice$cq$, $cq$Keyboard Modifiers$cq$, $cq$You can also filter keyboard events with key modifiers like **`.enter`**, **`.esc`**, and **`.tab`**:
+
+```vue
+<input
+  @keydown.enter="confirm()"
+  @keydown.esc="cancel()"
+/>
+```
+
+Vue checks `event.key` for you and runs your handler only when that exact key is pressed.$cq$, $cq$Build a quick note box with keyboard shortcuts in `App.vue`:
+1. Keep `text = ref("")` and `committed = ref("empty")`.
+2. On `<input>`:
+   - `@input="text = $event.target.value"`
+   - `@keydown.enter="commit()"` sets `committed.value = text.value.trim() || "empty"` and `text.value = ""`
+   - `@keydown.esc="clear()"` clears `text.value = ""` and sets `committed.value = "cancelled"`
+   - Bind `:value="text"` so resetting `text` clears the input box!
+3. Render `<p class="out">{{ committed }}</p>`.$cq$, $cq$Adding `:value="text"` makes clearing `text.value = ""` automatically clear the `<input>` in the DOM too!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const text = ref("");
+const committed = ref("empty");
+
+function commit() {}
+function clear() {}
+</script>
+
+<template>
+  <input type="text" :value="text" @input="text = $event.target.value" placeholder="Press Enter or Esc" />
+  <p class="out">{{ committed }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses @keydown.enter and @keydown.esc","value":"/@keydown\\.enter[\\s\\S]*@keydown\\.esc/"},{"type":"expr","name":"Pressing Enter commits input and clears it","value":"(await $type(\"input\", \"Ship it\"), await $keydown(\"input\", \"Enter\"), $text(\".out\") === \"Ship it\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Pressing Escape clears input and sets cancelled","value":"(await $type(\"input\", \"Oops\"), await $keydown(\"input\", \"Escape\"), $text(\".out\") === \"cancelled\" && $(\"input\").value === \"\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-vue-events$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's put `@click`, `$event`, `.prevent`, `.stop`, and `.enter` together in an **Interactive Command Palette**!$cq$, $cq$Complete `App.vue`:
+1. Keep `query = ref("")`, `lastRun = ref("none")`, and `panelClicks = ref(0)`.
+2. Inside `<div class="palette" @click="panelClicks++">`:
+   - `<form @submit.prevent="runCommand">` containing `<input type="text" :value="query" @input="query = $event.target.value" @keydown.enter.prevent="runCommand" />` and `<button class="run" type="submit" @click.stop>Run</button>`.
+   - `<button class="clear" type="button" @click.stop="clearAll">Clear</button>`.
+3. `runCommand()` sets `lastRun.value = query.value.trim() || "none"` and clears `query.value = ""`.
+4. `clearAll()` sets `query.value = ""` and `lastRun.value = "none"`.
+5. Render `<p class="last">Last: {{ lastRun }}</p>` and `<p class="clicks">Panel clicks: {{ panelClicks }}</p>`.$cq$, $cq$Notice `@click.stop` without a handler expression still stops propagation!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const query = ref("");
+const lastRun = ref("none");
+const panelClicks = ref(0);
+</script>
+
+<template>
+  <div class="palette">
+    <form>
+      <input type="text" :value="query" @input="query = $event.target.value" placeholder="Command" />
+      <button class="run" type="submit">Run</button>
+      <button class="clear" type="button">Clear</button>
+    </form>
+  </div>
+  <p class="last">Last: {{ lastRun }}</p>
+  <p class="clicks">Panel clicks: {{ panelClicks }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Pressing Enter runs command and clears input","value":"(await $type(\"input\", \"format\"), await $keydown(\"input\", \"Enter\"), $text(\".last\") === \"Last: format\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Clicking Clear stops bubbling to palette and resets Last","value":"(await $type(\"input\", \"test\"), await $submit(\"form\"), await $click(\".clear\"), $text(\".last\") === \"Last: none\" && $text(\".clicks\") === \"Panel clicks: 0\")"},{"type":"expr","name":"Clicking the palette itself increments panelClicks","value":"(await $click(\".palette\"), $text(\".clicks\") === \"Panel clicks: 1\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$vue-conditionals-lists$cq$, $cq$Conditionals and Lists$cq$, $cq$## Conditionals
+```html
+<p v-if="status === 'ok'">Ready</p>
+<p v-else-if="status === 'loading'">Loading...</p>
+<p v-else>Offline</p>
+
+<div v-show="isOpen">Visible via CSS display</div>
+```
+## Lists with `v-for`
+```html
+<li v-for="(item, index) in items" :key="item.id">
+  {{ index + 1 }}. {{ item.name }}
+</li>
+```
+Always pair `v-for` with a unique `:key` (like `item.id`).$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-v-if$cq$, $cq$theory_practice$cq$, $cq$Conditional Rendering with v-if$cq$, $cq$Vue uses the **`v-if`**, **`v-else-if`**, and **`v-else`** directives on elements to conditionally render blocks:
+
+```vue
+<template>
+  <p v-if="score >= 90">Grade: A</p>
+  <p v-else-if="score >= 70">Grade: B</p>
+  <p v-else>Keep practicing!</p>
+</template>
+```
+
+`v-else-if` and `v-else` must immediately follow a `v-if` or `v-else-if` sibling element. When a condition is false, Vue leaves that element out of the DOM completely.$cq$, $cq$In `App.vue`:
+1. Start with `status = ref("loading")`.
+2. Add three buttons (`.set-load`, `.set-ready`, `.set-err`) setting `status` to `"loading"`, `"ready"`, and `"error"`.
+3. Render `<p class="msg">` using `v-if`, `v-else-if`, and `v-else`:
+   - `status === 'loading'` → `"Loading data..."`
+   - `status === 'ready'` → `"Dashboard online"`
+   - `v-else` → `"Failed to load"`$cq$, $cq$Place `v-if="status === 'loading'"`, `v-else-if="status === 'ready'"`, and `v-else` on three adjacent `<p class="msg">` elements.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const status = ref("loading");
+</script>
+
+<template>
+  <button class="set-load" @click="status = 'loading'">Load</button>
+  <button class="set-ready" @click="status = 'ready'">Ready</button>
+  <button class="set-err" @click="status = 'error'">Error</button>
+  <!-- Add v-if / v-else-if / v-else here -->
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-if, v-else-if, and v-else","value":"/v-if[\\s\\S]*v-else-if[\\s\\S]*v-else/"},{"type":"expr","name":"Starts at Loading data...","value":"$text(\".msg\") === \"Loading data...\" && $$(\".msg\").length === 1"},{"type":"expr","name":"Switching status updates rendered paragraph","value":"(await $click(\".set-ready\"), $text(\".msg\") === \"Dashboard online\") && (await $click(\".set-err\"), $text(\".msg\") === \"Failed to load\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-conditionals-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-v-show$cq$, $cq$theory_practice$cq$, $cq$Toggling Visibility with v-show$cq$, $cq$While `v-if` destroys and recreates elements in the DOM, **`v-show`** keeps the element rendered and simply toggles CSS `display: none`:
+
+```vue
+<p v-show="isOpen">Helpful details stay mounted here.</p>
+```
+
+Use `v-show` when something toggles very often (like dropdown menus or tabs), and `v-if` when a branch rarely changes or shouldn't mount until needed.$cq$, $cq$In `App.vue`:
+1. Keep `open = ref(false)`.
+2. Add `<button @click="open = !open">{{ open ? "Hide" : "Show" }}</button>`.
+3. Add `<div class="drawer" v-show="open">Quick settings</div>`.$cq$, $cq$Put `v-show="open"` directly on `<div class="drawer">`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const open = ref(false);
+</script>
+
+<template>
+  <button @click="open = !open">{{ open ? "Hide" : "Show" }}</button>
+  <div class="drawer">Quick settings</div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-show=\"open\"","value":"/v-show\\s*=\\s*[\"']open[\"']/"},{"type":"expr","name":"Drawer stays in DOM with display: none initially","value":"$(\".drawer\") !== null && $(\".drawer\")?.style.display === \"none\""},{"type":"expr","name":"Clicking button reveals drawer","value":"(await $click(\"button\"), $(\".drawer\")?.style.display === \"\" && $text(\"button\") === \"Hide\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-conditionals-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-v-for$cq$, $cq$theory_practice$cq$, $cq$Rendering Lists with v-for$cq$, $cq$Use **`v-for`** to loop over an array in `<template>`:
+
+```vue
+<ul>
+  <li v-for="(fruit, index) in fruits" :key="fruit.id">
+    {{ index + 1 }}. {{ fruit.name }}
+  </li>
+</ul>
+```
+
+Always provide a unique **`:key`** attribute (such as `item.id`) so Vue can reuse and reorder DOM elements efficiently instead of recreating the whole list.$cq$, $cq$Render the `languages` array in `App.vue`:
+1. Inside `<ul class="langs">`, loop with `v-for="(lang, index) in languages"` and `:key="lang.id"`.
+2. Each `<li>` should render `#{{ index + 1 }} {{ lang.name }}`.$cq$, $cq$Write `<li v-for="(lang, index) in languages" :key="lang.id">#{{ index + 1 }} {{ lang.name }}</li>`.$cq$, $cq$<script setup>
+const languages = [
+  { id: 1, name: "JavaScript" },
+  { id: 2, name: "TypeScript" },
+  { id: 3, name: "Vue" },
+];
+</script>
+
+<template>
+  <ul class="langs">
+    <!-- Render list with v-for and :key -->
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-for with :key","value":"/v-for[\\s\\S]*:key/"},{"type":"expr","name":"Renders 3 numbered languages","value":"$$(\"ul.langs li\").length === 3 && $text(\"li:first-child\") === \"#1 JavaScript\" && $text(\"li:last-child\") === \"#3 Vue\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-conditionals-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-v-for-objects$cq$, $cq$theory_practice$cq$, $cq$Iterating Objects, Ranges, and Templates$cq$, $cq$`v-for` works on more than arrays:
+- **Object properties**: `v-for="(value, key) in stats"`
+- **Number ranges**: `v-for="n in 5"` (renders `1, 2, 3, 4, 5`)
+- **Multiple elements per item**: wrap them in `<template v-for="...">` so no extra wrapper DOM tag is created!
+
+```vue
+<template v-for="(val, key) in stats" :key="key">
+  <dt>{{ key }}</dt>
+  <dd>{{ val }}</dd>
+</template>
+```$cq$, $cq$In `App.vue`:
+1. Inside `<ul class="stats">`, iterate over `profile` with `v-for="(value, key) in profile"` and `:key="key"`, rendering `<li>{{ key }}: {{ value }}</li>`.
+2. Inside `<div class="stars">`, render 5 `<span class="star" v-for="n in 5" :key="n">{{ n }}</span>` badges using a number range.$cq$, $cq$Use `v-for="(value, key) in profile"` on `<li>` and `v-for="n in 5"` on `<span class="star">`.$cq$, $cq$<script setup>
+const profile = {
+  user: "Mina",
+  rank: "Gold",
+  streak: 12,
+};
+</script>
+
+<template>
+  <ul class="stats"></ul>
+  <div class="stars"></div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders object keys and values","value":"$$(\"ul.stats li\").length === 3 && $text(\"ul.stats li:first-child\") === \"user: Mina\" && $text(\"ul.stats li:last-child\") === \"streak: 12\""},{"type":"expr","name":"Renders 5 star spans from range 1..5","value":"$$(\".stars .star\").length === 5 && $text(\".stars .star:last-child\") === \"5\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-conditionals-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-vue-lists$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's combine `v-if`, `v-else`, `v-for`, and `:key` to build a **Filterable Task Queue** with an empty state!$cq$, $cq$Complete `App.vue`:
+1. Keep `filter = ref("all")` and `tasks = ref([{ id: 1, title: "Write tests", done: true }, { id: 2, title: "Review PR", done: false }, { id: 3, title: "Deploy build", done: false }])`.
+2. Write `visibleTasks()` returning all tasks when `filter.value === "all"`, or only unfinished tasks (`!t.done`) when `filter.value === "open"`.
+3. Render filter buttons `.f-all` and `.f-open`, plus `<button class="clear" @click="tasks = []">Clear all</button>`.
+4. Render `<ul class="queue" v-if="visibleTasks().length > 0">` looping `v-for="task in visibleTasks()"` (`:key="task.id"`) with `<li :class="{ done: task.done }">{{ task.title }}</li>`, and `<p class="empty" v-else>No tasks to show.</p>`.$cq$, $cq$Put `v-if="visibleTasks().length > 0"` on `<ul>` and `v-else` on `<p class="empty">`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const filter = ref("all");
+const tasks = ref([
+  { id: 1, title: "Write tests", done: true },
+  { id: 2, title: "Review PR", done: false },
+  { id: 3, title: "Deploy build", done: false },
+]);
+
+function visibleTasks() {
+  return filter.value === "all" ? tasks.value : tasks.value.filter((t) => !t.done);
+}
+</script>
+
+<template>
+  <button class="f-all" @click="filter = 'all'">All</button>
+  <button class="f-open" @click="filter = 'open'">Open</button>
+  <button class="clear" @click="tasks = []">Clear all</button>
+  <!-- Render list with v-if / v-else and v-for -->
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows 3 tasks initially with done class on first","value":"$$(\"ul.queue li\").length === 3 && $(\"li:first-child\")?.classList.contains(\"done\") === true"},{"type":"expr","name":"Clicking Open shows 2 unfinished tasks","value":"(await $click(\".f-open\"), $$(\"ul.queue li\").length === 2 && $text(\"li:first-child\") === \"Review PR\")"},{"type":"expr","name":"Clearing tasks renders v-else empty state","value":"(await $click(\".clear\"), $(\"ul.queue\") === null && $text(\".empty\") === \"No tasks to show.\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-conditionals-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$vue-reactivity$cq$, $cq$Reactivity in Depth$cq$, $cq$## `reactive()`, `computed()`, `watch()`, `watchEffect()`
+```js
+import { ref, reactive, computed, watch, watchEffect } from "vue";
+
+const state = reactive({ count: 1, items: [] });
+const doubled = computed(() => state.count * 2);
+
+watch(() => state.count, (next, prev) => {
+  console.log("Changed from", prev, "to", next);
+});
+
+watchEffect(() => {
+  console.log("Doubled is", doubled.value);
+});
+```
+Use `.value` to read or write `ref` and `computed` inside `<script setup>`.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-reactive-objects$cq$, $cq$theory_practice$cq$, $cq$Reactive Objects with reactive()$cq$, $cq$While `ref()` works with any value (and requires `.value` in JS), **`reactive()`** wraps an object or array directly so you read and mutate its properties **without `.value`**:
+
+```vue
+<script setup>
+import { reactive } from "vue";
+
+const player = reactive({
+  name: "Kai",
+  coins: 10,
+});
+
+function collect() {
+  player.coins += 5;
+}
+</script>
+```
+
+Note: `reactive()` only works for objects and arrays — for primitives like numbers, strings, or booleans, stick with `ref()`.$cq$, $cq$In `App.vue`:
+1. Import `reactive` from `"vue"`.
+2. Create `const cart = reactive({ owner: "Robin", items: ["Notebook", "Pen"] })`.
+3. Write `addItem(label)` to push `label` into `cart.items` (`cart.items.push(label)`).
+4. Render `<h1>{{ cart.owner }}'s Cart ({{ cart.items.length }})</h1>`, `<ul class="items">` with `v-for="(item, i) in cart.items" :key="i"`, and `<button @click="addItem('Sticker')">Add Sticker</button>`.$cq$, $cq$Mutating `cart.items.push(label)` directly triggers Vue's reactivity!$cq$, $cq$<script setup>
+// Import reactive and create cart
+</script>
+
+<template>
+  <h1></h1>
+  <ul class="items"></ul>
+  <button>Add Sticker</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses reactive() from vue","value":"/reactive\\s*\\(/"},{"type":"expr","name":"Starts with 2 items","value":"$text(\"h1\") === \"Robin's Cart (2)\" && $$(\"ul.items li\").length === 2"},{"type":"expr","name":"Clicking Add Sticker pushes into reactive array","value":"(await $click(\"button\"), $text(\"h1\") === \"Robin's Cart (3)\" && $text(\"li:last-child\") === \"Sticker\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-computed$cq$, $cq$theory_practice$cq$, $cq$Computed Properties$cq$, $cq$When a value can be derived from existing reactive state, use **`computed()`** instead of writing duplicate state:
+
+```js
+import { ref, computed } from "vue";
+
+const price = ref(25);
+const qty = ref(2);
+const total = computed(() => price.value * qty.value);
+```
+
+A `computed` ref caches its result and only recalculates when `price.value` or `qty.value` actually changes!$cq$, $cq$In `App.vue`:
+1. Import `computed` from `"vue"`.
+2. Create `subtotal = computed(() => unitPrice.value * count.value)`.
+3. Create `discount = computed(() => (count.value >= 5 ? 10 : 0))`.
+4. Create `total = computed(() => subtotal.value - discount.value)`.
+5. Render `.sub` (`Subtotal: {{ subtotal }}`), `.disc` (`Discount: {{ discount }}`), and `.total` (`Total: {{ total }}`).$cq$, $cq$Remember to read `.value` inside `computed(() => ...)` callbacks!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const unitPrice = ref(12);
+const count = ref(1);
+</script>
+
+<template>
+  <p class="qty">Qty: {{ count }}</p>
+  <button class="add" @click="count++">+1</button>
+  <p class="sub">Subtotal: </p>
+  <p class="disc">Discount: </p>
+  <p class="total">Total: </p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses computed()","value":"/computed\\s*\\(/"},{"type":"expr","name":"Starts at Subtotal: 12, Discount: 0, Total: 12","value":"$text(\".sub\") === \"Subtotal: 12\" && $text(\".disc\") === \"Discount: 0\" && $text(\".total\") === \"Total: 12\""},{"type":"expr","name":"Reaching 5 items applies 10 discount","value":"(await $click(\".add\"), await $click(\".add\"), await $click(\".add\"), await $click(\".add\"), $text(\".sub\") === \"Subtotal: 60\" && $text(\".disc\") === \"Discount: 10\" && $text(\".total\") === \"Total: 50\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-writable-computed$cq$, $cq$theory_practice$cq$, $cq$Writable Computed Properties$cq$, $cq$Most `computed()` properties are read-only, but you can make one **writable** by passing an object with `{ get(), set(value) }`:
+
+```js
+const firstName = ref("Ada");
+const lastName = ref("Lovelace");
+
+const fullName = computed({
+  get: () => `${firstName.value} ${lastName.value}`,
+  set: (val) => {
+    const [first = "", last = ""] = val.split(" ");
+    firstName.value = first;
+    lastName.value = last;
+  },
+});
+```
+
+Assigning `fullName.value = "Grace Hopper"` automatically updates both `firstName` and `lastName`!$cq$, $cq$In `App.vue`:
+1. Create a writable `computed` property `celsius` and `fahrenheit`:
+   - Keep `celsius = ref(0)`.
+   - Define `fahrenheit = computed({ get: () => Math.round((celsius.value * 9) / 5 + 32), set: (f) => { celsius.value = Math.round(((f - 32) * 5) / 9); } })`.
+2. Display `<p class="c">{{ celsius }} C</p>` and `<p class="f">{{ fahrenheit }} F</p>`.
+3. Wire `.set-c` to set `celsius = 100` and `.set-f` to set `fahrenheit = 32`!$cq$, $cq$Inside `<template>`, `@click="fahrenheit = 32"` triggers the `set` function of your writable `computed`!$cq$, $cq$<script setup>
+import { ref, computed } from "vue";
+
+const celsius = ref(0);
+</script>
+
+<template>
+  <p class="c">{{ celsius }} C</p>
+  <p class="f"> F</p>
+  <button class="set-c" @click="celsius = 100">Boiling (100 C)</button>
+  <button class="set-f" @click="fahrenheit = 32">Freezing (32 F)</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses computed with get and set","value":"/computed\\s*\\(\\s*\\{[\\s\\S]*get[\\s\\S]*set/"},{"type":"expr","name":"Starts at 0 C and 32 F","value":"$text(\".c\") === \"0 C\" && $text(\".f\") === \"32 F\""},{"type":"expr","name":"Setting 100 C updates F to 212 F, and setting 32 F resets C to 0 C","value":"(await $click(\".set-c\"), $text(\".c\") === \"100 C\" && $text(\".f\") === \"212 F\") && (await $click(\".set-f\"), $text(\".c\") === \"0 C\" && $text(\".f\") === \"32 F\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-watch$cq$, $cq$theory_practice$cq$, $cq$Watching Changes with watch()$cq$, $cq$While `computed()` calculates a derived value, **`watch()`** runs side effects — like logging, saving drafts, or calling APIs — whenever a specific reactive source changes:
+
+```js
+import { ref, watch } from "vue";
+
+const query = ref("");
+watch(query, (newVal, oldVal) => {
+  console.log(`Changed from "${oldVal}" to "${newVal}"`);
+});
+```
+
+`watch()` is lazy by default (it waits for the first change), and gives you both the new and previous values!$cq$, $cq$In `App.vue`:
+1. Import `watch` from `"vue"`.
+2. Watch `step` (`ref(1)`) so whenever `step` changes, it updates `history.value = \`\${oldVal} -> \${newVal}\`` and logs `Step: ${newVal}` with `console.log(...)`.
+3. Wire `<button @click="step++">Next</button>` and display `<p class="step">Step {{ step }}</p>` and `<p class="hist">{{ history }}</p>`.$cq$, $cq$Pass `(newVal, oldVal) => { ... }` as the second argument to `watch(step, ...)`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const step = ref(1);
+const history = ref("initial");
+</script>
+
+<template>
+  <p class="step">Step {{ step }}</p>
+  <p class="hist">{{ history }}</p>
+  <button @click="step++">Next</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses watch(step, ...)","value":"/watch\\s*\\(\\s*step/"},{"type":"expr","name":"Starts at Step 1 and initial","value":"$text(\".step\") === \"Step 1\" && $text(\".hist\") === \"initial\""},{"type":"expr","name":"Clicking Next triggers watch with old and new values","value":"(await $click(\"button\"), $text(\".step\") === \"Step 2\" && $text(\".hist\") === \"1 -> 2\" && $logs().includes(\"Step: 2\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$vue-watch-effect$cq$, $cq$theory_practice$cq$, $cq$Automatic Tracking with watchEffect()$cq$, $cq$If you don't want to list the watched dependencies separately, use **`watchEffect()`**:
+
+```js
+import { ref, watchEffect } from "vue";
+
+const theme = ref("light");
+watchEffect(() => {
+  console.log("Theme:", theme.value);
+});
+```
+
+Unlike `watch()`, `watchEffect()` runs **immediately** once and automatically re-runs whenever any reactive value read inside it changes!$cq$, $cq$In `App.vue`:
+1. Import `watchEffect` from `"vue"`.
+2. Call `watchEffect(() => { console.log(\`Mode: \${mode.value} (\${zoom.value}%)\`); })`.
+3. Wire `.toggle` to switch `mode` between `"day"` and `"night"`, and `.zoom` to add `25` to `zoom`.$cq$, $cq$Both `mode.value` and `zoom.value` are read inside `watchEffect`, so changing either re-runs the logger automatically!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const mode = ref("day");
+const zoom = ref(100);
+</script>
+
+<template>
+  <p class="info">{{ mode }} · {{ zoom }}%</p>
+  <button class="toggle" @click="mode = mode === 'day' ? 'night' : 'day'">Toggle Mode</button>
+  <button class="zoom" @click="zoom += 25">+25%</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses watchEffect()","value":"/watchEffect\\s*\\(/"},{"type":"output","name":"Logs initial Mode: day (100%)","value":"Mode: day (100%)"},{"type":"expr","name":"Updating mode or zoom re-runs watchEffect","value":"(await $click(\".toggle\"), await $click(\".zoom\"), $logs().includes(\"Mode: night (100%)\") && $logs().includes(\"Mode: night (125%)\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$recap-vue-reactivity$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's combine `reactive()`, `computed()`, and `watch()` in a **Live Tip & Split Calculator**!$cq$, $cq$Complete `App.vue`:
+1. Use `const bill = reactive({ amount: 60, tipPercent: 15, people: 2 })`.
+2. Compute:
+   - `tipAmount = computed(() => Math.round(bill.amount * (bill.tipPercent / 100) * 100) / 100)`
+   - `total = computed(() => bill.amount + tipAmount.value)`
+   - `perPerson = computed(() => Math.round((total.value / bill.people) * 100) / 100)`
+3. Add a `watch(perPerson, (v) => console.log("Per person:", v))`.
+4. Render `.tip` (`Tip: {{ tipAmount }}`), `.total` (`Total: {{ total }}`), and `.each` (`Each: {{ perPerson }}`), plus buttons to add `10` to `amount` (`.add-bill`), change `tipPercent` to `20` (`.tip-20`), and add `1` person (`.add-person`).$cq$, $cq$Remember `total.value` and `tipAmount.value` are computed refs, while `bill.amount` and `bill.people` are properties on a `reactive()` object!$cq$, $cq$<script setup>
+import { reactive, computed, watch } from "vue";
+
+const bill = reactive({
+  amount: 60,
+  tipPercent: 15,
+  people: 2,
+});
+</script>
+
+<template>
+  <p class="tip">Tip: </p>
+  <p class="total">Total: </p>
+  <p class="each">Each: </p>
+  <button class="add-bill" @click="bill.amount += 10">+$10</button>
+  <button class="tip-20" @click="bill.tipPercent = 20">20% Tip</button>
+  <button class="add-person" @click="bill.people++">+1 Person</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Tip: 9, Total: 69, Each: 34.5","value":"$text(\".tip\") === \"Tip: 9\" && $text(\".total\") === \"Total: 69\" && $text(\".each\") === \"Each: 34.5\""},{"type":"expr","name":"Updating tip to 20% and adding a person recalculates and logs","value":"(await $click(\".tip-20\"), await $click(\".add-person\"), $text(\".tip\") === \"Tip: 12\" && $text(\".total\") === \"Total: 72\" && $text(\".each\") === \"Each: 24\" && $logs().includes(\"Per person: 24\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-reactivity$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$vue-project-reading$cq$, $cq$Project: Reading List$cq$, $cq$## Reading List recap
+- Store items in `ref([...])` and mutate cleanly or replace immutably.
+- Use `@submit.prevent` to add new books without reloading the page.
+- Derive counts and filtered lists with `computed(() => ...)`.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-reading-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Book List State$cq$, $cq$Welcome to your first Vue project! Over four steps you'll build a **Reading List** tracker:
+
+1. Display a list of books stored in a `ref()`.
+2. Add new books with a form using `v-model` and `@submit.prevent`.
+3. Toggle read status and delete books.
+4. Add `computed()` stats and filter tabs.
+
+Let's start with Step 1: creating the starting books in `ref([...])` and rendering them with `v-for`.$cq$, $cq$In `App.vue`:
+1. Store the three starting books in `const books = ref([...])`:
+   - `{ id: 1, title: "Dune", author: "Frank Herbert", read: true }`
+   - `{ id: 2, title: "Clean Code", author: "Robert Martin", read: false }`
+   - `{ id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", read: false }`
+2. Inside `<ul class="books">`, render one `<li>` per book using `v-for="book in books"` and `:key="book.id"`.
+3. Inside each `<li>`, show `<span class="title">{{ book.title }}</span> — {{ book.author }}`.$cq$, $cq$Write `<li v-for="book in books" :key="book.id"><span class="title">{{ book.title }}</span> — {{ book.author }}</li>`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const books = ref([
+  { id: 1, title: "Dune", author: "Frank Herbert", read: true },
+  { id: 2, title: "Clean Code", author: "Robert Martin", read: false },
+  { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", read: false },
+]);
+</script>
+
+<template>
+  <h1>Reading List</h1>
+  <ul class="books">
+    <!-- Render books with v-for -->
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Reading List heading","value":"$text(\"h1\") === \"Reading List\""},{"type":"expr","name":"Lists all 3 books","value":"$$(\"ul.books li\").length === 3 && $text(\"li:first-child .title\") === \"Dune\" && $text(\"li:last-child .title\") === \"The Hobbit\""},{"type":"code","name":"Uses v-for with :key","value":"/v-for[\\s\\S]*:key/"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-reading-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Adding Books$cq$, $cq$Now let's add a form to append new books to `books`!
+
+Using `v-model.trim` on the title and author inputs keeps them tidy, and `@submit.prevent="addBook"` prevents the page from reloading when submitted.$cq$, $cq$In `App.vue`:
+1. Create `title = ref("")` and `author = ref("")`.
+2. Add `<form @submit.prevent="addBook">` with `<input name="title" v-model.trim="title" placeholder="Title" />`, `<input name="author" v-model.trim="author" placeholder="Author" />`, and `<button type="submit">Add book</button>`.
+3. Implement `addBook()`: if `!title.value || !author.value`, return early; otherwise push `{ id: nextId++, title: title.value, author: author.value, read: false }` into `books.value`, and clear `title.value = ""` and `author.value = ""`.$cq$, $cq$Because `books` is a `ref([...])`, `books.value.push(...)` works directly because `ref()` wraps objects/arrays with `reactive()`!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+let nextId = 4;
+const title = ref("");
+const author = ref("");
+const books = ref([
+  { id: 1, title: "Dune", author: "Frank Herbert", read: true },
+  { id: 2, title: "Clean Code", author: "Robert Martin", read: false },
+  { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", read: false },
+]);
+</script>
+
+<template>
+  <h1>Reading List</h1>
+  <form>
+    <input name="title" type="text" placeholder="Title" />
+    <input name="author" type="text" placeholder="Author" />
+    <button type="submit">Add book</button>
+  </form>
+  <ul class="books">
+    <li v-for="book in books" :key="book.id">
+      <span class="title">{{ book.title }}</span> — {{ book.author }}
+    </li>
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting adds a new book and clears inputs","value":"(await $type(\"input[name=title]\", \"  Foundation \"), await $type(\"input[name=author]\", \"Isaac Asimov\"), await $submit(\"form\"), $$(\"ul.books li\").length === 4 && $text(\"li:last-child .title\") === \"Foundation\" && $(\"input[name=title]\").value === \"\")"},{"type":"expr","name":"Incomplete form does not add a book","value":"(await $type(\"input[name=title]\", \"Only Title\"), await $submit(\"form\"), $$(\"ul.books li\").length === 3)"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-reading-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Toggling and Removing Books$cq$, $cq$Let's make each book row interactive so you can mark it as read/unread and remove it from the list, plus display a `v-else` empty state when no books remain.$cq$, $cq$In `App.vue`:
+1. Add `toggleRead(book)` (`book.read = !book.read`) and `removeBook(id)` (`books.value = books.value.filter((b) => b.id !== id)`).
+2. On `<li v-for="book in books" :key="book.id" :class="{ read: book.read }">`:
+   - Add `<button class="toggle" @click="toggleRead(book)">{{ book.read ? "Read ✓" : "Mark Read" }}</button>`
+   - Add `<button class="remove" @click="removeBook(book.id)">Remove</button>`
+3. Wrap `<ul>` with `v-if="books.length > 0"` and add `<p class="empty" v-else>Your reading list is empty.</p>`.$cq$, $cq$Put `v-if="books.length > 0"` on `<ul class="books">` and `v-else` on `<p class="empty">`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+let nextId = 4;
+const title = ref("");
+const author = ref("");
+const books = ref([
+  { id: 1, title: "Dune", author: "Frank Herbert", read: true },
+  { id: 2, title: "Clean Code", author: "Robert Martin", read: false },
+  { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", read: false },
+]);
+
+function addBook() {
+  if (!title.value || !author.value) return;
+  books.value.push({ id: nextId++, title: title.value, author: author.value, read: false });
+  title.value = "";
+  author.value = "";
+}
+</script>
+
+<template>
+  <h1>Reading List</h1>
+  <form @submit.prevent="addBook">
+    <input name="title" type="text" v-model.trim="title" placeholder="Title" />
+    <input name="author" type="text" v-model.trim="author" placeholder="Author" />
+    <button type="submit">Add book</button>
+  </form>
+  <ul class="books">
+    <li v-for="book in books" :key="book.id">
+      <span class="title">{{ book.title }}</span> — {{ book.author }}
+    </li>
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"First book starts read","value":"$(\"li:first-child\")?.classList.contains(\"read\") === true && $text(\"li:first-child .toggle\") === \"Read ✓\""},{"type":"expr","name":"Clicking Mark Read updates second book","value":"(await $click(\"li:nth-child(2) .toggle\"), $(\"li:nth-child(2)\")?.classList.contains(\"read\") === true && $text(\"li:nth-child(2) .toggle\") === \"Read ✓\")"},{"type":"expr","name":"Removing all books shows empty message","value":"(await $click(\".remove\"), await $click(\".remove\"), await $click(\".remove\"), $text(\".empty\") === \"Your reading list is empty.\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-reading-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Reading Stats and Filter Tabs$cq$, $cq$Let's finish **Reading List** with `computed()` stats and filter tabs (`All`, `Unread`, `Read`)!$cq$, $cq$In `App.vue`:
+1. Import `computed` from `"vue"`.
+2. Add `filter = ref("all")`.
+3. Add `readCount = computed(() => books.value.filter((b) => b.read).length)` and `filteredBooks = computed(...)` returning all, unread (`!b.read`), or read (`b.read`) books.
+4. Render `<p class="stats">Read {{ readCount }} of {{ books.length }}</p>`, filter buttons `.f-all`, `.f-unread`, `.f-read`, and loop `v-for="book in filteredBooks"`.$cq$, $cq$Use `v-if="filteredBooks.length > 0"` on `<ul class="books">` so empty filter results also show `<p class="empty">`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+let nextId = 4;
+const title = ref("");
+const author = ref("");
+const books = ref([
+  { id: 1, title: "Dune", author: "Frank Herbert", read: true },
+  { id: 2, title: "Clean Code", author: "Robert Martin", read: false },
+  { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", read: false },
+]);
+
+function addBook() {
+  if (!title.value || !author.value) return;
+  books.value.push({ id: nextId++, title: title.value, author: author.value, read: false });
+  title.value = "";
+  author.value = "";
+}
+function toggleRead(book) { book.read = !book.read; }
+function removeBook(id) { books.value = books.value.filter((b) => b.id !== id); }
+</script>
+
+<template>
+  <h1>Reading List</h1>
+  <!-- Add stats and filter buttons here -->
+  <form @submit.prevent="addBook">
+    <input name="title" type="text" v-model.trim="title" placeholder="Title" />
+    <input name="author" type="text" v-model.trim="author" placeholder="Author" />
+    <button type="submit">Add book</button>
+  </form>
+  <ul class="books" v-if="books.length > 0">
+    <li v-for="book in books" :key="book.id" :class="{ read: book.read }">
+      <span class="title">{{ book.title }}</span> — {{ book.author }}
+      <button class="toggle" @click="toggleRead(book)">{{ book.read ? "Read ✓" : "Mark Read" }}</button>
+      <button class="remove" @click="removeBook(book.id)">Remove</button>
+    </li>
+  </ul>
+  <p class="empty" v-else>Your reading list is empty.</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Read 1 of 3","value":"$text(\".stats\") === \"Read 1 of 3\""},{"type":"expr","name":"Filtering Unread shows 2 books, Read shows 1","value":"(await $click(\".f-unread\"), $$(\"ul.books li\").length === 2) && (await $click(\".f-read\"), $$(\"ul.books li\").length === 1 && $text(\"li:first-child .title\") === \"Dune\")"},{"type":"expr","name":"Marking another book read updates stats to Read 2 of 3","value":"(await $click(\".f-all\"), await $click(\"li:nth-child(2) .toggle\"), $text(\".stats\") === \"Read 2 of 3\")"}]$cq$::jsonb, 20, 2
+from public.chapters where slug = $cq$vue-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$vue-forms$cq$, $cq$Two-Way Binding and Forms$cq$, $cq$## Two-way binding with `v-model`
+```html
+<input v-model.trim="name" />
+<input type="number" v-model.number="age" />
+<input type="checkbox" v-model="agreed" />
+<select v-model="role">...</select>
+```
+| Modifier | Effect |
+|---|---|
+| `.trim` | Trims leading/trailing whitespace |
+| `.number` | Typecasts valid input to a number |
+| `.lazy` | Syncs on `change` instead of `input` |$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-v-model$cq$, $cq$theory_practice$cq$, $cq$Two-Way Binding with v-model$cq$, $cq$Instead of writing `:value="text" @input="text = $event.target.value"` on every input, Vue gives you **`v-model`** for clean two-way binding:
+
+```vue
+<script setup>
+import { ref } from "vue";
+const name = ref("");
+</script>
+
+<template>
+  <input v-model="name" placeholder="Your name" />
+  <p>Hello, {{ name }}</p>
+</template>
+```
+
+`v-model` works on `<input>`, `<textarea>`, and `<select>` elements automatically!$cq$, $cq$In `App.vue`:
+1. Bind `v-model="title"` on the `<input>` and `v-model="bio"` on the `<textarea>`.
+2. Render `<h2 class="preview-title">{{ title || "Untitled" }}</h2>` and `<p class="preview-bio">{{ bio || "No bio yet." }}</p>`.$cq$, $cq$Place `v-model="title"` on `<input>` and `v-model="bio"` on `<textarea>`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const title = ref("");
+const bio = ref("");
+</script>
+
+<template>
+  <input name="title" type="text" placeholder="Title" />
+  <textarea name="bio" placeholder="Short bio"></textarea>
+  <h2 class="preview-title">{{ title || "Untitled" }}</h2>
+  <p class="preview-bio">{{ bio || "No bio yet." }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-model on input and textarea","value":"/v-model\\s*=\\s*[\"']title[\"'][\\s\\S]*v-model\\s*=\\s*[\"']bio[\"']/"},{"type":"expr","name":"Starts with fallback text","value":"$text(\".preview-title\") === \"Untitled\" && $text(\".preview-bio\") === \"No bio yet.\""},{"type":"expr","name":"Typing updates title and bio previews live","value":"(await $type(\"input[name=title]\", \"Vue Engineer\"), await $type(\"textarea[name=bio]\", \"Loves reactivity.\"), $text(\".preview-title\") === \"Vue Engineer\" && $text(\".preview-bio\") === \"Loves reactivity.\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-checkbox-select$cq$, $cq$theory_practice$cq$, $cq$Checkboxes, Radios, and Select$cq$, $cq$`v-model` adapts automatically to different form controls:
+- **Single checkbox** → binds to a **boolean** (`true` / `false`)
+- **Multiple checkboxes** sharing the same array ref → binds to an **array** of checked `value`s!
+- **Radio buttons** → binds to the selected `value` string
+- **`<select>`** → binds to the selected `<option>`'s `value`
+
+```vue
+<input type="checkbox" value="vue" v-model="tags" />
+<input type="checkbox" value="ts" v-model="tags" />
+```$cq$, $cq$In `App.vue`:
+1. Bind `<input name="dark" type="checkbox" v-model="dark" />` to `dark = ref(false)`.
+2. Bind `<select name="plan" v-model="plan">` (`free`, `pro`, `team`) to `plan = ref("free")`.
+3. Render `<p class="summary">Plan: {{ plan }} · Dark: {{ dark ? "on" : "off" }}</p>`.$cq$, $cq$Put `v-model="dark"` on the checkbox and `v-model="plan"` on `<select>`.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const dark = ref(false);
+const plan = ref("free");
+</script>
+
+<template>
+  <label><input name="dark" type="checkbox" /> Dark mode</label>
+  <select name="plan">
+    <option value="free">Free</option>
+    <option value="pro">Pro</option>
+    <option value="team">Team</option>
+  </select>
+  <p class="summary">Plan: {{ plan }} · Dark: {{ dark ? "on" : "off" }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Plan: free · Dark: off","value":"$text(\".summary\") === \"Plan: free · Dark: off\""},{"type":"expr","name":"Checking dark and selecting pro updates summary","value":"(await $click(\"input[name=dark]\"), await $type(\"select[name=plan]\", \"pro\"), $text(\".summary\") === \"Plan: pro · Dark: on\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-model-modifiers$cq$, $cq$theory_practice$cq$, $cq$v-model Modifiers$cq$, $cq$`v-model` supports three built-in modifiers:
+
+- **`.trim`**: removes leading and trailing spaces automatically
+- **`.number`**: converts numeric input into a JavaScript `number` (instead of a string!)
+- **`.lazy`**: updates on `change` (blur/Enter) instead of every keystroke
+
+```vue
+<input v-model.trim="username" />
+<input type="number" v-model.number="quantity" />
+```$cq$, $cq$In `App.vue`:
+1. Bind `v-model.trim="code"` on `<input name="code" type="text" />`.
+2. Bind `v-model.number="qty"` on `<input name="qty" type="number" />`.
+3. Render `<p class="out">{{ code }} × {{ qty }} = {{ qty * 5 }}</p>`.$cq$, $cq$Without `.number`, `qty` would be a string; with `v-model.number="qty"`, `typeof qty === "number"`!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const code = ref("ABC");
+const qty = ref(2);
+</script>
+
+<template>
+  <input name="code" type="text" />
+  <input name="qty" type="number" />
+  <p class="out">{{ code }} × {{ qty }} = {{ qty * 5 }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses v-model.trim and v-model.number","value":"/v-model\\.trim[\\s\\S]*v-model\\.number/"},{"type":"expr","name":"Trims spaces and converts qty to number","value":"(await $type(\"input[name=code]\", \"  VIP \"), await $type(\"input[name=qty]\", \"4\"), $text(\".out\") === \"VIP × 4 = 20\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-form-validation$cq$, $cq$theory_practice$cq$, $cq$Form Validation with Computed$cq$, $cq$Combining `v-model` with `computed()` makes form validation straightforward:
+
+```js
+const email = ref("");
+const isEmailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value));
+```
+
+Then in `<template>`, disable the submit button with `:disabled="!isFormValid"` and show helpful hints with `v-if`!$cq$, $cq$In `App.vue`:
+1. Keep `name = ref("")`, `email = ref("")`, and `submitted = ref("")`.
+2. Create `nameValid = computed(() => name.value.length >= 3)` and `emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value))`, and `formValid = computed(() => nameValid.value && emailValid.value)`.
+3. Wire `<form @submit.prevent="submit">` with `v-model.trim="name"`, `v-model.trim="email"`, and `<button type="submit" :disabled="!formValid">Register</button>`.
+4. Show `<p class="err" v-if="name && !nameValid">Name needs 3+ characters</p>`, and on submit set `submitted.value = \`Welcome, \${name.value}!\`` and clear both fields.
+5. Render `<p class="done" v-if="submitted">{{ submitted }}</p>`.$cq$, $cq$Put `v-if="name && !nameValid"` so the error hint only shows once the user starts typing a short name.$cq$, $cq$<script setup>
+import { ref, computed } from "vue";
+
+const name = ref("");
+const email = ref("");
+const submitted = ref("");
+</script>
+
+<template>
+  <form>
+    <input name="name" type="text" placeholder="Name" />
+    <input name="email" type="email" placeholder="Email" />
+    <button type="submit">Register</button>
+  </form>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts disabled and shows error for short name","value":"$(\"button\")?.disabled === true && (await $type(\"input[name=name]\", \"Jo\"), $text(\".err\") === \"Name needs 3+ characters\" && $(\"button\")?.disabled === true)"},{"type":"expr","name":"Valid form enables submit and shows confirmation","value":"(await $type(\"input[name=name]\", \"Elena\"), await $type(\"input[name=email]\", \"elena@vue.dev\"), $(\"button\")?.disabled === false && (await $submit(\"form\"), $text(\".done\") === \"Welcome, Elena!\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-vue-forms$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Put `v-model`, modifiers, `<select>`, checkboxes, `computed()`, and `@submit.prevent` together in an **Event RSVP Form**!$cq$, $cq$Complete `App.vue`:
+1. Fields: `guestName = ref("")`, `guests = ref(1)`, `diet = ref("none")`, `agreed = ref(false)`, `confirmed = ref("")`.
+2. Computed `canSubmit = computed(() => guestName.value.length >= 2 && guests.value >= 1 && agreed.value)`.
+3. Form bindings:
+   - `input[name=guestName]` → `v-model.trim="guestName"`
+   - `input[name=guests]` → `v-model.number="guests"`
+   - `select[name=diet]` → `v-model="diet"` (`none`, `vegan`, `gluten-free`)
+   - `input[name=agreed]` → `type="checkbox"` + `v-model="agreed"`
+   - `<button type="submit" :disabled="!canSubmit">Confirm RSVP</button>`
+4. On submit (`@submit.prevent="rsvp"`), set `confirmed.value = \`\${guestName.value} (\${guests.value}, \${diet.value})\`` and reset fields.
+5. Render `<p class="confirmed" v-if="confirmed">{{ confirmed }}</p>`.$cq$, $cq$Notice `guests` uses `v-model.number` so `guests.value >= 1` compares numbers cleanly!$cq$, $cq$<script setup>
+import { ref, computed } from "vue";
+
+const guestName = ref("");
+const guests = ref(1);
+const diet = ref("none");
+const agreed = ref(false);
+const confirmed = ref("");
+</script>
+
+<template>
+  <form>
+    <input name="guestName" type="text" placeholder="Your name" />
+    <input name="guests" type="number" />
+    <select name="diet">
+      <option value="none">No preference</option>
+      <option value="vegan">Vegan</option>
+      <option value="gluten-free">Gluten-free</option>
+    </select>
+    <label><input name="agreed" type="checkbox" /> Agree to guidelines</label>
+    <button type="submit">Confirm RSVP</button>
+  </form>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Button stays disabled until name, guests, and agreement are valid","value":"$(\"button\")?.disabled === true && (await $type(\"input[name=guestName]\", \"Aria\"), $(\"button\")?.disabled === true)"},{"type":"expr","name":"Valid RSVP submits formatted summary and resets","value":"(await $type(\"input[name=guestName]\", \"  Aria \"), await $type(\"input[name=guests]\", \"3\"), await $type(\"select[name=diet]\", \"vegan\"), await $click(\"input[name=agreed]\"), $(\"button\")?.disabled === false && (await $submit(\"form\"), $text(\".confirmed\") === \"Aria (3, vegan)\" && $(\"input[name=guestName]\").value === \"\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$vue-components$cq$, $cq$Components and Props$cq$, $cq$## Props, Emits, and Models in `<script setup>`
+```vue
+<script setup>
+const props = defineProps({ title: String, count: { type: Number, default: 0 } });
+const emit = defineEmits(["removed"]);
+const rating = defineModel({ default: 0 });
+</script>
+```
+- Pass props down with `:title="val"`.
+- Listen to child events with `@removed="handler($event)"`.
+- Bind `defineModel()` with `v-model="parentRef"` on the child tag.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-child-components$cq$, $cq$theory_practice$cq$, $cq$Importing Child Components$cq$, $cq$With `<script setup>`, using another `.vue` component takes just one step: **import it**, and it becomes available in `<template>` right away!
+
+```vue
+<script setup>
+import StatusBadge from "./components/StatusBadge.vue";
+</script>
+
+<template>
+  <StatusBadge />
+</template>
+```
+
+You can write `<StatusBadge />` in PascalCase or `<status-badge />` in kebab-case — Vue recognizes both automatically.$cq$, $cq$1. In `components/Badge.vue`, render `<span class="badge">Vue 3</span>`.
+2. In `App.vue`, import `Badge` from `"./components/Badge.vue"` inside `<script setup>` and render `<Badge />` below the `<h1>`.$cq$, $cq$Import with `import Badge from "./components/Badge.vue";` inside `<script setup>`, then place `<Badge />` in `<template>`.$cq$, $cq$==> App.vue <==
+<script setup>
+// Import Badge here
+</script>
+
+<template>
+  <h1>Framework</h1>
+  <!-- Render <Badge /> here -->
+</template>
+
+==> components/Badge.vue <==
+<template>
+  <span class="badge"></span>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Imports Badge.vue in App.vue","value":"/import\\s+Badge\\s+from\\s+[\"']\\.\\/components\\/Badge\\.vue[\"']/"},{"type":"expr","name":"Renders Vue 3 inside the child badge","value":"$text(\".badge\") === \"Vue 3\""},{"type":"expr","name":"Renders heading and child component","value":"$text(\"h1\") === \"Framework\" && $(\"[data-cq-comp]\") !== null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-define-props$cq$, $cq$theory_practice$cq$, $cq$Defining Props with defineProps$cq$, $cq$To pass data from a parent component into a child component, declare props in the child's `<script setup>` using **`defineProps`**:
+
+```vue
+<!-- StatCard.vue -->
+<script setup>
+const props = defineProps({
+  title: String,
+  value: { type: Number, default: 0 },
+});
+</script>
+
+<template>
+  <h3>{{ props.title }}</h3>
+  <p>{{ props.value }}</p>
+</template>
+```
+
+In the parent, pass static strings (`title="Lessons"`) or dynamic expressions with `:` (`:value="total"`).$cq$, $cq$1. In `components/StatCard.vue`, call `defineProps({ label: String, count: { type: Number, default: 0 } })` and render `<h3>{{ label }}</h3>` and `<p class="count">{{ count }}</p>`.
+2. In `App.vue`, render two `<StatCard>` components:
+   - One with `label="Components"` and `:count="14"`
+   - One with `label="Drafts"` (letting `count` use its default `0`!)$cq$, $cq$Props declared with `defineProps` are available directly in `<template>` (`{{ label }}`) as well as on `props.label`.$cq$, $cq$==> App.vue <==
+<script setup>
+import StatCard from "./components/StatCard.vue";
+</script>
+
+<template>
+  <div class="grid">
+    <!-- Render two StatCard components -->
+  </div>
+</template>
+
+==> components/StatCard.vue <==
+<script setup>
+// Declare props with defineProps
+</script>
+
+<template>
+  <div class="stat">
+    <h3></h3>
+    <p class="count"></p>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses defineProps with default","value":"/defineProps\\s*\\(/"},{"type":"expr","name":"Renders two StatCard components","value":"$$(\".stat\").length === 2"},{"type":"expr","name":"First shows Components 14, second defaults to Drafts 0","value":"$text(\"[data-cq-comp]:first-child h3\") === \"Components\" && $text(\"[data-cq-comp]:first-child .count\") === \"14\" && $text(\"[data-cq-comp]:last-child h3\") === \"Drafts\" && $text(\"[data-cq-comp]:last-child .count\") === \"0\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-define-emits$cq$, $cq$theory_practice$cq$, $cq$Emitting Events with defineEmits$cq$, $cq$Props flow **down** from parent to child; events flow **up** from child to parent using **`defineEmits`**:
+
+```vue
+<!-- Child TagChip.vue -->
+<script setup>
+defineProps({ label: String });
+const emit = defineEmits(["remove"]);
+</script>
+
+<template>
+  <button @click="emit('remove', label)">{{ label }} ×</button>
+</template>
+```
+
+The parent listens with `@remove="handleRemove($event)"` — `$event` holds the argument passed to `emit(...)`!$cq$, $cq$1. In `components/TagItem.vue`, accept `tag: String` via `defineProps`, declare `const emit = defineEmits(["removed"])`, and emit `"removed"` with `tag` when `<button class="del" @click="emit('removed', tag)">×</button>` is clicked.
+2. In `App.vue`, listen to `@removed="removeTag($event)"` on `<TagItem>` and implement `removeTag(tag)` to filter it out of `tags.value`.$cq$, $cq$In `App.vue`, write `<TagItem v-for="t in tags" :key="t" :tag="t" @removed="removeTag($event)" />`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import TagItem from "./components/TagItem.vue";
+
+const tags = ref(["Vue", "Vite", "Router"]);
+
+function removeTag(tag) {
+  tags.value = tags.value.filter((t) => t !== tag);
+}
+</script>
+
+<template>
+  <div class="tags">
+    <TagItem v-for="t in tags" :key="t" :tag="t" />
+  </div>
+</template>
+
+==> components/TagItem.vue <==
+<script setup>
+defineProps({ tag: String });
+</script>
+
+<template>
+  <span class="tag">
+    <span class="label">{{ tag }}</span>
+    <button class="del">×</button>
+  </span>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses defineEmits","value":"/defineEmits\\s*\\(/"},{"type":"expr","name":"Starts with 3 tags","value":"$$(\".tag\").length === 3"},{"type":"expr","name":"Clicking delete removes the tag from parent","value":"(await $click(\".tag:first-child .del\"), $$(\".tag\").length === 2 && $text(\".tag:first-child .label\") === \"Vite\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-define-model$cq$, $cq$theory_practice$cq$, $cq$Two-Way Binding with defineModel()$cq$, $cq$Vue 3.4+ introduced **`defineModel()`** to make two-way `v-model` on your own custom components effortless!
+
+Inside the child component:
+
+```vue
+<!-- Stepper.vue -->
+<script setup>
+const count = defineModel({ default: 0 });
+</script>
+
+<template>
+  <button @click="count++">+</button>
+  <span>{{ count }}</span>
+</template>
+```
+
+Inside the parent:
+
+```vue
+<Stepper v-model="tickets" />
+```
+
+Reading or mutating `count.value` in the child automatically keeps `tickets.value` in sync in the parent!$cq$, $cq$1. In `components/QtyStepper.vue`, declare `const qty = defineModel({ default: 1 })`.
+2. Wire `.dec` (`if (qty > 1) qty--` or a `dec()` function) and `.inc` (`qty++`), and show `<span class="val">{{ qty }}</span>`.
+3. In `App.vue`, bind `<QtyStepper v-model="seats" />` to `seats = ref(2)` and show `<p class="cost">Total: {{ seats * 20 }} USD</p>`.$cq$, $cq$Calling `const qty = defineModel({ default: 1 })` returns a ref, so in `<script setup>` you can write `function dec() { if (qty.value > 1) qty.value--; }`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import QtyStepper from "./components/QtyStepper.vue";
+
+const seats = ref(2);
+</script>
+
+<template>
+  <QtyStepper />
+  <p class="cost">Total: {{ seats * 20 }} USD</p>
+</template>
+
+==> components/QtyStepper.vue <==
+<script setup>
+// Declare model with defineModel
+</script>
+
+<template>
+  <div class="stepper">
+    <button class="dec">-</button>
+    <span class="val"></span>
+    <button class="inc">+</button>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses defineModel in QtyStepper","value":"/defineModel\\s*\\(/"},{"type":"code","name":"Uses v-model on QtyStepper in App","value":"/<QtyStepper[^>]*v-model/"},{"type":"expr","name":"Starts synced at 2 and Total: 40 USD","value":"$text(\".stepper .val\") === \"2\" && $text(\".cost\") === \"Total: 40 USD\""},{"type":"expr","name":"Incrementing updates both child and parent cost","value":"(await $click(\".inc\"), $text(\".stepper .val\") === \"3\" && $text(\".cost\") === \"Total: 60 USD\")"},{"type":"expr","name":"Decrementing stops at 1","value":"(await $click(\".dec\"), await $click(\".dec\"), await $click(\".dec\"), $text(\".stepper .val\") === \"1\" && $text(\".cost\") === \"Total: 20 USD\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-vue-components$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Put `defineProps`, `defineEmits`, and `defineModel` together by building a **Course Review Card**!$cq$, $cq$1. In `components/StarPicker.vue`, use `const rating = defineModel({ default: 0 })` and render 5 buttons (`v-for="n in 5"`) with class `star` and `:class="{ active: n <= rating }"` that set `rating = n` on click.
+2. In `components/CourseBox.vue`, accept `title: String` via `defineProps`, declare `const emit = defineEmits(["rate"])`, keep local `stars = ref(0)`, render `<h3>{{ title }}</h3>`, `<StarPicker v-model="stars" />`, and `<button class="save" :disabled="stars === 0" @click="emit('rate', { title, stars })">Save</button>`.
+3. In `App.vue`, render `<CourseBox title="Vue Basics" @rate="lastReview = $event" />` and `<p class="review" v-if="lastReview">{{ lastReview.title }}: {{ lastReview.stars }}/5</p>`.$cq$, $cq$Notice how `CourseBox` uses `<StarPicker v-model="stars" />` internally and emits the finished rating up to `App.vue`!$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import CourseBox from "./components/CourseBox.vue";
+
+const lastReview = ref(null);
+</script>
+
+<template>
+  <CourseBox title="Vue Basics" />
+</template>
+
+==> components/CourseBox.vue <==
+<script setup>
+import { ref } from "vue";
+import StarPicker from "./StarPicker.vue";
+
+defineProps({ title: String });
+const stars = ref(0);
+</script>
+
+<template>
+  <div class="box">
+    <h3>{{ title }}</h3>
+    <StarPicker />
+    <button class="save">Save</button>
+  </div>
+</template>
+
+==> components/StarPicker.vue <==
+<script setup>
+// Use defineModel
+</script>
+
+<template>
+  <div class="stars"></div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Save starts disabled with 5 star buttons","value":"$$(\".star\").length === 5 && $(\"button.save\")?.disabled === true"},{"type":"expr","name":"Picking 4 stars activates 4 stars and enables Save","value":"(await $click(\".star:nth-child(4)\"), $$(\".star.active\").length === 4 && $(\"button.save\")?.disabled === false)"},{"type":"expr","name":"Saving emits rating and title to App.vue","value":"(await $click(\".star:nth-child(5)\"), await $click(\"button.save\"), $text(\".review\") === \"Vue Basics: 5/5\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-components$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$vue-slots$cq$, $cq$Slots and Dynamic Components$cq$, $cq$## Slots
+```html
+<!-- Child Card.vue -->
+<div class="card">
+  <header><slot name="header">Default Title</slot></header>
+  <main><slot></slot></main>
+</div>
+
+<!-- Parent -->
+<Card>
+  <template #header><h2>Custom Header</h2></template>
+  <p>Main body content</p>
+</Card>
+```
+## Dynamic components
+```html
+<component :is="activeComponent" />
+```$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-default-slot$cq$, $cq$theory_practice$cq$, $cq$Content Distribution with Slots$cq$, $cq$Props pass data values into a child component, while **`<slot>`** lets the parent pass **HTML markup** inside a child wrapper component:
+
+```vue
+<!-- FancyButton.vue -->
+<template>
+  <button class="fancy">
+    <slot>Click me</slot>
+  </button>
+</template>
+```
+
+Any content between `<slot>` and `</slot>` acts as **fallback content** when the parent leaves `<FancyButton />` empty!$cq$, $cq$1. In `components/AlertBanner.vue`, put `<slot>No alerts right now.</slot>` inside `<div class="banner">`.
+2. In `App.vue`, render two `<AlertBanner>` components:
+   - First with `<strong>Maintenance tonight</strong> at 10 PM.` inside
+   - Second empty (`<AlertBanner />`) so it displays the fallback text!$cq$, $cq$`<AlertBanner />` with no children automatically falls back to `<slot>No alerts right now.</slot>`.$cq$, $cq$==> App.vue <==
+<script setup>
+import AlertBanner from "./components/AlertBanner.vue";
+</script>
+
+<template>
+  <AlertBanner>
+    <strong>Maintenance tonight</strong> at 10 PM.
+  </AlertBanner>
+  <AlertBanner />
+</template>
+
+==> components/AlertBanner.vue <==
+<template>
+  <div class="banner">
+    <!-- Add <slot> with fallback text here -->
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses <slot> with fallback","value":"/<slot>[\\s\\S]*<\\/slot>/"},{"type":"expr","name":"First banner renders projected strong tag","value":"$text(\".banner:first-child strong\") === \"Maintenance tonight\" && $text(\".banner:first-child\") === \"Maintenance tonight at 10 PM.\""},{"type":"expr","name":"Second empty banner renders fallback text","value":"$text(\"[data-cq-comp]:last-child .banner\") === \"No alerts right now.\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-slots$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-named-slots$cq$, $cq$theory_practice$cq$, $cq$Named Slots$cq$, $cq$When a layout component needs multiple regions — like a card's header, body, and footer — give `<slot>` a `name` attribute:
+
+```vue
+<!-- CardLayout.vue -->
+<template>
+  <div class="card">
+    <header><slot name="header"></slot></header>
+    <main><slot></slot></main>
+    <footer><slot name="footer"></slot></footer>
+  </div>
+</template>
+```
+
+In the parent, target named slots with `<template #header>` (shorthand for `v-slot:header`):
+
+```vue
+<CardLayout>
+  <template #header><h2>Title</h2></template>
+  <p>Main content goes into the default slot.</p>
+</CardLayout>
+```$cq$, $cq$1. In `components/ModalBox.vue`, add `<slot name="title"></slot>` inside `<header class="head">`, `<slot></slot>` inside `<div class="body">`, and `<slot name="actions"></slot>` inside `<footer class="foot">`.
+2. In `App.vue`, wrap `<h2>Delete Project?</h2>` in `<template #title>`, `<p>This cannot be undone.</p>` in the default slot, and `<button>Confirm</button>` in `<template #actions>`.$cq$, $cq$Use `<template #title>` and `<template #actions>` inside `<ModalBox>...</ModalBox>`.$cq$, $cq$==> App.vue <==
+<script setup>
+import ModalBox from "./components/ModalBox.vue";
+</script>
+
+<template>
+  <ModalBox>
+    <!-- Fill title, default, and actions slots -->
+  </ModalBox>
+</template>
+
+==> components/ModalBox.vue <==
+<template>
+  <div class="modal">
+    <header class="head"></header>
+    <div class="body"></div>
+    <footer class="foot"></footer>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses named <slot> in ModalBox","value":"/<slot\\s+name=[\"']title[\"']/"},{"type":"code","name":"Uses # shorthand in App.vue","value":"/#title/"},{"type":"expr","name":"Places each piece into its matching slot container","value":"$text(\".head h2\") === \"Delete Project?\" && $text(\".body p\") === \"This cannot be undone.\" && $text(\".foot button\") === \"Confirm\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-slots$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-scoped-slots$cq$, $cq$theory_practice$cq$, $cq$Scoped Slots$cq$, $cq$Sometimes the **child** owns the data (for instance, looping over a list) while the **parent** wants to control how each item renders.
+
+Pass data back to the parent's slot template using props on `<slot>` (called a **scoped slot**):
+
+```vue
+<!-- DataList.vue -->
+<template>
+  <ul>
+    <li v-for="item in items" :key="item.id">
+      <slot :item="item"></slot>
+    </li>
+  </ul>
+</template>
+```
+
+The parent reads those slot props using `#default="{ item }"`:
+
+```vue
+<DataList :items="users">
+  <template #default="{ item }">
+    <strong>{{ item.name }}</strong>
+  </template>
+</DataList>
+```$cq$, $cq$1. In `components/ItemList.vue`, loop over `items` (`defineProps({ items: Array })`) and render `<slot :item="item"></slot>` inside each `<li>`.
+2. In `App.vue`, pass `:items="tools"` to `<ItemList>` and use `<template #default="{ item }">` to render `<span class="name">{{ item.name }}</span> — <span class="cat">{{ item.category }}</span>`.$cq$, $cq$Remember `:item="item"` goes on `<slot :item="item"></slot>` inside `ItemList.vue`, and `<template #default="{ item }">` goes inside `<ItemList>` in `App.vue`.$cq$, $cq$==> App.vue <==
+<script setup>
+import ItemList from "./components/ItemList.vue";
+
+const tools = [
+  { id: 1, name: "Vite", category: "Bundler" },
+  { id: 2, name: "Vitest", category: "Testing" },
+];
+</script>
+
+<template>
+  <ItemList :items="tools">
+    <!-- Add #default="{ item }" template here -->
+  </ItemList>
+</template>
+
+==> components/ItemList.vue <==
+<script setup>
+defineProps({ items: Array });
+</script>
+
+<template>
+  <ul class="list">
+    <li v-for="item in items" :key="item.id">
+      <!-- Add scoped <slot> here -->
+    </li>
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses scoped slot #default","value":"/#default\\s*=\\s*[\"']\\{\\s*item\\s*\\}[\"']/"},{"type":"expr","name":"Renders customized items using child data","value":"$$(\"ul.list li\").length === 2 && $text(\"li:first-child .name\") === \"Vite\" && $text(\"li:first-child .cat\") === \"Bundler\" && $text(\"li:last-child .name\") === \"Vitest\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-slots$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-dynamic-components$cq$, $cq$theory_practice$cq$, $cq$Dynamic Components with component :is$cq$, $cq$When building tabbed views or multi-step wizards, Vue's built-in **`<component :is="...">`** swaps between different components dynamically:
+
+```vue
+<script setup>
+import { ref } from "vue";
+import TabHome from "./TabHome.vue";
+import TabSettings from "./TabSettings.vue";
+
+const tabs = { Home: TabHome, Settings: TabSettings };
+const activeTab = ref("Home");
+</script>
+
+<template>
+  <component :is="tabs[activeTab]" />
+</template>
+```
+
+Whenever `activeTab` changes, Vue mounts the matching component!$cq$, $cq$In `App.vue`:
+1. Map `tabs = { Profile: ProfileTab, Billing: BillingTab }` and keep `current = ref("Profile")`.
+2. Render buttons `.tab-profile` and `.tab-billing` to switch `current`.
+3. Render `<component :is="tabs[current]" />` below the buttons.$cq$, $cq$Write `<component :is="tabs[current]" />` in `<template>`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import ProfileTab from "./components/ProfileTab.vue";
+import BillingTab from "./components/BillingTab.vue";
+
+const tabs = {
+  Profile: ProfileTab,
+  Billing: BillingTab,
+};
+const current = ref("Profile");
+</script>
+
+<template>
+  <button class="tab-profile" @click="current = 'Profile'">Profile</button>
+  <button class="tab-billing" @click="current = 'Billing'">Billing</button>
+  <!-- Add <component :is="..." /> here -->
+</template>
+
+==> components/ProfileTab.vue <==
+<template>
+  <div class="panel"><h2>Profile Settings</h2></div>
+</template>
+
+==> components/BillingTab.vue <==
+<template>
+  <div class="panel"><h2>Billing History</h2></div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses <component :is=...>","value":"/<component\\s+:is=/"},{"type":"expr","name":"Starts on Profile Settings","value":"$text(\".panel h2\") === \"Profile Settings\""},{"type":"expr","name":"Clicking Billing swaps to Billing History","value":"(await $click(\".tab-billing\"), $text(\".panel h2\") === \"Billing History\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-slots$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-vue-slots$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's combine named slots, fallback slots, and `<component :is="...">` in a reusable **Panel Switcher**!$cq$, $cq$1. In `components/ShellCard.vue`, provide `<header class="head"><slot name="header">Untitled</slot></header>` and `<div class="content"><slot></slot></div>`.
+2. In `components/OverviewView.vue`, render `<p class="view">All systems healthy.</p>`.
+3. In `components/LogsView.vue`, render `<p class="view">3 recent events.</p>`.
+4. In `App.vue`, switch between `OverviewView` and `LogsView` using `<component :is="views[active]" />` inside `<ShellCard>`'s default slot, and pass `<template #header><h2>{{ active }}</h2></template>`!$cq$, $cq$Place `<component :is="views[active]" />` directly inside `<ShellCard>` (next to `<template #header>`) so it renders into `<div class="content">`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import ShellCard from "./components/ShellCard.vue";
+import OverviewView from "./components/OverviewView.vue";
+import LogsView from "./components/LogsView.vue";
+
+const views = { Overview: OverviewView, Logs: LogsView };
+const active = ref("Overview");
+</script>
+
+<template>
+  <button class="btn-overview" @click="active = 'Overview'">Overview</button>
+  <button class="btn-logs" @click="active = 'Logs'">Logs</button>
+  <ShellCard>
+    <!-- Put #header and <component :is="..."> here -->
+  </ShellCard>
+</template>
+
+==> components/ShellCard.vue <==
+<template>
+  <section class="shell">
+    <header class="head"></header>
+    <div class="content"></div>
+  </section>
+</template>
+
+==> components/OverviewView.vue <==
+<template>
+  <p class="view">All systems healthy.</p>
+</template>
+
+==> components/LogsView.vue <==
+<template>
+  <p class="view">3 recent events.</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts with Overview header and healthy view","value":"$text(\".head h2\") === \"Overview\" && $text(\".content .view\") === \"All systems healthy.\""},{"type":"expr","name":"Clicking Logs updates both header slot and dynamic view","value":"(await $click(\".btn-logs\"), $text(\".head h2\") === \"Logs\" && $text(\".content .view\") === \"3 recent events.\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-slots$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$vue-lifecycle$cq$, $cq$Lifecycle and Template Refs$cq$, $cq$## Lifecycle hooks & Template Refs
+```vue
+<script setup>
+import { ref, onMounted, onUnmounted } from "vue";
+
+const box = ref(null);
+onMounted(() => {
+  box.value?.focus();
+  console.log("Mounted!");
+});
+onUnmounted(() => {
+  console.log("Cleaned up!");
+});
+</script>
+
+<template>
+  <input ref="box" />
+</template>
+```$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-on-mounted$cq$, $cq$theory_practice$cq$, $cq$Running Setup on Mount with onMounted$cq$, $cq$When a component finishes rendering its DOM elements for the first time, Vue calls any callback registered with **`onMounted()`**:
+
+```vue
+<script setup>
+import { ref, onMounted } from "vue";
+
+const ready = ref(false);
+onMounted(() => {
+  ready.value = true;
+  console.log("Component mounted!");
+});
+</script>
+```
+
+Use `onMounted` when you need the component's DOM elements to exist already (for instance, reading measurements, focusing inputs, or starting setup logic).$cq$, $cq$In `App.vue`:
+1. Import `onMounted` from `"vue"`.
+2. Inside `onMounted(() => { ... })`, set `status.value = "Loaded"` and log `"App mounted"` with `console.log("App mounted")`.
+3. Render `<p class="status">{{ status }}</p>`.$cq$, $cq$Notice `onMounted` fires right after the initial DOM render, so `status.value = "Loaded"` updates the screen right away.$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const status = ref("Loading");
+</script>
+
+<template>
+  <p class="status">{{ status }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses onMounted()","value":"/onMounted\\s*\\(/"},{"type":"output","name":"Logs App mounted on mount","value":"App mounted"},{"type":"expr","name":"Status updates to Loaded","value":"$text(\".status\") === \"Loaded\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-on-unmounted$cq$, $cq$theory_practice$cq$, $cq$Cleaning Up with onUnmounted$cq$, $cq$When a component is removed from the DOM (for example when `v-if` becomes `false`), Vue runs **`onUnmounted()`** so you can clean up timers, listeners, or connections:
+
+```js
+import { onMounted, onUnmounted } from "vue";
+
+onMounted(() => console.log("Connected"));
+onUnmounted(() => console.log("Disconnected"));
+```$cq$, $cq$1. In `components/LiveFeed.vue`, register `onMounted(() => console.log("Feed started"))` and `onUnmounted(() => console.log("Feed stopped"))`.
+2. In `App.vue`, toggle `<LiveFeed v-if="active" />` with `<button @click="active = !active">Toggle</button>`.$cq$, $cq$Import both `onMounted` and `onUnmounted` from `"vue"` inside `components/LiveFeed.vue`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import LiveFeed from "./components/LiveFeed.vue";
+
+const active = ref(true);
+</script>
+
+<template>
+  <button @click="active = !active">Toggle</button>
+  <LiveFeed v-if="active" />
+</template>
+
+==> components/LiveFeed.vue <==
+<script setup>
+import { onMounted } from "vue";
+
+onMounted(() => {
+  console.log("Feed started");
+});
+</script>
+
+<template>
+  <p class="feed">Streaming live updates...</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Logs Feed started on mount","value":"Feed started"},{"type":"expr","name":"Toggling off unmounts LiveFeed and logs Feed stopped","value":"(await $click(\"button\"), $(\".feed\") === null && $logs().includes(\"Feed stopped\"))"},{"type":"code","name":"Uses onUnmounted()","value":"/onUnmounted\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-template-refs$cq$, $cq$theory_practice$cq$, $cq$Accessing DOM Elements with Template Refs$cq$, $cq$To hold a direct reference to a DOM element inside `<script setup>`, create a `ref(null)` whose name matches a `ref="..."` attribute in `<template>`:
+
+```vue
+<script setup>
+import { ref } from "vue";
+
+const searchInput = ref(null);
+function focusSearch() {
+  searchInput.value?.focus();
+}
+</script>
+
+<template>
+  <input ref="searchInput" type="text" />
+  <button @click="focusSearch">Focus</button>
+</template>
+```
+
+Once the template renders, Vue automatically sets `searchInput.value` to that `<input>` DOM node!$cq$, $cq$In `App.vue`:
+1. Create `const noteBox = ref(null)` and attach `ref="noteBox"` to the `<input>`.
+2. Implement `fillAndFocus()` so it sets `noteBox.value.value = "Quick reminder"`, calls `noteBox.value.focus()`, and sets `status.value = "Ready"`.
+3. Wire `<button @click="fillAndFocus">Prepare</button>` and display `<p class="status">{{ status }}</p>`.$cq$, $cq$Notice `noteBox.value` is the DOM `<input>` element itself, so `noteBox.value.value` reads/writes the input's text!$cq$, $cq$<script setup>
+import { ref } from "vue";
+
+const status = ref("Waiting");
+function fillAndFocus() {}
+</script>
+
+<template>
+  <input type="text" placeholder="Note" />
+  <button @click="fillAndFocus">Prepare</button>
+  <p class="status">{{ status }}</p>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses ref=\"noteBox\" template ref","value":"/ref\\s*=\\s*[\"']noteBox[\"']/"},{"type":"expr","name":"Clicking Prepare populates input via template ref and updates status","value":"(await $click(\"button\"), $(\"input\").value === \"Quick reminder\" && $text(\".status\") === \"Ready\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-vue-lifecycle$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Let's combine `onMounted`, `onUnmounted`, and a template `ref` in an **Auto-Focused Notes Panel**!$cq$, $cq$1. In `components/NotePanel.vue`:
+   - Attach `ref="inputEl"` to `<input class="note-input" type="text" />` and declare `const inputEl = ref(null)`.
+   - In `onMounted`, log `"Panel open"` and call `inputEl.value?.focus()`.
+   - In `onUnmounted`, log `"Panel closed"`.
+   - Wire `<button class="clear" @click="clear">Clear</button>` to clear `inputEl.value.value = ""` and call `inputEl.value.focus()`.
+2. In `App.vue`, toggle `<NotePanel v-if="open" />` with `<button class="toggle" @click="open = !open">{{ open ? "Close" : "Open" }}</button>`.$cq$, $cq$Remember to import `ref`, `onMounted`, and `onUnmounted` from `"vue"` inside `components/NotePanel.vue`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import NotePanel from "./components/NotePanel.vue";
+
+const open = ref(true);
+</script>
+
+<template>
+  <button class="toggle" @click="open = !open">{{ open ? "Close" : "Open" }}</button>
+  <NotePanel v-if="open" />
+</template>
+
+==> components/NotePanel.vue <==
+<script setup>
+import { ref } from "vue";
+</script>
+
+<template>
+  <div class="panel">
+    <input class="note-input" type="text" placeholder="Write note" />
+    <button class="clear">Clear</button>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Logs Panel open on mount","value":"Panel open"},{"type":"expr","name":"Clear button wipes input via template ref","value":"(await $type(\".note-input\", \"Draft\"), await $click(\".clear\"), $(\".note-input\").value === \"\")"},{"type":"expr","name":"Closing panel unmounts it and logs Panel closed","value":"(await $click(\".toggle\"), $(\".panel\") === null && $logs().includes(\"Panel closed\"))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$vue-composables$cq$, $cq$Composables and Provide/Inject$cq$, $cq$## Composables (`composables/useCounter.js`)
+```js
+import { ref } from "vue";
+
+export function useCounter(start = 0) {
+  const count = ref(start);
+  const inc = () => count.value++;
+  return { count, inc };
+}
+```
+## `provide` and `inject`
+```js
+// Ancestor
+provide("theme", themeRef);
+// Descendant
+const theme = inject("theme", "light");
+```$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-composables-intro$cq$, $cq$theory_practice$cq$, $cq$Extracting Logic into a Composable$cq$, $cq$A **composable** is a reusable JavaScript function (conventionally named `use...`) that encapsulates stateful Vue logic using `ref()`, `computed()`, or lifecycle hooks:
+
+```js
+// composables/useCounter.js
+import { ref } from "vue";
+
+export function useCounter(initial = 0) {
+  const count = ref(initial);
+  const inc = () => count.value++;
+  const reset = () => (count.value = initial);
+  return { count, inc, reset };
+}
+```
+
+Any component can import `useCounter()` and get its own fresh, reactive counter state with one line!$cq$, $cq$1. In `composables/useCounter.js`, export `useCounter(initial = 0)` returning `{ count, inc, dec, reset }`:
+   - `count = ref(initial)`
+   - `inc()` adds 1
+   - `dec()` subtracts 1
+   - `reset()` sets `count.value = initial`
+2. In `App.vue`, call `const { count, inc, dec, reset } = useCounter(10)` and wire `.dec`, `.inc`, `.reset`, and `<p class="val">{{ count }}</p>`.$cq$, $cq$Destructuring `{ count, inc, dec, reset }` keeps `count` as a `ref`, so `{{ count }}` unwraps cleanly in `<template>`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { useCounter } from "./composables/useCounter.js";
+
+const { count, inc, dec, reset } = useCounter(10);
+</script>
+
+<template>
+  <p class="val">{{ count }}</p>
+  <button class="dec" @click="dec">-</button>
+  <button class="inc" @click="inc">+</button>
+  <button class="reset" @click="reset">Reset</button>
+</template>
+
+==> composables/useCounter.js <==
+import { ref } from "vue";
+
+export function useCounter(initial = 0) {
+  const count = ref(initial);
+  return { count };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at 10","value":"$text(\".val\") === \"10\""},{"type":"expr","name":"Increment, decrement, and reset work via composable","value":"(await $click(\".inc\"), await $click(\".inc\"), $text(\".val\") === \"12\") && (await $click(\".dec\"), $text(\".val\") === \"11\") && (await $click(\".reset\"), $text(\".val\") === \"10\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-composables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-shared-composable$cq$, $cq$theory_practice$cq$, $cq$Sharing State Across Components$cq$, $cq$If you create a `ref()` **inside** `useCart()`, each component calling `useCart()` gets a separate copy.
+
+If you define the `ref()` at the **module top level** (outside the `export function useCart()`), **every component** calling `useCart()` shares the exact same reactive state!
+
+```js
+const items = ref([]); // shared across all callers!
+
+export function useCart() {
+  const add = (item) => items.value.push(item);
+  return { items, add };
+}
+```$cq$, $cq$1. In `composables/useCart.js`, declare `items = ref([])` at module level and export `useCart()` returning `{ items, count, addItem, clear }`, where `count = computed(() => items.value.length)`.
+2. In `components/NavBadge.vue`, call `const { count } = useCart()` and render `<span class="badge">Cart: {{ count }}</span>`.
+3. In `App.vue`, call `const { items, addItem, clear } = useCart()`, render `<NavBadge />`, `<button class="add" @click="addItem('Sticker')">Add Sticker</button>`, `<button class="clear" @click="clear">Clear</button>`, and list `items`.$cq$, $cq$Moving `const items = ref([])` above `export function useCart()` makes it a single shared state across both `NavBadge.vue` and `App.vue`!$cq$, $cq$==> App.vue <==
+<script setup>
+import NavBadge from "./components/NavBadge.vue";
+import { useCart } from "./composables/useCart.js";
+
+const { items, addItem, clear } = useCart();
+</script>
+
+<template>
+  <NavBadge />
+  <button class="add" @click="addItem('Sticker')">Add Sticker</button>
+  <button class="clear" @click="clear">Clear</button>
+  <ul class="items">
+    <li v-for="(item, i) in items" :key="i">{{ item }}</li>
+  </ul>
+</template>
+
+==> components/NavBadge.vue <==
+<script setup>
+import { useCart } from "../composables/useCart.js";
+
+const { count } = useCart();
+</script>
+
+<template>
+  <span class="badge">Cart: {{ count }}</span>
+</template>
+
+==> composables/useCart.js <==
+import { ref, computed } from "vue";
+
+export function useCart() {
+  const items = ref([]);
+  const count = computed(() => items.value.length);
+  const addItem = (name) => items.value.push(name);
+  const clear = () => (items.value = []);
+  return { items, count, addItem, clear };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Starts at Cart: 0","value":"$text(\".badge\") === \"Cart: 0\""},{"type":"expr","name":"Adding updates both NavBadge and App list","value":"(await $click(\".add\"), await $click(\".add\"), $text(\".badge\") === \"Cart: 2\" && $$(\"ul.items li\").length === 2)"},{"type":"expr","name":"Clearing resets NavBadge to Cart: 0","value":"(await $click(\".add\"), await $click(\".clear\"), $text(\".badge\") === \"Cart: 0\" && $$(\"ul.items li\").length === 0)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-composables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-provide-inject$cq$, $cq$theory_practice$cq$, $cq$Dependency Injection with provide and inject$cq$, $cq$When a deeply nested component needs data from an ancestor without passing props through every layer in between, use **`provide()`** and **`inject()`**:
+
+```js
+// Ancestor component
+import { ref, provide } from "vue";
+const theme = ref("light");
+provide("theme", theme);
+
+// Any descendant component
+import { inject } from "vue";
+const theme = inject("theme", ref("light"));
+```
+
+Any descendant — even several levels deep — can inject `"theme"` and stay reactive!$cq$, $cq$1. In `App.vue`, create `const role = ref("guest")` and call `provide("userRole", role)`. Also render `<Toolbar />` and `<button class="promote" @click="role = 'admin'">Promote</button>`.
+2. In `components/RoleTag.vue` (inside `Toolbar.vue`), import `inject` from `"vue"`, call `const role = inject("userRole")`, and render `<span class="role">{{ role }}</span>`.$cq$, $cq$`Toolbar.vue` doesn't need any props — `RoleTag.vue` injects `"userRole"` directly from `App.vue`!$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import Toolbar from "./components/Toolbar.vue";
+
+const role = ref("guest");
+</script>
+
+<template>
+  <Toolbar />
+  <button class="promote" @click="role = 'admin'">Promote</button>
+</template>
+
+==> components/Toolbar.vue <==
+<script setup>
+import RoleTag from "./RoleTag.vue";
+</script>
+
+<template>
+  <header class="bar"><RoleTag /></header>
+</template>
+
+==> components/RoleTag.vue <==
+<script setup>
+// Inject userRole here
+const role = "unknown";
+</script>
+
+<template>
+  <span class="role">{{ role }}</span>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses provide and inject","value":"/provide\\s*\\([\\s\\S]*inject\\s*\\(/"},{"type":"expr","name":"Deeply nested RoleTag shows guest initially","value":"$text(\".bar .role\") === \"guest\""},{"type":"expr","name":"Clicking Promote updates deeply nested RoleTag to admin","value":"(await $click(\".promote\"), $text(\".bar .role\") === \"admin\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-composables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-vue-composables$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Let's combine a shared composable and `provide`/`inject` in a **Theme & Notification Bar**!$cq$, $cq$1. In `composables/useToast.js`, create shared module-level `message = ref("")`, export `useToast()` returning `{ message, show(text), dismiss() }`.
+2. In `App.vue`:
+   - Create `dark = ref(false)` and `provide("darkMode", dark)`.
+   - Use `const { message, show, dismiss } = useToast()`.
+   - Wrap content in `<div class="shell" :class="{ dark }">`, render `<TopBar />`, `<button class="save" @click="show('Settings saved')">Save</button>`, and `<p class="toast" v-if="message"><span>{{ message }}</span> <button class="close" @click="dismiss">×</button></p>`.
+3. In `components/TopBar.vue`, inject `"darkMode"` as `dark` and render `<button class="theme-btn" @click="dark = !dark">{{ dark ? "Light" : "Dark" }}</button>`.$cq$, $cq$Notice `App.vue` uses `provide("darkMode", dark)` for theme state and `useToast()` for notifications!$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref } from "vue";
+import TopBar from "./components/TopBar.vue";
+
+const dark = ref(false);
+</script>
+
+<template>
+  <div class="shell">
+    <TopBar />
+    <button class="save">Save</button>
+  </div>
+</template>
+
+==> components/TopBar.vue <==
+<script setup>
+const dark = false;
+</script>
+
+<template>
+  <button class="theme-btn">{{ dark ? "Light" : "Dark" }}</button>
+</template>
+
+==> composables/useToast.js <==
+import { ref } from "vue";
+
+export function useToast() {
+  const message = ref("");
+  return { message };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Toggling theme button flips dark class on shell","value":"$(\".shell\")?.classList.contains(\"dark\") === false && (await $click(\".theme-btn\"), $(\".shell\")?.classList.contains(\"dark\") === true && $text(\".theme-btn\") === \"Light\")"},{"type":"expr","name":"Clicking Save displays toast and Close dismisses it","value":"(await $click(\".save\"), $text(\".toast span\") === \"Settings saved\" && (await $click(\".close\"), $(\".toast\") === null))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-composables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$vue-routing$cq$, $cq$Vue Router$cq$, $cq$## Vue Router setup
+```js
+import { createRouter, createWebHistory } from "vue-router";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+    { path: "/items/:id", component: ItemView },
+    { path: "/:pathMatch(.*)*", component: NotFoundView },
+  ],
+});
+```
+In `main.js`: `createApp(App).use(router).mount("#app")`.
+In components: `<router-link to="/items/1">`, `<router-view />`, `useRoute()`, and `useRouter()`.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-router-setup$cq$, $cq$theory_practice$cq$, $cq$Setting Up Vue Router$cq$, $cq$To give a Vue app multiple pages and URLs, use **`vue-router`**:
+
+1. Create a router in `router.js` with `createRouter({ history: createWebHistory(), routes })`.
+2. Install it in `main.js` with `createApp(App).use(router).mount("#app")`.
+3. Place `<router-view />` inside `App.vue` where the active page component should render!
+
+```js
+// router.js
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import AboutView from "./views/AboutView.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+    { path: "/about", component: AboutView },
+  ],
+});
+```$cq$, $cq$1. In `router.js`, register `{ path: "/", component: HomeView }` and `{ path: "/about", component: AboutView }` inside `createRouter(...)`.
+2. In `main.js`, call `.use(router)` before `.mount("#app")`.
+3. In `App.vue`, add `<router-view />` below `<header>`.$cq$, $cq$Chain `createApp(App).use(router).mount("#app");` in `main.js` and add `<router-view />` in `App.vue`.$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+
+createApp(App).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import AboutView from "./views/AboutView.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [],
+});
+
+==> App.vue <==
+<template>
+  <header><strong>VueSite</strong></header>
+  <!-- Add <router-view /> here -->
+</template>
+
+==> views/HomeView.vue <==
+<template>
+  <h1>Home View</h1>
+</template>
+
+==> views/AboutView.vue <==
+<template>
+  <h1>About View</h1>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Installs router with .use(router)","value":"/\\.use\\s*\\(\\s*router\\s*\\)/"},{"type":"code","name":"Uses <router-view> in App.vue","value":"/<router-view/i"},{"type":"expr","name":"Home renders at /","value":"$path() === \"/\" && $text(\"h1\") === \"Home View\""},{"type":"expr","name":"Visiting /about renders About View","value":"(await $visit(\"/about\"), $path() === \"/about\" && $text(\"h1\") === \"About View\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-router-link$cq$, $cq$theory_practice$cq$, $cq$Navigation with router-link$cq$, $cq$Use **`<router-link to="/...">`** instead of plain `<a>` tags so Vue Router swaps views instantly without reloading the page:
+
+```vue
+<nav>
+  <router-link to="/">Home</router-link>
+  <router-link to="/pricing">Pricing</router-link>
+</nav>
+```
+
+Vue Router automatically adds `.router-link-active` and `.router-link-exact-active` classes to matching links!$cq$, $cq$In `App.vue`, replace the two plain `<a>` tags inside `<nav>` with `<router-link>` elements pointing to `"/"` (class `nav-home`, text `Home`) and `"/pricing"` (class `nav-pricing`, text `Pricing`).$cq$, $cq$Write `<router-link class="nav-home" to="/">Home</router-link>` and `<router-link class="nav-pricing" to="/pricing">Pricing</router-link>`.$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import PricingView from "./views/PricingView.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+    { path: "/pricing", component: PricingView },
+  ],
+});
+
+==> App.vue <==
+<template>
+  <nav>
+    <a class="nav-home">Home</a>
+    <a class="nav-pricing">Pricing</a>
+  </nav>
+  <router-view />
+</template>
+
+==> views/HomeView.vue <==
+<template>
+  <h1>Welcome</h1>
+</template>
+
+==> views/PricingView.vue <==
+<template>
+  <h1>Pricing Plans</h1>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses <router-link>","value":"/<router-link/i"},{"type":"expr","name":"Home link starts exact-active","value":"$(\".nav-home\")?.classList.contains(\"router-link-exact-active\") === true"},{"type":"expr","name":"Clicking Pricing switches route and active classes","value":"(await $click(\".nav-pricing\"), $path() === \"/pricing\" && $text(\"h1\") === \"Pricing Plans\" && $(\".nav-pricing\")?.classList.contains(\"router-link-exact-active\") === true && $(\".nav-home\")?.classList.contains(\"router-link-exact-active\") === false)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-route-params$cq$, $cq$theory_practice$cq$, $cq$Dynamic Route Parameters$cq$, $cq$Dynamic route segments start with a colon (`:id`):
+
+```js
+{ path: "/projects/:id", component: ProjectDetail }
+```
+
+Link to them using `:to="'/projects/' + item.id"`, and inside the detail component read the parameter with **`useRoute()`**:
+
+```vue
+<script setup>
+import { useRoute } from "vue-router";
+
+const route = useRoute();
+const id = route.params.id;
+</script>
+```$cq$, $cq$1. In `router.js`, add `{ path: "/items/:id", component: ItemDetail }`.
+2. In `views/ItemList.vue`, link each item with `<router-link :to="'/items/' + item.id">{{ item.name }}</router-link>`.
+3. In `views/ItemDetail.vue`, import `useRoute` from `"vue-router"`, read `route.params.id`, and render `<h1>Item #{{ route.params.id }}</h1>`.$cq$, $cq$Use `:to="'/items/' + item.id"` (with the colon `:to`) so Vue evaluates the JavaScript expression!$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import ItemList from "./views/ItemList.vue";
+import ItemDetail from "./views/ItemDetail.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: ItemList },
+  ],
+});
+
+==> App.vue <==
+<template>
+  <router-view />
+</template>
+
+==> views/ItemList.vue <==
+<script setup>
+const items = [
+  { id: "10", name: "Backpack" },
+  { id: "20", name: "Flashlight" },
+];
+</script>
+
+<template>
+  <h1>Gear</h1>
+  <ul>
+    <!-- Link each item with <router-link> -->
+  </ul>
+</template>
+
+==> views/ItemDetail.vue <==
+<script setup>
+// Use useRoute()
+</script>
+
+<template>
+  <h1>Item #</h1>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home lists 2 item links","value":"$$(\"ul li a\").length === 2 && $text(\"li:first-child a\") === \"Backpack\""},{"type":"expr","name":"Clicking Flashlight opens /items/20 and shows Item #20","value":"(await $click(\"a[href='/items/20']\"), $path() === \"/items/20\" && $text(\"h1\") === \"Item #20\")"},{"type":"expr","name":"Visiting /items/10 shows Item #10","value":"(await $visit(\"/items/10\"), $text(\"h1\") === \"Item #10\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-programmatic-nav$cq$, $cq$theory_practice$cq$, $cq$Programmatic Navigation and 404 Catch-All$cq$, $cq$To navigate from JavaScript — after saving a form or clicking a button — call **`useRouter()`**:
+
+```vue
+<script setup>
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+function goHome() {
+  router.push("/");
+}
+</script>
+```
+
+And to show a friendly 404 page for unknown URLs, put a catch-all route at the end of `routes`:
+
+```js
+{ path: "/:pathMatch(.*)*", component: NotFoundView }
+```$cq$, $cq$1. In `router.js`, add `{ path: "/:pathMatch(.*)*", component: NotFoundView }` at the end of `routes`.
+2. In `views/NotFoundView.vue`, import `useRouter` from `"vue-router"`, render `<h1>404: Page not found</h1>`, and wire `<button @click="router.push('/')">Back home</button>`.$cq$, $cq$Put the `/:pathMatch(.*)*` route last in `routes` so it only matches URLs that didn't match `/`!$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import NotFoundView from "./views/NotFoundView.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+  ],
+});
+
+==> App.vue <==
+<template>
+  <router-view />
+</template>
+
+==> views/HomeView.vue <==
+<template>
+  <h1>Home</h1>
+</template>
+
+==> views/NotFoundView.vue <==
+<script setup>
+// Use useRouter()
+</script>
+
+<template>
+  <h1>404: Page not found</h1>
+  <button>Back home</button>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses catch-all route","value":"/:pathMatch\\(\\.\\*\\)\\*/"},{"type":"code","name":"Uses useRouter().push","value":"/useRouter[\\s\\S]*router\\.push/"},{"type":"expr","name":"Unknown URL renders NotFoundView","value":"(await $visit(\"/nope\"), $text(\"h1\") === \"404: Page not found\")"},{"type":"expr","name":"Clicking Back home returns to /","value":"(await $visit(\"/nope\"), await $click(\"button\"), $path() === \"/\" && $text(\"h1\") === \"Home\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$vue-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-vue-routing$cq$, $cq$mastery$cq$, $cq$Recap Challenge$cq$, $cq$Put `createRouter`, `<router-view>`, `<router-link>`, `useRoute()`, `useRouter()`, and a 404 catch-all together in a **Docs Mini-Site**!$cq$, $cq$1. In `router.js`, configure:
+   - `"/"` → `DocsHome`
+   - `"/topics/:slug"` → `TopicView`
+   - `"/:pathMatch(.*)*"` → `NotFound`
+2. In `App.vue`, render `<nav>` with `<router-link>`s to `"/"` (`Overview`), `"/topics/reactivity"` (`Reactivity`), and `"/topics/routing"` (`Routing`), plus `<router-view />`.
+3. In `views/TopicView.vue`, use `useRoute()` and `useRouter()` to look up `TOPICS[route.params.slug]`. If found, render `<h1>{{ topic.title }}</h1>` and `<p class="desc">{{ topic.desc }}</p>`; if missing, redirect to `"/not-found"` via `router.replace("/not-found")` (or render `<h1>Topic not found</h1>`). Specifically, call `router.replace("/not-found")` when missing!
+4. In `views/NotFound.vue`, render `<h1>Topic not found</h1>`.$cq$, $cq$In `TopicView.vue`, check `if (!topic) { router.replace("/not-found"); }` in `<script setup>`.$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import DocsHome from "./views/DocsHome.vue";
+import TopicView from "./views/TopicView.vue";
+import NotFound from "./views/NotFound.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [],
+});
+
+==> App.vue <==
+<template>
+  <nav>
+    <!-- Add router-links here -->
+  </nav>
+  <router-view />
+</template>
+
+==> views/DocsHome.vue <==
+<template>
+  <h1>Vue Docs</h1>
+</template>
+
+==> views/TopicView.vue <==
+<script setup>
+import { useRoute, useRouter } from "vue-router";
+
+const TOPICS = {
+  reactivity: { title: "Reactivity", desc: "Refs, reactive, and computed." },
+  routing: { title: "Routing", desc: "Pages and params with Vue Router." },
+};
+
+const route = useRoute();
+const router = useRouter();
+const topic = TOPICS[route.params.slug] || null;
+</script>
+
+<template>
+  <div v-if="topic">
+    <h1>{{ topic.title }}</h1>
+    <p class="desc">{{ topic.desc }}</p>
+  </div>
+</template>
+
+==> views/NotFound.vue <==
+<template>
+  <h1>Topic not found</h1>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Home renders Vue Docs with active Overview link","value":"$text(\"h1\") === \"Vue Docs\" && $(\"a[href='/']\")?.classList.contains(\"router-link-exact-active\") === true"},{"type":"expr","name":"Clicking Reactivity loads /topics/reactivity","value":"(await $click(\"a[href='/topics/reactivity']\"), $path() === \"/topics/reactivity\" && $text(\"h1\") === \"Reactivity\" && $text(\".desc\") === \"Refs, reactive, and computed.\")"},{"type":"expr","name":"Unknown topic redirects to Topic not found","value":"(await $visit(\"/topics/unknown\"), $text(\"h1\") === \"Topic not found\")"},{"type":"expr","name":"Unknown path shows Topic not found","value":"(await $visit(\"/missing\"), $text(\"h1\") === \"Topic not found\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-routing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$vue-project-recipes$cq$, $cq$Project: Recipe Box$cq$, $cq$## Recipe Box recap
+- Keep shared reactive state in a composable (`composables/useRecipes.js`).
+- Build reusable `<RecipeCard>` components with `defineProps` and `defineEmits`.
+- Navigate between `/` and `/recipes/:id` using `RouterLink` and `useRoute()`.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$vue-recipes-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Shared Recipe Store$cq$, $cq$Welcome to your second Vue project! Over four steps you'll build **Sunlit Kitchen**, a multi-page recipe box:
+
+1. A shared `useRecipes()` composable holding recipes and favorites
+2. A reusable `<RecipeCard>` component and category filter
+3. A dynamic `/recipes/:id` detail route
+4. A validated form to add new recipes and track favorites
+
+Let's start with Step 1: building `useRecipes()` and listing all recipes in `HomeView.vue`.$cq$, $cq$1. In `composables/useRecipes.js`, complete `useRecipes()` using module-level `recipes = ref([...])` and `favorites = ref([])`, returning `{ recipes, favorites, getRecipe, toggleFavorite, isFavorite }`.
+2. In `App.vue`, inject `useRecipes()`, render `<h1>Sunlit Kitchen</h1>` and `<ul class="recipes">` listing `<li>{{ r.title }} ({{ r.minutes }} min)</li>` for each recipe.$cq$, $cq$Keep `recipes` and `favorites` at the top of `composables/useRecipes.js` so later views share the exact same state!$cq$, $cq$==> App.vue <==
+<script setup>
+import { useRecipes } from "./composables/useRecipes.js";
+
+const { recipes } = useRecipes();
+</script>
+
+<template>
+  <h1>Sunlit Kitchen</h1>
+  <ul class="recipes">
+    <!-- List recipes here -->
+  </ul>
+</template>
+
+==> composables/useRecipes.js <==
+import { ref } from "vue";
+
+const recipes = ref([
+  { id: "1", title: "Lemon Pasta", category: "dinner", minutes: 20 },
+  { id: "2", title: "Berry Oats", category: "breakfast", minutes: 10 },
+  { id: "3", title: "Miso Soup", category: "dinner", minutes: 15 },
+]);
+
+export function useRecipes() {
+  return { recipes };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders Sunlit Kitchen heading","value":"$text(\"h1\") === \"Sunlit Kitchen\""},{"type":"expr","name":"Lists all 3 recipes from useRecipes","value":"$$(\"ul.recipes li\").length === 3 && $text(\"li:first-child\") === \"Lemon Pasta (20 min)\" && $text(\"li:last-child\") === \"Miso Soup (15 min)\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$vue-recipes-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Recipe Card and Filter$cq$, $cq$Let's move each recipe into a reusable `<RecipeCard>` component with `defineProps` and `defineEmits`, and add a category filter + favorite counter!$cq$, $cq$1. In `components/RecipeCard.vue`:
+   - Accept `recipe: Object` and `favorite: Boolean` via `defineProps`.
+   - Declare `const emit = defineEmits(["toggleFav"])`.
+   - Render `<h3>{{ recipe.title }}</h3>`, `<p class="meta">{{ recipe.category }} · {{ recipe.minutes }} min</p>`, and `<button class="fav" @click="emit('toggleFav', recipe.id)">{{ favorite ? "Saved ★" : "Save ☆" }}</button>`.
+2. In `App.vue`:
+   - Add `category = ref("all")` and `filtered = computed(...)` filtering `recipes.value` by `category.value` when not `"all"`.
+   - Render `<p class="fav-count">Favorites: {{ favorites.length }}</p>`, filter buttons `.f-all`, `.f-breakfast`, `.f-dinner`, and `<RecipeCard v-for="r in filtered" :key="r.id" :recipe="r" :favorite="isFavorite(r.id)" @toggleFav="toggleFavorite($event)" />`.$cq$, $cq$Notice `@toggleFav="toggleFavorite($event)"` wires the card's emitted `recipe.id` straight into `useRecipes().toggleFavorite`.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref, computed } from "vue";
+import { useRecipes } from "./composables/useRecipes.js";
+import RecipeCard from "./components/RecipeCard.vue";
+
+const { recipes, favorites, toggleFavorite, isFavorite } = useRecipes();
+const category = ref("all");
+</script>
+
+<template>
+  <h1>Sunlit Kitchen</h1>
+  <p class="fav-count">Favorites: {{ favorites.length }}</p>
+  <button class="f-all" @click="category = 'all'">All</button>
+  <button class="f-breakfast" @click="category = 'breakfast'">Breakfast</button>
+  <button class="f-dinner" @click="category = 'dinner'">Dinner</button>
+  <div class="grid">
+    <!-- Render RecipeCard components -->
+  </div>
+</template>
+
+==> components/RecipeCard.vue <==
+<script setup>
+defineProps({ recipe: Object, favorite: Boolean });
+</script>
+
+<template>
+  <div class="card">
+    <h3>{{ recipe.title }}</h3>
+  </div>
+</template>
+
+==> composables/useRecipes.js <==
+import { ref } from "vue";
+
+const recipes = ref([
+  { id: "1", title: "Lemon Pasta", category: "dinner", minutes: 20 },
+  { id: "2", title: "Berry Oats", category: "breakfast", minutes: 10 },
+  { id: "3", title: "Miso Soup", category: "dinner", minutes: 15 },
+]);
+const favorites = ref([]);
+
+export function useRecipes() {
+  const getRecipe = (id) => recipes.value.find((r) => r.id === id) ?? null;
+  const isFavorite = (id) => favorites.value.includes(id);
+  const toggleFavorite = (id) => {
+    favorites.value = isFavorite(id)
+      ? favorites.value.filter((x) => x !== id)
+      : [...favorites.value, id];
+  };
+  return { recipes, favorites, getRecipe, toggleFavorite, isFavorite };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders 3 recipe cards and Favorites: 0","value":"$$(\".card\").length === 3 && $text(\".fav-count\") === \"Favorites: 0\""},{"type":"expr","name":"Filtering Breakfast shows Berry Oats","value":"(await $click(\".f-breakfast\"), $$(\".card\").length === 1 && $text(\".card h3\") === \"Berry Oats\")"},{"type":"expr","name":"Clicking Save updates card button and Favorites count","value":"(await $click(\".card .fav\"), $text(\".fav-count\") === \"Favorites: 1\" && $text(\".card .fav\") === \"Saved ★\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$vue-recipes-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Recipe Detail Route$cq$, $cq$Now let's add Vue Router so clicking a recipe opens its own `/recipes/:id` detail view!$cq$, $cq$1. In `router.js`, register `"/"` → `HomeView` and `"/recipes/:id"` → `RecipeDetail`.
+2. In `components/RecipeCard.vue`, add `<router-link class="view" :to="'/recipes/' + recipe.id">View recipe</router-link>`.
+3. In `views/RecipeDetail.vue`, use `useRoute()` and `useRecipes()`:
+   - If `recipe` exists (`v-if="recipe"`), render `<h1>{{ recipe.title }}</h1>`, `<p class="meta">{{ recipe.category }} · {{ recipe.minutes }} min</p>`, and `<button class="fav" @click="toggleFavorite(recipe.id)">{{ isFavorite(recipe.id) ? "Saved ★" : "Save ☆" }}</button>`.
+   - Otherwise (`v-else`), render `<h1>Recipe not found</h1>`.$cq$, $cq$Notice `App.vue` keeps `<nav>` and the shared `Favorites` count visible across every route!$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import RecipeDetail from "./views/RecipeDetail.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+  ],
+});
+
+==> App.vue <==
+<script setup>
+import { useRecipes } from "./composables/useRecipes.js";
+const { favorites } = useRecipes();
+</script>
+
+<template>
+  <nav>
+    <router-link to="/">Recipes</router-link>
+    <span class="fav-count">Favorites: {{ favorites.length }}</span>
+  </nav>
+  <router-view />
+</template>
+
+==> views/HomeView.vue <==
+<script setup>
+import { ref, computed } from "vue";
+import { useRecipes } from "../composables/useRecipes.js";
+import RecipeCard from "../components/RecipeCard.vue";
+
+const { recipes, toggleFavorite, isFavorite } = useRecipes();
+const category = ref("all");
+const filtered = computed(() =>
+  category.value === "all" ? recipes.value : recipes.value.filter((r) => r.category === category.value),
+);
+</script>
+
+<template>
+  <h1>Sunlit Kitchen</h1>
+  <div class="grid">
+    <RecipeCard
+      v-for="r in filtered"
+      :key="r.id"
+      :recipe="r"
+      :favorite="isFavorite(r.id)"
+      @toggleFav="toggleFavorite($event)"
+    />
+  </div>
+</template>
+
+==> views/RecipeDetail.vue <==
+<script setup>
+// Use useRoute and useRecipes
+</script>
+
+<template>
+  <h1>Recipe Detail</h1>
+</template>
+
+==> components/RecipeCard.vue <==
+<script setup>
+defineProps({ recipe: Object, favorite: Boolean });
+const emit = defineEmits(["toggleFav"]);
+</script>
+
+<template>
+  <div class="card">
+    <h3>{{ recipe.title }}</h3>
+    <p class="meta">{{ recipe.category }} · {{ recipe.minutes }} min</p>
+    <button class="fav" @click="emit('toggleFav', recipe.id)">
+      {{ favorite ? "Saved ★" : "Save ☆" }}
+    </button>
+  </div>
+</template>
+
+==> composables/useRecipes.js <==
+import { ref } from "vue";
+
+const recipes = ref([
+  { id: "1", title: "Lemon Pasta", category: "dinner", minutes: 20 },
+  { id: "2", title: "Berry Oats", category: "breakfast", minutes: 10 },
+  { id: "3", title: "Miso Soup", category: "dinner", minutes: 15 },
+]);
+const favorites = ref([]);
+
+export function useRecipes() {
+  const getRecipe = (id) => recipes.value.find((r) => r.id === id) ?? null;
+  const isFavorite = (id) => favorites.value.includes(id);
+  const toggleFavorite = (id) => {
+    favorites.value = isFavorite(id)
+      ? favorites.value.filter((x) => x !== id)
+      : [...favorites.value, id];
+  };
+  return { recipes, favorites, getRecipe, toggleFavorite, isFavorite };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Clicking View recipe opens /recipes/2 and saves favorite","value":"(await $click(\"a[href='/recipes/2']\"), $path() === \"/recipes/2\" && $text(\"h1\") === \"Berry Oats\" && (await $click(\".fav\"), $text(\".fav-count\") === \"Favorites: 1\"))"},{"type":"expr","name":"Unknown recipe id shows Recipe not found","value":"(await $visit(\"/recipes/99\"), $text(\"h1\") === \"Recipe not found\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$vue-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$vue-recipes-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Add Recipe Route and Form$cq$, $cq$Let's complete **Sunlit Kitchen** by adding a `/new` route where cooks can submit a new recipe and automatically jump back to `/` with `router.push("/")`!$cq$, $cq$1. In `composables/useRecipes.js`, add `addRecipe({ title, category, minutes })` appending `{ id: String(recipes.value.length + 1), title, category, minutes }` to `recipes.value`.
+2. In `router.js`, add `{ path: "/new", component: NewRecipe }`.
+3. In `App.vue`, add `<router-link to="/new">Add recipe</router-link>` to `<nav>`.
+4. In `views/NewRecipe.vue`:
+   - Keep `title = ref("")`, `category = ref("dinner")`, `minutes = ref(15)`, and `canSave = computed(() => title.value.length >= 2 && minutes.value > 0)`.
+   - Bind `v-model.trim="title"`, `v-model="category"`, `v-model.number="minutes"`, and `<button type="submit" :disabled="!canSave">Save recipe</button>`.
+   - On `@submit.prevent="save"`, call `addRecipe({ title: title.value, category: category.value, minutes: minutes.value })` and `router.push("/")`.$cq$, $cq$Remember `useRouter().push("/")` navigates back to the catalog right after `addRecipe(...)`!$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "./views/HomeView.vue";
+import RecipeDetail from "./views/RecipeDetail.vue";
+import NewRecipe from "./views/NewRecipe.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: HomeView },
+    { path: "/recipes/:id", component: RecipeDetail },
+  ],
+});
+
+==> App.vue <==
+<script setup>
+import { useRecipes } from "./composables/useRecipes.js";
+const { favorites } = useRecipes();
+</script>
+
+<template>
+  <nav>
+    <router-link to="/">Recipes</router-link>
+    <!-- Add /new link -->
+    <span class="fav-count">Favorites: {{ favorites.length }}</span>
+  </nav>
+  <router-view />
+</template>
+
+==> views/HomeView.vue <==
+<script setup>
+import { useRecipes } from "../composables/useRecipes.js";
+import RecipeCard from "../components/RecipeCard.vue";
+
+const { recipes, toggleFavorite, isFavorite } = useRecipes();
+</script>
+
+<template>
+  <h1>Sunlit Kitchen</h1>
+  <div class="grid">
+    <RecipeCard
+      v-for="r in recipes"
+      :key="r.id"
+      :recipe="r"
+      :favorite="isFavorite(r.id)"
+      @toggleFav="toggleFavorite($event)"
+    />
+  </div>
+</template>
+
+==> views/RecipeDetail.vue <==
+<script setup>
+import { useRoute } from "vue-router";
+import { useRecipes } from "../composables/useRecipes.js";
+
+const route = useRoute();
+const { getRecipe, toggleFavorite, isFavorite } = useRecipes();
+const recipe = getRecipe(route.params.id);
+</script>
+
+<template>
+  <div v-if="recipe">
+    <h1>{{ recipe.title }}</h1>
+    <p class="meta">{{ recipe.category }} · {{ recipe.minutes }} min</p>
+    <button class="fav" @click="toggleFavorite(recipe.id)">
+      {{ isFavorite(recipe.id) ? "Saved ★" : "Save ☆" }}
+    </button>
+  </div>
+  <h1 v-else>Recipe not found</h1>
+</template>
+
+==> views/NewRecipe.vue <==
+<script setup>
+import { ref } from "vue";
+
+const title = ref("");
+const category = ref("dinner");
+const minutes = ref(15);
+</script>
+
+<template>
+  <h1>Add a Recipe</h1>
+  <form>
+    <input name="title" type="text" placeholder="Title" />
+    <select name="category">
+      <option value="breakfast">Breakfast</option>
+      <option value="dinner">Dinner</option>
+    </select>
+    <input name="minutes" type="number" />
+    <button type="submit">Save recipe</button>
+  </form>
+</template>
+
+==> components/RecipeCard.vue <==
+<script setup>
+defineProps({ recipe: Object, favorite: Boolean });
+const emit = defineEmits(["toggleFav"]);
+</script>
+
+<template>
+  <div class="card">
+    <h3>{{ recipe.title }}</h3>
+    <p class="meta">{{ recipe.category }} · {{ recipe.minutes }} min</p>
+    <router-link class="view" :to="'/recipes/' + recipe.id">View recipe</router-link>
+    <button class="fav" @click="emit('toggleFav', recipe.id)">
+      {{ favorite ? "Saved ★" : "Save ☆" }}
+    </button>
+  </div>
+</template>
+
+==> composables/useRecipes.js <==
+import { ref } from "vue";
+
+const recipes = ref([
+  { id: "1", title: "Lemon Pasta", category: "dinner", minutes: 20 },
+  { id: "2", title: "Berry Oats", category: "breakfast", minutes: 10 },
+  { id: "3", title: "Miso Soup", category: "dinner", minutes: 15 },
+]);
+const favorites = ref([]);
+
+export function useRecipes() {
+  const getRecipe = (id) => recipes.value.find((r) => r.id === id) ?? null;
+  const isFavorite = (id) => favorites.value.includes(id);
+  const toggleFavorite = (id) => {
+    favorites.value = isFavorite(id)
+      ? favorites.value.filter((x) => x !== id)
+      : [...favorites.value, id];
+  };
+  return { recipes, favorites, getRecipe, toggleFavorite, isFavorite };
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Submitting /new adds recipe and redirects to /","value":"(await $click(\"a[href='/new']\"), $path() === \"/new\" && $(\"button[type=submit]\")?.disabled === true && (await $type(\"input[name=title]\", \"Avocado Toast\"), await $type(\"select[name=category]\", \"breakfast\"), await $type(\"input[name=minutes]\", \"8\"), await $submit(\"form\"), $path() === \"/\" && $$(\".card\").length === 4 && $$(\".card h3\")[3]?.textContent?.trim() === \"Avocado Toast\"))"},{"type":"expr","name":"Newly added recipe opens at /recipes/4","value":"(await $click(\"a[href='/new']\"), await $type(\"input[name=title]\", \"Avocado Toast\"), await $type(\"select[name=category]\", \"breakfast\"), await $type(\"input[name=minutes]\", \"8\"), await $submit(\"form\"), await $click(\"a[href='/recipes/4']\"), $text(\"h1\") === \"Avocado Toast\" && $text(\".meta\") === \"breakfast · 8 min\")"}]$cq$::jsonb, 20, 2
+from public.chapters where slug = $cq$vue-project-recipes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$vue-final$cq$, $cq$Final Challenges$cq$, $cq$## Putting it all together
+- **State**: `ref()`, `reactive()`, `computed()`, and shared composables.
+- **Templates**: `v-if` / `v-else`, `v-for` + `:key`, `v-model`, `:class`, `@click`, `@submit.prevent`.
+- **Components**: `<script setup>` with `defineProps`, `defineEmits`, `defineModel`, and `<slot>`.$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-vue-quiz$cq$, $cq$mastery$cq$, $cq$Challenge: Quiz Widget$cq$, $cq$Put `ref`, `computed`, `v-for`, `v-if`/`v-else`, and event handling together to build an interactive **Vue Knowledge Quiz**.$cq$, $cq$In `App.vue`:
+1. Keep reactive state `index = ref(0)`, `score = ref(0)`, and `finished = ref(false)` over the 3-question `questions` array.
+2. Create `current = computed(() => questions[index.value])`.
+3. Implement `answer(choiceIdx)`:
+   - If `choiceIdx === current.value.answer`, increment `score.value`.
+   - If `index.value < questions.length - 1`, increment `index.value`; otherwise set `finished.value = true`.
+4. Implement `restart()` to reset `index`, `score`, and `finished`.
+5. In `<template>`:
+   - When `!finished`, show `Question {{ index + 1 }} / {{ questions.length }}`, `<h3>{{ current.prompt }}</h3>`, and one `<button class="opt">` per option.
+   - When `finished`, show `<p class="result">Score: {{ score }} / {{ questions.length }}</p>` and `<button class="restart" @click="restart">Play again</button>`.$cq$, $cq$Remember to check `index.value < questions.length - 1` before deciding whether to advance or set `finished.value = true`.$cq$, $cq$<script setup>
+import { ref, computed } from "vue";
+
+const questions = [
+  { prompt: "Which API declares reactive primitive state?", options: ["ref()", "v-for", "emit()"], answer: 0 },
+  { prompt: "Which directive handles two-way form binding?", options: ["v-show", "v-model", "v-once"], answer: 1 },
+  { prompt: "Which hook runs after initial DOM mount?", options: ["computed", "watch", "onMounted"], answer: 2 },
+];
+
+const index = ref(0);
+const score = ref(0);
+const finished = ref(false);
+const current = computed(() => questions[index.value]);
+
+function answer(choiceIdx) {
+  // Check choiceIdx, update score, and advance or finish
+}
+
+function restart() {
+  // Reset index, score, and finished
+}
+</script>
+
+<template>
+  <div class="quiz">
+    <h2>Vue Quiz</h2>
+    <div v-if="!finished">
+      <p class="progress">Question {{ index + 1 }} / {{ questions.length }}</p>
+      <h3>{{ current.prompt }}</h3>
+      <button class="opt" v-for="(opt, i) in current.options" :key="i" @click="answer(i)">
+        {{ opt }}
+      </button>
+    </div>
+    <div v-else>
+      <p class="result">Score: {{ score }} / {{ questions.length }}</p>
+      <button class="restart" @click="restart">Play again</button>
+    </div>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows first question and 3 options on load","value":"$text(\".progress\") === \"Question 1 / 3\" && $text(\"h3\") === \"Which API declares reactive primitive state?\" && $$(\".opt\").length === 3"},{"type":"expr","name":"Answering all 3 questions shows final score and restarts cleanly","value":"(await $click($$(\".opt\")[0]), $text(\".progress\") === \"Question 2 / 3\" && (await $click($$(\".opt\")[1]), await $click($$(\".opt\")[0]), $text(\".result\") === \"Score: 2 / 3\" && (await $click(\".restart\"), $text(\".progress\") === \"Question 1 / 3\")))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-vue-kanban$cq$, $cq$mastery$cq$, $cq$Challenge: Task Board$cq$, $cq$Build a three-column **Kanban Task Board** using `ref`, `computed`, `v-for`, `v-model.trim`, and `@submit.prevent`.$cq$, $cq$In `App.vue`:
+1. Compute `todoTasks`, `doingTasks`, and `doneTasks` by filtering `tasks.value` by `status`.
+2. Implement `addTask()` so submitting the form with a non-empty `draft.value` pushes `{ id: nextId++, title: draft.value, status: "todo" }` and clears `draft.value`.
+3. Implement `advance(task)` to promote `"todo"` → `"doing"` and `"doing"` → `"done"`.
+4. Render `.col-todo`, `.col-doing`, and `.col-done` sections with `<span class="count">{{ ...length }}</span>` and task cards `.task`, showing `<button class="advance" v-if="t.status !== 'done'" @click="advance(t)">Move →</button>`.$cq$, $cq$Use `computed(() => tasks.value.filter((t) => t.status === "..."))` for each column and mutate `task.status` directly inside `advance(task)`.$cq$, $cq$<script setup>
+import { ref, computed } from "vue";
+
+let nextId = 3;
+const draft = ref("");
+const tasks = ref([
+  { id: 1, title: "Design wireframes", status: "todo" },
+  { id: 2, title: "Build header", status: "doing" },
+]);
+
+const todoTasks = computed(() => tasks.value.filter((t) => t.status === "todo"));
+const doingTasks = computed(() => []);
+const doneTasks = computed(() => []);
+
+function addTask() {
+  // Push a new todo task and clear draft
+}
+
+function advance(task) {
+  // Move todo -> doing -> done
+}
+</script>
+
+<template>
+  <h1>Sprint Board</h1>
+  <form @submit.prevent="addTask">
+    <input class="task-input" type="text" v-model.trim="draft" placeholder="New task..." />
+    <button type="submit">Add</button>
+  </form>
+  <div class="board">
+    <section class="col col-todo">
+      <h3>To Do (<span class="count">{{ todoTasks.length }}</span>)</h3>
+      <div class="task" v-for="t in todoTasks" :key="t.id">
+        <span>{{ t.title }}</span>
+        <button class="advance" @click="advance(t)">Move →</button>
+      </div>
+    </section>
+    <section class="col col-doing">
+      <h3>Doing (<span class="count">{{ doingTasks.length }}</span>)</h3>
+      <div class="task" v-for="t in doingTasks" :key="t.id">
+        <span>{{ t.title }}</span>
+        <button class="advance" @click="advance(t)">Move →</button>
+      </div>
+    </section>
+    <section class="col col-done">
+      <h3>Done (<span class="count">{{ doneTasks.length }}</span>)</h3>
+      <div class="task" v-for="t in doneTasks" :key="t.id">
+        <span>{{ t.title }}</span>
+      </div>
+    </section>
+  </div>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders initial To Do, Doing, and Done column counts","value":"$text(\".col-todo .count\") === \"1\" && $text(\".col-doing .count\") === \"1\" && $text(\".col-done .count\") === \"0\""},{"type":"expr","name":"Adding a task puts it in To Do and advancing moves tasks across columns","value":"(await $type(\".task-input\", \"Write tests\"), await $submit(\"form\"), $text(\".col-todo .count\") === \"2\" && (await $click(\".col-todo .advance\"), $text(\".col-todo .count\") === \"1\" && $text(\".col-doing .count\") === \"2\" && (await $click(\".col-doing .advance\"), $text(\".col-done .count\") === \"1\")))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-vue-budget$cq$, $cq$mastery$cq$, $cq$Challenge: Budget Tracker$cq$, $cq$Combine parent state, `computed`, validated form input, and a reusable child component `components/ExpenseRow.vue` using `defineProps` and `defineEmits`.$cq$, $cq$1. In `components/ExpenseRow.vue`:
+   - Accept `item: Object` via `defineProps` and declare `const emit = defineEmits(["remove"])`.
+   - Render `<li class="expense"><span>{{ item.title }}</span><strong>${{ item.amount }}</strong><button class="remove" @click="emit('remove', item.id)">×</button></li>`.
+2. In `App.vue`:
+   - Keep `budget = ref(500)` and initial `items` totaling `$180`.
+   - Compute `total = computed(() => items.value.reduce((s, i) => s + i.amount, 0))` and `remaining = computed(() => budget.value - total.value)`.
+   - Implement `addItem()` (ignoring empty title or non-positive amount) and `removeItem(id)`.
+   - Render `.total` (`Spent: ${{ total }}`), `.remaining` (`Remaining: ${{ remaining }}`), `<p class="over-budget" v-if="remaining < 0">Over budget!</p>`, and `<ExpenseRow>` for each item.$cq$, $cq$Remember `v-model.number="amount"` keeps `amount` numeric, and `items.value = items.value.filter((i) => i.id !== id)` handles removal cleanly.$cq$, $cq$==> App.vue <==
+<script setup>
+import { ref, computed } from "vue";
+import ExpenseRow from "./components/ExpenseRow.vue";
+
+let nextId = 3;
+const budget = ref(500);
+const items = ref([
+  { id: 1, title: "Groceries", amount: 120 },
+  { id: 2, title: "Transit", amount: 60 },
+]);
+const title = ref("");
+const amount = ref(0);
+
+const total = computed(() => 0);
+const remaining = computed(() => budget.value);
+
+function addItem() {
+  // Add validated expense and reset title/amount
+}
+
+function removeItem(id) {
+  // Filter out the matching item
+}
+</script>
+
+<template>
+  <h1>Budget Tracker</h1>
+  <p class="total">Spent: ${{ total }}</p>
+  <p class="remaining">Remaining: ${{ remaining }}</p>
+  <form @submit.prevent="addItem">
+    <input name="title" type="text" v-model.trim="title" placeholder="Expense" />
+    <input name="amount" type="number" v-model.number="amount" />
+    <button type="submit">Add</button>
+  </form>
+  <ul>
+    <ExpenseRow v-for="it in items" :key="it.id" :item="it" @remove="removeItem($event)" />
+  </ul>
+</template>
+
+==> components/ExpenseRow.vue <==
+<script setup>
+defineProps({ item: Object });
+</script>
+
+<template>
+  <li class="expense">
+    <span>{{ item.title }}</span>
+    <strong>${{ item.amount }}</strong>
+  </li>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows initial totals Spent: $180 and Remaining: $320","value":"$text(\".total\") === \"Spent: $180\" && $text(\".remaining\") === \"Remaining: $320\" && $$(\".expense\").length === 2"},{"type":"expr","name":"Adding expense updates totals, shows over-budget warning, and removing recalculates","value":"(await $type(\"input[name=title]\", \"Laptop\"), await $type(\"input[name=amount]\", \"400\"), await $submit(\"form\"), $text(\".total\") === \"Spent: $580\" && $text(\".remaining\") === \"Remaining: $-80\" && $(\".over-budget\") !== null && (await $click($$(\".expense .remove\")[0]), $text(\".total\") === \"Spent: $460\" && $(\".over-budget\") === null))"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$vue-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 15, $cq$vue-final-project$cq$, $cq$Final Project: Workshop Hub$cq$, $cq$## Final Project: Workshop Hub
+Combine everything from Vue Beginner:
+- Routes in `router.js` wired with `createApp(App).use(router)` in `main.js`
+- Shared `useWorkshops()` composable holding workshops and registered IDs
+- Reusable `WorkshopCard.vue` with `defineProps`, `defineEmits`, and `<router-link>`
+- Dynamic `/workshops/:id` detail view using `useRoute()`
+- Validated registration form with `v-model` and `computed()`$cq$ from public.courses where slug = $cq$vue-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-vue-hub$cq$, $cq$project$cq$, $cq$Final Project: Workshop Hub$cq$, $cq$For your **Vue Beginner Capstone**, build **Workshop Hub** — a multi-view SPA uniting:
+- Multi-route navigation via `vue-router` (`main.js`, `router.js`, `<router-view />`, `<router-link>`)
+- A shared `useWorkshops()` composable managing workshops, registrations, and attendee records
+- Reusable `WorkshopCard.vue` with `defineProps`, `defineEmits`, and `<router-link>`
+- A dynamic `/workshops/:id` detail page with `useRoute()` and a validated registration form (`v-model.trim` + `computed`)
+- A `/registrations` view listing everything you've signed up for$cq$, $cq$Complete the **Workshop Hub** app across its files:
+1. In `composables/useWorkshops.js`:
+   - Export `useWorkshops()` returning `workshops`, `registeredIds`, `registrations`, `getWorkshop(id)`, `isRegistered(id)`, `toggleRegistration(id)`, and `registerAttendee(id, attendee)` (which adds `id` to `registeredIds` if missing and records `{ workshopId: id, ...attendee }`).
+2. In `components/WorkshopCard.vue`:
+   - Define props `workshop: Object`, `registered: Boolean`, and emit `toggle`.
+   - Render `workshop.title`, track & seats meta, `<router-link class="details" :to="'/workshops/' + workshop.id">Details</router-link>`, and `<button class="reg-btn" @click="emit('toggle', workshop.id)">{{ registered ? "Registered ✓" : "Quick Save" }}</button>`.
+3. In `router.js`:
+   - Wire `/` → `CatalogView`, `/workshops/:id` → `WorkshopDetail`, and `/registrations` → `RegistrationsView`.
+4. In `views/CatalogView.vue`:
+   - Add track filter (`track = ref("all")`), search query (`query = ref("")`), and `filtered = computed(...)` matching both.
+   - Render `<WorkshopCard>` for every item in `filtered`.
+5. In `views/WorkshopDetail.vue`:
+   - Look up `workshop` with `useRoute().params.id`.
+   - Build a validated registration form with `name = ref("")`, `email = ref("")`, `canSubmit = computed(() => name.value.length >= 2 && email.value.includes("@"))`, disabling `<button type="submit">` when `!canSubmit`, calling `registerAttendee(...)` on `@submit.prevent="submitForm"`, and rendering `<p class="confirmation" v-if="confirmed">Confirmed for {{ confirmed }}!</p>`.
+6. In `views/RegistrationsView.vue`:
+   - List registered workshops (`registeredWorkshops = computed(...)`) or render `<p class="empty">No registrations yet.</p>` when empty.$cq$, $cq$Notice `<p class="reg-count">` in `App.vue` reads `registeredIds.length` directly from `useWorkshops()`, so toggling on `/` or submitting in `/workshops/:id` updates the header counter automatically!$cq$, $cq$==> main.js <==
+import { createApp } from "vue";
+import App from "./App.vue";
+import { router } from "./router.js";
+
+createApp(App).use(router).mount("#app");
+
+==> router.js <==
+import { createRouter, createWebHistory } from "vue-router";
+import CatalogView from "./views/CatalogView.vue";
+import WorkshopDetail from "./views/WorkshopDetail.vue";
+import RegistrationsView from "./views/RegistrationsView.vue";
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: "/", component: CatalogView },
+    // Add /workshops/:id and /registrations routes
+  ],
+});
+
+==> App.vue <==
+<script setup>
+import { useWorkshops } from "./composables/useWorkshops.js";
+
+const { registeredIds } = useWorkshops();
+</script>
+
+<template>
+  <header>
+    <nav>
+      <router-link to="/">Workshops</router-link>
+      <router-link to="/registrations">My Schedule</router-link>
+      <span class="reg-count">Registered: {{ registeredIds.length }}</span>
+    </nav>
+  </header>
+  <router-view />
+</template>
+
+==> composables/useWorkshops.js <==
+import { ref } from "vue";
+
+const workshops = ref([
+  { id: "1", title: "Reactivity Deep Dive", track: "core", seats: 18, summary: "Master ref, reactive, computed, and watch." },
+  { id: "2", title: "Composable Patterns", track: "architecture", seats: 12, summary: "Extract clean reusable state across views." },
+  { id: "3", title: "Vue Router Lab", track: "core", seats: 20, summary: "Build multi-view SPAs with dynamic routes." },
+]);
+const registeredIds = ref([]);
+const registrations = ref([]);
+
+export function useWorkshops() {
+  const getWorkshop = (id) => workshops.value.find((w) => w.id === id) ?? null;
+  const isRegistered = (id) => registeredIds.value.includes(id);
+  const toggleRegistration = (id) => {
+    // Toggle id in registeredIds
+  };
+  const registerAttendee = (id, attendee) => {
+    // Save attendee record and ensure id is in registeredIds
+  };
+  return { workshops, registeredIds, registrations, getWorkshop, isRegistered, toggleRegistration, registerAttendee };
+}
+
+==> components/WorkshopCard.vue <==
+<script setup>
+defineProps({ workshop: Object, registered: Boolean });
+</script>
+
+<template>
+  <article class="card">
+    <h3>{{ workshop.title }}</h3>
+    <p class="meta">{{ workshop.track }} · {{ workshop.seats }} seats</p>
+  </article>
+</template>
+
+==> views/CatalogView.vue <==
+<script setup>
+import { ref, computed } from "vue";
+import { useWorkshops } from "../composables/useWorkshops.js";
+import WorkshopCard from "../components/WorkshopCard.vue";
+
+const { workshops, isRegistered, toggleRegistration } = useWorkshops();
+const track = ref("all");
+const query = ref("");
+const filtered = computed(() => workshops.value);
+</script>
+
+<template>
+  <h1>Workshop Hub</h1>
+  <div class="filters">
+    <input class="search" type="text" v-model.trim="query" placeholder="Search workshops..." />
+    <button class="f-all" @click="track = 'all'">All</button>
+    <button class="f-core" @click="track = 'core'">Core</button>
+    <button class="f-arch" @click="track = 'architecture'">Architecture</button>
+  </div>
+  <div class="grid">
+    <WorkshopCard
+      v-for="w in filtered"
+      :key="w.id"
+      :workshop="w"
+      :registered="isRegistered(w.id)"
+      @toggle="toggleRegistration($event)"
+    />
+  </div>
+</template>
+
+==> views/WorkshopDetail.vue <==
+<script setup>
+import { ref, computed } from "vue";
+import { useRoute } from "vue-router";
+import { useWorkshops } from "../composables/useWorkshops.js";
+
+const route = useRoute();
+const { getWorkshop } = useWorkshops();
+const workshop = getWorkshop(route.params.id);
+
+const name = ref("");
+const email = ref("");
+const confirmed = ref("");
+const canSubmit = computed(() => false);
+
+function submitForm() {}
+</script>
+
+<template>
+  <div v-if="workshop">
+    <h1>{{ workshop.title }}</h1>
+    <p class="summary">{{ workshop.summary }}</p>
+  </div>
+  <h1 v-else>Workshop not found</h1>
+</template>
+
+==> views/RegistrationsView.vue <==
+<script setup>
+import { computed } from "vue";
+import { useWorkshops } from "../composables/useWorkshops.js";
+
+const { workshops, isRegistered } = useWorkshops();
+const registeredWorkshops = computed(() => workshops.value.filter((w) => isRegistered(w.id)));
+</script>
+
+<template>
+  <h1>My Schedule</h1>
+  <p class="empty" v-if="registeredWorkshops.length === 0">No registrations yet.</p>
+  <ul v-else>
+    <li class="reg-item" v-for="w in registeredWorkshops" :key="w.id">{{ w.title }}</li>
+  </ul>
+</template>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Catalog renders 3 workshops and filters by track and search","value":"$$(\".card\").length === 3 && (await $click(\".f-arch\"), $$(\".card\").length === 1 && $text(\".card h3\") === \"Composable Patterns\" && (await $click(\".f-all\"), await $type(\".search\", \"router\"), $$(\".card\").length === 1 && $text(\".card h3\") === \"Vue Router Lab\"))"},{"type":"expr","name":"Quick Save toggles card label and updates Registered badge","value":"(await $click(\".card .reg-btn\"), $text(\".reg-count\") === \"Registered: 1\" && $text(\".card .reg-btn\") === \"Registered ✓\" && (await $click(\".card .reg-btn\"), $text(\".reg-count\") === \"Registered: 0\"))"},{"type":"expr","name":"Detail route validates registration form and persists to My Schedule","value":"(await $click(\"a[href='/workshops/2']\"), $path() === \"/workshops/2\" && $text(\"h1\") === \"Composable Patterns\" && $(\"button[type=submit]\")?.disabled === true && (await $type(\"input[name=name]\", \"Ada\"), await $type(\"input[name=email]\", \"ada@vue.dev\"), $(\"button[type=submit]\")?.disabled === false && (await $submit(\"form\"), $text(\".confirmation\") === \"Confirmed for Ada!\" && $text(\".reg-count\") === \"Registered: 1\" && (await $click(\"a[href='/registrations']\"), $path() === \"/registrations\" && $$(\".reg-item\").length === 1 && $text(\".reg-item\") .includes(\"Composable Patterns\")))))"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$vue-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$vue-intermediate$cq$, $cq$Intermediate Vue$cq$, $cq$Pinia stores, async data fetching, Suspense, transitions, custom directives and route guards.$cq$, $cq$vue$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$vue$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$vue-advanced$cq$, $cq$Advanced Vue$cq$, $cq$Render functions, Teleport, KeepAlive, testing with Vitest and performance optimization.$cq$, $cq$vue$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$vue$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$vue-expert$cq$, $cq$Expert Vue$cq$, $cq$Nuxt, server-side rendering, custom plugins and large-scale application architecture.$cq$, $cq$vue$cq$, $cq$expert$cq$ from public.paths where slug = $cq$vue$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$tailwind$cq$, $cq$Tailwind CSS$cq$, $cq$Style modern interfaces fast with utility-first classes: spacing, typography, flexbox, CSS grid, responsive breakpoints, state variants, dark mode and custom @theme tokens.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$tailwind-fundamentals$cq$, $cq$Tailwind CSS Fundamentals$cq$, $cq$Utility classes, color & spacing scales, typography, borders & shadows, flexbox, grid, responsive breakpoints, hover/focus/group states, dark mode, @theme & @apply.$cq$, $cq$tailwind$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$tailwind$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$tw-introduction$cq$, $cq$Introduction$cq$, $cq$## Introduction to Tailwind CSS
+- **Utility classes**: Style directly in HTML (`class="p-4 bg-sky-500 text-white rounded-lg"`).
+- **Color shades**: `50` (lightest) to `950` (darkest), plus opacity modifiers like `bg-sky-500/20`.
+- **Arbitrary values**: Escape the scale anytime with square brackets: `w-[340px]`, `bg-[#1e293b]`, `text-[15px]`.
+- **Important modifier**: `!mt-0` adds `!important`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-hello$cq$, $cq$theory_practice$cq$, $cq$Utility-First Styling$cq$, $cq$Instead of inventing class names and switching to a separate CSS file, **Tailwind CSS** gives you small, single-purpose **utility classes** directly on HTML elements:
+- `text-3xl` sets `font-size: 1.875rem`
+- `font-bold` sets `font-weight: 700`
+- `text-sky-600` sets a sky-blue text color
+
+Combine them cleanly inside `class="..."`.$cq$, $cq$Style the `<h1>` element using Tailwind utilities so it has:
+1. Extra-large text (`text-3xl`)
+2. Bold weight (`font-bold`)
+3. Sky-600 text color (`text-sky-600`)$cq$, $cq$Add `class="text-3xl font-bold text-sky-600"` on `<h1>`.$cq$, $cq$<main>
+  <h1>Welcome to Tailwind CSS</h1>
+  <p>Style directly in your HTML markup.</p>
+</main>$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Uses utilities without custom <style> tags","value":"/<style/i"},{"type":"expr","name":"Heading uses text-3xl font-size","value":"twProp(\"h1\", \"font-size\") === \"1.875rem\""},{"type":"expr","name":"Heading uses bold weight and sky-600 color","value":"twProp(\"h1\", \"font-weight\") === \"700\" && color(twProp(\"h1\", \"color\")) === \"#0284c7\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-colors$cq$, $cq$theory_practice$cq$, $cq$Color Palette & Opacity$cq$, $cq$Tailwind ships a curated color palette (`slate`, `sky`, `emerald`, `rose`, `amber`, ...) with numeric shades from `50` (lightest) to `950` (darkest):
+- Background: `bg-slate-900`
+- Text: `text-white`, `text-slate-300`
+- Opacity modifier: append `/75` or `/20`, e.g. `bg-sky-500/20`$cq$, $cq$Style the `.banner` card and its `.badge`:
+1. On `.banner`, set a dark slate background `bg-slate-900` and white text `text-white`.
+2. On `.badge`, give it a translucent sky background `bg-sky-500/20` and light sky text `text-sky-300`.$cq$, $cq$Notice `/20` turns `#0ea5e9` into `rgb(14 165 233 / 0.2)` automatically!$cq$, $cq$<section class="banner">
+  <span class="badge">New Release</span>
+  <h2>Tailwind v4 Utilities</h2>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Banner has slate-900 background and white text","value":"color(twProp(\".banner\", \"background-color\")) === \"#0f172a\" && color(twProp(\".banner\", \"color\")) === \"#ffffff\""},{"type":"expr","name":"Badge has sky-500 at 20% opacity and sky-300 text","value":"color(twProp(\".badge\", \"background-color\")) === \"#0ea5e9\" && alpha(twProp(\".badge\", \"background-color\")) === 0.2 && color(twProp(\".badge\", \"color\")) === \"#7dd3fc\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-arbitrary$cq$, $cq$theory_practice$cq$, $cq$Arbitrary Values & Important$cq$, $cq$Need a pixel-exact measurement or a one-off brand hex color outside Tailwind's default scale? Wrap any CSS value in square brackets `[...]`:
+- `w-[340px]` → `width: 340px`
+- `bg-[#1e293b]` → `background-color: #1e293b`
+- `text-[15px]` → `font-size: 15px`
+
+Prefix `!` (or suffix `!` in v4, e.g. `!mt-0`) to mark a declaration `!important`.$cq$, $cq$Style `.box` and its heading:
+1. Give `.box` a fixed arbitrary width `w-[340px]` and custom background `bg-[#1e293b]`.
+2. Give `<h2>` white text `text-white`, `text-[15px]`, and important zero top margin `!mt-0`.$cq$, $cq$Square brackets accept exact units (`340px`, `15px`) and hex codes (`#1e293b`).$cq$, $cq$<div class="box">
+  <h2>Custom Widget</h2>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Box sets arbitrary width and hex color","value":"twProp(\".box\", \"width\") === \"340px\" && color(twProp(\".box\", \"background-color\")) === \"#1e293b\""},{"type":"expr","name":"Heading uses 15px size and !important mt-0","value":"twProp(\"h2\", \"font-size\") === \"15px\" && hasClass(\"h2\", \"!mt-0\") && twProp(\"h2\", \"margin-top\") === \"0px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$tw-spacing-sizing$cq$, $cq$Spacing and Sizing$cq$, $cq$## Spacing & Sizing
+- **Spacing scale**: `1` unit = `0.25rem` (`4px`). `p-4` → `1rem`, `px-6` → horizontal `1.5rem`, `my-8` → vertical `2rem`.
+- **Centering block containers**: `max-w-md mx-auto` caps width and centers horizontally.
+- **Stack spacing**: `space-y-4` or `space-x-3` puts space between direct children.
+- **Sizing**: `w-full` (`100%`), `w-1/2` (`50%`), `h-screen` (`100vh`), `min-h-screen`, `size-12` (`width` & `height` `3rem`).$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-padding-margin$cq$, $cq$theory_practice$cq$, $cq$Padding & Margin$cq$, $cq$Tailwind's spacing scale uses steps of `0.25rem` (`4px`):
+- `p-6` → `1.5rem` (`24px`) on all sides
+- `px-4` / `py-2` → horizontal / vertical axes
+- `pt-`, `pr-`, `pb-`, `pl-` → individual sides
+- `mx-auto` → horizontal centering when a width or `max-w-*` is set$cq$, $cq$Style the `.panel` and `.btn`:
+1. On `.panel`, add `p-6` padding and bottom margin `mb-4`.
+2. On `.btn`, add horizontal padding `px-4`, vertical padding `py-2`, top margin `mt-3`, and `bg-sky-600 text-white`.$cq$, $cq$Remember `p-6` = `1.5rem`, `mb-4` = `1rem`, `px-4` = `1rem`, `py-2` = `0.5rem`, `mt-3` = `0.75rem`.$cq$, $cq$<section class="panel">
+  <p>Configure notification preferences.</p>
+  <button class="btn">Save Changes</button>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Panel has p-6 and mb-4","value":"twProp(\".panel\", \"padding\") === \"1.5rem\" && twProp(\".panel\", \"margin-bottom\") === \"1rem\""},{"type":"expr","name":"Button has px-4 py-2 mt-3 and sky-600 fill","value":"twProp(\".btn\", \"padding-left\") === \"1rem\" && twProp(\".btn\", \"padding-top\") === \"0.5rem\" && twProp(\".btn\", \"margin-top\") === \"0.75rem\" && color(twProp(\".btn\", \"background-color\")) === \"#0284c7\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-spacing-sizing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-space-between$cq$, $cq$theory_practice$cq$, $cq$Space Between Children$cq$, $cq$When stacking elements vertically or horizontally, repeating `mb-4` or `mr-3` on every child gets noisy. Use `space-y-*` or `space-x-*` on the **parent** container instead:
+- `space-y-4` adds `margin-top: 1rem` to every child except the first
+- `space-x-3` adds `margin-left: 0.75rem` horizontally$cq$, $cq$Space out the stacked list and horizontal tags cleanly:
+1. Give `<ul class="stack">` vertical child spacing `space-y-3`.
+2. Give `<div class="tags">` horizontal spacing `space-x-2`.$cq$, $cq$Apply `space-y-3` on `.stack` and `space-x-2` on `.tags` — no margin utilities needed on the children!$cq$, $cq$<ul class="stack">
+  <li>Build utility pipeline</li>
+  <li>Ship responsive cards</li>
+  <li>Verify design tokens</li>
+</ul>
+<div class="tags">
+  <span>CSS</span><span>UI</span><span>Fast</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stack uses space-y-3","value":"hasClass(\".stack\", \"space-y-3\") && twProp(\".stack\", \"margin-top\") === \"0.75rem\""},{"type":"expr","name":"Tags use space-x-2","value":"hasClass(\".tags\", \"space-x-2\") && twProp(\".tags\", \"margin-left\") === \"0.5rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-spacing-sizing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-width-height$cq$, $cq$theory_practice$cq$, $cq$Width, Height & size-*$cq$, $cq$Tailwind provides width (`w-*`), height (`h-*`), and shorthand `size-*` (which sets both `width` and `height` together):
+- Fixed scale: `w-64` (`16rem`), `h-12` (`3rem`), `size-10` (`2.5rem` × `2.5rem`)
+- Percentages: `w-1/2` (`50%`), `w-full` (`100%`)
+- Viewport: `h-screen` (`100vh`)$cq$, $cq$Style the layout elements:
+1. Make `.sidebar` `w-64` wide.
+2. Make `.progress` half-width `w-1/2` and `h-2` tall.
+3. Make `.avatar` square using `size-12`.$cq$, $cq$Use `size-12` instead of writing both `w-12` and `h-12`!$cq$, $cq$<div class="layout">
+  <aside class="sidebar">Menu</aside>
+  <div class="avatar">AL</div>
+  <div class="progress"></div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sidebar has width w-64","value":"twProp(\".sidebar\", \"width\") === \"16rem\""},{"type":"expr","name":"Avatar uses size-12 for 3rem width and height","value":"twProp(\".avatar\", \"width\") === \"3rem\" && twProp(\".avatar\", \"height\") === \"3rem\""},{"type":"expr","name":"Progress bar uses w-1/2 and h-2","value":"twProp(\".progress\", \"width\") === \"50%\" && twProp(\".progress\", \"height\") === \"0.5rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-spacing-sizing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-min-max$cq$, $cq$theory_practice$cq$, $cq$Min, Max & Centered Containers$cq$, $cq$Real pages rarely use rigid pixel widths. Instead, combine `w-full`, `max-w-*`, and `mx-auto` so containers fill small screens and stay readable on wide monitors:
+- `min-h-screen` ensures the shell fills at least `100vh`
+- `max-w-md` (`28rem`) or `max-w-4xl` (`56rem`) caps line length
+- `mx-auto` centers horizontally$cq$, $cq$Center the page shell and card:
+1. Give `.page` `min-h-screen` and background `bg-slate-50`.
+2. Give `.wrapper` `w-full`, `max-w-3xl`, and `mx-auto`.$cq$, $cq$`max-w-3xl` sets `max-width: 48rem` and `mx-auto` centers `.wrapper` inside `.page`.$cq$, $cq$<div class="page">
+  <main class="wrapper">
+    <h1>Centered Layout</h1>
+  </main>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Page spans min-h-screen with slate-50","value":"twProp(\".page\", \"min-height\") === \"100vh\" && color(twProp(\".page\", \"background-color\")) === \"#f8fafc\""},{"type":"expr","name":"Wrapper is centered with max-w-3xl","value":"twProp(\".wrapper\", \"width\") === \"100%\" && twProp(\".wrapper\", \"max-width\") === \"48rem\" && twProp(\".wrapper\", \"margin-left\") === \"auto\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-spacing-sizing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-tw-spacing$cq$, $cq$mastery$cq$, $cq$Challenge: Profile Summary Box$cq$, $cq$Combine colors, spacing, `space-y-*`, `size-*`, and centered `max-w-*` containers to build a clean **Profile Summary Box**.$cq$, $cq$Style this markup using only Tailwind utility classes:
+1. Outer `.page`: `min-h-screen`, `bg-slate-100`, `p-8`.
+2. `.card`: `max-w-md`, `mx-auto`, `bg-white`, `p-6`, and `space-y-4`.
+3. `.avatar`: `size-16` square with `bg-sky-500` and `text-white`.
+4. `<h2 class="name">`: `text-xl`, `font-bold`, `text-slate-900`.$cq$, $cq$Double-check each element matches the exact scale values (`p-8`, `max-w-md`, `mx-auto`, `size-16`, `space-y-4`).$cq$, $cq$<div class="page">
+  <article class="card">
+    <div class="avatar">MK</div>
+    <h2 class="name">Maya Kim</h2>
+    <p>Product Designer crafting accessible design systems.</p>
+  </article>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Page fills screen with padding and slate-100","value":"twProp(\".page\", \"min-height\") === \"100vh\" && twProp(\".page\", \"padding\") === \"2rem\" && color(twProp(\".page\", \"background-color\")) === \"#f1f5f9\""},{"type":"expr","name":"Card is centered max-w-md with white bg, p-6, and space-y-4","value":"twProp(\".card\", \"max-width\") === \"28rem\" && twProp(\".card\", \"margin-left\") === \"auto\" && color(twProp(\".card\", \"background-color\")) === \"#ffffff\" && twProp(\".card\", \"padding\") === \"1.5rem\" && hasClass(\".card\", \"space-y-4\")"},{"type":"expr","name":"Avatar is size-16 sky-500 and heading is slate-900 bold","value":"twProp(\".avatar\", \"width\") === \"4rem\" && twProp(\".avatar\", \"height\") === \"4rem\" && color(twProp(\".avatar\", \"background-color\")) === \"#0ea5e9\" && twProp(\".name\", \"font-weight\") === \"700\" && color(twProp(\".name\", \"color\")) === \"#0f172a\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-spacing-sizing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$tw-typography$cq$, $cq$Typography$cq$, $cq$## Typography
+- **Sizes**: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl` … `text-6xl`.
+- **Weights & families**: `font-normal`, `font-medium`, `font-semibold`, `font-bold`, `font-sans`, `font-mono`.
+- **Rhythm & tracking**: `leading-tight` / `leading-relaxed`, `tracking-tight` / `tracking-wider`.
+- **Alignment & clamping**: `text-center`, `uppercase`, `underline`, `truncate`, `line-clamp-2`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-font-size$cq$, $cq$theory_practice$cq$, $cq$Font Size & Line Height$cq$, $cq$Tailwind pairs `text-*` font sizes (`xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl` ...) with sensible default line heights, and lets you override line height anytime with `leading-*`:
+- `text-4xl` (`2.25rem`) for hero titles
+- `text-sm` (`0.875rem`) for captions and metadata
+- `leading-relaxed` (`1.625`) for comfortable reading body copy$cq$, $cq$Style the article text hierarchy:
+1. Make `<h1>` `text-4xl` and `leading-tight`.
+2. Make `.lead` `text-lg`, `leading-relaxed`, and `text-slate-600`.
+3. Make `.meta` `text-sm` and `text-slate-500`.$cq$, $cq$Notice `leading-tight` applies after `text-4xl`, setting `line-height: 1.25`.$cq$, $cq$<article>
+  <p class="meta">Published Today · 4 min read</p>
+  <h1>Designing With Utility Scales</h1>
+  <p class="lead">Consistent type ramps keep interfaces calm and scannable across devices.</p>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Meta uses text-sm and slate-500","value":"twProp(\".meta\", \"font-size\") === \"0.875rem\" && color(twProp(\".meta\", \"color\")) === \"#64748b\""},{"type":"expr","name":"Heading uses text-4xl and leading-tight","value":"twProp(\"h1\", \"font-size\") === \"2.25rem\" && twProp(\"h1\", \"line-height\") === \"1.25\""},{"type":"expr","name":"Lead uses text-lg and leading-relaxed","value":"twProp(\".lead\", \"font-size\") === \"1.125rem\" && twProp(\".lead\", \"line-height\") === \"1.625\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-typography$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-font-weight$cq$, $cq$theory_practice$cq$, $cq$Font Family, Weight & Tracking$cq$, $cq$Adjust font family, weight, and letter spacing (`tracking-*`) with dedicated utilities:
+- Family: `font-sans`, `font-serif`, `font-mono`
+- Weight: `font-normal` (`400`), `font-medium` (`500`), `font-semibold` (`600`), `font-bold` (`700`), `font-extrabold` (`800`)
+- Letter spacing: `tracking-tight` (`-0.025em`) for large display titles, `tracking-wider` (`0.05em`) for labels$cq$, $cq$Style these elements:
+1. Give `.eyebrow` `font-mono`, `font-semibold`, and `tracking-wider`.
+2. Give `<h1>` `font-extrabold` and `tracking-tight`.
+3. Give `<code>` `font-mono` and `font-medium`.$cq$, $cq$Remember `font-extrabold` maps to weight `800`, `font-semibold` to `600`, and `font-medium` to `500`.$cq$, $cq$<header>
+  <span class="eyebrow">Release 4.0</span>
+  <h1>Faster CSS Builds</h1>
+  <code>npm run build</code>
+</header>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Eyebrow uses font-mono, font-semibold, tracking-wider","value":"hasFont(twProp(\".eyebrow\", \"font-family\"), \"ui-monospace\") && twProp(\".eyebrow\", \"font-weight\") === \"600\" && twProp(\".eyebrow\", \"letter-spacing\") === \"0.05em\""},{"type":"expr","name":"Heading uses font-extrabold and tracking-tight","value":"twProp(\"h1\", \"font-weight\") === \"800\" && twProp(\"h1\", \"letter-spacing\") === \"-0.025em\""},{"type":"expr","name":"Code tag uses font-mono and font-medium","value":"hasFont(twProp(\"code\", \"font-family\"), \"ui-monospace\") && twProp(\"code\", \"font-weight\") === \"500\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-typography$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-text-align$cq$, $cq$theory_practice$cq$, $cq$Alignment, Case & Truncation$cq$, $cq$Tailwind handles common text transforms, alignment, and overflow truncation in one token:
+- Alignment: `text-left`, `text-center`, `text-right`
+- Case & decoration: `uppercase`, `italic`, `underline`
+- Ellipsis: `truncate` (single-line ellipsis) or `line-clamp-2` (clamps after 2 lines)$cq$, $cq$Apply the following typography utilities:
+1. Center `.hero` with `text-center`.
+2. Make `.tag` `uppercase` and `italic`.
+3. Make `<p class="excerpt">` clamp at 2 lines with `line-clamp-2`, and `<a class="link">` `underline`.$cq$, $cq$Combine `uppercase italic` directly on `.tag` and `line-clamp-2` on `.excerpt`.$cq$, $cq$<section class="hero">
+  <span class="tag">Featured Guide</span>
+  <p class="excerpt">This long article description wraps cleanly across two lines before truncating with an ellipsis.</p>
+  <a class="link" href="#">Read full guide</a>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hero is centered","value":"twProp(\".hero\", \"text-align\") === \"center\""},{"type":"expr","name":"Tag is uppercase and italic","value":"twProp(\".tag\", \"text-transform\") === \"uppercase\" && twProp(\".tag\", \"font-style\") === \"italic\""},{"type":"expr","name":"Excerpt clamps at 2 lines and link is underlined","value":"twProp(\".excerpt\", \"-webkit-line-clamp\") === \"2\" && twProp(\".link\", \"text-decoration-line\") === \"underline\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-typography$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-tw-typography$cq$, $cq$mastery$cq$, $cq$Recap: Article Header$cq$, $cq$Put everything from **Typography** together to craft a readable editorial header.$cq$, $cq$Style `<header class="article-header">` cleanly:
+1. Center the header with `text-center`, `max-w-2xl`, `mx-auto`, and `space-y-3`.
+2. `.kicker`: `text-xs`, `font-semibold`, `uppercase`, `tracking-wider`, `text-sky-600`.
+3. `h1`: `text-3xl`, `font-bold`, `tracking-tight`, `text-slate-900`.
+4. `.subtitle`: `text-base`, `leading-relaxed`, `text-slate-600`.$cq$, $cq$Remember `text-base` sets `font-size: 1rem` and `leading-relaxed` sets `line-height: 1.625`.$cq$, $cq$<header class="article-header">
+  <p class="kicker">Architecture</p>
+  <h1>Why Design Tokens Matter</h1>
+  <p class="subtitle">A practical guide to keeping colors, spacing, and typography aligned across teams.</p>
+</header>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Header is centered and spaced","value":"twProp(\".article-header\", \"text-align\") === \"center\" && twProp(\".article-header\", \"max-width\") === \"42rem\" && hasClass(\".article-header\", \"space-y-3\")"},{"type":"expr","name":"Kicker is uppercase, sky-600, tracked","value":"twProp(\".kicker\", \"font-size\") === \"0.75rem\" && twProp(\".kicker\", \"text-transform\") === \"uppercase\" && color(twProp(\".kicker\", \"color\")) === \"#0284c7\""},{"type":"expr","name":"Title and subtitle match hierarchy","value":"twProp(\"h1\", \"font-size\") === \"1.875rem\" && twProp(\"h1\", \"font-weight\") === \"700\" && twProp(\".subtitle\", \"line-height\") === \"1.625\""}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$tw-typography$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$tw-borders-effects$cq$, $cq$Borders, Rounded and Shadows$cq$, $cq$## Borders, Rounded & Shadows
+- **Borders**: `border` (`1px`), `border-2`, `border-t`, `border-dashed`, `border-slate-200`.
+- **Corners**: `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` (pills/avatars), `rounded-t-lg`.
+- **Elevation & rings**: `shadow-sm`, `shadow-lg`, `opacity-75`, `ring-2 ring-sky-500`.
+- **Dividers**: `divide-y divide-slate-200` draws lines between stacked children.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-borders$cq$, $cq$theory_practice$cq$, $cq$Borders & Sides$cq$, $cq$Tailwind separates border width, style, and color into composable classes:
+- `border` adds `1px solid`, while `border-2` or `border-4` thickens it
+- Side-specific borders: `border-t`, `border-b`, `border-l-4`
+- Style & color: `border-dashed`, `border-slate-200`, `border-sky-500`$cq$, $cq$Style the `.callout` and `.divider`:
+1. On `.callout`, add `border`, `border-l-4`, `border-sky-500`, and `bg-sky-50`.
+2. On `.dropzone`, add `border-2`, `border-dashed`, and `border-slate-300`.$cq$, $cq$Notice `border-l-4` overrides just the left width to `4px` while `border` gives `1px` on the remaining sides!$cq$, $cq$<aside class="callout">Tip: Keep utilities sorted cleanly.</aside>
+<div class="dropzone">Drop files here</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Callout has 4px left border and sky-500 color","value":"twProp(\".callout\", \"border-width\") === \"1px\" && twProp(\".callout\", \"border-left-width\") === \"4px\" && color(twProp(\".callout\", \"border-color\")) === \"#0ea5e9\""},{"type":"expr","name":"Dropzone has 2px dashed slate-300 border","value":"twProp(\".dropzone\", \"border-width\") === \"2px\" && twProp(\".dropzone\", \"border-style\") === \"dashed\" && color(twProp(\".dropzone\", \"border-color\")) === \"#cbd5e1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-borders-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-rounded$cq$, $cq$theory_practice$cq$, $cq$Border Radius$cq$, $cq$Soften corners cleanly with `rounded-*`:
+- `rounded-md` (`0.375rem`), `rounded-lg` (`0.5rem`), `rounded-xl` (`0.75rem`), `rounded-2xl` (`1rem`)
+- `rounded-full` (`9999px`) for circular avatars and pill badges
+- Top-only or corner-specific: `rounded-t-xl`, `rounded-tl-lg`$cq$, $cq$Round the corners on each element:
+1. `.card`: `rounded-xl`
+2. `.banner`: top corners only with `rounded-t-xl`
+3. `.pill`: `rounded-full`$cq$, $cq$Use `rounded-t-xl` on `.banner` so its bottom edge sits flush against the card body.$cq$, $cq$<article class="card border border-slate-200">
+  <div class="banner bg-slate-900 text-white p-4">Featured</div>
+  <div class="p-4">
+    <span class="pill bg-emerald-100 text-emerald-700 px-3 py-1">Active</span>
+  </div>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Card uses rounded-xl","value":"twProp(\".card\", \"border-radius\") === \"0.75rem\""},{"type":"expr","name":"Banner rounds top corners only","value":"twProp(\".banner\", \"border-top-left-radius\") === \"0.75rem\" && twProp(\".banner\", \"border-top-right-radius\") === \"0.75rem\" && !twProp(\".banner\", \"border-radius\")"},{"type":"expr","name":"Pill uses rounded-full","value":"twProp(\".pill\", \"border-radius\") === \"9999px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-borders-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-shadows$cq$, $cq$theory_practice$cq$, $cq$Box Shadows & Opacity$cq$, $cq$Depth and transparency are single utilities in Tailwind:
+- Shadows: `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-xl`, `shadow-none`
+- Opacity: `opacity-100` (`1`), `opacity-75` (`0.75`), `opacity-50` (`0.5`), `opacity-0` (`0`)$cq$, $cq$Style the modal surface and disabled note:
+1. Give `.dialog` `shadow-xl`, `rounded-2xl`, `bg-white`, and `p-6`.
+2. Give `.muted-note` `opacity-60`.$cq$, $cq$Remember `opacity-60` sets `opacity: 0.6`.$cq$, $cq$<div class="dialog">
+  <h3>Confirm Deployment</h3>
+  <p class="muted-note">Staging build #412 will be promoted.</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Dialog has shadow-xl, rounded-2xl, and p-6","value":"!!twProp(\".dialog\", \"box-shadow\") && hasClass(\".dialog\", \"shadow-xl\") && twProp(\".dialog\", \"border-radius\") === \"1rem\" && twProp(\".dialog\", \"padding\") === \"1.5rem\""},{"type":"expr","name":"Muted note has opacity 0.6","value":"twProp(\".muted-note\", \"opacity\") === \"0.6\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-borders-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-rings-divide$cq$, $cq$theory_practice$cq$, $cq$Rings & Dividers$cq$, $cq$Two subtle helpers complete UI polish without manual selectors:
+- **Rings** draw crisp focus outlines via `box-shadow`: `ring-2 ring-sky-500`
+- **Dividers** draw lines between stacked children from the parent: `divide-y divide-slate-200`$cq$, $cq$Style the `.checklist` and `.active-btn`:
+1. On `<ul class="checklist">`, add `divide-y` and `divide-slate-200`.
+2. On `<button class="active-btn">`, add `ring-2` and `ring-sky-500`.$cq$, $cq$Put both `divide-y` and `divide-slate-200` directly on the `<ul>` parent!$cq$, $cq$<ul class="checklist">
+  <li class="py-2">Install dependencies</li>
+  <li class="py-2">Run tests</li>
+</ul>
+<button class="active-btn px-4 py-2 rounded-lg">Selected Option</button>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Checklist divides children with 1px slate-200 lines","value":"twProp(\".checklist\", \"border-top-width\") === \"1px\" && color(twProp(\".checklist\", \"border-color\")) === \"#e2e8f0\""},{"type":"expr","name":"Active button has sky-500 focus ring","value":"hasClass(\".active-btn\", \"ring-2\") && color(twProp(\".active-btn\", \"--tw-ring-color\")) === \"#0ea5e9\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-borders-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-tw-borders$cq$, $cq$mastery$cq$, $cq$Challenge: Notification Card$cq$, $cq$Combine borders, rounded corners, elevation shadows, `divide-y`, and `ring-2` to style an inbox notification widget.$cq$, $cq$Style the widget using Tailwind utilities:
+1. `.inbox`: `max-w-md`, `mx-auto`, `bg-white`, `border`, `border-slate-200`, `rounded-2xl`, `shadow-lg`, and `divide-y divide-slate-100`.
+2. `.unread`: `bg-sky-50` and `ring-2 ring-sky-400`.
+3. Each `.badge` pill inside: `rounded-full`, `bg-sky-600`, `text-white`, `text-xs`, `px-2.5`, `py-0.5`.$cq$, $cq$Notice `py-0.5` is valid in Tailwind (`0.125rem` = `2px`) and `px-2.5` is `0.625rem` (`10px`)!$cq$, $cq$<section class="inbox">
+  <div class="item p-4">
+    <span class="badge">Deploy</span>
+    <p class="mt-2">Production build finished.</p>
+  </div>
+  <div class="unread p-4">
+    <span class="badge">Review</span>
+    <p class="mt-2">2 comments waiting on PR #88.</p>
+  </div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Inbox card has rounded-2xl, shadow-lg, border, and divide-y","value":"twProp(\".inbox\", \"border-radius\") === \"1rem\" && hasClass(\".inbox\", \"shadow-lg\") && twProp(\".inbox\", \"border-top-width\") === \"1px\""},{"type":"expr","name":"Unread row has sky-50 fill and sky-400 ring","value":"color(twProp(\".unread\", \"background-color\")) === \"#f0f9ff\" && hasClass(\".unread\", \"ring-2\") && color(twProp(\".unread\", \"--tw-ring-color\")) === \"#38bdf8\""},{"type":"expr","name":"Badges are rounded-full sky-600 pills","value":"twProp(\".badge\", \"border-radius\") === \"9999px\" && color(twProp(\".badge\", \"background-color\")) === \"#0284c7\" && twProp(\".badge\", \"padding-left\") === \"0.625rem\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-borders-effects$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$tw-flexbox$cq$, $cq$Flexbox$cq$, $cq$## Flexbox
+- **Container**: `flex`, `inline-flex`, `flex-col`, `flex-row`, `flex-wrap`.
+- **Alignment**: `justify-start` / `justify-center` / `justify-between`, `items-start` / `items-center` / `items-end`.
+- **Spacing**: `gap-4`, `gap-x-6`, `gap-y-2`.
+- **Items**: `flex-1` (grow & fill remaining space), `shrink-0` (prevent squishing), `self-end`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-flex-dir$cq$, $cq$theory_practice$cq$, $cq$Flex Direction & Wrapping$cq$, $cq$Turn any container into a flexbox row or column with one token:
+- `flex` → `display: flex`
+- `flex-col` / `flex-row` → `flex-direction: column` / `row`
+- `flex-wrap` → allows items to wrap onto multiple lines when space runs out$cq$, $cq$Configure the two containers:
+1. Make `.toolbar` a wrapping flex row (`flex`, `flex-row`, `flex-wrap`).
+2. Make `.sidebar` a vertical flex column (`flex`, `flex-col`).$cq$, $cq$Put `flex flex-row flex-wrap` on `.toolbar` and `flex flex-col` on `.sidebar`.$cq$, $cq$<nav class="toolbar">
+  <button>Bold</button><button>Italic</button><button>Code</button><button>Quote</button>
+</nav>
+<aside class="sidebar">
+  <a href="#">Overview</a><a href="#">Analytics</a>
+</aside>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Toolbar is a wrapping flex row","value":"twProp(\".toolbar\", \"display\") === \"flex\" && twProp(\".toolbar\", \"flex-direction\") === \"row\" && twProp(\".toolbar\", \"flex-wrap\") === \"wrap\""},{"type":"expr","name":"Sidebar is a flex column","value":"twProp(\".sidebar\", \"display\") === \"flex\" && twProp(\".sidebar\", \"flex-direction\") === \"column\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-justify-items$cq$, $cq$theory_practice$cq$, $cq$Justify & Align Items$cq$, $cq$Align children along both axes with `justify-*` (main axis) and `items-*` (cross axis):
+- `justify-between` pushes left and right groups to opposite edges
+- `justify-center` centers along the main axis
+- `items-center` vertically centers items in a horizontal flex row$cq$, $cq$Align the header and center badge:
+1. Give `.header` `flex`, `justify-between`, and `items-center`.
+2. Give `.empty-box` `flex`, `justify-center`, `items-center`, and `h-48`.$cq$, $cq$Combine `flex justify-between items-center` on `.header` and `flex justify-center items-center h-48` on `.empty-box`.$cq$, $cq$<header class="header p-4 bg-white border-b">
+  <strong>CodeQuest</strong>
+  <button>Sign in</button>
+</header>
+<div class="empty-box bg-slate-50">
+  <p>No notifications</p>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Header spaces items between edges and centers vertically","value":"twProp(\".header\", \"display\") === \"flex\" && twProp(\".header\", \"justify-content\") === \"space-between\" && twProp(\".header\", \"align-items\") === \"center\""},{"type":"expr","name":"Empty box centers content in h-48 container","value":"twProp(\".empty-box\", \"display\") === \"flex\" && twProp(\".empty-box\", \"justify-content\") === \"center\" && twProp(\".empty-box\", \"align-items\") === \"center\" && twProp(\".empty-box\", \"height\") === \"12rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-gap$cq$, $cq$theory_practice$cq$, $cq$Flex & Grid Gaps$cq$, $cq$In flexbox and CSS grid, `gap-*` inserts clean gutters between items without extra outer margins:
+- `gap-4` sets `gap: 1rem` on both axes
+- `gap-x-6` sets `column-gap: 1.5rem`
+- `gap-y-2` sets `row-gap: 0.5rem`$cq$, $cq$Space out `.pills` and `.chips`:
+1. On `.pills`, make it a flex row with uniform `gap-3`.
+2. On `.chips`, make it `flex flex-wrap` with `gap-x-4` and `gap-y-2`.$cq$, $cq$Notice `gap-x-4 gap-y-2` uses separate horizontal and vertical spacing tokens.$cq$, $cq$<div class="pills flex">
+  <span>React</span><span>Vue</span><span>Tailwind</span>
+</div>
+<div class="chips flex flex-wrap">
+  <span>UI</span><span>CSS</span><span>Flexbox</span><span>Tokens</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Pills row has gap-3","value":"twProp(\".pills\", \"display\") === \"flex\" && twProp(\".pills\", \"gap\") === \"0.75rem\""},{"type":"expr","name":"Chips container has gap-x-4 and gap-y-2","value":"twProp(\".chips\", \"column-gap\") === \"1rem\" && twProp(\".chips\", \"row-gap\") === \"0.5rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-flex-grow$cq$, $cq$theory_practice$cq$, $cq$Grow, Shrink & flex-1$cq$, $cq$Control how flex children claim extra room or resist shrinking:
+- `flex-1` (`flex: 1 1 0%`) makes a main panel or search input expand to fill all remaining width
+- `shrink-0` (`flex-shrink: 0`) protects avatars, icons, and buttons from squishing
+- `self-end` aligns one child independently on the cross axis$cq$, $cq$Update the search bar row:
+1. Give `.icon` `shrink-0` so the icon keeps its square size.
+2. Give `input.search` `flex-1` so it stretches across the row.
+3. Give `.hint-btn` `shrink-0` and `self-end`.$cq$, $cq$Use `flex-1` directly on `input.search` inside the `.search-row` flex container.$cq$, $cq$<div class="search-row flex items-center gap-3">
+  <span class="icon size-8">🔍</span>
+  <input class="search" type="text" placeholder="Search..." />
+  <button class="hint-btn">Go</button>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Search input expands with flex-1","value":"twProp(\".search\", \"flex\") === \"1 1 0%\""},{"type":"expr","name":"Icon prevents shrinking and button aligns self-end","value":"twProp(\".icon\", \"flex-shrink\") === \"0\" && twProp(\".hint-btn\", \"flex-shrink\") === \"0\" && twProp(\".hint-btn\", \"align-self\") === \"flex-end\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-tw-flexbox$cq$, $cq$mastery$cq$, $cq$Challenge: App Navigation Bar$cq$, $cq$Build a real **App Navigation Bar** using flex alignment, gaps, `shrink-0`, and `flex-1`.$cq$, $cq$Style `<nav class="navbar">` and its sections:
+1. `.navbar`: `flex`, `items-center`, `justify-between`, `gap-4`, `px-6`, `py-3`, `bg-slate-900`, `text-white`.
+2. `.brand`: `flex`, `items-center`, `gap-2`, `shrink-0`, `font-bold`.
+3. `.links`: `flex`, `items-center`, `gap-6`, `flex-1`, `justify-center`.
+4. `.cta`: `shrink-0`, `px-4`, `py-2`, `rounded-lg`, `bg-sky-500`, `text-white`.$cq$, $cq$Remember `justify-center` + `flex-1` on `.links` naturally centers the navigation links between `.brand` and `.cta`!$cq$, $cq$<nav class="navbar">
+  <a class="brand" href="#">CodeQuest</a>
+  <div class="links">
+    <a href="#">Journeys</a>
+    <a href="#">Missions</a>
+    <a href="#">Leaderboard</a>
+  </div>
+  <button class="cta">Get Started</button>
+</nav>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Navbar is styled as dark flex bar with px-6 py-3","value":"twProp(\".navbar\", \"display\") === \"flex\" && twProp(\".navbar\", \"justify-content\") === \"space-between\" && color(twProp(\".navbar\", \"background-color\")) === \"#0f172a\" && twProp(\".navbar\", \"padding-left\") === \"1.5rem\""},{"type":"expr","name":"Links fill center with flex-1 and gap-6","value":"twProp(\".links\", \"flex\") === \"1 1 0%\" && twProp(\".links\", \"justify-content\") === \"center\" && twProp(\".links\", \"gap\") === \"1.5rem\""},{"type":"expr","name":"Brand and CTA do not shrink; CTA is rounded-lg sky-500","value":"twProp(\".brand\", \"flex-shrink\") === \"0\" && twProp(\".cta\", \"flex-shrink\") === \"0\" && twProp(\".cta\", \"border-radius\") === \"0.5rem\" && color(twProp(\".cta\", \"background-color\")) === \"#0ea5e9\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-flexbox$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$tw-grid$cq$, $cq$CSS Grid$cq$, $cq$## CSS Grid
+- **Tracks**: `grid grid-cols-3 gap-6` creates 3 equal-width columns (`repeat(3, minmax(0, 1fr))`).
+- **Spanning**: `col-span-2`, `col-span-full`, `row-span-2`.
+- **Placement**: `place-items-center`, `place-content-center`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-grid-cols$cq$, $cq$theory_practice$cq$, $cq$Grid Columns & Gaps$cq$, $cq$Two classes spin up an equal-column CSS Grid immediately:
+- `grid` sets `display: grid`
+- `grid-cols-3` sets `grid-template-columns: repeat(3, minmax(0, 1fr))`
+- `gap-6` sets clean `1.5rem` gutters between rows and columns$cq$, $cq$Turn `.metrics` into a 3-column grid:
+1. Give `.metrics` `grid`, `grid-cols-3`, and `gap-6`.
+2. Give each `.stat` card `bg-white`, `p-4`, `rounded-xl`, and `border border-slate-200`.$cq$, $cq$Apply `grid grid-cols-3 gap-6` directly on `.metrics`.$cq$, $cq$<section class="metrics">
+  <div class="stat">Users: 12k</div>
+  <div class="stat">Uptime: 99.9%</div>
+  <div class="stat">Latency: 18ms</div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Metrics container is a 3-column grid with gap-6","value":"twProp(\".metrics\", \"display\") === \"grid\" && twProp(\".metrics\", \"grid-template-columns\") === \"repeat(3, minmax(0, 1fr))\" && twProp(\".metrics\", \"gap\") === \"1.5rem\""},{"type":"expr","name":"Stat cards are styled cleanly","value":"count(\".stat\") === 3 && twProp(\".stat\", \"padding\") === \"1rem\" && twProp(\".stat\", \"border-radius\") === \"0.75rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-col-span$cq$, $cq$theory_practice$cq$, $cq$Spanning Columns & Rows$cq$, $cq$Make featured cards stand out inside a grid by spanning tracks:
+- `col-span-2` spans 2 columns (`grid-column: span 2 / span 2`)
+- `col-span-full` spans all columns edge-to-edge (`1 / -1`)
+- `row-span-2` spans 2 rows vertically$cq$, $cq$Inside this 3-column grid `.bento`:
+1. Make `.hero-tile` span 2 columns (`col-span-2`) and 2 rows (`row-span-2`).
+2. Make `.footer-banner` span the full row (`col-span-full`).$cq$, $cq$Put `col-span-2 row-span-2` on `.hero-tile` and `col-span-full` on `.footer-banner`.$cq$, $cq$<div class="bento grid grid-cols-3 gap-4">
+  <article class="hero-tile p-6 bg-sky-50">Main Chart</article>
+  <article class="p-4 bg-white">Top Region</article>
+  <article class="p-4 bg-white">Active Users</article>
+  <div class="footer-banner p-4 bg-slate-900 text-white">Weekly Digest Ready</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hero tile spans 2 columns and 2 rows","value":"twProp(\".hero-tile\", \"grid-column\") === \"span 2 / span 2\" && twProp(\".hero-tile\", \"grid-row\") === \"span 2 / span 2\""},{"type":"expr","name":"Footer banner spans full grid width","value":"twProp(\".footer-banner\", \"grid-column\") === \"1 / -1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-place-items$cq$, $cq$theory_practice$cq$, $cq$Aligning Grid Cells$cq$, $cq$CSS Grid has two concise placement utilities when centering cards, icons, or hero badges:
+- `place-items-center` centers items horizontally AND vertically inside each grid cell
+- `place-content-center` centers the entire grid track group inside its parent$cq$, $cq$Center both the page canvas and an icon tile:
+1. On `.canvas`, add `grid`, `place-content-center`, and `min-h-screen`.
+2. On `.badge-cell`, add `grid`, `place-items-center`, and `size-16`.$cq$, $cq$Use `place-content-center` on `.canvas` and `place-items-center` on `.badge-cell`.$cq$, $cq$<main class="canvas">
+  <div class="badge-cell bg-indigo-600 text-white rounded-xl">★</div>
+</main>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Canvas is full-height grid centered with place-content-center","value":"twProp(\".canvas\", \"display\") === \"grid\" && twProp(\".canvas\", \"place-content\") === \"center\" && twProp(\".canvas\", \"min-height\") === \"100vh\""},{"type":"expr","name":"Badge cell centers content with place-items-center and size-16","value":"twProp(\".badge-cell\", \"display\") === \"grid\" && twProp(\".badge-cell\", \"place-items\") === \"center\" && twProp(\".badge-cell\", \"width\") === \"4rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-tw-grid$cq$, $cq$mastery$cq$, $cq$Recap: Bento Feature Grid$cq$, $cq$Combine `grid-cols-*`, `gap-*`, `col-span-*`, and utility cards to assemble a clean **Bento Feature Grid**.$cq$, $cq$Style the `.bento` showcase:
+1. `.bento`: `grid`, `grid-cols-3`, `gap-6`, `max-w-4xl`, `mx-auto`.
+2. `.spotlight`: `col-span-2`, `p-6`, `rounded-2xl`, `bg-slate-900`, `text-white`.
+3. `.tile` cards: `p-6`, `rounded-2xl`, `bg-white`, `border`, `border-slate-200`.
+4. `.wide-strip`: `col-span-full`, `p-4`, `rounded-xl`, `bg-sky-50`.$cq$, $cq$Apply `.tile` styles uniformly across both compact cards and keep `.spotlight` and `.wide-strip` spanning properly inside the 3-column grid.$cq$, $cq$<section class="bento">
+  <div class="spotlight">Instant Utility Compilation</div>
+  <div class="tile">Design Tokens</div>
+  <div class="tile">Dark Mode Ready</div>
+  <div class="tile">Tiny Output</div>
+  <div class="wide-strip">Trusted by frontend teams everywhere</div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Bento is a centered 3-column grid","value":"twProp(\".bento\", \"display\") === \"grid\" && twProp(\".bento\", \"grid-template-columns\") === \"repeat(3, minmax(0, 1fr))\" && twProp(\".bento\", \"max-width\") === \"56rem\""},{"type":"expr","name":"Spotlight spans 2 columns and wide strip spans full width","value":"twProp(\".spotlight\", \"grid-column\") === \"span 2 / span 2\" && color(twProp(\".spotlight\", \"background-color\")) === \"#0f172a\" && twProp(\".wide-strip\", \"grid-column\") === \"1 / -1\""},{"type":"expr","name":"Feature tiles share rounded-2xl white card styles","value":"count(\".tile\") === 3 && twProp(\".tile\", \"border-radius\") === \"1rem\" && twProp(\".tile\", \"padding\") === \"1.5rem\""}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$tw-grid$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$tw-responsive$cq$, $cq$Responsive Design$cq$, $cq$## Responsive Design
+Mobile-first prefixes apply at `min-width` and above:
+- `sm:` (`640px`), `md:` (`768px`), `lg:` (`1024px`), `xl:` (`1280px`), `2xl:` (`1536px`).
+- **Grid escalation**: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3`.
+- **Visibility & direction**: `hidden md:flex`, `flex-col md:flex-row`.
+- **Spacing & scale**: `p-4 md:p-8`, `text-2xl lg:text-4xl`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-breakpoints$cq$, $cq$theory_practice$cq$, $cq$Mobile-First Breakpoints$cq$, $cq$Tailwind uses **mobile-first** responsive prefixes: unprefixed utilities target phones and all screen sizes, while `sm:`, `md:`, `lg:`, `xl:`, and `2xl:` apply at a minimum viewport width and above:
+- `sm:` → `@media (min-width: 640px)`
+- `md:` → `@media (min-width: 768px)`
+- `lg:` → `@media (min-width: 1024px)`
+- `xl:` → `@media (min-width: 1280px)`$cq$, $cq$Update `.box` so its background starts slate on phones and turns sky blue on tablets (`md:`) and indigo on desktops (`lg:`):
+1. Set base `bg-slate-800`.
+2. Add `md:bg-sky-600` and `lg:bg-indigo-600`.$cq$, $cq$Place `bg-slate-800 md:bg-sky-600 lg:bg-indigo-600` directly in `class="..."`.$cq$, $cq$<div class="box p-6 text-white">Responsive Background</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Base background is slate-800","value":"color(twProp(\".box\", \"background-color\")) === \"#1e293b\""},{"type":"expr","name":"Tablet (md) shifts to sky-600 and desktop (lg) to indigo-600","value":"color(twProp(\".box\", \"background-color\", \"md\")) === \"#0284c7\" && color(twProp(\".box\", \"background-color\", \"lg\")) === \"#4f46e5\""},{"type":"expr","name":"Compiles min-width media queries for 768px and 1024px","value":"mediaRules().some((m) => m.includes(\"768px\")) && mediaRules().some((m) => m.includes(\"1024px\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-responsive-grid$cq$, $cq$theory_practice$cq$, $cq$Responsive Grids$cq$, $cq$A classic responsive pattern stacks cards into 1 column on phones, opens to 2 columns on `md:` tablets, and expands to 3 or 4 columns on `lg:` desktops:
+`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6`$cq$, $cq$Turn `.cards` into a responsive grid:
+1. Start with `grid grid-cols-1 gap-6`.
+2. Escalate to `md:grid-cols-2` and `lg:grid-cols-3`.$cq$, $cq$Notice every breakpoint overrides only `grid-template-columns` while `grid` and `gap-6` remain active everywhere.$cq$, $cq$<section class="cards">
+  <article class="p-4 bg-white rounded-xl border">Card 1</article>
+  <article class="p-4 bg-white rounded-xl border">Card 2</article>
+  <article class="p-4 bg-white rounded-xl border">Card 3</article>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Grid starts with 1 column and gap-6","value":"twProp(\".cards\", \"display\") === \"grid\" && twProp(\".cards\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".cards\", \"gap\") === \"1.5rem\""},{"type":"expr","name":"Expands to 2 columns at md and 3 at lg","value":"twProp(\".cards\", \"grid-template-columns\", \"md\") === \"repeat(2, minmax(0, 1fr))\" && twProp(\".cards\", \"grid-template-columns\", \"lg\") === \"repeat(3, minmax(0, 1fr))\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-responsive-show$cq$, $cq$theory_practice$cq$, $cq$Showing, Hiding & Flex Switching$cq$, $cq$Navigation bars and split layouts often change structure across viewports:
+- Hide on mobile, reveal on desktop: `hidden md:flex`
+- Stack vertically on mobile, sit side-by-side on desktop: `flex flex-col md:flex-row`$cq$, $cq$Update this header + split section:
+1. Hide `.desktop-links` on phones and show it as flex on `md:`: `hidden md:flex items-center gap-6`.
+2. Stack `.split` vertically on phones and switch to row on `md:`: `flex flex-col md:flex-row gap-4`.$cq$, $cq$Keep `hidden` first and `md:flex` second on `.desktop-links` so `display: flex` overrides `display: none` at `768px+`.$cq$, $cq$<header class="flex items-center justify-between p-4">
+  <strong>Brand</strong>
+  <nav class="desktop-links">
+    <a href="#">Docs</a><a href="#">Pricing</a>
+  </nav>
+</header>
+<section class="split">
+  <div class="p-4 bg-slate-100">Sidebar</div>
+  <div class="p-4 bg-white">Main Content</div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Desktop links are hidden on mobile and flex at md","value":"twProp(\".desktop-links\", \"display\") === \"none\" && twProp(\".desktop-links\", \"display\", \"md\") === \"flex\""},{"type":"expr","name":"Split container stacks column on mobile and switches to row at md","value":"twProp(\".split\", \"display\") === \"flex\" && twProp(\".split\", \"flex-direction\") === \"column\" && twProp(\".split\", \"flex-direction\", \"md\") === \"row\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-responsive-type$cq$, $cq$theory_practice$cq$, $cq$Responsive Spacing & Type$cq$, $cq$Give big headlines and containers generous breathing room on large monitors without cramping phones:
+- `p-4 md:p-8 lg:p-12`
+- `text-2xl md:text-4xl lg:text-5xl`$cq$, $cq$Scale the hero section smoothly across screen sizes:
+1. On `.hero`: `p-4`, `md:p-8`, `lg:p-12`.
+2. On `<h1>`: `text-2xl`, `md:text-4xl`, `lg:text-5xl`, and `font-bold`.$cq$, $cq$Notice how every property scales upward: `1rem` → `2rem` → `3rem` for padding, `1.5rem` → `2.25rem` → `3rem` for font size.$cq$, $cq$<section class="hero bg-slate-900 text-white">
+  <h1>Ship UI in Half the Time</h1>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hero padding scales across base, md, and lg","value":"twProp(\".hero\", \"padding\") === \"1rem\" && twProp(\".hero\", \"padding\", \"md\") === \"2rem\" && twProp(\".hero\", \"padding\", \"lg\") === \"3rem\""},{"type":"expr","name":"Heading size scales from text-2xl to md:text-4xl to lg:text-5xl","value":"twProp(\"h1\", \"font-size\") === \"1.5rem\" && twProp(\"h1\", \"font-size\", \"md\") === \"2.25rem\" && twProp(\"h1\", \"font-size\", \"lg\") === \"3rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-tw-responsive$cq$, $cq$mastery$cq$, $cq$Challenge: Responsive Hero Section$cq$, $cq$Combine responsive layout switching, typography scaling, spacing, and mobile-hidden controls into a polished **Responsive Hero Section**.$cq$, $cq$Style the page shell and hero:
+1. `.hero`: `max-w-5xl mx-auto p-6 md:p-12 flex flex-col md:flex-row items-center gap-8`.
+2. `h1`: `text-3xl md:text-5xl font-extrabold text-slate-900`.
+3. `.actions`: `flex flex-col sm:flex-row gap-3`.
+4. `.preview-badge`: `hidden lg:block bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm`.$cq$, $cq$Put `flex-col sm:flex-row` on `.actions` so buttons stack vertically on narrow phones and sit side by side from `sm:` (`640px`) upward.$cq$, $cq$<section class="hero">
+  <div class="space-y-4">
+    <span class="preview-badge">v4 Ready</span>
+    <h1>Build Fast Interfaces</h1>
+    <div class="actions">
+      <button class="bg-sky-600 text-white px-5 py-2.5 rounded-lg">Start Learning</button>
+      <button class="border border-slate-300 px-5 py-2.5 rounded-lg">Browse Tracks</button>
+    </div>
+  </div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hero switches from column to row at md with scaled padding","value":"twProp(\".hero\", \"flex-direction\") === \"column\" && twProp(\".hero\", \"flex-direction\", \"md\") === \"row\" && twProp(\".hero\", \"padding\") === \"1.5rem\" && twProp(\".hero\", \"padding\", \"md\") === \"3rem\""},{"type":"expr","name":"Title scales at md and preview badge shows only on lg","value":"twProp(\"h1\", \"font-size\") === \"1.875rem\" && twProp(\"h1\", \"font-size\", \"md\") === \"3rem\" && twProp(\".preview-badge\", \"display\") === \"none\" && twProp(\".preview-badge\", \"display\", \"lg\") === \"block\""},{"type":"expr","name":"Action buttons stack on mobile and switch to row at sm","value":"twProp(\".actions\", \"flex-direction\") === \"column\" && twProp(\".actions\", \"flex-direction\", \"sm\") === \"row\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-responsive$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$tw-states-transitions$cq$, $cq$States and Transitions$cq$, $cq$## States & Transitions
+- **Interactive states**: `hover:bg-sky-600`, `focus:ring-2`, `active:scale-95`, `disabled:opacity-50`.
+- **Parent / sibling hooks**: Add `group` to parent + `group-hover:text-sky-600` on child; `peer` on input + `peer-checked:bg-sky-500` on label.
+- **Structural**: `first:pt-0`, `last:border-0`, `odd:bg-white`, `even:bg-slate-50`.
+- **Motion**: `transition duration-200 ease-out hover:-translate-y-1 cursor-pointer`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-hover-focus$cq$, $cq$theory_practice$cq$, $cq$Hover, Focus & Active States$cq$, $cq$Prefix any utility with a pseudo-class variant to style interactive feedback:
+- `hover:bg-sky-600` changes background on mouse hover
+- `focus:ring-2` and `focus:outline-none` give keyboard users clean focus styling
+- `active:scale-95` nudges a button slightly inward while pressed$cq$, $cq$Add interactive states to `.cta-btn` and `.email-input`:
+1. On `.cta-btn`: base `bg-sky-500 text-white px-4 py-2 rounded-lg`, plus `hover:bg-sky-600`, `active:scale-95`, and `focus:ring-2`.
+2. On `.email-input`: base `border border-slate-300 rounded-lg px-3 py-2`, plus `focus:outline-none` and `focus:border-sky-500`.$cq$, $cq$Notice variants compose cleanly — add `hover:bg-sky-600 focus:ring-2 active:scale-95` directly on `<button>`.$cq$, $cq$<form class="space-y-3">
+  <input class="email-input border border-slate-300 rounded-lg px-3 py-2" type="email" placeholder="you@example.com" />
+  <button class="cta-btn bg-sky-500 text-white px-4 py-2 rounded-lg">Subscribe</button>
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Button defines hover bg, focus ring, and active scale","value":"color(twProp(\".cta-btn\", \"background-color\", \"hover\")) === \"#0284c7\" && twProp(\".cta-btn\", \"transform\", \"active\") === \"scale(0.95)\" && hasClass(\".cta-btn\", \"focus:ring-2\")"},{"type":"expr","name":"Email input clears outline and turns sky-500 on focus","value":"hasClass(\".email-input\", \"focus:outline-none\") && color(twProp(\".email-input\", \"border-color\", \"focus\")) === \"#0ea5e9\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-states-transitions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-group-peer$cq$, $cq$theory_practice$cq$, $cq$Group & Peer Variants$cq$, $cq$Style a child element when its **parent** is hovered, or a sibling when an **input** is checked:
+- **Parent hover**: put `group` on the wrapper, then `group-hover:text-sky-600` on any descendant
+- **Sibling state**: put `peer` on `<input type="checkbox">`, then `peer-checked:bg-sky-600` on the following sibling$cq$, $cq$Wire both state hooks:
+1. Mark `<a class="card">` with `group`, and make `<h3 class="title">` turn `group-hover:text-sky-600`.
+2. Mark `<input class="peer">` with `peer`, and make `<span class="toggle-text">` use `peer-checked:text-emerald-600` and `peer-checked:font-bold`.$cq$, $cq$Remember `group` belongs on the parent `<a class="card group ...">` and `peer` belongs on the `<input>` right before its sibling!$cq$, $cq$<a class="card block p-4 border rounded-xl" href="#">
+  <h3 class="title font-semibold text-slate-900">Read Documentation</h3>
+  <p class="text-sm text-slate-500">Explore utility reference</p>
+</a>
+<label class="mt-4 flex items-center gap-2">
+  <input type="checkbox" class="sr-only" />
+  <span class="toggle-text">Enable notifications</span>
+</label>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Card has group and title uses group-hover sky-600","value":"hasClass(\".card\", \"group\") && color(twProp(\".title\", \"color\", \"group-hover\")) === \"#0284c7\""},{"type":"expr","name":"Checkbox has peer and label uses peer-checked styles","value":"hasClass(\"input\", \"peer\") && color(twProp(\".toggle-text\", \"color\", \"peer-checked\")) === \"#059669\" && twProp(\".toggle-text\", \"font-weight\", \"peer-checked\") === \"700\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-states-transitions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-disabled-first$cq$, $cq$theory_practice$cq$, $cq$Disabled & List Variants$cq$, $cq$Tailwind targets form states and structural list positions cleanly without writing `:nth-child` CSS by hand:
+- Form disabled: `disabled:opacity-50` and `disabled:cursor-not-allowed`
+- List edges & striping: `first:pt-0`, `last:border-0`, `even:bg-slate-50`$cq$, $cq$Apply structural and disabled variants:
+1. On `<button class="submit-btn">`, add `disabled:opacity-50` and `disabled:cursor-not-allowed`.
+2. On `<li class="row">` items inside the list, add `even:bg-slate-50` and `last:border-0`.$cq$, $cq$Notice every `<li class="row">` gets the same `even:bg-slate-50 last:border-0` utilities — CSS handles the indexing automatically.$cq$, $cq$<button class="submit-btn bg-sky-600 text-white px-4 py-2 rounded-lg" disabled>Saving...</button>
+<ul class="mt-4 border rounded-lg">
+  <li class="row p-3 border-b">Row 1</li>
+  <li class="row p-3 border-b">Row 2</li>
+  <li class="row p-3 border-b">Row 3</li>
+</ul>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Button disables with opacity-50 and cursor-not-allowed","value":"twProp(\".submit-btn\", \"opacity\", \"disabled\") === \"0.5\" && twProp(\".submit-btn\", \"cursor\", \"disabled\") === \"not-allowed\""},{"type":"expr","name":"Rows stripe even backgrounds and clear last border","value":"$$(\".row\").every((el) => twProp(el, \"border-width\", \"last\") === \"0px\" && color(twProp(el, \"background-color\", \"even\")) === \"#f8fafc\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-states-transitions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-transitions$cq$, $cq$theory_practice$cq$, $cq$Transitions & Transforms$cq$, $cq$Smooth out hover and focus state changes with Tailwind's transition + transform helpers:
+- `transition` or `transition-all` + `duration-200` + `ease-out`
+- Transforms: `hover:-translate-y-1`, `hover:scale-105`, `rotate-45`
+- Pointer feedback: `cursor-pointer`$cq$, $cq$Give `.feature-card` smooth elevation motion on hover:
+1. Add `transition`, `duration-200`, `ease-out`, and `cursor-pointer`.
+2. Add `hover:-translate-y-1` and `hover:shadow-lg`.$cq$, $cq$Notice negative translate utilities start with `-`: `hover:-translate-y-1` sets `transform: translateY(-0.25rem)` on hover!$cq$, $cq$<article class="feature-card p-6 bg-white rounded-xl border border-slate-200 shadow-sm">
+  <h3>Edge Caching</h3>
+  <p>Sub-20ms global responses.</p>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Card defines transition, 200ms duration, ease-out, cursor-pointer","value":"!!twProp(\".feature-card\", \"transition-property\") && twProp(\".feature-card\", \"transition-duration\") === \"200ms\" && twProp(\".feature-card\", \"cursor\") === \"pointer\""},{"type":"expr","name":"Hover lifts card upward and elevates shadow","value":"twProp(\".feature-card\", \"transform\", \"hover\") === \"translatey(-0.25rem)\" && hasClass(\".feature-card\", \"hover:shadow-lg\")"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-states-transitions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-tw-states$cq$, $cq$mastery$cq$, $cq$Recap: Interactive Action Card$cq$, $cq$Unite `group`, `group-hover:`, `hover:`, `focus:`, `transition`, `duration-200`, and transforms in a crisp **Interactive Action Card**.$cq$, $cq$Style `<a class="action-card">` and its children:
+1. `.action-card`: `group block max-w-sm p-6 bg-white rounded-2xl border border-slate-200 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-sky-500 hover:shadow-md`.
+2. `.arrow`: `transition duration-200 group-hover:translate-x-1`.
+3. `<button class="learn-btn">`: `mt-4 px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-sky-600 focus:ring-2`.$cq$, $cq$Put `group` on `.action-card` so `.arrow` inside slides right with `group-hover:translate-x-1` whenever the card is hovered!$cq$, $cq$<a class="action-card" href="#">
+  <div class="flex items-center justify-between">
+    <h3 class="font-bold text-slate-900">Quickstart Templates</h3>
+    <span class="arrow">→</span>
+  </div>
+  <p class="mt-2 text-sm text-slate-600">Launch a project in 30 seconds.</p>
+  <button class="learn-btn">Explore</button>
+</a>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Action card has group, transition, and hover lift/border","value":"hasClass(\".action-card\", \"group\") && twProp(\".action-card\", \"transition-duration\") === \"200ms\" && twProp(\".action-card\", \"transform\", \"hover\") === \"translatey(-0.25rem)\" && color(twProp(\".action-card\", \"border-color\", \"hover\")) === \"#0ea5e9\""},{"type":"expr","name":"Arrow translates smoothly on group-hover","value":"twProp(\".arrow\", \"transform\", \"group-hover\") === \"translatex(0.25rem)\""},{"type":"expr","name":"Button dark-fills and highlights sky-600 on hover with focus ring","value":"color(twProp(\".learn-btn\", \"background-color\")) === \"#0f172a\" && color(twProp(\".learn-btn\", \"background-color\", \"hover\")) === \"#0284c7\" && hasClass(\".learn-btn\", \"focus:ring-2\")"}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$tw-states-transitions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$tw-project-pricing$cq$, $cq$Project: SaaS Pricing Section$cq$, $cq$## Project: SaaS Pricing Section
+Build a 3-tier pricing layout in 4 steps:
+1. Centered header inside `max-w-5xl mx-auto px-4 py-12`.
+2. Responsive `grid grid-cols-1 md:grid-cols-3 gap-6` tiers.
+3. Highlighted **Pro** card using `border-2 border-sky-500 shadow-xl relative` and an elevated badge.
+4. Feature checklist + hoverable CTA buttons with `transition` and `hover:`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-pricing-1$cq$, $cq$theory_practice$cq$, $cq$Step 1: Page Header & Container$cq$, $cq$Over the next 4 steps you'll build a clean **SaaS Pricing Section** from top to bottom using only Tailwind utilities! First up: a centered shell and typographic header.$cq$, $cq$Style the outer `.pricing-section` and header:
+1. On `<section class="pricing-section">`: add `max-w-5xl`, `mx-auto`, `px-4`, and `py-12`.
+2. On `<header class="pricing-header">`: add `text-center`, `max-w-2xl`, `mx-auto`, and `space-y-3`.
+3. On `<h1>`: add `text-3xl md:text-4xl`, `font-extrabold`, and `text-slate-900`.$cq$, $cq$Apply `max-w-5xl mx-auto px-4 py-12` on `.pricing-section` and `text-center max-w-2xl mx-auto space-y-3` on `.pricing-header`.$cq$, $cq$<section class="pricing-section">
+  <header class="pricing-header">
+    <p class="text-sm font-semibold uppercase tracking-wider text-sky-600">Pricing</p>
+    <h1>Plans that grow with your team</h1>
+    <p class="text-slate-600">Start free, upgrade when you need shared workspaces.</p>
+  </header>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Section uses centered max-w-5xl container with py-12","value":"twProp(\".pricing-section\", \"max-width\") === \"64rem\" && twProp(\".pricing-section\", \"margin-left\") === \"auto\" && twProp(\".pricing-section\", \"padding-top\") === \"3rem\""},{"type":"expr","name":"Header is centered and spaced; title scales at md","value":"twProp(\".pricing-header\", \"text-align\") === \"center\" && twProp(\"h1\", \"font-size\") === \"1.875rem\" && twProp(\"h1\", \"font-size\", \"md\") === \"2.25rem\" && twProp(\"h1\", \"font-weight\") === \"800\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-pricing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-pricing-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Responsive 3-Column Tier Grid$cq$, $cq$Below the header, our three pricing tiers (**Starter**, **Pro**, **Enterprise**) should stack on mobile and arrange neatly across 3 columns on desktop.$cq$, $cq$Style `.tiers` and all three `.tier` cards:
+1. On `<div class="tiers">`: add `mt-10`, `grid`, `grid-cols-1`, `md:grid-cols-3`, and `gap-6`.
+2. On every `.tier` article: add `flex`, `flex-col`, `p-6`, `bg-white`, `rounded-2xl`, `border`, and `border-slate-200`.$cq$, $cq$Making each `.tier` `flex flex-col` prepares it for Step 4 so the CTA button can stick cleanly to the bottom.$cq$, $cq$<section class="pricing-section max-w-5xl mx-auto px-4 py-12">
+  <div class="tiers">
+    <article class="tier">
+      <h2 class="text-lg font-bold">Starter</h2>
+      <p class="mt-2 text-3xl font-extrabold">$0</p>
+    </article>
+    <article class="tier">
+      <h2 class="text-lg font-bold">Pro</h2>
+      <p class="mt-2 text-3xl font-extrabold">$29</p>
+    </article>
+    <article class="tier">
+      <h2 class="text-lg font-bold">Enterprise</h2>
+      <p class="mt-2 text-3xl font-extrabold">$99</p>
+    </article>
+  </div>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tiers container uses responsive 1-col to md:3-col grid with gap-6","value":"twProp(\".tiers\", \"display\") === \"grid\" && twProp(\".tiers\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".tiers\", \"grid-template-columns\", \"md\") === \"repeat(3, minmax(0, 1fr))\" && twProp(\".tiers\", \"gap\") === \"1.5rem\""},{"type":"expr","name":"All 3 tier cards are rounded-2xl flex columns with border","value":"$$(\".tier\").length === 3 && $$(\".tier\").every((el) => twProp(el, \"display\") === \"flex\" && twProp(el, \"flex-direction\") === \"column\" && twProp(el, \"border-radius\") === \"1rem\")"}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-pricing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-pricing-3$cq$, $cq$theory_practice$cq$, $cq$Step 3: Highlighted Pro Card & Badge$cq$, $cq$Now make the middle **Pro** card pop visually with a thicker accent border, deeper shadow, and a **Most Popular** badge!$cq$, $cq$Update `<article class="tier pro">` and its `<span class="popular-badge">`:
+1. On `.pro`: replace its subtle border with `border-2 border-sky-500`, add `shadow-xl`, and add `relative`.
+2. On `.popular-badge`: style it with `bg-sky-500`, `text-white`, `text-xs`, `font-bold`, `px-3`, `py-1`, and `rounded-full`.$cq$, $cq$Keep `relative` on `.pro` so positioned badges can sit cleanly on top of the card edge.$cq$, $cq$<div class="tiers mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+  <article class="tier flex flex-col p-6 bg-white rounded-2xl border border-slate-200">
+    <h2 class="text-lg font-bold">Starter</h2>
+    <p class="mt-2 text-3xl font-extrabold">$0</p>
+  </article>
+  <article class="tier pro flex flex-col p-6 bg-white rounded-2xl border border-slate-200">
+    <span class="popular-badge">Most Popular</span>
+    <h2 class="text-lg font-bold">Pro</h2>
+    <p class="mt-2 text-3xl font-extrabold">$29</p>
+  </article>
+  <article class="tier flex flex-col p-6 bg-white rounded-2xl border border-slate-200">
+    <h2 class="text-lg font-bold">Enterprise</h2>
+    <p class="mt-2 text-3xl font-extrabold">$99</p>
+  </article>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Pro tier stands out with 2px sky-500 border, shadow-xl, and relative","value":"twProp(\".pro\", \"border-width\") === \"2px\" && color(twProp(\".pro\", \"border-color\")) === \"#0ea5e9\" && hasClass(\".pro\", \"shadow-xl\") && twProp(\".pro\", \"position\") === \"relative\""},{"type":"expr","name":"Popular badge is rounded-full sky-500 pill","value":"twProp(\".popular-badge\", \"border-radius\") === \"9999px\" && color(twProp(\".popular-badge\", \"background-color\")) === \"#0ea5e9\" && twProp(\".popular-badge\", \"font-weight\") === \"700\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-pricing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-pricing-4$cq$, $cq$theory_practice$cq$, $cq$Step 4: Feature Checklist & Interactive CTA$cq$, $cq$Let's finish the **SaaS Pricing Section** by spacing out the feature checklist (`flex-1 space-y-2`) so every card's CTA button lines up neatly at the bottom with smooth hover feedback!$cq$, $cq$Complete the card checklists and buttons:
+1. Give each `.features` list `mt-6`, `mb-8`, `space-y-2`, `flex-1`, and `text-sm text-slate-600`.
+2. Give each `.cta-btn` `w-full`, `py-2.5`, `rounded-lg`, `font-semibold`, `transition`, and hover background change (`hover:bg-sky-600` on `.cta-primary`, `hover:bg-slate-800` on `.cta-dark`).$cq$, $cq$Notice `flex-1` on `.features` pushes `<button class="cta-btn">` cleanly to the bottom of every `.tier` flex column!$cq$, $cq$<div class="tiers mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+  <article class="tier flex flex-col p-6 bg-white rounded-2xl border border-slate-200">
+    <h2 class="text-lg font-bold">Starter</h2>
+    <p class="mt-2 text-3xl font-extrabold">$0</p>
+    <ul class="features">
+      <li>Up to 3 projects</li>
+      <li>Community support</li>
+    </ul>
+    <button class="cta-btn cta-dark bg-slate-900 text-white">Choose Starter</button>
+  </article>
+  <article class="tier pro relative flex flex-col p-6 bg-white rounded-2xl border-2 border-sky-500 shadow-xl">
+    <h2 class="text-lg font-bold">Pro</h2>
+    <p class="mt-2 text-3xl font-extrabold">$29</p>
+    <ul class="features">
+      <li>Unlimited projects</li>
+      <li>Shared design tokens</li>
+    </ul>
+    <button class="cta-btn cta-primary bg-sky-500 text-white">Choose Pro</button>
+  </article>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Features lists expand with flex-1 and space-y-2","value":"$$(\".features\").length === 2 && $$(\".features\").every((el) => twProp(el, \"flex\") === \"1 1 0%\" && hasClass(el, \"space-y-2\"))"},{"type":"expr","name":"CTA buttons span full width with transition and hover backgrounds","value":"$$(\".cta-btn\").every((el) => twProp(el, \"width\") === \"100%\" && !!twProp(el, \"transition-property\")) && color(twProp(\".cta-primary\", \"background-color\", \"hover\")) === \"#0284c7\" && color(twProp(\".cta-dark\", \"background-color\", \"hover\")) === \"#1e293b\""}]$cq$::jsonb, 20, 2
+from public.chapters where slug = $cq$tw-project-pricing$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$tw-position-backgrounds$cq$, $cq$Gradients, Position and Media$cq$, $cq$## Gradients, Position & Media
+- **Gradients**: `bg-gradient-to-r from-sky-500 to-indigo-600` (or `bg-linear-to-r` in Tailwind v4).
+- **Positioning**: Parent `relative` + child `absolute top-2 right-2` (or `inset-0`).
+- **Sticky headers & clipping**: `sticky top-0 z-10`, `overflow-hidden`.
+- **Media sizing**: `aspect-video object-cover` or `aspect-square object-cover`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-gradients$cq$, $cq$theory_practice$cq$, $cq$Gradients$cq$, $cq$Tailwind builds smooth linear gradients by pairing a direction class with color stops:
+- Direction: `bg-gradient-to-r` (or `bg-linear-to-r` in v4), `bg-gradient-to-br`
+- Stops: `from-sky-500`, optional `via-indigo-500`, `to-purple-600`$cq$, $cq$Give `.hero-banner` a vivid left-to-right gradient and styled badge:
+1. Add `bg-gradient-to-r`, `from-sky-500`, and `to-indigo-600` on `.hero-banner` (plus `text-white p-8 rounded-2xl`).$cq$, $cq$Combine `bg-gradient-to-r from-sky-500 to-indigo-600` right on `.hero-banner`.$cq$, $cq$<section class="hero-banner text-white p-8 rounded-2xl">
+  <h1 class="text-3xl font-extrabold">Gradient Hero</h1>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Hero banner defines linear-gradient background and from/to stops","value":"!!twProp(\".hero-banner\", \"background-image\") && color(twProp(\".hero-banner\", \"--tw-gradient-from\")) === \"#0ea5e9\" && color(twProp(\".hero-banner\", \"--tw-gradient-to\")) === \"#4f46e5\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-position-backgrounds$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-position$cq$, $cq$theory_practice$cq$, $cq$Relative, Absolute & Insets$cq$, $cq$Position overlays, corner badges, and full-bleed backdrops in Tailwind using:
+- Parent: `relative`
+- Child overlay: `absolute` + edge offsets `top-3 right-3`, `bottom-4 left-4`, or `inset-0` (all four sides `0px`)$cq$, $cq$Position `.corner-tag` inside `.media-card` and `.scrim` across the full card:
+1. Mark `.media-card` as `relative`.
+2. Give `.corner-tag` `absolute`, `top-3`, and `right-3`.
+3. Give `.scrim` `absolute`, `inset-0`, and `bg-slate-900/40`.$cq$, $cq$`inset-0` sets `inset: 0px` cleanly across top, right, bottom, and left!$cq$, $cq$<div class="media-card rounded-xl bg-slate-200 h-48">
+  <div class="scrim"></div>
+  <span class="corner-tag bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full">HD</span>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Media card establishes relative positioning context","value":"twProp(\".media-card\", \"position\") === \"relative\""},{"type":"expr","name":"Corner tag pins top-3 right-3 and scrim uses inset-0","value":"twProp(\".corner-tag\", \"position\") === \"absolute\" && twProp(\".corner-tag\", \"top\") === \"0.75rem\" && twProp(\".corner-tag\", \"right\") === \"0.75rem\" && twProp(\".scrim\", \"position\") === \"absolute\" && twProp(\".scrim\", \"inset\") === \"0px\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-position-backgrounds$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-sticky-z$cq$, $cq$theory_practice$cq$, $cq$Sticky Headers, Z-Index & Overflow$cq$, $cq$Control scrolling headers, stacking order, and rounded clipping cleanly:
+- Sticky bar: `sticky top-0 z-20`
+- Clipping images inside rounded cards: `overflow-hidden`$cq$, $cq$Update `.topbar` and `.card-shell`:
+1. Make `.topbar` `sticky`, `top-0`, and `z-20` with `bg-white/90`.
+2. Give `.card-shell` `rounded-2xl` and `overflow-hidden` so children cannot poke past curved corners.$cq$, $cq$Use `overflow-hidden` on `.card-shell` alongside `rounded-2xl`.$cq$, $cq$<header class="topbar bg-white/90 border-b px-6 py-3">Sticky Header</header>
+<div class="card-shell rounded-2xl border">
+  <div class="h-24 bg-sky-500">Cover Banner</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Topbar is sticky at top-0 with z-20","value":"twProp(\".topbar\", \"position\") === \"sticky\" && twProp(\".topbar\", \"top\") === \"0px\" && twProp(\".topbar\", \"z-index\") === \"20\""},{"type":"expr","name":"Card shell clips overflowing content","value":"twProp(\".card-shell\", \"overflow\") === \"hidden\" && twProp(\".card-shell\", \"border-radius\") === \"1rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-position-backgrounds$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-aspect-object$cq$, $cq$theory_practice$cq$, $cq$Aspect Ratio & Object Fit$cq$, $cq$Prevent squished thumbnails or layout shifts with `aspect-*` and `object-*`:
+- `aspect-video` locks a `16 / 9` ratio
+- `aspect-square` locks `1 / 1`
+- `object-cover` fills the frame cleanly without distortion (`object-contain` preserves the full image)$cq$, $cq$Style the video thumbnail and square avatar icon:
+1. Give `.thumb` `w-full`, `aspect-video`, and `object-cover`.
+2. Give `.thumb-square` `w-20`, `aspect-square`, and `object-cover`.$cq$, $cq$Notice `aspect-video` sets `aspect-ratio: 16 / 9` and `object-cover` sets `object-fit: cover`.$cq$, $cq$<img class="thumb" src="https://example.com/poster.jpg" alt="Course preview" />
+<img class="thumb-square rounded-full" src="https://example.com/avatar.jpg" alt="Author" />$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Video thumbnail uses aspect-video and object-cover","value":"twProp(\".thumb\", \"width\") === \"100%\" && twProp(\".thumb\", \"aspect-ratio\") === \"16 / 9\" && twProp(\".thumb\", \"object-fit\") === \"cover\""},{"type":"expr","name":"Square image uses aspect-square and object-cover","value":"twProp(\".thumb-square\", \"aspect-ratio\") === \"1 / 1\" && twProp(\".thumb-square\", \"object-fit\") === \"cover\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-position-backgrounds$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-tw-position$cq$, $cq$mastery$cq$, $cq$Challenge: Featured Media Card$cq$, $cq$Combine gradients, `relative`/`absolute` positioning, `overflow-hidden`, `aspect-video`, and `rounded-2xl` into a **Featured Media Card**.$cq$, $cq$Style the `.media-card` showcase:
+1. `.media-card`: `relative max-w-sm rounded-2xl overflow-hidden shadow-lg`.
+2. `.cover`: `w-full aspect-video object-cover bg-gradient-to-br from-sky-500 to-purple-600`.
+3. `.live-badge`: `absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-full`.
+4. `.caption`: `p-4 bg-white`.$cq$, $cq$Notice `.cover` can combine `aspect-video` sizing with a gradient fallback background while `.media-card` clips the corners with `overflow-hidden`.$cq$, $cq$<article class="media-card">
+  <div class="cover"></div>
+  <span class="live-badge">LIVE</span>
+  <div class="caption">
+    <h3 class="font-bold text-slate-900">Building With Tailwind v4</h3>
+  </div>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Media card is relative rounded-2xl with overflow-hidden","value":"twProp(\".media-card\", \"position\") === \"relative\" && twProp(\".media-card\", \"border-radius\") === \"1rem\" && twProp(\".media-card\", \"overflow\") === \"hidden\""},{"type":"expr","name":"Cover is full width 16/9 with sky-to-purple gradient","value":"twProp(\".cover\", \"width\") === \"100%\" && twProp(\".cover\", \"aspect-ratio\") === \"16 / 9\" && !!twProp(\".cover\", \"background-image\") && color(twProp(\".cover\", \"--tw-gradient-from\")) === \"#0ea5e9\""},{"type":"expr","name":"Live badge is pinned top-3 left-3","value":"twProp(\".live-badge\", \"position\") === \"absolute\" && twProp(\".live-badge\", \"top\") === \"0.75rem\" && twProp(\".live-badge\", \"left\") === \"0.75rem\" && color(twProp(\".live-badge\", \"background-color\")) === \"#e11d48\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-position-backgrounds$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 11, $cq$tw-dark-forms$cq$, $cq$Forms, Dark Mode and Customization$cq$, $cq$## Forms, Dark Mode & Customization
+- **Form controls**: `w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:border-sky-500`.
+- **Dark mode**: Prefix utilities with `dark:` (`dark:bg-slate-900`, `dark:text-white`, `dark:border-slate-700`).
+- **Tailwind v4 `@theme` & `@apply`**:
+  ```css
+  @theme {
+    --color-brand: #0ea5e9;
+  }
+  .btn {
+    @apply px-4 py-2 rounded-lg font-semibold bg-brand text-white;
+  }
+  ```$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-form-controls$cq$, $cq$theory_practice$cq$, $cq$Styling Form Controls$cq$, $cq$Tailwind resets browser form chrome so you can build crisp inputs, labels, and submit buttons from consistent utilities:
+- Labels: `block text-sm font-medium text-slate-700 mb-1`
+- Inputs: `w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-sky-500 focus:ring-2`$cq$, $cq$Style this email field and label cleanly:
+1. On `<label class="field-label">`: add `block`, `text-sm`, `font-medium`, `text-slate-700`, and `mb-1`.
+2. On `<input class="field-input">`: add `w-full`, `rounded-lg`, `border`, `border-slate-300`, `px-3`, `py-2`, `focus:outline-none`, and `focus:border-sky-500`.$cq$, $cq$Remember `w-full` expands the input to 100% of its parent container, and `focus:outline-none` replaces the browser default outline cleanly.$cq$, $cq$<div class="max-w-sm">
+  <label class="field-label" for="email">Work Email</label>
+  <input id="email" class="field-input" type="email" placeholder="alex@company.com" />
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Label is block, sm, font-medium, slate-700","value":"twProp(\".field-label\", \"display\") === \"block\" && twProp(\".field-label\", \"font-size\") === \"0.875rem\" && twProp(\".field-label\", \"font-weight\") === \"500\" && color(twProp(\".field-label\", \"color\")) === \"#334155\""},{"type":"expr","name":"Input is w-full rounded-lg with focus border sky-500","value":"twProp(\".field-input\", \"width\") === \"100%\" && twProp(\".field-input\", \"border-radius\") === \"0.5rem\" && color(twProp(\".field-input\", \"border-color\")) === \"#cbd5e1\" && color(twProp(\".field-input\", \"border-color\", \"focus\")) === \"#0ea5e9\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-dark-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-dark-mode$cq$, $cq$theory_practice$cq$, $cq$Dark Mode Variants$cq$, $cq$Tailwind makes dark mode effortless: prefix any utility with `dark:` right next to its light-mode counterpart:
+- Background: `bg-white dark:bg-slate-900`
+- Text: `text-slate-900 dark:text-slate-100`
+- Borders: `border-slate-200 dark:border-slate-700`$cq$, $cq$Add dark mode styling to `.panel`, `<h2>`, and `<p>`:
+1. On `.panel`: keep light styles and add `dark:bg-slate-900` and `dark:border-slate-700`.
+2. On `<h2>`: keep `text-slate-900` and add `dark:text-white`.
+3. On `<p class="desc">`: add `dark:text-slate-300`.$cq$, $cq$Place each `dark:*` utility directly beside its light-mode class in `class="..."`.$cq$, $cq$<article class="panel p-6 rounded-2xl bg-white border border-slate-200">
+  <h2 class="text-xl font-bold text-slate-900">Workspace Theme</h2>
+  <p class="desc mt-2 text-slate-600">Adapts automatically between light and dark palettes.</p>
+</article>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Panel specifies dark slate-900 bg and slate-700 border","value":"color(twProp(\".panel\", \"background-color\", \"dark\")) === \"#0f172a\" && color(twProp(\".panel\", \"border-color\", \"dark\")) === \"#334155\""},{"type":"expr","name":"Heading switches to white and description to slate-300 in dark mode","value":"color(twProp(\"h2\", \"color\", \"dark\")) === \"#ffffff\" && color(twProp(\".desc\", \"color\", \"dark\")) === \"#cbd5e1\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-dark-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-customization$cq$, $cq$theory_practice$cq$, $cq$Customizing With @theme & @apply$cq$, $cq$In **Tailwind CSS v4**, custom design tokens live right in CSS using `@theme`:
+```css
+@theme {
+  --color-brand: #6366f1;
+}
+```
+Once `--color-brand` is defined, Tailwind automatically generates utilities like `bg-brand`, `text-brand`, and `border-brand`! And when a component pattern repeats, `@apply` lets you compose utilities cleanly inside a class rule.$cq$, $cq$Define a custom brand token and button class inside `<style>`:
+1. Inside `@theme { ... }`, declare `--color-brand: #6366f1;`.
+2. Create `.btn-brand` using `@apply px-5 py-2.5 rounded-lg font-semibold bg-brand text-white;`.
+3. Apply `bg-brand text-white` on `<span class="chip">` and `.btn-brand` on `<button>`.$cq$, $cq$Put `<style>` above your HTML markup, using `@theme` for `--color-brand` and `@apply` inside `.btn-brand`.$cq$, $cq$<style>
+  /* Define @theme --color-brand and .btn-brand with @apply */
+</style>
+
+<div class="p-6 space-y-4">
+  <span class="chip px-3 py-1 rounded-full text-xs">Brand Token</span>
+  <button class="btn-brand">Launch App</button>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Custom @theme defines --color-brand as #6366f1","value":"color(cssVar(\"--color-brand\")) === \"#6366f1\""},{"type":"expr","name":"Chip uses bg-brand utility","value":"color(twProp(\".chip\", \"background-color\")) === \"#6366f1\""},{"type":"expr","name":".btn-brand expands @apply utilities cleanly","value":"color(css(\".btn-brand\", \"background-color\")) === \"#6366f1\" && css(\".btn-brand\", \"border-radius\") === \"0.5rem\" && css(\".btn-brand\", \"font-weight\") === \"600\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-dark-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-tw-dark-forms$cq$, $cq$mastery$cq$, $cq$Recap: Themeable Sign-In Card$cq$, $cq$Combine styled form controls, `dark:` variants, and a custom `@theme` token into a **Themeable Sign-In Card**.$cq$, $cq$Complete the sign-in form:
+1. Inside `<style>`, define `@theme { --color-accent: #0ea5e9; }`.
+2. On `.card`: `max-w-sm mx-auto p-6 rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700`.
+3. On both `<input class="field">` elements: `w-full rounded-lg border px-3 py-2 border-slate-300 dark:border-slate-700 focus:outline-none focus:border-accent`.
+4. On `<button class="submit">`: `w-full py-2.5 rounded-lg bg-accent text-white font-semibold hover:opacity-90`.$cq$, $cq$Notice `focus:border-accent` and `bg-accent` both resolve automatically from `--color-accent` in `@theme`!$cq$, $cq$<style>
+  @theme {
+    /* Define --color-accent: #0ea5e9; */
+  }
+</style>
+
+<form class="card">
+  <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sign in</h2>
+  <input class="field mt-4" type="email" placeholder="Email" />
+  <input class="field mt-3" type="password" placeholder="Password" />
+  <button class="submit mt-4">Continue</button>
+</form>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Custom @theme token --color-accent is #0ea5e9","value":"color(cssVar(\"--color-accent\")) === \"#0ea5e9\""},{"type":"expr","name":"Card supports light and dark surface & borders","value":"twProp(\".card\", \"border-radius\") === \"1rem\" && color(twProp(\".card\", \"background-color\", \"dark\")) === \"#0f172a\" && color(twProp(\".card\", \"border-color\", \"dark\")) === \"#334155\""},{"type":"expr","name":"Fields and submit button wire focus:border-accent and bg-accent","value":"$$(\".field\").every((el) => twProp(el, \"width\") === \"100%\" && color(twProp(el, \"border-color\", \"focus\")) === \"#0ea5e9\") && color(twProp(\".submit\", \"background-color\")) === \"#0ea5e9\""}]$cq$::jsonb, 20, 4
+from public.chapters where slug = $cq$tw-dark-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 12, $cq$tw-project-reading$cq$, $cq$Project Reading$cq$, $cq$## Reading & Refactoring Tailwind
+- Scan classes left-to-right: layout (`flex`/`grid`) → box model (`p-*`, `gap-*`) → typography → colors & borders → states/breakpoints (`md:`, `hover:`).
+- Spot responsive bugs: mobile-first means unprefixed classes apply on phones too; use `hidden md:flex` or `grid-cols-1 md:grid-cols-3`.
+- Extract repeated long utility strings only when shared across many elements using `@apply`.$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$tw-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Dashboard Layout$cq$, $cq$Reading someone else's Tailwind HTML gets easy once you scan classes by category:
+1. Layout (`flex`, `grid`, `grid-cols-*`)
+2. Sizing & spacing (`w-64`, `p-6`, `gap-6`)
+3. Visual style (`bg-*`, `border`, `rounded-xl`)
+
+Right now `.shell` holds a `sidebar` and `main` stacked as ordinary block elements instead of sitting side-by-side.$cq$, $cq$Read the starter layout and upgrade `.shell` + `.sidebar` + `.content`:
+1. Make `.shell` `min-h-screen flex`.
+2. Give `.sidebar` fixed width `w-64 shrink-0 bg-slate-900 text-white p-6`.
+3. Give `.content` `flex-1 bg-slate-50 p-8`.$cq$, $cq$Adding `flex` on `.shell`, `w-64 shrink-0` on `.sidebar`, and `flex-1` on `.content` creates the classic fixed-sidebar dashboard shell.$cq$, $cq$<div class="shell">
+  <aside class="sidebar">
+    <h2 class="font-bold text-lg">Analytics</h2>
+  </aside>
+  <main class="content">
+    <h1 class="text-2xl font-bold">Overview</h1>
+  </main>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shell is min-h-screen flex","value":"twProp(\".shell\", \"min-height\") === \"100vh\" && twProp(\".shell\", \"display\") === \"flex\""},{"type":"expr","name":"Sidebar stays fixed 16rem with shrink-0","value":"twProp(\".sidebar\", \"width\") === \"16rem\" && twProp(\".sidebar\", \"flex-shrink\") === \"0\" && color(twProp(\".sidebar\", \"background-color\")) === \"#0f172a\""},{"type":"expr","name":"Content area expands with flex-1","value":"twProp(\".content\", \"flex\") === \"1 1 0%\" && twProp(\".content\", \"padding\") === \"2rem\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$tw-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$tw-reading-2$cq$, $cq$theory_practice$cq$, $cq$Spot the Responsive Breakpoint Bug$cq$, $cq$A teammate tried to make a 3-column mobile-friendly grid, plus a mobile menu link bar — but accidentally used unprefixed `grid-cols-3` everywhere and put `hidden` AFTER `md:hidden` logic backwards!
+- Mobile-first grids must start with `grid-cols-1`, then escalate (`md:grid-cols-3`).
+- Desktop-only nav links start `hidden`, then override with `md:flex`.$cq$, $cq$Fix both responsive bugs in the markup:
+1. On `.stats-grid`: change base `grid-cols-3` to `grid-cols-1 md:grid-cols-3`.
+2. On `.nav-links`: swap its broken visibility classes to `hidden md:flex items-center gap-6`.$cq$, $cq$Remember in Tailwind, unprefixed utilities apply on ALL screen widths unless overridden at a larger breakpoint (`md:`).$cq$, $cq$<header class="flex items-center justify-between p-4">
+  <strong>Metrics</strong>
+  <nav class="nav-links md:hidden flex items-center gap-6">
+    <a href="#">Reports</a><a href="#">Team</a>
+  </nav>
+</header>
+<div class="stats-grid grid grid-cols-3 gap-4 p-4">
+  <div class="p-4 bg-white rounded-xl border">Revenue</div>
+  <div class="p-4 bg-white rounded-xl border">Churn</div>
+  <div class="p-4 bg-white rounded-xl border">NPS</div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stats grid starts at 1 column on mobile and shifts to 3 at md","value":"twProp(\".stats-grid\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".stats-grid\", \"grid-template-columns\", \"md\") === \"repeat(3, minmax(0, 1fr))\""},{"type":"expr","name":"Nav links hide on mobile and display as flex at md","value":"twProp(\".nav-links\", \"display\") === \"none\" && twProp(\".nav-links\", \"display\", \"md\") === \"flex\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$tw-reading-3$cq$, $cq$theory_practice$cq$, $cq$Refactor Repeating Utilities With @apply$cq$, $cq$Tailwind shines directly in HTML — until 6 identical buttons copy the exact same 7-utility string across a page. When a component pattern stabilizes, extracting a tiny `.pill-btn` rule with `@apply` eliminates duplication while keeping Tailwind's design tokens.$cq$, $cq$Refactor the 3 repeated `<button>` tags into a shared `.pill-btn` class:
+1. Inside `<style>`, define `.pill-btn { @apply px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-sky-500 hover:text-white transition; }`.
+2. Replace the repeated inline utilities on all three `<button>` elements with `class="pill-btn"` (keep `.pill-btn` on each).$cq$, $cq$Define `.pill-btn` in `<style>` using `@apply`, then simplify each `<button>` to `class="pill-btn"`.$cq$, $cq$<style>
+  /* Extract .pill-btn using @apply */
+</style>
+
+<div class="filters flex gap-2 p-4">
+  <button class="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-sky-500 hover:text-white transition">All</button>
+  <button class="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-sky-500 hover:text-white transition">Active</button>
+  <button class="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-sky-500 hover:text-white transition">Archived</button>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"All 3 buttons share .pill-btn without duplicated utility strings","value":"count(\"button.pill-btn\") === 3 && $$(\"button\").every((b) => classes(b).length === 1)"},{"type":"expr","name":".pill-btn rule compiles rounded-full and slate-100 background via @apply","value":"css(\".pill-btn\", \"border-radius\") === \"9999px\" && color(css(\".pill-btn\", \"background-color\")) === \"#f1f5f9\" && css(\".pill-btn\", \"font-weight\") === \"600\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$tw-reading-4$cq$, $cq$theory_practice$cq$, $cq$Extend a Sidebar + Content Shell$cq$, $cq$A working dashboard shell already exists with a sticky topbar and flex sidebar. Your job: extend it with a responsive 2-column activity section and a highlighted status banner without disturbing existing classes.$cq$, $cq$Add the missing Tailwind classes inside `<main class="content">`:
+1. On `<section class="activity-grid">`: add `grid`, `grid-cols-1`, `md:grid-cols-2`, and `gap-6`.
+2. On `<article class="alert-box">`: add `md:col-span-2`, `p-4`, `rounded-xl`, `bg-amber-50`, `border`, and `border-amber-200`.$cq$, $cq$Notice `md:col-span-2` lets `.alert-box` stretch cleanly across both grid columns on tablets and desktops while staying normal on phones!$cq$, $cq$<div class="min-h-screen flex bg-slate-50">
+  <aside class="hidden md:flex flex-col w-60 bg-slate-900 text-white p-6">Menu</aside>
+  <main class="content flex-1 p-6">
+    <section class="activity-grid">
+      <div class="p-5 bg-white rounded-xl border border-slate-200">Commits Today: 14</div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200">Open PRs: 3</div>
+      <article class="alert-box">Scheduled maintenance Sunday at 02:00 UTC.</article>
+    </section>
+  </main>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Activity grid shifts from 1 column to 2 columns at md","value":"twProp(\".activity-grid\", \"display\") === \"grid\" && twProp(\".activity-grid\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".activity-grid\", \"grid-template-columns\", \"md\") === \"repeat(2, minmax(0, 1fr))\""},{"type":"expr","name":"Alert box spans 2 columns at md with amber-50 tint","value":"twProp(\".alert-box\", \"grid-column\", \"md\") === \"span 2 / span 2\" && color(twProp(\".alert-box\", \"background-color\")) === \"#fffbeb\" && twProp(\".alert-box\", \"border-radius\") === \"0.75rem\""}]$cq$::jsonb, 15, 2
+from public.chapters where slug = $cq$tw-project-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 13, $cq$tw-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+Combine spacing, typography, flexbox/grid, responsive breakpoints, `hover:`/`focus:`/`dark:` variants, and positioning without writing custom CSS sheets!$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-tw-navbar$cq$, $cq$mastery$cq$, $cq$Challenge: Responsive App Navbar$cq$, $cq$Combine sticky positioning, flex alignment, mobile-hidden links (`hidden md:flex`), hover feedback, and dark-mode utilities into a production **Responsive App Navbar**.$cq$, $cq$Style `<header class="navbar">` and its inner elements using Tailwind utilities:
+1. `<header class="navbar">`: `sticky top-0 z-20 flex items-center justify-between px-6 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800`.
+2. `<nav class="nav-links">`: `hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300`.
+3. `<button class="upgrade-btn">`: `px-4 py-2 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-500 focus:ring-2 transition`.$cq$, $cq$Notice `hidden md:flex` hides `.nav-links` on narrow screens while keeping desktop spacing crisp with `gap-6`.$cq$, $cq$<header class="navbar">
+  <a class="font-bold text-slate-900 dark:text-white" href="#">CodeQuest</a>
+  <nav class="nav-links">
+    <a href="#">Journeys</a>
+    <a href="#">Missions</a>
+    <a href="#">Pricing</a>
+  </nav>
+  <button class="upgrade-btn">Upgrade</button>
+</header>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Navbar is sticky at top-0 z-20 with flex justify-between","value":"twProp(\".navbar\", \"position\") === \"sticky\" && twProp(\".navbar\", \"top\") === \"0px\" && twProp(\".navbar\", \"display\") === \"flex\" && twProp(\".navbar\", \"justify-content\") === \"space-between\" && color(twProp(\".navbar\", \"background-color\", \"dark\")) === \"#0f172a\""},{"type":"expr","name":"Nav links hide on mobile and open as flex with gap-6 at md","value":"twProp(\".nav-links\", \"display\") === \"none\" && twProp(\".nav-links\", \"display\", \"md\") === \"flex\" && twProp(\".nav-links\", \"gap\") === \"1.5rem\""},{"type":"expr","name":"Upgrade button styles sky-600 base, sky-500 hover, focus ring, and transition","value":"color(twProp(\".upgrade-btn\", \"background-color\")) === \"#0284c7\" && color(twProp(\".upgrade-btn\", \"background-color\", \"hover\")) === \"#0ea5e9\" && hasClass(\".upgrade-btn\", \"focus:ring-2\") && !!twProp(\".upgrade-btn\", \"transition-property\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-tw-kanban$cq$, $cq$mastery$cq$, $cq$Challenge: Dashboard Stats & Activity Board$cq$, $cq$Combine responsive grid tracks, column spanning, hover elevation, and `divide-y` lists to assemble a **Dashboard Stats & Activity Board**.$cq$, $cq$Style `<section class="dashboard">` and its widgets:
+1. `<section class="dashboard">`: `max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6`.
+2. All 3 `.kpi` cards: `p-5 bg-white rounded-2xl border border-slate-200 shadow-sm transition hover:-translate-y-1 hover:shadow-md`.
+3. `<article class="feed">`: `md:col-span-3 p-6 bg-white rounded-2xl border border-slate-200`.
+4. `<ul class="feed-list">`: `mt-4 divide-y divide-slate-100`.$cq$, $cq$Using `md:col-span-3` on `.feed` spans across all three grid columns on tablet/desktop while keeping clean single-column stacking on mobile!$cq$, $cq$<section class="dashboard">
+  <div class="kpi">
+    <p class="text-sm text-slate-500">Active Learners</p>
+    <p class="text-2xl font-bold text-slate-900">4,820</p>
+  </div>
+  <div class="kpi">
+    <p class="text-sm text-slate-500">Completed Today</p>
+    <p class="text-2xl font-bold text-slate-900">1,290</p>
+  </div>
+  <div class="kpi">
+    <p class="text-sm text-slate-500">Avg Streak</p>
+    <p class="text-2xl font-bold text-slate-900">11 days</p>
+  </div>
+  <article class="feed">
+    <h2 class="font-bold text-slate-900">Recent Activity</h2>
+    <ul class="feed-list">
+      <li class="py-3">Shipped Tailwind CSS path</li>
+      <li class="py-3">Completed Capstone Showcase</li>
+    </ul>
+  </article>
+</section>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Dashboard switches cleanly from 1 column to md:3 columns","value":"twProp(\".dashboard\", \"display\") === \"grid\" && twProp(\".dashboard\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".dashboard\", \"grid-template-columns\", \"md\") === \"repeat(3, minmax(0, 1fr))\""},{"type":"expr","name":"All 3 KPI cards elevate smoothly on hover","value":"$$(\".kpi\").length === 3 && $$(\".kpi\").every((el) => twProp(el, \"border-radius\") === \"1rem\" && twProp(el, \"transform\", \"hover\") === \"translatey(-0.25rem)\")"},{"type":"expr","name":"Feed spans 3 columns at md and uses divide-y dividers","value":"twProp(\".feed\", \"grid-column\", \"md\") === \"span 3 / span 3\" && twProp(\".feed-list\", \"border-top-width\") === \"1px\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-tw-modal$cq$, $cq$mastery$cq$, $cq$Challenge: Dark-Ready Checkout Dialog$cq$, $cq$Build an overlay-centered **Dark-Ready Checkout Dialog** using `relative`/`absolute` badges, form control utilities, `dark:` variants, and `disabled:` styling.$cq$, $cq$Style the modal card and form inside `.backdrop`:
+1. `.backdrop`: `min-h-screen flex items-center justify-center bg-slate-950/60 p-4`.
+2. `.modal`: `relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700`.
+3. `<button class="close-btn">`: `absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white`.
+4. `<input class="card-input">`: `w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 focus:outline-none focus:border-sky-500`.
+5. `<button class="pay-btn">`: `w-full py-2.5 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-500 disabled:opacity-50`.$cq$, $cq$Notice `bg-slate-950/60` creates a smooth 60% dark scrim behind the centered dialog!$cq$, $cq$<div class="backdrop">
+  <div class="modal">
+    <button class="close-btn" aria-label="Close">×</button>
+    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Pro Membership</h2>
+    <form class="mt-4 space-y-4">
+      <input class="card-input" type="text" placeholder="Card number" />
+      <button class="pay-btn" type="submit">Pay $29</button>
+    </form>
+  </div>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Backdrop centers modal over translucent slate-950 scrim","value":"twProp(\".backdrop\", \"min-height\") === \"100vh\" && twProp(\".backdrop\", \"justify-content\") === \"center\" && twProp(\".backdrop\", \"align-items\") === \"center\" && alpha(twProp(\".backdrop\", \"background-color\")) === 0.6"},{"type":"expr","name":"Modal is relative max-w-md rounded-2xl with dark mode background","value":"twProp(\".modal\", \"position\") === \"relative\" && twProp(\".modal\", \"max-width\") === \"28rem\" && color(twProp(\".modal\", \"background-color\", \"dark\")) === \"#0f172a\""},{"type":"expr","name":"Close button pins top-4 right-4 and pay button handles hover & disabled","value":"twProp(\".close-btn\", \"position\") === \"absolute\" && twProp(\".close-btn\", \"top\") === \"1rem\" && twProp(\".close-btn\", \"right\") === \"1rem\" && twProp(\".pay-btn\", \"opacity\", \"disabled\") === \"0.5\""}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$tw-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 14, $cq$tw-final-project$cq$, $cq$Final Project: CloudLaunch Page$cq$, $cq$## Final Project: CloudLaunch Product Page
+Unite every Tailwind Beginner skill in one cohesive landing page:
+- Sticky translucent navbar with mobile-hidden nav links (`hidden md:flex`)
+- Hero gradient banner with CTA states (`hover:`, `focus:ring-2`, `transition`)
+- Responsive 3-column bento feature grid (`grid-cols-1 md:grid-cols-3 gap-6`, `md:col-span-2`)
+- Highlighted pricing/newsletter card with custom `@theme` `--color-brand` token
+- Dark-mode ready footer (`dark:bg-slate-950`, `dark:text-slate-100`)$cq$ from public.courses where slug = $cq$tailwind-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-tw-showcase$cq$, $cq$project$cq$, $cq$Final Project: CloudLaunch Page$cq$, $cq$For your **Tailwind CSS Beginner Capstone**, style the complete **CloudLaunch** product landing page using utilities, breakpoints, state variants, gradients, dark mode, and custom `@theme` tokens:
+- Sticky translucent navbar with desktop links hidden on phones (`hidden md:flex`)
+- Gradient hero banner with interactive CTA states (`hover:`, `focus:ring-2`, `transition`)
+- Responsive 3-column bento grid (`grid-cols-1 md:grid-cols-3 gap-6`, `md:col-span-2`)
+- Custom `@theme` `--color-brand` token highlighting the signup panel
+- Dark-mode ready footer (`dark:bg-slate-950`, `dark:text-slate-100`)$cq$, $cq$Complete **CloudLaunch** across all sections:
+1. In `<style>`, define `@theme { --color-brand: #0ea5e9; }` (without writing extra manual CSS classes).
+2. `<header class="navbar">`: `sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/90 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800`.
+3. `<nav class="nav-links">`: `hidden md:flex items-center gap-6`.
+4. `<section class="hero">`: `max-w-5xl mx-auto mt-6 p-8 md:p-12 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white` with `<a class="hero-cta">`: `inline-block mt-6 px-6 py-3 rounded-lg bg-white text-slate-900 font-bold hover:bg-sky-50 focus:ring-2 transition`.
+5. `<section class="bento">`: `max-w-5xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-3 gap-6`, where `<article class="featured-tile">` spans 2 columns on desktop (`md:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800`) and each `.tile` uses `p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800`.
+6. `<section class="signup-card">`: `max-w-5xl mx-auto mt-8 p-6 rounded-2xl border-2 border-brand bg-sky-50 dark:bg-slate-900` with `<button class="brand-btn">`: `px-5 py-2.5 rounded-lg bg-brand text-white font-semibold hover:opacity-90 transition`.
+7. `<footer class="site-footer">`: `mt-12 px-6 py-8 bg-slate-900 dark:bg-slate-950 text-slate-200 dark:text-slate-100 text-center`.$cq$, $cq$Notice every section builds directly on what you learned — keep utilities directly on elements so only `@theme` lives in `<style>`.$cq$, $cq$<style>
+  /* Define @theme { --color-brand: #0ea5e9; } */
+</style>
+
+<div class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+  <header class="navbar">
+    <strong class="text-lg">CloudLaunch</strong>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#signup">Early Access</a>
+    </nav>
+  </header>
+
+  <main class="px-4">
+    <section class="hero">
+      <h1 class="text-3xl md:text-5xl font-extrabold">Deploy Frontend Apps in Seconds</h1>
+      <p class="mt-3 text-lg text-sky-100">Zero-config global previews for every pull request.</p>
+      <a class="hero-cta" href="#signup">Get Early Access</a>
+    </section>
+
+    <section id="features" class="bento">
+      <article class="featured-tile">
+        <h2 class="text-xl font-bold">Edge Preview URLs</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Share live staging snapshots with your team automatically.</p>
+      </article>
+      <article class="tile">
+        <h2 class="text-xl font-bold">Zero Downtime</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Instant atomic rollbacks built in.</p>
+      </article>
+    </section>
+
+    <section id="signup" class="signup-card">
+      <h2 class="text-xl font-bold">Join the Beta</h2>
+      <form class="mt-4 flex flex-col sm:flex-row gap-3">
+        <input class="flex-1 rounded-lg border border-slate-300 px-3 py-2" type="email" placeholder="you@company.com" />
+        <button class="brand-btn" type="submit">Request Invite</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">Built with Tailwind CSS</footer>
+</div>$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Custom @theme defines --color-brand token","value":"color(cssVar(\"--color-brand\")) === \"#0ea5e9\""},{"type":"expr","name":"Navbar is sticky translucent and hides links until md","value":"twProp(\".navbar\", \"position\") === \"sticky\" && alpha(twProp(\".navbar\", \"background-color\")) === 0.9 && twProp(\".nav-links\", \"display\") === \"none\" && twProp(\".nav-links\", \"display\", \"md\") === \"flex\""},{"type":"expr","name":"Hero features sky-to-indigo gradient and interactive CTA states","value":"!!twProp(\".hero\", \"background-image\") && color(twProp(\".hero\", \"--tw-gradient-from\")) === \"#0ea5e9\" && color(twProp(\".hero\", \"--tw-gradient-to\")) === \"#4f46e5\" && color(twProp(\".hero-cta\", \"background-color\", \"hover\")) === \"#f0f9ff\" && hasClass(\".hero-cta\", \"focus:ring-2\")"},{"type":"expr","name":"Bento grid adapts 1->3 columns with md:col-span-2 featured tile","value":"twProp(\".bento\", \"grid-template-columns\") === \"repeat(1, minmax(0, 1fr))\" && twProp(\".bento\", \"grid-template-columns\", \"md\") === \"repeat(3, minmax(0, 1fr))\" && twProp(\".featured-tile\", \"grid-column\", \"md\") === \"span 2 / span 2\""},{"type":"expr","name":"Signup card & button apply @brand token and footer supports dark mode","value":"color(twProp(\".signup-card\", \"border-color\")) === \"#0ea5e9\" && color(twProp(\".brand-btn\", \"background-color\")) === \"#0ea5e9\" && color(twProp(\".site-footer\", \"background-color\", \"dark\")) === \"#020617\" && twProp(\".site-footer\", \"text-align\") === \"center\""}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$tw-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$tailwind-components$cq$, $cq$Design Systems & Patterns$cq$, $cq$Reusable component primitives, data tables, complex grid dashboards, theme palettes and accessible focus patterns.$cq$, $cq$tailwind$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$tailwind$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$tailwind-architecture$cq$, $cq$Tailwind Architecture$cq$, $cq$Multi-brand tokens with @theme, container queries, micro-interactions and zero-JS CSS disclosure widgets.$cq$, $cq$tailwind$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$tailwind$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$tailwind-expert$cq$, $cq$Expert Tailwind CSS$cq$, $cq$Custom variants, design-token pipelines, performance tuning and full product UI suites.$cq$, $cq$tailwind$cq$, $cq$expert$cq$ from public.paths where slug = $cq$tailwind$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

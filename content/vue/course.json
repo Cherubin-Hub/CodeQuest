@@ -1,0 +1,198 @@
+{
+  "path": {
+    "slug": "vue",
+    "title": "Vue",
+    "description": "Build reactive web interfaces with Vue 3 Single-File Components, the Composition API, slots, composables and Vue Router."
+  },
+  "language": "vue",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "vue-fundamentals",
+      "title": "Vue Fundamentals",
+      "description": "Single-File Components, template binding, events, conditionals and lists, reactivity, v-model forms, props and emits, slots, lifecycle hooks, composables and Vue Router.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "vue-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "vue-hello",
+            "vue-interpolation",
+            "vue-scoped-styles",
+            "vue-ref-intro"
+          ]
+        },
+        {
+          "slug": "vue-binding",
+          "title": "Attribute and Class Binding",
+          "lessons": [
+            "vue-v-bind",
+            "vue-class-binding",
+            "vue-style-binding",
+            "vue-v-bind-object",
+            "mastery-vue-binding"
+          ]
+        },
+        {
+          "slug": "vue-events",
+          "title": "Events and Modifiers",
+          "lessons": [
+            "vue-event-click",
+            "vue-event-object",
+            "vue-event-modifiers",
+            "vue-key-modifiers",
+            "recap-vue-events"
+          ]
+        },
+        {
+          "slug": "vue-conditionals-lists",
+          "title": "Conditionals and Lists",
+          "lessons": [
+            "vue-v-if",
+            "vue-v-show",
+            "vue-v-for",
+            "vue-v-for-objects",
+            "mastery-vue-lists"
+          ]
+        },
+        {
+          "slug": "vue-reactivity",
+          "title": "Reactivity in Depth",
+          "lessons": [
+            "vue-reactive-objects",
+            "vue-computed",
+            "vue-writable-computed",
+            "vue-watch",
+            "vue-watch-effect",
+            "recap-vue-reactivity"
+          ]
+        },
+        {
+          "slug": "vue-project-reading",
+          "title": "Project: Reading List",
+          "lessons": [
+            "vue-reading-1",
+            "vue-reading-2",
+            "vue-reading-3",
+            "vue-reading-4"
+          ]
+        },
+        {
+          "slug": "vue-forms",
+          "title": "Two-Way Binding and Forms",
+          "lessons": [
+            "vue-v-model",
+            "vue-checkbox-select",
+            "vue-model-modifiers",
+            "vue-form-validation",
+            "mastery-vue-forms"
+          ]
+        },
+        {
+          "slug": "vue-components",
+          "title": "Components and Props",
+          "lessons": [
+            "vue-child-components",
+            "vue-define-props",
+            "vue-define-emits",
+            "vue-define-model",
+            "recap-vue-components"
+          ]
+        },
+        {
+          "slug": "vue-slots",
+          "title": "Slots and Dynamic Components",
+          "lessons": [
+            "vue-default-slot",
+            "vue-named-slots",
+            "vue-scoped-slots",
+            "vue-dynamic-components",
+            "mastery-vue-slots"
+          ]
+        },
+        {
+          "slug": "vue-lifecycle",
+          "title": "Lifecycle and Template Refs",
+          "lessons": [
+            "vue-on-mounted",
+            "vue-on-unmounted",
+            "vue-template-refs",
+            "recap-vue-lifecycle"
+          ]
+        },
+        {
+          "slug": "vue-composables",
+          "title": "Composables and Provide/Inject",
+          "lessons": [
+            "vue-composables-intro",
+            "vue-shared-composable",
+            "vue-provide-inject",
+            "mastery-vue-composables"
+          ]
+        },
+        {
+          "slug": "vue-routing",
+          "title": "Vue Router",
+          "lessons": [
+            "vue-router-setup",
+            "vue-router-link",
+            "vue-route-params",
+            "vue-programmatic-nav",
+            "recap-vue-routing"
+          ]
+        },
+        {
+          "slug": "vue-project-recipes",
+          "title": "Project: Recipe Box",
+          "lessons": [
+            "vue-recipes-1",
+            "vue-recipes-2",
+            "vue-recipes-3",
+            "vue-recipes-4"
+          ]
+        },
+        {
+          "slug": "vue-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-vue-quiz",
+            "final-vue-kanban",
+            "final-vue-budget"
+          ]
+        },
+        {
+          "slug": "vue-final-project",
+          "title": "Final Project: Workshop Hub",
+          "lessons": [
+            "project-vue-hub"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "vue-intermediate",
+      "title": "Intermediate Vue",
+      "description": "Pinia stores, async data fetching, Suspense, transitions, custom directives and route guards.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "vue-advanced",
+      "title": "Advanced Vue",
+      "description": "Render functions, Teleport, KeepAlive, testing with Vitest and performance optimization.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "vue-expert",
+      "title": "Expert Vue",
+      "description": "Nuxt, server-side rendering, custom plugins and large-scale application architecture.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

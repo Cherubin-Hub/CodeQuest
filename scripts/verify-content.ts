@@ -10,6 +10,8 @@
 //      npm run content:verify -- --path nodejs a b   (only these lessons from content/nodejs)
 //      npm run content:verify -- --path nextjs a b   (only these lessons from content/nextjs)
 //      npm run content:verify -- --path angular a b  (only these lessons from content/angular)
+//      npm run content:verify -- --path vue a b      (only these lessons from content/vue)
+//      npm run content:verify -- --path tailwind a b (only these lessons from content/tailwind)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,9 +21,12 @@ import { SQL_RUNNER } from "../lib/runner/sqlHarness.ts";
 import { REACT_RUNNER } from "../lib/runner/reactHarness.ts";
 import { compileReact } from "../lib/runner/compileReact.ts";
 import { makeHtmlRunner } from "../lib/runner/htmlHarness.ts";
+import { makeTailwindRunner } from "../lib/runner/tailwindHarness.ts";
 import { NODE_RUNNER } from "../lib/runner/nodeHarness.ts";
 import { NEXT_RUNNER } from "../lib/runner/nextHarness.ts";
 import { ANGULAR_RUNNER } from "../lib/runner/angularHarness.ts";
+import { VUE_RUNNER } from "../lib/runner/vueHarness.ts";
+import { compileVue } from "../lib/runner/compileVue.ts";
 import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
@@ -118,6 +123,15 @@ function getHtmlRunner(): Runner {
   return htmlRunner;
 }
 
+let tailwindRunner: Runner | null = null;
+function getTailwindRunner(): Runner {
+  if (tailwindRunner) return tailwindRunner;
+  const { window } = getDomEnv();
+  const parser = new (window as unknown as { DOMParser: typeof DOMParser }).DOMParser();
+  tailwindRunner = makeTailwindRunner((src) => parser.parseFromString(src, "text/html"));
+  return tailwindRunner;
+}
+
 let tsRunner: Runner | null = null;
 function getTsRunner(): Runner {
   if (tsRunner) return tsRunner;
@@ -204,6 +218,21 @@ function getAngularRunner(): Runner {
   });
 }
 
+let vueRunner: Runner | null = null;
+function getVueRunner(): Runner {
+  if (vueRunner) return vueRunner;
+  const run = new Function(`${VUE_RUNNER}; return __cq_vue_run;`)() as (
+    env: object, files: unknown[], source: string, tests: LessonTest[],
+  ) => Promise<RunResult & { unmount: () => void }>;
+  const { document, window } = getDomEnv();
+  const env = { document, window };
+  return (vueRunner = async (code, tests, setup) => {
+    const r = await run(env, compileVue(code, setup), code, tests);
+    r.unmount();
+    return { logs: r.logs, error: r.error, results: r.results };
+  });
+}
+
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
@@ -238,7 +267,7 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : runJs;
+    language === "python" ? await getPyRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

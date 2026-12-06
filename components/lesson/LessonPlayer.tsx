@@ -10,6 +10,7 @@ import { runCode } from "@/lib/runner/runCode";
 import { runPython, warmUpPython } from "@/lib/runner/runPython";
 import { runTypeScript, warmUpTypeScript } from "@/lib/runner/runTypeScript";
 import { runHtml } from "@/lib/runner/runHtml";
+import { runTailwind } from "@/lib/runner/runTailwind";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
@@ -59,13 +60,15 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isReact = lesson.language === "react" || isNative;
   const isTs = lesson.language === "typescript";
   const isHtml = lesson.language === "html";
+  const isTailwind = lesson.language === "tailwind";
   const isNode = lesson.language === "node";
   const isNext = lesson.language === "nextjs";
   const isAngular = lesson.language === "angular";
-  // Node.js, Next.js and Angular lessons can have several files (tabs in the editor).
-  const isMulti = isNode || isNext || isAngular;
-  // Lessons with a Preview tab: React, React Native, HTML & CSS, Next.js and Angular.
-  const hasPreview = isReact || isHtml || isNext || isAngular;
+  const isVue = lesson.language === "vue";
+  // Node.js, Next.js, Angular and Vue lessons can have several files (tabs in the editor).
+  const isMulti = isNode || isNext || isAngular || isVue;
+  // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular and Vue.
+  const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
   const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
     hasTables ? "tables" : hasPreview ? "preview" : "console",
@@ -79,12 +82,14 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [serverError, setServerError] = useState<string | null>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
-      (isReact || isNext || isAngular) && preview.current
+      (isReact || isNext || isAngular || isVue) && preview.current
         ? preview.current.run(src, tests, lesson.setup_code)
         : isNode
           ? runNode(src, lesson.setup_code, tests)
           : isHtml
           ? Promise.resolve(runHtml(src, tests))
+          : isTailwind
+          ? Promise.resolve(runTailwind(src, tests))
           : isPython
           ? runPython(src, tests)
           : isSql
@@ -92,7 +97,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isNode, isNext, isAngular, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isNext, isAngular, isVue, lesson.setup_code],
   );
 
   // Python (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -291,7 +296,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -309,7 +314,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : isAngular ? "angular" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -318,7 +323,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             )}
           </div>
 
-          <div className={`flex ${isNative ? "h-[56%]" : isHtml || isNext || isAngular ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
+          <div className={`flex ${isNative ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
             <div className="flex items-center gap-1 border-b border-line px-2">
               {tabs.map((t) => (
                 <button
@@ -354,14 +359,14 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             </div>
 
-            {(isReact || isNext || isAngular) && (
+            {(isReact || isNext || isAngular || isVue) && (
               <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
-                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} />
+                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} vue={isVue} />
               </div>
             )}
-            {isHtml && (
+            {(isHtml || isTailwind) && (
               <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
-                <HtmlPreview code={code} />
+                <HtmlPreview code={code} tailwind={isTailwind} />
               </div>
             )}
             <div className={`min-h-0 flex-1 overflow-y-auto p-3 font-mono text-[13px] ${tab === "preview" ? "hidden" : ""}`}>
@@ -386,10 +391,12 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {hasTables && " The Tables tab shows the data your query starts with."}
                     {isReact && " Your App component appears in the Preview tab."}
                     {isHtml && " Your page updates live in the Preview tab as you type. CSS problems (like a missing }) show here."}
+                    {isTailwind && " Your Tailwind styles compile and update live in the Preview tab as you type."}
                     {isTs && " Your code is type-checked first: type errors show here with their line number."}
                     {isNode && " Your program runs like `node index.js`. Servers you start can be called by the tests."}
                     {isNext && " Your app appears in the Preview tab. Output from Server Components is marked [server]."}
                     {isAngular && " Your Angular app appears in the Preview tab."}
+                    {isVue && " Your Vue app appears in the Preview tab."}
                   </p>
                 )
               ) : result ? (

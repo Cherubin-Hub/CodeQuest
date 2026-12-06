@@ -29,9 +29,11 @@ const EXTENSIONS = {
   typescript: [javascript({ typescript: true }), theme],
   "react-native": [javascript({ jsx: true }), theme],
   html: [html(), theme],
+  tailwind: [html(), theme],
   node: [javascript(), theme],
   nextjs: [javascript({ jsx: true }), theme],
   angular: [javascript({ typescript: true }), theme],
+  vue: [html(), theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],
@@ -49,7 +51,7 @@ export function languageForFile(name: string): EditorLanguage {
   if (/\.ts$/.test(name)) return "ts";
   if (/\.tsx$/.test(name)) return "tsx";
   if (/\.css$/.test(name)) return "css";
-  if (/\.html?$/.test(name)) return "html";
+  if (/\.html?$/.test(name) || /\.vue$/.test(name)) return "html";
   return "text";
 }
 

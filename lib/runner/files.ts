@@ -47,6 +47,6 @@ export function cleanName(name: string) {
 }
 
 /** The default (entry) file for each multi-file language. */
-export const DEFAULT_FILE: Record<string, string> = { node: "index.js", nextjs: "app/page.jsx", angular: "app/app.component.ts" };
+export const DEFAULT_FILE: Record<string, string> = { node: "index.js", nextjs: "app/page.jsx", angular: "app/app.component.ts", vue: "App.vue" };
 
 export const isMultiFile = (language: string) => language in DEFAULT_FILE;

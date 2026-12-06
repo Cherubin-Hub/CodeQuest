@@ -19,7 +19,7 @@ export default function MultiFileEditor({
 }: {
   value: string;
   onChange: (v: string) => void;
-  language: "node" | "nextjs" | "angular";
+  language: "node" | "nextjs" | "angular" | "vue";
   setup: string;
   /** The lesson's starter code: its files can't be deleted (Reset brings everything back anyway). */
   starter: string;
@@ -110,7 +110,7 @@ export default function MultiFileEditor({
               }}
               onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
               onBlur={() => !draftName && setAdding(false)}
-              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : "utils.js"}
+              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : "utils.js"}
               aria-label="New file name"
               className="w-44 rounded border border-line bg-sunken px-1.5 py-0.5 text-ink outline-none focus:border-primary"
             />

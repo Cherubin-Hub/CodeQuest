@@ -1,0 +1,184 @@
+{
+  "path": {
+    "slug": "tailwind",
+    "title": "Tailwind CSS",
+    "description": "Style modern interfaces fast with utility-first classes: spacing, typography, flexbox, CSS grid, responsive breakpoints, state variants, dark mode and custom @theme tokens."
+  },
+  "language": "tailwind",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "tailwind-fundamentals",
+      "title": "Tailwind CSS Fundamentals",
+      "description": "Utility classes, color & spacing scales, typography, borders & shadows, flexbox, grid, responsive breakpoints, hover/focus/group states, dark mode, @theme & @apply.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "tw-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "tw-hello",
+            "tw-colors",
+            "tw-arbitrary"
+          ]
+        },
+        {
+          "slug": "tw-spacing-sizing",
+          "title": "Spacing and Sizing",
+          "lessons": [
+            "tw-padding-margin",
+            "tw-space-between",
+            "tw-width-height",
+            "tw-min-max",
+            "mastery-tw-spacing"
+          ]
+        },
+        {
+          "slug": "tw-typography",
+          "title": "Typography",
+          "lessons": [
+            "tw-font-size",
+            "tw-font-weight",
+            "tw-text-align",
+            "recap-tw-typography"
+          ]
+        },
+        {
+          "slug": "tw-borders-effects",
+          "title": "Borders, Rounded and Shadows",
+          "lessons": [
+            "tw-borders",
+            "tw-rounded",
+            "tw-shadows",
+            "tw-rings-divide",
+            "mastery-tw-borders"
+          ]
+        },
+        {
+          "slug": "tw-flexbox",
+          "title": "Flexbox",
+          "lessons": [
+            "tw-flex-dir",
+            "tw-justify-items",
+            "tw-gap",
+            "tw-flex-grow",
+            "mastery-tw-flexbox"
+          ]
+        },
+        {
+          "slug": "tw-grid",
+          "title": "CSS Grid",
+          "lessons": [
+            "tw-grid-cols",
+            "tw-col-span",
+            "tw-place-items",
+            "recap-tw-grid"
+          ]
+        },
+        {
+          "slug": "tw-responsive",
+          "title": "Responsive Design",
+          "lessons": [
+            "tw-breakpoints",
+            "tw-responsive-grid",
+            "tw-responsive-show",
+            "tw-responsive-type",
+            "mastery-tw-responsive"
+          ]
+        },
+        {
+          "slug": "tw-states-transitions",
+          "title": "States and Transitions",
+          "lessons": [
+            "tw-hover-focus",
+            "tw-group-peer",
+            "tw-disabled-first",
+            "tw-transitions",
+            "recap-tw-states"
+          ]
+        },
+        {
+          "slug": "tw-project-pricing",
+          "title": "Project: SaaS Pricing Section",
+          "lessons": [
+            "tw-pricing-1",
+            "tw-pricing-2",
+            "tw-pricing-3",
+            "tw-pricing-4"
+          ]
+        },
+        {
+          "slug": "tw-position-backgrounds",
+          "title": "Gradients, Position and Media",
+          "lessons": [
+            "tw-gradients",
+            "tw-position",
+            "tw-sticky-z",
+            "tw-aspect-object",
+            "mastery-tw-position"
+          ]
+        },
+        {
+          "slug": "tw-dark-forms",
+          "title": "Forms, Dark Mode and Customization",
+          "lessons": [
+            "tw-form-controls",
+            "tw-dark-mode",
+            "tw-customization",
+            "recap-tw-dark-forms"
+          ]
+        },
+        {
+          "slug": "tw-project-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "tw-reading-1",
+            "tw-reading-2",
+            "tw-reading-3",
+            "tw-reading-4"
+          ]
+        },
+        {
+          "slug": "tw-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-tw-navbar",
+            "final-tw-kanban",
+            "final-tw-modal"
+          ]
+        },
+        {
+          "slug": "tw-final-project",
+          "title": "Final Project: CloudLaunch Page",
+          "lessons": [
+            "project-tw-showcase"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "tailwind-components",
+      "title": "Design Systems & Patterns",
+      "description": "Reusable component primitives, data tables, complex grid dashboards, theme palettes and accessible focus patterns.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "tailwind-architecture",
+      "title": "Tailwind Architecture",
+      "description": "Multi-brand tokens with @theme, container queries, micro-interactions and zero-JS CSS disclosure widgets.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "tailwind-expert",
+      "title": "Expert Tailwind CSS",
+      "description": "Custom variants, design-token pipelines, performance tuning and full product UI suites.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}
