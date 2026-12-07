@@ -19,7 +19,7 @@ export default function MultiFileEditor({
 }: {
   value: string;
   onChange: (v: string) => void;
-  language: "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin";
+  language: "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin" | "java" | "csharp" | "go" | "ruby" | "lua";
   setup: string;
   /** The lesson's starter code: its files can't be deleted (Reset brings everything back anyway). */
   starter: string;
@@ -110,7 +110,7 @@ export default function MultiFileEditor({
               }}
               onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
               onBlur={() => !draftName && setAdding(false)}
-              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : language === "php" ? "src/Helper.php" : language === "django" ? "models.py" : language === "aspnet" ? "Models/Todo.cs" : language === "terminal" ? "deploy.sh" : language === "powershell" ? "Report.ps1" : language === "git" ? ".gitignore" : language === "docker" ? "compose.yaml" : language === "kubernetes" ? "service.yaml" : language === "dart" ? "lib/helper.dart" : language === "flutter" ? "lib/widgets/card.dart" : language === "swift" ? "Models.swift" : language === "swiftui" ? "DetailView.swift" : language === "kotlin" ? "Models.kt" : "utils.js"}
+              placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : language === "php" ? "src/Helper.php" : language === "django" ? "models.py" : language === "aspnet" ? "Models/Todo.cs" : language === "terminal" ? "deploy.sh" : language === "powershell" ? "Report.ps1" : language === "git" ? ".gitignore" : language === "docker" ? "compose.yaml" : language === "kubernetes" ? "service.yaml" : language === "dart" ? "lib/helper.dart" : language === "flutter" ? "lib/widgets/card.dart" : language === "swift" ? "Models.swift" : language === "swiftui" ? "DetailView.swift" : language === "kotlin" ? "Models.kt" : language === "java" ? "Models.java" : language === "csharp" ? "Models.cs" : language === "go" ? "models.go" : language === "ruby" ? "models.rb" : language === "lua" ? "models.lua" : "utils.js"}
               aria-label="New file name"
               className="w-44 rounded border border-line bg-sunken px-1.5 py-0.5 text-ink outline-none focus:border-primary"
             />

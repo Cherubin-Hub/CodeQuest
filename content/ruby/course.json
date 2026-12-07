@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "ruby",
+    "title": "Ruby",
+    "description": "Write expressive, joyful Ruby: symbols, truthiness, blocks & Enumerable, keyword arguments, lambdas, classes & mixins, exception handling, and multi-file projects."
+  },
+  "language": "ruby",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "ruby-fundamentals",
+      "title": "Ruby Fundamentals",
+      "description": "Strings, symbols, truthiness, ranges, arrays, hashes, Enumerable pipelines, blocks & lambdas, OOP & modules, exceptions, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "rb-intro",
+          "title": "Introduction to Ruby",
+          "lessons": [
+            "rb-hello",
+            "rb-variables-math",
+            "rb-strings",
+            "rb-symbols-conversions"
+          ]
+        },
+        {
+          "slug": "rb-control-flow",
+          "title": "Control Flow and Loops",
+          "lessons": [
+            "rb-truthiness-if",
+            "rb-case-ranges",
+            "rb-while-until",
+            "rb-for-times",
+            "mastery-rb-fizz-guard"
+          ]
+        },
+        {
+          "slug": "rb-arrays-hashes",
+          "title": "Arrays and Hashes",
+          "lessons": [
+            "rb-arrays",
+            "rb-hashes",
+            "recap-rb-collections"
+          ]
+        },
+        {
+          "slug": "rb-enumerable",
+          "title": "Blocks and Enumerable",
+          "lessons": [
+            "rb-blocks-each",
+            "rb-map-select",
+            "rb-reduce-predicates",
+            "mastery-rb-pipeline"
+          ]
+        },
+        {
+          "slug": "rb-methods",
+          "title": "Methods, Yield, and Lambdas",
+          "lessons": [
+            "rb-methods-args",
+            "rb-yield-blocks",
+            "rb-lambdas",
+            "recap-rb-methods"
+          ]
+        },
+        {
+          "slug": "rb-oop",
+          "title": "Classes, Inheritance, and Structs",
+          "lessons": [
+            "rb-classes-attr",
+            "rb-inheritance",
+            "rb-class-methods",
+            "rb-structs",
+            "recap-rb-oop"
+          ]
+        },
+        {
+          "slug": "rb-modules-errors",
+          "title": "Modules and Exception Handling",
+          "lessons": [
+            "rb-modules-mixins",
+            "rb-begin-rescue",
+            "rb-custom-errors",
+            "mastery-rb-validator"
+          ]
+        },
+        {
+          "slug": "rb-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "rb-reading-1",
+            "rb-reading-2",
+            "rb-reading-3",
+            "rb-reading-4"
+          ]
+        },
+        {
+          "slug": "rb-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-rb-inventory",
+            "final-rb-command-parser",
+            "final-rb-budget-ledger"
+          ]
+        },
+        {
+          "slug": "rb-final-project",
+          "title": "Final Project: Task Engine",
+          "lessons": [
+            "project-rb-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "ruby-intermediate",
+      "title": "Intermediate Ruby",
+      "description": "Metaprogramming basics, custom Enumerable classes, File I/O, Bundler gems, and RSpec testing.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "ruby-advanced",
+      "title": "Advanced Ruby",
+      "description": "Dynamic dispatch with send and method_missing, DSL builders, Fibers, Ractors, and refinements.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "ruby-expert",
+      "title": "Expert Ruby",
+      "description": "Ruby on Rails architecture, ActiveRecord internals, background job pipelines, and YJIT performance tuning.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

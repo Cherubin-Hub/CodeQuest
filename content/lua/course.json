@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "lua",
+    "title": "Lua",
+    "description": "Write fast, embeddable Lua 5.4: local variables, 1-based tables, multiple returns, closures, metatables/OOP, patterns, pcall error handling, and modules."
+  },
+  "language": "lua",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "lua-fundamentals",
+      "title": "Lua Fundamentals",
+      "description": "Variables and truthiness, string patterns, control flow, 1-based tables, closures and multiple returns, metatables/OOP, pcall and modules, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "lua-intro",
+          "title": "Introduction",
+          "lessons": [
+            "lua-hello",
+            "lua-variables-types",
+            "lua-operators-truthiness"
+          ]
+        },
+        {
+          "slug": "lua-strings",
+          "title": "Strings and Patterns",
+          "lessons": [
+            "lua-string-basics",
+            "lua-string-patterns",
+            "lua-string-format",
+            "mastery-lua-log-parser"
+          ]
+        },
+        {
+          "slug": "lua-control-flow",
+          "title": "Control Flow and Loops",
+          "lessons": [
+            "lua-if-elseif",
+            "lua-while-repeat",
+            "lua-numeric-for",
+            "recap-lua-fizzbuzz"
+          ]
+        },
+        {
+          "slug": "lua-tables",
+          "title": "Tables: Arrays and Dictionaries",
+          "lessons": [
+            "lua-arrays",
+            "lua-dicts",
+            "lua-pairs-ipairs",
+            "lua-table-unpack",
+            "mastery-lua-scoreboard"
+          ]
+        },
+        {
+          "slug": "lua-functions",
+          "title": "Functions, Multiple Returns, and Closures",
+          "lessons": [
+            "lua-functions-multi",
+            "lua-variadic",
+            "lua-closures",
+            "recap-lua-pipeline"
+          ]
+        },
+        {
+          "slug": "lua-oop",
+          "title": "Metatables and OOP",
+          "lessons": [
+            "lua-metatables-index",
+            "lua-metamethods",
+            "lua-classes-colon",
+            "mastery-lua-wallet"
+          ]
+        },
+        {
+          "slug": "lua-errors-modules",
+          "title": "Math, Errors, and Modules",
+          "lessons": [
+            "lua-math-lib",
+            "lua-error-assert",
+            "lua-pcall-xpcall",
+            "lua-modules-require",
+            "mastery-lua-safe-calc"
+          ]
+        },
+        {
+          "slug": "lua-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "lua-reading-1",
+            "lua-reading-2",
+            "lua-reading-3",
+            "lua-reading-4"
+          ]
+        },
+        {
+          "slug": "lua-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-lua-inventory",
+            "final-lua-command-parser",
+            "final-lua-budget-ledger"
+          ]
+        },
+        {
+          "slug": "lua-final-project",
+          "title": "Final Project: Task Engine Package",
+          "lessons": [
+            "project-lua-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "lua-intermediate",
+      "title": "Intermediate Lua",
+      "description": "Coroutines, weak tables, custom iterators, LuaRocks modules, and structured testing with busted.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "lua-advanced",
+      "title": "Advanced Lua",
+      "description": "Environments (_ENV), sandboxing, debug hooks, tail-call optimization, and LuaJIT FFI patterns.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "lua-expert",
+      "title": "Expert Lua",
+      "description": "C API bindings, Neovim/OpenResty/LÖVE2D engine architecture, and high-throughput embedded scripting.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

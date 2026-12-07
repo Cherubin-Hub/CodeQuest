@@ -1,0 +1,140 @@
+{
+  "path": {
+    "slug": "csharp",
+    "title": "C#",
+    "description": "Write modern, strongly typed C#: null safety, switch expressions, collections & LINQ, records with expressions, OOP, interfaces, generics, and exception handling."
+  },
+  "language": "csharp",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "csharp-fundamentals",
+      "title": "C# Fundamentals",
+      "description": "Types & strings, switch expressions & null safety, collections & ValueTuples, lambdas & LINQ, classes/records/inheritance, interfaces & generics, exceptions, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "csharp-intro",
+          "title": "Introduction",
+          "lessons": [
+            "csharp-hello",
+            "csharp-variables-types",
+            "csharp-strings"
+          ]
+        },
+        {
+          "slug": "csharp-flow-null",
+          "title": "Control Flow and Null Safety",
+          "lessons": [
+            "csharp-conditionals",
+            "csharp-switch-loops",
+            "csharp-loops",
+            "csharp-null-safety",
+            "mastery-csharp-access"
+          ]
+        },
+        {
+          "slug": "csharp-collections",
+          "title": "Collections and ValueTuples",
+          "lessons": [
+            "csharp-arrays-lists",
+            "csharp-dicts-sets",
+            "csharp-tuples",
+            "recap-csharp-collections"
+          ]
+        },
+        {
+          "slug": "csharp-methods-linq",
+          "title": "Methods, Lambdas, and LINQ",
+          "lessons": [
+            "csharp-methods",
+            "csharp-lambdas",
+            "csharp-linq-basics",
+            "csharp-linq-aggregates",
+            "mastery-csharp-pipeline"
+          ]
+        },
+        {
+          "slug": "csharp-oop",
+          "title": "Classes, Structs, and Records",
+          "lessons": [
+            "csharp-classes-props",
+            "csharp-records-structs",
+            "csharp-inheritance",
+            "csharp-static",
+            "recap-csharp-oop"
+          ]
+        },
+        {
+          "slug": "csharp-types-generics",
+          "title": "Interfaces, Enums, Generics, and Patterns",
+          "lessons": [
+            "csharp-interfaces",
+            "csharp-enums",
+            "csharp-generics",
+            "csharp-pattern-matching"
+          ]
+        },
+        {
+          "slug": "csharp-errors",
+          "title": "Exceptions and Defensive Validation",
+          "lessons": [
+            "csharp-try-catch",
+            "csharp-custom-exceptions",
+            "mastery-csharp-validator"
+          ]
+        },
+        {
+          "slug": "csharp-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "csharp-reading-1",
+            "csharp-reading-2",
+            "csharp-reading-3",
+            "csharp-reading-4"
+          ]
+        },
+        {
+          "slug": "csharp-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-csharp-inventory",
+            "final-csharp-command-parser",
+            "final-csharp-budget-ledger"
+          ]
+        },
+        {
+          "slug": "csharp-final-project",
+          "title": "Final Project: Task Engine",
+          "lessons": [
+            "project-csharp-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "csharp-intermediate",
+      "title": "Intermediate C#",
+      "description": "Async/await & Task, file I/O & streams, System.Text.Json serialization, xUnit testing, and solution architecture.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "csharp-advanced",
+      "title": "Advanced C#",
+      "description": "Span<T> & Memory<T>, expression trees, custom IEnumerable<T> iterators, reflection, and concurrency primitives.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "csharp-expert",
+      "title": "Expert C#",
+      "description": "Roslyn source generators, high-throughput pipelines, Channels, and .NET GC & JIT performance tuning.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

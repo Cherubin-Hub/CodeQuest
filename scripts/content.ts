@@ -21,6 +21,11 @@
 //   content/swift/        → Swift (optionals, structs, enums, protocols, closures & async/await)
 //   content/swiftui/      → SwiftUI (Views, stacks, @State, @Binding, Lists & NavigationStack)
 //   content/kotlin/       → Kotlin (null safety, when, collections, lambdas, data classes, sealed classes & generics)
+//   content/java/         → Java (OOP, collections, interfaces, records, Optionals, streams & exceptions)
+//   content/csharp/       → C# (LINQ, records, properties, pattern matching, interfaces, generics & exceptions)
+//   content/go/           → Go (slices, maps, structs, receivers, interfaces, multiple returns & errors)
+//   content/ruby/         → Ruby (blocks, symbols, arrays/hashes, classes, modules/mixins & exceptions)
+//   content/lua/          → Lua (tables, metatables, closures, multiple returns, modules & pcall)
 // with course.json + lessons/*.md + cheatsheets/*.md inside.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -31,9 +36,9 @@ import { LEVEL_KEYS, type LevelKey } from "../lib/levels.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind", "php", "django", "aspnet", "terminal", "powershell", "git", "docker", "kubernetes", "dart", "flutter", "swift", "swiftui", "kotlin"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind", "php", "django", "aspnet", "terminal", "powershell", "git", "docker", "kubernetes", "dart", "flutter", "swift", "swiftui", "kotlin", "java", "csharp", "go", "ruby", "lua"];
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin" | "java" | "csharp" | "go" | "ruby" | "lua";
 
 export type Lesson = {
   slug: string;

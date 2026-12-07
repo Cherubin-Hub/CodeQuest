@@ -1,0 +1,139 @@
+{
+  "path": {
+    "slug": "go",
+    "title": "Go",
+    "description": "Write fast, clean, idiomatic Go: variables, zero values, slices, maps, multiple returns, defer, structs, pointer receivers, interfaces, generics, and explicit error handling."
+  },
+  "language": "go",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "go-fundamentals",
+      "title": "Go Fundamentals",
+      "description": "Variables & zero values, control flow, slices & maps, functions & defer, structs & pointers, interfaces & generics, explicit error handling, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "go-intro",
+          "title": "Introduction",
+          "lessons": [
+            "go-hello",
+            "go-vars-types",
+            "go-constants-fmt"
+          ]
+        },
+        {
+          "slug": "go-control-flow",
+          "title": "Control Flow",
+          "lessons": [
+            "go-if-else",
+            "go-switch",
+            "go-loops",
+            "mastery-go-fizzbuzz"
+          ]
+        },
+        {
+          "slug": "go-slices-maps",
+          "title": "Arrays, Slices, and Maps",
+          "lessons": [
+            "go-arrays-slices",
+            "go-range",
+            "go-maps",
+            "recap-go-collections"
+          ]
+        },
+        {
+          "slug": "go-functions",
+          "title": "Functions, Defer, and Stdlib",
+          "lessons": [
+            "go-functions",
+            "go-variadic-closures",
+            "go-defer",
+            "go-strings-strconv",
+            "mastery-go-pipeline"
+          ]
+        },
+        {
+          "slug": "go-structs-pointers",
+          "title": "Structs, Pointers, and Methods",
+          "lessons": [
+            "go-structs",
+            "go-pointers",
+            "go-methods",
+            "go-embedding",
+            "recap-go-structs"
+          ]
+        },
+        {
+          "slug": "go-interfaces-generics",
+          "title": "Interfaces, Type Assertions, and Generics",
+          "lessons": [
+            "go-interfaces",
+            "go-any-assertions",
+            "go-generics",
+            "mastery-go-dispatch"
+          ]
+        },
+        {
+          "slug": "go-errors",
+          "title": "Explicit Error Handling",
+          "lessons": [
+            "go-error-values",
+            "go-custom-errors",
+            "mastery-go-validator"
+          ]
+        },
+        {
+          "slug": "go-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "go-reading-1",
+            "go-reading-2",
+            "go-reading-3",
+            "go-reading-4"
+          ]
+        },
+        {
+          "slug": "go-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-go-inventory",
+            "final-go-command-parser",
+            "final-go-budget-ledger"
+          ]
+        },
+        {
+          "slug": "go-final-project",
+          "title": "Final Project: Task Engine Package",
+          "lessons": [
+            "project-go-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "go-intermediate",
+      "title": "Intermediate Go",
+      "description": "Goroutines, channels, select, sync primitives, table-driven testing with testing.T, and Go modules.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "go-advanced",
+      "title": "Advanced Go",
+      "description": "Context cancellation, net/http services, encoding/json marshaling, io.Reader/Writer streams, and worker pools.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "go-expert",
+      "title": "Expert Go",
+      "description": "Memory escape analysis, profiling with pprof, reflection, gRPC services, and production observability.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

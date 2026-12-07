@@ -47,6 +47,11 @@ const EXTENSIONS = {
   swift: [javascript({ typescript: true }), theme],
   swiftui: [javascript({ typescript: true }), theme],
   kotlin: [javascript({ typescript: true }), theme],
+  java: [javascript({ typescript: true }), theme],
+  csharp: [javascript({ typescript: true }), theme],
+  go: [javascript({ typescript: true }), theme],
+  ruby: [python(), theme],
+  lua: [theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],
@@ -66,8 +71,8 @@ export function languageForFile(name: string): EditorLanguage {
   if (/\.ts$/.test(name)) return "ts";
   if (/\.tsx$/.test(name)) return "tsx";
   if (/\.css$/.test(name)) return "css";
-  if (/\.py$/.test(name)) return "py";
-  if (/\.cs$/.test(name) || /\.dart$/.test(name) || /\.swift$/.test(name) || /\.kt$/.test(name)) return "ts";
+  if (/\.py$/.test(name) || /\.rb$/.test(name)) return "py";
+  if (/\.cs$/.test(name) || /\.dart$/.test(name) || /\.swift$/.test(name) || /\.kt$/.test(name) || /\.java$/.test(name) || /\.go$/.test(name)) return "ts";
   if (/\.html?$/.test(name) || /\.vue$/.test(name) || /\.php$/.test(name)) return "html";
   return "text";
 }

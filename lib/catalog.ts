@@ -59,6 +59,11 @@ export const JOURNEY_ICONS: Record<string, string> = {
   swift: "🦅",
   swiftui: "📲",
   kotlin: "💎",
+  java: "☕",
+  csharp: "🟪",
+  go: "🐹",
+  ruby: "♦️",
+  lua: "🌙",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -112,12 +117,12 @@ export const SECTIONS: CatalogSection[] = [
     blurb: "General-purpose languages for apps, scripts and backends.",
     topics: [
       { slug: "python", title: "Python", badge: "Py", color: "#306998", ink: "#ffd43b", available: true, journey: "python" },
-      { slug: "java", title: "Java", badge: "J", color: "#e76f00" },
-      { slug: "csharp", title: "C#", badge: "C#", color: "#68217a" },
-      { slug: "go", title: "Go", badge: "Go", color: "#00add8" },
-      { slug: "ruby", title: "Ruby", badge: "Rb", color: "#cc342d" },
+      { slug: "java", title: "Java", badge: "J", color: "#e76f00", available: true, journey: "java" },
+      { slug: "csharp", title: "C#", badge: "C#", color: "#68217a", available: true, journey: "csharp" },
+      { slug: "go", title: "Go", badge: "Go", color: "#00add8", available: true, journey: "go" },
+      { slug: "ruby", title: "Ruby", badge: "Rb", color: "#cc342d", available: true, journey: "ruby" },
       { slug: "kotlin", title: "Kotlin", badge: "K", color: "#7f52ff", available: true, journey: "kotlin" },
-      { slug: "lua", title: "Lua", badge: "Lua", color: "#000080" },
+      { slug: "lua", title: "Lua", badge: "Lua", color: "#000080", available: true, journey: "lua" },
     ],
   },
   {

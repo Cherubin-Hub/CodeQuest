@@ -62343,6 +62343,6550 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$kotlin-expert$cq$, $cq$Expert Kotlin$cq$, $cq$Ktor backends, Jetpack Compose architecture, compiler plugins, and production JVM performance.$cq$, $cq$kotlin$cq$, $cq$expert$cq$ from public.paths where slug = $cq$kotlin$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$java$cq$, $cq$Java$cq$, $cq$Write clean, strongly typed modern Java: primitives & var, switch expressions, arrays & collections, lambdas & Streams, Optionals, OOP, records, interfaces, generics, and exception handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$java-fundamentals$cq$, $cq$Java Fundamentals$cq$, $cq$Primitives & Strings, control flow & arrays, List/Set/Map collections, methods, lambdas & Streams, Optionals, OOP & records, interfaces & generics, exceptions, project reading, and a multi-file Task Engine.$cq$, $cq$java$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$java$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$java-intro$cq$, $cq$Introduction & Basics$cq$, $cq$## Introduction & Basics
+- Every Java program runs inside a class with `public static void main(String[] args)`.
+- Print lines with `System.out.println(...)` or inline text with `System.out.print(...)`.
+- Common primitives: `int`, `double`, `boolean`, `char`, `long`; reference text type: `String`.
+- Use `final` for constants and `var` for local type inference (`var total = 42;`).
+- Dividing two `int` values truncates toward zero (`5 / 2 == 2`); cast `(double) a / b` or use `5.0 / 2` for decimal division.
+- Format strings with `String.format("%.2f", price)` or `System.out.printf("%s: %d%n", name, count)`.
+- String helpers: `.length()`, `.trim()`, `.toUpperCase()`, `.substring()`, `.contains()`, `.replace()`, `.equals()`, `.isBlank()`.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Java$cq$, $cq$Every Java program starts executing inside `public static void main(String[] args)` inside a class matching the file name (here `Main`):
+```java
+public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello, World!");
+  }
+}
+```
+Use `System.out.println(...)` to print a line with a newline, and `System.out.print(...)` to print without adding a newline. Every statement ends with `;`, and comments use `//` or `/* ... */`.$cq$, $cq$Inside `Main.main`, print two lines:
+1. `Java Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Call `System.out.println("Java Ready");` on the first line inside `main` and `System.out.println("Welcome to CodeQuest");` on the second line.$cq$, $cq$public class Main {
+  public static void main(String[] args) {
+    // Print the two welcome lines here
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"Java Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses System.out.println inside main","value":"/public\\s+static\\s+void\\s+main\\s*\\([^)]*\\)[\\s\\S]*System\\.out\\.println\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-variables-types$cq$, $cq$theory_practice$cq$, $cq$Primitives, var, and Division$cq$, $cq$Java is statically typed. Common primitive types are `int`, `double`, `boolean`, `char`, and `long`, while text uses `String`. Use `final` for constants and `var` (Java 10+) to infer a local variable's type from its initializer:
+```java
+final int MAX_SCORE = 100;
+var ratio = (double) 5 / 2; // 2.5
+```
+Watch out for **integer division**: dividing two `int` values truncates the fractional part (`5 / 2` evaluates to `2`). Cast one operand with `(double)` or use a decimal literal like `2.0` for floating-point division.$cq$, $cq$Inside `main`:
+1. Declare `int total = 7;` and `int count = 2;`.
+2. Compute `int intDiv = total / count;` (`3`).
+3. Compute `double exactDiv = (double) total / count;` (`3.5`).
+4. Declare `final char grade = 'A';` and `var active = true;`.
+5. Print `"int=" + intDiv + " exact=" + exactDiv + " grade=" + grade + " active=" + active`.$cq$, $cq$Cast `total` to `(double)` before dividing: `double exactDiv = (double) total / count;`.$cq$, $cq$public class Main {
+  public static void main(String[] args) {
+    int total = 7;
+    int count = 2;
+    // Compute intDiv, exactDiv, declare grade and active, then print the summary
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints integer division, double division, char, and boolean","value":"int=3 exact=3.5 grade=A active=true"},{"type":"code","name":"Uses (double) cast and final/var","value":"/\\(double\\)[\\s\\S]*\\bfinal\\b[\\s\\S]*\\bvar\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-strings-formatting$cq$, $cq$theory_practice$cq$, $cq$Strings and Formatting$cq$, $cq$Java `String` objects are immutable and provide rich built-in methods:
+- `.trim()`, `.toUpperCase()`, `.toLowerCase()`, `.length()`, `.charAt(i)`
+- `.substring(start, end)`, `.contains(s)`, `.replace(old, new)`
+- `.isEmpty()`, `.isBlank()`, `.equals(other)`
+- Static helpers: `String.join(", ", ...)`, `String.valueOf(x)`, `Integer.parseInt(s)`
+- Formatted text: `String.format("%s: %.2f", name, price)` and `System.out.printf("%s: %d%n", name, qty)`$cq$, $cq$Inside `main`:
+1. Start with `String raw = "  java-core  ";`.
+2. Clean and transform it: `String clean = raw.trim().toUpperCase().replace("-", " ");` (`"JAVA CORE"`).
+3. Parse `int code = Integer.parseInt("42");`.
+4. Build `String joined = String.join("|", clean, String.valueOf(code));`.
+5. Use `System.out.printf("Out=%s len=%d avg=%.2f%n", joined, clean.length(), 12.5);`.$cq$, $cq$Remember `System.out.printf` does not append a newline automatically — include `%n` at the end of the format string.$cq$, $cq$public class Main {
+  public static void main(String[] args) {
+    String raw = "  java-core  ";
+    // Trim, uppercase, replace "-" with " ", parse "42", join with "|", and printf
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Cleans, parses, joins, and formats with printf","value":"Out=JAVA CORE|42 len=9 avg=12.50"},{"type":"code","name":"Uses String methods, Integer.parseInt, String.join, and printf","value":"/\\.trim\\s*\\([\\s\\S]*Integer\\.parseInt[\\s\\S]*String\\.join[\\s\\S]*System\\.out\\.printf/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$java-control-flow$cq$, $cq$Control Flow, Loops & Arrays$cq$, $cq$## Control Flow, Loops & Arrays
+- Use `if / else if / else` and the ternary operator `cond ? a : b` for branching.
+- Always compare `String` values with `.equals(...)`, never `==`.
+- Classic `switch (x) { case 1: ... break; default: ... }` vs modern arrow `switch`:
+  `String label = switch (code) { case 1 -> "One"; default -> "Other"; };`
+- Loops: `for (int i = 0; i < n; i++)`, `while (cond)`, `do { ... } while (cond);`, `break`, `continue`.
+- Arrays: `int[] nums = {3, 1, 2};`, `new int[5]`, `nums.length`, enhanced `for (int n : nums)`.
+- `java.util.Arrays`: `Arrays.toString(arr)` to format and `Arrays.sort(arr)` to sort in-place.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-if-ternary$cq$, $cq$theory_practice$cq$, $cq$Conditionals and Ternary Operator$cq$, $cq$Branching in Java uses `if`, `else if`, and `else`, along with logical operators `&&`, `||`, and `!`. Always compare `String` contents with `.equals(...)` (not `==`).
+For concise two-way choices, use the ternary operator `condition ? whenTrue : whenFalse`:
+```java
+String tier = score >= 90 ? "Gold" : "Standard";
+```$cq$, $cq$Write a static helper `static String classify(String role, int points)`:
+1. If `role.equals("admin") && points >= 50`, return `"Priority Admin"`.
+2. Else if `points >= 80`, return `"Honor Member"`.
+3. Else return `points >= 50 ? "Active" : "Starter"`.
+In `main`, print `classify("admin", 60)`, `classify("user", 85)`, `classify("user", 55)`, and `classify("user", 20)`.$cq$, $cq$Use `role.equals("admin")` to compare the string value safely, and the ternary operator `points >= 50 ? "Active" : "Starter"` in the `else` branch.$cq$, $cq$public class Main {
+  static String classify(String role, int points) {
+    return "";
+  }
+
+  public static void main(String[] args) {
+    System.out.println(classify("admin", 60));
+    System.out.println(classify("user", 85));
+    System.out.println(classify("user", 55));
+    System.out.println(classify("user", 20));
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Classifies all four role/point pairs","value":"Priority Admin\\nHonor Member\\nActive\\nStarter"},{"type":"expr","name":"classify handles admin below 50 via ternary","value":"$call(\"classify\", \"admin\", 50) === \"Priority Admin\" && $call(\"classify\", \"admin\", 30) === \"Starter\""},{"type":"code","name":"Uses equals and ternary operator","value":"/\\.equals\\s*\\([\\s\\S]*\\?[\\s\\S]*:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-switch$cq$, $cq$theory_practice$cq$, $cq$Classic switch and Arrow Expressions$cq$, $cq$Java supports both the classic `switch` statement (with `case X:` and `break;`) and Java 14+ **switch expressions** using `->` (no fallthrough, returns a value):
+```java
+String label = switch (code) {
+  case 200 -> "OK";
+  case 404, 410 -> "Missing";
+  default -> "Other";
+};
+```
+You can also group classic cases (`case 6: case 7:`) when you intentionally want fallthrough.$cq$, $cq$Inside `main`:
+1. Given `int day = 6;`, use a classic `switch (day)` statement with `case 6: case 7:` to set `String kind = "Weekend";` (and `default: kind = "Weekday";`).
+2. Given `int status = 404;`, use a modern arrow `switch` expression to assign `String msg` (`200 -> "OK"`, `404, 410 -> "Not Found"`, `default -> "Unknown"`).
+3. Print `kind + " | " + msg`.$cq$, $cq$Remember the semicolon after a `switch` expression: `String msg = switch (status) { ... };`.$cq$, $cq$public class Main {
+  public static void main(String[] args) {
+    int day = 6;
+    String kind;
+    // Classic switch on day
+
+    int status = 404;
+    // Arrow switch expression on status
+
+    System.out.println(kind + " | " + msg);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Weekend and Not Found","value":"Weekend | Not Found"},{"type":"code","name":"Uses both classic break switch and arrow switch expression","value":"/switch\\s*\\(\\s*day\\s*\\)[\\s\\S]*break\\s*;[\\s\\S]*switch\\s*\\(\\s*status\\s*\\)[\\s\\S]*->/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-loops$cq$, $cq$theory_practice$cq$, $cq$Loops, break, and continue$cq$, $cq$Java provides `for`, `while`, and `do-while` loops:
+- `for (int i = 1; i <= 5; i++)`: counter-driven iteration
+- `while (cond)`: checks condition before each iteration
+- `do { ... } while (cond);`: always runs the body at least once
+Use `continue` to skip to the next iteration and `break` to exit the loop early.$cq$, $cq$Inside `main`:
+1. Use a `for` loop from `1` to `10`: skip even numbers with `continue`, stop if `i > 7` with `break`, and sum the remaining odd numbers (`1 + 3 + 5 + 7 = 16`) into `int sum`.
+2. Use a `do-while` loop starting at `int countdown = 3;` that decrements `countdown` and appends to `String log` (or counts iterations `int steps = 0;`) until `countdown == 0`.
+3. Print `"sum=" + sum + " steps=" + steps`.$cq$, $cq$In the `for` loop: `if (i % 2 == 0) continue; if (i > 7) break; sum += i;`.$cq$, $cq$public class Main {
+  public static void main(String[] args) {
+    int sum = 0;
+    // for loop from 1 to 10 using continue and break
+
+    int countdown = 3;
+    int steps = 0;
+    // do-while loop decrementing countdown and incrementing steps
+
+    System.out.println("sum=" + sum + " steps=" + steps);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sum=16 steps=3","value":"sum=16 steps=3"},{"type":"code","name":"Uses for with continue/break and do-while","value":"/\\bfor\\s*\\([\\s\\S]*\\bcontinue\\b[\\s\\S]*\\bbreak\\b[\\s\\S]*\\bdo\\s*\\{[\\s\\S]*\\}\\s*while\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$java-arrays$cq$, $cq$theory_practice$cq$, $cq$Arrays and Arrays Utilities$cq$, $cq$Java arrays have a fixed length stored in `.length` (a field, not a method):
+```java
+int[] scores = {92, 75, 88};
+int[] empty = new int[4]; // filled with 0s
+int[] extra = new int[]{10, 20};
+```
+Iterate cleanly with the enhanced `for (int s : scores)` loop, and use `java.util.Arrays` for `Arrays.sort(scores)` and `Arrays.toString(scores)`.$cq$, $cq$Inside `main`:
+1. Declare `int[] nums = new int[]{40, 10, 30, 20};`.
+2. Sort `nums` in-place with `Arrays.sort(nums);`.
+3. Use an enhanced `for (int n : nums)` loop to compute `int total`.
+4. Print `"Sorted=" + Arrays.toString(nums)` and `"Len=" + nums.length + " Total=" + total`.$cq$, $cq$Call `Arrays.sort(nums);` first, then loop `for (int n : nums) { total += n; }`.$cq$, $cq$import java.util.Arrays;
+
+public class Main {
+  public static void main(String[] args) {
+    int[] nums = new int[]{40, 10, 30, 20};
+    // Sort nums, sum with enhanced for, and print Sorted and Len/Total
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted array, length, and total","value":"Sorted=[10, 20, 30, 40]\\nLen=4 Total=100"},{"type":"code","name":"Uses Arrays.sort, Arrays.toString, .length, and enhanced for","value":"/Arrays\\.sort[\\s\\S]*for\\s*\\(\\s*int\\s+\\w+\\s*:[\\s\\S]*Arrays\\.toString[\\s\\S]*\\.length\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-java-access$cq$, $cq$mastery$cq$, $cq$Challenge: Access & Grade Evaluator$cq$, $cq$Combine `switch` expressions, ternary operators, loops, arrays, and `String.format` into an **Access & Grade Evaluator**.$cq$, $cq$Implement two static methods and call them from `main`:
+1. `static String accessPolicy(String user, String role, boolean locked)`:
+   - If `locked` is `true`, return `"Blocked"`.
+   - If `user == null || user.isBlank()`, return `"Guest"`.
+   - Trim `user` and use a `switch (role == null ? "viewer" : role)` expression:
+     - `"admin"` -> `name + ": Full"`
+     - `"editor"` -> `name + ": Edit"`
+     - `default` -> `name + ": Read"`
+2. `static String averageReport(int[] scores)`:
+   - Sum all elements with an enhanced `for` loop, compute `double avg = (double) sum / scores.length;`, and return `String.format("Avg=%.1f (%s)", avg, avg >= 70 ? "PASS" : "FAIL")`.
+3. In `main`:
+   - Print `accessPolicy("  Ada ", "admin", false)`
+   - Print `accessPolicy("Kai", "editor", true)`
+   - Print `accessPolicy("  ", null, false)`
+   - Print `averageReport(new int[]{80, 90, 75})`$cq$, $cq$Trim `user` after verifying `user != null && !user.isBlank()`, and use `(double) sum / scores.length` so average keeps decimals.$cq$, $cq$public class Main {
+  static String accessPolicy(String user, String role, boolean locked) {
+    return "";
+  }
+
+  static String averageReport(int[] scores) {
+    return "";
+  }
+
+  public static void main(String[] args) {
+    System.out.println(accessPolicy("  Ada ", "admin", false));
+    System.out.println(accessPolicy("Kai", "editor", true));
+    System.out.println(accessPolicy("  ", null, false));
+    System.out.println(averageReport(new int[]{80, 90, 75}));
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Evaluates access policies and average score report","value":"Ada: Full\\nBlocked\\nGuest\\nAvg=81.7 (PASS)"},{"type":"expr","name":"accessPolicy defaults null role to Read","value":"$call(\"accessPolicy\", \"Leo\", null, false) === \"Leo: Read\""},{"type":"code","name":"Uses switch expression and String.format","value":"/switch\\s*\\([\\s\\S]*->[\\s\\S]*String\\.format/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$java-collections$cq$, $cq$Collections: List, Set & Map$cq$, $cq$## Collections: List, Set & Map
+- `ArrayList<T>`: ordered, resizable list (`.add`, `.get`, `.set`, `.remove`, `.size`, `.contains`, `.isEmpty`).
+- `List.of(...)` creates an immutable list.
+- `HashSet<T>`: unique elements with fast membership (`.add`, `.remove`, `.contains`, `.size`); `Set.of(...)` is immutable.
+- `HashMap<K, V>`: key-value pairs (`.put`, `.get`, `.getOrDefault`, `.containsKey`, `.keySet`, `.values`, `.entrySet()`).
+- Iterate map entries with `for (Map.Entry<K, V> e : map.entrySet())` using `e.getKey()` and `e.getValue()`.
+- `Map.of(k1, v1, k2, v2)` creates a small immutable map.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-arraylist$cq$, $cq$theory_practice$cq$, $cq$ArrayList and List.of$cq$, $cq$`ArrayList<T>` is Java's resizable list implementation. Unlike fixed arrays, you can `.add(...)`, `.get(index)`, `.set(index, value)`, `.remove(...)`, and check `.size()`, `.contains(...)`, and `.isEmpty()`.
+Use `List.of(...)` when you want a compact **immutable** list:
+```java
+List<String> fixed = List.of("A", "B");
+ArrayList<String> items = new ArrayList<>(fixed);
+```$cq$, $cq$Inside `main`:
+1. Start with `List<String> base = List.of("Alpha", "Beta", "Gamma");`.
+2. Create `ArrayList<String> queue = new ArrayList<>(base);`.
+3. Replace index `1` (`"Beta"`) with `"Bravo"` using `.set(1, "Bravo")`.
+4. Remove `"Alpha"` using `.remove("Alpha")`, then `.add("Delta")`.
+5. Print `"Size=" + queue.size() + " First=" + queue.get(0) + " HasDelta=" + queue.contains("Delta")` and `queue`.$cq$, $cq$Pass `base` into `new ArrayList<>(base)` so the new list is mutable, then call `.set`, `.remove`, and `.add`.$cq$, $cq$import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+  public static void main(String[] args) {
+    List<String> base = List.of("Alpha", "Beta", "Gamma");
+    // Create ArrayList from base, modify it, and print summary + queue
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Updates ArrayList and prints summary and contents","value":"Size=3 First=Bravo HasDelta=true\\n[Bravo, Gamma, Delta]"},{"type":"code","name":"Uses ArrayList, List.of, set, remove, add","value":"/List\\.of[\\s\\S]*new\\s+ArrayList[\\s\\S]*\\.set\\s*\\([\\s\\S]*\\.remove\\s*\\([\\s\\S]*\\.add\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-hashset$cq$, $cq$theory_practice$cq$, $cq$HashSet and Set.of$cq$, $cq$A `Set<T>` stores **unique** elements with no duplicates. `HashSet<T>` is mutable (`.add`, `.remove`, `.contains`, `.size`, `.isEmpty`), while `Set.of(...)` creates an immutable set:
+```java
+Set<String> tags = new HashSet<>();
+tags.add("java");
+tags.add("java"); // returns false, size stays 1
+```$cq$, $cq$Inside `main`:
+1. Given `List<String> raw = List.of("java", "oop", "java", "streams", "oop");`, build `Set<String> unique = new HashSet<>(raw);`.
+2. Add `"records"` (`unique.add("records")`) and remove `"oop"` (`unique.remove("oop")`).
+3. Create `Set<String> required = Set.of("java", "streams");`.
+4. Check `boolean hasAll = unique.contains("java") && unique.contains("streams");`.
+5. Print `"Count=" + unique.size() + " HasAll=" + hasAll + " HasOop=" + unique.contains("oop")` and `"Required=" + required.size()`.$cq$, $cq$Passing `raw` to `new HashSet<>(raw)` automatically deduplicates all repeated elements.$cq$, $cq$import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class Main {
+  public static void main(String[] args) {
+    List<String> raw = List.of("java", "oop", "java", "streams", "oop");
+    // Build HashSet, add "records", remove "oop", check Set.of, and print
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Deduplicates tags and updates HashSet","value":"Count=3 HasAll=true HasOop=false\\nRequired=2"},{"type":"code","name":"Uses HashSet and Set.of","value":"/new\\s+HashSet[\\s\\S]*\\.add\\s*\\([\\s\\S]*\\.remove\\s*\\([\\s\\S]*Set\\.of/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-hashmap$cq$, $cq$theory_practice$cq$, $cq$HashMap and Map.of$cq$, $cq$`HashMap<K, V>` stores key-value pairs. Useful methods:
+- `.put(key, val)`, `.get(key)` (returns `null` if absent), `.getOrDefault(key, fallback)`
+- `.containsKey(key)`, `.keySet()`, `.values()`, `.entrySet()`
+- Loop over entries with `for (Map.Entry<String, Integer> e : map.entrySet())` using `e.getKey()` and `e.getValue()`.
+Use `Map.of(k1, v1, k2, v2)` for small immutable maps.$cq$, $cq$Inside `main`:
+1. Start with `Map<String, Integer> stock = new HashMap<>(Map.of("pen", 4, "book", 2));`.
+2. Update `"pen"` by adding `3` using `stock.put("pen", stock.getOrDefault("pen", 0) + 3);`.
+3. Add `"lamp"` with `stock.put("lamp", stock.getOrDefault("lamp", 0) + 5);`.
+4. Loop through `stock.entrySet()` to sum all values into `int totalUnits`, and also check `stock.containsKey("book")`.
+5. Print `"Keys=" + stock.keySet().size() + " Pen=" + stock.get("pen") + " HasBook=" + stock.containsKey("book") + " Total=" + totalUnits`.$cq$, $cq$Iterate `for (Map.Entry<String, Integer> entry : stock.entrySet()) { totalUnits += entry.getValue(); }`.$cq$, $cq$import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+  public static void main(String[] args) {
+    Map<String, Integer> stock = new HashMap<>(Map.of("pen", 4, "book", 2));
+    // Update "pen" (+3), add "lamp" (+5), sum entrySet values, and print summary
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Updates HashMap and sums values across entrySet","value":"Keys=3 Pen=7 HasBook=true Total=14"},{"type":"code","name":"Uses HashMap, Map.of, getOrDefault, and entrySet","value":"/new\\s+HashMap[\\s\\S]*Map\\.of[\\s\\S]*\\.getOrDefault\\s*\\([\\s\\S]*\\.entrySet\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-java-collections$cq$, $cq$mastery$cq$, $cq$Recap: Word Frequency & Catalog$cq$, $cq$Combine `List`, `ArrayList`, `HashSet`, and `HashMap` to aggregate and deduplicate text tokens cleanly.$cq$, $cq$Write a helper `static Map<String, Integer> countWords(List<String> words)` that counts occurrences of each trimmed, lowercased non-blank word using a `HashMap<String, Integer>`.
+In `main`:
+1. Call `countWords(List.of("Java", "code", " java ", "", "streams", "CODE", "java"))` into `Map<String, Integer> counts`.
+2. Build `Set<String> unique = new HashSet<>(counts.keySet());` and `List<String> sortedKeys = new ArrayList<>(unique);` (or use `Collections.sort(sortedKeys);`).
+3. Print `"Unique=" + unique.size() + " Java=" + counts.getOrDefault("java", 0) + " Code=" + counts.getOrDefault("code", 0)`.
+4. Print `"Keys=" + String.join(",", sortedKeys)`.$cq$, $cq$Inside `countWords`, normalize each string with `String w = raw.trim().toLowerCase();`, skip if `w.isEmpty()`, and update `counts.put(w, counts.getOrDefault(w, 0) + 1);`.$cq$, $cq$import java.util.*;
+
+public class Main {
+  static Map<String, Integer> countWords(List<String> words) {
+    return new HashMap<>();
+  }
+
+  public static void main(String[] args) {
+    List<String> input = List.of("Java", "code", " java ", "", "streams", "CODE", "java");
+    // Count words, collect unique keys, sort them, and print both lines
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Counts normalized words and prints sorted unique keys","value":"Unique=3 Java=3 Code=2\\nKeys=code,java,streams"},{"type":"expr","name":"countWords skips blanks and normalizes case","value":"$call(\"countWords\", [\"A\", \" a \", \"\"]).a === 2"},{"type":"code","name":"Uses HashMap, HashSet, ArrayList, and Collections.sort","value":"/HashMap[\\s\\S]*HashSet[\\s\\S]*Collections\\.sort/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$java-methods-lambdas$cq$, $cq$Methods, Lambdas, Streams & Optional$cq$, $cq$## Methods, Lambdas, Streams & Optional
+- Declare helper methods as `static ReturnType name(Params)` inside `Main` (or another class).
+- **Overloading**: multiple methods with the same name and different parameter counts or types.
+- **Lambdas**: `x -> x * 2` or `(a, b) -> a + b`; method references like `String::toUpperCase` or `System.out::println`.
+- **Streams**: `list.stream().filter(...).map(...).sorted(...).toList()`, `.count()`, `.reduce(...)`, `.collect(Collectors.joining(", "))`.
+- **Optional**: `Optional.of(val)`, `Optional.ofNullable(val)`, `Optional.empty()`, `.isPresent()`, `.orElse(fallback)`, `.map(fn)`.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-methods$cq$, $cq$theory_practice$cq$, $cq$Methods, Overloading, and Recursion$cq$, $cq$Methods in Java have an explicit return type (or `void`) and typed parameters. **Method overloading** lets you define multiple methods with the same name and different parameter lists (arity or types). Methods can also call themselves (**recursion**):
+```java
+static int factorial(int n) {
+  return n <= 1 ? 1 : n * factorial(n - 1);
+}
+```$cq$, $cq$Inside `Main`:
+1. Write two overloaded `static String greet(...)` methods:
+   - `static String greet(String name)` returning `"Hello, " + name + "!"`
+   - `static String greet(String name, int times)` returning `greet(name)` repeated or formatted as `name + " x" + times`
+2. Write recursive `static int factorial(int n)` returning `1` when `n <= 1`, else `n * factorial(n - 1)`.
+3. In `main`, print `greet("Ada")`, `greet("Ada", 3)`, and `"5!=" + factorial(5)`.$cq$, $cq$Define both `greet(String name)` and `greet(String name, int times)` inside `Main`.$cq$, $cq$public class Main {
+  // Implement overloaded greet(name) and greet(name, times), plus recursive factorial(n)
+
+  public static void main(String[] args) {
+    System.out.println(greet("Ada"));
+    System.out.println(greet("Ada", 3));
+    System.out.println("5!=" + factorial(5));
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs overloaded greet methods and recursive factorial","value":"Hello, Ada!\\nAda x3\\n5!=120"},{"type":"expr","name":"Overloads and factorial return expected values","value":"$call(\"greet\", \"Kai\") === \"Hello, Kai!\" && $call(\"greet\", \"Kai\", 2) === \"Kai x2\" && $call(\"factorial\", 4) === 24"},{"type":"code","name":"Overloads greet and defines recursive factorial","value":"/static\\s+String\\s+greet\\s*\\(\\s*String\\s+\\w+\\s*\\)[\\s\\S]*static\\s+String\\s+greet\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)[\\s\\S]*factorial\\s*\\(\\s*n\\s*-\\s*1\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-methods-lambdas$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-lambdas$cq$, $cq$theory_practice$cq$, $cq$Lambdas and Functional Interfaces$cq$, $cq$A **functional interface** has a single abstract method and can be implemented concisely with a **lambda expression**:
+```java
+interface IntOp {
+  int apply(int a, int b);
+}
+IntOp add = (a, b) -> a + b;
+```
+Single-parameter lambdas can omit parentheses (`x -> x * 2`), and multi-statement lambdas use `{ ... }` with `return`. Collections also accept lambdas in `.forEach(...)` and `.removeIf(...)`.$cq$, $cq$1. Define `interface IntOp { int apply(int a, int b); }`.
+2. Write `static int combine(int a, int b, IntOp op) { return op.apply(a, b); }`.
+3. In `main`:
+   - Call `combine(6, 4, (a, b) -> a * b)` into `int prod`.
+   - Start with `ArrayList<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4, 5));`, remove evens using `nums.removeIf(n -> n % 2 == 0);`.
+   - Print `"Prod=" + prod + " Odds=" + nums`.$cq$, $cq$Pass `(a, b) -> a * b` to `combine`, and `n -> n % 2 == 0` to `nums.removeIf(...)`.$cq$, $cq$import java.util.ArrayList;
+import java.util.List;
+
+interface IntOp {
+  int apply(int a, int b);
+}
+
+public class Main {
+  static int combine(int a, int b, IntOp op) {
+    return op.apply(a, b);
+  }
+
+  public static void main(String[] args) {
+    // Use lambda with combine and removeIf, then print
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Applies lambda IntOp and removeIf predicate","value":"Prod=24 Odds=[1, 3, 5]"},{"type":"code","name":"Uses two-arg and one-arg lambdas","value":"/\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*->[\\s\\S]*\\.removeIf\\s*\\(\\s*\\w+\\s*->/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-methods-lambdas$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-streams$cq$, $cq$theory_practice$cq$, $cq$Streams and Collectors$cq$, $cq$The Java **Stream API** lets you build declarative data pipelines on collections:
+- `.stream()` opens a stream
+- `.filter(...)`, `.map(...)`, `.sorted(...)` transform elements lazily
+- Terminal operations produce a result: `.toList()`, `.count()`, `.reduce(0, Integer::sum)`, `.forEach(...)`, or `.collect(Collectors.joining(", "))`$cq$, $cq$Inside `main`, given `List<String> words = List.of("  java ", "go", " streams ", "c", "lambda");`:
+1. Build `List<String> clean = words.stream().map(String::trim).filter(w -> w.length() >= 4).map(String::toUpperCase).sorted().toList();`.
+2. Join `clean` using `.stream().collect(Collectors.joining(" | "))` into `String joined`.
+3. Count items in `words` with trimmed length `<= 2` using `.stream().filter(w -> w.trim().length() <= 2).count()` into `long shortCount`.
+4. Compute `int totalChars = clean.stream().map(String::length).reduce(0, (a, b) -> a + b);`.
+5. Print `"Joined=" + joined`, `"Short=" + shortCount`, and `"Chars=" + totalChars`.$cq$, $cq$Chain `.map(String::trim).filter(w -> w.length() >= 4).map(String::toUpperCase).sorted().toList()` on `words.stream()`.$cq$, $cq$import java.util.List;
+import java.util.stream.Collectors;
+
+public class Main {
+  public static void main(String[] args) {
+    List<String> words = List.of("  java ", "go", " streams ", "c", "lambda");
+    // Build clean, joined, shortCount, totalChars using Streams and print
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs filter, map, sorted, toList, Collectors.joining, count, and reduce","value":"Joined=JAVA | LAMBDA | STREAMS\\nShort=2\\nChars=17"},{"type":"code","name":"Uses stream pipeline with Collectors.joining, count, and reduce","value":"/\\.stream\\s*\\([\\s\\S]*\\.filter\\s*\\([\\s\\S]*\\.sorted\\s*\\([\\s\\S]*\\.toList\\s*\\([\\s\\S]*Collectors\\.joining[\\s\\S]*\\.count\\s*\\([\\s\\S]*\\.reduce\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-methods-lambdas$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$java-optional$cq$, $cq$theory_practice$cq$, $cq$Safe Values with Optional$cq$, $cq$`Optional<T>` models a value that may or may not be present without risking a `NullPointerException`:
+- `Optional.of(value)` (non-null required), `Optional.ofNullable(value)`, `Optional.empty()`
+- `.isPresent()`, `.orElse(fallback)`
+- `.map(fn)` transforms the value only if present$cq$, $cq$1. Write `static Optional<String> findUser(Map<Integer, String> users, int id)` returning `Optional.ofNullable(users.get(id))`.
+2. In `main`:
+   - Build `Map<Integer, String> users = Map.of(1, "Ada", 2, "Kai");`.
+   - Look up `Optional<String> u1 = findUser(users, 1);` and `Optional<String> u9 = findUser(users, 9);`.
+   - Print `"Has1=" + u1.isPresent() + " Name1=" + u1.map(String::toUpperCase).orElse("NONE")`.
+   - Print `"Has9=" + u9.isPresent() + " Name9=" + u9.map(String::toUpperCase).orElse("NONE")`.
+   - Also create `Optional<String> fixed = Optional.of("System");` and print `"Fixed=" + fixed.orElse("NONE")`.$cq$, $cq$`Optional.ofNullable(users.get(id))` wraps `null` cleanly as `Optional.empty()`.$cq$, $cq$import java.util.Map;
+import java.util.Optional;
+
+public class Main {
+  static Optional<String> findUser(Map<Integer, String> users, int id) {
+    return Optional.empty();
+  }
+
+  public static void main(String[] args) {
+    Map<Integer, String> users = Map.of(1, "Ada", 2, "Kai");
+    // Look up id 1 and 9, transform with .map and .orElse, and print
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Safely resolves present and absent Optionals","value":"Has1=true Name1=ADA\\nHas9=false Name9=NONE\\nFixed=System"},{"type":"code","name":"Uses Optional.ofNullable, Optional.of, isPresent, map, and orElse","value":"/Optional\\.ofNullable[\\s\\S]*\\.isPresent\\s*\\([\\s\\S]*\\.map\\s*\\([\\s\\S]*\\.orElse\\s*\\([\\s\\S]*Optional\\.of\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-methods-lambdas$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-java-pipeline$cq$, $cq$mastery$cq$, $cq$Challenge: Order Stream & Optional Pipeline$cq$, $cq$Combine records/methods, Streams, `Collectors.joining`, and `Optional` into an **Order Pipeline**.$cq$, $cq$Given `record Order(String sku, int amount, boolean paid) {}`:
+1. Write `static Optional<Order> largestPaid(List<Order> orders)` using `.stream().filter(Order::paid).max((a, b) -> Integer.compare(a.amount(), b.amount()))` (or `Comparator.comparing(Order::amount)`).
+2. In `main`:
+   - Create `List<Order> orders = List.of(new Order("A1", 50, true), new Order("B2", 120, false), new Order("C3", 90, true), new Order("D4", 30, true));`.
+   - Use Streams to join SKUs of paid orders with `amount >= 40`, sorted alphabetically, via `Collectors.joining(",")` into `String qualified`.
+   - Compute total paid revenue with `.stream().filter(Order::paid).map(Order::amount).reduce(0, (a, b) -> a + b)` into `int revenue`.
+   - Format the top paid order with `largestPaid(orders).map(o -> o.sku() + ":" + o.amount()).orElse("none")` into `String top`.
+   - Print `"Qualified=" + qualified`, `"Revenue=" + revenue`, and `"Top=" + top`.$cq$, $cq$Use `o -> o.paid()` or `Order::paid` in `.filter(...)`, and `Comparator.comparing(Order::amount)` with `.max(...)`.$cq$, $cq$import java.util.*;
+import java.util.stream.Collectors;
+
+record Order(String sku, int amount, boolean paid) {}
+
+public class Main {
+  static Optional<Order> largestPaid(List<Order> orders) {
+    return Optional.empty();
+  }
+
+  public static void main(String[] args) {
+    List<Order> orders = List.of(
+      new Order("A1", 50, true),
+      new Order("B2", 120, false),
+      new Order("C3", 90, true),
+      new Order("D4", 30, true)
+    );
+    // Compute qualified, revenue, and top, then print all three lines
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Filters, reduces, and finds max paid order via Stream and Optional","value":"Qualified=A1,C3\\nRevenue=170\\nTop=C3:90"},{"type":"code","name":"Uses Stream pipeline, Collectors.joining, reduce, and Optional","value":"/\\.stream\\s*\\([\\s\\S]*Collectors\\.joining[\\s\\S]*\\.reduce\\s*\\([\\s\\S]*\\.orElse\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-methods-lambdas$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$java-oop$cq$, $cq$Object-Oriented Java$cq$, $cq$## Object-Oriented Java
+- Define classes with fields, constructors, `this.field`, and constructor delegation `this(...)`.
+- Encapsulate state with `private` fields, `public` getters/setters, and `final` constants.
+- `static` fields and methods belong to the class itself rather than individual instances.
+- Inherit with `class Dog extends Animal`, invoke `super(...)` and `super.method()`, and annotate overrides with `@Override`.
+- Use `abstract class` for shared base state/behavior with `abstract` methods subclasses must implement.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-classes-constructors$cq$, $cq$theory_practice$cq$, $cq$Classes, Constructors, and this$cq$, $cq$A Java `class` bundles fields and methods. Constructors initialize objects and can delegate to another overloaded constructor using `this(...)` on the first line:
+```java
+class Book {
+  String title;
+  int pages;
+
+  Book(String title) {
+    this(title, 100);
+  }
+
+  Book(String title, int pages) {
+    this.title = title;
+    this.pages = pages;
+  }
+}
+```$cq$, $cq$1. Define `class Rectangle`:
+   - Fields `int width;` and `int height;`.
+   - Single-arg constructor `Rectangle(int side)` delegating via `this(side, side);`.
+   - Two-arg constructor `Rectangle(int width, int height)` assigning `this.width = width; this.height = height;`.
+   - Method `int area()` returning `width * height`.
+2. In `main`:
+   - Create `Rectangle sq = new Rectangle(5);` and `Rectangle rect = new Rectangle(4, 7);`.
+   - Print `"sq=" + sq.area() + " rect=" + rect.area()`.$cq$, $cq$Use `this(side, side);` inside `Rectangle(int side)` so squares reuse the two-argument constructor.$cq$, $cq$class Rectangle {
+  int width;
+  int height;
+
+  // Add Rectangle(int side), Rectangle(int width, int height), and int area()
+}
+
+public class Main {
+  public static void main(String[] args) {
+    // Create sq(5) and rect(4, 7), then print their areas
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints areas for delegated square and rectangle constructors","value":"sq=25 rect=28"},{"type":"code","name":"Uses constructor delegation with this(...) and this.field","value":"/this\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)[\\s\\S]*this\\.width/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-encapsulation$cq$, $cq$theory_practice$cq$, $cq$Encapsulation, final, and static$cq$, $cq$Encapsulation hides internal fields with `private` and exposes controlled `public` getters/setters. Use `final` on fields that never change after construction, and `static` for fields/methods shared by the entire class:
+```java
+class Counter {
+  private static int created = 0;
+  private final String name;
+  private int value;
+}
+```$cq$, $cq$1. Define `class Wallet`:
+   - `private static int totalWallets = 0;`
+   - `private final String owner;`
+   - `private int balance;`
+   - Constructor `public Wallet(String owner, int balance)` that sets `this.owner = owner; this.balance = balance; totalWallets++;`
+   - `public String getOwner()`, `public int getBalance()`, `public void deposit(int amount)` (adds if `amount > 0`), and `public static int getTotalWallets()`.
+2. In `main`:
+   - Create `Wallet w1 = new Wallet("Ada", 50);` and `Wallet w2 = new Wallet("Kai", 20);`.
+   - Call `w1.deposit(30);` and `w1.deposit(-10);`.
+   - Print `w1.getOwner() + "=" + w1.getBalance() + " Wallets=" + Wallet.getTotalWallets()`.$cq$, $cq$Increment `totalWallets++` inside the constructor and guard `deposit` with `if (amount > 0) balance += amount;`.$cq$, $cq$class Wallet {
+  // Add private static totalWallets, private final owner, private balance, constructor, getters, deposit, getTotalWallets
+}
+
+public class Main {
+  public static void main(String[] args) {
+    // Create two wallets, deposit 30 and -10 into w1, and print summary
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Encapsulates balance and tracks static wallet count","value":"Ada=80 Wallets=2"},{"type":"code","name":"Uses private, final, static, and public getters","value":"/\\bprivate\\s+static\\b[\\s\\S]*\\bprivate\\s+final\\b[\\s\\S]*Wallet\\.getTotalWallets/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-inheritance$cq$, $cq$theory_practice$cq$, $cq$Inheritance, super, and @Override$cq$, $cq$A subclass inherits fields and methods from a parent class using `extends`. Call `super(...)` on the first line of the subclass constructor to initialize the parent, use `@Override` when replacing a method, and invoke `super.method()` to extend parent behavior:
+```java
+class Animal {
+  protected String name;
+  Animal(String name) { this.name = name; }
+  String describe() { return "Animal:" + name; }
+}
+```$cq$, $cq$1. Create `class Employee`:
+   - `protected final String name;` and `protected final int basePay;`
+   - Constructor `Employee(String name, int basePay)`
+   - `public int totalPay()` returning `basePay`
+   - `public String summary()` returning `name + ":$" + totalPay()`
+2. Create `class Manager extends Employee`:
+   - `private final int bonus;`
+   - Constructor `Manager(String name, int basePay, int bonus)` calling `super(name, basePay);`
+   - `@Override public int totalPay()` returning `super.totalPay() + bonus`
+3. In `main`:
+   - Store `Employee e = new Employee("Kai", 4000);` and `Employee m = new Manager("Ada", 5000, 1500);` (polymorphism!).
+   - Print `e.summary()` and `m.summary()`.$cq$, $cq$Inside `Manager.totalPay()`, call `super.totalPay() + bonus` so polymorphic calls to `m.summary()` pick up the overridden `totalPay()`.$cq$, $cq$class Employee {
+  protected final String name;
+  protected final int basePay;
+
+  public Employee(String name, int basePay) {
+    this.name = name;
+    this.basePay = basePay;
+  }
+
+  public int totalPay() {
+    return basePay;
+  }
+
+  public String summary() {
+    return name + ":$" + totalPay();
+  }
+}
+
+// Implement class Manager extends Employee
+
+public class Main {
+  public static void main(String[] args) {
+    // Create Employee and Manager (typed as Employee) and print summary() for both
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Polymorphically invokes overridden totalPay via summary","value":"Kai:$4000\\nAda:$6500"},{"type":"code","name":"Uses extends, super(...), super.totalPay(), and @Override","value":"/\\bextends\\s+Employee\\b[\\s\\S]*super\\s*\\([\\s\\S]*@Override[\\s\\S]*super\\.totalPay\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$java-abstract-classes$cq$, $cq$theory_practice$cq$, $cq$Abstract Classes and Template Methods$cq$, $cq$An `abstract class` cannot be instantiated directly. It can hold shared fields, constructors, concrete methods, and `abstract` methods that every concrete subclass must implement:
+```java
+abstract class Shape {
+  abstract double area();
+  String label() { return String.format("Area=%.1f", area()); }
+}
+```$cq$, $cq$1. Define `abstract class Shape`:
+   - `protected final String name;` with constructor `Shape(String name)`
+   - `public abstract double area();`
+   - Concrete `public String describe()` returning `String.format("%s:%.1f", name, area())`.
+2. Define `class Circle extends Shape`:
+   - `private final double radius;`
+   - Constructor `Circle(double radius)` calling `super("Circle")`
+   - `@Override public double area()` returning `3.14 * radius * radius`
+3. Define `class Box extends Shape` with `width`, `height`, calling `super("Box")`, and `area()` returning `width * height`.
+4. In `main`, put both in `List<Shape> shapes = List.of(new Circle(2.0), new Box(3.0, 4.0));` and print `s.describe()` for each.$cq$, $cq$Use `3.14 * radius * radius` in `Circle.area()` so `Circle(2.0)` yields `12.56` (`12.6` with `%.1f`).$cq$, $cq$import java.util.List;
+
+abstract class Shape {
+  protected final String name;
+
+  public Shape(String name) {
+    this.name = name;
+  }
+
+  public abstract double area();
+
+  public String describe() {
+    return String.format("%s:%.1f", name, area());
+  }
+}
+
+// Implement Circle and Box subclasses
+
+public class Main {
+  public static void main(String[] args) {
+    // Create List<Shape> with Circle(2.0) and Box(3.0, 4.0) and print describe() for each
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted areas for Circle and Box","value":"Circle:12.6\\nBox:12.0"},{"type":"code","name":"Uses abstract class, abstract method, and @Override","value":"/\\babstract\\s+class\\s+Shape\\b[\\s\\S]*\\babstract\\s+double\\s+area\\s*\\([\\s\\S]*@Override/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-java-oop$cq$, $cq$mastery$cq$, $cq$Recap: Bank Account Hierarchy$cq$, $cq$Combine encapsulation (`private` / `protected`), `abstract class`, inheritance, `super(...)`, and `@Override` into a **Bank Account Hierarchy**.$cq$, $cq$1. Define `abstract class Account`:
+   - `private final String id;`
+   - `protected int balance;`
+   - Constructor `Account(String id, int initialBalance)`
+   - `public String getId()`, `public int getBalance()`
+   - `public void deposit(int amount)` (adds if `amount > 0`)
+   - `public abstract boolean withdraw(int amount);`
+   - `@Override public String toString()` returning `id + ":$" + balance`
+2. Define `class CheckingAccount extends Account`:
+   - `private final int overdraftLimit;`
+   - Constructor `CheckingAccount(String id, int balance, int overdraftLimit)` calling `super(id, balance)`
+   - `@Override public boolean withdraw(int amount)`: if `amount > 0 && balance - amount >= -overdraftLimit`, subtract `amount` and return `true`, else return `false`.
+3. In `main`:
+   - Create `CheckingAccount acc = new CheckingAccount("CHK-1", 100, 50);`.
+   - Call `acc.deposit(25);`, then `boolean ok1 = acc.withdraw(160);`, then `boolean ok2 = acc.withdraw(200);`.
+   - Print `"ok1=" + ok1 + " ok2=" + ok2 + " Account=" + acc`.$cq$, $cq$Notice that printing `Account=` + `acc` automatically calls your overridden `toString()` method!$cq$, $cq$abstract class Account {
+  private final String id;
+  protected int balance;
+
+  public Account(String id, int initialBalance) {
+    this.id = id;
+    this.balance = initialBalance;
+  }
+
+  public String getId() { return id; }
+  public int getBalance() { return balance; }
+  public void deposit(int amount) { if (amount > 0) balance += amount; }
+  public abstract boolean withdraw(int amount);
+
+  @Override
+  public String toString() {
+    return id + ":$" + balance;
+  }
+}
+
+// Implement CheckingAccount extends Account
+
+public class Main {
+  public static void main(String[] args) {
+    // Create CheckingAccount("CHK-1", 100, 50), deposit 25, withdraw 160 and 200, then print
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Applies overdraft limit and formats with overridden toString","value":"ok1=true ok2=false Account=CHK-1:$-35"},{"type":"code","name":"Uses abstract Account, extends CheckingAccount, super, and toString","value":"/\\babstract\\s+class\\s+Account\\b[\\s\\S]*toString\\s*\\([\\s\\S]*\\bextends\\s+Account\\b[\\s\\S]*super\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$java-types-generics$cq$, $cq$Interfaces, Enums, Records & Generics$cq$, $cq$## Interfaces, Enums, Records & Generics
+- `interface` defines a contract (`implements I1, I2`) and can provide `default` method implementations.
+- `enum` constants can carry constructor fields & methods, plus `.values()`, `.valueOf("NAME")`, `.name()`, `.ordinal()`.
+- Java 16+ `record Point(int x, int y)` auto-generates `final` fields, canonical constructor, `x()`/`y()` accessors, `equals`, and `toString`.
+- **Generics**: `class Box<T>` and `static <T> T first(List<T> list)` keep containers and algorithms type-safe.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-interfaces$cq$, $cq$theory_practice$cq$, $cq$Interfaces and Default Methods$cq$, $cq$An `interface` defines a capability contract that classes adopt with `implements`. A class can implement multiple interfaces, and interfaces can provide shared `default` methods:
+```java
+interface Auditable {
+  String id();
+  default String auditTag() { return "[AUDIT:" + id() + "]"; }
+}
+```$cq$, $cq$1. Define `interface Identifiable`:
+   - `String id();`
+   - `default String tag() { return "#" + id(); }`
+2. Define `interface Exportable`:
+   - `String toCsv();`
+3. Define `class Invoice implements Identifiable, Exportable`:
+   - Fields `private final String code;` and `private final int cents;`
+   - Constructor `Invoice(String code, int cents)`
+   - Implement `id()` returning `code`, and `toCsv()` returning `tag() + "," + cents`.
+4. In `main`:
+   - Create `Invoice inv = new Invoice("INV-9", 2500);`.
+   - Print `inv.tag()` and `inv.toCsv()`.$cq$, $cq$`Invoice` inherits `tag()` automatically from `Identifiable` because it is a `default` method.$cq$, $cq$interface Identifiable {
+  String id();
+  default String tag() { return "#" + id(); }
+}
+
+interface Exportable {
+  String toCsv();
+}
+
+// Implement class Invoice implements Identifiable, Exportable
+
+public class Main {
+  public static void main(String[] args) {
+    // Create Invoice("INV-9", 2500) and print tag() and toCsv()
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints default interface method tag() and toCsv()","value":"#INV-9\\n#INV-9,2500"},{"type":"code","name":"Implements multiple interfaces with a default method","value":"/\\bdefault\\s+String\\s+tag\\b[\\s\\S]*\\bimplements\\s+Identifiable\\s*,\\s*Exportable/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-enums$cq$, $cq$theory_practice$cq$, $cq$Enums with Fields and Methods$cq$, $cq$Java `enum` types represent fixed sets of constants and can carry fields, a constructor, and methods (separated from constants by `;`):
+```java
+enum Level {
+  LOW(1), HIGH(3);
+  private final int weight;
+  Level(int weight) { this.weight = weight; }
+  public int weight() { return weight; }
+}
+```
+Built-in helpers: `Level.values()` returns an array of all constants, `Level.valueOf("HIGH")` looks up by name, and each constant has `.name()` and `.ordinal()`.$cq$, $cq$1. Define `enum HttpStatus`:
+   - Constants: `OK(200, "Success")`, `NOT_FOUND(404, "Missing")`, `ERROR(500, "Server Error");`
+   - Fields `private final int code;` and `private final String label;`
+   - Constructor `HttpStatus(int code, String label)`
+   - Methods `public int code()`, `public String label()`, and `public boolean isSuccess()` returning `code >= 200 && code < 300`.
+2. In `main`:
+   - Loop over `HttpStatus.values()` and print `s.code() + " " + s.name() + ": " + s.label() + " (" + s.isSuccess() + ")"`.
+   - Look up `HttpStatus parsed = HttpStatus.valueOf("NOT_FOUND");` and print `"Parsed=" + parsed.code()`.$cq$, $cq$Put a semicolon `;` after `ERROR(500, "Server Error");` before declaring the enum's fields, constructor, and methods.$cq$, $cq$enum HttpStatus {
+  // Define OK, NOT_FOUND, ERROR constants, fields, constructor, and methods
+}
+
+public class Main {
+  public static void main(String[] args) {
+    // Loop over HttpStatus.values() and look up HttpStatus.valueOf("NOT_FOUND")
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all enum values and valueOf lookup","value":"200 OK: Success (true)\\n404 NOT_FOUND: Missing (false)\\n500 ERROR: Server Error (false)\\nParsed=404"},{"type":"code","name":"Uses enum with values() and valueOf()","value":"/\\benum\\s+HttpStatus\\b[\\s\\S]*\\.values\\s*\\([\\s\\S]*\\.valueOf\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-records$cq$, $cq$theory_practice$cq$, $cq$Java Records$cq$, $cq$Introduced in Java 16, a `record` is a concise immutable data carrier:
+```java
+record Point(int x, int y) {
+  public int sum() { return x + y; }
+}
+```
+Java automatically generates `private final` fields, a canonical constructor, component accessors (`p.x()`, `p.y()`), value-based `equals(...)`, and `toString()` (`Point[x=3, y=4]`). You can also add custom methods or a compact constructor `public Point { ... }` to validate inputs.$cq$, $cq$1. Define `record Product(String name, int price, int stock)`:
+   - Add a method `public int totalValue()` returning `price * stock`.
+   - Add a method `public Product withStock(int nextStock)` returning `new Product(name, price, nextStock)`.
+2. In `main`:
+   - Create `Product p1 = new Product("Desk", 120, 3);` and `Product p2 = new Product("Desk", 120, 3);`.
+   - Create `Product p3 = p1.withStock(5);`.
+   - Print `"Equal=" + p1.equals(p2) + " Val1=" + p1.totalValue() + " Val3=" + p3.totalValue()`.
+   - Print `p1` (tests generated `toString()`).$cq$, $cq$Record accessor methods are named after the components (`name()`, `price()`, `stock()`), and fields are directly accessible inside record methods too.$cq$, $cq$// Define record Product(String name, int price, int stock) with totalValue() and withStock(int)
+
+public class Main {
+  public static void main(String[] args) {
+    // Create p1, p2, p3 and print equality, values, and p1
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints record equality, computed values, and toString","value":"Equal=true Val1=360 Val3=600\\nProduct[name=Desk, price=120, stock=3]"},{"type":"code","name":"Uses Java record with custom methods","value":"/\\brecord\\s+Product\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$java-generics$cq$, $cq$theory_practice$cq$, $cq$Generic Classes and Methods$cq$, $cq$**Generics** let you write reusable classes and methods parameterized by a type `T`:
+```java
+class Box<T> {
+  private final T value;
+  Box(T value) { this.value = value; }
+  T get() { return value; }
+}
+
+static <T> T firstOrDefault(List<T> items, T fallback) {
+  return items.isEmpty() ? fallback : items.get(0);
+}
+```$cq$, $cq$1. Define `class Box<T>`:
+   - `private T value;`
+   - Constructor `Box(T value)`
+   - `public T get()`, `public void set(T value)`, and `@Override public String toString()` returning `"Box[" + value + "]"`
+2. Write generic method `static <T> List<T> reversed(List<T> items)` that returns a new `ArrayList<T>` with items in reverse order.
+3. In `main`:
+   - Create `Box<String> label = new Box<>("alpha");`, update it with `label.set("beta");`.
+   - Call `reversed(List.of(10, 20, 30))` into `List<Integer> rev`.
+   - Print `label + " rev=" + rev`.$cq$, $cq$Iterate backwards `for (int i = items.size() - 1; i >= 0; i--)` inside `reversed` to build the reversed `ArrayList<T>`.$cq$, $cq$import java.util.ArrayList;
+import java.util.List;
+
+// Define class Box<T>
+
+public class Main {
+  // Define static <T> List<T> reversed(List<T> items)
+
+  public static void main(String[] args) {
+    // Test Box<String> and reversed(List.of(10, 20, 30))
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs generic Box<String> and generic reversed method","value":"Box[beta] rev=[30, 20, 10]"},{"type":"expr","name":"reversed works for strings too","value":"$call(\"reversed\", [\"x\", \"y\"]).join(\",\") === \"y,x\""},{"type":"code","name":"Uses generic class Box<T> and generic method <T>","value":"/\\bclass\\s+Box\\s*<\\s*T\\s*>[\\s\\S]*static\\s*<\\s*T\\s*>\\s*List\\s*<\\s*T\\s*>\\s+reversed/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$java-exceptions$cq$, $cq$Exceptions & Defensive Validation$cq$, $cq$## Exceptions & Defensive Validation
+- Handle runtime errors with `try { ... } catch (ExceptionType e) { ... } finally { ... }`.
+- Read error details with `e.getMessage()`.
+- Validate arguments eagerly: `throw new IllegalArgumentException("...")` or `IllegalStateException("...")`.
+- Define custom domain exceptions by extending `Exception` or `RuntimeException` and calling `super(message)`.
+- `finally` always runs whether an exception was thrown or not.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-try-catch$cq$, $cq$theory_practice$cq$, $cq$try, catch, and finally$cq$, $cq$Java handles runtime failures with `try`, `catch`, and `finally`:
+```java
+try {
+  int n = Integer.parseInt("abc");
+} catch (NumberFormatException e) {
+  System.out.println("Bad number: " + e.getMessage());
+} finally {
+  System.out.println("Done");
+}
+```
+The `finally` block always executes whether an exception was thrown or not, and `e.getMessage()` returns the exception's description.$cq$, $cq$Write `static String safeParsePort(String raw)`:
+1. Inside `try`, parse `int port = Integer.parseInt(raw.trim());` and return `"Port=" + port`.
+2. In `catch (NumberFormatException e)`, return `"Invalid:" + raw.trim()`.
+In `main`:
+1. Print `safeParsePort("8080")` and `safeParsePort("abc")`.
+2. Also run a `try / catch (ArithmeticException e) / finally` block that computes `int x = 10 / 0;` inside `try`, prints `"Math:" + e.getMessage()` in `catch`, and prints `"Cleanup"` in `finally`.$cq$, $cq$Catch `NumberFormatException` inside `safeParsePort` and `ArithmeticException` inside `main` alongside a `finally` block.$cq$, $cq$public class Main {
+  static String safeParsePort(String raw) {
+    return "";
+  }
+
+  public static void main(String[] args) {
+    System.out.println(safeParsePort("8080"));
+    System.out.println(safeParsePort("abc"));
+    // Run try { int x = 10 / 0; } catch (ArithmeticException e) { ... } finally { ... }
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches NumberFormatException, ArithmeticException, and runs finally","value":"Port=8080\\nInvalid:abc\\nMath:/ by zero\\nCleanup"},{"type":"expr","name":"safeParsePort handles valid and invalid strings","value":"$call(\"safeParsePort\", \" 443 \") === \"Port=443\" && $call(\"safeParsePort\", \"bad\") === \"Invalid:bad\""},{"type":"code","name":"Uses try, catch, finally, and getMessage","value":"/\\btry\\s*\\{[\\s\\S]*\\bcatch\\s*\\([\\s\\S]*\\.getMessage\\s*\\([\\s\\S]*\\bfinally\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-exceptions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-throw-validation$cq$, $cq$theory_practice$cq$, $cq$Throwing Validation Exceptions$cq$, $cq$Defensive methods reject invalid inputs immediately with `throw`:
+- `throw new IllegalArgumentException("...")` when an argument is invalid (negative count, blank string, out of range)
+- `throw new IllegalStateException("...")` when an object is in the wrong state for an operation$cq$, $cq$1. Define `class OrderBox`:
+   - `private boolean sealed = false;`
+   - `private int items = 0;`
+   - `public void addItems(int count)`:
+     - If `sealed`, `throw new IllegalStateException("Box already sealed");`
+     - If `count <= 0`, `throw new IllegalArgumentException("Count must be positive");`
+     - Add `count` to `items`.
+   - `public void seal()` setting `sealed = true;`
+   - `public int getItems()` returning `items`.
+2. In `main`:
+   - Create `OrderBox box = new OrderBox();`, call `box.addItems(3);`.
+   - Try `box.addItems(-2);` inside `try / catch (IllegalArgumentException e)` and print `"ArgErr: " + e.getMessage()`.
+   - Call `box.seal();`, then try `box.addItems(1);` inside `try / catch (IllegalStateException e)` and print `"StateErr: " + e.getMessage()`.
+   - Print `"Items=" + box.getItems()`.$cq$, $cq$Check `if (sealed) throw new IllegalStateException("Box already sealed");` before checking `if (count <= 0)`.$cq$, $cq$class OrderBox {
+  private boolean sealed = false;
+  private int items = 0;
+
+  // Implement addItems(int count), seal(), and getItems()
+}
+
+public class Main {
+  public static void main(String[] args) {
+    // Test addItems(3), addItems(-2), seal(), and addItems(1) with try/catch
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates arguments and state with IllegalArgumentException and IllegalStateException","value":"ArgErr: Count must be positive\\nStateErr: Box already sealed\\nItems=3"},{"type":"code","name":"Throws IllegalArgumentException and IllegalStateException","value":"/throw\\s+new\\s+IllegalStateException[\\s\\S]*throw\\s+new\\s+IllegalArgumentException/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-exceptions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-custom-exceptions$cq$, $cq$theory_practice$cq$, $cq$Custom Exception Subclasses$cq$, $cq$You can model domain-specific failures by creating a custom subclass of `Exception` or `RuntimeException` and passing the message up via `super(message)`:
+```java
+class InsufficientFundsException extends Exception {
+  public InsufficientFundsException(String message) {
+    super(message);
+  }
+}
+```$cq$, $cq$1. Define `class DomainException extends Exception` with constructor `public DomainException(String message) { super(message); }`.
+2. Define `class QuotaExceededException extends DomainException` with constructor `public QuotaExceededException(String message) { super(message); }`.
+3. Write `static void reserve(int seats, int available) throws DomainException`:
+   - If `seats <= 0`, `throw new DomainException("Invalid seats");`
+   - If `seats > available`, `throw new QuotaExceededException("Only " + available + " left");`
+4. In `main`, call `reserve(0, 5)` and `reserve(8, 5)`, catching `QuotaExceededException` before `DomainException`, and print `"Quota: " + e.getMessage()` / `"Domain: " + e.getMessage()`.$cq$, $cq$Put the more specific `catch (QuotaExceededException e)` before `catch (DomainException e)` so it isn't shadowed by its parent class.$cq$, $cq$// Define DomainException extends Exception and QuotaExceededException extends DomainException
+
+public class Main {
+  // Define static void reserve(int seats, int available) throws DomainException
+
+  public static void main(String[] args) {
+    // Call reserve(0, 5) and reserve(8, 5) inside try/catch blocks
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches specific QuotaExceededException and parent DomainException","value":"Domain: Invalid seats\\nQuota: Only 5 left"},{"type":"code","name":"Extends Exception and chains super(message)","value":"/\\bclass\\s+DomainException\\s+extends\\s+Exception\\b[\\s\\S]*super\\s*\\(\\s*message\\s*\\)[\\s\\S]*\\bclass\\s+QuotaExceededException\\s+extends\\s+DomainException\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-exceptions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-java-validator$cq$, $cq$mastery$cq$, $cq$Challenge: Signup & Payload Validator$cq$, $cq$Combine `record`, `IllegalArgumentException`, custom exceptions, and `try/catch` into a **Signup Validator**.$cq$, $cq$1. Define `class ValidationException extends Exception` with `public ValidationException(String message) { super(message); }`.
+2. Define `record Signup(String email, int age) {}`.
+3. Write `static Signup register(String rawEmail, String rawAge) throws ValidationException`:
+   - If `rawEmail == null || !rawEmail.trim().contains("@")`, `throw new ValidationException("Invalid email");`.
+   - Parse `int age` using `Integer.parseInt(rawAge.trim())`; if `NumberFormatException` is thrown, catch it and `throw new ValidationException("Age must be a number");`.
+   - If `age < 13`, `throw new ValidationException("Minimum age is 13");`.
+   - Return `new Signup(rawEmail.trim().toLowerCase(), age)`.
+4. In `main`, validate three inputs `("  Ada@Code.dev ", "21")`, `("bad-email", "20")`, `("kai@code.dev", "10")`, printing `"OK: " + s` or `"ERR: " + e.getMessage()`.$cq$, $cq$Wrap `Integer.parseInt(rawAge.trim())` in a `try / catch (NumberFormatException e)` inside `register` to translate parse failures into `ValidationException`.$cq$, $cq$class ValidationException extends Exception {
+  public ValidationException(String message) { super(message); }
+}
+
+record Signup(String email, int age) {}
+
+public class Main {
+  static Signup register(String rawEmail, String rawAge) throws ValidationException {
+    return null;
+  }
+
+  public static void main(String[] args) {
+    String[][] cases = {{"  Ada@Code.dev ", "21"}, {"bad-email", "20"}, {"kai@code.dev", "10"}};
+    for (String[] c : cases) {
+      try {
+        Signup s = register(c[0], c[1]);
+        System.out.println("OK: " + s);
+      } catch (ValidationException e) {
+        System.out.println("ERR: " + e.getMessage());
+      }
+    }
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates email, numeric age, and minimum age","value":"OK: Signup[email=ada@code.dev, age=21]\\nERR: Invalid email\\nERR: Minimum age is 13"},{"type":"expr","name":"register rejects non-numeric age","value":"(() => { try { $call(\"register\", \"a@b.c\", \"xyz\"); return false; } catch (e) { return /Age must be a number/.test(e.message); } })()"},{"type":"code","name":"Throws ValidationException and parses integer safely","value":"/NumberFormatException[\\s\\S]*throw\\s+new\\s+ValidationException/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-exceptions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$java-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- Read model files (`Models.java`) first to see `record` components, `enum` constants, interfaces, and computed helper methods.
+- Check repository/service classes next to understand `Optional` returns, `Stream` pipelines, and thrown exceptions.
+- Follow `Main.java` last to see how objects are constructed, wired together, and formatted for output.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$java-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Product Catalog$cq$, $cq$When reading a multi-file Java project, inspect model files like `Models.java` first to see the `record` components and helper methods available to `Main.java`.$cq$, $cq$Read `Models.java` and `Main.java`, then complete `Main.java`:
+1. Filter `catalog` using `.stream()` to items where `p.stock() > 0` into `List<Product> available`.
+2. Compute `int grandTotal` by mapping `Product::totalValue` and reducing with `0, (a, b) -> a + b`.
+3. Print `"Available: " + available.size() + ", Value: " + grandTotal`.$cq$, $cq$Notice `Product` in `Models.java` already defines `public int totalValue()` (`price * stock`).$cq$, $cq$==> Main.java <==
+import java.util.List;
+
+public class Main {
+  public static void main(String[] args) {
+    List<Product> catalog = List.of(
+      new Product("Keyboard", 80, 2),
+      new Product("Monitor", 300, 0),
+      new Product("Mouse", 40, 3)
+    );
+    // Filter in-stock products, sum totalValue via Stream, and print summary
+  }
+}
+
+==> Models.java <==
+public record Product(String name, int price, int stock) {
+  public int totalValue() {
+    return price * stock;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"code","name":"Uses Stream filter, map(Product::totalValue), and reduce","value":"/\\.stream\\s*\\([\\s\\S]*\\.filter\\s*\\([\\s\\S]*totalValue[\\s\\S]*\\.reduce\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$java-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading an Interface & Service Layer$cq$, $cq$Java projects commonly separate contracts (`Notifier.java`) from orchestration (`Main.java`). Read the interface's abstract and `default` methods before wiring implementations.$cq$, $cq$Read `Notifier.java` and complete `Main.java`:
+1. Implement `class ConsoleNotifier implements Notifier`:
+   - `private final String channel;`
+   - Constructor `public ConsoleNotifier(String channel)`
+   - `@Override public String send(String msg)` returning `"[" + channel + "] " + msg`
+2. In `Main.main`:
+   - Create `Notifier n = new ConsoleNotifier("OPS");`.
+   - Print `n.send("Deploy started")` and `n.sendUrgent("Disk 90%")`.$cq$, $cq$`Notifier.sendUrgent(String msg)` is already implemented as a `default` method in `Notifier.java` calling `send("[URGENT] " + msg)`.$cq$, $cq$==> Main.java <==
+// Implement ConsoleNotifier implements Notifier
+
+public class Main {
+  public static void main(String[] args) {
+    // Create Notifier("OPS") and print send and sendUrgent results
+  }
+}
+
+==> Notifier.java <==
+public interface Notifier {
+  String send(String msg);
+
+  default String sendUrgent(String msg) {
+    return send("[URGENT] " + msg);
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints normal and urgent notifications using default method","value":"[OPS] Deploy started\\n[OPS] [URGENT] Disk 90%"},{"type":"code","name":"Implements Notifier and calls sendUrgent","value":"/\\bimplements\\s+Notifier\\b[\\s\\S]*\\.sendUrgent\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$java-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading a Repository with Optional & Streams$cq$, $cq$Repository classes encapsulate storage (`ArrayList`) and expose safe query methods returning `Optional<T>` or filtered `List<T>`.$cq$, $cq$Read `OrderRepo.java` and complete `Main.java`:
+1. Create `OrderRepo repo = new OrderRepo();` and add:
+   - `new Order("ORD-1", "Ada", 120)`
+   - `new Order("ORD-2", "Kai", 45)`
+   - `new Order("ORD-3", "Ada", 80)`
+2. Look up `"ORD-2"` and `"ORD-9"` using `repo.findById(...)`, formatting `"Found: " + opt.map(o -> o.customer() + ":" + o.total()).orElse("Missing")`.
+3. Call `repo.forCustomer("Ada")` and compute `int adaTotal` using `.stream().map(Order::total).reduce(0, (a, b) -> a + b)`.
+4. Print `"AdaTotal=" + adaTotal`.$cq$, $cq$Use `repo.findById("ORD-2").map(...).orElse("Missing")` without needing explicit null checks.$cq$, $cq$==> Main.java <==
+import java.util.List;
+
+public class Main {
+  public static void main(String[] args) {
+    OrderRepo repo = new OrderRepo();
+    // Add 3 orders, look up ORD-2 and ORD-9, and sum Ada's order totals
+  }
+}
+
+==> OrderRepo.java <==
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public record Order(String id, String customer, int total) {}
+
+public class OrderRepo {
+  private final List<Order> orders = new ArrayList<>();
+
+  public void save(Order order) {
+    orders.add(order);
+  }
+
+  public Optional<Order> findById(String id) {
+    return orders.stream().filter(o -> o.id().equals(id)).findFirst();
+  }
+
+  public List<Order> forCustomer(String customer) {
+    return orders.stream().filter(o -> o.customer().equals(customer)).toList();
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Queries OrderRepo with Optional and sums Ada's orders","value":"Found: Kai:45\\nFound: Missing\\nAdaTotal=200"},{"type":"code","name":"Uses repo.findById, orElse, and forCustomer","value":"/findById\\s*\\([\\s\\S]*\\.orElse\\s*\\([\\s\\S]*forCustomer\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$java-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading Exception Flows Across Files$cq$, $cq$When a domain class throws checked or runtime exceptions, `Main.java` inspects the exception types declared in the domain file and handles each failure mode cleanly.$cq$, $cq$Read `LedgerAccount.java` and complete `Main.java`:
+1. Create `LedgerAccount acc = new LedgerAccount("ACC-7", 100);`.
+2. Call `acc.withdraw(40);`.
+3. Freeze the account (`acc.freeze();`)? Wait — first attempt `acc.withdraw(200);` inside `try / catch (InsufficientFundsException e)` and print `"Funds: " + e.getMessage()`.
+4. Call `acc.freeze();`, then attempt `acc.withdraw(10);` inside `try / catch (IllegalStateException e)` and print `"State: " + e.getMessage()`.
+5. Print `"Balance=" + acc.getBalance()`.$cq$, $cq$Look at `LedgerAccount.withdraw`: it throws `IllegalStateException` if frozen, `IllegalArgumentException` if `amount <= 0`, and `InsufficientFundsException` if `amount > balance`.$cq$, $cq$==> Main.java <==
+public class Main {
+  public static void main(String[] args) {
+    LedgerAccount acc = new LedgerAccount("ACC-7", 100);
+    // Withdraw 40, try withdrawing 200, freeze(), try withdrawing 10, and print Balance
+  }
+}
+
+==> LedgerAccount.java <==
+class InsufficientFundsException extends Exception {
+  public InsufficientFundsException(String msg) { super(msg); }
+}
+
+public class LedgerAccount {
+  private final String id;
+  private int balance;
+  private boolean frozen = false;
+
+  public LedgerAccount(String id, int balance) {
+    this.id = id;
+    this.balance = balance;
+  }
+
+  public void freeze() { frozen = true; }
+  public int getBalance() { return balance; }
+
+  public void withdraw(int amount) throws InsufficientFundsException {
+    if (frozen) throw new IllegalStateException("Account " + id + " is frozen");
+    if (amount <= 0) throw new IllegalArgumentException("Amount must be > 0");
+    if (amount > balance) throw new InsufficientFundsException("Short by " + (amount - balance));
+    balance -= amount;
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches InsufficientFundsException and IllegalStateException","value":"Funds: Short by 140\\nState: Account ACC-7 is frozen\\nBalance=60"},{"type":"code","name":"Catches both InsufficientFundsException and IllegalStateException","value":"/InsufficientFundsException[\\s\\S]*IllegalStateException/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$java-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$java-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine immutable `record` models with defensive `IllegalArgumentException` checks.
+- Parse text commands cleanly with `String.split`, `switch` expressions, and `Optional`.
+- Build multi-class summaries with `enum`, `interface`, `ArrayList`, `Stream`, and `try/catch`.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-java-inventory$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Record$cq$, $cq$Combine an immutable Java `record` with defensive `IllegalArgumentException` checks and `try/catch` handling into a **Warehouse Inventory** model.$cq$, $cq$1. Define `record StockItem(String sku, String name, int qty, int unitPrice)`:
+   - `public int totalValue()` returning `qty * unitPrice`.
+   - `public StockItem restock(int amount)`: if `amount <= 0`, `throw new IllegalArgumentException("Invalid restock");`, otherwise return `new StockItem(sku, name, qty + amount, unitPrice)`.
+   - `public StockItem sell(int amount)`:
+     - If `amount <= 0`, `throw new IllegalArgumentException("Invalid qty");`
+     - If `amount > qty`, `throw new IllegalArgumentException("Out of stock");`
+     - Return `new StockItem(sku, name, qty - amount, unitPrice)`.
+2. In `main`:
+   - Create `StockItem initial = new StockItem("DK-1", "Desk", 5, 120);`.
+   - Compute `StockItem updated = initial.restock(3).sell(2);` (`qty = 6`, `totalValue = 720`).
+   - Attempt `updated.sell(20);` inside `try / catch (IllegalArgumentException e)` and print `"Error: " + e.getMessage()`.
+   - Compute `int diff = updated.totalValue() - initial.totalValue();`.
+   - Print `"Updated=" + updated.qty() + " Initial=" + initial.qty() + " Diff=" + diff`.$cq$, $cq$Because `StockItem` is an immutable `record`, `restock` and `sell` return new `StockItem` instances and leave `initial.qty()` at `5`.$cq$, $cq$record StockItem(String sku, String name, int qty, int unitPrice) {
+  // Implement totalValue(), restock(int), and sell(int)
+}
+
+public class Main {
+  public static void main(String[] args) {
+    StockItem initial = new StockItem("DK-1", "Desk", 5, 120);
+    // Restock 3, sell 2, catch updated.sell(20), and print summary
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches Out of stock and preserves immutable record","value":"Error: Out of stock\\nUpdated=6 Initial=5 Diff=120"},{"type":"code","name":"Uses record StockItem with IllegalArgumentException validation","value":"/\\brecord\\s+StockItem\\b[\\s\\S]*throw\\s+new\\s+IllegalArgumentException/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-java-command-parser$cq$, $cq$mastery$cq$, $cq$Challenge: CLI Command Parser$cq$, $cq$Combine `String.split`, `switch` expressions, `Optional`, and `record` into a **CLI Command Parser**.$cq$, $cq$1. Define `record Command(String verb, String arg) {}`.
+2. Write `static Optional<Command> parse(String line)`:
+   - If `line == null || line.isBlank()`, return `Optional.empty()`.
+   - Split `line.trim()` on `"\\s+"` into `String[] parts`.
+   - `String verb = parts[0].toLowerCase();`
+   - `String arg = parts.length > 1 ? parts[1] : "";`
+   - Return `Optional.of(new Command(verb, arg))`.
+3. Write `static String execute(String line)`:
+   - Parse `line`; if empty, return `"SKIP"`.
+   - Use a `switch` expression on `cmd.verb()`:
+     - `"ping"` -> `"PONG"`
+     - `"echo"` -> `cmd.arg().toUpperCase()`
+     - `"double"` -> `String.valueOf(Integer.parseInt(cmd.arg()) * 2)`
+     - `default` -> `"UNKNOWN:" + cmd.verb()`
+4. In `main`, call `execute` on `"PING"`, `"  echo hello "`, `"double 21"`, `"   "`, and `"status"`, printing each result.$cq$, $cq$Use `parse(line).map(cmd -> switch (cmd.verb()) { ... }).orElse("SKIP");` for a crisp functional pipeline!$cq$, $cq$import java.util.Optional;
+
+record Command(String verb, String arg) {}
+
+public class Main {
+  static Optional<Command> parse(String line) {
+    return Optional.empty();
+  }
+
+  static String execute(String line) {
+    return "";
+  }
+
+  public static void main(String[] args) {
+    String[] inputs = {"PING", "  echo hello ", "double 21", "   ", "status"};
+    for (String in : inputs) {
+      System.out.println(execute(in));
+    }
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses and executes all 5 CLI commands","value":"PONG\\nHELLO\\n42\\nSKIP\\nUNKNOWN:status"},{"type":"expr","name":"execute handles double and blank lines","value":"$call(\"execute\", \"double 7\") === \"14\" && $call(\"execute\", \"\") === \"SKIP\""},{"type":"code","name":"Uses Optional, split, and switch expression","value":"/Optional\\.empty[\\s\\S]*\\.split\\s*\\([\\s\\S]*switch\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-java-budget-ledger$cq$, $cq$mastery$cq$, $cq$Challenge: Budget Ledger Engine$cq$, $cq$Combine `enum`, `interface`, `record`, `ArrayList`, `Stream`, and `try/catch` into a **Budget Ledger**.$cq$, $cq$1. Define `enum EntryKind { INCOME(1), EXPENSE(-1); ... }` with `public int sign()`.
+2. Define `interface Reportable { String line(); }`.
+3. Define `record LedgerEntry(String label, EntryKind kind, int amount) implements Reportable`:
+   - `public int signedAmount()` returning `kind.sign() * amount`.
+   - `@Override public String line()` returning `kind.name() + ":" + label + "=" + signedAmount()`.
+4. Define `class Ledger`:
+   - `private final List<LedgerEntry> entries = new ArrayList<>();`
+   - `public void record(String label, EntryKind kind, int amount)`: if `amount <= 0`, `throw new IllegalArgumentException("Amount must be positive");`, otherwise add `new LedgerEntry(label, kind, amount)`.
+   - `public int netBalance()` using `.stream().map(LedgerEntry::signedAmount).reduce(0, (a, b) -> a + b)`.
+   - `public List<LedgerEntry> entries()` returning `entries`.
+5. In `main`:
+   - Record `("Salary", EntryKind.INCOME, 2500)`, `("Rent", EntryKind.EXPENSE, 1100)`, `("Food", EntryKind.EXPENSE, 350)`.
+   - Try recording `("Bad", EntryKind.EXPENSE, -50)` inside `try / catch (IllegalArgumentException e)` and print `"Err: " + e.getMessage()`.
+   - Print `"Net=" + ledger.netBalance()` and `e.line()` for each entry.$cq$, $cq$Multiply `kind.sign() * amount` in `signedAmount()` so `INCOME` contributes positive amounts and `EXPENSE` contributes negative amounts.$cq$, $cq$import java.util.ArrayList;
+import java.util.List;
+
+enum EntryKind {
+  INCOME(1), EXPENSE(-1);
+  private final int sign;
+  EntryKind(int sign) { this.sign = sign; }
+  public int sign() { return sign; }
+}
+
+interface Reportable {
+  String line();
+}
+
+// Implement record LedgerEntry and class Ledger
+
+public class Main {
+  public static void main(String[] args) {
+    // Record Salary(2500), Rent(1100), Food(350), catch Bad(-50), and print Net + lines
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Records ledger entries, catches invalid amount, and computes net balance","value":"Err: Amount must be positive\\nNet=1050\\nINCOME:Salary=2500\\nEXPENSE:Rent=-1100\\nEXPENSE:Food=-350"},{"type":"code","name":"Combines enum, interface, record, Stream, and try/catch","value":"/\\benum\\s+EntryKind\\b[\\s\\S]*\\brecord\\s+LedgerEntry\\b[\\s\\S]*\\.stream\\s*\\([\\s\\S]*\\bcatch\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$java-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$java-final-project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$## Final Project: Task Engine Package
+- `Models.java`: `Priority` enum, `TaskStatus` enum, `Summarizable` interface, and `TaskItem` record.
+- `TaskStore.java`: `TaskStore` class managing an `ArrayList<TaskItem>`, validation, state transitions, `Stream` filtering, and `Optional` lookup.
+- `Main.java`: wires `TaskStore`, handles invalid input with `try/catch`, transitions tasks, and prints the final report.$cq$ from public.courses where slug = $cq$java-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-java-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$Unite everything from **Java Fundamentals** into a multi-file **Task Engine Package**:
+- `Models.java`: `Priority` enum (`LOW`, `MEDIUM`, `HIGH`), `TaskStatus` enum (`TODO`, `IN_PROGRESS`, `DONE`), `Summarizable` interface, and `TaskItem` record with `isDone()`, `withStatus(...)`, and `summary()`.
+- `TaskStore.java`: `TaskStore` class managing an `ArrayList<TaskItem>` with `IllegalArgumentException` / `IllegalStateException` validation, `Optional` lookup, `Stream` filtering, and reporting.
+- `Main.java`: Orchestrates task creation, `try/catch` error handling, status transitions, and final reporting.$cq$, $cq$Complete the three Java files:
+1. `Models.java`:
+   - `public enum Priority` with `LOW(1)`, `MEDIUM(2)`, `HIGH(3);` and `public int level()`.
+   - `public enum TaskStatus` with `TODO("todo")`, `IN_PROGRESS("in_progress")`, `DONE("done");` and `public String code()`.
+   - `public interface Summarizable { String summary(); }`.
+   - `public record TaskItem(int id, String title, Priority priority, TaskStatus status) implements Summarizable`:
+     - `public boolean isDone()` returning `status == TaskStatus.DONE`
+     - `public TaskItem withStatus(TaskStatus next)` returning `new TaskItem(id, title, priority, next)`
+     - `@Override public String summary()` returning `String.format("[#%d] %s (P%d) - %s", id, title, priority.level(), status.code())`
+2. `TaskStore.java`:
+   - `public class TaskStore`:
+     - `public final List<TaskItem> tasks = new ArrayList<>();`
+     - `private int nextId = 1;`
+     - `public TaskItem add(String title, Priority priority)`:
+       - If `title == null || title.isBlank()`, `throw new IllegalArgumentException("Title cannot be empty");`.
+       - Create `new TaskItem(nextId++, title.trim(), priority, TaskStatus.TODO)`, add to `tasks`, and return it.
+     - `public Optional<TaskItem> findById(int id)` using `.stream().filter(t -> t.id() == id).findFirst()`.
+     - `public TaskItem start(int id)` and `public TaskItem complete(int id)`:
+       - Find index `i` where `tasks.get(i).id() == id`; if missing, `throw new IllegalStateException("Task not found: " + id);`.
+       - Replace slot with `tasks.set(i, tasks.get(i).withStatus(TaskStatus.IN_PROGRESS))` (or `DONE`) and return the updated `TaskItem`.
+     - `public List<TaskItem> pending()` returning `tasks.stream().filter(t -> !t.isDone()).toList()`.
+     - `public String report()` returning `"Total: " + tasks.size() + ", Pending: " + pending().size()`.
+3. `Main.java`:
+   - Keep `static TaskStore store = new TaskStore();`.
+   - Inside `main`:
+     - Add `"Design schema"` (`Priority.HIGH`), `"Write parser"` (`Priority.MEDIUM`), and `"Polish docs"` (`Priority.LOW`).
+     - Test `store.add("   ", Priority.LOW)` inside `try / catch (IllegalArgumentException e)` and print `"Caught: " + e.getMessage()`.
+     - Call `store.start(2)` and `store.complete(1)`.
+     - Print `store.report()`, then print `task.summary()` for every task in `store.tasks`.$cq$, $cq$Because `TaskItem` is an immutable `record`, update an entry in `tasks` by calling `tasks.set(i, tasks.get(i).withStatus(...))`.$cq$, $cq$==> Main.java <==
+public class Main {
+  static TaskStore store = new TaskStore();
+
+  public static void main(String[] args) {
+    // Add 3 tasks, catch empty title error, start task 2, complete task 1, and print report + summaries
+  }
+}
+
+==> Models.java <==
+public enum Priority {
+  LOW(1), MEDIUM(2), HIGH(3);
+  private final int level;
+  Priority(int level) { this.level = level; }
+  public int level() { return level; }
+}
+
+public enum TaskStatus {
+  TODO("todo"), IN_PROGRESS("in_progress"), DONE("done");
+  private final String code;
+  TaskStatus(String code) { this.code = code; }
+  public String code() { return code; }
+}
+
+public interface Summarizable {
+  String summary();
+}
+
+// Implement public record TaskItem(int id, String title, Priority priority, TaskStatus status) implements Summarizable
+
+==> TaskStore.java <==
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class TaskStore {
+  public final List<TaskItem> tasks = new ArrayList<>();
+  private int nextId = 1;
+
+  // Implement add, findById, start, complete, pending, and report
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, transitions statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo"},{"type":"expr","name":"Stores 3 tasks with 2 pending","value":"$var(\"store\").tasks.length === 3 && $var(\"store\").tasks[0].status === \"TaskStatus.DONE\" && $var(\"store\").tasks[1].status === \"TaskStatus.IN_PROGRESS\""},{"type":"code","name":"Defines interface Summarizable","value":"/\\binterface\\s+Summarizable\\b/"},{"type":"code","name":"Defines record TaskItem","value":"/\\brecord\\s+TaskItem\\b/"},{"type":"code","name":"Validates blank title with IllegalArgumentException","value":"/\\bthrow\\s+new\\s+IllegalArgumentException\\b/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$java-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$java-intermediate$cq$, $cq$Intermediate Java$cq$, $cq$Maven & Gradle builds, JUnit 5 testing, file I/O with NIO.2, Date/Time API, and concurrency basics.$cq$, $cq$java$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$java$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$java-advanced$cq$, $cq$Advanced Java$cq$, $cq$Virtual threads, CompletableFuture, sealed hierarchies, pattern matching, reflection, and JVM memory tuning.$cq$, $cq$java$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$java$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$java-expert$cq$, $cq$Expert Java$cq$, $cq$Spring Boot microservices, JDBC & JPA persistence, reactive pipelines, and production observability.$cq$, $cq$java$cq$, $cq$expert$cq$ from public.paths where slug = $cq$java$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$csharp$cq$, $cq$C#$cq$, $cq$Write modern, strongly typed C#: null safety, switch expressions, collections & LINQ, records with expressions, OOP, interfaces, generics, and exception handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$csharp-fundamentals$cq$, $cq$C# Fundamentals$cq$, $cq$Types & strings, switch expressions & null safety, collections & ValueTuples, lambdas & LINQ, classes/records/inheritance, interfaces & generics, exceptions, project reading, and a multi-file Task Engine.$cq$, $cq$csharp$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$csharp$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$csharp-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to C#
+- Top-level statements in `Program.cs` execute directly, or wrap code inside `class Program { static void Main(string[] args) { ... } }`.
+- Print lines with `Console.WriteLine(...)` and inline text with `Console.Write(...)`; statements end with `;`.
+- Types: `int`, `double`, `decimal` (`19.99m`), `bool` (`True`/`False` when printed), `char` (`'A'`), `string`, `var` (type inference), and `const`.
+- Integer division (`5 / 2 == 2`) truncates when both operands are integers; use `5.0 / 2` or `(double)a / b` for decimal division.
+- Interpolate strings with `$"Hello {name}"` and keep backslashes literal with verbatim strings `@"C:\logs\app.log"`.
+- Common string helpers: `.Length`, `.Trim()`, `.ToUpper()`, `.ToLower()`, `.Contains(...)`, `.Replace(...)`, `.Split(...)`, `.Substring(...)`, `string.IsNullOrWhiteSpace(...)`, `string.Join(...)`, `int.TryParse(...)`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, C#$cq$, $cq$Modern C# supports **top-level statements** in `Program.cs` (so you can write executable code directly without boilerplate) as well as the classic `class Program { static void Main(string[] args) { ... } }` entry point:
+```csharp
+using System;
+
+Console.WriteLine("Hello, World!");
+Console.Write("Done!");
+```
+- `Console.WriteLine(...)` prints text followed by a newline.
+- `Console.Write(...)` prints inline without adding a newline.
+- Every statement ends with a semicolon `;`, and comments use `//` or `/* ... */`.$cq$, $cq$In `Program.cs`:
+1. Print `C# Ready` on its own line using `Console.WriteLine(...)`.
+2. On the next line, use `Console.Write("Welcome ")` followed by `Console.WriteLine("to CodeQuest")` so they combine into `Welcome to CodeQuest`.$cq$, $cq$Call `Console.WriteLine("C# Ready");`, then `Console.Write("Welcome ");` and `Console.WriteLine("to CodeQuest");`.$cq$, $cq$using System;
+
+// Print C# Ready, then combine Welcome and to CodeQuest on the second line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"C# Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses Console.WriteLine and Console.Write","value":"/Console\\.WriteLine\\s*\\([\\s\\S]*Console\\.Write\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-variables-types$cq$, $cq$theory_practice$cq$, $cq$Types, var, const, and Division$cq$, $cq$C# is statically typed with rich primitive types and clean `var` type inference:
+- `int` (whole numbers), `double` (floating-point), `decimal` (`m` suffix, exact base-10 for money), `bool` (`true`/`false`), `char` (`'A'`), `string` (`"text"`).
+- `var` lets the compiler infer the static type from the initializer (`var count = 5;`).
+- `const` declares a compile-time constant (`const double TaxRate = 0.08;`).
+- Watch out for **integer division**: when both operands are `int`, `7 / 2` evaluates to `3`. Use `7.0 / 2` or `(double)a / b` when you want `3.5`.$cq$, $cq$1. Declare `const int MaxSeats = 20;` and `var booked = 7;`.
+2. Declare `decimal ticketPrice = 12.50m;`, `char tier = 'A';`, and `bool isOpen = true;`.
+3. Compute integer division `int wholeRatio = MaxSeats / booked;` and floating-point division `double exactRatio = (double)MaxSeats / booked;`.
+4. Print `$"{tier}:{isOpen} whole={wholeRatio} exact={exactRatio:F2} total={booked * ticketPrice}"`.$cq$, $cq$Remember `bool` prints as `True` or `False` in C#, and `{exactRatio:F2}` formats `exactRatio` to 2 decimal places (`2.86`).$cq$, $cq$const int MaxSeats = 20;
+var booked = 7;
+
+// Declare ticketPrice (decimal), tier (char), isOpen (bool), wholeRatio, exactRatio, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted types and division","value":"A:True whole=2 exact=2.86 total=87.5"},{"type":"expr","name":"Computes integer and double division accurately","value":"$var(\"wholeRatio\") === 2 && Math.abs($var(\"exactRatio\") - 20 / 7) < 0.0001"},{"type":"code","name":"Uses const, decimal m suffix, and cast","value":"/\\bconst\\s+int\\b[\\s\\S]*12\\.50m[\\s\\S]*\\(double\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-strings$cq$, $cq$theory_practice$cq$, $cq$Strings, Interpolation, and Parsing$cq$, $cq$C# gives you expressive string literals and rich built-in text utilities:
+- **Interpolated strings** `$"..."` embed expressions like `$"Hi {name.ToUpper()}"`.
+- **Verbatim strings** `@"..."` treat backslashes literally: `@"C:\data\logs.txt"`.
+- Instance helpers: `.Length`, `.Trim()`, `.ToUpper()`, `.ToLower()`, `.Contains(...)`, `.Replace(...)`, `.Split(...)`, `.Substring(...)`.
+- Static helpers: `string.IsNullOrWhiteSpace(s)` checks null/empty/whitespace, and `string.Join(", ", parts)` joins sequences.
+- Safe number parsing: `int.TryParse(text, out var num)` returns `true` on success without throwing, whereas `int.Parse(text)` throws `FormatException` on invalid input.$cq$, $cq$1. Given `string raw = "  alpha, beta, 42  ";` and `string path = @"C:\app\data";`:
+2. Trim `raw`, split on `","`, and extract the first item uppercased (`"ALPHA"`), the second item trimmed (`"beta"`), and parse the third item trimmed with `int.TryParse(..., out var count)`.
+3. Check `bool hasBlank = string.IsNullOrWhiteSpace("   ");`.
+4. Join `first`, `second`, and `count` with `" | "` using `string.Join` into `var joined`, then print `$"{joined} ({path}) blank={hasBlank} len={path.Length}"`.$cq$, $cq$Call `var parts = raw.Trim().Split(',');`, then `.Trim()` each part before calling `ToUpper()` and `int.TryParse(parts[2].Trim(), out var count)`.$cq$, $cq$string raw = "  alpha, beta, 42  ";
+string path = @"C:\app\data";
+
+// Trim, split, parse, join, and print the formatted line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints parsed and joined string summary","value":"ALPHA | beta | 42 (C:\\app\\data) blank=True len=11"},{"type":"expr","name":"Parses count and detects blank string","value":"$var(\"count\") === 42 && $var(\"hasBlank\") === true"},{"type":"code","name":"Uses verbatim string, int.TryParse, and string.Join","value":"/@\"[\\s\\S]*int\\.TryParse[\\s\\S]*string\\.Join/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$csharp-flow-null$cq$, $cq$Control Flow and Null Safety$cq$, $cq$## Control Flow and Null Safety
+- Branch with `if` / `else if` / `else`, or inline with the ternary operator `cond ? a : b`.
+- `switch` statements use `case ...:` with `break;` and `default:`.
+- `switch` expressions map patterns directly: `score switch { >= 90 => "A", >= 80 => "B", _ => "C" }`.
+- Loops: `for (int i = 0; i < n; i++)`, `foreach (var item in items)`, `while (cond)`, and `do { ... } while (cond);` with `break` and `continue`.
+- Nullable types (`string?`, `int?`) work safely with `?.` (null-conditional), `??` (null-coalescing), and `??=` (assign if null).$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-conditionals$cq$, $cq$theory_practice$cq$, $cq$Conditionals and Ternary Expressions$cq$, $cq$Branch in C# with `if` / `else if` / `else`, combine boolean checks with `&&`, `||`, and `!`, or write compact inline branches with the ternary operator `condition ? whenTrue : whenFalse`:
+```csharp
+string status = attempts >= 3 ? "Locked" : "Active";
+```
+Remember that in C#, `if` conditions must evaluate to a `bool` (`true` or `false`).$cq$, $cq$Write a function `string ClassifyLatency(int ms, bool isAdmin)`:
+1. If `ms < 0`, return `"Invalid"`.
+2. If `ms <= 100 || isAdmin`, return `"Fast"`.
+3. Else if `ms <= 300`, return `"Normal"`.
+4. Otherwise return `"Slow"`.
+5. Call `Console.WriteLine` for `ClassifyLatency(80, false)`, `ClassifyLatency(250, false)`, and `ClassifyLatency(450, true)`, plus a ternary `var mode = isProd ? "Live" : "Dev";` with `bool isProd = true;`.$cq$, $cq$Keep `ms < 0` first so negative numbers don't fall into `ms <= 100`.$cq$, $cq$bool isProd = true;
+
+string ClassifyLatency(int ms, bool isAdmin)
+{
+    // Return Invalid, Fast, Normal, or Slow
+    return "";
+}
+
+// Compute mode with ternary and print ClassifyLatency results$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Live: Fast, Normal, Fast","value":"Live: Fast, Normal, Fast"},{"type":"expr","name":"Classifies edge cases properly","value":"$call(\"ClassifyLatency\", -1, true) === \"Invalid\" && $call(\"ClassifyLatency\", 300, false) === \"Normal\" && $call(\"ClassifyLatency\", 301, false) === \"Slow\""},{"type":"code","name":"Uses ternary operator","value":"/\\?[\\s\\S]*:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-switch-loops$cq$, $cq$theory_practice$cq$, $cq$Switch Statements and Switch Expressions$cq$, $cq$C# provides both classic `switch` statements and modern **switch expressions** with relational patterns:
+```csharp
+string Grade(int score) => score switch
+{
+    >= 90 => "A",
+    >= 80 => "B",
+    >= 70 => "C",
+    _ => "F"
+};
+```
+- `switch` statements use `case ...:`, `break;`, and `default:`.
+- `switch` expressions use `=>` arms, relational patterns (`>= 90`, `< 0`), combinators (`and`, `or`, `not`), and the discard `_` as the catch-all arm.$cq$, $cq$1. Write `string DayType(int day)` using a `switch` statement (`case 6: case 7:` -> `"Weekend"`, `case 1:` through `case 5:` -> `"Workday"`, `default:` -> `"Unknown"`).
+2. Write `string TierLabel(int points)` using a `switch` expression:
+   - `>= 1000 => "Gold"`
+   - `>= 500 and < 1000 => "Silver"`
+   - `>= 0 => "Bronze"`
+   - `_ => "Invalid"`
+3. Print `$"{DayType(6)} | {DayType(2)} | {TierLabel(1200)} | {TierLabel(750)}"`.$cq$, $cq$Stack multiple `case` labels before a single `return` or `break;` in a `switch` statement, and use `switch { ... }` for the expression.$cq$, $cq$string DayType(int day)
+{
+    // Use a switch statement
+    return "";
+}
+
+string TierLabel(int points) => points switch
+{
+    // Complete switch expression arms
+    _ => "Invalid"
+};
+
+Console.WriteLine($"{DayType(6)} | {DayType(2)} | {TierLabel(1200)} | {TierLabel(750)}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints day types and tiers","value":"Weekend | Workday | Gold | Silver"},{"type":"expr","name":"Evaluates DayType and TierLabel correctly","value":"$call(\"DayType\", 8) === \"Unknown\" && $call(\"TierLabel\", 100) === \"Bronze\" && $call(\"TierLabel\", -5) === \"Invalid\""},{"type":"code","name":"Uses both switch statement and switch expression","value":"/\\bswitch\\s*\\([\\s\\S]*\\bswitch\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-loops$cq$, $cq$theory_practice$cq$, $cq$Loops: for, foreach, while, and do-while$cq$, $cq$C# supports four core loop constructs, plus `break` (exit loop) and `continue` (skip to next iteration):
+- `for (int i = 1; i <= 5; i++)` for index/counter loops.
+- `foreach (var item in items)` for iterating over collections or strings.
+- `while (cond)` for pre-checked condition loops.
+- `do { ... } while (cond);` when the body must run at least once.$cq$, $cq$1. Use a `for` loop from `1` to `10`, skipping even numbers with `continue` and stopping if `i > 7` with `break`, summing the remaining odd numbers (`1 + 3 + 5 + 7 = 16`) into `int oddSum`.
+2. Use a `foreach` loop over `new[] { "go", "c#", "rust" }` to count total characters into `int charTotal`.
+3. Use a `do-while` loop starting at `int runs = 0;` that increments `runs++` while `runs < 3`.
+4. Print `$"odd={oddSum} chars={charTotal} runs={runs}"`.$cq$, $cq$Inside the `for` loop: `if (i % 2 == 0) continue; if (i > 7) break; oddSum += i;`.$cq$, $cq$int oddSum = 0;
+int charTotal = 0;
+int runs = 0;
+
+// Write the for, foreach, and do-while loops
+
+Console.WriteLine($"odd={oddSum} chars={charTotal} runs={runs}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints loop results","value":"odd=16 chars=8 runs=3"},{"type":"expr","name":"Computes expected totals","value":"$var(\"oddSum\") === 16 && $var(\"charTotal\") === 8 && $var(\"runs\") === 3"},{"type":"code","name":"Uses for, foreach, do-while, continue, and break","value":"/\\bfor\\s*\\([\\s\\S]*\\bcontinue\\b[\\s\\S]*\\bbreak\\b[\\s\\S]*\\bforeach\\b[\\s\\S]*\\bdo\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$csharp-null-safety$cq$, $cq$theory_practice$cq$, $cq$Nullable Types and Null Safety$cq$, $cq$Modern C# makes nullability explicit with `?` and gives you concise operators to handle `null` safely:
+- `string? nickname = null;` and `int? retries = null;` allow `null` values.
+- **Null-conditional** `?.` skips the member/method if the receiver is `null` and evaluates to `null`: `nickname?.Trim()?.Length`.
+- **Null-coalescing** `??` supplies a fallback value: `nickname ?? "Guest"`.
+- **Null-coalescing assignment** `??=` assigns only if the target is currently `null`: `nickname ??= "Guest";`.$cq$, $cq$1. Declare `string? rawTag = "  devops  ";`, `string? emptyTag = null;`, and `int? maxRetries = null;`.
+2. Compute `int? len1 = rawTag?.Trim().Length;` and `int len2 = emptyTag?.Trim().Length ?? 0;`.
+3. Use `??=` to set `maxRetries ??= 3;` and `emptyTag ??= "default";`.
+4. Print `$"len1={len1} len2={len2} retries={maxRetries} tag={emptyTag}"`.$cq$, $cq$Combine `?.` and `??` in one expression for `len2`: `emptyTag?.Trim().Length ?? 0`.$cq$, $cq$string? rawTag = "  devops  ";
+string? emptyTag = null;
+int? maxRetries = null;
+
+// Compute len1, len2, apply ??=, and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints null-safe values","value":"len1=6 len2=0 retries=3 tag=default"},{"type":"expr","name":"Applies null-conditional and coalescing operators","value":"$var(\"len1\") === 6 && $var(\"len2\") === 0 && $var(\"maxRetries\") === 3 && $var(\"emptyTag\") === \"default\""},{"type":"code","name":"Uses ?., ??, and ??=","value":"/\\?\\.[\\s\\S]*\\?\\?[\\s\\S]*\\?\\?=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-csharp-access$cq$, $cq$mastery$cq$, $cq$Challenge: Access Gate Evaluator$cq$, $cq$Combine nullable strings, `?.`, `??`, `switch` expressions, and loops into a security **Access Gate Evaluator**.$cq$, $cq$Write `string EvaluateBadge(string? badge, int clearance)`:
+1. Normalize `badge` safely: `var code = badge?.Trim().ToUpper() ?? "NONE";`.
+2. If `code == "NONE"` or `clearance < 1`, return `"DENY"`.
+3. Use a `switch` expression on `(code, clearance)` (or nested `switch` on `code` and `clearance`):
+   - `"ADMIN"` with `clearance >= 3` -> `"FULL"`
+   - `"ADMIN"` with `clearance < 3` -> `"LIMITED"`
+   - `"STAFF"` with `clearance >= 2` -> `"STANDARD"`
+   - `_` -> `"GUEST"`
+4. Loop over `new string?[] { " admin ", null, "staff", "visitor" }` with `clearance = 3` (except pass `1` for `"visitor"` or test `EvaluateBadge(" admin ", 3)`, `EvaluateBadge(null, 3)`, `EvaluateBadge("staff", 2)`, `EvaluateBadge("visitor", 1)`). Store the 4 results and print them joined by `" | "`.$cq$, $cq$A tuple `switch` expression `(code, clearance) switch { ("ADMIN", >= 3) => "FULL", ... }` makes multi-value rules crystal clear.$cq$, $cq$string EvaluateBadge(string? badge, int clearance)
+{
+    // Normalize badge with ?. and ?? and evaluate access via switch expression
+    return "";
+}
+
+// Evaluate the 4 sample badges and print them joined by " | "$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Evaluates all 4 badge cases","value":"FULL | DENY | STANDARD | GUEST"},{"type":"expr","name":"Handles edge cases correctly","value":"$call(\"EvaluateBadge\", \"admin\", 1) === \"LIMITED\" && $call(\"EvaluateBadge\", \"staff\", 0) === \"DENY\""},{"type":"code","name":"Uses null-conditional, null-coalescing, and switch expression","value":"/\\?\\.[\\s\\S]*\\?\\?[\\s\\S]*\\bswitch\\s*\\{/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$csharp-collections$cq$, $cq$Collections and ValueTuples$cq$, $cq$## Collections and ValueTuples
+- Fixed-size arrays: `int[] nums = { 1, 2, 3 };` or `new[] { 1, 2, 3 }` with `.Length`.
+- Dynamic lists: `var list = new List<string> { "a", "b" };` with `.Add`, `.Remove`, `.RemoveAt`, `.Count`, and `.Contains`.
+- Dictionaries: `var map = new Dictionary<string, int> { ["a"] = 1 };` with `.Add`, `.ContainsKey`, `.TryGetValue(k, out var v)`, `.GetValueOrDefault`, `.Keys`, and `.Values`.
+- Unique sets: `var set = new HashSet<int> { 1, 2 };` where `.Add` returns `false` for duplicates.
+- ValueTuples: `(int Min, int Max) bounds = (1, 10);` — access `bounds.Min` or destructure with `var (min, max) = bounds;`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-arrays-lists$cq$, $cq$theory_practice$cq$, $cq$Arrays and List<T>$cq$, $cq$Use fixed-length **arrays** when size is known up front, and `List<T>` when elements grow or shrink dynamically:
+```csharp
+using System.Collections.Generic;
+
+int[] fixedNums = new[] { 10, 20, 30 };
+Console.WriteLine(fixedNums.Length); // 3
+
+var queue = new List<string> { "Alpha", "Beta" };
+queue.Add("Gamma");
+queue.Remove("Beta");
+queue.RemoveAt(0);
+```
+- Arrays expose `.Length`; `List<T>` exposes `.Count`, `.Add(...)`, `.Remove(...)`, `.RemoveAt(...)`, and `.Contains(...)`.$cq$, $cq$1. Create `int[] scores = new[] { 80, 90, 100 };` and store `int arrayLen = scores.Length;`.
+2. Create `var items = new List<string> { "Read", "Parse", "Save", "Clean" };`.
+3. Add `"Verify"` with `.Add`, remove `"Parse"` with `.Remove`, and remove index `0` (`"Read"`) with `.RemoveAt(0)`.
+4. Check `bool hasSave = items.Contains("Save");`.
+5. Print `$"arr={arrayLen} count={items.Count} hasSave={hasSave} items={string.Join(",", items)}"`.$cq$, $cq$After adding `"Verify"` and removing `"Parse"` and index `0`, `items` contains `["Save", "Clean", "Verify"]`.$cq$, $cq$using System.Collections.Generic;
+
+int[] scores = new[] { 80, 90, 100 };
+var items = new List<string> { "Read", "Parse", "Save", "Clean" };
+
+// Compute arrayLen, mutate items with Add/Remove/RemoveAt, check Contains, and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints array length and mutated List<T>","value":"arr=3 count=3 hasSave=True items=Save,Clean,Verify"},{"type":"expr","name":"Mutates List<T> accurately","value":"$var(\"arrayLen\") === 3 && $var(\"hasSave\") === true && $var(\"items\").length === 3 && $var(\"items\")[2] === \"Verify\""},{"type":"code","name":"Uses new[] array and List<T> methods","value":"/new\\[\\]\\s*\\{[\\s\\S]*\\.Add\\([\\s\\S]*\\.Remove\\([\\s\\S]*\\.RemoveAt\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-dicts-sets$cq$, $cq$theory_practice$cq$, $cq$Dictionary<K, V> and HashSet<T>$cq$, $cq$C# provides fast hash-based collections in `System.Collections.Generic`:
+- `Dictionary<TKey, TValue>` stores key-value pairs:
+  - `.Add(k, v)` or indexer `dict[k] = v`
+  - `.ContainsKey(k)`, `.TryGetValue(k, out var val)`, `.GetValueOrDefault(k, 0)`
+  - `.Keys` and `.Values`
+- `HashSet<T>` keeps unique elements only:
+  - `.Add(x)` returns `true` if inserted, `false` if already present
+  - `.Contains(x)`, `.Remove(x)`, `.Count`$cq$, $cq$1. Create `var stock = new Dictionary<string, int> { ["desk"] = 4 };`.
+2. Call `stock.Add("chair", 10);` and update `stock["desk"] = 6;`.
+3. Look up `"chair"` using `stock.TryGetValue("chair", out var chairQty)` and `"lamp"` using `int lampQty = stock.GetValueOrDefault("lamp", 0);`.
+4. Create `var tags = new HashSet<string> { "office", "wood" };` and call `bool addedDup = tags.Add("office");` and `tags.Add("sale");`.
+5. Print `$"keys={stock.Count} chair={chairQty} lamp={lampQty} tags={tags.Count} dup={addedDup}"`.$cq$, $cq$`stock.Count` is `2`, `tags.Count` is `3` (since `"office"` was already present), and `addedDup` is `False`.$cq$, $cq$using System.Collections.Generic;
+
+var stock = new Dictionary<string, int> { ["desk"] = 4 };
+var tags = new HashSet<string> { "office", "wood" };
+
+// Update stock, read TryGetValue and GetValueOrDefault, mutate HashSet, and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints dictionary and hashset summary","value":"keys=2 chair=10 lamp=0 tags=3 dup=False"},{"type":"expr","name":"Updates dictionary and deduplicates HashSet","value":"$var(\"stock\")[\"desk\"] === 6 && $var(\"chairQty\") === 10 && $var(\"lampQty\") === 0 && $var(\"tags\").length === 3 && $var(\"addedDup\") === false"},{"type":"code","name":"Uses TryGetValue, GetValueOrDefault, and HashSet","value":"/\\.TryGetValue\\([\\s\\S]*\\.GetValueOrDefault\\([\\s\\S]*HashSet</"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-tuples$cq$, $cq$theory_practice$cq$, $cq$ValueTuples and Destructuring$cq$, $cq$**ValueTuples** let a method return multiple named values without creating a separate class:
+```csharp
+(int Min, int Max) GetBounds(int[] values)
+{
+    return (values.Min(), values.Max());
+}
+
+var bounds = GetBounds(new[] { 4, 1, 9 });
+Console.WriteLine($"{bounds.Min}..{bounds.Max}");
+
+var (min, max) = GetBounds(new[] { 4, 1, 9 });
+```
+You can access named fields (`.Min`, `.Max`) or destructure cleanly with `var (min, max) = ...` (and `_` to discard unwanted elements).$cq$, $cq$1. Write a method `(int Min, int Max, int Count) Summarize(int[] nums)` that computes the minimum, maximum, and count (`nums.Length`) using a loop or LINQ and returns `(min, max, nums.Length)`.
+2. Call `var stats = Summarize(new[] { 12, 3, 25, 8 });`.
+3. Destructure `var (lo, hi, _) = stats;` (discarding `Count`).
+4. Print `$"Min={stats.Min} Max={stats.Max} Count={stats.Count} Destructured={lo}-{hi}"`.$cq$, $cq$Declare `(int Min, int Max, int Count) Summarize(int[] nums)` and return `(min, max, nums.Length);`.$cq$, $cq$// Write (int Min, int Max, int Count) Summarize(int[] nums)
+
+// Call Summarize, destructure with discard _, and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints named ValueTuple fields and destructured values","value":"Min=3 Max=25 Count=4 Destructured=3-25"},{"type":"expr","name":"Returns named ValueTuple from Summarize","value":"$call(\"Summarize\", [5, 1, 9]).Min === 1 && $call(\"Summarize\", [5, 1, 9]).Max === 9 && $call(\"Summarize\", [5, 1, 9]).Count === 3"},{"type":"code","name":"Uses named ValueTuple return and destructuring","value":"/\\(int\\s+Min\\s*,\\s*int\\s+Max\\s*,\\s*int\\s+Count\\)[\\s\\S]*var\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-csharp-collections$cq$, $cq$mastery$cq$, $cq$Recap: Order Basket Aggregator$cq$, $cq$Combine `List<T>`, `Dictionary<K, V>`, `HashSet<T>`, and ValueTuples into an **Order Basket Aggregator**.$cq$, $cq$Write `(int TotalQty, int UniqueItems, string TopItem) AggregateOrders(List<(string Item, int Qty)> orders)`:
+1. Accumulate total quantities per item in a `Dictionary<string, int> totals` (using `GetValueOrDefault`) and track unique item names in a `HashSet<string> unique`.
+2. Sum `TotalQty` across all orders, find `UniqueItems = unique.Count`, and determine `TopItem` (the item with the highest accumulated quantity).
+3. Return `(totalQty, unique.Count, topItem)`.
+4. Test with `new List<(string, int)> { ("pen", 2), ("book", 5), ("pen", 4), ("tape", 1) }`, destructure `var (total, uniq, top) = AggregateOrders(orders);`, and print `$"Total={total} Unique={uniq} Top={top}"`.$cq$, $cq$Use `totals[item] = totals.GetValueOrDefault(item, 0) + qty;` inside `foreach (var (item, qty) in orders)`.$cq$, $cq$using System.Collections.Generic;
+
+(int TotalQty, int UniqueItems, string TopItem) AggregateOrders(List<(string Item, int Qty)> orders)
+{
+    // Aggregate quantities with Dictionary and HashSet, then return ValueTuple
+    return (0, 0, "");
+}
+
+var orders = new List<(string Item, int Qty)>
+{
+    ("pen", 2),
+    ("book", 5),
+    ("pen", 4),
+    ("tape", 1)
+};
+var (total, uniq, top) = AggregateOrders(orders);
+Console.WriteLine($"Total={total} Unique={uniq} Top={top}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints aggregated basket totals","value":"Total=12 Unique=3 Top=pen"},{"type":"expr","name":"Stores expected total, uniq, and top","value":"$var(\"total\") === 12 && $var(\"uniq\") === 3 && $var(\"top\") === \"pen\""},{"type":"code","name":"Uses ValueTuple, Dictionary, and HashSet","value":"/\\(int\\s+TotalQty[\\s\\S]*Dictionary<[\\s\\S]*HashSet</"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$csharp-methods-linq$cq$, $cq$Methods, Lambdas, and LINQ$cq$, $cq$## Methods, Lambdas, and LINQ
+- Expression-bodied methods: `int Double(int x) => x * 2;`.
+- Support default parameters (`int step = 1`), named arguments (`Log(level: "WARN")`), and `params int[] values`.
+- Lambdas: `x => x * 2` or `(a, b) => a + b`, stored in `Func<...>` or `Action<...>` delegates.
+- LINQ queries: `.Where(...)`, `.Select(...)`, `.OrderBy(...)`, `.OrderByDescending(...)`, `.ToList()`.
+- LINQ summaries & grouping: `.FirstOrDefault(...)`, `.Any(...)`, `.All(...)`, `.Count(...)`, `.Sum(...)`, `.Aggregate(...)`, `.GroupBy(...)`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-methods$cq$, $cq$theory_practice$cq$, $cq$Methods, Expression Bodies, and params$cq$, $cq$C# methods support:
+- **Expression bodies** (`=>`) for concise single-expression functions: `int Square(int x) => x * x;`
+- **Default parameters** (`int step = 1`) and **named arguments** (`FormatTag("api", upper: true)`)
+- **`params` arrays** to accept a variable number of arguments: `int SumAll(params int[] nums)`$cq$, $cq$1. Write an expression-bodied method `int Multiply(int a, int b = 2) => a * b;`.
+2. Write `string FormatBadge(string name, string prefix = "USR", bool upper = false)` that returns `$"{prefix}:{text}"` where `text` is `upper ? name.ToUpper() : name`.
+3. Write `int SumAll(params int[] numbers)` that returns the sum of all passed numbers.
+4. Print `$"{Multiply(5)}|{Multiply(a: 3, b: 4)}|{FormatBadge("ada", upper: true)}|{SumAll(2, 4, 6, 8)}"`.$cq$, $cq$Call `FormatBadge("ada", upper: true)` using the named argument `upper:` so `prefix` stays `"USR"`.$cq$, $cq$// Define Multiply, FormatBadge, and SumAll
+
+// Print the formatted output line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints results of default, named, and params calls","value":"10|12|USR:ADA|20"},{"type":"expr","name":"Evaluates methods with various arguments","value":"$call(\"Multiply\", 7) === 14 && $call(\"SumAll\", 1, 2, 3) === 6"},{"type":"code","name":"Uses expression body, named argument, and params","value":"/=>[\\s\\S]*\\bparams\\s+int\\[\\][\\s\\S]*upper:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-methods-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-lambdas$cq$, $cq$theory_practice$cq$, $cq$Lambdas and Higher-Order Functions$cq$, $cq$In C#, **lambda expressions** use `=>` to define inline functions:
+- Single parameter: `x => x * 2`
+- Multiple parameters: `(a, b) => a + b`
+- Block body: `x => { var y = x + 1; return y * 2; }`
+You can pass lambdas into methods typed with `Func<T, TResult>` (returns a value) or `Action<T>` (returns `void`).$cq$, $cq$1. Write a helper `List<int> ApplyAll(List<int> items, Func<int, int> transform)` that returns a new `List<int>` containing `transform(x)` for each `x` in `items`.
+2. Write `int Combine(int a, int b, Func<int, int, int> op) => op(a, b);`.
+3. Create `var nums = new List<int> { 1, 2, 3, 4 };` and call `var doubled = ApplyAll(nums, x => x * 2);`.
+4. Compute `int total = Combine(10, 5, (a, b) => a + b);`.
+5. Print `$"doubled={string.Join(",", doubled)} total={total}"`.$cq$, $cq$Inside `ApplyAll`, create `var result = new List<int>();`, loop over `items`, call `result.Add(transform(x));`, and return `result`.$cq$, $cq$using System;
+using System.Collections.Generic;
+
+// Define ApplyAll and Combine
+
+var nums = new List<int> { 1, 2, 3, 4 };
+// Call ApplyAll with x => x * 2 and Combine with (a, b) => a + b$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints transformed list and combined total","value":"doubled=2,4,6,8 total=15"},{"type":"expr","name":"Applies higher-order lambdas","value":"$var(\"doubled\").join(\",\") === \"2,4,6,8\" && $var(\"total\") === 15"},{"type":"code","name":"Uses Func delegates and lambda expressions","value":"/\\bFunc<[\\s\\S]*=>[\\s\\S]*\\(a,\\s*b\\)\\s*=>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-methods-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-linq-basics$cq$, $cq$theory_practice$cq$, $cq$LINQ: Where, Select, and OrderBy$cq$, $cq$**LINQ** (`System.Linq`) lets you compose readable data pipelines over any array, `List<T>`, or `HashSet<T>`:
+- `.Where(pred)` keeps items matching a condition.
+- `.Select(proj)` transforms each item.
+- `.OrderBy(key)` / `.OrderByDescending(key)` sorts ascending or descending.
+- `.ToList()` materializes the sequence into a `List<T>`.$cq$, $cq$Given `var scores = new List<int> { 55, 92, 74, 88, 61, 95 };`:
+1. Use LINQ to keep scores `>= 70` (`.Where`), sort descending (`.OrderByDescending`), transform each to `$"S:{s}"` (`.Select`), and materialize with `.ToList()` into `var topLabels`.
+2. Also compute `var passing = scores.Where(s => s >= 70).OrderBy(s => s).ToList();`.
+3. Print `$"Top={string.Join(",", topLabels)} Pass={string.Join(",", passing)}"`.$cq$, $cq$Chain `.Where(s => s >= 70).OrderByDescending(s => s).Select(s => $"S:{s}").ToList()`.$cq$, $cq$using System.Collections.Generic;
+using System.Linq;
+
+var scores = new List<int> { 55, 92, 74, 88, 61, 95 };
+
+// Build topLabels and passing with LINQ, then print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered and sorted LINQ results","value":"Top=S:95,S:92,S:88,S:74 Pass=74,88,92,95"},{"type":"expr","name":"Materializes expected lists","value":"$var(\"passing\").join(\",\") === \"74,88,92,95\" && $var(\"topLabels\")[0] === \"S:95\""},{"type":"code","name":"Uses Where, OrderByDescending, OrderBy, Select, ToList","value":"/\\.Where\\([\\s\\S]*\\.OrderByDescending\\([\\s\\S]*\\.Select\\([\\s\\S]*\\.ToList\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-methods-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$csharp-linq-aggregates$cq$, $cq$theory_practice$cq$, $cq$LINQ: Aggregation, FirstOrDefault, and GroupBy$cq$, $cq$LINQ includes powerful aggregation and lookup operators:
+- `.FirstOrDefault(pred)` returns the first matching element or `null`/`default` if none match.
+- `.Any(pred)` and `.All(pred)` check predicates across elements.
+- `.Count(pred)`, `.Sum(selector)`, and `.Aggregate(seed, (acc, x) => ...)` reduce sequences.
+- `.GroupBy(keySelector)` groups items into buckets with `.Key` and sequence methods like `.Count()` / `.Sum()`.$cq$, $cq$Given `var nums = new List<int> { 3, 6, 9, 12 };` and `var words = new List<string> { "ant", "apple", "bat", "ball", "cat" };`:
+1. Compute `bool anyOver10 = nums.Any(n => n > 10);` and `bool allPos = nums.All(n => n > 0);`.
+2. Compute `int sum = nums.Sum();`, `int product = nums.Aggregate(1, (acc, n) => acc * n);`, and `string? firstB = words.FirstOrDefault(w => w.StartsWith("b"));`.
+3. Group `words` by `w => w[0]` using `.GroupBy(w => w[0])`, projecting each group to `$"{g.Key}:{g.Count()}"`, and `.ToList()` into `var groups`.
+4. Print `$"any={anyOver10} all={allPos} sum={sum} prod={product} firstB={firstB} groups={string.Join(",", groups)}"`.$cq$, $cq$Notice `nums.Aggregate(1, (acc, n) => acc * n)` multiplies `1 * 3 * 6 * 9 * 12 = 1944`.$cq$, $cq$using System.Collections.Generic;
+using System.Linq;
+
+var nums = new List<int> { 3, 6, 9, 12 };
+var words = new List<string> { "ant", "apple", "bat", "ball", "cat" };
+
+// Compute anyOver10, allPos, sum, product, firstB, groups, and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints LINQ aggregations and GroupBy summary","value":"any=True all=True sum=30 prod=1944 firstB=bat groups=a:2,b:2,c:1"},{"type":"expr","name":"Computes expected LINQ values","value":"$var(\"sum\") === 30 && $var(\"product\") === 1944 && $var(\"firstB\") === \"bat\""},{"type":"code","name":"Uses Any, All, Sum, Aggregate, FirstOrDefault, GroupBy","value":"/\\.Any\\([\\s\\S]*\\.All\\([\\s\\S]*\\.Aggregate\\([\\s\\S]*\\.FirstOrDefault\\([\\s\\S]*\\.GroupBy\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-methods-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-csharp-pipeline$cq$, $cq$mastery$cq$, $cq$Challenge: Telemetry LINQ Pipeline$cq$, $cq$Combine custom methods, lambdas, ValueTuples, and LINQ (`Where`, `OrderByDescending`, `GroupBy`, `Sum`, `FirstOrDefault`) into a **Telemetry LINQ Pipeline**.$cq$, $cq$Given `record Metric(string Service, int LatencyMs, bool Ok);`:
+1. Write `(int HealthyCount, int TotalLatency, string SlowestHealthy, List<string> ByService) Analyze(List<Metric> metrics)`:
+   - Filter healthy metrics (`m.Ok`) into `var healthy = metrics.Where(m => m.Ok).ToList();`.
+   - Compute `int totalLatency = healthy.Sum(m => m.LatencyMs);`.
+   - Find `string slowest = healthy.OrderByDescending(m => m.LatencyMs).FirstOrDefault()?.Service ?? "none";`.
+   - Group ALL `metrics` by `m.Service`, order groups by `g.Key`, and project each to `$"{g.Key}={g.Count(x => x.Ok)}/{g.Count()}"` into `List<string> byService`.
+   - Return `(healthy.Count, totalLatency, slowest, byService)`.
+2. Run `Analyze` on:
+   - `("auth", 40, true)`, `("auth", 90, false)`, `("api", 120, true)`, `("api", 60, true)`, `("db", 30, false)`
+3. Print `$"Healthy={res.HealthyCount} Sum={res.TotalLatency} Slowest={res.SlowestHealthy} Services={string.Join(",", res.ByService)}"`.$cq$, $cq$Inside `.GroupBy(m => m.Service).OrderBy(g => g.Key)`, each group `g` supports `g.Count(x => x.Ok)` and `g.Count()`.$cq$, $cq$using System.Collections.Generic;
+using System.Linq;
+
+record Metric(string Service, int LatencyMs, bool Ok);
+
+(int HealthyCount, int TotalLatency, string SlowestHealthy, List<string> ByService) Analyze(List<Metric> metrics)
+{
+    // Build the LINQ pipeline and return the summary tuple
+    return (0, 0, "none", new List<string>());
+}
+
+var data = new List<Metric>
+{
+    new("auth", 40, true),
+    new("auth", 90, false),
+    new("api", 120, true),
+    new("api", 60, true),
+    new("db", 30, false)
+};
+var res = Analyze(data);
+Console.WriteLine($"Healthy={res.HealthyCount} Sum={res.TotalLatency} Slowest={res.SlowestHealthy} Services={string.Join(",", res.ByService)}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints pipeline analysis","value":"Healthy=3 Sum=220 Slowest=api Services=api=2/2,auth=1/2,db=0/1"},{"type":"expr","name":"Computes expected pipeline tuple","value":"$var(\"res\").HealthyCount === 3 && $var(\"res\").TotalLatency === 220 && $var(\"res\").SlowestHealthy === \"api\""},{"type":"code","name":"Uses Where, Sum, OrderByDescending, FirstOrDefault, and GroupBy","value":"/\\.Where\\([\\s\\S]*\\.Sum\\([\\s\\S]*\\.OrderByDescending\\([\\s\\S]*\\.GroupBy\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-methods-linq$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$csharp-oop$cq$, $cq$Classes, Structs, and Records$cq$, $cq$## Classes, Structs, and Records
+- Classes combine state and behavior with constructors (`this(...)`), auto-properties (`{ get; set; }`, `{ get; private set; }`), and computed properties (`=>`).
+- `struct` defines a lightweight value type that copies on assignment.
+- `record User(string Name, int Age);` gives value-based `==` equality, clean `ToString()`, and non-destructive `with` copies: `u with { Age = 31 }`.
+- Inheritance uses `virtual` on base methods, `override` on subclasses, `base(...)` for constructors, and `abstract class` for shared contracts.
+- `static` members belong to the type itself (`Counter.Total`), not individual instances.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-classes-props$cq$, $cq$theory_practice$cq$, $cq$Classes, Constructors, and Properties$cq$, $cq$A `class` groups data and behavior together with constructors and properties:
+- Auto-properties: `public string Name { get; set; }`, or read-only from outside with `{ get; private set; }`
+- Computed properties: `public bool IsLow => Stock < 5;`
+- Constructors initialize fields/properties using `this`:
+```csharp
+public class Wallet
+{
+    public string Owner { get; }
+    public decimal Balance { get; private set; }
+    public bool IsEmpty => Balance == 0m;
+
+    public Wallet(string owner, decimal initial = 0m)
+    {
+        this.Owner = owner;
+        Balance = initial;
+    }
+
+    public void Deposit(decimal amount) => Balance += amount;
+}
+```$cq$, $cq$1. Define `class BankAccount`:
+   - `public string Owner { get; }`
+   - `public decimal Balance { get; private set; }`
+   - Computed property `public bool IsOverdrawn => Balance < 0m;`
+   - Constructor `public BankAccount(string owner, decimal initial = 0m)` setting `this.Owner = owner;` and `Balance = initial;`.
+   - `public void Deposit(decimal amount)` adding `amount` to `Balance`.
+   - `public bool Withdraw(decimal amount)`: if `amount > Balance`, return `false`; otherwise subtract `amount` and return `true`.
+2. Create `var acct = new BankAccount("Ada", 100m);`, deposit `50m`, withdraw `30m`, and store `bool blocked = acct.Withdraw(200m);`.
+3. Print `$"{acct.Owner}:{acct.Balance} overdrawn={acct.IsOverdrawn} blocked={blocked}"`.$cq$, $cq$Use `{ get; private set; }` for `Balance` so external code reads it cleanly while `Deposit` and `Withdraw` update it internally.$cq$, $cq$class BankAccount
+{
+    // Add Owner, Balance, IsOverdrawn, constructor, Deposit, and Withdraw
+}
+
+var acct = new BankAccount("Ada", 100m);
+// Deposit 50m, withdraw 30m, attempt withdrawing 200m, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints updated account state","value":"Ada:120 overdrawn=False blocked=False"},{"type":"expr","name":"Updates Balance and blocks overdraft","value":"$var(\"acct\").Owner === \"Ada\" && $var(\"acct\").Balance === 120 && $var(\"blocked\") === false"},{"type":"code","name":"Uses private set, computed property =>, and this","value":"/\\{\\s*get;\\s*private\\s+set;\\s*\\}[\\s\\S]*=>[\\s\\S]*\\bthis\\./"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-records-structs$cq$, $cq$theory_practice$cq$, $cq$Records, with Expressions, and Structs$cq$, $cq$C# offers two specialized types for data modeling:
+- **`record`**: reference type with **value-based equality** (`==`), readable `ToString()`, and non-destructive `with` copies:
+  ```csharp
+  record User(string Name, int Age);
+  var u1 = new User("Alice", 30);
+  var u2 = u1 with { Age = 31 };
+  ```
+- **`struct`**: lightweight **value type** that copies its fields when assigned to another variable:
+  ```csharp
+  struct Point
+  {
+      public int X;
+      public int Y;
+      public Point(int x, int y) { X = x; Y = y; }
+  }
+  ```$cq$, $cq$1. Define positional `record User(string Name, int Age);`.
+2. Create `var u1 = new User("Alice", 30);`, `var u2 = u1 with { Age = 31 };`, and `var u3 = new User("Alice", 30);`.
+3. Check `bool sameValue = u1 == u3;`.
+4. Define `struct GridPoint` with `public int X;`, `public int Y;`, and constructor `public GridPoint(int x, int y)`.
+5. Create `var p1 = new GridPoint(2, 5);`, assign `var p2 = p1;`, set `p2.X = 99;`.
+6. Print `$"{u1} | {u2} | eq={sameValue} | p1={p1.X},{p1.Y} p2={p2.X},{p2.Y}"`.$cq$, $cq$Because `GridPoint` is a `struct`, mutating `p2.X = 99` leaves `p1.X` as `2`.$cq$, $cq$// Define record User and struct GridPoint
+
+// Create u1, u2 (using with), u3, p1, p2, and print the formatted line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints record ToString, equality, and struct copy semantics","value":"User { Name = Alice, Age = 30 } | User { Name = Alice, Age = 31 } | eq=True | p1=2,5 p2=99,5"},{"type":"expr","name":"Preserves value equality on records and value copy on structs","value":"$var(\"sameValue\") === true && $var(\"p1\").X === 2 && $var(\"p2\").X === 99 && $var(\"u2\").Age === 31"},{"type":"code","name":"Uses record, struct, and with expression","value":"/\\brecord\\s+User\\b[\\s\\S]*\\bstruct\\s+GridPoint\\b[\\s\\S]*\\bwith\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-inheritance$cq$, $cq$theory_practice$cq$, $cq$Inheritance: virtual, override, base, and abstract$cq$, $cq$Use inheritance in C# to share common state and customize behavior in subclasses:
+- `abstract class` cannot be instantiated directly and can declare `abstract` members that subclasses must `override`.
+- Base methods marked `virtual` can be customized with `override` (and can call `base.Method()`).
+- Subclass constructors chain to a base constructor with `: base(...)`.$cq$, $cq$1. Define `abstract class Notifier`:
+   - `public string Channel { get; }`
+   - Constructor `protected Notifier(string channel) { Channel = channel; }`
+   - `public virtual string Prefix() => $"[{Channel}]";`
+   - `public abstract string Format(string message);`
+2. Define `class EmailNotifier : Notifier`:
+   - Constructor `public EmailNotifier(string address) : base("EMAIL")` storing `public string Address { get; }`
+   - Override `Prefix()` to return `$"{base.Prefix()}->{Address}"`
+   - Override `Format(string message)` to return `$"{Prefix()}: {message}"`
+3. Create `var mail = new EmailNotifier("ops@acme.dev");` and print `mail.Format("Deploy ok")`.$cq$, $cq$Inside `EmailNotifier`, call `base.Prefix()` inside `override string Prefix()` to extend the base prefix.$cq$, $cq$// Define abstract class Notifier and subclass EmailNotifier
+
+var mail = new EmailNotifier("ops@acme.dev");
+Console.WriteLine(mail.Format("Deploy ok"));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Formats notification using base and override","value":"[EMAIL]->ops@acme.dev: Deploy ok"},{"type":"expr","name":"Calls overridden methods on subclass","value":"$var(\"mail\").Channel === \"EMAIL\" && $var(\"mail\").Address === \"ops@acme.dev\""},{"type":"code","name":"Uses abstract class and virtual","value":"/\\babstract\\s+class\\b[\\s\\S]*\\bvirtual\\b/"},{"type":"code","name":"Uses base constructor and override","value":"/:\\s*base\\s*\\([\\s\\S]*\\boverride\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$csharp-static$cq$, $cq$theory_practice$cq$, $cq$Static Members and Static Classes$cq$, $cq$Members marked `static` belong to the **type itself**, shared across all instances:
+- `public static int CreatedCount { get; private set; }` tracks instances across calls.
+- A `static class` (like `Math` or a custom `IdGenerator`) holds only `static` members and cannot be instantiated.$cq$, $cq$1. Define `static class SlugHelper` with `public static string Normalize(string text) => text.Trim().ToLower().Replace(" ", "-");`.
+2. Define `class Ticket`:
+   - `public static int TotalCreated = 0;`
+   - `public int Id { get; }` and `public string Slug { get; }`
+   - Constructor `public Ticket(string title)` that increments `TotalCreated++`, assigns `Id = TotalCreated`, and sets `Slug = SlugHelper.Normalize(title)`.
+3. Create `var t1 = new Ticket("  Fix Bug ");` and `var t2 = new Ticket("Add Tests");`.
+4. Print `$"count={Ticket.TotalCreated} t1={t1.Id}:{t1.Slug} t2={t2.Id}:{t2.Slug}"`.$cq$, $cq$Access `TotalCreated` via `Ticket.TotalCreated` and call `SlugHelper.Normalize(title)` inside the `Ticket` constructor.$cq$, $cq$// Define static class SlugHelper and class Ticket
+
+// Create t1 and t2, then print Ticket.TotalCreated and both tickets$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints static counter and normalized slugs","value":"count=2 t1=1:fix-bug t2=2:add-tests"},{"type":"expr","name":"Increments static counter across instances","value":"$var(\"t1\").Id === 1 && $var(\"t2\").Id === 2 && $var(\"t1\").Slug === \"fix-bug\""},{"type":"code","name":"Uses static class and static counter","value":"/\\bstatic\\s+class\\s+SlugHelper\\b[\\s\\S]*\\bstatic\\s+int\\s+TotalCreated\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-csharp-oop$cq$, $cq$mastery$cq$, $cq$Recap: Catalog Pricing Engine$cq$, $cq$Unite `record` + `with`, `virtual`/`override`, `static` helpers, and computed properties into a **Catalog Pricing Engine**.$cq$, $cq$1. Define `record Product(string Sku, string Name, decimal Price)`:
+   - Computed property `public string Tag => $"[{Sku}] {Name}";`.
+2. Define `class PricingRule`:
+   - `public static decimal DefaultTax = 0.10m;`
+   - `public virtual decimal Apply(Product p) => p.Price;`
+3. Define `class DiscountRule : PricingRule`:
+   - `public decimal Rate { get; }`
+   - Constructor `public DiscountRule(decimal rate) { Rate = rate; }`
+   - `public override decimal Apply(Product p) => p.Price * (1m - Rate);`
+4. Create `var baseItem = new Product("KB-1", "Keyboard", 100m);` and `var upgraded = baseItem with { Price = 120m };`.
+5. Use `PricingRule rule = new DiscountRule(0.25m);` to compute `decimal finalPrice = rule.Apply(upgraded);`.
+6. Print `$"{upgraded.Tag} final={finalPrice} tax={finalPrice * PricingRule.DefaultTax}"`.$cq$, $cq$With `upgraded.Price = 120m` and a `0.25m` discount, `finalPrice` is `90.00` and `tax` is `9.000`.$cq$, $cq$// Define record Product, class PricingRule, and class DiscountRule
+
+var baseItem = new Product("KB-1", "Keyboard", 100m);
+// Create upgraded with 'with', apply DiscountRule(0.25m), and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints discounted product and tax","value":"[KB-1] Keyboard final=90 tax=9"},{"type":"expr","name":"Computes expected price via polymorphism","value":"$var(\"upgraded\").Price === 120 && $var(\"finalPrice\") === 90"},{"type":"code","name":"Uses record, static, virtual, and override","value":"/\\brecord\\s+Product\\b[\\s\\S]*\\bstatic\\b[\\s\\S]*\\bvirtual\\b[\\s\\S]*\\boverride\\b/"},{"type":"code","name":"Uses with expression","value":"/\\bwith\\s*\\{/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$csharp-types-generics$cq$, $cq$Interfaces, Enums, Generics, and Patterns$cq$, $cq$## Interfaces, Enums, Generics, and Patterns
+- `interface ISummarizable { string Summary(); }` defines a contract that any `class`, `record`, or `struct` can implement.
+- `enum Priority { Low = 1, Medium = 2, High = 3 }` models fixed named constants cleanly.
+- Generic classes (`class Box<T>`) and generic methods (`T FirstOrNew<T>(...)`) reuse logic across types safely.
+- Pattern matching checks types and binds variables inline: `if (shape is Circle c)` or `shape switch { Circle c => ..., _ => ... }`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-interfaces$cq$, $cq$theory_practice$cq$, $cq$Interfaces and Polymorphism$cq$, $cq$An `interface` defines a contract of methods and properties that unrelated `class` or `record` types can implement:
+```csharp
+interface IExportable
+{
+    string Export();
+}
+
+record Note(string Title) : IExportable
+{
+    public string Export() => $"# {Title}";
+}
+```
+A single class or record can implement multiple interfaces (`: IIdentifiable, IExportable`), and callers can store any implementing object in a `List<IExportable>`.$cq$, $cq$1. Define `interface IReportable { string Summary(); }`.
+2. Define `record BuildStep(string Name, int Seconds) : IReportable` implementing `public string Summary() => $"{Name} ({Seconds}s)";`.
+3. Define `class AlertEvent : IReportable` with constructor `public AlertEvent(string code)` and `public string Summary() => $"ALERT:{code}";`.
+4. Store `var items = new List<IReportable> { new BuildStep("Compile", 4), new AlertEvent("DISK_FULL") };`.
+5. Use LINQ `.Select(i => i.Summary())` and `string.Join(" | ", ...)` to print `Compile (4s) | ALERT:DISK_FULL`.$cq$, $cq$Both `BuildStep` and `AlertEvent` share `IReportable`, so `List<IReportable>` can hold both and call `.Summary()` polymorphically.$cq$, $cq$using System.Collections.Generic;
+using System.Linq;
+
+// Define interface IReportable, record BuildStep, and class AlertEvent
+
+// Store both in List<IReportable> and print joined summaries$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints polymorphic interface summaries","value":"Compile (4s) | ALERT:DISK_FULL"},{"type":"expr","name":"Stores two distinct types under IReportable","value":"$var(\"items\").length === 2"},{"type":"code","name":"Defines interface IReportable and implements it twice","value":"/\\binterface\\s+IReportable\\b[\\s\\S]*:\\s*IReportable[\\s\\S]*:\\s*IReportable/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-enums$cq$, $cq$theory_practice$cq$, $cq$Enums and Numeric Values$cq$, $cq$An `enum` defines a closed set of named constants backed by integers:
+```csharp
+enum Severity
+{
+    Low = 1,
+    Medium = 2,
+    High = 3
+}
+```
+- Cast to `int` with `(int)Severity.High` (`3`).
+- Use `enum` values in `switch` expressions for exhaustive, readable branching.$cq$, $cq$1. Define `enum OrderState { Pending = 1, Shipped = 2, Delivered = 3 }`.
+2. Write `string NextAction(OrderState state)` using a `switch` expression:
+   - `OrderState.Pending => "Pack"`
+   - `OrderState.Shipped => "Track"`
+   - `OrderState.Delivered => "Archive"`
+   - `_ => "Unknown"`
+3. Declare `var current = OrderState.Shipped;` and `int code = (int)current;`.
+4. Print `$"{current}({code})->{NextAction(current)}"`.$cq$, $cq$Cast an enum to its underlying integer with `(int)current`.$cq$, $cq$// Define enum OrderState and method NextAction
+
+var current = OrderState.Shipped;
+// Compute code and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints enum name, integer code, and next action","value":"Shipped(2)->Track"},{"type":"expr","name":"Casts enum and maps states","value":"$var(\"code\") === 2 && $call(\"NextAction\", $var(\"current\")) === \"Track\""},{"type":"code","name":"Uses enum with switch expression and (int) cast","value":"/\\benum\\s+OrderState\\b[\\s\\S]*\\bswitch\\s*\\{[\\s\\S]*\\(int\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-generics$cq$, $cq$theory_practice$cq$, $cq$Generics: Classes and Methods$cq$, $cq$**Generics** (`<T>`) let you write reusable, type-safe classes and methods without duplicating code for every type:
+```csharp
+class Box<T>
+{
+    public T Value { get; }
+    public Box(T value) { Value = value; }
+}
+
+T PickFirst<T>(List<T> items, T fallback) => items.Count > 0 ? items[0] : fallback;
+```
+You can also constrain type parameters with `where T : class` or `where T : IEntity`.$cq$, $cq$1. Define `class ResultBox<T>`:
+   - `public bool Ok { get; }`
+   - `public T? Value { get; }`
+   - `public ResultBox(bool ok, T? value)`
+   - `public T OrElse(T fallback) => Ok && Value != null ? Value : fallback;`
+2. Write a generic method `T FirstOrFallback<T>(List<T> items, T fallback)` returning `items.Count > 0 ? items[0] : fallback`.
+3. Create `var numBox = new ResultBox<int>(true, 42);` and `var emptyBox = new ResultBox<string>(false, null);`.
+4. Call `var pick = FirstOrFallback(new List<string>(), "none");`.
+5. Print `$"{numBox.OrElse(0)}|{emptyBox.OrElse("fallback")}|{pick}"`.$cq$, $cq$Notice `ResultBox<T>` works identically for `int` (`numBox`) and `string` (`emptyBox`)!$cq$, $cq$using System.Collections.Generic;
+
+// Define generic ResultBox<T> and FirstOrFallback<T>
+
+// Test with int and string, then print the formatted result$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints generic box and method results","value":"42|fallback|none"},{"type":"expr","name":"Evaluates generic class and method","value":"$var(\"pick\") === \"none\" && $var(\"numBox\").Value === 42"},{"type":"code","name":"Uses generic <T> on both class and method","value":"/\\bclass\\s+ResultBox<T>[\\s\\S]*FirstOrFallback<T>/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$csharp-pattern-matching$cq$, $cq$theory_practice$cq$, $cq$Pattern Matching with is and switch$cq$, $cq$C# **pattern matching** checks types, nullability, and properties cleanly while binding typed variables inline:
+- Null check: `if (input is not null)`
+- Type pattern: `if (shape is Circle c)` binds `c` as `Circle`
+- Switch expression over types & properties:
+  ```csharp
+  double Area(IShape shape) => shape switch
+  {
+      Circle c => 3.14 * c.Radius * c.Radius,
+      Rect { Width: > 0, Height: > 0 } r => r.Width * r.Height,
+      _ => 0
+  };
+  ```$cq$, $cq$1. Define `interface IShape { }` and two records: `record Circle(double Radius) : IShape;` and `record Rect(double Width, double Height) : IShape;`.
+2. Write `double CalcArea(IShape? shape)` using a `switch` expression:
+   - `Circle c => Math.Round(3.14 * c.Radius * c.Radius, 2)`
+   - `Rect r => r.Width * r.Height`
+   - `null => 0`
+   - `_ => 0`
+3. Also write `string Describe(object obj)`: if `obj is Circle c`, return `$"Circle r={c.Radius}"`; else if `obj is string s`, return `$"Text({s.Length})"`; else return `"Other"`.
+4. Print `$"{CalcArea(new Circle(2))}|{CalcArea(new Rect(3, 5))}|{CalcArea(null)}|{Describe("hi")}"`.$cq$, $cq$Use `is` type patterns inside `Describe` and type patterns inside the `switch` expression in `CalcArea`.$cq$, $cq$using System;
+
+interface IShape { }
+record Circle(double Radius) : IShape;
+record Rect(double Width, double Height) : IShape;
+
+// Implement CalcArea and Describe using pattern matching
+
+Console.WriteLine($"{CalcArea(new Circle(2))}|{CalcArea(new Rect(3, 5))}|{CalcArea(null)}|{Describe("hi")}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints pattern-matched areas and description","value":"12.56|15|0|Text(2)"},{"type":"expr","name":"Matches Circle, Rect, null, and string","value":"$call(\"CalcArea\", null) === 0 && $call(\"Describe\", \"code\") === \"Text(4)\""},{"type":"code","name":"Uses type switch expression and is pattern","value":"/\\bswitch\\s*\\{[\\s\\S]*Circle\\s+c\\s*=>[\\s\\S]*\\bis\\s+Circle\\s+c/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$csharp-errors$cq$, $cq$Exceptions and Defensive Validation$cq$, $cq$## Exceptions and Defensive Validation
+- Guard invalid inputs early with `throw new ArgumentException("...")`, `InvalidOperationException`, or `KeyNotFoundException`.
+- Catch specific exceptions first, then broader `Exception ex`, using `ex.Message` for diagnostics.
+- `finally` always runs whether an exception was thrown or not.
+- Define custom domain exceptions by inheriting from `Exception`: `public class DomainException(string message) : Exception(message);`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-try-catch$cq$, $cq$theory_practice$cq$, $cq$try, catch, finally, and Standard Exceptions$cq$, $cq$C# uses `try` / `catch` / `finally` and `throw` to handle runtime errors cleanly:
+- `ArgumentException` for invalid arguments
+- `InvalidOperationException` when an object's state prevents an operation
+- `KeyNotFoundException` when a dictionary key is missing
+- Read `ex.Message` to inspect the error description, and use `finally` for cleanup that must always run.$cq$, $cq$1. Write `int LookupPort(Dictionary<string, int> ports, string service)`:
+   - If `string.IsNullOrWhiteSpace(service)`, `throw new ArgumentException("Service name required");`.
+   - If `!ports.TryGetValue(service, out var port)`, `throw new KeyNotFoundException($"Unknown service: {service}");`.
+   - Return `port`.
+2. Create `var ports = new Dictionary<string, int> { ["http"] = 80, ["https"] = 443 };`.
+3. Call `LookupPort(ports, "ssh")` inside `try / catch (KeyNotFoundException ex) / finally` — print `$"Missing: {ex.Message}"` in `catch` and `"Cleanup"` in `finally`.
+4. Also catch `ArgumentException` when calling `LookupPort(ports, " ")` and print `$"BadArg: {ex.Message}"`.$cq$, $cq$Place specific `catch (ArgumentException ex)` and `catch (KeyNotFoundException ex)` blocks before any general `catch (Exception ex)` block.$cq$, $cq$using System;
+using System.Collections.Generic;
+
+int LookupPort(Dictionary<string, int> ports, string service)
+{
+    // Validate service and look up port or throw KeyNotFoundException
+    return 0;
+}
+
+var ports = new Dictionary<string, int> { ["http"] = 80, ["https"] = 443 };
+
+// Test LookupPort(ports, "ssh") with try/catch/finally and LookupPort(ports, " ") with try/catch$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches KeyNotFoundException, runs finally, and catches ArgumentException","value":"Missing: Unknown service: ssh\\nCleanup\\nBadArg: Service name required"},{"type":"expr","name":"Returns port for valid service","value":"$call(\"LookupPort\", { http: 80 }, \"http\") === 80"},{"type":"code","name":"Uses ArgumentException, KeyNotFoundException, catch, and finally","value":"/\\bArgumentException\\b[\\s\\S]*\\bKeyNotFoundException\\b[\\s\\S]*\\bfinally\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-custom-exceptions$cq$, $cq$theory_practice$cq$, $cq$Custom Exception Subclasses$cq$, $cq$For domain-specific failures, subclass `Exception` and forward the message to `: base(message)`:
+```csharp
+class InsufficientFundsException : Exception
+{
+    public decimal Shortfall { get; }
+
+    public InsufficientFundsException(decimal shortfall)
+        : base($"Short by {shortfall}")
+    {
+        Shortfall = shortfall;
+    }
+}
+```
+Callers can catch your custom type directly (`catch (InsufficientFundsException ex)`) or as a base `Exception`.$cq$, $cq$1. Define `class QuotaExceededException : Exception`:
+   - `public int Limit { get; }`
+   - Constructor `public QuotaExceededException(int limit) : base($"Quota limit {limit} exceeded")` storing `Limit = limit;`.
+2. Write `int ConsumeQuota(int used, int amount, int limit)`:
+   - If `amount <= 0`, `throw new InvalidOperationException("Amount must be positive");`.
+   - If `used + amount > limit`, `throw new QuotaExceededException(limit);`.
+   - Return `used + amount`.
+3. In `Program.cs`, test `ConsumeQuota(8, 5, 10)` inside `try / catch (QuotaExceededException ex)` and print `$"Caught({ex.Limit}): {ex.Message}"`.
+4. Also test `ConsumeQuota(2, 3, 10)` and print `$"Used={ok}"`.$cq$, $cq$Pass the message to `: base($"Quota limit {limit} exceeded")` in the `QuotaExceededException` constructor.$cq$, $cq$using System;
+
+// Define QuotaExceededException : Exception and ConsumeQuota
+
+// Test ConsumeQuota(8, 5, 10) in try/catch and ConsumeQuota(2, 3, 10)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches custom QuotaExceededException and prints valid usage","value":"Caught(10): Quota limit 10 exceeded\\nUsed=5"},{"type":"expr","name":"Returns updated quota when within limit","value":"$call(\"ConsumeQuota\", 4, 2, 10) === 6"},{"type":"code","name":"Subclasses Exception with base(message)","value":"/class\\s+QuotaExceededException\\s*:\\s*Exception[\\s\\S]*:\\s*base\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$mastery-csharp-validator$cq$, $cq$mastery$cq$, $cq$Challenge: Account Transfer Validator$cq$, $cq$Combine `class` encapsulation, custom `Exception` subclasses, standard `ArgumentException` / `InvalidOperationException`, and `try / catch / finally` into an **Account Transfer Validator**.$cq$, $cq$1. Define `class InsufficientFundsException : Exception` with constructor `public InsufficientFundsException(string message) : base(message) { }`.
+2. Define `class LedgerAccount`:
+   - `public string Id { get; }`
+   - `public decimal Balance { get; private set; }`
+   - Constructor `public LedgerAccount(string id, decimal initial)` validating `!string.IsNullOrWhiteSpace(id)` (else `throw new ArgumentException("Id required");`).
+   - `public void TransferTo(LedgerAccount target, decimal amount)`:
+     - If `target == null`, `throw new ArgumentException("Target required");`.
+     - If `amount <= 0m`, `throw new ArgumentException("Amount must be positive");`.
+     - If `target.Id == Id`, `throw new InvalidOperationException("Cannot transfer to self");`.
+     - If `amount > Balance`, `throw new InsufficientFundsException("Insufficient funds");`.
+     - Subtract `amount` from `Balance` and add `amount` to `target.Balance`.
+3. Create `var checking = new LedgerAccount("CHK", 100m);` and `var savings = new LedgerAccount("SAV", 50m);`.
+4. Transfer `40m` from `checking` to `savings`.
+5. Attempt transferring `200m` from `checking` to `savings` inside `try / catch (InsufficientFundsException ex) / finally` printing `$"Err: {ex.Message}"` and `"Audit complete"`.
+6. Print `$"CHK={checking.Balance} SAV={savings.Balance}"`.$cq$, $cq$Perform all four validation checks in `TransferTo` before mutating either account's `Balance` so failed transfers stay atomic.$cq$, $cq$using System;
+
+class InsufficientFundsException : Exception
+{
+    public InsufficientFundsException(string message) : base(message) { }
+}
+
+class LedgerAccount
+{
+    // Add Id, Balance, constructor, and TransferTo
+}
+
+var checking = new LedgerAccount("CHK", 100m);
+var savings = new LedgerAccount("SAV", 50m);
+// Perform valid transfer of 40m, catch failed transfer of 200m, and print balances$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches InsufficientFundsException and preserves atomic balances","value":"Err: Insufficient funds\\nAudit complete\\nCHK=60 SAV=90"},{"type":"expr","name":"Updates checking and savings accurately","value":"$var(\"checking\").Balance === 60 && $var(\"savings\").Balance === 90"},{"type":"code","name":"Uses custom exception, InvalidOperationException, and finally","value":"/InsufficientFundsException[\\s\\S]*InvalidOperationException[\\s\\S]*\\bfinally\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$csharp-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading in C#
+- Start in model files (`Models.cs`, `Entities.cs`) to inspect `enum`s, `record`s, computed properties, and interfaces.
+- Read service/repository files (`Pricing.cs`, `Repository.cs`, `OrderService.cs`) to trace validation, generics, and exceptions.
+- Read `Program.cs` last to see how objects, LINQ queries, and `try/catch` blocks compose the whole flow.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$csharp-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Catalog$cq$, $cq$When reading a multi-file C# project, inspect model files like `Models.cs` first to see which `record`s, computed properties, and methods are already available to `Program.cs`.$cq$, $cq$Read `Models.cs` and `Program.cs`, then complete `Program.cs`:
+1. Filter `catalog` to items where `p.Stock > 0` using `.Where(...)` into `var available`.
+2. Sum `TotalValue` across `available` using `.Sum(p => p.TotalValue)` into `decimal grandTotal`.
+3. Print `$"Available: {available.Count}, Value: {grandTotal}"`.$cq$, $cq$`Product` in `Models.cs` already defines the computed property `TotalValue => Price * Stock`.$cq$, $cq$==> Models.cs <==
+public record Product(string Name, decimal Price, int Stock)
+{
+    public decimal TotalValue => Price * Stock;
+}
+
+==> Program.cs <==
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+var catalog = new List<Product>
+{
+    new("Keyboard", 80m, 2),
+    new("Monitor", 300m, 0),
+    new("Mouse", 40m, 3)
+};
+
+// Filter in-stock products with Where, compute grandTotal with Sum, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"expr","name":"Computes available count and grandTotal","value":"$var(\"available\").length === 2 && $var(\"grandTotal\") === 280"},{"type":"code","name":"Uses LINQ Where and Sum","value":"/\\.Where\\([\\s\\S]*\\.Sum\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$csharp-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Pricing Service$cq$, $cq$Service files often encapsulate business rules with `enum`s, `Dictionary` lookups, and `switch` expressions so `Program.cs` stays concise and declarative.$cq$, $cq$Read `Pricing.cs` and complete `Program.cs`:
+1. Use `PricingEngine.GetQuote("PRO", CustomerTier.Vip)` into `var vipQuote`.
+2. Use `PricingEngine.GetQuote("STARTER", CustomerTier.Standard)` into `var starterQuote`.
+3. Print `$"VIP={vipQuote} STARTER={starterQuote}"`.$cq$, $cq$Notice `PricingEngine` is a `static class` with `GetQuote(string planCode, CustomerTier tier)`.$cq$, $cq$==> Pricing.cs <==
+using System.Collections.Generic;
+
+public enum CustomerTier
+{
+    Standard,
+    Vip
+}
+
+public static class PricingEngine
+{
+    private static readonly Dictionary<string, decimal> BaseRates = new()
+    {
+        ["STARTER"] = 20m,
+        ["PRO"] = 100m
+    };
+
+    public static decimal GetQuote(string planCode, CustomerTier tier)
+    {
+        decimal basePrice = BaseRates.GetValueOrDefault(planCode, 0m);
+        return tier switch
+        {
+            CustomerTier.Vip => basePrice * 0.8m,
+            _ => basePrice
+        };
+    }
+}
+
+==> Program.cs <==
+using System;
+
+// Call PricingEngine.GetQuote for ("PRO", Vip) and ("STARTER", Standard) and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints VIP and STARTER quotes","value":"VIP=80 STARTER=20"},{"type":"expr","name":"Stores expected quotes","value":"$var(\"vipQuote\") === 80 && $var(\"starterQuote\") === 20"},{"type":"code","name":"Calls PricingEngine.GetQuote with CustomerTier","value":"/PricingEngine\\.GetQuote\\([\\s\\S]*CustomerTier\\./"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$csharp-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading a Generic Repository$cq$, $cq$Larger C# apps combine an interface constraint (`IEntity`), a generic `Repository<T>`, and a `Program.cs` entry point across three files.$cq$, $cq$Read `Entities.cs` and `Repository.cs`, then complete `Program.cs`:
+1. Create `var repo = new Repository<Member>();`.
+2. Add `new Member(1, "Ada", true)`, `new Member(2, "Bob", false)`, and `new Member(3, "Cleo", true)` via `repo.Save(...)`.
+3. Find `var found = repo.FindById(2);` and `var activeNames = repo.All().Where(m => m.Active).Select(m => m.Name).ToList();`.
+4. Print `$"Found={found?.Name} Active={string.Join(",", activeNames)}"`.$cq$, $cq$`Repository<T>` exposes `.Save(T item)`, `.FindById(int id)`, and `.All()`.$cq$, $cq$==> Entities.cs <==
+public interface IEntity
+{
+    int Id { get; }
+}
+
+public record Member(int Id, string Name, bool Active) : IEntity;
+
+==> Repository.cs <==
+using System.Collections.Generic;
+using System.Linq;
+
+public class Repository<T> where T : IEntity
+{
+    private readonly List<T> _items = new();
+
+    public void Save(T item) => _items.Add(item);
+
+    public T? FindById(int id) => _items.FirstOrDefault(x => x.Id == id);
+
+    public List<T> All() => _items.ToList();
+}
+
+==> Program.cs <==
+using System;
+using System.Linq;
+
+var repo = new Repository<Member>();
+// Save 3 members, find id 2, filter Active names, and print$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints found member and active names","value":"Found=Bob Active=Ada,Cleo"},{"type":"expr","name":"Queries Repository<Member> accurately","value":"$var(\"found\").Name === \"Bob\" && $var(\"activeNames\").join(\",\") === \"Ada,Cleo\""},{"type":"code","name":"Uses Repository<Member>, FindById, and LINQ","value":"/Repository<Member>[\\s\\S]*\\.FindById\\([\\s\\S]*\\.Where\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$csharp-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading an Order Error Handler$cq$, $cq$Production C# services separate custom exceptions (`Exceptions.cs`), validation logic (`OrderService.cs`), and caller error recovery (`Program.cs`).$cq$, $cq$Read `Exceptions.cs` and `OrderService.cs`, then complete `Program.cs`:
+1. Create `var svc = new OrderService();` and add `"SKU-1"` with stock `3` (`svc.Stock["SKU-1"] = 3;`).
+2. Call `svc.PlaceOrder("SKU-1", 5)` inside `try / catch (OutOfStockException ex)` and print `$"OutOfStock: {ex.Message}"`.
+3. Call `int remaining = svc.PlaceOrder("SKU-1", 2);` and print `$"Remaining={remaining}"`.$cq$, $cq$Notice `OutOfStockException` is thrown when `qty > Stock[sku]` in `OrderService.PlaceOrder`.$cq$, $cq$==> Exceptions.cs <==
+using System;
+
+public class OutOfStockException : Exception
+{
+    public OutOfStockException(string sku, int requested, int available)
+        : base($"{sku} needs {requested}, only {available} left") { }
+}
+
+==> OrderService.cs <==
+using System;
+using System.Collections.Generic;
+
+public class OrderService
+{
+    public Dictionary<string, int> Stock { get; } = new();
+
+    public int PlaceOrder(string sku, int qty)
+    {
+        if (qty <= 0) throw new ArgumentException("Quantity must be positive");
+        if (!Stock.TryGetValue(sku, out var available)) throw new KeyNotFoundException($"Unknown SKU: {sku}");
+        if (qty > available) throw new OutOfStockException(sku, qty, available);
+        Stock[sku] = available - qty;
+        return Stock[sku];
+    }
+}
+
+==> Program.cs <==
+using System;
+
+var svc = new OrderService();
+svc.Stock["SKU-1"] = 3;
+
+// Catch OutOfStockException for qty 5, then place a valid order for qty 2$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches OutOfStockException and updates remaining stock","value":"OutOfStock: SKU-1 needs 5, only 3 left\\nRemaining=1"},{"type":"expr","name":"Updates stock after valid order","value":"$var(\"remaining\") === 1 && $var(\"svc\").Stock[\"SKU-1\"] === 1"},{"type":"code","name":"Catches OutOfStockException","value":"/catch\\s*\\(\\s*OutOfStockException\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$csharp-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$csharp-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `record` immutability (`with` expressions), `enum` states, and defensive exceptions.
+- Use `Dictionary.TryGetValue`, `int.TryParse`, `switch` expressions, and ValueTuples to build clean command processors.
+- Aggregate multi-type records with LINQ `GroupBy`, `Sum`, and `OrderByDescending`.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-csharp-inventory$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Record$cq$, $cq$Unite `record` immutability, `with` expressions, computed properties, and defensive exceptions into a **Warehouse Inventory** system.$cq$, $cq$1. Define `record StockItem(string Sku, string Name, int Qty, decimal UnitPrice)`:
+   - Computed property `public decimal TotalValue => Qty * UnitPrice;`
+   - `public StockItem Restock(int amount)`: if `amount <= 0`, `throw new ArgumentException("Invalid restock");`; return `this with { Qty = Qty + amount };`.
+   - `public StockItem Sell(int amount)`: if `amount <= 0`, `throw new ArgumentException("Invalid qty");`; if `amount > Qty`, `throw new InvalidOperationException("Out of stock");`; return `this with { Qty = Qty - amount };`.
+2. In `Program.cs`:
+   - Create `var initial = new StockItem("DK-1", "Desk", 5, 120m);`.
+   - Compute `var updated = initial.Restock(3).Sell(2);` (`Qty = 6`, `TotalValue = 720m`).
+   - Call `updated.Sell(20)` inside `try / catch (InvalidOperationException ex)` and print `$"Error: {ex.Message}"`.
+   - Compute `decimal diff = updated.TotalValue - initial.TotalValue;`.
+   - Print `$"Updated={updated.Qty} Initial={initial.Qty} Diff={diff}"`.$cq$, $cq$Use `this with { Qty = Qty + amount }` inside `Restock` and `this with { Qty = Qty - amount }` inside `Sell` so `initial` remains immutable.$cq$, $cq$using System;
+
+record StockItem(string Sku, string Name, int Qty, decimal UnitPrice)
+{
+    // Add TotalValue, Restock(int amount), and Sell(int amount)
+}
+
+var initial = new StockItem("DK-1", "Desk", 5, 120m);
+// Restock 3, sell 2, catch selling 20, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches Out of stock and preserves immutable record","value":"Error: Out of stock\\nUpdated=6 Initial=5 Diff=120"},{"type":"expr","name":"Keeps initial untouched and updates copy","value":"$var(\"initial\").Qty === 5 && $var(\"updated\").Qty === 6 && $var(\"diff\") === 120"},{"type":"code","name":"Uses record, with expression, and InvalidOperationException","value":"/\\brecord\\s+StockItem\\b[\\s\\S]*\\bwith\\s*\\{[\\s\\S]*InvalidOperationException/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-csharp-command-parser$cq$, $cq$mastery$cq$, $cq$Challenge: CLI Command Parser$cq$, $cq$Combine `enum`s, `switch` expressions, `int.TryParse`, `Dictionary<string, int>`, and ValueTuples to build a stateful **CLI Command Parser**.$cq$, $cq$1. Define `enum OpKind { Set, Add, Get, Unknown }`.
+2. Write `OpKind ParseOp(string raw)` using a `switch` expression on `raw.Trim().ToUpper()`:
+   - `"SET" => OpKind.Set`, `"ADD" => OpKind.Add`, `"GET" => OpKind.Get`, `_ => OpKind.Unknown`.
+3. Write `(int Applied, string LastOutput) ExecuteBatch(List<string> lines, Dictionary<string, int> store)`:
+   - Track `int applied = 0;` and `string last = "NONE";`.
+   - For each line: split on `' '` (`RemoveEmptyEntries`), determine `op = ParseOp(parts[0])`.
+   - If `op == OpKind.Set` and `parts.Length >= 3` and `int.TryParse(parts[2], out var v)`: set `store[parts[1]] = v; applied++;`.
+   - If `op == OpKind.Add` and `parts.Length >= 3` and `int.TryParse(parts[2], out var d)`: set `store[parts[1]] = store.GetValueOrDefault(parts[1], 0) + d; applied++;`.
+   - If `op == OpKind.Get` and `parts.Length >= 2`: set `last = store.TryGetValue(parts[1], out var val) ? $"{parts[1]}={val}" : $"{parts[1]}=missing"; applied++;`.
+   - Return `(applied, last)`.
+4. Run `ExecuteBatch` on `new List<string> { "SET x 10", "ADD x 5", "BAD cmd", "GET x" }` with an empty `Dictionary<string, int> store` and print `$"Applied={res.Applied} Last={res.LastOutput}"`.$cq$, $cq$Use `line.Split(' ', StringSplitOptions.RemoveEmptyEntries)` so extra spaces don't create empty tokens.$cq$, $cq$using System;
+using System.Collections.Generic;
+
+enum OpKind { Set, Add, Get, Unknown }
+
+// Implement ParseOp and ExecuteBatch
+
+var store = new Dictionary<string, int>();
+var lines = new List<string> { "SET x 10", "ADD x 5", "BAD cmd", "GET x" };
+var res = ExecuteBatch(lines, store);
+Console.WriteLine($"Applied={res.Applied} Last={res.LastOutput}");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Executes valid CLI commands and skips invalid ones","value":"Applied=3 Last=x=15"},{"type":"expr","name":"Updates store and returns named ValueTuple","value":"$var(\"store\")[\"x\"] === 15 && $var(\"res\").Applied === 3 && $var(\"res\").LastOutput === \"x=15\""},{"type":"code","name":"Uses enum, ValueTuple, switch, and int.TryParse","value":"/\\benum\\s+OpKind\\b[\\s\\S]*\\(int\\s+Applied[\\s\\S]*\\bswitch\\b[\\s\\S]*int\\.TryParse\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-csharp-budget-ledger$cq$, $cq$mastery$cq$, $cq$Challenge: Department Budget Ledger$cq$, $cq$Unite `interface`, `record`, LINQ (`GroupBy`, `Sum`, `OrderByDescending`), and `ArgumentException` validation into a **Department Budget Ledger**.$cq$, $cq$1. Define `interface IEntry { string Dept { get; } decimal SignedAmount { get; } }`.
+2. Define `record Expense(string Dept, decimal Amount) : IEntry` where `SignedAmount => -Amount;` and `record Allocation(string Dept, decimal Amount) : IEntry` where `SignedAmount => Amount;`.
+3. Write `class BudgetLedger`:
+   - `private readonly List<IEntry> _entries = new();`
+   - `public void Record(IEntry entry)`: if `entry is Allocation a && a.Amount <= 0m` or `entry is Expense e && e.Amount <= 0m`, `throw new ArgumentException("Amount must be positive");`; add to `_entries`.
+   - `public decimal NetBalance() => _entries.Sum(x => x.SignedAmount);`
+   - `public List<string> DeptBalances()`: group `_entries` by `x.Dept`, compute `Sum(x => x.SignedAmount)` per group, order descending by that sum, and project each to `$"{g.Key}:{g.Sum(x => x.SignedAmount)}"`.
+4. Add:
+   - `Allocation("ENG", 1000m)`, `Expense("ENG", 350m)`
+   - `Allocation("OPS", 500m)`, `Expense("OPS", 100m)`
+   - Attempt `ledger.Record(new Expense("OPS", -5m))` inside `try / catch (ArgumentException ex)` and print `$"Rejected: {ex.Message}"`.
+5. Print `$"Net={ledger.NetBalance()} Depts={string.Join(",", ledger.DeptBalances())}"`.$cq$, $cq$Use pattern matching (`entry is Allocation a && a.Amount <= 0m`) inside `Record` to validate amounts cleanly.$cq$, $cq$using System;
+using System.Collections.Generic;
+using System.Linq;
+
+interface IEntry
+{
+    string Dept { get; }
+    decimal SignedAmount { get; }
+}
+
+// Define Expense, Allocation, and BudgetLedger
+
+var ledger = new BudgetLedger();
+// Record entries, catch invalid expense, and print Net + DeptBalances$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Rejects invalid expense and summarizes department balances","value":"Rejected: Amount must be positive\\nNet=1050 Depts=ENG:650,OPS:400"},{"type":"expr","name":"Computes expected NetBalance","value":"$var(\"ledger\")._entries.length === 4"},{"type":"code","name":"Uses interface, records, GroupBy, OrderByDescending, and ArgumentException","value":"/\\binterface\\s+IEntry\\b[\\s\\S]*\\.GroupBy\\([\\s\\S]*\\.OrderByDescending\\([\\s\\S]*ArgumentException/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$csharp-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$csharp-final-project$cq$, $cq$Final Project: Task Engine$cq$, $cq$## Final Project: Task Engine
+- `Models.cs`: `Priority` and `TaskStatus` enums, `ISummarizable` interface, and `TaskItem` record with computed `IsDone` and `Summary()`.
+- `TaskStore.cs`: `TaskStore` class managing `List<TaskItem>`, validating input with `ArgumentException`/`KeyNotFoundException`, updating tasks via `with`, and reporting with LINQ.
+- `Program.cs`: Drives task creation, exception handling, status updates, and console reporting.$cq$ from public.courses where slug = $cq$csharp-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-csharp-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine$cq$, $cq$Unite everything from **C# Fundamentals** into a multi-file **Task Engine**:
+- `Models.cs`: `Priority` enum (`Low = 1`, `Medium = 2`, `High = 3`), `TaskStatus` enum (`Todo`, `InProgress`, `Done`), `ISummarizable` interface, and `TaskItem` record with computed `IsDone` and `Summary()`.
+- `TaskStore.cs`: `TaskStore` class managing `List<TaskItem>` using `ArgumentException` / `KeyNotFoundException` validation, `with` expression updates, LINQ `.Where` / `.Count`, and reporting.
+- `Program.cs`: Orchestrates task creation, `try / catch` error handling, status transitions, and final reporting.$cq$, $cq$Complete the three C# files:
+1. `Models.cs`:
+   - `public enum Priority { Low = 1, Medium = 2, High = 3 }`
+   - `public enum TaskStatus { Todo, InProgress, Done }`
+   - `public interface ISummarizable { string Summary(); }`
+   - `public record TaskItem(int Id, string Title, Priority Priority, TaskStatus Status) : ISummarizable`:
+     - Computed property `public bool IsDone => Status == TaskStatus.Done;`
+     - `public string Summary() => $"[#{Id}] {Title} (P{(int)Priority}) - {Status}";`
+2. `TaskStore.cs`:
+   - `public class TaskStore`:
+     - `public List<TaskItem> Tasks { get; } = new();`
+     - `private int _nextId = 1;`
+     - `public TaskItem Add(string title, Priority priority = Priority.Medium)`:
+       - If `string.IsNullOrWhiteSpace(title)`, `throw new ArgumentException("Title cannot be empty");`.
+       - Create `new TaskItem(_nextId++, title, priority, TaskStatus.Todo)`, add to `Tasks`, and return it.
+     - `public TaskItem Start(int id)` and `public TaskItem Complete(int id)`:
+       - Find index in `Tasks` where `Tasks[i].Id == id`; if missing, `throw new KeyNotFoundException("Task not found");`.
+       - Replace `Tasks[i]` using `Tasks[i] with { Status = TaskStatus.InProgress }` or `TaskStatus.Done` and return the updated `TaskItem`.
+     - `public List<TaskItem> Pending() => Tasks.Where(t => !t.IsDone).ToList();`
+     - `public string Report() => $"Total: {Tasks.Count}, Pending: {Pending().Count}";`
+3. `Program.cs`:
+   - Create `var store = new TaskStore();`.
+   - Add `"Design schema"` (`Priority.High`), `"Write parser"` (`Priority.Medium`), and `"Polish docs"` (`Priority.Low`).
+   - Test `store.Add("   ")` inside `try / catch (ArgumentException ex)` and print `$"Caught: {ex.Message}"`.
+   - Call `store.Start(2)` and `store.Complete(1)`.
+   - Print `store.Report()`, then `foreach (var task in store.Tasks)` print `task.Summary()`.$cq$, $cq$Because `TaskItem` is an immutable `record`, update an item in `Tasks` by replacing the slot: `Tasks[i] = Tasks[i] with { Status = ... };`.$cq$, $cq$==> Program.cs <==
+using System;
+
+var store = new TaskStore();
+// Add 3 tasks, catch empty title ArgumentException, start task 2, complete task 1, and print report + summaries
+
+==> Models.cs <==
+public enum Priority
+{
+    Low = 1,
+    Medium = 2,
+    High = 3
+}
+
+public enum TaskStatus
+{
+    Todo,
+    InProgress,
+    Done
+}
+
+public interface ISummarizable
+{
+    string Summary();
+}
+
+// Implement public record TaskItem(...) : ISummarizable
+
+==> TaskStore.cs <==
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class TaskStore
+{
+    public List<TaskItem> Tasks { get; } = new();
+    private int _nextId = 1;
+
+    // Implement Add, Start, Complete, Pending, and Report
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, updates statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - Done\\n[#2] Write parser (P2) - InProgress\\n[#3] Polish docs (P1) - Todo"},{"type":"expr","name":"Stores 3 tasks with expected statuses","value":"$var(\"store\").Tasks.length === 3 && $var(\"store\").Tasks[0].Status === \"TaskStatus.Done\" && $var(\"store\").Tasks[1].Status === \"TaskStatus.InProgress\""},{"type":"code","name":"Defines interface ISummarizable and record TaskItem","value":"/\\binterface\\s+ISummarizable\\b[\\s\\S]*\\brecord\\s+TaskItem\\b/"},{"type":"code","name":"Validates blank title and uses with expression","value":"/string\\.IsNullOrWhiteSpace[\\s\\S]*\\bwith\\s*\\{/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$csharp-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$csharp-intermediate$cq$, $cq$Intermediate C#$cq$, $cq$Async/await & Task, file I/O & streams, System.Text.Json serialization, xUnit testing, and solution architecture.$cq$, $cq$csharp$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$csharp$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$csharp-advanced$cq$, $cq$Advanced C#$cq$, $cq$Span<T> & Memory<T>, expression trees, custom IEnumerable<T> iterators, reflection, and concurrency primitives.$cq$, $cq$csharp$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$csharp$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$csharp-expert$cq$, $cq$Expert C#$cq$, $cq$Roslyn source generators, high-throughput pipelines, Channels, and .NET GC & JIT performance tuning.$cq$, $cq$csharp$cq$, $cq$expert$cq$ from public.paths where slug = $cq$csharp$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$go$cq$, $cq$Go$cq$, $cq$Write fast, clean, idiomatic Go: variables, zero values, slices, maps, multiple returns, defer, structs, pointer receivers, interfaces, generics, and explicit error handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$go-fundamentals$cq$, $cq$Go Fundamentals$cq$, $cq$Variables & zero values, control flow, slices & maps, functions & defer, structs & pointers, interfaces & generics, explicit error handling, project reading, and a multi-file Task Engine.$cq$, $cq$go$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$go$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$go-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to Go
+- Every executable Go program starts with `package main`, imports packages like `"fmt"`, and enters at `func main()`.
+- Declare variables with `var name type = value` or shorthand `name := value` inside functions.
+- Uninitialized variables take Go's **zero values**: `0` for numbers, `""` for `string`, `false` for `bool`, `nil` for slices/maps/pointers.
+- Dividing two `int` values truncates toward zero (`7 / 2 == 3`); convert with `float64(7) / 2` for decimals.
+- Use `const` and `iota` for sequential constants starting at `0`.
+- Format values with `fmt.Printf` / `fmt.Sprintf`: `%s` (string), `%d` (int), `%.2f` (float), `%t` (bool), `%v` / `%+v` (value / struct fields), `%T` (type).$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Go$cq$, $cq$Every runnable Go program declares `package main`, imports packages like `"fmt"`, and begins execution in `func main()`:
+```go
+package main
+
+import "fmt"
+
+func main() {
+  fmt.Println("Hello, World!")
+}
+```
+Use `fmt.Println(...)` to print a line ending in a newline, or `fmt.Print(...)` to print without adding a newline.$cq$, $cq$Inside `func main()`, print two lines:
+1. `Go Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Call `fmt.Println("Go Ready")` first and `fmt.Println("Welcome to CodeQuest")` second inside `main()`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  // Print the two welcome lines here
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"Go Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses fmt.Println inside func main()","value":"/func\\s+main\\s*\\(\\s*\\)[\\s\\S]*fmt\\.Println\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-vars-types$cq$, $cq$theory_practice$cq$, $cq$Variables, Types, and Integer Division$cq$, $cq$Inside functions, Go's short variable declaration `:=` declares and initializes a variable with inferred type, while `var` declares explicit types:
+```go
+name := "Ada"
+var age int = 30
+var ratio float64 = 3.5
+active := true
+```
+Be careful with division: dividing two `int` values truncates toward zero (`7 / 2 == 3`). Convert operands with `float64(...)` when you want decimal division (`float64(7) / float64(2) == 3.5`).$cq$, $cq$Inside `func main()`:
+1. Declare `name := "Gopher"` and `var tasks int = 7`.
+2. Compute integer division `perWorker := tasks / 2` (`3`).
+3. Compute decimal average `avg := float64(tasks) / 2.0` (`3.5`).
+4. Print `name`, `perWorker`, and `avg` on one line using `fmt.Println(name, perWorker, avg)`.$cq$, $cq$Use `float64(tasks) / 2.0` so `avg` is a `float64` (`3.5`) rather than integer `3`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  name := "Gopher"
+  var tasks int = 7
+  // Compute perWorker (int division) and avg (float64 division), then print
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Gopher 3 3.5","value":"Gopher 3 3.5"},{"type":"code","name":"Uses := and var with float64 conversion","value":"/:=[\\s\\S]*\\bvar\\s+tasks\\s+int\\b[\\s\\S]*\\bfloat64\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-constants-fmt$cq$, $cq$theory_practice$cq$, $cq$Constants, iota, Zero Values, and fmt.Printf$cq$, $cq$Variables declared without an initializer receive Go's **zero values**: `0` for numbers, `""` for `string`, and `false` for `bool`.
+
+Use `const` with `iota` to generate sequential constants starting from `0`:
+```go
+const (
+  Low = iota
+  Medium
+  High
+)
+```
+Format values precisely with `fmt.Printf` or `fmt.Sprintf` using verbs: `%s` (string), `%d` (int), `%.2f` (2-decimal float), `%t` (bool), `%v` (default value), `%T` (type), and `%%` (literal `%`).$cq$, $cq$1. Define a `const` block with `iota`: `Low`, `Medium`, `High` (`0`, `1`, `2`).
+2. Inside `func main()`:
+   - Declare uninitialized zero-value variables: `var count int`, `var label string`, `var ready bool`.
+   - Declare `rate := 0.875`.
+   - Print `"zero: count=0 label=\"\" ready=false"` using `fmt.Printf("zero: count=%d label=%q ready=%t\n", count, label, ready)`.
+   - Print `"levels: 0 1 2"` using `fmt.Println("levels:", Low, Medium, High)`.
+   - Print `"rate: 0.88 (float64)"` using `fmt.Printf("rate: %.2f (%T)\n", rate, rate)`.$cq$, $cq$Inside `const (...)`, assign `Low = iota` on the first line and just write `Medium` and `High` on the following lines.$cq$, $cq$package main
+
+import "fmt"
+
+// Define const ( Low = iota; Medium; High )
+
+func main() {
+  var count int
+  var label string
+  var ready bool
+  rate := 0.875
+  // Print zero values, iota levels, and formatted rate
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints zero values, iota sequence, and formatted float64","value":"zero: count=0 label=\"\" ready=false\\nlevels: 0 1 2\\nrate: 0.88 (float64)"},{"type":"code","name":"Uses const with iota and fmt.Printf","value":"/\\biota\\b[\\s\\S]*fmt\\.Printf\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$go-control-flow$cq$, $cq$Control Flow$cq$, $cq$## Control Flow in Go
+- `if` conditions have no parentheses and can include an init statement: `if n := len(s); n > 0 { ... }`.
+- `switch` breaks automatically after each matched `case` — no `break` needed!
+- Combine multiple cases with commas (`case "sat", "sun":`) or omit the tag (`switch { case x > 0: ... }`) for clean multi-branch logic.
+- Go has only one loop keyword, `for`:
+  - 3-clause: `for i := 0; i < n; i++ { ... }`
+  - Condition-only: `for count < 5 { ... }`
+  - Infinite: `for { ... break ... }`
+- Use `break` to exit early and `continue` to skip to the next iteration.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-if-else$cq$, $cq$theory_practice$cq$, $cq$Conditionals and Short if Statements$cq$, $cq$Go's `if` statement never uses parentheses around the condition, and braces `{ ... }` are always required. You can also place a short initialization statement before a semicolon `;`:
+```go
+if score := 85; score >= 80 {
+  fmt.Println("Pass:", score)
+} else if score >= 60 {
+  fmt.Println("Retry:", score)
+} else {
+  fmt.Println("Fail")
+}
+```
+Variables declared in the `if` initializer stay scoped to the `if` and its `else` branches.$cq$, $cq$Write a function `classify(score int) string`:
+- If `score < 0 || score > 100`, return `"invalid"`.
+- Else if `score >= 90`, return `"A"`.
+- Else if `score >= 75`, return `"B"`.
+- Else return `"C"`.
+
+Inside `main()`, use an `if` with a short init statement (`if grade := classify(82); grade != "invalid"`) to print `"Grade: B"`, and then print `classify(105)`.$cq$, $cq$Start `classify` with `if score < 0 || score > 100 { return "invalid" }`. In `main()`, write `if grade := classify(82); grade != "invalid" { fmt.Println("Grade:", grade) }`.$cq$, $cq$package main
+
+import "fmt"
+
+func classify(score int) string {
+  // Return "invalid", "A", "B", or "C"
+  return ""
+}
+
+func main() {
+  // Use if with short init for 82, and print classify(105)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Grade: B and invalid","value":"Grade: B\\ninvalid"},{"type":"expr","name":"classify handles boundary scores","value":"$call(\"classify\", 95) === \"A\" && $call(\"classify\", 75) === \"B\" && $call(\"classify\", 50) === \"C\" && $call(\"classify\", -1) === \"invalid\""},{"type":"code","name":"Uses if with short init statement","value":"/\\bif\\s+grade\\s*:=\\s*classify/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-switch$cq$, $cq$theory_practice$cq$, $cq$Switch Expressions and Tagless Switch$cq$, $cq$Go's `switch` automatically breaks at the end of each matched `case` — no `break` keyword needed! You can match multiple values with commas, or omit the tag entirely for a clean `if / else if` chain:
+```go
+switch day {
+case "sat", "sun":
+  fmt.Println("Weekend")
+default:
+  fmt.Println("Workday")
+}
+
+switch {
+case temp >= 30:
+  fmt.Println("Hot")
+default:
+  fmt.Println("Mild")
+}
+```$cq$, $cq$1. Write `dayType(day string) string` using an expression `switch` with multi-value `case "sat", "sun":` returning `"weekend"`, and `default:` returning `"workday"`.
+2. Write `tempLabel(c int) string` using a **tagless** `switch { ... }`:
+   - `c >= 30` -> `"hot"`
+   - `c >= 15` -> `"mild"`
+   - `default` -> `"cold"`
+3. In `main()`, print `dayType("sat")`, `dayType("tue")`, and `tempLabel(22)` on separate lines.$cq$, $cq$For a tagless switch, write `switch {` with no expression between `switch` and `{`, and put boolean conditions in each `case`.$cq$, $cq$package main
+
+import "fmt"
+
+func dayType(day string) string {
+  // Expression switch with case "sat", "sun":
+  return ""
+}
+
+func tempLabel(c int) string {
+  // Tagless switch
+  return ""
+}
+
+func main() {
+  fmt.Println(dayType("sat"))
+  fmt.Println(dayType("tue"))
+  fmt.Println(tempLabel(22))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints weekend, workday, and mild","value":"weekend\\nworkday\\nmild"},{"type":"expr","name":"dayType and tempLabel work across cases","value":"$call(\"dayType\", \"sun\") === \"weekend\" && $call(\"tempLabel\", 35) === \"hot\" && $call(\"tempLabel\", 5) === \"cold\""},{"type":"code","name":"Uses multi-value case and tagless switch","value":"/case\\s+\"sat\"\\s*,\\s*\"sun\"\\s*:[\\s\\S]*\\bswitch\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-loops$cq$, $cq$theory_practice$cq$, $cq$For Loops, While-Style, and Break/Continue$cq$, $cq$Go has a single loop keyword, `for`, which handles three patterns:
+```go
+// 1. Classic 3-clause loop
+for i := 0; i < 3; i++ { fmt.Println(i) }
+
+// 2. Condition-only ("while") loop
+n := 1
+for n < 8 { n *= 2 }
+
+// 3. Infinite loop with break / continue
+for {
+  if done { break }
+}
+```$cq$, $cq$Inside `func main()`:
+1. Use a 3-clause `for i := 1; i <= 5; i++` loop to sum odd numbers (`1 + 3 + 5`), skipping even numbers with `continue`, into `oddSum := 0`.
+2. Use a condition-only loop starting from `pow := 1` (`for pow < 20`) doubling `pow *= 2` each step (`32`).
+3. Use an infinite `for { ... }` loop starting at `x := 10`, incrementing `x++` and breaking with `break` as soon as `x == 13`.
+4. Print `oddSum`, `pow`, and `x` with `fmt.Println(oddSum, pow, x)`.$cq$, $cq$In the first loop, add `if i%2 == 0 { continue }` before `oddSum += i`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  oddSum := 0
+  // 1. 3-clause loop summing odds from 1..5 using continue
+
+  pow := 1
+  // 2. condition-only loop doubling pow while pow < 20
+
+  x := 10
+  // 3. infinite for loop breaking when x == 13
+
+  fmt.Println(oddSum, pow, x)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints 9 32 13","value":"9 32 13"},{"type":"code","name":"Uses continue and break inside for loops","value":"/\\bcontinue\\b[\\s\\S]*\\bfor\\s*\\{[\\s\\S]*\\bbreak\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-go-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Mastery: Tagless FizzBuzz Engine$cq$, $cq$Combine `for`, tagless `switch`, `if` short-init, and `fmt.Sprintf` to classify numbers cleanly without nested `if/else` ladders.$cq$, $cq$1. Write `labelNum(n int) string` using a tagless `switch`:
+   - `n%15 == 0` -> `"FizzBuzz"`
+   - `n%3 == 0` -> `"Fizz"`
+   - `n%5 == 0` -> `"Buzz"`
+   - `default` -> `fmt.Sprintf("%d", n)`
+2. In `main()`:
+   - Loop `for i := 1; i <= 15; i++`:
+   - Use `if i%4 == 0 { continue }` to skip multiples of `4` (`4`, `8`, `12` — note `12` would have been `"Fizz"`).
+   - Print each remaining `labelNum(i)` on its own line.$cq$, $cq$Put `case n%15 == 0:` first in the tagless `switch` so multiples of 15 don't match `n%3 == 0` first.$cq$, $cq$package main
+
+import "fmt"
+
+func labelNum(n int) string {
+  // Tagless switch for FizzBuzz, Fizz, Buzz, or fmt.Sprintf("%d", n)
+  return ""
+}
+
+func main() {
+  // Loop 1..15, skip multiples of 4, and print labelNum(i)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints FizzBuzz sequence skipping multiples of 4","value":"1\\n2\\nFizz\\nBuzz\\nFizz\\n7\\nFizz\\nBuzz\\n11\\n13\\n14\\nFizzBuzz"},{"type":"expr","name":"labelNum handles 15, 9, 10, 7","value":"$call(\"labelNum\", 15) === \"FizzBuzz\" && $call(\"labelNum\", 9) === \"Fizz\" && $call(\"labelNum\", 10) === \"Buzz\" && $call(\"labelNum\", 7) === \"7\""},{"type":"code","name":"Uses tagless switch and continue","value":"/\\bswitch\\s*\\{[\\s\\S]*\\bcontinue\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$go-slices-maps$cq$, $cq$Arrays, Slices, and Maps$cq$, $cq$## Arrays, Slices, and Maps
+- Arrays `[3]int{1, 2, 3}` have fixed length and copy by value; slices `[]int{1, 2, 3}` are dynamic views.
+- Create slices with `make([]int, len, cap)`, grow with `append(s, x)`, slice with `s[low:high]`, and copy with `copy(dst, src)`.
+- Iterate slices, arrays, and maps with `for i, v := range items` (use `_` to ignore index or value).
+- Create maps with `map[string]int{"a": 1}` or `make(map[string]int)`.
+- Check key presence with comma-ok (`val, ok := m[key]`), remove with `delete(m, key)`, and count with `len(m)`.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-arrays-slices$cq$, $cq$theory_practice$cq$, $cq$Arrays, Slices, make, append, and copy$cq$, $cq$Go distinguishes fixed-size **arrays** (`[3]int{1, 2, 3}`) from dynamic **slices** (`[]int{1, 2, 3}`). You will use slices almost everywhere:
+```go
+nums := []int{10, 20, 30, 40}
+mid := nums[1:3]            // [20 30]
+nums = append(nums, 50)     // grow slice
+
+buf := make([]int, 2, 5)    // len=2, cap=5
+copied := copy(buf, mid)    // copies 2 elements
+```
+Inspect a slice's length and capacity with `len(s)` and `cap(s)`.$cq$, $cq$Inside `func main()`:
+1. Create a fixed array `arr := [3]int{2, 4, 6}` and a slice `s := []int{10, 20, 30, 40}`.
+2. Append `50` to `s` using `s = append(s, 50)`.
+3. Slice `sub := s[1:3]` (`[20 30]`).
+4. Allocate `dst := make([]int, 2, 4)` and call `n := copy(dst, sub)`.
+5. Print `arr`, `dst`, and `len(dst), cap(dst), n` using:
+   - `fmt.Println("arr:", arr)`
+   - `fmt.Println("dst:", dst)`
+   - `fmt.Printf("len=%d cap=%d copied=%d\n", len(dst), cap(dst), n)`$cq$, $cq$Use `s = append(s, 50)`, `sub := s[1:3]`, `dst := make([]int, 2, 4)`, and `n := copy(dst, sub)`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  arr := [3]int{2, 4, 6}
+  s := []int{10, 20, 30, 40}
+  // Append 50, take s[1:3], make dst with len 2 cap 4, copy into dst, and print
+  _ = arr
+  _ = s
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints array, copied slice, and len/cap/copied","value":"arr: [2 4 6]\\ndst: [20 30]\\nlen=2 cap=4 copied=2"},{"type":"code","name":"Uses make, append, slicing, and copy","value":"/\\bappend\\s*\\([\\s\\S]*\\bmake\\s*\\([\\s\\S]*\\bcopy\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-slices-maps$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-range$cq$, $cq$theory_practice$cq$, $cq$Ranging Over Slices and Strings$cq$, $cq$Use `for index, value := range collection` to iterate slices, arrays, and strings cleanly. If you don't need the index or value, discard it with the blank identifier `_`:
+```go
+for i, name := range names {
+  fmt.Printf("%d:%s\n", i, name)
+}
+
+for _, n := range nums {
+  total += n
+}
+```
+When ranging over a `string`, Go yields each Unicode `rune` (`for _, r := range "Go"`).$cq$, $cq$Inside `func main()`:
+1. Given `scores := []int{10, 25, 15, 30}`, use `for i, v := range scores` to find:
+   - `sum` of all values (`80`)
+   - `bestIdx` and `bestVal` (index and value of the largest element: `3`, `30`)
+2. Given `tags := []string{"go", "fast", "typed"}`, use `for _, tag := range tags` to build `upper` slice using `append` or print each index/value — wait: keep it simple: count how many tags have `len(tag) >= 4` into `longCount`.
+3. Print `"sum=80 best=3:30 long=2"` using `fmt.Printf("sum=%d best=%d:%d long=%d\n", sum, bestIdx, bestVal, longCount)`.$cq$, $cq$Initialize `bestIdx, bestVal := 0, scores[0]`, then inside `for i, v := range scores` update both if `v > bestVal`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  scores := []int{10, 25, 15, 30}
+  tags := []string{"go", "fast", "typed"}
+
+  sum := 0
+  bestIdx, bestVal := 0, scores[0]
+  // Loop over scores with range
+
+  longCount := 0
+  // Loop over tags with _, tag := range tags
+
+  fmt.Printf("sum=%d best=%d:%d long=%d\n", sum, bestIdx, bestVal, longCount)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sum=80 best=3:30 long=2","value":"sum=80 best=3:30 long=2"},{"type":"code","name":"Uses range with index and blank identifier _","value":"/\\brange\\s+scores\\b[\\s\\S]*_\\s*,\\s*tag\\s*:=\\s*range\\s+tags\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-slices-maps$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-maps$cq$, $cq$theory_practice$cq$, $cq$Maps and the Comma-Ok Idiom$cq$, $cq$Go's built-in `map[K]V` stores key-value pairs. Initialize maps with a literal or `make(map[K]V)`:
+```go
+stock := map[string]int{"pen": 4}
+stock["book"] = 2
+
+qty, ok := stock["pencil"] // 0, false (comma-ok idiom)
+delete(stock, "pen")
+fmt.Println(len(stock))
+```
+Reading a missing key never crashes — it returns the value type's zero value plus `ok == false`.$cq$, $cq$Inside `func main()`:
+1. Create `ages := make(map[string]int)` and set `"Ada"` to `36`, `"Grace"` to `42`, `"Linus"` to `54`.
+2. Update `"Ada"` to `37` and remove `"Linus"` with `delete(ages, "Linus")`.
+3. Look up `"Grace"` with comma-ok (`g, gOk := ages["Grace"]`) and `"Linus"` with comma-ok (`l, lOk := ages["Linus"]`).
+4. Print:
+   - `fmt.Printf("Grace=%d(%t) Linus=%d(%t) len=%d\n", g, gOk, l, lOk, len(ages))`$cq$, $cq$Use `ages := make(map[string]int)` and assign keys with `ages["Ada"] = 36`.$cq$, $cq$package main
+
+import "fmt"
+
+func main() {
+  ages := make(map[string]int)
+  // Populate Ada, Grace, Linus; update Ada; delete Linus; check Grace and Linus with comma-ok
+  _ = ages
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Grace=42(true) Linus=0(false) len=2","value":"Grace=42(true) Linus=0(false) len=2"},{"type":"code","name":"Uses make(map), comma-ok, and delete","value":"/\\bmake\\s*\\(\\s*map\\[string\\]int\\s*\\)[\\s\\S]*\\bdelete\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-slices-maps$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-go-collections$cq$, $cq$mastery$cq$, $cq$Recap: Word Frequency Counter$cq$, $cq$Unite slices, `append`, `range`, and `map[string]int` to tally items and extract keys cleanly.$cq$, $cq$Write a function `countWords(words []string) map[string]int` that counts how many times each word appears in `words`.
+
+Inside `func main()`:
+1. Given `words := []string{"go", "rust", "go", "ts", "go", "rust"}`, call `counts := countWords(words)`.
+2. Check `"python"` using comma-ok (`pyCount, pyOk := counts["python"]`).
+3. Create a slice `order := []string{"go", "rust", "ts"}` and loop over `order` with `range` to build `parts` (Wait: collect formatted `"word:count"` into `summary := []string{}` using `append` and `fmt.Sprintf("%s:%d", w, counts[w])`).
+4. Print `summary` and `"python=0(false) unique=3"` on two lines:
+   - `fmt.Println(summary)`
+   - `fmt.Printf("python=%d(%t) unique=%d\n", pyCount, pyOk, len(counts))`$cq$, $cq$Inside `countWords`, create `counts := make(map[string]int)` and increment `counts[w]++` inside `for _, w := range words`.$cq$, $cq$package main
+
+import "fmt"
+
+func countWords(words []string) map[string]int {
+  // Count occurrences of each word
+  return nil
+}
+
+func main() {
+  words := []string{"go", "rust", "go", "ts", "go", "rust"}
+  counts := countWords(words)
+  // Check "python" with comma-ok, build summary slice for order, and print
+  _ = counts
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints word counts and missing key check","value":"[go:3 rust:2 ts:1]\\npython=0(false) unique=3"},{"type":"expr","name":"countWords tallies words accurately","value":"$call(\"countWords\", [\"a\", \"b\", \"a\"]).a === 2 && $call(\"countWords\", [\"a\", \"b\", \"a\"]).b === 1"},{"type":"code","name":"Uses make(map[string]int) and range","value":"/\\bmake\\s*\\(\\s*map\\[string\\]int\\s*\\)[\\s\\S]*\\brange\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-slices-maps$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$go-functions$cq$, $cq$Functions, Defer, and Stdlib$cq$, $cq$## Functions, Defer, and Stdlib
+- Functions can return multiple values: `func divMod(a, b int) (int, int) { return a / b, a % b }`.
+- Variadic functions accept `nums ...int` (a `[]int` slice inside); spread an existing slice with `fn(s...)`.
+- Anonymous functions (`func(x int) int { ... }`) are first-class closures that capture outer variables.
+- `defer` schedules a call to run in **LIFO** order right before the surrounding function returns; arguments are evaluated when `defer` runs.
+- Essential stdlib helpers: `strings` (`TrimSpace`, `ToUpper`, `ToLower`, `Split`, `Join`, `Contains`, `HasPrefix`, `ReplaceAll`), `strconv` (`Atoi`, `Itoa`), and `sort` (`Ints`, `Strings`, `Slice`).$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-functions$cq$, $cq$theory_practice$cq$, $cq$Functions and Multiple Return Values$cq$, $cq$Go functions can return **multiple values**, and consecutive parameters of the same type can share a single type annotation:
+```go
+func divMod(a, b int) (int, int) {
+  return a / b, a % b
+}
+
+q, r := divMod(17, 5) // 3, 2
+onlyQ, _ := divMod(17, 5)
+```
+Use `_` whenever you intentionally discard one of the returned values.$cq$, $cq$1. Write `minMax(nums []int) (int, int)`:
+   - If `len(nums) == 0`, return `0, 0`.
+   - Otherwise return the minimum and maximum values in `nums`.
+2. Write `divMod(a, b int) (int, int)` returning `a / b, a % b`.
+3. In `main()`:
+   - Call `lo, hi := minMax([]int{14, 3, 29, 8})`.
+   - Call `q, _ := divMod(hi, lo)` (ignoring the remainder with `_`).
+   - Print `"lo=3 hi=29 q=9"`.$cq$, $cq$Start `lo, hi := nums[0], nums[0]` and iterate `for _, n := range nums[1:]` to update `lo` and `hi`.$cq$, $cq$package main
+
+import "fmt"
+
+// Implement minMax(nums []int) (int, int) and divMod(a, b int) (int, int)
+
+func main() {
+  // Call minMax, then divMod(hi, lo) ignoring remainder with _
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints lo=3 hi=29 q=9","value":"lo=3 hi=29 q=9"},{"type":"expr","name":"minMax and divMod return multiple values","value":"$call(\"minMax\", [5, 1, 9])[0] === 1 && $call(\"minMax\", [5, 1, 9])[1] === 9 && $call(\"divMod\", 10, 3)[0] === 3 && $call(\"divMod\", 10, 3)[1] === 1"},{"type":"code","name":"Uses multiple return values and blank identifier _","value":"/\\(\\s*int\\s*,\\s*int\\s*\\)[\\s\\S]*q\\s*,\\s*_\\s*:=\\s*divMod/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-variadic-closures$cq$, $cq$theory_practice$cq$, $cq$Variadic Functions and Closures$cq$, $cq$A **variadic** function accepts zero or more arguments of a type using `...T`, which arrives as a `[]T` slice inside the function. To pass an existing slice, spread it with `slice...`:
+```go
+func sum(nums ...int) int {
+  total := 0
+  for _, n := range nums { total += n }
+  return total
+}
+
+vals := []int{2, 4, 6}
+fmt.Println(sum(vals...))
+```
+Functions are first-class values in Go and can form **closures** that capture and mutate outer variables:
+```go
+func makeCounter(start int) func() int {
+  n := start
+  return func() int { n++; return n }
+}
+```$cq$, $cq$1. Write `sum(nums ...int) int` returning the total of all numbers.
+2. Write `makeAccumulator(init int) func(int) int` that returns a closure adding its argument to `total` (starting at `init`) and returning the new total.
+3. In `main()`:
+   - Print `sum(1, 2, 3)` (`6`).
+   - Create `extra := []int{10, 20, 30}` and print `sum(extra...)` (`60`).
+   - Create `acc := makeAccumulator(100)`, call `acc(15)` and `acc(25)`, and print both results (`115 140`).$cq$, $cq$Inside `makeAccumulator`, declare `total := init` and return `func(delta int) int { total += delta; return total }`.$cq$, $cq$package main
+
+import "fmt"
+
+func sum(nums ...int) int {
+  return 0
+}
+
+func makeAccumulator(init int) func(int) int {
+  return nil
+}
+
+func main() {
+  extra := []int{10, 20, 30}
+  acc := makeAccumulator(100)
+  fmt.Println(sum(1, 2, 3))
+  fmt.Println(sum(extra...))
+  fmt.Println(acc(15), acc(25))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints variadic sums and stateful closure totals","value":"6\\n60\\n115 140"},{"type":"expr","name":"sum handles variadic calls","value":"$call(\"sum\", 4, 5, 6) === 15"},{"type":"code","name":"Uses variadic ...int, slice spread, and closure","value":"/\\.\\.\\.int[\\s\\S]*func\\s*\\([\\s\\S]*extra\\.\\.\\./"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-defer$cq$, $cq$theory_practice$cq$, $cq$Defer and LIFO Cleanup Order$cq$, $cq$Go's `defer` statement schedules a function call to run right before the surrounding function returns — even on early `return`.
+
+Two key rules:
+1. **LIFO order**: multiple `defer` calls execute in Last-In, First-Out order.
+2. **Eager arguments**: arguments to a deferred call are evaluated *immediately* when `defer` runs, not when the function exits:
+```go
+func trace() {
+  stage := "open"
+  defer fmt.Println("first:", stage) // captures "open"
+  stage = "close"
+  defer fmt.Println("second:", stage) // captures "close"
+  fmt.Println("work")
+}
+// Prints: work -> second: close -> first: open
+```$cq$, $cq$Write a function `runJob(early bool) string`:
+- Start with `step := "start"`.
+- Defer `fmt.Println("cleanup-1:", step)`.
+- Change `step = "done"`.
+- Defer `fmt.Println("cleanup-2:", step)`.
+- If `early` is `true`, print `"abort"` and `return "aborted"`.
+- Otherwise print `"finish"` and `return "completed"`.
+
+In `main()`, print `runJob(true)` then `runJob(false)`.$cq$, $cq$Notice `"cleanup-1: start"` captures `step` before `step = "done"`, and `defer` executes in reverse order (`cleanup-2` before `cleanup-1`) on both the early return and normal return!$cq$, $cq$package main
+
+import "fmt"
+
+func runJob(early bool) string {
+  step := "start"
+  // Add the two defers, update step = "done" between them, and handle early vs normal return
+  _ = step
+  return ""
+}
+
+func main() {
+  fmt.Println(runJob(true))
+  fmt.Println(runJob(false))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs defers in LIFO order with eager arg capture","value":"abort\\ncleanup-2: done\\ncleanup-1: start\\naborted\\nfinish\\ncleanup-2: done\\ncleanup-1: start\\ncompleted"},{"type":"code","name":"Uses defer twice","value":"/\\bdefer\\b[\\s\\S]*\\bdefer\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$go-strings-strconv$cq$, $cq$theory_practice$cq$, $cq$Strings, Strconv, and Sort Packages$cq$, $cq$Go's standard library provides clean, focused packages for text, conversions, and sorting:
+- `strings`: `TrimSpace`, `ToUpper`, `ToLower`, `Split`, `Join`, `Contains`, `HasPrefix`, `HasSuffix`, `ReplaceAll`
+- `strconv`: `Atoi(s)` (returns `(int, error)`), `Itoa(n)`
+- `sort`: `sort.Ints(s)`, `sort.Strings(s)`, `sort.Slice(s, func(i, j int) bool { ... })`
+```go
+clean := strings.TrimSpace("  go-101  ")
+parts := strings.Split(clean, "-")
+num, _ := strconv.Atoi(parts[1])
+```$cq$, $cq$Inside `func main()`:
+1. Normalize `raw := "  alpha, beta, gamma  "`:
+   - Trim whitespace with `strings.TrimSpace`, remove spaces with `strings.ReplaceAll(..., " ", "")`, split on `","` with `strings.Split`, then sort with `sort.Strings(items)`.
+   - Print `"items:"` followed by `strings.Join(items, "|")` (`"items: alpha|beta|gamma"`).
+2. Convert `n, err := strconv.Atoi("42")`: if `err == nil`, print `"code:" + strconv.Itoa(n + 8)` (`"code:50"`).
+3. Check `strings.HasPrefix("go-v1", "go-")` and `strings.Contains("go-v1", "v1")` and print both booleans (`true true`).$cq$, $cq$Chain `strings.ReplaceAll(strings.TrimSpace(raw), " ", "")` before `strings.Split(..., ",")`.$cq$, $cq$package main
+
+import (
+  "fmt"
+  "sort"
+  "strconv"
+  "strings"
+)
+
+func main() {
+  raw := "  gamma, alpha, beta  "
+  // 1. Trim, remove spaces, split by ",", sort.Strings, join with "|"
+
+  // 2. strconv.Atoi("42") -> add 8 -> strconv.Itoa
+
+  // 3. Print HasPrefix and Contains checks for "go-v1"
+  _ = raw
+  _ = sort.Strings
+  _ = strconv.Itoa
+  _ = strings.TrimSpace
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted joined items, converted code, and string checks","value":"items: alpha|beta|gamma\\ncode:50\\ntrue true"},{"type":"code","name":"Uses strings, strconv, and sort packages","value":"/strings\\.Split[\\s\\S]*sort\\.Strings[\\s\\S]*strconv\\.Atoi/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-go-pipeline$cq$, $cq$mastery$cq$, $cq$Mastery: Log Line Normalization Pipeline$cq$, $cq$Combine `strings`, `strconv`, `sort.Slice`, multiple returns, and closures into a clean data-processing pipeline.$cq$, $cq$Given raw score entries `"  ada:92 "`, `"grace:100"`, `"linus:85"`:
+1. Write `parseEntry(line string) (string, int, bool)`:
+   - Trim spaces and split on `":"`. If `len(parts) != 2`, return `"", 0, false`.
+   - Uppercase the name with `strings.ToUpper(strings.TrimSpace(parts[0]))`.
+   - Parse the score with `strconv.Atoi(strings.TrimSpace(parts[1]))`; if `err != nil`, return `"", 0, false`.
+   - Return `name, score, true`.
+2. In `main()`:
+   - Parse `lines := []string{"  ada:92 ", "bad-line", "grace:100", "linus:85"}` into two parallel slices or a slice of `names` and `scores` — wait: build `names := []string{}` and `scores := map[string]int{}` for valid entries!
+   - Sort `names` descending by `scores[name]` using `sort.Slice(names, func(i, j int) bool { return scores[names[i]] > scores[names[j]] })`.
+   - Print each ranked entry as `fmt.Printf("%s=%d\n", n, scores[n])`.$cq$, $cq$Use `sort.Slice` with a closure comparing `scores[names[i]] > scores[names[j]]` to sort `names` from highest score to lowest.$cq$, $cq$package main
+
+import (
+  "fmt"
+  "sort"
+  "strconv"
+  "strings"
+)
+
+func parseEntry(line string) (string, int, bool) {
+  // Trim, split on ":", uppercase name, Atoi score
+  return "", 0, false
+}
+
+func main() {
+  lines := []string{"  ada:92 ", "bad-line", "grace:100", "linus:85"}
+  names := []string{}
+  scores := make(map[string]int)
+  // Parse lines, sort names descending by score with sort.Slice, and print
+  _ = lines
+  _ = names
+  _ = scores
+  _ = sort.Slice
+  _ = strconv.Atoi
+  _ = strings.TrimSpace
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses, filters invalid lines, and sorts descending","value":"GRACE=100\\nADA=92\\nLINUS=85"},{"type":"expr","name":"parseEntry parses valid and invalid lines","value":"$call(\"parseEntry\", \"  bob:77 \")[0] === \"BOB\" && $call(\"parseEntry\", \"  bob:77 \")[1] === 77 && $call(\"parseEntry\", \"  bob:77 \")[2] === true && $call(\"parseEntry\", \"invalid\")[2] === false"},{"type":"code","name":"Uses sort.Slice and strconv.Atoi","value":"/strconv\\.Atoi[\\s\\S]*sort\\.Slice/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$go-structs-pointers$cq$, $cq$Structs, Pointers, and Methods$cq$, $cq$## Structs, Pointers, and Methods
+- Define structs with `type User struct { Name string; Age int }`; omitted fields receive zero values.
+- Take a variable's address with `&x` (`*T`) and read/mutate through a pointer with `*p`.
+- Go automatically dereferences struct pointers for field access (`p.Name`) and method calls (`p.Update()`).
+- Use value receivers `func (u User) Info() string` for read-only methods and pointer receivers `func (u *User) Rename(n string)` to mutate state.
+- Implement `String() string` on a type so `fmt.Println` and `%v` format it automatically.
+- Embed structs (`type Admin struct { User; Role string }`) to promote fields and methods directly onto the outer struct.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-structs$cq$, $cq$theory_practice$cq$, $cq$Structs and Composite Literals$cq$, $cq$A **struct** groups related typed fields under one name. You can instantiate a struct with named fields (recommended — omitted fields get zero values) or positional fields:
+```go
+type User struct {
+  Name   string
+  Age    int
+  Active bool
+}
+
+a := User{Name: "Ada", Age: 30}   // Active defaults to false
+b := User{"Grace", 42, true}      // positional
+```
+Print struct field names and values using `fmt.Printf("%+v\n", a)`.$cq$, $cq$1. Define `type User struct` with fields `Name string`, `Role string`, and `Level int`.
+2. Inside `func main()`:
+   - Create `u1 := User{Name: "Ada", Level: 3}` using named fields (`Role` gets zero value `""`).
+   - Create `u2 := User{"Grace", "admin", 5}` using positional fields.
+   - Update `u1.Role = "editor"`.
+   - Print both using `fmt.Printf("%+v\n%+v\n", u1, u2)`.$cq$, $cq$Use `type User struct { Name string; Role string; Level int }` (one field per line).$cq$, $cq$package main
+
+import "fmt"
+
+// Define type User struct
+
+func main() {
+  // Create u1 with named fields, u2 positionally, set u1.Role = "editor", and print with %+v
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both structs with %+v","value":"{Name:Ada Role:editor Level:3}\\n{Name:Grace Role:admin Level:5}"},{"type":"code","name":"Defines User struct and uses named + positional literals","value":"/type\\s+User\\s+struct[\\s\\S]*User\\s*\\{\\s*Name\\s*:[\\s\\S]*User\\s*\\{\\s*\"Grace\"/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-structs-pointers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-pointers$cq$, $cq$theory_practice$cq$, $cq$Pointers, Addresses, and Auto-Dereference$cq$, $cq$Go passes arguments **by value** (copying structs and numbers). To mutate a caller's variable or struct, pass a **pointer** (`*T`):
+- `&x` takes the memory address of `x` (producing `*T`).
+- `*p` dereferences pointer `p` to read or write the underlying value.
+- On struct pointers, `p.Field` automatically dereferences `(*p).Field`:
+```go
+func bump(n *int) { *n++ }
+
+func rename(u *User, name string) { u.Name = name }
+```$cq$, $cq$1. Define `type Counter struct { Value int }`.
+2. Write `addTo(n *int, delta int)` that adds `delta` via `*n += delta`.
+3. Write `reset(c *Counter)` that sets `c.Value = 0`.
+4. In `main()`:
+   - Declare `x := 10`, call `addTo(&x, 5)`.
+   - Create `c := Counter{Value: 99}`, call `reset(&c)`.
+   - Print `"x=15 c=0"` using `fmt.Printf("x=%d c=%d\n", x, c.Value)`.$cq$, $cq$Pass addresses with `&x` and `&c`. Inside `addTo`, use `*n += delta`.$cq$, $cq$package main
+
+import "fmt"
+
+type Counter struct {
+  Value int
+}
+
+func addTo(n *int, delta int) {
+  // Mutate *n
+}
+
+func reset(c *Counter) {
+  // Set c.Value = 0
+}
+
+func main() {
+  x := 10
+  c := Counter{Value: 99}
+  // Call addTo(&x, 5) and reset(&c), then print
+  fmt.Printf("x=%d c=%d\n", x, c.Value)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints x=15 c=0","value":"x=15 c=0"},{"type":"code","name":"Uses *T pointer parameters and & address-of","value":"/\\*int[\\s\\S]*\\*Counter[\\s\\S]*&x[\\s\\S]*&c/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-structs-pointers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-methods$cq$, $cq$theory_practice$cq$, $cq$Methods: Value vs Pointer Receivers$cq$, $cq$In Go, you attach methods to any struct type using a **receiver** before the function name:
+- **Value receiver** `func (w Wallet) Balance() int` — reads a copy; cannot mutate the caller's struct.
+- **Pointer receiver** `func (w *Wallet) Deposit(n int)` — receives `*Wallet` and mutates the caller's struct.
+
+Go automatically takes the address when you call `w.Deposit(50)` on an addressable variable `w`. Implementing `String() string` also teaches `fmt.Println` how to format your type!$cq$, $cq$1. Define `type Wallet struct { Owner string; Balance int }`.
+2. Add a pointer-receiver method `func (w *Wallet) Deposit(amount int)` that adds `amount` to `w.Balance` when `amount > 0`.
+3. Add a pointer-receiver method `func (w *Wallet) Spend(amount int) bool` that subtracts `amount` and returns `true` if `amount > 0 && amount <= w.Balance`, otherwise returns `false`.
+4. Add a value-receiver method `func (w Wallet) String() string` returning `fmt.Sprintf("%s:$%d", w.Owner, w.Balance)`.
+5. In `main()`:
+   - Create `w := Wallet{Owner: "Ada", Balance: 50}`.
+   - Call `w.Deposit(30)`, then print `w.Spend(20)`, `w.Spend(100)`, and `w` on two lines:
+     - `fmt.Println(w.Spend(20), w.Spend(100))`
+     - `fmt.Println(w)`$cq$, $cq$Notice `fmt.Println(w)` automatically invokes your `String() string` method!$cq$, $cq$package main
+
+import "fmt"
+
+type Wallet struct {
+  Owner   string
+  Balance int
+}
+
+// Implement Deposit, Spend, and String methods
+
+func main() {
+  w := Wallet{Owner: "Ada", Balance: 50}
+  // Deposit 30, print Spend(20) and Spend(100), then print w
+  _ = w
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Mutates balance and uses String() formatter","value":"true false\\nAda:$60"},{"type":"code","name":"Uses pointer receiver for mutations and value receiver String()","value":"/func\\s*\\(\\s*w\\s+\\*Wallet\\s*\\)\\s*Deposit[\\s\\S]*func\\s*\\(\\s*w\\s+Wallet\\s*\\)\\s*String/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-structs-pointers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$go-embedding$cq$, $cq$theory_practice$cq$, $cq$Struct Embedding and Promoted Methods$cq$, $cq$Go favors **composition** over inheritance. Embedding one struct inside another without a field name **promotes** its fields and methods directly to the outer struct:
+```go
+type Base struct { ID int }
+func (b Base) Tag() string { return fmt.Sprintf("#%d", b.ID) }
+
+type Admin struct {
+  Base
+  Role string
+}
+
+a := Admin{Base: Base{ID: 7}, Role: "owner"}
+fmt.Println(a.ID, a.Tag()) // promoted from Base!
+```$cq$, $cq$1. Define `type Audit struct { CreatedBy string; Version int }` with pointer-receiver method `func (a *Audit) Bump() { a.Version++ }`.
+2. Define `type Document struct` that embeds `Audit` and adds `Title string`.
+3. In `main()`:
+   - Create `doc := Document{Audit: Audit{CreatedBy: "Ada", Version: 1}, Title: "Spec"}`.
+   - Call `doc.Bump()` (promoted method!).
+   - Print `"Spec v2 by Ada"` using `doc.Title`, promoted `doc.Version`, and promoted `doc.CreatedBy`.$cq$, $cq$Embed `Audit` inside `Document` by writing `Audit` on its own line inside `type Document struct { ... }`.$cq$, $cq$package main
+
+import "fmt"
+
+type Audit struct {
+  CreatedBy string
+  Version   int
+}
+
+func (a *Audit) Bump() {
+  a.Version++
+}
+
+// Define Document embedding Audit with Title string
+
+func main() {
+  // Create Document, call doc.Bump(), and print "<Title> v<Version> by <CreatedBy>"
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Spec v2 by Ada using promoted field and method","value":"Spec v2 by Ada"},{"type":"code","name":"Embeds Audit inside Document and calls promoted Bump()","value":"/type\\s+Document\\s+struct\\s*\\{[\\s\\S]*\\bAudit\\b[\\s\\S]*doc\\.Bump\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-structs-pointers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-go-structs$cq$, $cq$mastery$cq$, $cq$Recap: Embedded Savings Account$cq$, $cq$Unite structs, embedding, pointer receivers, and value formatting into an `Account` + `SavingsAccount` model.$cq$, $cq$1. Define `type Account struct { Owner string; Balance float64 }` with:
+   - `func (a *Account) Deposit(amount float64)` adding `amount` if `amount > 0`.
+   - `func (a *Account) Withdraw(amount float64) bool` subtracting `amount` and returning `true` if `amount > 0 && amount <= a.Balance`, else `false`.
+2. Define `type SavingsAccount struct` embedding `Account` and adding `Rate float64`.
+   - Add `func (s *SavingsAccount) ApplyInterest()` that multiplies `s.Balance += s.Balance * s.Rate`.
+   - Add `func (s SavingsAccount) String() string` returning `fmt.Sprintf("%s: $%.2f (%.0f%%)", s.Owner, s.Balance, s.Rate*100)`.
+3. In `main()`:
+   - Create `sav := SavingsAccount{Account: Account{Owner: "Grace", Balance: 100.0}, Rate: 0.05}`.
+   - Call `sav.Deposit(100.0)`, `sav.ApplyInterest()`, and `ok := sav.Withdraw(50.0)`.
+   - Print `ok` and `sav` on two lines (`true` then `Grace: $160.00 (5%)`).$cq$, $cq$Embed `Account` directly inside `SavingsAccount` so `sav.Deposit(...)`, `sav.Withdraw(...)`, `sav.Owner`, and `sav.Balance` are all promoted!$cq$, $cq$package main
+
+import "fmt"
+
+type Account struct {
+  Owner   string
+  Balance float64
+}
+
+// Implement Deposit and Withdraw on *Account
+
+// Define SavingsAccount embedding Account with Rate float64, plus ApplyInterest and String
+
+func main() {
+  // Create sav, Deposit(100.0), ApplyInterest(), Withdraw(50.0), and print ok and sav
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints true and formatted SavingsAccount balance","value":"true\\nGrace: $160.00 (5%)"},{"type":"code","name":"Uses struct embedding and pointer receivers","value":"/type\\s+SavingsAccount\\s+struct\\s*\\{[\\s\\S]*\\bAccount\\b[\\s\\S]*func\\s*\\(\\s*s\\s+\\*SavingsAccount\\s*\\)\\s*ApplyInterest/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-structs-pointers$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$go-interfaces-generics$cq$, $cq$Interfaces, Type Assertions, and Generics$cq$, $cq$## Interfaces, Type Assertions, and Generics
+- Interfaces define behavior (`type Summarizer interface { Summary() string }`) and are satisfied **implicitly** — no `implements` keyword.
+- Use `any` (alias for `interface{}`) to accept values of any type.
+- Safely inspect an `any` / interface value with comma-ok type assertion `v, ok := x.(User)` or a type switch `switch v := x.(type) { case int: ... }`.
+- Write reusable Go 1.18+ generic functions (`func FirstOr[T any](items []T, fallback T) T`) and generic structs (`type Stack[T any] struct`).$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-interfaces$cq$, $cq$theory_practice$cq$, $cq$Implicit Interfaces$cq$, $cq$Go interfaces are satisfied **implicitly**: any type that implements all the methods of an interface satisfies it automatically — no `implements` keyword is ever written!
+```go
+type Summarizer interface {
+  Summary() string
+}
+
+type Note struct { Text string }
+func (n Note) Summary() string { return "Note: " + n.Text }
+```
+Because `Note` has `Summary() string`, it can be stored in `var s Summarizer = Note{Text: "hi"}` or a `[]Summarizer` slice.$cq$, $cq$1. Define `type Summarizer interface { Summary() string }`.
+2. Define `type Bug struct { ID int; Title string }` with `func (b Bug) Summary() string` returning `fmt.Sprintf("BUG-%d: %s", b.ID, b.Title)`.
+3. Define `type Release struct { Version string }` with `func (r Release) Summary() string` returning `fmt.Sprintf("REL-%s", r.Version)`.
+4. Write `printAll(items []Summarizer)` that prints `item.Summary()` on each line.
+5. In `main()`, pass `[]Summarizer{Bug{12, "Nil map"}, Release{"1.4.0"}}` to `printAll`.$cq$, $cq$Any struct implementing `Summary() string` can be placed directly inside `[]Summarizer{...}`.$cq$, $cq$package main
+
+import "fmt"
+
+type Summarizer interface {
+  Summary() string
+}
+
+// Define Bug and Release structs with Summary() string methods
+
+func printAll(items []Summarizer) {
+  // Print Summary() for each item
+}
+
+func main() {
+  // Call printAll with a []Summarizer slice containing Bug and Release
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints BUG-12 and REL-1.4.0 via Summarizer interface","value":"BUG-12: Nil map\\nREL-1.4.0"},{"type":"code","name":"Defines Summarizer interface and []Summarizer slice","value":"/type\\s+Summarizer\\s+interface[\\s\\S]*\\[\\]Summarizer/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-interfaces-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-any-assertions$cq$, $cq$theory_practice$cq$, $cq$any, Type Assertions, and Type Switches$cq$, $cq$`any` (an alias for `interface{}`) holds a value of any type. To recover the concrete value safely, use a **comma-ok type assertion** or a **type switch**:
+```go
+if s, ok := val.(string); ok {
+  fmt.Println("string:", s)
+}
+
+switch v := val.(type) {
+case int:
+  fmt.Println("int:", v*2)
+case string:
+  fmt.Println("str:", v)
+default:
+  fmt.Println("other")
+}
+```$cq$, $cq$1. Write `describe(x any) string` using a type switch `switch v := x.(type)`:
+   - `case int:` -> `fmt.Sprintf("int:%d", v)`
+   - `case string:` -> `fmt.Sprintf("str:%s", v)`
+   - `case bool:` -> `fmt.Sprintf("bool:%t", v)`
+   - `default:` -> `"unknown"`
+2. In `main()`:
+   - Print `describe(42)`, `describe("go")`, and `describe(true)` on separate lines.
+   - Check `var box any = "hello"` with a comma-ok type assertion:
+     - `s, ok := box.(string)` and `n, nOk := box.(int)`
+     - Print `fmt.Printf("%s %t %d %t\n", s, ok, n, nOk)`.$cq$, $cq$Use `switch v := x.(type)` inside `describe` and `s, ok := box.(string)` in `main()`.$cq$, $cq$package main
+
+import "fmt"
+
+func describe(x any) string {
+  // Use switch v := x.(type)
+  return ""
+}
+
+func main() {
+  fmt.Println(describe(42))
+  fmt.Println(describe("go"))
+  fmt.Println(describe(true))
+
+  var box any = "hello"
+  // Perform comma-ok type assertions on box for string and int
+  _ = box
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints type switch descriptions and comma-ok assertions","value":"int:42\\nstr:go\\nbool:true\\nhello true 0 false"},{"type":"expr","name":"describe handles unknown types","value":"$call(\"describe\", 3.14) === \"unknown\""},{"type":"code","name":"Uses type switch and comma-ok assertion","value":"/\\.\\(type\\)[\\s\\S]*box\\.\\(string\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-interfaces-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-generics$cq$, $cq$theory_practice$cq$, $cq$Generic Functions and Structs$cq$, $cq$Go 1.18+ **generics** let you parameterize functions and structs with type parameters like `[T any]`:
+```go
+func FirstOr[T any](items []T, fallback T) T {
+  if len(items) == 0 { return fallback }
+  return items[0]
+}
+
+type Stack[T any] struct {
+  items []T
+}
+func (s *Stack[T]) Push(v T) { s.items = append(s.items, v) }
+```
+Go infers `T` automatically in most function calls (`FirstOr(nums, 0)`), and you specify `[T]` explicitly when constructing a generic struct (`Stack[string]{}`).$cq$, $cq$1. Write `func FirstOr[T any](items []T, fallback T) T` returning `items[0]` or `fallback` if `len(items) == 0`.
+2. Define generic `type Stack[T any] struct { items []T }` with:
+   - `func (s *Stack[T]) Push(v T)`
+   - `func (s *Stack[T]) Pop() (T, bool)` (if empty, declare `var zero T` and return `zero, false`; otherwise pop and return the last element + `true`)
+   - `func (s *Stack[T]) Len() int` returning `len(s.items)`
+3. In `main()`:
+   - Print `FirstOr([]int{}, 99)` and `FirstOr([]string{"alpha", "beta"}, "none")`.
+   - Create `st := Stack[string]{}`, push `"one"`, `"two"`, pop once (`v, ok := st.Pop()`), and print `v`, `ok`, `st.Len()`.$cq$, $cq$Inside `Pop()`, write `if len(s.items) == 0 { var zero T; return zero, false }`.$cq$, $cq$package main
+
+import "fmt"
+
+// Implement FirstOr[T any] and Stack[T any]
+
+func main() {
+  fmt.Println(FirstOr([]int{}, 99))
+  fmt.Println(FirstOr([]string{"alpha", "beta"}, "none"))
+
+  st := Stack[string]{}
+  // Push "one", "two", pop once, and print v, ok, st.Len()
+  _ = st
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs generic FirstOr and Stack[string]","value":"99\\nalpha\\ntwo true 1"},{"type":"expr","name":"FirstOr returns fallback for empty slice","value":"$call(\"FirstOr\", [], \"empty\") === \"empty\" && $call(\"FirstOr\", [7, 8], 0) === 7"},{"type":"code","name":"Uses Go 1.18+ generic function and struct","value":"/func\\s+FirstOr\\s*\\[\\s*T\\s+any\\s*\\][\\s\\S]*type\\s+Stack\\s*\\[\\s*T\\s+any\\s*\\]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-interfaces-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-go-dispatch$cq$, $cq$mastery$cq$, $cq$Mastery: Generic Event Dispatcher$cq$, $cq$Combine interfaces, type switches, and generic slice filtering into a flexible event dispatcher.$cq$, $cq$1. Define `type Event interface { Kind() string }`.
+2. Define two structs implementing `Event`:
+   - `Click{Target string}` -> `Kind()` returns `"click"`
+   - `Login{User string}` -> `Kind()` returns `"login"`
+3. Write a generic helper `func FilterBy[T any](items []T, keep func(T) bool) []T`.
+4. Write `formatEvent(e Event) string` using a type switch `switch v := e.(type)`:
+   - `Click` -> `fmt.Sprintf("click:%s", v.Target)`
+   - `Login` -> `fmt.Sprintf("login:%s", v.User)`
+   - `default` -> `"unknown"`
+5. In `main()`:
+   - Given `events := []Event{Login{"ada"}, Click{"save"}, Login{"grace"}}`, filter to only `"login"` events with `FilterBy(events, func(e Event) bool { return e.Kind() == "login" })`.
+   - Print `formatEvent(e)` for each filtered event.$cq$, $cq$Inside `FilterBy`, iterate `for _, item := range items` and `if keep(item) { out = append(out, item) }`.$cq$, $cq$package main
+
+import "fmt"
+
+type Event interface {
+  Kind() string
+}
+
+// Implement Click, Login, FilterBy[T any], and formatEvent
+
+func main() {
+  // Filter events where Kind() == "login" and print formatEvent(e)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Filters login events and formats via type switch","value":"login:ada\\nlogin:grace"},{"type":"code","name":"Combines interface, generic FilterBy, and type switch","value":"/type\\s+Event\\s+interface[\\s\\S]*func\\s+FilterBy\\s*\\[\\s*T\\s+any\\s*\\][\\s\\S]*\\.\\(type\\)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-interfaces-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$go-errors$cq$, $cq$Explicit Error Handling$cq$, $cq$## Explicit Error Handling
+- Go treats errors as ordinary return values: `func Parse(s string) (int, error)`.
+- Create errors with `errors.New("message")` or formatted context with `fmt.Errorf("load %s: %w", name, err)`.
+- Always check errors immediately using `if err := ...; err != nil { return ..., err }`.
+- Define custom error types by implementing `Error() string`, and check wrapped or sentinel errors with `errors.Is(err, target)`.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-error-values$cq$, $cq$theory_practice$cq$, $cq$Explicit Errors: (T, error) and errors.New$cq$, $cq$Go does not use `try / catch` exceptions for normal failures. Instead, functions return an `error` as their last return value (`nil` means success):
+```go
+func divide(a, b int) (int, error) {
+  if b == 0 {
+    return 0, errors.New("division by zero")
+  }
+  return a / b, nil
+}
+
+if res, err := divide(10, 0); err != nil {
+  fmt.Println("error:", err)
+} else {
+  fmt.Println("ok:", res)
+}
+```
+Use `fmt.Errorf("... %w", err)` to add context around an error.$cq$, $cq$1. Write `parsePositive(raw string) (int, error)`:
+   - Convert with `n, err := strconv.Atoi(strings.TrimSpace(raw))`. If `err != nil`, return `0, fmt.Errorf("invalid number %q: %w", raw, err)`.
+   - If `n <= 0`, return `0, errors.New("must be positive")`.
+   - Otherwise return `n, nil`.
+2. In `main()`:
+   - Test `" 25 "`, `"-3"`, and `"abc"` in a loop:
+   - Use `if val, err := parsePositive(input); err != nil { fmt.Println("ERR:", err) } else { fmt.Println("OK:", val) }`.$cq$, $cq$Import `"errors"`, `"fmt"`, `"strconv"`, and `"strings"`. Always return `0, err` on failure and `n, nil` on success.$cq$, $cq$package main
+
+import (
+  "errors"
+  "fmt"
+  "strconv"
+  "strings"
+)
+
+func parsePositive(raw string) (int, error) {
+  // Trim, Atoi, check n <= 0
+  _ = errors.New
+  _ = strconv.Atoi
+  _ = strings.TrimSpace
+  return 0, nil
+}
+
+func main() {
+  inputs := []string{" 25 ", "-3", "abc"}
+  // Loop inputs and print OK: <val> or ERR: <err>
+  _ = inputs
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints OK for 25 and contextual errors for -3 and abc","value":"OK: 25\\nERR: must be positive\\nERR: invalid number \"abc\": strconv.Atoi: parsing \"abc\": invalid syntax"},{"type":"expr","name":"parsePositive returns integer on valid input","value":"$call(\"parsePositive\", \" 42 \")[0] === 42 && $call(\"parsePositive\", \" 42 \")[1] === null"},{"type":"code","name":"Uses errors.New, fmt.Errorf, and if err != nil","value":"/fmt\\.Errorf[\\s\\S]*errors\\.New[\\s\\S]*err\\s*!=\\s*nil/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-custom-errors$cq$, $cq$theory_practice$cq$, $cq$Custom Error Types and errors.Is$cq$, $cq$Any type that implements `Error() string` satisfies Go's built-in `error` interface! You can also define package-level **sentinel errors** and inspect wrapped errors with `errors.Is`:
+```go
+var ErrNotFound = errors.New("not found")
+
+type FieldError struct {
+  Field string
+  Msg   string
+}
+func (e FieldError) Error() string {
+  return fmt.Sprintf("%s: %s", e.Field, e.Msg)
+}
+```
+When wrapped with `fmt.Errorf("lookup: %w", ErrNotFound)`, `errors.Is(err, ErrNotFound)` returns `true`.$cq$, $cq$1. Define sentinel error `var ErrUnauthorized = errors.New("unauthorized")`.
+2. Define `type ValidationError struct { Field string; Reason string }` implementing `Error() string` returning `fmt.Sprintf("%s: %s", e.Field, e.Reason)`.
+3. Write `checkAccess(role string) error`:
+   - If `role == ""`, return `ValidationError{Field: "role", Reason: "required"}`.
+   - If `role != "admin"`, return `fmt.Errorf("access denied: %w", ErrUnauthorized)`.
+   - Otherwise return `nil`.
+4. In `main()`:
+   - Call `err1 := checkAccess("")` and print `err1`.
+   - Call `err2 := checkAccess("guest")` and print `err2` and `errors.Is(err2, ErrUnauthorized)` (`true`).
+   - Call `err3 := checkAccess("admin")` and print `err3 == nil` (`true`).$cq$, $cq$Implement `func (e ValidationError) Error() string` on `ValidationError` and wrap `ErrUnauthorized` with `%w` in `fmt.Errorf`.$cq$, $cq$package main
+
+import (
+  "errors"
+  "fmt"
+)
+
+var ErrUnauthorized = errors.New("unauthorized")
+
+// Define ValidationError implementing Error() string and checkAccess(role string) error
+
+func main() {
+  // Test "", "guest", and "admin"
+  _ = errors.Is
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints ValidationError, wrapped ErrUnauthorized, and nil check","value":"role: required\\naccess denied: unauthorized true\\ntrue"},{"type":"code","name":"Implements Error() string and uses errors.Is","value":"/Error\\s*\\(\\s*\\)\\s*string[\\s\\S]*errors\\.Is/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$mastery-go-validator$cq$, $cq$mastery$cq$, $cq$Mastery: Order Input Validator$cq$, $cq$Combine structs, `strings`, `strconv`, and explicit `(Order, error)` returns into a defensive validation pipeline.$cq$, $cq$1. Define `type Order struct { SKU string; Qty int; Price float64 }`.
+2. Write `parseOrder(raw string) (Order, error)` expecting `"SKU,qty,price"`:
+   - Split `strings.TrimSpace(raw)` on `","`. If `len(parts) != 3`, return `Order{}, errors.New("expected SKU,qty,price")`.
+   - `sku := strings.TrimSpace(parts[0])`; if `sku == ""`, return `Order{}, errors.New("empty SKU")`.
+   - Parse `qty` with `strconv.Atoi(strings.TrimSpace(parts[1]))`; if `err != nil || qty <= 0`, return `Order{}, errors.New("invalid qty")`.
+   - Parse `price` with `strconv.ParseFloat(strings.TrimSpace(parts[2]), 64)`; if `err != nil || price <= 0`, return `Order{}, errors.New("invalid price")`.
+   - Return `Order{SKU: sku, Qty: qty, Price: price}, nil`.
+3. In `main()`:
+   - Process `rows := []string{"DK-1, 3, 49.50", "BK-2, 0, 10.00", "bad"}`.
+   - For each row, if `err != nil` print `"ERR: " + err.Error()`, else print `fmt.Sprintf("OK: %s total=%.2f", ord.SKU, float64(ord.Qty)*ord.Price)`.$cq$, $cq$Convert `ord.Qty` with `float64(ord.Qty)` before multiplying by `ord.Price`.$cq$, $cq$package main
+
+import (
+  "errors"
+  "fmt"
+  "strconv"
+  "strings"
+)
+
+type Order struct {
+  SKU   string
+  Qty   int
+  Price float64
+}
+
+func parseOrder(raw string) (Order, error) {
+  _ = errors.New
+  _ = strconv.Atoi
+  _ = strings.Split
+  return Order{}, nil
+}
+
+func main() {
+  rows := []string{"DK-1, 3, 49.50", "BK-2, 0, 10.00", "bad"}
+  // Parse each row and print OK or ERR
+  _ = rows
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates valid and invalid order rows","value":"OK: DK-1 total=148.50\\nERR: invalid qty\\nERR: expected SKU,qty,price"},{"type":"expr","name":"parseOrder returns valid Order struct","value":"$call(\"parseOrder\", \"PEN,2,3.5\")[0].SKU === \"PEN\" && $call(\"parseOrder\", \"PEN,2,3.5\")[0].Qty === 2 && $call(\"parseOrder\", \"PEN,2,3.5\")[1] === null"},{"type":"code","name":"Uses ParseFloat, Atoi, and errors.New","value":"/strconv\\.Atoi[\\s\\S]*strconv\\.ParseFloat[\\s\\S]*errors\\.New/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$go-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- In multi-file Go packages (`models.go`, `store.go`, `main.go`), all files in `package main` share types, constants, and functions directly.
+- Read `models.go` first to learn the structs, interfaces, and methods available, then trace state mutations in `store.go` and orchestration in `main.go`.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$go-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Catalog$cq$, $cq$In a multi-file Go package (`package main`), `models.go` defines the domain structs and helper methods, while `main.go` orchestrates them directly without needing extra package prefixes. Read `models.go` first so you know every method and field available.$cq$, $cq$Read `models.go` and `main.go`, then complete `main.go`:
+1. Iterate over `catalog` with `range`.
+2. Keep only items where `p.InStock()` is `true` (appending to `available` or summing directly).
+3. Accumulate `grandTotal` using `p.TotalValue()`, and count how many products are in stock (`inStockCount`).
+4. Print `"Available: 2, Value: 280"` using `fmt.Printf("Available: %d, Value: %d\n", inStockCount, grandTotal)`.$cq$, $cq$`Product` in `models.go` already defines `InStock() bool` and `TotalValue() int` — call them directly inside `main.go`!$cq$, $cq$==> models.go <==
+package main
+
+type Product struct {
+  Name  string
+  Price int
+  Stock int
+}
+
+func (p Product) InStock() bool {
+  return p.Stock > 0
+}
+
+func (p Product) TotalValue() int {
+  return p.Price * p.Stock
+}
+
+==> main.go <==
+package main
+
+import "fmt"
+
+var catalog = []Product{
+  {Name: "Keyboard", Price: 80, Stock: 2},
+  {Name: "Monitor", Price: 300, Stock: 0},
+  {Name: "Mouse", Price: 40, Stock: 3},
+}
+
+func main() {
+  inStockCount := 0
+  grandTotal := 0
+  // Loop over catalog, check p.InStock(), add p.TotalValue(), and print summary
+  _ = catalog
+  fmt.Printf("Available: %d, Value: %d\n", inStockCount, grandTotal)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"code","name":"Calls InStock and TotalValue methods from models.go","value":"/p\\.InStock\\s*\\(\\s*\\)[\\s\\S]*p\\.TotalValue\\s*\\(\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$go-reading-2$cq$, $cq$theory_practice$cq$, $cq$Tracing a Stateful Store Package$cq$, $cq$When reading `store.go` alongside `main.go`, pay attention to **pointer receivers** (`func (s *Cart) ...`) and error-returning methods so you know which operations mutate state in place and which can fail.$cq$, $cq$Read `store.go` and `main.go`, then complete `main.go`:
+1. Create `cart := NewCart()`.
+2. Call `cart.Add("Notebook", 12)` and `cart.Add("Pen", 3)`.
+3. Call `if err := cart.ApplyDiscount(5); err != nil { fmt.Println("ERR:", err) }`.
+4. Attempt `if err := cart.ApplyDiscount(50); err != nil { fmt.Println("ERR:", err) }` (which exceeds total and returns an error).
+5. Print `cart.Summary()`.$cq$, $cq$`NewCart()` returns `*Cart` with an initialized slice and `ApplyDiscount(pctOrAmount)` returns an `error` when `amount > c.Subtotal()`.$cq$, $cq$==> store.go <==
+package main
+
+import (
+  "errors"
+  "fmt"
+)
+
+type LineItem struct {
+  Name  string
+  Price int
+}
+
+type Cart struct {
+  Items    []LineItem
+  Discount int
+}
+
+func NewCart() *Cart {
+  return &Cart{Items: []LineItem{}}
+}
+
+func (c *Cart) Add(name string, price int) {
+  c.Items = append(c.Items, LineItem{Name: name, Price: price})
+}
+
+func (c *Cart) Subtotal() int {
+  total := 0
+  for _, it := range c.Items {
+    total += it.Price
+  }
+  return total
+}
+
+func (c *Cart) ApplyDiscount(amount int) error {
+  if amount <= 0 || amount > c.Subtotal() {
+    return errors.New("invalid discount")
+  }
+  c.Discount += amount
+  return nil
+}
+
+func (c *Cart) Summary() string {
+  return fmt.Sprintf("items=%d total=%d", len(c.Items), c.Subtotal()-c.Discount)
+}
+
+==> main.go <==
+package main
+
+import "fmt"
+
+func main() {
+  cart := NewCart()
+  // Add Notebook (12) and Pen (3), apply discount 5, attempt discount 50, print cart.Summary()
+  _ = cart
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches invalid discount and prints cart summary","value":"ERR: invalid discount\\nitems=2 total=10"},{"type":"code","name":"Uses NewCart, ApplyDiscount, and Summary","value":"/NewCart\\s*\\(\\s*\\)[\\s\\S]*ApplyDiscount[\\s\\S]*cart\\.Summary\\s*\\(\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$go-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading Interfaces and Parsers Across Files$cq$, $cq$Larger Go codebases separate interface contracts (`models.go`), parsing helpers (`parser.go`), and entry logic (`main.go`). Follow the interface signatures first to see how concrete structs plug into shared functions.$cq$, $cq$Read `models.go` and `main.go`, then complete `main.go`:
+1. Parse `raw := []string{"metric:cpu:88", "alert:disk:full", "bad"}` using `ParseRecord(line)` from `models.go`.
+2. If `err != nil`, print `"skip: " + err.Error()`.
+3. Otherwise append `rec` (`Record` interface) to `records`.
+4. After the loop, call `RenderAll(records)` to print each formatted record.$cq$, $cq$`ParseRecord` returns `(Record, error)` — check `if rec, err := ParseRecord(line); err != nil` inside your `for _, line := range raw` loop!$cq$, $cq$==> models.go <==
+package main
+
+import (
+  "errors"
+  "fmt"
+  "strconv"
+  "strings"
+)
+
+type Record interface {
+  Format() string
+}
+
+type Metric struct {
+  Name  string
+  Value int
+}
+
+func (m Metric) Format() string {
+  return fmt.Sprintf("METRIC %s=%d", m.Name, m.Value)
+}
+
+type Alert struct {
+  Source string
+  Level  string
+}
+
+func (a Alert) Format() string {
+  return fmt.Sprintf("ALERT [%s] %s", a.Source, a.Level)
+}
+
+func ParseRecord(line string) (Record, error) {
+  parts := strings.Split(strings.TrimSpace(line), ":")
+  if len(parts) != 3 {
+    return nil, errors.New("malformed record")
+  }
+  switch parts[0] {
+  case "metric":
+    v, err := strconv.Atoi(parts[2])
+    if err != nil {
+      return nil, err
+    }
+    return Metric{Name: parts[1], Value: v}, nil
+  case "alert":
+    return Alert{Source: parts[1], Level: parts[2]}, nil
+  default:
+    return nil, errors.New("unknown kind")
+  }
+}
+
+func RenderAll(recs []Record) {
+  for _, r := range recs {
+    fmt.Println(r.Format())
+  }
+}
+
+==> main.go <==
+package main
+
+import "fmt"
+
+func main() {
+  raw := []string{"metric:cpu:88", "alert:disk:full", "bad"}
+  records := []Record{}
+  // Parse raw lines with ParseRecord, log errors with "skip:", then call RenderAll(records)
+  _ = raw
+  _ = records
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Skips malformed record and renders Metric and Alert","value":"skip: malformed record\\nMETRIC cpu=88\\nALERT [disk] full"},{"type":"code","name":"Calls ParseRecord and RenderAll from models.go","value":"/ParseRecord\\s*\\([\\s\\S]*RenderAll\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$go-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading Aggregation, Sort, and Defer Reports$cq$, $cq$Go reporting pipelines often combine maps for grouping, `sort.Strings` or `sort.Slice` for deterministic output order (remember Go maps have no guaranteed iteration order), and `defer` for guaranteed closing banners.$cq$, $cq$Read `report.go` and `main.go`, then complete `BuildReport` in `report.go`:
+1. Group `sales` amounts by `s.Region` into `totals := make(map[string]int)`.
+2. Collect unique region keys into `regions := []string{}` (only append when `!seen[s.Region]`), then call `sort.Strings(regions)` so output is alphabetical.
+3. Defer `fmt.Println("=== END REPORT ===")` at the top of `BuildReport`? Wait: look at `main.go` — `BuildReport` returns `[]string` lines! Wait: let's follow `report.go`!
+   Read `report.go`: `PrintReport(sales []Sale)` already has `defer fmt.Println("=== END ===")` and calls `BuildSummaryLines(sales)`.
+   Complete `BuildSummaryLines(sales []Sale) []string`:
+   - Tally totals per `Region` in `totals := make(map[string]int)`.
+   - Collect the regions, sort them alphabetically with `sort.Strings(regions)`.
+   - Build and return `lines` where each line is `fmt.Sprintf("%s: $%d", r, totals[r])`.$cq$, $cq$Use `if _, ok := totals[s.Region]; !ok { regions = append(regions, s.Region) }` before adding `totals[s.Region] += s.Amount`, then `sort.Strings(regions)`.$cq$, $cq$==> report.go <==
+package main
+
+import (
+  "fmt"
+  "sort"
+)
+
+type Sale struct {
+  Region string
+  Amount int
+}
+
+func BuildSummaryLines(sales []Sale) []string {
+  totals := make(map[string]int)
+  regions := []string{}
+  // Group totals by Region, sort regions alphabetically, and format "<Region>: $<Total>"
+  _ = totals
+  _ = regions
+  _ = sort.Strings
+  _ = fmt.Sprintf
+  return nil
+}
+
+func PrintReport(sales []Sale) {
+  defer fmt.Println("=== END ===")
+  fmt.Println("=== SALES ===")
+  for _, line := range BuildSummaryLines(sales) {
+    fmt.Println(line)
+  }
+}
+
+==> main.go <==
+package main
+
+func main() {
+  sales := []Sale{
+    {Region: "west", Amount: 120},
+    {Region: "east", Amount: 80},
+    {Region: "west", Amount: 30},
+    {Region: "north", Amount: 50},
+  }
+  PrintReport(sales)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted regional sales with deferred footer","value":"=== SALES ===\\neast: $80\\nnorth: $50\\nwest: $150\\n=== END ==="},{"type":"code","name":"Uses map grouping and sort.Strings","value":"/make\\s*\\(\\s*map\\[string\\]int\\s*\\)[\\s\\S]*sort\\.Strings/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$go-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$go-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine structs, pointer receivers, slices, maps, `strings`, `strconv`, `sort.Slice`, interfaces, and `(T, error)` returns to build clean, idiomatic Go programs.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-go-inventory$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Ledger$cq$, $cq$Combine structs, pointer receivers, `errors.New`, and `fmt.Sprintf` to manage warehouse stock safely.$cq$, $cq$1. Define `type StockItem struct { SKU string; Name string; Qty int; UnitPrice int }`:
+   - `func (s StockItem) TotalValue() int` returning `s.Qty * s.UnitPrice`.
+   - `func (s *StockItem) Restock(amount int) error`: if `amount <= 0`, return `errors.New("invalid restock")`; otherwise add `amount` to `s.Qty` and return `nil`.
+   - `func (s *StockItem) Sell(amount int) error`:
+     - If `amount <= 0`, return `errors.New("invalid qty")`.
+     - If `amount > s.Qty`, return `errors.New("out of stock")`.
+     - Subtract `amount` from `s.Qty` and return `nil`.
+2. In `main()`:
+   - Create `item := StockItem{SKU: "DK-1", Name: "Desk", Qty: 5, UnitPrice: 120}`.
+   - Call `item.Restock(3)` and `item.Sell(2)` (`Qty == 6`, `TotalValue() == 720`).
+   - Call `if err := item.Sell(20); err != nil { fmt.Println("Error:", err) }`.
+   - Print `"Desk: qty=6 value=720"` using `fmt.Printf("%s: qty=%d value=%d\n", item.Name, item.Qty, item.TotalValue())`.$cq$, $cq$Use pointer receivers `(s *StockItem)` on `Restock` and `Sell` so calling `item.Restock(3)` mutates `item.Qty` directly.$cq$, $cq$package main
+
+import (
+  "errors"
+  "fmt"
+)
+
+type StockItem struct {
+  SKU       string
+  Name      string
+  Qty       int
+  UnitPrice int
+}
+
+// Implement TotalValue(), Restock(amount int) error, and Sell(amount int) error
+
+func main() {
+  item := StockItem{SKU: "DK-1", Name: "Desk", Qty: 5, UnitPrice: 120}
+  // Restock 3, Sell 2, attempt Sell(20), and print summary
+  _ = item
+  _ = errors.New
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches out of stock and mutates qty via pointer receivers","value":"Error: out of stock\\nDesk: qty=6 value=720"},{"type":"code","name":"Uses pointer receivers and errors.New","value":"/func\\s*\\(\\s*s\\s+\\*StockItem\\s*\\)\\s*Restock[\\s\\S]*func\\s*\\(\\s*s\\s+\\*StockItem\\s*\\)\\s*Sell[\\s\\S]*errors\\.New/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-go-command-parser$cq$, $cq$mastery$cq$, $cq$Challenge: CLI Command Parser$cq$, $cq$Combine `strings.Fields`, `strconv.Atoi`, `switch`, maps, and `(string, error)` returns to interpret text commands.$cq$, $cq$1. Define `type Store struct { Counts map[string]int }` with `func NewStore() *Store` initializing `Counts: make(map[string]int)`.
+2. Write `func (s *Store) Exec(line string) (string, error)`:
+   - Split tokens with `parts := strings.Fields(line)`. If `len(parts) == 0`, return `"", errors.New("empty command")`.
+   - Use `switch strings.ToUpper(parts[0])`:
+     - `case "SET"`: requires `len(parts) == 3`; parse `n, err := strconv.Atoi(parts[2])`; if invalid return error; set `s.Counts[parts[1]] = n` and return `fmt.Sprintf("set %s=%d", parts[1], n), nil`.
+     - `case "ADD"`: requires `len(parts) == 3`; parse `n`; add `s.Counts[parts[1]] += n` and return `fmt.Sprintf("add %s=%d", parts[1], s.Counts[parts[1]]), nil`.
+     - `case "GET"`: requires `len(parts) == 2`; check `v, ok := s.Counts[parts[1]]`; if `!ok` return `"", errors.New("not found")`; return `fmt.Sprintf("%s=%d", parts[1], v), nil`.
+     - `default`: return `"", errors.New("unknown command")`.
+3. In `main()`:
+   - Execute `"set apples 4"`, `"add apples 3"`, `"get apples"`, `"get pears"`, `"bad"`.
+   - For each command, print `"ERR: " + err.Error()` if `err != nil`, otherwise print `out`.$cq$, $cq$Use `strings.Fields(line)` so extra spaces are ignored cleanly, and `strings.ToUpper(parts[0])` to normalize commands.$cq$, $cq$package main
+
+import (
+  "errors"
+  "fmt"
+  "strconv"
+  "strings"
+)
+
+type Store struct {
+  Counts map[string]int
+}
+
+func NewStore() *Store {
+  return &Store{Counts: make(map[string]int)}
+}
+
+func (s *Store) Exec(line string) (string, error) {
+  _ = errors.New
+  _ = strconv.Atoi
+  _ = strings.Fields
+  return "", nil
+}
+
+func main() {
+  s := NewStore()
+  cmds := []string{"set apples 4", "add apples 3", "get apples", "get pears", "bad"}
+  // Execute each command and print output or ERR
+  _ = s
+  _ = cmds
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Executes SET, ADD, GET, and reports errors","value":"set apples=4\\nadd apples=7\\napples=7\\nERR: not found\\nERR: unknown command"},{"type":"code","name":"Uses strings.Fields, switch, strconv.Atoi, and comma-ok","value":"/strings\\.Fields[\\s\\S]*\\bswitch\\b[\\s\\S]*strconv\\.Atoi[\\s\\S]*,\\s*ok\\s*:=\\s*s\\.Counts/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-go-budget-ledger$cq$, $cq$mastery$cq$, $cq$Challenge: Budget Ledger Aggregator$cq$, $cq$Unite structs, interfaces, maps, slices, `sort.Slice`, and closures into a clean **Budget Ledger** aggregator.$cq$, $cq$1. Define `type Entry interface { Category() string; SignedAmount() int }`.
+2. Define `type Expense struct { Cat string; Cents int }` and `type Refund struct { Cat string; Cents int }`:
+   - Both return `Cat` for `Category()`.
+   - `Expense.SignedAmount()` returns `-e.Cents`; `Refund.SignedAmount()` returns `r.Cents`.
+3. Write `summarize(entries []Entry) (map[string]int, []string)`:
+   - Aggregate `totals[e.Category()] += e.SignedAmount()`.
+   - Collect unique categories into `cats`, sort `cats` using `sort.Slice(cats, func(i, j int) bool { return totals[cats[i]] < totals[cats[j]] })` (most negative net spend first!).
+   - Return `totals, cats`.
+4. In `main()`:
+   - Use entries: `Expense{"cloud", 500}`, `Expense{"food", 200}`, `Refund{"cloud", 150}`, `Expense{"travel", 600}`.
+   - Print `"<cat>: <total>"` for each category in `cats`.$cq$, $cq$Notice `Expense{"cloud", 500}` + `Refund{"cloud", 150}` gives `"cloud": -350`, while `"travel"` is `-600` and `"food"` is `-200`, so ascending sort prints `travel`, `cloud`, `food`!$cq$, $cq$package main
+
+import (
+  "fmt"
+  "sort"
+)
+
+type Entry interface {
+  Category() string
+  SignedAmount() int
+}
+
+// Implement Expense, Refund, and summarize(entries []Entry) (map[string]int, []string)
+
+func main() {
+  entries := []Entry{
+    Expense{Cat: "cloud", Cents: 500},
+    Expense{Cat: "food", Cents: 200},
+    Refund{Cat: "cloud", Cents: 150},
+    Expense{Cat: "travel", Cents: 600},
+  }
+  // Call summarize(entries) and print "<cat>: <total>"
+  _ = entries
+  _ = sort.Slice
+  _ = fmt.Println
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Aggregates signed entries and sorts by net total","value":"travel: -600\\ncloud: -350\\nfood: -200"},{"type":"code","name":"Uses Entry interface, map totals, and sort.Slice","value":"/type\\s+Entry\\s+interface[\\s\\S]*make\\s*\\(\\s*map\\[string\\]int\\s*\\)[\\s\\S]*sort\\.Slice/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$go-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$go-final-project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$## Final Project: Task Engine Package
+- Split domain models (`models.go`), stateful store (`store.go`), and entry orchestration (`main.go`) across one `package main` project.
+- Unite `const` + `iota`, `interface`, `struct` methods with pointer receivers, slices, maps, `errors.New`, `if err != nil`, and `defer`.$cq$ from public.courses where slug = $cq$go-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-go-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$Unite everything from **Go Fundamentals** into a multi-file **Task Engine Package** across three `.go` files in `package main`:
+- `models.go`: `Priority` (`const` + `iota`), `Status` constants, `Summarizer` interface, and `Task` struct with `IsDone()` and `Summary()`.
+- `store.go`: `TaskStore` struct using slices and a lookup map, pointer receivers (`Add`, `Start`, `Complete`, `Pending`, `Report`), and `errors.New`.
+- `main.go`: Orchestrates task creation, `if err := ...; err != nil` error checks, `defer` completion banner, status transitions, and final reporting.$cq$, $cq$Complete the three Go files:
+1. `models.go`:
+   - `const` block with `iota`: `PriorityLow = iota + 1` (`1`), `PriorityMedium` (`2`), `PriorityHigh` (`3`).
+   - `const` status strings: `StatusTodo = "todo"`, `StatusInProgress = "in_progress"`, `StatusDone = "done"`.
+   - `type Summarizer interface { Summary() string }`.
+   - `type Task struct { ID int; Title string; Priority int; Status string }`:
+     - `func (t Task) IsDone() bool` returning `t.Status == StatusDone`.
+     - `func (t Task) Summary() string` returning `fmt.Sprintf("[#%d] %s (P%d) - %s", t.ID, t.Title, t.Priority, t.Status)`.
+2. `store.go`:
+   - `type TaskStore struct { Tasks []*Task; byID map[int]*Task; nextID int }`.
+   - `func NewTaskStore() *TaskStore` initializing `Tasks: []*Task{}`, `byID: make(map[int]*Task)`, `nextID: 1`.
+   - `func (s *TaskStore) Add(title string, priority int) (*Task, error)`:
+     - Trim `title` with `strings.TrimSpace(title)`; if empty, return `nil, errors.New("title cannot be empty")`.
+     - Create `t := &Task{ID: s.nextID, Title: clean, Priority: priority, Status: StatusTodo}`, increment `s.nextID++`, append to `s.Tasks`, store `s.byID[t.ID] = t`, and return `t, nil`.
+   - `func (s *TaskStore) Start(id int) error` and `func (s *TaskStore) Complete(id int) error`:
+     - Look up `t, ok := s.byID[id]`; if `!ok`, return `errors.New("task not found")`.
+     - Update `t.Status` to `StatusInProgress` or `StatusDone` and return `nil`.
+   - `func (s *TaskStore) Pending() []*Task` returning all tasks where `!t.IsDone()`.
+   - `func (s *TaskStore) Report() string` returning `fmt.Sprintf("Total: %d, Pending: %d", len(s.Tasks), len(s.Pending()))`.
+3. `main.go`:
+   - Use package-level `var store = NewTaskStore()`.
+   - Inside `func main()`:
+     - Defer `fmt.Println("Engine shutdown")`.
+     - Add `"Design schema"` (`PriorityHigh`), `"Write parser"` (`PriorityMedium`), and `"Polish docs"` (`PriorityLow`).
+     - Call `if _, err := store.Add("   ", PriorityMedium); err != nil { fmt.Println("Caught:", err) }`.
+     - Call `store.Start(2)` and `store.Complete(1)`.
+     - Print `store.Report()`, then loop over `store.Tasks` and print each `task.Summary()` via `var item Summarizer = task`.$cq$, $cq$Storing `*Task` pointers in both `s.Tasks` and `s.byID` means `t.Status = StatusDone` updates the task everywhere without copying!$cq$, $cq$==> main.go <==
+package main
+
+import "fmt"
+
+var store = NewTaskStore()
+
+func main() {
+  // Defer shutdown line, add 3 tasks, catch empty title error, start #2, complete #1, print report & summaries
+  _ = store
+  _ = fmt.Println
+}
+
+==> models.go <==
+package main
+
+import "fmt"
+
+const (
+  PriorityLow = iota + 1
+  PriorityMedium
+  PriorityHigh
+)
+
+const (
+  StatusTodo       = "todo"
+  StatusInProgress = "in_progress"
+  StatusDone       = "done"
+)
+
+type Summarizer interface {
+  Summary() string
+}
+
+// Define Task struct with IsDone() and Summary()
+
+==> store.go <==
+package main
+
+import (
+  "errors"
+  "fmt"
+  "strings"
+)
+
+type TaskStore struct {
+  Tasks  []*Task
+  byID   map[int]*Task
+  nextID int
+}
+
+func NewTaskStore() *TaskStore {
+  return &TaskStore{
+    Tasks:  []*Task{},
+    byID:   make(map[int]*Task),
+    nextID: 1,
+  }
+}
+
+// Implement Add, Start, Complete, Pending, and Report on *TaskStore$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, updates statuses, prints report, and runs deferred shutdown","value":"Caught: title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo\\nEngine shutdown"},{"type":"expr","name":"Stores 3 tasks with expected statuses","value":"$var(\"store\").Tasks.length === 3 && $var(\"store\").Tasks[0].Status === \"done\" && $var(\"store\").Tasks[1].Status === \"in_progress\""},{"type":"code","name":"Defines interface Summarizer and Task struct","value":"/type\\s+Summarizer\\s+interface[\\s\\S]*type\\s+Task\\s+struct/"},{"type":"code","name":"Uses pointer receivers and errors.New","value":"/func\\s*\\(\\s*s\\s+\\*TaskStore\\s*\\)\\s*Add[\\s\\S]*errors\\.New/"},{"type":"code","name":"Uses defer in main","value":"/\\bdefer\\b/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$go-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$go-intermediate$cq$, $cq$Intermediate Go$cq$, $cq$Goroutines, channels, select, sync primitives, table-driven testing with testing.T, and Go modules.$cq$, $cq$go$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$go$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$go-advanced$cq$, $cq$Advanced Go$cq$, $cq$Context cancellation, net/http services, encoding/json marshaling, io.Reader/Writer streams, and worker pools.$cq$, $cq$go$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$go$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$go-expert$cq$, $cq$Expert Go$cq$, $cq$Memory escape analysis, profiling with pprof, reflection, gRPC services, and production observability.$cq$, $cq$go$cq$, $cq$expert$cq$ from public.paths where slug = $cq$go$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$ruby$cq$, $cq$Ruby$cq$, $cq$Write expressive, joyful Ruby: symbols, truthiness, blocks & Enumerable, keyword arguments, lambdas, classes & mixins, exception handling, and multi-file projects.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$ruby-fundamentals$cq$, $cq$Ruby Fundamentals$cq$, $cq$Strings, symbols, truthiness, ranges, arrays, hashes, Enumerable pipelines, blocks & lambdas, OOP & modules, exceptions, project reading, and a multi-file Task Engine.$cq$, $cq$ruby$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$ruby$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$rb-intro$cq$, $cq$Introduction to Ruby$cq$, $cq$## Introduction to Ruby
+- Print a line with `puts`, inline text with `print`, and debug-inspect with `p`.
+- Local variables use `snake_case`; constants use `UPPER_CASE`.
+- `nil`, `true`, and `false` are built-in literals.
+- Integer division truncates: `5 / 2 == 2`, while `5.0 / 2 == 2.5`; use `**` for exponents (`2 ** 3 == 8`).
+- Double-quoted strings `"..."` support `#{expr}` interpolation; single-quoted `'...'` strings are literal.
+- Common string methods: `.length`/`.size`, `.strip`, `.upcase`, `.downcase`, `.capitalize`, `.split`, `.include?`, `.gsub`, `.empty?`, `.start_with?`, `.end_with?`.
+- Symbols like `:active` are lightweight, immutable identifiers; convert with `.to_sym`, `.to_s`, `.to_i`, `.to_f`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Ruby$cq$, $cq$Ruby is designed for programmer happiness and clean, readable syntax — no semicolons or `main()` wrapper required:
+```ruby
+# Single-line comments start with #
+puts "Hello, World!"   # prints with a newline
+print "Loading"        # prints without a newline
+print "...done\n"
+p :ready               # debug-inspects values (:ready, "text", nil)
+```
+Use `puts` for normal output lines, `print` when staying on the same line, and `p` to inspect exact Ruby types.$cq$, $cq$Write a Ruby program that prints three lines:
+1. Use `puts` to print `Ruby Ready`.
+2. Use `print` twice (`"Welcome to "` then `"CodeQuest\n"`) to print `Welcome to CodeQuest` on one line.
+3. Use `p` to inspect the symbol `:ok`.$cq$, $cq$Call `puts "Ruby Ready"`, then `print "Welcome to "` and `print "CodeQuest\n"`, and finally `p :ok`.$cq$, $cq$# Print the welcome lines using puts, print, and p$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints expected puts, print, and p output","value":"Ruby Ready\\nWelcome to CodeQuest\\n:ok"},{"type":"code","name":"Uses puts, print, and p","value":"/\\bputs\\b[\\s\\S]*\\bprint\\b[\\s\\S]*\\bp\\s+:ok/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-variables-math$cq$, $cq$theory_practice$cq$, $cq$Variables, Constants, and Arithmetic$cq$, $cq$Ruby uses `snake_case` for local variables and `UPPER_CASE` for constants. Three core literals represent emptiness and booleans: `nil`, `true`, and `false`.
+
+Watch Ruby's division rule:
+```ruby
+MAX_RETRIES = 3
+count = 5
+puts count / 2      # 2  (integer / integer -> integer division!)
+puts 5.0 / 2        # 2.5 (float division when at least one side is a float)
+puts 2 ** 4         # 16  (** is exponentiation)
+```$cq$, $cq$1. Define a constant `BASE_BONUS = 10`.
+2. Define `total_items = 7`, `group_count = 2`, and `pending_note = nil`.
+3. Compute:
+   - `per_group = total_items / group_count` (integer division)
+   - `exact_avg = 7.0 / group_count` (float division)
+   - `power_val = 3 ** 3`
+4. Print `Per=#{per_group} Exact=#{exact_avg} Power=#{power_val} Nil=#{pending_note.nil?} Bonus=#{BASE_BONUS}`.$cq$, $cq$Remember `7 / 2` gives `3`, while `7.0 / 2` gives `3.5`, and `**` raises to a power.$cq$, $cq$BASE_BONUS = 10
+# Define total_items, group_count, pending_note, compute values, and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints integer division, float division, exponent, nil check, and constant","value":"Per=3 Exact=3.5 Power=27 Nil=true Bonus=10"},{"type":"expr","name":"Stores expected variables and constant","value":"$var(\"per_group\") === 3 && $var(\"exact_avg\") === 3.5 && $var(\"power_val\") === 27 && $var(\"BASE_BONUS\") === 10"},{"type":"code","name":"Uses ** exponent and nil","value":"/\\*\\*/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-strings$cq$, $cq$theory_practice$cq$, $cq$Strings and Interpolation$cq$, $cq$Double-quoted strings `"..."` support `#{expr}` interpolation and escape sequences like `\n`; single-quoted strings `'...'` keep characters literal:
+```ruby
+name = "  ada lovelace  "
+puts "Hello, #{name.strip.capitalize}!" # Hello, Ada lovelace!
+puts 'Literal #{name}'                   # Literal #{name}
+```
+Essential Ruby string methods:
+- `.length` / `.size`, `.empty?`
+- `.strip`, `.upcase`, `.downcase`, `.capitalize`
+- `.split(" ")`, `.include?("ada")`, `.start_with?("a")`, `.end_with?("e")`
+- `.gsub("old", "new")` (replaces all matches)$cq$, $cq$Given `raw_line = "  ruby-quest-2026  "`:
+1. Create `cleaned = raw_line.strip.gsub("-", " ")`.
+2. Create `title = cleaned.upcase`.
+3. Create `parts = cleaned.split(" ")`.
+4. Print:
+   - `"Title: #{title} (#{cleaned.length})"`
+   - `"Checks: #{cleaned.start_with?('ruby')},#{cleaned.end_with?('2026')},#{cleaned.include?('quest')},#{"".empty?}"`
+   - `"First=#{parts[0].capitalize} Count=#{parts.size}"`$cq$, $cq$Chain `raw_line.strip.gsub("-", " ")` to get `"ruby quest 2026"`, then call `.upcase`, `.split(" ")`, `.length`, `.start_with?`, `.end_with?`, and `.include?`.$cq$, $cq$raw_line = "  ruby-quest-2026  "
+# Clean, transform, split, and print the three summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted string transformations and checks","value":"Title: RUBY QUEST 2026 (15)\\nChecks: true,true,true,true\\nFirst=Ruby Count=3"},{"type":"expr","name":"Produces cleaned and title variables","value":"$var(\"cleaned\") === \"ruby quest 2026\" && $var(\"title\") === \"RUBY QUEST 2026\""},{"type":"code","name":"Uses #{} interpolation and gsub","value":"/\\.gsub[\\s\\S]*#\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rb-symbols-conversions$cq$, $cq$theory_practice$cq$, $cq$Symbols and Type Conversions$cq$, $cq$A **Symbol** like `:active` is an immutable, interned identifier used heavily in Ruby for keys, statuses, and method names. Unlike `"active"`, two `:active` symbols always represent the exact same identifier.
+
+Convert between strings, symbols, integers, and floats with `.to_sym`, `.to_s`, `.to_i`, and `.to_f`:
+```ruby
+status = "pending".to_sym   # :pending
+puts status == :pending     # true
+puts "42".to_i + 8          # 50
+puts "3.5".to_f * 2         # 7.0
+puts 99.to_s                # "99"
+```$cq$, $cq$Given `raw_role = "admin"`, `raw_qty = "4"`, and `raw_price = "12.5"`:
+1. Convert `role = raw_role.strip.downcase.to_sym`.
+2. Convert `qty = raw_qty.to_i` and `unit_price = raw_price.to_f`.
+3. Compute `total = qty * unit_price`.
+4. Print `"Role=:#{role.to_s} IsSym=#{role == :admin} Total=#{total}"`.$cq$, $cq$Call `.to_sym` on `"admin"`, `.to_i` on `"4"`, and `.to_f` on `"12.5"`. Multiplying an Integer by a Float produces a Float (`50.0`).$cq$, $cq$raw_role = "admin"
+raw_qty = "4"
+raw_price = "12.5"
+# Convert types, compute total, and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Converts strings to symbol, integer, and float","value":"Role=:admin IsSym=true Total=50.0"},{"type":"expr","name":"Converts role to symbol :admin and qty to 4","value":"$var(\"role\") === \":admin\" && $var(\"qty\") === 4"},{"type":"code","name":"Uses to_sym, to_i, and to_f","value":"/\\.to_sym\\b[\\s\\S]*\\.to_i\\b[\\s\\S]*\\.to_f\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$rb-control-flow$cq$, $cq$Control Flow and Loops$cq$, $cq$## Control Flow and Loops
+- **Truthiness**: ONLY `nil` and `false` are falsy — `0` and `""` are **truthy** in Ruby!
+- Conditionals: `if ... elsif ... else ... end`, `unless ... else ... end`, ternary `cond ? a : b`.
+- Postfix modifiers keep guards concise: `return x if cond`, `next if skip?`.
+- Ranges: `1..5` includes `5`; `1...5` excludes `5`. Convert with `.to_a` or check `.include?(3)`.
+- `case` / `when` / `else` / `end` matches values, comma lists (`when 1, 2`), and ranges (`when 90..100`).
+- Loops: `while`, `until`, `for x in iter`, `n.times { |i| ... }`, plus `break` and `next`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-truthiness-if$cq$, $cq$theory_practice$cq$, $cq$Truthiness, if/elsif, and unless$cq$, $cq$Ruby's **truthiness** rule is famous and simple: **only `nil` and `false` are falsy**. Both `0` and `""` (empty string) are **truthy**!
+
+Ruby also offers `unless` (the opposite of `if`), ternary `cond ? a : b`, and postfix modifiers:
+```ruby
+puts 0 ? "truthy" : "falsy"    # truthy!
+puts nil ? "truthy" : "falsy"  # falsy!
+
+unless locked
+  puts "Unlocked"
+end
+
+puts "Ready" if active
+```
+Use `if ... elsif ... else ... end` for multi-branch conditions (`elsif`, not `else if` or `elif`).$cq$, $cq$1. Write a method `def classify(score)` using `if`/`elsif`/`else`/`end`:
+   - Return `"Invalid"` if `score.nil?`
+   - Return `"Pass"` if `score >= 70`
+   - Return `"Retake"` otherwise
+2. Test Ruby truthiness by printing:
+   - `zero_truthy = 0 ? "zero_is_truthy" : "zero_is_falsy"`
+   - `empty_truthy = "" ? "empty_is_truthy" : "empty_is_falsy"`
+3. Using `unless` (or postfix `unless`), print `"Access granted"` when `banned = false`.
+4. Print `"#{zero_truthy} #{empty_truthy} #{classify(nil)} #{classify(75)} #{classify(50)}"`.$cq$, $cq$Remember `elsif` has no `e`, and `0` and `""` evaluate to true in ternary expressions!$cq$, $cq$def classify(score)
+  # Return "Invalid", "Pass", or "Retake"
+end
+
+banned = false
+# Print "Access granted" unless banned, then print truthiness and classify results$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Verifies truthiness, unless, and if/elsif/else","value":"Access granted\\nzero_is_truthy empty_is_truthy Invalid Pass Retake"},{"type":"expr","name":"Classifies scores accurately","value":"$call(\"classify\", 80) === \"Pass\" && $call(\"classify\", 40) === \"Retake\" && $call(\"classify\", null) === \"Invalid\""},{"type":"code","name":"Uses elsif and unless","value":"/\\belsif\\b[\\s\\S]*\\bunless\\b|\\bunless\\b[\\s\\S]*\\belsif\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-case-ranges$cq$, $cq$theory_practice$cq$, $cq$Ranges and case Expressions$cq$, $cq$Ruby has two range literals:
+- `1..5` (two dots) is **inclusive**: `[1, 2, 3, 4, 5]`
+- `1...5` (three dots) is **exclusive**: `[1, 2, 3, 4]`
+Call `.to_a` to expand a range to an array, or `.include?(n)` to test membership.
+
+`case`/`when`/`else`/`end` matches exact values, comma-separated lists, and ranges cleanly:
+```ruby
+def tier(points)
+  case points
+  when 90..100 then "Gold"
+  when 70...90 then "Silver"
+  when 0, 10   then "Starter"
+  else "Bronze"
+  end
+end
+```$cq$, $cq$1. Expand `incl = (1..4).to_a` and `excl = (1...4).to_a`.
+2. Write `def letter_grade(score)` using `case`/`when`:
+   - `90..100` -> `"A"`
+   - `80...90` -> `"B"`
+   - `70...80` -> `"C"`
+   - `0, 1` -> `"Incomplete"`
+   - `else` -> `"F"`
+3. Print `"Incl=#{incl.join(',')} Excl=#{excl.join(',')} Has3=#{ (1...4).include?(3) } Has4=#{ (1...4).include?(4) }"`.
+4. Print `[letter_grade(95), letter_grade(80), letter_grade(79), letter_grade(0), letter_grade(50)].join("-")`.$cq$, $cq$Use `...` for half-open ranges like `80...90` (includes 80 through 89) and `when 0, 1` for multiple exact values.$cq$, $cq$def letter_grade(score)
+  # Use case/when with ranges and comma lists
+end
+
+# Expand 1..4 and 1...4 and print both summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints inclusive/exclusive ranges and case results","value":"Incl=1,2,3,4 Excl=1,2,3 Has3=true Has4=false\\nA-B-C-Incomplete-F"},{"type":"expr","name":"Evaluates letter_grade for boundaries","value":"$call(\"letter_grade\", 90) === \"A\" && $call(\"letter_grade\", 89) === \"B\" && $call(\"letter_grade\", 1) === \"Incomplete\""},{"type":"code","name":"Uses case/when and exclusive range","value":"/\\bcase\\b[\\s\\S]*\\.\\.\\./"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-while-until$cq$, $cq$theory_practice$cq$, $cq$while, until, break, and next$cq$, $cq$Ruby supports both `while` (runs while condition is truthy) and `until` (runs until condition becomes truthy — the inverse of `while`):
+```ruby
+n = 0
+while n < 5
+  n += 1
+  next if n.even?   # skip even numbers (Ruby's continue!)
+  break if n > 4    # exit loop early
+  puts n
+end
+```
+Notice Ruby uses `next` instead of `continue`, and postfix `if` modifiers make `next if ...` and `break if ...` read like English.$cq$, $cq$1. Using a `while` loop from `i = 1` up to `8`:
+   - Skip multiples of `3` using `next if i % 3 == 0`.
+   - Stop the loop if `i > 6` using `break if i > 6`.
+   - Collect kept numbers into `kept = []`.
+2. Using an `until` loop starting at `countdown = 3`, push `countdown` into `ticks = []` and decrement `countdown -= 1` until `countdown == 0`.
+3. Print `"Kept=#{kept.join(',')} Ticks=#{ticks.join(',')}"`.$cq$, $cq$Increment `i` at the top or before `next if i % 3 == 0` so you never trigger an infinite loop!$cq$, $cq$kept = []
+ticks = []
+# Use while (with next if and break if) and until loops, then print Kept and Ticks$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered while sequence and until countdown","value":"Kept=1,2,4,5 Ticks=3,2,1"},{"type":"expr","name":"Populates kept and ticks arrays","value":"$var(\"kept\").join(\",\") === \"1,2,4,5\" && $var(\"ticks\").join(\",\") === \"3,2,1\""},{"type":"code","name":"Uses while, until, next, and break","value":"/\\bwhile\\b[\\s\\S]*\\bnext\\b[\\s\\S]*\\bbreak\\b[\\s\\S]*\\buntil\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rb-for-times$cq$, $cq$theory_practice$cq$, $cq$for Loops and Integer#times$cq$, $cq$Ruby lets you loop over ranges with `for ... in ...` or even more idiomatically with `n.times`:
+```ruby
+sum = 0
+for n in 1..4
+  sum += n
+end
+
+steps = []
+3.times { |i| steps << "S#{i}" }
+```
+`n.times` yields indices `0` through `n - 1`. You can also use `1.upto(3) { |n| ... }` when starting from `1`.$cq$, $cq$1. Use `for n in 1..5` to accumulate the product `fact = 1` (`1 * 2 * 3 * 4 * 5`).
+2. Use `4.times { |i| ... }` to build `labels = []` containing `"tag-0"`, `"tag-1"`, `"tag-2"`, `"tag-3"`.
+3. Print `"Fact=#{fact} Labels=#{labels.join(',')}"`.$cq$, $cq$Inside `4.times { |i| labels << "tag-#{i}" }`, `i` takes values `0, 1, 2, 3`.$cq$, $cq$fact = 1
+labels = []
+# Use a for..in loop for fact and 4.times for labels$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints factorial and times labels","value":"Fact=120 Labels=tag-0,tag-1,tag-2,tag-3"},{"type":"expr","name":"Computes fact=120 and 4 labels","value":"$var(\"fact\") === 120 && $var(\"labels\").length === 4"},{"type":"code","name":"Uses for..in and .times","value":"/\\bfor\\s+\\w+\\s+in\\b[\\s\\S]*\\.times\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-rb-fizz-guard$cq$, $cq$mastery$cq$, $cq$Challenge: Access & Tier Guard$cq$, $cq$Combine Ruby's **truthiness**, `unless`, `case`/`when` with ranges, and loop control (`next if`, `break if`) to build an access & tier scanner.$cq$, $cq$Write `def evaluate_badge(name, points, suspended = false)`:
+1. Return `"DENIED:#{name}"` immediately if `suspended` is truthy or `name.nil?` or `name.empty?`.
+2. Unless `points` is `nil` or negative (`points < 0`), use `case points` to pick a tier:
+   - `90..100` -> `"GOLD"`
+   - `60...90` -> `"SILVER"`
+   - `0...60` -> `"BRONZE"`
+   - `else` -> `"INVALID"`
+   (If `points` is `nil` or `< 0`, return `"INVALID"`.)
+3. Return `"#{tier}:#{name}"`.
+4. Then loop with `n` from `1..6` (or `while`), skipping `n == 2` (`next if n == 2`) and stopping if `n > 4` (`break if n > 4`), collecting `codes = []` of `"##{n}"`.
+5. Print:
+   - `evaluate_badge("Ada", 92)`
+   - `evaluate_badge("Bob", 60)`
+   - `evaluate_badge("Cat", 40, true)`
+   - `"Scans=#{codes.join(',')}"`$cq$, $cq$Use postfix `return "DENIED:#{name}" if suspended || name.nil? || name.empty?` at the top of `evaluate_badge`.$cq$, $cq$def evaluate_badge(name, points, suspended = false)
+  # Guard suspended/empty names and classify points with case/when
+end
+
+codes = []
+# Loop 1..6 with next if n == 2 and break if n > 4$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Evaluates badges and scan sequence","value":"GOLD:Ada\\nSILVER:Bob\\nDENIED:Cat\\nScans=#1,#3,#4"},{"type":"expr","name":"Evaluates edge cases via $call","value":"$call(\"evaluate_badge\", \"Dan\", 0) === \"BRONZE:Dan\" && $call(\"evaluate_badge\", \"\", 50) === \"DENIED:\""},{"type":"code","name":"Uses case/when and postfix next/break","value":"/\\bcase\\b[\\s\\S]*\\bnext\\s+if\\b[\\s\\S]*\\bbreak\\s+if\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$rb-arrays-hashes$cq$, $cq$Arrays and Hashes$cq$, $cq$## Arrays and Hashes
+- Arrays: `[1, 2, 3]` or word arrays `%w[alpha beta gamma]`.
+- Mutate arrays with `.push(x)` or `<< x` and `.pop`.
+- Inspect & transform arrays: `.first`, `.last`, `.length`/`.size`, `.empty?`, `.include?`, `.join(",")`, `.uniq`, `.sort`, `.reverse`, `.sum`, `.min`, `.max`, `.flatten`, `.compact`, `.take(n)`, `.drop(n)`.
+- Hashes store key-value pairs: `{ name: "Ada", role: :admin }` (symbol keys) or `{ "a" => 1 }` (hash rockets).
+- Read safely with `h[:key]` or `h.fetch(:key, default)`.
+- Inspect & update hashes with `.keys`, `.values`, `.key?`/`.has_key?`, `.merge`, `.delete`, `.each { |k, v| ... }`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-arrays$cq$, $cq$theory_practice$cq$, $cq$Arrays and %w Word Lists$cq$, $cq$Ruby arrays are ordered, dynamic collections. Create them with `[1, 2, 3]` or use `%w[...]` for clean word lists without quotes:
+```ruby
+tags = %w[ruby rails gem]
+tags << "rake"              # append with << or .push
+last_tag = tags.pop         # removes & returns "rake"
+```
+Rich built-in array methods:
+- `.first`, `.last`, `.length` / `.size`, `.empty?`, `.include?(x)`
+- `.join(", ")`, `.uniq`, `.sort`, `.reverse`
+- `.sum`, `.min`, `.max`, `.flatten`, `.compact` (removes `nil`s), `.take(n)`, `.drop(n)`$cq$, $cq$1. Start with `raw = [4, nil, 2, 4, 1, nil, 3]`.
+2. Clean and sort it: `clean = raw.compact.uniq.sort` (`[1, 2, 3, 4]`).
+3. Create `words = %w[gem ruby api]` and append `"cli"` with `<<` (or `.push`), then sort them into `sorted_words = words.sort`.
+4. Also flatten `nested = [[10, 20], [30, 40]].flatten`, take the first `3` (`nested.take(3)`), and drop the first `1` (`nested.drop(1)`).
+5. Print:
+   - `"Clean=#{clean.join(',')} Sum=#{clean.sum} Min=#{clean.min} Max=#{clean.max}"`
+   - `"Words=#{sorted_words.reverse.join('-')} First=#{sorted_words.first} Last=#{sorted_words.last}"`
+   - `"Take=#{nested.take(3).join(',')} Drop=#{nested.drop(1).join(',')}"`$cq$, $cq$Chain `raw.compact.uniq.sort` to drop `nil`s, remove duplicates, and sort ascending. Use `%w[gem ruby api]` for the word array.$cq$, $cq$raw = [4, nil, 2, 4, 1, nil, 3]
+# Clean raw, build %w[gem ruby api], flatten nested, and print the 3 summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints cleaned numbers, words, and take/drop slices","value":"Clean=1,2,3,4 Sum=10 Min=1 Max=4\\nWords=ruby-gem-cli-api First=api Last=ruby\\nTake=10,20,30 Drop=20,30,40"},{"type":"expr","name":"Produces clean and sorted_words arrays","value":"$var(\"clean\").join(\",\") === \"1,2,3,4\" && $var(\"sorted_words\")[0] === \"api\""},{"type":"code","name":"Uses %w, compact, uniq, and flatten","value":"/\\.compact\\b[\\s\\S]*\\.uniq\\b[\\s\\S]*%w\\[[\\s\\S]*\\.flatten\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-arrays-hashes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-hashes$cq$, $cq$theory_practice$cq$, $cq$Hashes and Symbol Keys$cq$, $cq$Ruby **Hashes** map keys to values and preserve insertion order. Use concise symbol-key syntax `{ a: 1, b: 2 }` or hash rockets `{ "a" => 1 }` for string keys:
+```ruby
+prices = { apple: 3, bread: 5 }
+puts prices[:apple]                  # 3
+puts prices.fetch(:milk, 0)          # 0 (safe default)
+```
+Essential hash methods:
+- `.keys`, `.values`, `.key?(:apple)` / `.has_key?(:apple)`
+- `.merge(other)` (returns a new combined hash)
+- `.delete(:bread)` (removes key and returns its value)
+- `.each { |k, v| ... }`$cq$, $cq$1. Create `stock = { pen: 10, book: 4, mug: 7 }`, and a string-keyed lookup `codes = { "pen" => "P1", "book" => "B2" }`.
+2. Update `merged = stock.merge(book: 6, lamp: 2)`.
+3. Delete `:mug` from `merged` (`removed = merged.delete(:mug)`).
+4. Build `lines = []` using `merged.each { |k, v| lines << "#{k}=#{v}" }`.
+5. Print:
+   - `"Code=#{codes['pen']} Fetch=#{merged.fetch(:desk, 0)} HasLamp=#{merged.key?(:lamp)} Removed=#{removed}"`
+   - `"Keys=#{merged.keys.map(&:to_s).join(',')} Sum=#{merged.values.sum}"`
+   - `"Entries=#{lines.join(' ')}"`$cq$, $cq$Use `stock.merge(book: 6, lamp: 2)` (or `stock.merge({ book: 6, lamp: 2 })`) and `merged.delete(:mug)` to remove `:mug` and capture `7`.$cq$, $cq$stock = { pen: 10, book: 4, mug: 7 }
+codes = { "pen" => "P1", "book" => "B2" }
+# Merge updates, delete :mug, iterate with each, and print the 3 summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints hash lookups, keys, sum, and entries","value":"Code=P1 Fetch=0 HasLamp=true Removed=7\\nKeys=pen,book,lamp Sum=18\\nEntries=pen=10 book=6 lamp=2"},{"type":"expr","name":"Updates merged hash accurately","value":"$var(\"merged\").book === 6 && $var(\"merged\").lamp === 2 && $var(\"removed\") === 7"},{"type":"code","name":"Uses fetch, merge, delete, and each","value":"/\\.merge\\b[\\s\\S]*\\.delete\\b[\\s\\S]*\\.each\\b[\\s\\S]*\\.fetch\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-arrays-hashes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$recap-rb-collections$cq$, $cq$mastery$cq$, $cq$Recap: Cart & Inventory Aggregator$cq$, $cq$Combine Ruby **Arrays**, **Hashes**, symbol keys, `.fetch`, `.merge`, `.uniq`, and `.sum` to build a **Cart & Inventory Aggregator**.$cq$, $cq$Write `def summarize_cart(orders, stock)`:
+- `orders` is an array of hashes like `[{ sku: :a1, qty: 2 }, { sku: :b2, qty: 1 }, { sku: :a1, qty: 3 }]`.
+- `stock` is a hash of available units like `{ a1: 10, b2: 4 }`.
+1. Accumulate total ordered quantity per SKU into a `counts = {}` hash (use `counts.fetch(sku, 0) + qty`).
+2. Compute `total_units = counts.values.sum`.
+3. Compute `remaining` by merging updated quantities into `stock` (`stock.merge(...)` or updating a copy where each key `sku` becomes `stock.fetch(sku, 0) - qty`).
+4. Return `{ counts: counts, total_units: total_units, remaining: remaining }`.
+5. Call `res = summarize_cart(orders, stock)` with:
+   - `orders = [{ sku: :a1, qty: 2 }, { sku: :b2, qty: 1 }, { sku: :a1, qty: 3 }]`
+   - `stock = { a1: 10, b2: 4, c3: 2 }`
+6. Print `"Total=#{res[:total_units]} SKUs=#{res[:counts].keys.size} Left=#{res[:remaining][:a1]},#{res[:remaining][:b2]},#{res[:remaining][:c3]}"`.$cq$, $cq$Iterate `orders.each { |o| sku = o[:sku]; counts[sku] = counts.fetch(sku, 0) + o[:qty] }`, then build `deducted` or transform `counts` and merge into `stock`.$cq$, $cq$def summarize_cart(orders, stock)
+  # Aggregate counts per sku, compute total_units, and calculate remaining stock
+end
+
+orders = [{ sku: :a1, qty: 2 }, { sku: :b2, qty: 1 }, { sku: :a1, qty: 3 }]
+stock = { a1: 10, b2: 4, c3: 2 }
+# Call summarize_cart and print Total, SKUs, and Left$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints aggregated cart totals and remaining stock","value":"Total=6 SKUs=2 Left=5,3,2"},{"type":"expr","name":"Summarizes arbitrary cart batches","value":"$call(\"summarize_cart\", [{ sku: \"x\", qty: 4 }, { sku: \"x\", qty: 2 }], { x: 10 }).total_units === 6"},{"type":"code","name":"Uses fetch and merge","value":"/\\.fetch\\b[\\s\\S]*\\.merge\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-arrays-hashes$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$rb-enumerable$cq$, $cq$Blocks and Enumerable$cq$, $cq$## Blocks and Enumerable
+- Blocks use `{ |x| ... }` (single-line) or `do |x| ... end` (multi-line).
+- Iterate with `.each { |x| ... }` and `.each_with_index { |x, i| ... }`.
+- Transform & filter: `.map`/`.collect`, `.select`/`.filter`, `.reject`, `.find`/`.detect`, `.sort_by`.
+- Aggregate & test: `.reduce`/`.inject`, `.any?`, `.all?`, `.none?`, `.count`, `.group_by`.
+- Symbol-to-proc shorthand `&:method` turns `%w[a b].map(&:upcase)` into `["A", "B"]`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-blocks-each$cq$, $cq$theory_practice$cq$, $cq$Blocks, each, and each_with_index$cq$, $cq$In Ruby, **blocks** are anonymous chunks of code passed to methods:
+- Use `{ |x| ... }` for concise single-line blocks.
+- Use `do |x| ... end` for multi-line blocks.
+```ruby
+%w[alpha beta].each_with_index do |word, idx|
+  puts "#{idx + 1}. #{word.upcase}"
+end
+```
+Notice `.each` yields every element, and `.each_with_index` yields both the element and its zero-based index `idx`.$cq$, $cq$Given `tasks = ["Lint", "Test", "Build"]`:
+1. Use `tasks.each_with_index do |task, idx| ... end` to print lines `1: Lint`, `2: Test`, `3: Build`.
+2. Also accumulate `total_chars = 0` using `tasks.each { |t| total_chars += t.length }`.
+3. Print `"Chars=#{total_chars}"`.$cq$, $cq$Inside `tasks.each_with_index do |task, idx|`, print `"#{idx + 1}: #{task}"`.$cq$, $cq$tasks = ["Lint", "Test", "Build"]
+total_chars = 0
+# Print numbered tasks with each_with_index, sum lengths with each, and print Chars$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints indexed tasks and character total","value":"1: Lint\\n2: Test\\n3: Build\\nChars=13"},{"type":"expr","name":"Computes total_chars = 13","value":"$var(\"total_chars\") === 13"},{"type":"code","name":"Uses do..end and each_with_index","value":"/\\.each_with_index\\s+do\\b[\\s\\S]*\\.each\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-enumerable$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-map-select$cq$, $cq$theory_practice$cq$, $cq$Transforming with map, select, find, and &:$cq$, $cq$Ruby's `Enumerable` module gives collections expressive, chainable pipelines:
+- `.map` / `.collect`: transform every element
+- `.select` / `.filter`: keep elements matching the block
+- `.reject`: drop elements matching the block
+- `.find` / `.detect`: return the first matching element (or `nil`)
+- `.sort_by { |x| ... }`: sort by a computed key
+
+When a block just calls a single zero-arg method on each item, use **symbol-to-proc** `&:method`:
+```ruby
+%w[  ada  bob ].map(&:strip).map(&:upcase)  # ["ADA", "BOB"]
+["10", "25"].map(&:to_i)                    # [10, 25]
+```$cq$, $cq$Given `raw_scores = [" 85 ", "42", " 91", "68"]`:
+1. Convert and clean with `nums = raw_scores.map(&:strip).map(&:to_i)`.
+2. Keep passing scores (`>= 70`) using `.select { |n| n >= 70 }` into `passed`.
+3. Exclude scores below `50` from `nums` using `.reject { |n| n < 50 }` into `non_failing`.
+4. Find the first score `>= 90` using `.find { |n| n >= 90 }` into `top_hit`.
+5. Sort `["pear", "fig", "apple"]` by string length using `.sort_by(&:length)` into `by_len`.
+6. Print:
+   - `"Passed=#{passed.join(',')} NonFail=#{non_failing.join(',')} Top=#{top_hit}"`
+   - `"Sorted=#{by_len.join(',')}"`$cq$, $cq$`raw_scores.map(&:strip).map(&:to_i)` produces `[85, 42, 91, 68]`, and `%w[pear fig apple].sort_by(&:length)` sorts shortest-to-longest.$cq$, $cq$raw_scores = [" 85 ", "42", " 91", "68"]
+# Build nums, passed, non_failing, top_hit, and by_len, then print both lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered, rejected, found, and sorted results","value":"Passed=85,91 NonFail=85,91,68 Top=91\\nSorted=fig,pear,apple"},{"type":"expr","name":"Produces passed and by_len","value":"$var(\"passed\").join(\",\") === \"85,91\" && $var(\"by_len\").join(\",\") === \"fig,pear,apple\""},{"type":"code","name":"Uses symbol-to-proc &:","value":"/&:(strip|to_i|length)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-enumerable$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-reduce-predicates$cq$, $cq$theory_practice$cq$, $cq$reduce, Predicates, and group_by$cq$, $cq$Beyond transforming arrays, `Enumerable` lets you fold, test, and group data:
+- `.reduce(init) { |acc, x| ... }` / `.inject`: fold elements into one value (or shorthand `.reduce(:+)`)
+- `.any?`, `.all?`, `.none?`: predicate checks returning `true` or `false`
+- `.count { |x| ... }`: count matching elements
+- `.group_by { |x| ... }`: return a Hash mapping each key to an array of matching items
+```ruby
+words = %w[ant bat apple]
+words.group_by { |w| w[0] }   # { "a" => ["ant", "apple"], "b" => ["bat"] }
+```$cq$, $cq$Given `events = [{ kind: :ok, ms: 20 }, { kind: :err, ms: 50 }, { kind: :ok, ms: 30 }]`:
+1. Compute `total_ms = events.reduce(0) { |sum, e| sum + e[:ms] }`.
+2. Compute `has_err = events.any? { |e| e[:kind] == :err }`, `all_fast = events.all? { |e| e[:ms] < 100 }`, `no_zero = events.none? { |e| e[:ms] == 0 }`.
+3. Count `:ok` events into `ok_count = events.count { |e| e[:kind] == :ok }`.
+4. Group by `:kind` into `grouped = events.group_by { |e| e[:kind] }`.
+5. Print `"Total=#{total_ms} Flags=#{has_err},#{all_fast},#{no_zero} Ok=#{ok_count} ErrCount=#{grouped[:err].size}"`.$cq$, $cq$Pass `0` as the initial accumulator to `.reduce(0) { |sum, e| sum + e[:ms] }`.$cq$, $cq$events = [
+  { kind: :ok, ms: 20 },
+  { kind: :err, ms: 50 },
+  { kind: :ok, ms: 30 }
+]
+# Compute total_ms, predicates, ok_count, grouped, and print the summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints reduce total, predicate flags, count, and grouped size","value":"Total=100 Flags=true,true,true Ok=2 ErrCount=1"},{"type":"expr","name":"Computes total_ms=100 and ok_count=2","value":"$var(\"total_ms\") === 100 && $var(\"ok_count\") === 2"},{"type":"code","name":"Uses reduce, any?, all?, none?, count, and group_by","value":"/\\.reduce\\b[\\s\\S]*\\.any\\?[\\s\\S]*\\.all\\?[\\s\\S]*\\.none\\?[\\s\\S]*\\.count\\b[\\s\\S]*\\.group_by\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-enumerable$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-rb-pipeline$cq$, $cq$mastery$cq$, $cq$Challenge: Log Analytics Pipeline$cq$, $cq$Combine `Enumerable` chaining (`select`, `map`, `&:method`, `group_by`, `reduce`, `sort_by`, and predicates) to turn raw log lines into an analytics summary.$cq$, $cq$Given:
+```ruby
+logs = [
+  "WARN:auth:120",
+  "INFO:api:40",
+  "ERR:db:210",
+  "INFO:api:60",
+  "ERR:auth:180"
+]
+```
+Write `def analyze_logs(lines)`:
+1. Parse each line (`line.split(":")`) into `{ level: parts[0].to_sym, service: parts[1], ms: parts[2].to_i }`.
+2. Keep only entries where `ms >= 50` using `.select`.
+3. Sort kept entries by `:ms` descending (`sort_by { |e| -e[:ms] }`).
+4. Group kept entries by `:level` using `.group_by`.
+5. Compute `total_slow_ms = kept.map { |e| e[:ms] }.reduce(0, :+)` (or `.reduce(0) { ... }`).
+6. Check `has_db_err = kept.any? { |e| e[:level] == :ERR && e[:service] == "db" }`.
+7. Return `{ slow_count: kept.size, total_slow_ms: total_slow_ms, top_service: sorted.first[:service], err_count: grouped.fetch(:ERR, []).size, has_db_err: has_db_err }`.
+8. Call `report = analyze_logs(logs)` and print `"Slow=#{report[:slow_count]} Total=#{report[:total_slow_ms]} Top=#{report[:top_service]} Errs=#{report[:err_count]} DbErr=#{report[:has_db_err]}"`.$cq$, $cq$Notice `"INFO:api:40"` has `ms = 40 < 50`, so it is filtered out by `.select { |e| e[:ms] >= 50 }`.$cq$, $cq$logs = [
+  "WARN:auth:120",
+  "INFO:api:40",
+  "ERR:db:210",
+  "INFO:api:60",
+  "ERR:auth:180"
+]
+
+def analyze_logs(lines)
+  # Parse, select ms >= 50, sort_by, group_by, reduce, and return summary hash
+end
+
+report = analyze_logs(logs)
+# Print Slow, Total, Top, Errs, DbErr$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints slow log analytics report","value":"Slow=4 Total=570 Top=db Errs=2 DbErr=true"},{"type":"expr","name":"Analyzes custom log batches accurately","value":"$call(\"analyze_logs\", [\"ERR:cache:90\", \"INFO:web:10\"]).total_slow_ms === 90"},{"type":"code","name":"Uses select, sort_by, group_by, and reduce","value":"/\\.select\\b[\\s\\S]*\\.sort_by\\b[\\s\\S]*\\.group_by\\b[\\s\\S]*\\.reduce\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-enumerable$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$rb-methods$cq$, $cq$Methods, Yield, and Lambdas$cq$, $cq$## Methods, Yield, and Lambdas
+- Define methods with `def name(a, b = 1, key: "v") ... end` — the last evaluated expression is implicitly returned.
+- Predicate methods end in `?` (return boolean); bang methods end in `!` (mutate or raise).
+- `yield` invokes a passed block; check `block_given?` first to make blocks optional.
+- Create lambdas with `->(x) { x * 2 }` and invoke them via `.call(5)`.
+- Pass a lambda as a block to any method using `&my_lambda`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-methods-args$cq$, $cq$theory_practice$cq$, $cq$Methods, Defaults, Keyword Args, and ?/!$cq$, $cq$Ruby methods (`def ... end`) implicitly return the value of their last evaluated expression, and support defaults plus named keyword parameters:
+```ruby
+def format_badge(label, prefix = "[", suffix: "]")
+  return "" if label.empty?
+  "#{prefix}#{label}#{suffix}"
+end
+```
+Naming conventions carry meaning in Ruby:
+- Predicate methods end with `?` (`valid?`, `empty?`) and return a boolean.
+- Bang methods end with `!` (`normalize!`) and mutate their argument or warn of side effects.$cq$, $cq$1. Define `def valid_tag?(tag)` returning `!tag.nil? && !tag.strip.empty?`.
+2. Define `def build_alert(msg, level = "INFO", prefix: "[APP]")`:
+   - Return `nil` if `!valid_tag?(msg)` (use postfix `return nil unless valid_tag?(msg)`).
+   - Otherwise implicitly return `"#{prefix}[#{level}] #{msg.strip}"`.
+3. Define `def promote!(tags, extra)` that mutates `tags` in place (`tags << extra.upcase`) and returns `tags`.
+4. Create `tags = ["CLI"]`, call `promote!(tags, "gem")`, and print:
+   - `build_alert("Server up")`
+   - `build_alert("  Disk full  ", "WARN", prefix: "[OPS]")`
+   - `"Valid=#{valid_tag?('   ')} Tags=#{tags.join(',')}"`$cq$, $cq$Use `return nil unless valid_tag?(msg)` for the early guard, and let `"#{prefix}[#{level}] #{msg.strip}"` be the implicit last expression!$cq$, $cq$def valid_tag?(tag)
+  # Return true when tag is non-nil and non-blank
+end
+
+def build_alert(msg, level = "INFO", prefix: "[APP]")
+  # Return nil unless valid_tag?(msg), otherwise return formatted alert
+end
+
+def promote!(tags, extra)
+  # Mutate tags in place with << extra.upcase
+end
+
+tags = ["CLI"]
+# Call promote!, and print the two alerts plus the Valid/Tags line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints default, keyword-arg, and bang mutation output","value":"[APP][INFO] Server up\\n[OPS][WARN] Disk full\\nValid=false Tags=CLI,GEM"},{"type":"expr","name":"Supports default and keyword args directly","value":"$call(\"build_alert\", \"Ok\") === \"[APP][INFO] Ok\" && $call(\"valid_tag?\", \"hi\") === true"},{"type":"code","name":"Uses keyword parameter and ?/! method names","value":"/def\\s+valid_tag\\?[\\s\\S]*prefix:\\s*\"\\[APP\\]\"[\\s\\S]*def\\s+promote!/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-methods$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-yield-blocks$cq$, $cq$theory_practice$cq$, $cq$yield and block_given?$cq$, $cq$Any Ruby method can accept a block implicitly and run it with `yield`. Use `block_given?` to make the block optional:
+```ruby
+def wrap_box(title)
+  content = block_given? ? yield(title) : title.upcase
+  "[#{content}]"
+end
+
+puts wrap_box("ruby")                # [RUBY]
+puts wrap_box("ruby") { |t| "*#{t}*" } # [*ruby*]
+```
+You can also `yield` multiple times inside a method to build custom iterators or retry wrappers!$cq$, $cq$1. Write `def transform_text(text)`:
+   - If `block_given?`, return `yield(text.strip)`.
+   - Otherwise return `text.strip.upcase`.
+2. Write `def repeat_join(count, sep = "-")`:
+   - Collect `parts = []` by running `count.times { |i| parts << yield(i) }`.
+   - Return `parts.join(sep)`.
+3. Print:
+   - `transform_text("  ruby  ")`
+   - `transform_text("  ruby  ") { |s| "<#{s}>" }`
+   - `repeat_join(3) { |i| "S#{i + 1}" }`$cq$, $cq$Inside `transform_text`, check `if block_given?` and call `yield(text.strip)`. Inside `repeat_join`, call `yield(i)` inside `count.times`.$cq$, $cq$def transform_text(text)
+  # Use block_given? and yield(text.strip)
+end
+
+def repeat_join(count, sep = "-")
+  # Collect yield(i) count times and join with sep
+end
+
+# Print all three calls$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints fallback, yielded transform, and repeat_join output","value":"RUBY\\n<ruby>\\nS1-S2-S3"},{"type":"expr","name":"Returns default uppercase when no block is given","value":"$call(\"transform_text\", \"  ok \") === \"OK\""},{"type":"code","name":"Uses yield and block_given?","value":"/\\bblock_given\\?[\\s\\S]*\\byield\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-methods$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-lambdas$cq$, $cq$theory_practice$cq$, $cq$Lambdas and Stabby Procs$cq$, $cq$While blocks are one-off attachments to a single call, a **lambda** (`->(x) { ... }`) is a first-class callable object you can store in variables, pass into methods, and invoke with `.call(...)`:
+```ruby
+double = ->(n) { n * 2 }
+puts double.call(7)         # 14
+
+# Pass a lambda as a block using &
+puts [1, 2, 3].map(&double).join(",")  # 2,4,6
+```
+Unlike plain Procs, lambdas enforce argument counts strictly and `return` only from the lambda itself.$cq$, $cq$1. Create a lambda `square = ->(n) { n * n }`.
+2. Create a lambda `format_item = ->(name, qty: 1) { "#{name}x#{qty}" }`.
+3. Write `def apply_all(items, fn)` that calls `items.map(&fn)` (or `items.map { |x| fn.call(x) }`).
+4. Print:
+   - `square.call(6)`
+   - `format_item.call("Bolt", qty: 4)`
+   - `apply_all([2, 3, 4], square).join(",")`$cq$, $cq$Define `square = ->(n) { n * n }` and `format_item = ->(name, qty: 1) { "#{name}x#{qty}" }`. Call them with `.call(...)` and pass `&fn` to `.map`.$cq$, $cq$square = nil
+format_item = nil
+
+def apply_all(items, fn)
+  # Apply fn to every element in items
+end
+
+# Print square.call(6), format_item.call("Bolt", qty: 4), and apply_all([2, 3, 4], square)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints lambda calls and mapped array","value":"36\\nBoltx4\\n4,9,16"},{"type":"expr","name":"Invokes square lambda via apply_all","value":"$call(\"apply_all\", [5], $var(\"square\")).join(\",\") === \"25\""},{"type":"code","name":"Uses stabby lambda -> and .call","value":"/->\\s*\\([^)]*\\)[\\s\\S]*\\.call\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-methods$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-rb-methods$cq$, $cq$mastery$cq$, $cq$Recap: Configurable Pipeline Builder$cq$, $cq$Combine **default & keyword parameters**, `?`/`!` methods, `yield` + `block_given?`, and **lambdas** into a reusable data pipeline helper.$cq$, $cq$1. Define `def blank?(str)` returning `str.nil? || str.strip.empty?`.
+2. Define `def clean_tags!(tags)` that strips whitespace from every item in place (or mutates `tags` with `.map!(&:strip)` and `.reject! { |t| blank?(t) }`), returning `tags`.
+3. Define `def run_pipeline(items, prefix: "TAG", mapper: nil)`:
+   - Copy `working = items.dup` and call `clean_tags!(working)`.
+   - Transform each item using `mapper.call(t)` if `mapper` is provided, else `t.upcase`.
+   - If `block_given?`, yield the transformed array (`yield(transformed)`). Otherwise return `transformed.map { |t| "#{prefix}:#{t}" }`.
+4. Given `raw = ["  ruby ", " ", "rails  "]` and `slugify = ->(s) { s.downcase.gsub(" ", "-") }`:
+   - Print `run_pipeline(raw).join(",")`
+   - Print `run_pipeline(["  web api ", ""], mapper: slugify) { |arr| arr.join("|") }`$cq$, $cq$Remember `clean_tags!` mutates its array in place (`tags.map!(&:strip); tags.reject! { |t| blank?(t) }; tags`).$cq$, $cq$def blank?(str)
+  # Return true if nil or whitespace-only
+end
+
+def clean_tags!(tags)
+  # Strip and reject blank strings in place
+end
+
+def run_pipeline(items, prefix: "TAG", mapper: nil)
+  # Clean copy, transform with mapper or upcase, and yield if block_given?
+end
+
+raw = ["  ruby ", " ", "rails  "]
+slugify = ->(s) { s.downcase.gsub(" ", "-") }
+# Print both pipeline runs$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints default pipeline and lambda + yield pipeline","value":"TAG:RUBY,TAG:RAILS\\nweb-api"},{"type":"expr","name":"Handles empty entries and custom prefix","value":"$call(\"run_pipeline\", [\" \", \"go\"], { prefix: \"LANG\" }).join(\",\") === \"LANG:GO\""},{"type":"code","name":"Uses yield and block_given?","value":"/\\byield\\b[\\s\\S]*\\bblock_given\\?|\\bblock_given\\?[\\s\\S]*\\byield\\b/"},{"type":"code","name":"Uses stabby lambda ->","value":"/->\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-methods$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$rb-oop$cq$, $cq$Classes, Inheritance, and Structs$cq$, $cq$## Classes, Inheritance, and Structs
+- Define classes with `class Name ... end` and `def initialize(...)` setting `@ivar` instance variables.
+- Generate getters/setters with `attr_reader`, `attr_writer`, and `attr_accessor`.
+- Inherit with `class Child < Parent` and call `super` to delegate to the parent method.
+- Define class methods with `def self.create(...)`, share state via `@@cvar`, and store constants with `UPPER_NAME`.
+- Use `Struct.new(:a, :b)` for quick data models with built-in accessors and `==` equality.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-classes-attr$cq$, $cq$theory_practice$cq$, $cq$Classes, Instance Variables, and attr_accessor$cq$, $cq$Ruby classes store object state in `@ivar` instance variables initialized in `def initialize(...)`. Instead of writing boilerplate getters and setters by hand, use `attr_reader`, `attr_writer`, and `attr_accessor`:
+```ruby
+class User
+  attr_reader :id
+  attr_accessor :name
+
+  def initialize(id, name)
+    @id = id
+    @name = name
+  end
+
+  def label
+    "##{@id} #{self.name}"
+  end
+end
+```
+Inside instance methods, `self` refers to the current object instance.$cq$, $cq$1. Define `class Account`:
+   - `attr_reader :owner`
+   - `attr_accessor :balance`
+   - `def initialize(owner, balance = 0)` storing `@owner` and `@balance`.
+   - `def deposit(amount)` adding `amount` to `self.balance` (or `@balance`) and returning `self`.
+   - `def summary` returning `"#{@owner}: $#{@balance}"`.
+2. Create `acc = Account.new("Ada", 50)`.
+3. Chain `acc.deposit(25).deposit(10)`, then update `acc.balance += 5`.
+4. Print `acc.summary`.$cq$, $cq$Returning `self` at the end of `deposit` enables method chaining like `acc.deposit(25).deposit(10)`!$cq$, $cq$class Account
+  # Add attr_reader :owner, attr_accessor :balance, initialize, deposit, and summary
+end
+
+acc = Account.new("Ada", 50)
+# Deposit 25, deposit 10, add 5 to acc.balance, and print acc.summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints updated Account summary","value":"Ada: $90"},{"type":"expr","name":"Updates acc.balance to 90 and keeps owner Ada","value":"$var(\"acc\").owner === \"Ada\" && $var(\"acc\").balance === 90"},{"type":"code","name":"Uses attr_reader, attr_accessor, @ivar, and self","value":"/\\battr_reader\\b[\\s\\S]*\\battr_accessor\\b[\\s\\S]*\\bself\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-inheritance$cq$, $cq$theory_practice$cq$, $cq$Inheritance and super$cq$, $cq$Ruby supports single inheritance with `<`. Inside an overridden method, call `super` to invoke the parent class's implementation:
+```ruby
+class Notification
+  attr_reader :message
+  def initialize(message)
+    @message = message
+  end
+  def format
+    @message
+  end
+end
+
+class UrgentNotification < Notification
+  def format
+    "[URGENT] " + super
+  end
+end
+```
+Calling `super` without parentheses forwards all arguments automatically; `super(arg)` passes explicit arguments.$cq$, $cq$1. Define `class Employee`:
+   - `attr_reader :name, :base_pay`
+   - `def initialize(name, base_pay)`
+   - `def pay` returning `@base_pay`
+   - `def describe` returning `"#{@name}: $#{pay}"`
+2. Define `class Manager < Employee`:
+   - `attr_reader :bonus`
+   - `def initialize(name, base_pay, bonus)`: call `super(name, base_pay)` and set `@bonus = bonus`.
+   - `def pay` returning `super + @bonus`.
+   - `def describe` returning `"[MGR] " + super`.
+3. Create `e = Employee.new("Bob", 1000)` and `m = Manager.new("Ada", 1200, 300)` and print `e.describe` and `m.describe`.$cq$, $cq$Notice `Employee#describe` calls `pay` on `self`, so on a `Manager` instance `super` inside `Manager#describe` automatically invokes `Manager#pay` (`1500`)!$cq$, $cq$class Employee
+  attr_reader :name, :base_pay
+
+  def initialize(name, base_pay)
+    @name = name
+    @base_pay = base_pay
+  end
+
+  def pay
+    @base_pay
+  end
+
+  def describe
+    "#{@name}: $#{pay}"
+  end
+end
+
+# Define class Manager < Employee using super in initialize, pay, and describe$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Employee and Manager descriptions using super","value":"Bob: $1000\\n[MGR] Ada: $1500"},{"type":"expr","name":"Sets Manager fields and computes pay","value":"$var(\"m\").name === \"Ada\" && $var(\"m\").bonus === 300"},{"type":"code","name":"Uses < inheritance and super","value":"/class\\s+Manager\\s*<\\s*Employee[\\s\\S]*\\bsuper\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-class-methods$cq$, $cq$theory_practice$cq$, $cq$Class Methods, @@cvars, and Constants$cq$, $cq$Inside a class, `def self.method_name` defines a **class method** (factory or utility), `@@cvar` shares a class-level counter across all instances, and `UPPER_CASE` defines a class constant:
+```ruby
+class Ticket
+  DEFAULT_STATUS = :open
+  @@issued = 0
+
+  def self.create(title)
+    new(title, DEFAULT_STATUS)
+  end
+
+  def self.issued
+    @@issued
+  end
+end
+```
+Access class constants from outside with `Ticket::DEFAULT_STATUS`.$cq$, $cq$1. Define `class Session`:
+   - Constant `DEFAULT_ROLE = :guest`.
+   - Class variable `@@total = 0`.
+   - `attr_reader :user, :role`.
+   - `def initialize(user, role = DEFAULT_ROLE)`: sets `@user`, `@role`, increments `@@total += 1`.
+   - Class factory `def self.create_admin(user)` returning `new(user, :admin)`.
+   - Class reader `def self.total` returning `@@total`.
+2. Create `s1 = Session.new("Sam")` and `s2 = Session.create_admin("Ada")`.
+3. Print `"#{s1.user}=#{s1.role} #{s2.user}=#{s2.role} Total=#{Session.total} Default=#{Session::DEFAULT_ROLE}"`.$cq$, $cq$Inside `def self.create_admin(user)`, `new(user, :admin)` calls `Session.new(user, :admin)` because `self` is the `Session` class!$cq$, $cq$class Session
+  # Define DEFAULT_ROLE, @@total, initialize, self.create_admin, and self.total
+end
+
+s1 = Session.new("Sam")
+s2 = Session.create_admin("Ada")
+# Print s1, s2, Session.total, and Session::DEFAULT_ROLE$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints class factory, counter, and constant","value":"Sam=guest Ada=admin Total=2 Default=guest"},{"type":"expr","name":"Tracks s1 and s2 roles properly","value":"$var(\"s1\").role === \":guest\" && $var(\"s2\").role === \":admin\""},{"type":"code","name":"Uses def self., @@total, and :: constant access","value":"/def\\s+self\\.[\\s\\S]*@@total[\\s\\S]*Session::DEFAULT_ROLE/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rb-structs$cq$, $cq$theory_practice$cq$, $cq$Lightweight Models with Struct.new$cq$, $cq$When you just need a simple data container with getters, setters, `.members`, and structural `==` equality, `Struct.new` saves boilerplate — and even accepts a `do ... end` block for custom methods:
+```ruby
+Point = Struct.new(:x, :y) do
+  def sum
+    x + y
+  end
+end
+
+p1 = Point.new(3, 4)
+p2 = Point.new(3, 4)
+puts p1 == p2    # true
+puts p1.sum      # 7
+```$cq$, $cq$1. Define `Metric = Struct.new(:name, :value, :unit)` with a `do ... end` block containing `def display` returning `"#{name}: #{value}#{unit}"`.
+2. Create:
+   - `m1 = Metric.new("Latency", 42, "ms")`
+   - `m2 = Metric.new("Latency", 42, "ms")`
+3. Update `m2.value = 50`.
+4. Print:
+   - `m1.display`
+   - `"Equal=#{m1 == Metric.new('Latency', 42, 'ms')} Changed=#{m1 == m2} Members=#{m1.members.join(',')}"`$cq$, $cq$Pass symbols `:name, :value, :unit` to `Struct.new(...) do ... end`. Inside `def display`, `name`, `value`, and `unit` are getter methods on the struct.$cq$, $cq$# Define Metric = Struct.new(:name, :value, :unit) with display method
+
+m1 = Metric.new("Latency", 42, "ms")
+m2 = Metric.new("Latency", 42, "ms")
+# Mutate m2.value = 50 and print display plus equality/members check$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Struct display, structural equality, and members","value":"Latency: 42ms\\nEqual=true Changed=false Members=name,value,unit"},{"type":"expr","name":"Keeps m1.value=42 and m2.value=50","value":"$var(\"m1\").value === 42 && $var(\"m2\").value === 50"},{"type":"code","name":"Uses Struct.new with symbols","value":"/Struct\\.new\\s*\\(\\s*:name\\s*,\\s*:value\\s*,\\s*:unit\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-rb-oop$cq$, $cq$mastery$cq$, $cq$Recap: Subscription Billing Models$cq$, $cq$Unite **classes**, `attr_accessor`, `<` inheritance with `super`, class factory/counters (`def self.` + `@@cvar`), and `Struct.new` into a clean **Subscription Billing** model layer.$cq$, $cq$1. Define `LineItem = Struct.new(:label, :cents)` with `def dollars` returning `cents / 100.0`.
+2. Define `class Plan`:
+   - `@@created = 0`
+   - `attr_reader :name`
+   - `attr_accessor :monthly_cents`
+   - `def initialize(name, monthly_cents)`: stores `@name`, `@monthly_cents`, increments `@@created += 1`.
+   - `def total_cents` returning `@monthly_cents`.
+   - `def self.created` returning `@@created`.
+3. Define `class ProPlan < Plan`:
+   - `attr_reader :seats`
+   - `def initialize(name, monthly_cents, seats)`: calls `super(name, monthly_cents)` and sets `@seats = seats`.
+   - `def total_cents` returning `super + (@seats * 500)`.
+   - `def self.starter_pro` returning `new("Pro", 2000, 3)`.
+4. Build `basic = Plan.new("Basic", 1000)`, `pro = ProPlan.starter_pro`, and `addon = LineItem.new("Support", 1500)`.
+5. Print `"Basic=#{basic.total_cents} Pro=#{pro.total_cents} Addon=#{addon.dollars} Created=#{Plan.created}"`.$cq$, $cq$Notice `ProPlan < Plan` shares `@@created` with `Plan`, so creating `basic` and `pro` sets `Plan.created == 2`!$cq$, $cq$# Define LineItem with Struct.new, Plan with @@created, and ProPlan < Plan
+
+basic = Plan.new("Basic", 1000)
+pro = ProPlan.starter_pro
+addon = LineItem.new("Support", 1500)
+# Print Basic, Pro, Addon, and Created$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints billing totals, addon dollars, and created count","value":"Basic=1000 Pro=3500 Addon=15.0 Created=2"},{"type":"expr","name":"Computes ProPlan total_cents=3500","value":"$var(\"pro\").seats === 3 && $var(\"basic\").monthly_cents === 1000"},{"type":"code","name":"Uses Struct.new, inheritance <, super, and def self.","value":"/Struct\\.new[\\s\\S]*class\\s+ProPlan\\s*<\\s*Plan[\\s\\S]*\\bsuper\\b[\\s\\S]*def\\s+self\\./"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$rb-modules-errors$cq$, $cq$Modules and Exception Handling$cq$, $cq$## Modules and Exception Handling
+- Group reusable behavior in `module Mixin ... end` and mix it into classes with `include Mixin`.
+- Namespace classes inside modules and reference them with `Mod::ClassName`.
+- Handle errors with `begin ... rescue SomeError => e ... ensure ... end` and inspect `e.message`.
+- Raise exceptions with `raise "message"` or `raise CustomError, "message"`.
+- Define domain errors by subclassing `StandardError`: `class MyError < StandardError; end`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-modules-mixins$cq$, $cq$theory_practice$cq$, $cq$Modules, Mixins, and Namespaces$cq$, $cq$Ruby **Modules** serve two essential roles:
+1. **Mixins**: Share instance methods across classes via `include Mixin`.
+2. **Namespaces**: Group related classes and constants without collisions, accessed via `Mod::ClassName`:
+```ruby
+module Formattable
+  def badge
+    "[#{label}]"
+  end
+end
+
+module Catalog
+  TAX_RATE = 0.1
+  class Product
+    include Formattable
+    attr_reader :label
+    def initialize(label)
+      @label = label
+    end
+  end
+end
+
+p = Catalog::Product.new("Book")
+puts p.badge   # [Book]
+```$cq$, $cq$1. Define `module Timestamped` with method `stamp` returning `"[LOG] #{describe}"`.
+2. Define `module Inventory`:
+   - Constant `VERSION = 2`.
+   - `class Item` inside `Inventory`:
+     - `include Timestamped`
+     - `attr_reader :sku, :name`
+     - `def initialize(sku, name)`
+     - `def describe` returning `"#{@sku}: #{@name}"`
+3. Create `item = Inventory::Item.new("A1", "Keyboard")`.
+4. Print `"#{item.stamp} (v#{Inventory::VERSION})"`.$cq$, $cq$Place `class Item ... end` inside `module Inventory ... end` and call `include Timestamped` inside `class Item`.$cq$, $cq$module Timestamped
+  # Define stamp returning "[LOG] #{describe}"
+end
+
+module Inventory
+  VERSION = 2
+  # Define class Item with include Timestamped, initialize(sku, name), and describe
+end
+
+item = Inventory::Item.new("A1", "Keyboard")
+# Print item.stamp and Inventory::VERSION$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints mixed-in stamp and namespaced constant","value":"[LOG] A1: Keyboard (v2)"},{"type":"expr","name":"Instantiates Inventory::Item with sku and name","value":"$var(\"item\").sku === \"A1\" && $var(\"item\").name === \"Keyboard\""},{"type":"code","name":"Uses module, include, and :: namespace","value":"/\\bmodule\\s+Timestamped[\\s\\S]*\\binclude\\s+Timestamped[\\s\\S]*Inventory::Item/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-begin-rescue$cq$, $cq$theory_practice$cq$, $cq$begin, rescue, ensure, and raise$cq$, $cq$Ruby handles runtime failures with `begin` / `rescue` / `ensure` / `end` and throws exceptions using `raise`:
+```ruby
+begin
+  raise ArgumentError, "Negative amount" if amount < 0
+  puts "OK: #{amount}"
+rescue ArgumentError => e
+  puts "Rescued: #{e.message}"
+ensure
+  puts "Cleanup complete"
+end
+```
+- `rescue SomeError => e` binds the exception object to `e`, where `e.message` holds its description.
+- `ensure` always runs whether an error was raised or not.$cq$, $cq$Write `def safe_divide(a, b)`:
+1. Inside a `begin ... rescue ... ensure ... end` block:
+   - If `b == 0`, `raise ZeroDivisionError, "Cannot divide by zero"`.
+   - Compute `result = a / b`, print `"Result: #{result}"`, and return `result`.
+2. In `rescue ZeroDivisionError => e`:
+   - Print `"Error: #{e.message}"` and return `nil`.
+3. In `ensure`:
+   - Print `"Done"`.
+4. Call `safe_divide(10, 2)` and `safe_divide(10, 0)`.$cq$, $cq$Remember `ensure` runs right before `safe_divide` returns, so store or return the result cleanly inside `begin` and `rescue`.$cq$, $cq$def safe_divide(a, b)
+  # Use begin, raise ZeroDivisionError, rescue ZeroDivisionError => e, and ensure
+end
+
+safe_divide(10, 2)
+safe_divide(10, 0)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints division result, rescued error, and ensure cleanup","value":"Result: 5\\nDone\\nError: Cannot divide by zero\\nDone"},{"type":"expr","name":"Returns 5 on valid division and null on zero division","value":"$call(\"safe_divide\", 12, 3) === 4 && $call(\"safe_divide\", 12, 0) === null"},{"type":"code","name":"Uses begin, rescue => e, raise, and ensure","value":"/\\bbegin\\b[\\s\\S]*\\braise\\b[\\s\\S]*\\brescue\\s+ZeroDivisionError\\s*=>\\s*e[\\s\\S]*\\bensure\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-custom-errors$cq$, $cq$theory_practice$cq$, $cq$Custom Exceptions and Domain Errors$cq$, $cq$In idiomatic Ruby, define domain-specific errors by subclassing `StandardError`:
+```ruby
+class ValidationError < StandardError; end
+class AuthError < StandardError; end
+
+def check_age(age)
+  raise ValidationError, "Age must be positive" if age <= 0
+  age
+end
+```
+You can stack multiple `rescue` clauses from most specific to most general so callers handle each failure mode cleanly.$cq$, $cq$1. Define two custom exception classes:
+   - `class EmptyNameError < StandardError; end`
+   - `class LimitExceededError < StandardError; end`
+2. Write `def register_seat(name, seat_num)`:
+   - `raise EmptyNameError, "Name is blank"` if `name.nil? || name.strip.empty?`.
+   - `raise LimitExceededError, "Seat #{seat_num} out of range"` if `seat_num < 1 || seat_num > 50`.
+   - Return `"Assigned #{name.strip} -> ##{seat_num}"`.
+3. Run each input in `[["", 10], ["Ada", 99], ["Ada", 12]]` inside `begin ... rescue`:
+   - `rescue EmptyNameError => e` -> print `"EMPTY: #{e.message}"`
+   - `rescue LimitExceededError => e` -> print `"LIMIT: #{e.message}"`
+   - Otherwise print the returned string.$cq$, $cq$Inside the loop over `[["", 10], ["Ada", 99], ["Ada", 12]]`, wrap `puts register_seat(name, seat)` in `begin ... rescue EmptyNameError => e ... rescue LimitExceededError => e ... end`.$cq$, $cq$class EmptyNameError < StandardError; end
+class LimitExceededError < StandardError; end
+
+def register_seat(name, seat_num)
+  # Raise EmptyNameError or LimitExceededError when invalid
+end
+
+[["", 10], ["Ada", 99], ["Ada", 12]].each do |name, seat|
+  # Call register_seat and rescue each custom error
+end$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches each custom StandardError subclass distinctly","value":"EMPTY: Name is blank\\nLIMIT: Seat 99 out of range\\nAssigned Ada -> #12"},{"type":"expr","name":"Returns formatted seat string on valid input","value":"$call(\"register_seat\", \"Bob\", 5) === \"Assigned Bob -> #5\""},{"type":"code","name":"Subclasses StandardError for custom errors","value":"/class\\s+EmptyNameError\\s*<\\s*StandardError[\\s\\S]*class\\s+LimitExceededError\\s*<\\s*StandardError/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-rb-validator$cq$, $cq$mastery$cq$, $cq$Challenge: Safe Order Validator$cq$, $cq$Unite **module mixins**, **classes**, **custom `StandardError` subclasses**, and **`begin`/`rescue`/`ensure`** into a resilient **Order Validator**.$cq$, $cq$1. Define `class OrderError < StandardError; end`.
+2. Define `module Auditable` with `def audit_tag` returning `"[AUDIT:#{order_id}]"`.
+3. Define `class Order`:
+   - `include Auditable`
+   - `attr_reader :order_id, :sku, :qty`
+   - `def initialize(order_id, sku, qty)`:
+     - `raise OrderError, "SKU required"` if `sku.nil? || sku.strip.empty?`
+     - `raise OrderError, "Quantity must be positive"` if `qty <= 0`
+     - Set `@order_id`, `@sku = sku.strip`, `@qty = qty`.
+   - `def summary` returning `"#{audit_tag} #{@sku} x#{@qty}"`.
+4. Process `specs = [["O1", "KB-1", 2], ["O2", "", 1], ["O3", "MS-9", 0]]`:
+   - In `begin`: create `Order.new(id, sku, qty)` and print `order.summary`.
+   - In `rescue OrderError => e`: print `"Rejected #{id}: #{e.message}"`.
+   - In `ensure`: count `processed += 1`.
+5. Print `"Processed=#{processed}"`.$cq$, $cq$Notice `audit_tag` inside `module Auditable` calls `order_id`, which is provided by `attr_reader :order_id` on `Order`!$cq$, $cq$class OrderError < StandardError; end
+
+module Auditable
+  # Define audit_tag
+end
+
+class Order
+  # Mix in Auditable, validate in initialize, and define summary
+end
+
+processed = 0
+specs = [["O1", "KB-1", 2], ["O2", "", 1], ["O3", "MS-9", 0]]
+# Process specs with begin/rescue OrderError/ensure and print Processed count$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates orders, rescues OrderError, and counts processed in ensure","value":"[AUDIT:O1] KB-1 x2\\nRejected O2: SKU required\\nRejected O3: Quantity must be positive\\nProcessed=3"},{"type":"expr","name":"Tracks processed=3","value":"$var(\"processed\") === 3"},{"type":"code","name":"Defines Auditable module and OrderError < StandardError","value":"/\\bmodule\\s+Auditable\\b/"},{"type":"code","name":"Defines OrderError subclassing StandardError","value":"/class\\s+OrderError\\s*<\\s*StandardError\\b/"},{"type":"code","name":"Uses rescue OrderError and ensure","value":"/\\brescue\\s+OrderError[\\s\\S]*\\bensure\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-modules-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$rb-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- Multi-file Ruby projects split models, stores/services, and entry points into separate `.rb` files.
+- Load sibling files from `main.rb` using `require_relative "models"`.
+- Read module/class files first to discover `attr_reader`/`attr_accessor` attributes, mixins, and custom errors before wiring `main.rb`.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$rb-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Catalog$cq$, $cq$Real Ruby projects split models into separate `.rb` files and load them from `main.rb` using `require_relative "models"`.
+When reading a multi-file project, inspect `models.rb` first to discover the classes, `attr_reader` fields, and helper methods available to `main.rb`.$cq$, $cq$Read `models.rb` and `main.rb`, then complete `main.rb`:
+1. Keep `require_relative "models"` at the top of `main.rb`.
+2. Filter `catalog` to items where `p.in_stock?` (`select(&:in_stock?)`) into `available`.
+3. Compute `grand_total = available.sum(&:total_value)`.
+4. Print `"Available: #{available.size}, Value: #{grand_total}"`.$cq$, $cq$Notice `Product` in `models.rb` already defines `in_stock?` and `total_value`, so you can pass `&:in_stock?` and `&:total_value` directly!$cq$, $cq$==> models.rb <==
+class Product
+  attr_reader :name, :price, :stock
+
+  def initialize(name, price, stock)
+    @name = name
+    @price = price
+    @stock = stock
+  end
+
+  def in_stock?
+    @stock > 0
+  end
+
+  def total_value
+    @price * @stock
+  end
+end
+
+==> main.rb <==
+require_relative "models"
+
+catalog = [
+  Product.new("Keyboard", 80, 2),
+  Product.new("Monitor", 300, 0),
+  Product.new("Mouse", 40, 3)
+]
+
+# Filter available products, compute grand_total, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"code","name":"Uses require_relative and symbol-to-proc","value":"/require_relative\\s+\"models\"[\\s\\S]*&:(in_stock\\?|total_value)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$rb-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading Mixins and Namespaces$cq$, $cq$When reading Ruby libraries, check `module` namespaces (`Billing::Invoice`) and mixed-in methods (`include Taxed`) to see what methods every instance inherits.$cq$, $cq$Read `billing.rb` and `main.rb`, then complete `main.rb`:
+1. Require `billing` with `require_relative "billing"`.
+2. Create `inv1 = Billing::Invoice.new("Acme", 100)` and `inv2 = Billing::Invoice.new("Beta", 200)`.
+3. Compute `total = [inv1, inv2].sum(&:total_with_tax)`.
+4. Print `inv1.label` and `"Total=#{total}"`.$cq$, $cq$Notice `Taxed` in `billing.rb` provides `total_with_tax` using `Billing::TAX_RATE` (`0.1`), so `100` becomes `110.0` and `200` becomes `220.0`.$cq$, $cq$==> billing.rb <==
+module Billing
+  TAX_RATE = 0.1
+
+  module Taxed
+    def total_with_tax
+      subtotal + (subtotal * Billing::TAX_RATE)
+    end
+  end
+
+  class Invoice
+    include Taxed
+    attr_reader :client, :subtotal
+
+    def initialize(client, subtotal)
+      @client = client
+      @subtotal = subtotal
+    end
+
+    def label
+      "#{@client}: $#{total_with_tax}"
+    end
+  end
+end
+
+==> main.rb <==
+require_relative "billing"
+
+# Instantiate two Billing::Invoice items and print inv1.label and Total=...$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints tax-included invoice label and grand total","value":"Acme: $110.0\\nTotal=330.0"},{"type":"code","name":"References Billing::Invoice via require_relative","value":"/require_relative\\s+\"billing\"[\\s\\S]*Billing::Invoice\\.new/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$rb-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading Exception Flows$cq$, $cq$When reading service modules, look for custom `StandardError` subclasses and see which helper methods `raise` them so the caller can `rescue` gracefully.$cq$, $cq$Read `validator.rb` and `main.rb`, then complete `main.rb`:
+1. Iterate over `inputs = ["", "ada", "bob_admin"]`.
+2. Inside `begin`, call `user = Auth.register(name)` and print `"OK:#{user}"`.
+3. Rescue `Auth::ReservedNameError => e` and print `"RESERVED:#{e.message}"`.
+4. Rescue `Auth::InvalidNameError => e` and print `"INVALID:#{e.message}"`.$cq$, $cq$Notice `Auth.register` raises `Auth::InvalidNameError` for blank names and `Auth::ReservedNameError` if `"admin"` is in the name.$cq$, $cq$==> validator.rb <==
+module Auth
+  class InvalidNameError < StandardError; end
+  class ReservedNameError < StandardError; end
+
+  def self.register(name)
+    cleaned = name.to_s.strip
+    raise InvalidNameError, "Empty name" if cleaned.empty?
+    raise ReservedNameError, "Cannot use admin" if cleaned.include?("admin")
+    cleaned.downcase
+  end
+end
+
+==> main.rb <==
+require_relative "validator"
+
+inputs = ["", "ada", "bob_admin"]
+# Iterate inputs, call Auth.register inside begin/rescue, and print status lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints INVALID, OK, and RESERVED outcomes","value":"INVALID:Empty name\\nOK:ada\\nRESERVED:Cannot use admin"},{"type":"code","name":"Rescues Auth::ReservedNameError and Auth::InvalidNameError","value":"/rescue\\s+Auth::ReservedNameError[\\s\\S]*rescue\\s+Auth::InvalidNameError/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$rb-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading a Configurable Reporter$cq$, $cq$Ruby modules often combine `Struct`, keyword arguments, lambdas, and `yield` to keep reporting code concise and extensible.$cq$, $cq$Read `report.rb` and `main.rb`, then complete `main.rb`:
+1. Define a lambda `high_score = ->(r) { r.score >= 80 }`.
+2. Call `Reporter.render(rows, filter: high_score)` **with a block** `{ |r| "#{r.name}=#{r.score}" }`, and print the returned joined string (use `puts`).
+3. Also call `Reporter.render(rows)` **without** a filter or block and print it!$cq$, $cq$Look at `Reporter.render` in `report.rb`: when a block is given, it formats each kept `Row` with `yield(row)`; otherwise it uses `row.default_line`.$cq$, $cq$==> report.rb <==
+Row = Struct.new(:name, :score) do
+  def default_line
+    "#{name}:#{score}"
+  end
+end
+
+module Reporter
+  def self.render(rows, filter: nil)
+    kept = filter ? rows.select(&filter) : rows
+    lines = kept.map { |r| block_given? ? yield(r) : r.default_line }
+    lines.join(" | ")
+  end
+end
+
+==> main.rb <==
+require_relative "report"
+
+rows = [
+  Row.new("Ada", 95),
+  Row.new("Bob", 60),
+  Row.new("Cat", 88)
+]
+
+# Define high_score lambda and print both Reporter.render calls$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints filtered yielded report and default full report","value":"Ada=95 | Cat=88\\nAda:95 | Bob:60 | Cat:88"},{"type":"code","name":"Passes lambda filter and block to Reporter.render","value":"/Reporter\\.render\\s*\\(\\s*rows\\s*,\\s*filter:\\s*high_score\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$rb-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$rb-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `class`, `attr_accessor`, custom `StandardError` subclasses, and `raise`/`rescue` for safe state transitions.
+- Use `case`/`when`, symbol keys, lambdas, and `Enumerable` pipelines (`select`, `map`, `group_by`, `reduce`, `sort_by`, `&:...`) to build clean data processors.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-rb-inventory$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Stock Tracker$cq$, $cq$Combine `class`, `attr_reader`, custom `StandardError` subclasses, predicate/bang methods (`in_stock?`, `restock!`, `sell!`), and `begin`/`rescue` into a **Warehouse Stock Tracker**.$cq$, $cq$1. Define `class StockError < StandardError; end`.
+2. Define `class StockItem`:
+   - `attr_reader :sku, :name, :qty, :unit_price`
+   - `def initialize(sku, name, qty, unit_price)`: sets `@sku`, `@name`, `@qty`, `@unit_price`.
+   - `def in_stock?` returning `@qty > 0`.
+   - `def total_value` returning `@qty * @unit_price`.
+   - `def restock!(amount)`:
+     - `raise StockError, "Invalid restock"` if `amount <= 0`.
+     - Adds `amount` to `@qty` and returns `self`.
+   - `def sell!(amount)`:
+     - `raise StockError, "Invalid qty"` if `amount <= 0`.
+     - `raise StockError, "Out of stock"` if `amount > @qty`.
+     - Subtracts `amount` from `@qty` and returns `self`.
+3. Create `item = StockItem.new("DK-1", "Desk", 5, 120)`.
+4. Chain `item.restock!(3).sell!(2)`.
+5. Inside `begin ... rescue StockError => e`, call `item.sell!(20)` and print `"Error: #{e.message}"`.
+6. Print `"Qty=#{item.qty} InStock=#{item.in_stock?} Value=#{item.total_value}"`.$cq$, $cq$Return `self` from both `restock!` and `sell!` so `item.restock!(3).sell!(2)` works as a clean fluent chain.$cq$, $cq$class StockError < StandardError; end
+
+class StockItem
+  # Add attr_reader, initialize, in_stock?, total_value, restock!, and sell!
+end
+
+item = StockItem.new("DK-1", "Desk", 5, 120)
+# Restock 3, sell 2, rescue StockError on sell!(20), and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches Out of stock and prints updated StockItem state","value":"Error: Out of stock\\nQty=6 InStock=true Value=720"},{"type":"expr","name":"Updates qty to 6 and total_value to 720","value":"$var(\"item\").qty === 6 && $var(\"item\").unit_price === 120"},{"type":"code","name":"Uses StockError < StandardError, !/? methods, and rescue","value":"/class\\s+StockError\\s*<\\s*StandardError[\\s\\S]*def\\s+in_stock\\?[\\s\\S]*def\\s+restock![\\s\\S]*\\brescue\\s+StockError/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-rb-command-parser$cq$, $cq$mastery$cq$, $cq$Challenge: Mini Command Router$cq$, $cq$Combine `split`, symbol conversion (`.to_sym`), `case`/`when`, symbol-keyed handler lambdas, and `raise`/`rescue` into a **Mini Command Router**.$cq$, $cq$1. Define `class CommandError < StandardError; end`.
+2. Build a `handlers` hash mapping command symbols to lambdas:
+   - `add:` `->(a, b) { a + b }`
+   - `mul:` `->(a, b) { a * b }`
+   - `max:` `->(a, b) { [a, b].max }`
+3. Write `def dispatch(line, handlers)`:
+   - Split `parts = line.strip.split`.
+   - Raise `CommandError, "Empty command"` if `parts.empty?`.
+   - Convert `cmd = parts[0].downcase.to_sym`.
+   - Look up `fn = handlers[cmd]`; raise `CommandError, "Unknown command: #{cmd}"` unless `fn`.
+   - Parse `args = parts.drop(1).map(&:to_i)`.
+   - Return `fn.call(args[0], args[1])`.
+4. Run `commands = ["ADD 4 5", "mul 3 7", "noop 1 2", "max 9 2"]`:
+   - Inside `begin ... rescue CommandError => e`:
+     - Print `"#{line.split.first.downcase}=#{dispatch(line, handlers)}"` on success, or `"ERR:#{e.message}"` on `CommandError`.$cq$, $cq$Use `parts.drop(1).map(&:to_i)` to turn the remaining string tokens into integers, then invoke `fn.call(args[0], args[1])`.$cq$, $cq$class CommandError < StandardError; end
+
+handlers = {
+  add: ->(a, b) { a + b },
+  mul: ->(a, b) { a * b },
+  max: ->(a, b) { [a, b].max }
+}
+
+def dispatch(line, handlers)
+  # Parse line, look up handler by symbol, raise CommandError if missing, and call handler
+end
+
+commands = ["ADD 4 5", "mul 3 7", "noop 1 2", "max 9 2"]
+# Dispatch each command with begin/rescue CommandError$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Dispatches lambda handlers and rescues unknown command","value":"add=9\\nmul=21\\nERR:Unknown command: noop\\nmax=9"},{"type":"expr","name":"Evaluates dispatch directly","value":"$call(\"dispatch\", \"add 10 20\", $var(\"handlers\")) === 30"},{"type":"code","name":"Uses lambdas, to_sym, drop, and rescue CommandError","value":"/->\\s*\\([^)]*\\)[\\s\\S]*\\.to_sym[\\s\\S]*\\.drop\\s*\\([\\s\\S]*\\brescue\\s+CommandError/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-rb-budget-ledger$cq$, $cq$mastery$cq$, $cq$Challenge: Budget Ledger Aggregator$cq$, $cq$Combine `Struct.new`, keyword parameters, `group_by`, `reduce`, `sort_by`, and Hashes into a **Budget Ledger Aggregator**.$cq$, $cq$1. Define `Entry = Struct.new(:category, :amount, :kind)` (where `:kind` is `:income` or `:expense`).
+2. Write `def summarize_ledger(entries, currency: "$")`:
+   - Compute `income = entries.select { |e| e.kind == :income }.sum(&:amount)`.
+   - Compute `expense = entries.select { |e| e.kind == :expense }.sum(&:amount)`.
+   - Compute `net = income - expense`.
+   - Group expenses by `category` using `.group_by(&:category)` and transform each category array into its summed total (e.g. `by_cat = expense_groups.transform_values { |list| list.sum(&:amount) }`).
+   - Sort categories by total descending (`by_cat.to_a.sort_by { |_cat, amt| -amt }`) and format each as `"#{cat}=#{currency}#{amt}"`.
+   - Return `{ net: net, summary: "Net=#{currency}#{net} | #{formatted.join(', ')}" }`.
+3. Test with:
+   ```ruby
+   entries = [
+     Entry.new(:salary, 3000, :income),
+     Entry.new(:rent, 1200, :expense),
+     Entry.new(:food, 350, :expense),
+     Entry.new(:food, 150, :expense)
+   ]
+   ```
+   and print `summarize_ledger(entries)[:summary]`.$cq$, $cq$Filter expenses first (`expenses = entries.select { |e| e.kind == :expense }`), then `expenses.group_by(&:category).transform_values { |rows| rows.sum(&:amount) }`.$cq$, $cq$Entry = Struct.new(:category, :amount, :kind)
+
+def summarize_ledger(entries, currency: "$")
+  # Compute income, expense, net, and top expense categories
+end
+
+entries = [
+  Entry.new(:salary, 3000, :income),
+  Entry.new(:rent, 1200, :expense),
+  Entry.new(:food, 350, :expense),
+  Entry.new(:food, 150, :expense)
+]
+# Print summarize_ledger(entries)[:summary]$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints net balance and sorted expense categories","value":"Net=$1300 | rent=$1200, food=$500"},{"type":"expr","name":"Returns net=1300 in report","value":"$var(\"report\").net === 1300"},{"type":"code","name":"Uses Struct.new, group_by, and sort_by","value":"/Struct\\.new[\\s\\S]*\\.group_by[\\s\\S]*\\.sort_by/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$rb-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$rb-final-project$cq$, $cq$Final Project: Task Engine$cq$, $cq$## Final Project: Task Engine
+- `models.rb`: `TaskError < StandardError`, `Summarizable` module mixin, and `TaskItem` class using `attr_accessor`, `initialize`, and `summary`.
+- `task_store.rb`: `TaskStore` class managing `@tasks`, validation with `raise TaskError`, `Enumerable` filtering (`reject`/`select`/`count`), and reporting.
+- `main.rb`: Loads `models` and `task_store` via `require_relative`, rescues `TaskError`, updates statuses, and prints the summary report.$cq$ from public.courses where slug = $cq$ruby-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-rb-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine$cq$, $cq$Unite everything from **Ruby Fundamentals** into a multi-file **Task Engine** across three `.rb` files:
+- `models.rb`: Custom `TaskError < StandardError`, `Summarizable` mixin module, and `TaskItem` class using `attr_reader`, `attr_accessor`, `is_done?`, and `summary`.
+- `task_store.rb`: `TaskStore` class managing `@tasks`, raising `TaskError` on invalid input or missing IDs, and querying with `Enumerable` (`select`, `reject`, `find`, `&:is_done?`).
+- `main.rb`: Loads `models` and `task_store` with `require_relative`, rescues `TaskError`, transitions task statuses, and prints the report and task summaries.$cq$, $cq$Complete the three Ruby files:
+1. `models.rb`:
+   - `class TaskError < StandardError; end`
+   - `module Summarizable` with `def summary`: `"[##{id}] #{title} (P#{priority}) - #{status}"`
+   - `class TaskItem`:
+     - `include Summarizable`
+     - `attr_reader :id, :title, :priority`
+     - `attr_accessor :status`
+     - `def initialize(id, title, priority, status = :todo)`
+     - `def is_done?` returning `@status == :done`
+2. `task_store.rb`:
+   - `class TaskStore`:
+     - `attr_reader :tasks`
+     - `def initialize`: `@tasks = []`, `@next_id = 1`
+     - `def add(title, priority: 2)`:
+       - `raise TaskError, "Title cannot be empty"` if `title.nil? || title.strip.empty?`
+       - Create `TaskItem.new(@next_id, title.strip, priority, :todo)`, increment `@next_id += 1`, push to `@tasks`, and return the item.
+     - `def start!(id)` and `def complete!(id)`:
+       - Find task where `t.id == id`; if missing, `raise TaskError, "Task not found"`.
+       - Update `task.status = :in_progress` (for `start!`) or `:done` (for `complete!`) and return `task`.
+     - `def pending` returning `@tasks.reject(&:is_done?)`.
+     - `def report` returning `"Total: #{@tasks.size}, Pending: #{pending.size}"`.
+3. `main.rb`:
+   - Require `models` and `task_store` via `require_relative`.
+   - Create `store = TaskStore.new`.
+   - Add `"Design schema"` (`priority: 3`), `"Write parser"` (`priority: 2`), and `"Polish docs"` (`priority: 1`).
+   - Test `store.add("   ")` inside `begin ... rescue TaskError => e` and print `"Caught: #{e.message}"`.
+   - Call `store.start!(2)` and `store.complete!(1)`.
+   - Print `store.report`, then print `task.summary` for every task in `store.tasks`.$cq$, $cq$In `task_store.rb`, use `@tasks.find { |t| t.id == id }` and `raise TaskError, "Task not found" unless task` before updating `task.status`.$cq$, $cq$==> main.rb <==
+require_relative "models"
+require_relative "task_store"
+
+store = TaskStore.new
+# Add 3 tasks, rescue TaskError on blank title, start!(2), complete!(1), and print report + summaries
+
+==> models.rb <==
+class TaskError < StandardError; end
+
+module Summarizable
+  def summary
+    "[##{id}] #{title} (P#{priority}) - #{status}"
+  end
+end
+
+# Implement class TaskItem with include Summarizable, attr_reader, attr_accessor, initialize, and is_done?
+
+==> task_store.rb <==
+class TaskStore
+  attr_reader :tasks
+
+  def initialize
+    @tasks = []
+    @next_id = 1
+  end
+
+  # Implement add, start!, complete!, pending, and report
+end$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, updates statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo"},{"type":"expr","name":"Stores 3 tasks with updated statuses","value":"$var(\"store\").tasks.length === 3 && $var(\"store\").tasks[0].status === \":done\" && $var(\"store\").tasks[1].status === \":in_progress\""},{"type":"code","name":"Mixes in Summarizable module","value":"/\\bmodule\\s+Summarizable[\\s\\S]*\\binclude\\s+Summarizable/"},{"type":"code","name":"Defines custom TaskError < StandardError","value":"/class\\s+TaskError\\s*<\\s*StandardError/"},{"type":"code","name":"Uses require_relative and rescue TaskError","value":"/require_relative\\s+\"models\"[\\s\\S]*\\brescue\\s+TaskError/"},{"type":"code","name":"Defines attr_accessor on TaskItem","value":"/\\battr_accessor\\b/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$rb-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$ruby-intermediate$cq$, $cq$Intermediate Ruby$cq$, $cq$Metaprogramming basics, custom Enumerable classes, File I/O, Bundler gems, and RSpec testing.$cq$, $cq$ruby$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$ruby$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$ruby-advanced$cq$, $cq$Advanced Ruby$cq$, $cq$Dynamic dispatch with send and method_missing, DSL builders, Fibers, Ractors, and refinements.$cq$, $cq$ruby$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$ruby$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$ruby-expert$cq$, $cq$Expert Ruby$cq$, $cq$Ruby on Rails architecture, ActiveRecord internals, background job pipelines, and YJIT performance tuning.$cq$, $cq$ruby$cq$, $cq$expert$cq$ from public.paths where slug = $cq$ruby$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.paths (slug, title, description) values ($cq$lua$cq$, $cq$Lua$cq$, $cq$Write fast, embeddable Lua 5.4: local variables, 1-based tables, multiple returns, closures, metatables/OOP, patterns, pcall error handling, and modules.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$lua-fundamentals$cq$, $cq$Lua Fundamentals$cq$, $cq$Variables and truthiness, string patterns, control flow, 1-based tables, closures and multiple returns, metatables/OOP, pcall and modules, project reading, and a multi-file Task Engine.$cq$, $cq$lua$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$lua$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$lua-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to Lua
+- `print(...)` converts each argument with `tostring` and prints them separated by tabs (`\t`).
+- Use `--` for single-line comments and `--[[ ... ]]` for multi-line comments.
+- Declare scoped variables with `local x = 10` — variables without `local` are global!
+- Multi-assignment evaluates all right-hand values first: `local a, b = 1, 2` and `a, b = b, a`.
+- Only `false` and `nil` are falsy in Lua — `0`, `""`, and `{}` are all **truthy**!
+- Use `~=` for not-equal, `//` for floor division, `^` for power, `..` for string concatenation, and `#` for length.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Lua$cq$, $cq$Lua executes top-to-bottom from the first line of `main.lua` — no `main()` wrapper or semicolons required. Use `print(...)` to output values:
+```lua
+-- Single-line comment
+--[[
+  Multi-line comment
+]]
+print("Hello, Lua!")
+print("Score:", 100) -- Prints tab-separated values: Score:	100
+```
+When you pass multiple comma-separated values to `print(...)`, standard Lua converts each with `tostring` and separates them with a tab (`\t`).$cq$, $cq$Write a Lua script that:
+1. Includes a `--` comment or `--[[ ... ]]` multi-line comment.
+2. Prints `"Lua Ready"` on the first line.
+3. Calls `print("Version", 5.4)` on the second line so Lua prints both values tab-separated.$cq$, $cq$Call `print("Lua Ready")` first, then `print("Version", 5.4)` with a comma between `"Version"` and `5.4`.$cq$, $cq$-- Add your comment and print statements below$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Prints Lua Ready on line 1 and tab-separated Version 5.4 on line 2","value":"$logs()[0] === \"Lua Ready\" && $logs()[1] === \"Version\\t5.4\""},{"type":"code","name":"Includes a Lua comment","value":"/--/"},{"type":"code","name":"Calls print with comma-separated arguments","value":"/print\\s*\\(\\s*[\"']Version[\"']\\s*,\\s*5\\.4\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-variables-types$cq$, $cq$theory_practice$cq$, $cq$Variables, local vs Global, and Types$cq$, $cq$Variables in Lua are **global** by default unless you prefix them with `local`. Prefer `local` to keep functions and modules clean and fast:
+```lua
+local name = "Ada"
+local level = 3
+local active = true
+local missing = nil
+```
+Lua supports **multi-assignment** — all expressions on the right are evaluated before any assignment happens, making swaps effortless:
+```lua
+local x, y = 10, 20
+x, y = y, x -- x is 20, y is 10
+```
+Inspect any value's runtime type with `type(v)` (`"nil"`, `"boolean"`, `"number"`, `"string"`, `"table"`, `"function"`).$cq$, $cq$1. Declare `local hero, hp = "Kael", 100` using multi-assignment.
+2. Swap two globals `left = 1` and `right = 2` in a single statement (`left, right = right, left`).
+3. Declare `local tag = nil` and print `type(hero) .. ":" .. type(hp) .. ":" .. type(tag)`.
+4. Print `hero .. " hp=" .. hp .. " swap=" .. left .. "," .. right`.$cq$, $cq$Use `local hero, hp = "Kael", 100` and `left, right = right, left`. Note that `type(nil)` returns the string `"nil"`.$cq$, $cq$left = 1
+right = 2
+
+-- Declare hero, hp, tag, swap left and right, and print both summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints types and swapped values","value":"string:number:nil\\nKael hp=100 swap=2,1"},{"type":"expr","name":"Swaps global left and right","value":"$var(\"left\") === 2 && $var(\"right\") === 1"},{"type":"code","name":"Uses local multi-assignment","value":"/\\blocal\\s+hero\\s*,\\s*hp\\s*=/"},{"type":"code","name":"Uses type()","value":"/\\btype\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-operators-truthiness$cq$, $cq$theory_practice$cq$, $cq$Operators and Truthiness$cq$, $cq$Lua has several distinct operators to know:
+- `//` is **floor division** (`7 // 2 == 3`), `/` is float division (`7 / 2 == 3.5`), `%` is modulo, and `^` is power (`2 ^ 3 == 8`).
+- `~=` means **not equal** (never `!=`).
+- `..` concatenates strings (and coerces numbers: `"v" .. 5` -> `"v5"`), while `#` returns string or sequence length (`#"lua"` -> `3`).
+- **Truthiness**: ONLY `false` and `nil` are falsy! Both `0` and `""` are **truthy** in Lua.
+- `and` / `or` return the deciding operand itself, enabling Lua's default and ternary idioms:
+  - `local port = cfgPort or 8080`
+  - `local label = ok and "PASS" or "FAIL"`$cq$, $cq$1. Compute `local whole = 17 // 5`, `local rem = 17 % 5`, and `local pow2 = 2 ^ 4`.
+2. Check Lua truthiness on `0` and `""`:
+   - `local zeroCheck = 0 and "truthy" or "falsy"`
+   - `local emptyCheck = "" and "truthy" or "falsy"`
+   - `local nilCheck = nil or "fallback"`
+3. Print `whole .. "," .. rem .. "," .. pow2 .. " #" .. #"Lua5.4"`.
+4. Print `zeroCheck .. ":" .. emptyCheck .. ":" .. nilCheck`.
+5. Also verify `10 ~= 20` and print `tostring(10 ~= 20)`.$cq$, $cq$In Lua, `0 and "truthy" or "falsy"` evaluates to `"truthy"` because `0` is truthy! Only `false` and `nil` are falsy.$cq$, $cq$-- Compute floor division, modulo, power, truthiness idioms, and ~= check$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints arithmetic, length, truthiness, and ~= output","value":"3,2,16 #6\\ntruthy:truthy:fallback\\ntrue"},{"type":"code","name":"Uses floor division // and power ^","value":"/\\/\\/[\\s\\S]*\\^/"},{"type":"code","name":"Uses ~= not-equal operator","value":"/~=/"},{"type":"code","name":"Uses # length operator","value":"/#[\"']Lua5\\.4[\"']/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$lua-strings$cq$, $cq$Strings and Patterns$cq$, $cq$## Strings and Patterns
+- Create strings with `"..."`, `'...'`, or multi-line `[[...]]` (which skips an immediate leading newline).
+- Strings are 1-based and inclusive: `string.sub("LuaQuest", 1, 3)` returns `"Lua"`.
+- Call string library functions as methods with colon syntax: `s:upper()`, `s:lower()`, `s:sub(1, 3)`, `s:rep(3)`.
+- Pattern classes: `%a` (letters), `%d` (digits), `%w` (alphanumeric), `%s` (whitespace), with `+`, `*`, `-` (lazy), `?`, and captures `(...)`.
+- Use `string.find`, `string.match`, `string.gmatch` (iterator), and `string.gsub` (returns new string and replacement count).
+- Format strings with `string.format("%s: %d (%.2f)", name, count, avg)` or `%q` for quoted literals.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-string-basics$cq$, $cq$theory_practice$cq$, $cq$Strings and Methods$cq$, $cq$Strings can use `"..."`, `'...'`, or `[[...]]` for multi-line blocks (Lua automatically skips an immediate newline after `[[`):
+```lua
+local banner = [[
+Line 1
+Line 2]]
+```
+String functions live in `string.*` and can also be called directly as **methods** with a colon `:`!
+- `s:len()` / `#s`, `s:upper()`, `s:lower()`, `s:reverse()`, `s:rep(n)`
+- `s:sub(i, j)` uses **1-based inclusive** indices (`("abcdef"):sub(2, 4)` -> `"bcd"`, negative indices count from the end: `-1` is the last character).
+- Convert with `tonumber("42")` (returns `nil` if invalid) and `tostring(42)`.$cq$, $cq$1. Create a multi-line string `local note = [[` with `alpha` on the first line and `beta` on the second line (no trailing newline).
+2. Given `local code = "lua-quest-99"`:
+   - Slice the first 3 characters in uppercase into `local prefix = code:sub(1, 3):upper()`.
+   - Slice the last 2 characters and convert to a number with `tonumber(code:sub(-2))` into `local num`.
+   - Build `local sep = ("-"):rep(3)`.
+3. Print `prefix .. sep .. (num + 1)`.
+4. Print `string.reverse("abc") .. " lines=" .. #note`.$cq$, $cq$`code:sub(-2)` extracts `"99"`, and `tonumber("99") + 1` is `100`. Remember `[[` skips the first newline right after `[[`.$cq$, $cq$local code = "lua-quest-99"
+-- Define multi-line note, prefix, num, sep, and print both lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted string methods and multi-line length","value":"LUA---100\\ncba lines=10"},{"type":"code","name":"Uses [[...]] multi-line string","value":"/\\[\\[/"},{"type":"code","name":"Uses :sub() and tonumber()","value":"/:sub\\s*\\([\\s\\S]*\\btonumber\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-strings$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-string-patterns$cq$, $cq$theory_practice$cq$, $cq$String Finding, Matching, and gsub$cq$, $cq$Lua ships a fast, lightweight **pattern engine** (not full PCRE regex):
+- Classes: `%a` (letter), `%d` (digit), `%w` (alphanumeric), `%s` (space), `%p` (punctuation). Quantifiers: `+` (1+), `*` (0+), `-` (0+ lazy), `?` (0/1). Wrap captures in `(...)`.
+- `string.find(s, pat)` returns 1-based `startIdx, endIdx` (or `nil`).
+- `string.match(s, pat)` returns the captured group(s), or whole match.
+- `string.gmatch(s, pat)` returns an iterator for `for` loops!
+- `string.gsub(s, pat, repl)` replaces matches (using `%1`, `%2`, or a function) and returns `newStr, count`.$cq$, $cq$Given `local raw = "item=bolt qty=12; item=nut qty=30"`:
+1. Use `string.find("core-lua-54", "lua")` to capture `local sIdx, eIdx`.
+2. Use `string.match("id:404:missing", "id:(%d+):(%a+)")` to capture `local code, status`.
+3. Use `string.gmatch(raw, "item=(%a+)")` in a `for name in ... do` loop to collect item names into a table `names`, then join with `table.concat(names, ",")`.
+4. Use `string.gsub("a=1 b=2", "(%a+)=(%d+)", "%1:%2")` to capture `local norm, count`.
+5. Print `sIdx .. "-" .. eIdx .. " " .. code .. ":" .. status`.
+6. Print `table.concat(names, ",") .. " | " .. norm .. " (" .. count .. ")"`.$cq$, $cq$`string.find("core-lua-54", "lua")` returns `6, 8`. `string.gsub` returns two values: the updated string and the replacement count!$cq$, $cq$local raw = "item=bolt qty=12; item=nut qty=30"
+-- Use find, match, gmatch, and gsub, then print both summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints find indices, match captures, gmatch list, and gsub output","value":"6-8 404:missing\\nbolt,nut | a:1 b:2 (2)"},{"type":"code","name":"Uses string.find and string.match","value":"/string\\.find\\s*\\([\\s\\S]*string\\.match\\s*\\(/"},{"type":"code","name":"Uses string.gmatch and string.gsub","value":"/string\\.gmatch\\s*\\([\\s\\S]*string\\.gsub\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-strings$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-string-format$cq$, $cq$theory_practice$cq$, $cq$Formatting with string.format$cq$, $cq$`string.format(fmt, ...)` builds clean, padded, and precision-controlled strings (just like C's `printf`, and callable with method syntax `fmt:format(...)`):
+- `%s`: string (`tostring`)
+- `%d`: integer (`%04d` zero-pads to 4 digits)
+- `%.2f`: float rounded to 2 decimal places
+- `%q`: quoted string literal with safe escapes
+```lua
+print(string.format("[%03d] %-6s $%.2f", 7, "Pen", 2.5))
+-- [007] Pen    $2.50
+```$cq$, $cq$1. Format an invoice line with `string.format`:
+   - Item `"Sensor"`, id `12` formatted as 4 zero-padded digits (`%04d`), unit price `19.5` formatted to 2 decimals (`%.2f`).
+   - Pattern: `"[%04d] %s = $%.2f"`.
+2. Format a quoted literal using `%q` on `local note = 'ok "v1"'` with `"note=%q"`.
+3. Print both formatted lines.$cq$, $cq$Call `string.format("[%04d] %s = $%.2f", 12, "Sensor", 19.5)` and `("note=%q"):format(note)`.$cq$, $cq$local note = 'ok "v1"'
+-- Format and print the invoice line and the quoted note line$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints zero-padded float invoice and quoted literal","value":"[0012] Sensor = $19.50\\nnote=\"ok \\\"v1\\\"\""},{"type":"code","name":"Uses string.format with %04d and %.2f","value":"/%04d[\\s\\S]*%\\.2f/"},{"type":"code","name":"Uses %q specifier","value":"/%q/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-strings$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-lua-log-parser$cq$, $cq$mastery$cq$, $cq$Challenge: Log Line Parser$cq$, $cq$Combine `string.gmatch`, `string.match`, `string.gsub`, `tonumber`, and `string.format` to parse and normalize structured log lines.$cq$, $cq$Given the multi-line log string `logs`:
+```
+[WARN] user=ada ms=42
+[ERR]  user=lin ms=128
+[INFO] user=ada ms=15
+```
+1. Iterate over each line using `string.gmatch(logs, "[^\n]+")`.
+2. On each line, extract `level`, `user`, and `ms` using `string.match(line, "%[(%a+)%]%s+user=(%a+)%s+ms=(%d+)")`.
+3. Normalize `user` to uppercase using `:upper()`, convert `ms` to seconds (`tonumber(ms) / 1000`), and format as:
+   `string.format("%s:%s=%.3fs", level, user:upper(), tonumber(ms) / 1000)`
+4. Also replace `"WARN"` with `"ALERT"` in the formatted output using `string.gsub(..., "WARN", "ALERT")`, and print each formatted line.$cq$, $cq$Wrap `string.gsub(formatted, "WARN", "ALERT")` carefully — remember `string.gsub` returns two values, so assign `local out = string.gsub(...)` (or wrap in parentheses) before printing!$cq$, $cq$local logs = [[
+[WARN] user=ada ms=42
+[ERR]  user=lin ms=128
+[INFO] user=ada ms=15]]
+
+-- Parse each line with gmatch + match, normalize with gsub, and print with string.format$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses and formats all 3 log lines with ALERT replacement","value":"ALERT:ADA=0.042s\\nERR:LIN=0.128s\\nINFO:ADA=0.015s"},{"type":"code","name":"Uses string.gmatch and string.match","value":"/string\\.gmatch[\\s\\S]*string\\.match/"},{"type":"code","name":"Uses string.format with %.3f and string.gsub","value":"/%\\.3f[\\s\\S]*string\\.gsub/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-strings$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$lua-control-flow$cq$, $cq$Control Flow and Loops$cq$, $cq$## Control Flow and Loops
+- Conditionals: `if cond then ... elseif other then ... else ... end`.
+- `while cond do ... end` checks `cond` before every iteration.
+- `repeat ... until cond` runs the body at least once and stops when `cond` becomes truthy (locals declared inside are visible in `until`!).
+- Numeric `for`: `for i = start, stop, step do ... end` (`step` defaults to `1`; `i` is automatically `local` to the loop).
+- Exit any loop early with `break`. (Lua does not have a `continue` keyword.)$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-if-elseif$cq$, $cq$theory_practice$cq$, $cq$Conditionals with if / elseif / else$cq$, $cq$Lua conditionals use `then` and end with `end` (with `elseif` as a single word):
+```lua
+if score >= 90 then
+  grade = "A"
+elseif score >= 75 then
+  grade = "B"
+else
+  grade = "C"
+end
+```
+Remember Lua truthiness: only `false` and `nil` fail an `if` check — `0` and `""` both enter the `then` branch! Use `not` to negate and `~=` for inequality.$cq$, $cq$Write a function `classify_temp(t, override)` that:
+1. Returns `"MANUAL"` if `override` is truthy (`if override then`).
+2. Otherwise returns `"FREEZE"` if `t <= 0`, `"WARM"` if `t < 25`, or `"HOT"` otherwise.
+3. Call and print `classify_temp(0, false)`, `classify_temp(20, nil)`, and `classify_temp(30, 0)` (note `0` is truthy in Lua!).$cq$, $cq$Remember `0` is truthy in Lua, so `classify_temp(30, 0)` enters `if override then` and returns `"MANUAL"`.$cq$, $cq$function classify_temp(t, override)
+  -- Return "MANUAL" if override is truthy, else FREEZE / WARM / HOT
+end
+
+print(classify_temp(0, false))
+print(classify_temp(20, nil))
+print(classify_temp(30, 0))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Classifies temperatures and treats 0 override as truthy","value":"FREEZE\\nWARM\\nMANUAL"},{"type":"expr","name":"Calls classify_temp directly","value":"$call(\"classify_temp\", -5, null) === \"FREEZE\" && $call(\"classify_temp\", 25, false) === \"HOT\""},{"type":"code","name":"Uses if / elseif / else","value":"/\\bif\\b[\\s\\S]*\\belseif\\b[\\s\\S]*\\belse\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-while-repeat$cq$, $cq$theory_practice$cq$, $cq$while and repeat ... until Loops$cq$, $cq$Lua provides two condition-driven loops:
+- `while cond do ... end` tests `cond` before every iteration.
+- `repeat ... until cond` runs the body at least once and exits when `cond` becomes truthy. Uniquely in Lua, `local` variables declared inside `repeat` remain visible in the `until` condition!
+```lua
+local n = 1
+repeat
+  local doubled = n * 2
+  n = doubled
+until doubled >= 8
+```
+Use `break` to exit a loop early.$cq$, $cq$1. Use a `while` loop starting at `local energy = 10` that subtracts `3` each step while `energy > 0`, counting steps in `local steps = 0`. If `steps == 2`, `break` early.
+2. Use a `repeat ... until` loop starting at `local acc = 1` that declares `local nextVal = acc * 3`, sets `acc = nextVal`, and repeats `until nextVal >= 20`.
+3. Print `"while:steps=" .. steps .. " energy=" .. energy`.
+4. Print `"repeat:acc=" .. acc`.$cq$, $cq$After 2 iterations (`10 -> 7 -> 4`), `steps` becomes `2` and `break` exits the `while` loop. In `repeat`, `1 -> 3 -> 9 -> 27` stops when `nextVal >= 20`.$cq$, $cq$local energy = 10
+local steps = 0
+-- Write the while loop with break when steps == 2
+
+local acc = 1
+-- Write the repeat ... until loop using a local nextVal inside the body
+
+print("while:steps=" .. steps .. " energy=" .. energy)
+print("repeat:acc=" .. acc)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs while with break and repeat-until with body local","value":"while:steps=2 energy=4\\nrepeat:acc=27"},{"type":"code","name":"Uses while ... do and break","value":"/\\bwhile\\b[\\s\\S]*\\bbreak\\b/"},{"type":"code","name":"Uses repeat ... until","value":"/\\brepeat\\b[\\s\\S]*\\buntil\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-numeric-for$cq$, $cq$theory_practice$cq$, $cq$Numeric for Loops$cq$, $cq$Lua's numeric `for` loop counts from `start` to `stop` (both **inclusive**!) with an optional `step` (default `1`):
+```lua
+for i = 1, 5 do ... end       -- 1, 2, 3, 4, 5
+for i = 2, 10, 2 do ... end   -- 2, 4, 6, 8, 10
+for i = 5, 1, -1 do ... end   -- 5, 4, 3, 2, 1
+```
+The loop variable `i` is automatically `local` to the loop body, and the limits are evaluated only once before the loop starts.$cq$, $cq$1. Use a numeric `for` loop from `1` to `10` with step `2` (`1, 3, 5, 7, 9`) to accumulate their sum into `local oddSum = 0`.
+2. Use a countdown numeric `for` loop from `5` to `1` with step `-1` to collect `"5"`, `"4"`, `"3"`, `"2"`, `"1"` into `local rev = {}`, stopping early with `break` if `i == 2` (so only `5, 4, 3, 2` or stop before inserting `2`? Let's stop after inserting `3`: if `i < 3 then break end`).
+3. Print `"oddSum=" .. oddSum .. " top=" .. table.concat(rev, "-")`.$cq$, $cq$Inside the countdown loop `for i = 5, 1, -1 do`, check `if i < 3 then break end` before calling `table.insert(rev, i)`.$cq$, $cq$local oddSum = 0
+-- Sum odd numbers 1..9 with numeric for
+
+local rev = {}
+-- Count down from 5 to 1 (step -1), break when i < 3, insert into rev
+
+print("oddSum=" .. oddSum .. " top=" .. table.concat(rev, "-"))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Computes odd sum and countdown slice","value":"oddSum=25 top=5-4-3"},{"type":"code","name":"Uses numeric for with step 2 and step -1","value":"/for\\s+\\w+\\s*=\\s*1\\s*,\\s*10\\s*,\\s*2[\\s\\S]*for\\s+\\w+\\s*=\\s*5\\s*,\\s*1\\s*,\\s*-1/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-lua-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Recap: Sequence Scanner & FizzBuzz$cq$, $cq$Combine numeric `for`, `if`/`elseif`/`else`, `%`, `//`, `table.insert`, `table.concat`, and `break` into a clean sequence processor.$cq$, $cq$Write `function scan_range(limit, stopAt)`:
+1. Create `local out = {}` and `local div3 = 0`.
+2. Loop `for i = 1, limit do`:
+   - If `stopAt and i > stopAt then break end`.
+   - If `i % 15 == 0`, insert `"FB"`.
+   - Elseif `i % 3 == 0`, insert `"F"` and increment `div3` by `1`.
+   - Elseif `i % 5 == 0`, insert `"B"`.
+   - Else insert `tostring(i)`.
+3. Return `table.concat(out, ",")`, `div3` (multiple return values!).
+4. Call `local text, count = scan_range(16, 15)` and print `text .. " | F=" .. count`.$cq$, $cq$Notice `15` triggers `i % 15 == 0` (`"FB"`), while `3, 6, 9, 12` trigger `i % 3 == 0` (`div3 = 4`).$cq$, $cq$function scan_range(limit, stopAt)
+  -- Loop 1..limit, break if i > stopAt, classify with FizzBuzz rules, return joined string and div3 count
+end
+
+local text, count = scan_range(16, 15)
+print(text .. " | F=" .. count)$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints FizzBuzz sequence up to 15 and F count","value":"1,2,F,4,B,F,7,8,F,B,11,F,13,14,FB | F=4"},{"type":"expr","name":"Returns joined sequence and F count","value":"$call(\"scan_range\", 6, null) === \"1,2,F,4,B,F\""},{"type":"code","name":"Uses numeric for, elseif, and break","value":"/for\\s+\\w+\\s*=[\\s\\S]*\\bbreak\\b[\\s\\S]*\\belseif\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-control-flow$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$lua-tables$cq$, $cq$Tables: Arrays and Dictionaries$cq$, $cq$## Tables: Arrays and Dictionaries
+- Tables (`{}`) are Lua's universal data structure — arrays use 1-based integer keys (`t[1]`), dictionaries use string or computed keys (`t.name`, `t["key-1"]`).
+- `#t` returns the sequence length of contiguous 1-based integer keys.
+- Mutate array tables with `table.insert(t, [pos,] val)` and `table.remove(t [, pos])`.
+- Join string/number arrays with `table.concat(t, sep, i, j)` and sort in place with `table.sort(t [, comp])`.
+- Use `ipairs(t)` to iterate sequential keys `1..#t` in order, and `pairs(t)` to iterate all key-value pairs.
+- Unpack array elements as multiple values with `table.unpack(t, i, j)`.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-arrays$cq$, $cq$theory_practice$cq$, $cq$1-Based Array Tables$cq$, $cq$Lua's **only** built-in collection type is the **table**. When used as a list/array, indices start at **`1`** (not `0`!):
+```lua
+local nums = {10, 20, 30}
+print(nums[1], #nums) -- 10	3
+```
+Essential `table` helpers for sequence tables:
+- `table.insert(t, val)` appends at `#t + 1`; `table.insert(t, pos, val)` inserts at `pos` and shifts later elements up.
+- `table.remove(t [, pos])` removes at `pos` (defaults to `#t`), shifts elements down, and returns the removed value.
+- `table.sort(t)` sorts in ascending order in place.
+- `table.concat(t, sep, i, j)` joins elements `i..j` into a string.$cq$, $cq$1. Start with `local items = {30, 10, 40}`.
+2. Append `20` using `table.insert(items, 20)`.
+3. Insert `25` at position `2` using `table.insert(items, 2, 25)`.
+4. Remove the first element (`items[1]`) using `local first = table.remove(items, 1)`.
+5. Sort `items` in place with `table.sort(items)`.
+6. Print `"first=" .. first .. " len=" .. #items .. " sorted=" .. table.concat(items, ",")`.$cq$, $cq$After inserting `20` (`{30, 10, 40, 20}`), inserting `25` at index `2` (`{30, 25, 10, 40, 20}`), removing index `1` (`first = 30`), and sorting, `items` is `{10, 20, 25, 40}`.$cq$, $cq$local items = {30, 10, 40}
+-- Append 20, insert 25 at index 2, remove index 1 into first, sort, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints removed item, length, and sorted sequence","value":"first=30 len=4 sorted=10,20,25,40"},{"type":"code","name":"Uses table.insert, table.remove, table.sort, and table.concat","value":"/table\\.insert[\\s\\S]*table\\.remove[\\s\\S]*table\\.sort[\\s\\S]*table\\.concat/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-dicts$cq$, $cq$theory_practice$cq$, $cq$Dictionary Tables$cq$, $cq$Tables also act as **dictionaries** (key-value maps). Identifier keys can use `key = val` and dot access (`user.name`), while arbitrary keys (strings with hyphens, numbers, expressions) use `[key] = val` and bracket access (`user["key-1"]`):
+```lua
+local user = {
+  name = "Ada",
+  level = 3,
+  ["api-key"] = "secret",
+}
+print(user.name, user["api-key"])
+```
+Assigning `nil` to a key **deletes** that key from the table!$cq$, $cq$1. Create a global table `profile` with:
+   - `name = "Ada"`
+   - `level = 3`
+   - `["team-id"] = "core-1"`
+   - `temp = true`
+2. Increment `profile.level` by `1`, and remove `temp` by assigning `profile.temp = nil`.
+3. Print `profile.name .. " L" .. profile.level .. " " .. profile["team-id"] .. " temp=" .. tostring(profile.temp)`.$cq$, $cq$Use `["team-id"] = "core-1"` inside the `{ ... }` literal, and `profile.temp = nil` to delete the `temp` key.$cq$, $cq$-- Define global table profile, update level, delete temp, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints updated profile with deleted temp key","value":"Ada L4 core-1 temp=nil"},{"type":"expr","name":"Exposes profile dictionary with deleted temp","value":"$var(\"profile\").name === \"Ada\" && $var(\"profile\").level === 4 && $var(\"profile\")[\"team-id\"] === \"core-1\" && $var(\"profile\").temp === undefined"},{"type":"code","name":"Uses bracket key literal","value":"/\\[\"team-id\"\\]\\s*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-pairs-ipairs$cq$, $cq$theory_practice$cq$, $cq$Iterating with ipairs and pairs$cq$, $cq$Lua gives you two standard iterators for generic `for` loops:
+- `ipairs(t)` iterates consecutive integer keys `1, 2, ...` in order and stops at the first `nil`.
+- `pairs(t)` iterates **all** keys (both integer and string/hash keys) in arbitrary order.
+```lua
+for i, v in ipairs({"a", "b"}) do
+  print(i, v)
+end
+```
+When deterministic output is required for a dictionary, collect its keys into an array, call `table.sort(keys)`, and iterate `ipairs(keys)`.$cq$, $cq$1. Given `local scores = { 10, 20, 30 }`, sum the values weighted by their 1-based index (`i * v`) using `ipairs(scores)` into `local weighted = 0`.
+2. Given `local stock = { apple = 4, banana = 2, cherry = 5 }`:
+   - Collect all keys from `stock` using `for k, _ in pairs(stock) do`.
+   - Sort the keys with `table.sort(keys)`.
+   - Build formatted entries `k .. "=" .. stock[k]` in sorted key order and join them with `", "`.
+3. Print `"weighted=" .. weighted`.
+4. Print `"stock:" .. table.concat(parts, ", ")`.$cq$, $cq$Use `for i, v in ipairs(scores) do weighted = weighted + i * v end`. For `stock`, collect keys with `pairs`, sort with `table.sort(keys)`, then iterate `for _, k in ipairs(keys) do`.$cq$, $cq$local scores = { 10, 20, 30 }
+local stock = { apple = 4, banana = 2, cherry = 5 }
+
+-- Compute weighted sum with ipairs, sort stock keys collected via pairs, and print both lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints weighted ipairs sum and deterministically sorted pairs summary","value":"weighted=140\\nstock:apple=4, banana=2, cherry=5"},{"type":"code","name":"Uses ipairs and pairs","value":"/\\bipairs\\s*\\([\\s\\S]*\\bpairs\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$lua-table-unpack$cq$, $cq$theory_practice$cq$, $cq$table.unpack and Custom Sort Comparators$cq$, $cq$`table.unpack(t, i, j)` (also `unpack`) expands elements `i..j` of an array table into multiple return values:
+```lua
+local a, b, c = table.unpack({10, 20, 30})
+```
+And `table.sort(t, comp)` accepts a comparator function `comp(a, b)` that must return `true` when `a` belongs **before** `b`:
+```lua
+table.sort(users, function(a, b) return a.score > b.score end)
+```$cq$, $cq$1. Given `local nums = {5, 1, 9, 3}`:
+   - Sort `nums` in **descending** order using `table.sort(nums, function(a, b) return a > b end)`.
+   - Unpack the top two elements using `local first, second = table.unpack(nums, 1, 2)`.
+   - Unpack a sub-slice (`table.unpack(nums, 2, 4)`) into a new table `local tail = { table.unpack(nums, 2, 4) }`.
+2. Print `"top=" .. first .. "," .. second .. " tail=" .. table.concat(tail, "-")`.$cq$, $cq$Notice `{ table.unpack(nums, 2, 4) }` expands all returned values of `table.unpack` into the new table!$cq$, $cq$local nums = {5, 1, 9, 3}
+-- Sort descending, unpack top 2, unpack slice 2..4 into tail, and print summary$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Sorts descending and unpacks slices","value":"top=9,5 tail=5-3-1"},{"type":"code","name":"Uses custom table.sort comparator","value":"/table\\.sort\\s*\\(\\s*nums\\s*,\\s*function\\s*\\(/"},{"type":"code","name":"Uses table.unpack","value":"/table\\.unpack\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-lua-scoreboard$cq$, $cq$mastery$cq$, $cq$Challenge: Leaderboard Table$cq$, $cq$Combine array tables, dictionary records, `table.insert`, `table.remove`, `table.sort` with a custom comparator, `ipairs`, and `table.concat` to build a **Leaderboard**.$cq$, $cq$1. Create `local board = { { name = "Lin", score = 80 }, { name = "Ada", score = 95 }, { name = "Kai", score = 80 } }`.
+2. Insert `{ name = "Zed", score = 60 }` at the end with `table.insert`.
+3. Sort `board` by `score` descending; if two players tie on `score`, sort alphabetically by `name` ascending (`a.name < b.name`).
+4. Remove the lowest-scoring player (the last element, using `table.remove(board)`).
+5. Build labels `i .. ":" .. p.name .. "(" .. p.score .. ")"` using `ipairs(board)` and print `table.concat(labels, " | ")`.$cq$, $cq$In your comparator:
+```lua
+if a.score ~= b.score then return a.score > b.score end
+return a.name < b.name
+```
+Remember `table.remove(board)` with no second argument removes the last element (`#board`).$cq$, $cq$local board = {
+  { name = "Lin", score = 80 },
+  { name = "Ada", score = 95 },
+  { name = "Kai", score = 80 }
+}
+
+-- Insert Zed (60), sort by score desc then name asc, remove lowest, and print top 3$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints sorted top 3 leaderboard with tie-breaking","value":"1:Ada(95) | 2:Kai(80) | 3:Lin(80)"},{"type":"code","name":"Uses table.insert, table.sort, table.remove, and ipairs","value":"/table\\.insert[\\s\\S]*table\\.sort[\\s\\S]*table\\.remove[\\s\\S]*\\bipairs\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-tables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$lua-functions$cq$, $cq$Functions, Multiple Returns, and Closures$cq$, $cq$## Functions, Multiple Returns, and Closures
+- Define functions with `local function f(a, b) ... end` or anonymous `function(x) return x * 2 end`.
+- Functions can return multiple values (`return a, b`), captured by `local x, y = f()`.
+- Accept variable arguments with `...`, collect them with `local args = {...}`, and count them with `select("#", ...)`.
+- Functions are first-class values and form closures that capture surrounding `local` variables across calls.
+- Implement default arguments with `x = x or default` (or explicit `if x == nil then x = default end` when `false` is valid).$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-functions-multi$cq$, $cq$theory_practice$cq$, $cq$Functions and Multiple Return Values$cq$, $cq$Define scoped functions with `local function name(...) ... end` (or global `function name(...) ... end`). Missing arguments default to `nil`, so `x = x or default` is the standard default-value idiom.
+
+Lua functions can return **multiple values** with `return a, b`:
+```lua
+local function minmax(a, b)
+  if a < b then return a, b else return b, a end
+end
+local lo, hi = minmax(9, 4) -- lo=4, hi=9
+```
+If a multi-return call is the last item in `{ ... }` or `print(...)`, all its return values expand; wrapping `(fn())` in parentheses forces just the first value!$cq$, $cq$1. Write a global function `stats(list, label)`:
+   - Default `label` to `"items"` (`label = label or "items"`).
+   - Compute `local total = 0` and `local best = list[1]` using `ipairs(list)`.
+   - Return `label`, `total`, `best` (3 return values!).
+2. Call `local tag, sum, top = stats({4, 9, 2}, "scores")`.
+3. Call `local onlyTag = (stats({1, 2}))` to force 1 value with parentheses, and also collect `{ stats({3, 7}, "pair") }` into `local packed = { stats({3, 7}, "pair") }`.
+4. Print `tag .. ":" .. sum .. ":" .. top`.
+5. Print `onlyTag .. " packed=" .. table.concat(packed, ",")`.$cq$, $cq$Return `return label, total, best`. Wrapping `(stats({1, 2}))` in parentheses drops the 2nd and 3rd return values, leaving just `"items"`.$cq$, $cq$function stats(list, label)
+  -- Default label to "items", compute total and max (best), and return label, total, best
+end
+
+local tag, sum, top = stats({4, 9, 2}, "scores")
+local onlyTag = (stats({1, 2}))
+local packed = { stats({3, 7}, "pair") }
+
+print(tag .. ":" .. sum .. ":" .. top)
+print(onlyTag .. " packed=" .. table.concat(packed, ","))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Returns and expands multiple values properly","value":"scores:15:9\\nitems packed=pair,10,7"},{"type":"expr","name":"Calls stats from JS and gets first return value","value":"$call(\"stats\", [5, 8], \"test\") === \"test\""},{"type":"code","name":"Uses multiple return values","value":"/return\\s+label\\s*,\\s*total\\s*,\\s*best/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-variadic$cq$, $cq$theory_practice$cq$, $cq$Variadic Functions (...)$cq$, $cq$A function ending with `...` accepts any number of extra arguments:
+- Collect them into a sequence table with `local args = {...}` (best when arguments are non-`nil`).
+- Count all arguments — **even trailing `nil`s** — with `select("#", ...)`.
+- Slice from index `i` onward with `select(i, ...)`.
+```lua
+local function join_with(sep, ...)
+  local parts = {...}
+  return table.concat(parts, sep), select("#", ...)
+end
+```$cq$, $cq$Write a function `summarize(tag, ...)`:
+1. Capture the count of variadic arguments with `local n = select("#", ...)`.
+2. Collect non-nil arguments into `local args = {...}` and sum numeric values using `ipairs(args)` into `local total = 0`.
+3. Also test `select(2, ...)` inside `summarize` or a helper `drop_first(...)` that returns `select(2, ...)`:
+   - `local function drop_first(...) return select(2, ...) end`
+4. Print `tag .. ":n=" .. n .. " sum=" .. total`.
+5. Collect `local rest = { drop_first("skip", "a", "b") }` and print `"rest=" .. table.concat(rest, ",")`.$cq$, $cq$Use `select("#", ...)` to count the varargs even if one is `nil`, and `local args = {...}` to iterate with `ipairs`.$cq$, $cq$local function drop_first(...)
+  -- Return arguments starting from position 2
+end
+
+function summarize(tag, ...)
+  -- Count varargs with select("#", ...), sum them, and return tag .. ":n=" .. n .. " sum=" .. total
+end
+
+print(summarize("batch", 10, 20, 30))
+local rest = { drop_first("skip", "a", "b") }
+print("rest=" .. table.concat(rest, ","))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Summarizes variadic args and drops first with select","value":"batch:n=3 sum=60\\nrest=a,b"},{"type":"expr","name":"Calls summarize with variable arguments","value":"$call(\"summarize\", \"k\", 4, 5) === \"k:n=2 sum=9\""},{"type":"code","name":"Uses ... and select(\"#\", ...)","value":"/select\\s*\\(\\s*[\"']#[\"']\\s*,\\s*\\.\\.\\.\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-closures$cq$, $cq$theory_practice$cq$, $cq$First-Class Functions and Closures$cq$, $cq$Functions in Lua are **first-class values**: you can store them in variables or tables, pass them to other functions, and return them as **closures** that remember enclosing `local` variables ("upvalues"):
+```lua
+local function make_counter(start)
+  local n = start or 0
+  return function(step)
+    n = n + (step or 1)
+    return n
+  end
+end
+```
+Each call to `make_counter` creates an independent `n`!$cq$, $cq$1. Write `local function make_counter(start, step)`:
+   - Keeps `local count = start or 0` and `local delta = step or 1`.
+   - Returns an anonymous closure `function() ... end` that increments `count` by `delta` and returns the new `count`.
+2. Write `local function apply_twice(fn, x)` returning `fn(fn(x))`.
+3. Create `local c1 = make_counter(10, 5)` and `local c2 = make_counter(0, 1)`.
+4. Print `c1() .. "," .. c1() .. " | " .. c2()`.
+5. Print `"twice=" .. apply_twice(function(n) return n * 3 end, 2)`.$cq$, $cq$`c1()` advances `10 -> 15 -> 20`, while `c2()` stays independent (`0 -> 1`). `apply_twice` computes `((2 * 3) * 3) = 18`.$cq$, $cq$local function make_counter(start, step)
+  -- Return a closure that increments count by step and returns count
+end
+
+local function apply_twice(fn, x)
+  -- Return fn(fn(x))
+end
+
+local c1 = make_counter(10, 5)
+local c2 = make_counter(0, 1)
+print(c1() .. "," .. c1() .. " | " .. c2())
+print("twice=" .. apply_twice(function(n) return n * 3 end, 2))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs independent closures and higher-order apply_twice","value":"15,20 | 1\\ntwice=18"},{"type":"code","name":"Returns anonymous function closure","value":"/return\\s+function\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-lua-pipeline$cq$, $cq$mastery$cq$, $cq$Recap: Pipeline Helper Library$cq$, $cq$Combine higher-order functions, closures, variadic arguments (`...`), and multiple return values into a reusable data pipeline.$cq$, $cq$1. Write `local function filter(list, pred)` returning a new array table of items where `pred(v)` is truthy.
+2. Write `local function map(list, fn)` returning a new array table of `fn(v)`.
+3. Write `local function make_scaler(factor)` returning a closure `function(x) return x * factor end`.
+4. Write `function run_pipeline(threshold, factor, ...)`:
+   - Collect variadic numbers via `local nums = {...}`.
+   - Keep only items `>= threshold` using `filter`.
+   - Scale them with `map(..., make_scaler(factor))`.
+   - Return `scaled` AND `#scaled` (two return values!).
+5. Call `local out, count = run_pipeline(5, 2, 3, 5, 8, 2, 10)` and print `"count=" .. count .. " values=" .. table.concat(out, ",")`.$cq$, $cq$`filter` keeps `{5, 8, 10}`, then `map` with `make_scaler(2)` produces `{10, 16, 20}` (`count = 3`).$cq$, $cq$local function filter(list, pred)
+  -- Return elements matching pred
+end
+
+local function map(list, fn)
+  -- Return elements transformed by fn
+end
+
+local function make_scaler(factor)
+  -- Return closure scaling x by factor
+end
+
+function run_pipeline(threshold, factor, ...)
+  -- Filter >= threshold, scale with make_scaler(factor), return scaled, #scaled
+end
+
+local out, count = run_pipeline(5, 2, 3, 5, 8, 2, 10)
+print("count=" .. count .. " values=" .. table.concat(out, ","))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Filters, scales via closure, and prints count and values","value":"count=3 values=10,16,20"},{"type":"expr","name":"Returns scaled list from run_pipeline","value":"$call(\"run_pipeline\", 4, 3, 2, 4, 6).length === 2 && $call(\"run_pipeline\", 4, 3, 2, 4, 6)[1] === 18"},{"type":"code","name":"Uses closures and variadics","value":"/make_scaler[\\s\\S]*\\{\\.\\.\\.\\}/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$lua-oop$cq$, $cq$Metatables and OOP$cq$, $cq$## Metatables and OOP
+- Attach behavior to tables via `setmetatable(t, mt)` and inspect with `getmetatable(t)`.
+- `__index` (a fallback table or `function(t, key)`) handles missing key lookups; `__tostring` customizes `tostring(t)` and `print(t)`.
+- Overload operators using `__add`, `__eq`, `__lt`, `__len`, and `__call`.
+- Build OOP classes by setting `Class.__index = Class`, defining `Class:new(...)`, and calling methods with colon syntax `obj:method(...)` (which passes `obj` as `self`).$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-metatables-index$cq$, $cq$theory_practice$cq$, $cq$Metatables and __index$cq$, $cq$A **metatable** customizes how a Lua table behaves using metamethods (`__index`, `__tostring`, `__add`, ...). Attach one with `setmetatable(t, mt)` and inspect it with `getmetatable(t)`.
+
+When you read a missing key `t.k`:
+- If `mt.__index` is a **table**, Lua looks up `k` in that fallback table.
+- If `mt.__index` is a **function**, Lua calls `mt.__index(t, k)` and returns its result.$cq$, $cq$1. Create a defaults table `local defaults = { role = "guest", retries = 3 }`.
+2. Create `local user = setmetatable({ name = "Ada" }, { __index = defaults })`.
+3. Create a dynamic lookup table `local env = setmetatable({ PORT = "8080" }, { __index = function(_, key) return "MISSING:" .. key end })`.
+4. Verify `getmetatable(user).__index == defaults` into `local hasMt = getmetatable(user).__index == defaults`.
+5. Print `user.name .. ":" .. user.role .. ":" .. user.retries .. " mt=" .. tostring(hasMt)`.
+6. Print `env.PORT .. " " .. env.HOST`.$cq$, $cq$`user.role` falls back to `defaults.role` (`"guest"`), while `env.HOST` triggers the `__index` function and returns `"MISSING:HOST"`.$cq$, $cq$local defaults = { role = "guest", retries = 3 }
+-- Attach __index = defaults to user, and function __index to env, then print both lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Resolves table __index, function __index, and getmetatable check","value":"Ada:guest:3 mt=true\\n8080 MISSING:HOST"},{"type":"code","name":"Uses setmetatable, getmetatable, and __index","value":"/setmetatable[\\s\\S]*getmetatable[\\s\\S]*__index/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-metamethods$cq$, $cq$theory_practice$cq$, $cq$Operator Metamethods (__tostring, __add, __eq)$cq$, $cq$Metamethods let tables integrate naturally with Lua operators and `tostring`/`print`:
+- `__tostring(self)` controls `tostring(v)` and `print(v)`.
+- `__add(a, b)` handles `a + b`.
+- `__eq(a, b)` handles `a == b` and `a ~= b`.
+```lua
+local Vec = {}
+Vec.__tostring = function(v) return "(" .. v.x .. "," .. v.y .. ")" end
+Vec.__add = function(a, b) return setmetatable({ x = a.x + b.x, y = a.y + b.y }, Vec) end
+```$cq$, $cq$Define a `Vec` metatable and helper `local function vec(x, y)`:
+1. `Vec.__tostring(v)` returns `string.format("Vec(%d,%d)", v.x, v.y)`.
+2. `Vec.__add(a, b)` returns `vec(a.x + b.x, a.y + b.y)`.
+3. `Vec.__eq(a, b)` returns `a.x == b.x and a.y == b.y`.
+4. Create `local a = vec(2, 3)`, `local b = vec(4, 1)`, `local c = a + b`, and `local target = vec(6, 4)`.
+5. Print `tostring(c) .. " eq=" .. tostring(c == target)`.$cq$, $cq$Attach `Vec` to every created vector via `setmetatable({ x = x, y = y }, Vec)` inside `vec(x, y)`.$cq$, $cq$local Vec = {}
+-- Define __tostring, __add, __eq on Vec
+
+local function vec(x, y)
+  return setmetatable({ x = x, y = y }, Vec)
+end
+
+local a = vec(2, 3)
+local b = vec(4, 1)
+local c = a + b
+local target = vec(6, 4)
+print(tostring(c) .. " eq=" .. tostring(c == target))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Overloads __tostring, __add, and __eq on Vec","value":"Vec(6,4) eq=true"},{"type":"code","name":"Defines __tostring, __add, and __eq","value":"/__tostring[\\s\\S]*__add[\\s\\S]*__eq/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-classes-colon$cq$, $cq$theory_practice$cq$, $cq$Classes and Colon Method Syntax$cq$, $cq$Idiomatic Lua OOP combines a prototype table with `Class.__index = Class` and **colon syntax** (`:`):
+- Defining `function Hero:take_hit(dmg)` is sugar for `function Hero.take_hit(self, dmg)`.
+- Calling `h:take_hit(15)` is sugar for `h.take_hit(h, 15)` — passing `h` automatically as `self`!
+- Defining `function Hero:new(name, hp)` uses `self` as the metatable (`setmetatable(..., self)`), supporting clean subclassing too.
+```lua
+local Hero = {}
+Hero.__index = Hero
+function Hero:new(name, hp)
+  return setmetatable({ name = name, hp = hp or 100 }, self)
+end
+```$cq$, $cq$1. Define global `Hero = {}` with `Hero.__index = Hero`.
+2. Define `function Hero:new(name, hp)` setting `name = name` and `hp = hp or 100`.
+3. Define `function Hero:take_hit(dmg)`: subtracts `dmg` from `self.hp` (clamped at `0` minimum: `if self.hp < 0 then self.hp = 0 end`) and returns `self.hp`.
+4. Define `function Hero:status()` returning `self.name .. ":" .. self.hp`.
+5. Create `local h = Hero:new("Zara", 50)`, call `h:take_hit(20)` and `h:take_hit(45)`, and print `h:status()`.$cq$, $cq$Use `function Hero:new(name, hp)` and `return setmetatable({ name = name, hp = hp or 100 }, self)`.$cq$, $cq$Hero = {}
+Hero.__index = Hero
+
+-- Implement Hero:new, Hero:take_hit, and Hero:status
+
+local h = Hero:new("Zara", 50)
+h:take_hit(20)
+h:take_hit(45)
+print(h:status())$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Updates Hero instance with colon methods and clamps hp at 0","value":"Zara:0"},{"type":"expr","name":"Creates and mutates a Hero instance via Lua globals","value":"(function(){ var h = $var(\"Hero\"); return !!h; })()"},{"type":"code","name":"Uses __index and colon method definitions","value":"/Hero\\.__index\\s*=\\s*Hero[\\s\\S]*function\\s+Hero:new[\\s\\S]*function\\s+Hero:take_hit/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-lua-wallet$cq$, $cq$mastery$cq$, $cq$Challenge: Wallet Class with Metamethods$cq$, $cq$Combine prototype OOP (`Wallet.__index = Wallet`, `:new`, `:deposit`, `:withdraw`) with `__tostring` and `__add` metamethods.$cq$, $cq$Implement global `Wallet = {}` with `Wallet.__index = Wallet`:
+1. `function Wallet:new(owner, balance)` creates `{ owner = owner, balance = balance or 0 }` with metatable `self`.
+2. `function Wallet:deposit(amount)`: adds `amount` if `amount > 0` and returns `self.balance`.
+3. `function Wallet:withdraw(amount)`: if `amount <= self.balance`, subtracts `amount` and returns `true`; otherwise leaves `self.balance` unchanged and returns `false`.
+4. `function Wallet:__tostring()`: returns `string.format("%s($%.2f)", self.owner, self.balance)`.
+5. `function Wallet.__add(a, b)`: returns `Wallet:new(a.owner .. "+" .. b.owner, a.balance + b.balance)`.
+6. Run:
+   - `local w1 = Wallet:new("Ada", 25)` -> `w1:deposit(15)` -> `local ok1 = w1:withdraw(10)` -> `local ok2 = w1:withdraw(50)`.
+   - `local w2 = Wallet:new("Lin", 20)` -> `local merged = w1 + w2`.
+   - Print `tostring(ok1) .. "," .. tostring(ok2) .. " " .. tostring(merged)`.$cq$, $cq$Remember `__add` is stored on the metatable `Wallet` (`function Wallet.__add(a, b)`), and `merged` calls `Wallet:new(...)` so it inherits `Wallet` as its metatable too!$cq$, $cq$Wallet = {}
+Wallet.__index = Wallet
+
+-- Implement :new, :deposit, :withdraw, __tostring, and __add
+
+local w1 = Wallet:new("Ada", 25)
+w1:deposit(15)
+local ok1 = w1:withdraw(10)
+local ok2 = w1:withdraw(50)
+local w2 = Wallet:new("Lin", 20)
+local merged = w1 + w2
+
+print(tostring(ok1) .. "," .. tostring(ok2) .. " " .. tostring(merged))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Deposits, guards withdraw, merges with __add, and formats with __tostring","value":"true,false Ada+Lin($50.00)"},{"type":"code","name":"Defines __tostring and __add on Wallet","value":"/Wallet\\.__tostring|function\\s+Wallet:__tostring/"},{"type":"code","name":"Uses setmetatable with Wallet.__index","value":"/Wallet\\.__index\\s*=\\s*Wallet[\\s\\S]*setmetatable/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$lua-errors-modules$cq$, $cq$Math, Errors, and Modules$cq$, $cq$## Math, Errors, and Modules
+- `math` provides `math.floor`, `math.ceil`, `math.abs`, `math.max`, `math.min`, `math.sqrt`, and `math.type` (`"integer"` vs `"float"`).
+- Signal errors with `error(msg)` or validate preconditions with `assert(cond, msg)`.
+- Trap errors without crashing using `local ok, res = pcall(fn, ...)` or `xpcall(fn, handler, ...)`.
+- Inspect runtime types with `type(v)` and convert values with `tonumber(v)` and `tostring(v)`.
+- Organize code across files by returning a module table (`return M`) and loading it via `local M = require("models")`.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-math-lib$cq$, $cq$theory_practice$cq$, $cq$The math Library$cq$, $cq$Lua's `math` table provides fast numeric utilities:
+- `math.floor(x)` and `math.ceil(x)` round down / up.
+- `math.abs(x)` returns magnitude; `math.sqrt(x)` returns square root.
+- `math.max(...)` and `math.min(...)` accept any number of arguments.
+- `math.type(x)` distinguishes `"integer"`, `"float"`, and `nil` (for non-numbers).
+```lua
+print(math.floor(4.8), math.ceil(4.2), math.type(42), math.type(4.2))
+```$cq$, $cq$1. Given `local dx, dy = -3, 4`:
+   - Compute `local dist = math.sqrt(dx * dx + dy * dy)`.
+   - Compute `local span = math.abs(dx) + math.abs(dy)`.
+2. Given `local raw = 17.35`:
+   - Compute `local lo = math.floor(raw)` and `local hi = math.ceil(raw)`.
+   - Clamp `25` between `10` and `20` using `local clamped = math.min(20, math.max(10, 25))`.
+3. Inspect `math.type(10)`, `math.type(10.5)`, and `tostring(math.type("10"))`.
+4. Print `dist .. "," .. span .. " " .. lo .. ".." .. hi .. " clamp=" .. clamped`.
+5. Print `math.type(10) .. ":" .. math.type(10.5) .. ":" .. tostring(math.type("10"))`.$cq$, $cq$`math.sqrt((-3)^2 + 4^2)` is `5`, and `math.type("10")` returns `nil` because `"10"` is a string, not a number.$cq$, $cq$local dx, dy = -3, 4
+local raw = 17.35
+
+-- Compute dist, span, lo, hi, clamped, and print both summary lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Computes math utilities and math.type checks","value":"5,7 17..18 clamp=20\\ninteger:float:nil"},{"type":"code","name":"Uses math.floor, math.ceil, math.abs, math.sqrt, math.min, math.max, and math.type","value":"/(?=[\\s\\S]*math\\.floor)(?=[\\s\\S]*math\\.ceil)(?=[\\s\\S]*math\\.abs)(?=[\\s\\S]*math\\.sqrt)(?=[\\s\\S]*math\\.min)(?=[\\s\\S]*math\\.max)(?=[\\s\\S]*math\\.type)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-errors-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-error-assert$cq$, $cq$theory_practice$cq$, $cq$Raising Errors with error and assert$cq$, $cq$Instead of silent `nil` bugs, Lua raises errors explicitly with `error(msg)` or validates preconditions inline with `assert(cond, msg)`:
+```lua
+local function divide(a, b)
+  assert(type(a) == "number" and type(b) == "number", "numbers required")
+  if b == 0 then
+    error("division by zero")
+  end
+  return a / b
+end
+```
+When `cond` is truthy, `assert(cond, msg)` returns its arguments directly; when falsy (`false` or `nil`), it raises `msg`!$cq$, $cq$1. Write `function require_positive(label, value)`:
+   - Use `assert(type(label) == "string" and #label > 0, "invalid label")`.
+   - Use `assert(type(value) == "number", "value must be number")`.
+   - If `value <= 0`, call `error("must be positive")`.
+   - Otherwise return `label .. "=" .. value`.
+2. Print `require_positive("threads", 4)`.
+3. Verify invalid inputs with `pcall` and print `"err=" .. tostring(err)` for `require_positive("threads", 0)`.$cq$, $cq$Use `local ok, err = pcall(require_positive, "threads", 0)` so the script catches `"must be positive"` and prints it cleanly.$cq$, $cq$function require_positive(label, value)
+  -- Validate label and value with assert(), raise error("must be positive") if value <= 0
+end
+
+print(require_positive("threads", 4))
+local ok, err = pcall(require_positive, "threads", 0)
+print("ok=" .. tostring(ok) .. " err=" .. tostring(err))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Passes valid input and traps error on non-positive value","value":"threads=4\\nok=false err=must be positive"},{"type":"expr","name":"Returns formatted string for valid input","value":"$call(\"require_positive\", \"cpu\", 8) === \"cpu=8\""},{"type":"code","name":"Uses assert, error, and type","value":"/(?=[\\s\\S]*\\bassert\\s*\\()(?=[\\s\\S]*\\berror\\s*\\()(?=[\\s\\S]*\\btype\\s*\\()/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-errors-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-pcall-xpcall$cq$, $cq$theory_practice$cq$, $cq$Protected Calls with pcall and xpcall$cq$, $cq$Lua does not use `try/catch` — it uses **protected calls**:
+- `local ok, res = pcall(fn, arg1, arg2)`:
+  - If `fn` succeeds, `ok` is `true` and `res` (and any extra returns) are the return values.
+  - If `fn` errors, `ok` is `false` and `res` is the error value!
+- `local ok, res = xpcall(fn, handler, ...)`:
+  - Runs `handler(err)` when an error occurs, transforming the error message before returning `false, transformed`.$cq$, $cq$1. Write `local function parse_port(raw)`:
+   - Convert with `local n = tonumber(raw)`.
+   - `assert(n and n >= 1 and n <= 65535, "bad port")`.
+   - Return `math.floor(n)`.
+2. Call `local ok1, p1 = pcall(parse_port, "8080")`.
+3. Call `local ok2, p2 = pcall(parse_port, "99999")`.
+4. Call `local ok3, p3 = xpcall(function() return parse_port("abc") end, function(e) return "ERR[" .. tostring(e) .. "]" end)`.
+5. Print `tostring(ok1) .. ":" .. p1`.
+6. Print `tostring(ok2) .. ":" .. p2`.
+7. Print `tostring(ok3) .. ":" .. p3`.$cq$, $cq$Notice `pcall` forwards extra arguments (`pcall(parse_port, "8080")`), while `xpcall` passes the error to the handler function (`function(e) return "ERR[" .. tostring(e) .. "]" end`).$cq$, $cq$local function parse_port(raw)
+  local n = tonumber(raw)
+  assert(n and n >= 1 and n <= 65535, "bad port")
+  return math.floor(n)
+end
+
+-- Run the 2 pcall checks and 1 xpcall check, then print all 3 lines$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Handles pcall success, pcall failure, and xpcall error handler","value":"true:8080\\nfalse:bad port\\nfalse:ERR[bad port]"},{"type":"code","name":"Uses pcall and xpcall","value":"/\\bpcall\\s*\\([\\s\\S]*\\bxpcall\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-errors-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$lua-modules-require$cq$, $cq$theory_practice$cq$, $cq$Multi-File Modules with require$cq$, $cq$Lua organizes multi-file projects with `require("modname")`. A module file typically creates a local table `local M = {}`, attaches functions or prototypes to `M`, and ends with `return M` so it never pollutes globals:
+```lua
+-- mathx.lua
+local M = {}
+function M.square(n) return n * n end
+return M
+
+-- main.lua
+local mathx = require("mathx")
+print(mathx.square(5))
+```
+`require` caches the returned value in `package.loaded`, so requiring the same module twice only runs it once.$cq$, $cq$Complete both files:
+1. `mathx.lua`:
+   - Create `local M = {}`.
+   - Define `function M.clamp(v, lo, hi)` returning `math.min(hi, math.max(lo, v))`.
+   - Define `function M.round_down(v)` returning `math.floor(v)`.
+   - Return `M`.
+2. `main.lua`:
+   - Load `local mathx = require("mathx")`.
+   - Print `"clamp=" .. mathx.clamp(15, 0, 10) .. " floor=" .. mathx.round_down(7.9)`.$cq$, $cq$End `mathx.lua` with `return M`, and import it in `main.lua` with `local mathx = require("mathx")` (without `.lua`).$cq$, $cq$==> main.lua <==
+-- Require mathx and print clamp(15, 0, 10) and round_down(7.9)
+
+==> mathx.lua <==
+local M = {}
+
+-- Define M.clamp(v, lo, hi) and M.round_down(v)
+
+return M$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Loads mathx module via require and runs helpers","value":"clamp=10 floor=7"},{"type":"code","name":"Uses require(\"mathx\")","value":"/require\\s*\\(\\s*[\"']mathx[\"']\\s*\\)/"},{"type":"code","name":"Returns module table M","value":"/return\\s+M\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-errors-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-lua-safe-calc$cq$, $cq$mastery$cq$, $cq$Challenge: Safe Config Validator$cq$, $cq$Combine multi-file modules (`require`), `assert`, `error`, `tonumber`, `math.floor`, and `pcall` into a **Safe Config Validator**.$cq$, $cq$Complete `config.lua` and `main.lua`:
+1. `config.lua`:
+   - Return module `M = {}`.
+   - `function M.parse_entry(line)`:
+     - Extract `key, rawVal` using `string.match(line, "^([%a_]+)%s*=%s*(.+)$")`.
+     - `assert(key and rawVal, "malformed line")`.
+     - If `key == "workers"`: convert `rawVal` with `tonumber`, assert it is a number and `>= 1`, return `key, math.floor(n)`.
+     - Elseif `key == "mode"`: if `rawVal ~= "dev" and rawVal ~= "prod"` then `error("unknown mode")` end; return `key, rawVal`.
+     - Else: `error("unknown key: " .. key)`.
+2. `main.lua`:
+   - Require `config` (`local cfg = require("config")`).
+   - Process `lines = { "workers = 4.9", "mode = prod", "workers = 0", "host = localhost" }`.
+   - For each line in `ipairs(lines)`, call `local ok, k, v = pcall(cfg.parse_entry, line)`:
+     - If `ok`, print `"OK:" .. k .. "=" .. v`.
+     - Else print `"ERR:" .. tostring(k)` (remember when `pcall` fails, the 2nd return value is the error message!).$cq$, $cq$`pcall(cfg.parse_entry, line)` returns `(true, key, val)` on success, or `(false, errMsg)` on failure!$cq$, $cq$==> main.lua <==
+local cfg = require("config")
+local lines = { "workers = 4.9", "mode = prod", "workers = 0", "host = localhost" }
+
+-- Validate each line with pcall(cfg.parse_entry, line) and print OK:... or ERR:...
+
+==> config.lua <==
+local M = {}
+
+function M.parse_entry(line)
+  -- Parse key = value, validate workers and mode, and return key, parsedValue
+end
+
+return M$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates config entries and traps errors with pcall","value":"OK:workers=4\\nOK:mode=prod\\nERR:workers must be >= 1\\nERR:unknown key: host"},{"type":"code","name":"Uses require(\"config\") and pcall","value":"/require\\s*\\(\\s*[\"']config[\"']\\s*\\)[\\s\\S]*\\bpcall\\s*\\(/"},{"type":"code","name":"Uses assert and error in config.lua","value":"/\\bassert\\s*\\([\\s\\S]*\\berror\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-errors-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$lua-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- Trace multi-file Lua projects by checking `return` module tables first, then following how `main.lua` imports them with `require(...)`.
+- Spot metatable prototypes (`__index`, `__tostring`), closure factories, and `pcall` boundaries before filling in orchestration logic.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$lua-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Inventory$cq$, $cq$When reading an unfamiliar Lua codebase, open the required module files (`models.lua`) first to see what constructors, methods, and fields are exported in the `return` table before writing code in `main.lua`.$cq$, $cq$Read `models.lua` and `main.lua`, then complete `main.lua`:
+1. Filter `catalog` into `local available = {}` keeping only products where `item.stock > 0`.
+2. Sum `item:total_value()` across `available` into `local grandTotal = 0`.
+3. Print `string.format("Available: %d, Value: %d", #available, grandTotal)`.$cq$, $cq$Notice `Product:total_value()` in `models.lua` already computes `self.price * self.stock`. Call it using colon syntax `item:total_value()`.$cq$, $cq$==> main.lua <==
+local models = require("models")
+local catalog = {
+  models.Product:new("Keyboard", 80, 2),
+  models.Product:new("Monitor", 300, 0),
+  models.Product:new("Mouse", 40, 3)
+}
+
+-- Filter in-stock items, sum total_value(), and print "Available: X, Value: Y"
+
+==> models.lua <==
+local M = {}
+
+local Product = {}
+Product.__index = Product
+
+function Product:new(name, price, stock)
+  return setmetatable({ name = name, price = price, stock = stock }, self)
+end
+
+function Product:total_value()
+  return self.price * self.stock
+end
+
+M.Product = Product
+return M$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"code","name":"Calls item:total_value() and ipairs","value":"/ipairs\\s*\\(\\s*catalog\\s*\\)[\\s\\S]*:total_value\\s*\\(\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$lua-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Metatable Prototype$cq$, $cq$When reading metatable-based modules, check `__index`, `__tostring`, and operator metamethods (`__add`, `__eq`) to see how instances behave with operators and `tostring`.$cq$, $cq$Read `vec.lua` and `main.lua`, then complete `main.lua`:
+1. Create `local origin = vec.new(0, 0)` and `local delta = vec.new(3, 4)`.
+2. Compute `local moved = origin + delta + vec.new(3, 4)`.
+3. Print `tostring(moved) .. " len=" .. moved:length()`.$cq$, $cq$Notice `vec.lua` exposes `vec.new(x, y)` (returning a `Vec2` metatable instance) plus `__add`, `__tostring`, and `:length()`.$cq$, $cq$==> main.lua <==
+local vec = require("vec")
+
+-- Create origin(0,0), delta(3,4), compute moved = origin + delta + vec.new(3,4), and print
+
+==> vec.lua <==
+local Vec2 = {}
+Vec2.__index = Vec2
+
+function Vec2.new(x, y)
+  return setmetatable({ x = x, y = y }, Vec2)
+end
+
+function Vec2.__add(a, b)
+  return Vec2.new(a.x + b.x, a.y + b.y)
+end
+
+function Vec2:__tostring()
+  return string.format("(%d,%d)", self.x, self.y)
+end
+
+function Vec2:length()
+  return math.sqrt(self.x * self.x + self.y * self.y)
+end
+
+return Vec2$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Adds Vec2 instances and prints length","value":"(6,8) len=10"},{"type":"code","name":"Uses vec.new and + operator","value":"/vec\\.new[\\s\\S]*\\+/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$lua-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading a Closure Event Bus$cq$, $cq$Lua modules often return factory functions that encapsulate private state inside a **closure** rather than exposing mutable fields directly on a table.$cq$, $cq$Read `bus.lua` and `main.lua`, then complete `main.lua`:
+1. Create a bus `local eb = make_bus()`.
+2. Register two listeners on `"save"`:
+   - One that appends `"audit:" .. payload` into `log`.
+   - One that appends `"notify:" .. payload` into `log`.
+3. Call `local fired = eb.emit("save", "doc-1")`.
+4. Print `"fired=" .. fired .. " log=" .. table.concat(log, ",")`.$cq$, $cq$Notice `bus.lua` returns `make_bus` directly as a function (`return make_bus`), and each bus exposes `.on(event, fn)` and `.emit(event, payload)` returning the listener count!$cq$, $cq$==> main.lua <==
+local make_bus = require("bus")
+local log = {}
+
+-- Create bus, subscribe two "save" listeners, emit "doc-1", and print summary
+
+==> bus.lua <==
+local function make_bus()
+  local listeners = {}
+  return {
+    on = function(event, fn)
+      listeners[event] = listeners[event] or {}
+      table.insert(listeners[event], fn)
+    end,
+    emit = function(event, payload)
+      local list = listeners[event] or {}
+      for _, fn in ipairs(list) do
+        fn(payload)
+      end
+      return #list
+    end
+  }
+end
+
+return make_bus$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Registers closure listeners and emits payload","value":"fired=2 log=audit:doc-1,notify:doc-1"},{"type":"code","name":"Subscribes with eb.on and emits","value":"/\\.on\\s*\\([\\s\\S]*\\.emit\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$lua-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading a Safe Module Pipeline$cq$, $cq$Production Lua modules pair pattern-based parsing with `assert` / `error`, leaving the caller (`main.lua`) to decide how to handle failures with `pcall`.$cq$, $cq$Read `parser.lua` and `main.lua`, then complete `main.lua`:
+1. Loop over `rows` with `ipairs`.
+2. Call `local ok, name, total = pcall(parser.parse_order, row)`.
+3. If `ok`, accumulate `total` into `revenue` and increment `validCount`.
+4. If not `ok`, print `"SKIP:" .. tostring(name)`.
+5. At the end, print `string.format("valid=%d revenue=%.2f", validCount, revenue)`.$cq$, $cq$Notice `parser.parse_order(row)` returns two values (`name, qty * unitPrice`) on success! `pcall` returns `(true, name, total)` when it succeeds, or `(false, errMsg)` when it fails.$cq$, $cq$==> main.lua <==
+local parser = require("parser")
+local rows = { "bolt:3:2.50", "bad-row", "nut:5:1.20" }
+local validCount = 0
+local revenue = 0
+
+-- Parse each row with pcall, print SKIP:<err> on failure, and print final summary
+
+==> parser.lua <==
+local M = {}
+
+function M.parse_order(row)
+  local item, qtyStr, priceStr = string.match(row, "^(%a+):(%d+):([%d%.]+)$")
+  assert(item and qtyStr and priceStr, "invalid order")
+  local qty = tonumber(qtyStr)
+  local price = tonumber(priceStr)
+  assert(qty and qty > 0, "bad qty")
+  assert(price and price >= 0, "bad price")
+  return item, qty * price
+end
+
+return M$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Skips invalid row with pcall and totals valid orders","value":"SKIP:invalid order\\nvalid=2 revenue=13.50"},{"type":"code","name":"Uses pcall(parser.parse_order, ...)","value":"/pcall\\s*\\(\\s*parser\\.parse_order/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$lua-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$lua-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine tables, string patterns, closures, metatables/OOP, and `pcall`/`assert` validation in standalone production-style tasks.
+- Keep sequence keys contiguous when using `#t` and `ipairs`, and sort dictionary keys deterministically before printing.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-lua-inventory$cq$, $cq$mastery$cq$, $cq$Final Challenge: Warehouse Stock Tracker$cq$, $cq$Combine dictionary tables, `pairs`, `table.sort`, `assert`, `error`, and `pcall` to track and audit warehouse stock.$cq$, $cq$Implement global `Inventory = {}`:
+1. `Inventory.items = { bolt = 10, nut = 4 }`
+2. `function Inventory.add(sku, qty)`:
+   - `assert(type(sku) == "string" and #sku > 0, "bad sku")`
+   - `assert(type(qty) == "number" and qty > 0, "bad qty")`
+   - Add `qty` to `Inventory.items[sku]` (initializing to `0` if absent: `(Inventory.items[sku] or 0) + qty`).
+3. `function Inventory.take(sku, qty)`:
+   - `assert(type(qty) == "number" and qty > 0, "bad qty")`
+   - `local cur = Inventory.items[sku] or 0`
+   - If `qty > cur` then `error("out of stock: " .. sku)` end.
+   - Subtract `qty` (`Inventory.items[sku] = cur - qty`).
+4. `function Inventory.summary()`:
+   - Collect keys via `pairs(Inventory.items)`, sort keys with `table.sort`, format `"sku=qty"` for each, and return `table.concat(parts, ", ")`.
+5. Run:
+   - `Inventory.add("washer", 6)`
+   - `Inventory.take("bolt", 3)`
+   - `local ok, err = pcall(Inventory.take, "nut", 10)`
+   - Print `"ERR:" .. tostring(err)`
+   - Print `Inventory.summary()`$cq$, $cq$Remember `Inventory.items[sku] = (Inventory.items[sku] or 0) + qty` handles both new SKUs like `"washer"` and existing SKUs cleanly.$cq$, $cq$Inventory = {
+  items = { bolt = 10, nut = 4 }
+}
+
+-- Implement Inventory.add, Inventory.take, and Inventory.summary
+
+Inventory.add("washer", 6)
+Inventory.take("bolt", 3)
+local ok, err = pcall(Inventory.take, "nut", 10)
+print("ERR:" .. tostring(err))
+print(Inventory.summary())$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Audits stock, traps out of stock via pcall, and sorts summary","value":"ERR:out of stock: nut\\nbolt=7, nut=4, washer=6"},{"type":"expr","name":"Exposes updated Inventory.items table","value":"$var(\"Inventory\").items.bolt === 7 && $var(\"Inventory\").items.washer === 6"},{"type":"code","name":"Uses pairs, table.sort, assert, error, and pcall","value":"/(?=[\\s\\S]*\\bpairs\\b)(?=[\\s\\S]*table\\.sort)(?=[\\s\\S]*\\bassert\\b)(?=[\\s\\S]*\\berror\\b)(?=[\\s\\S]*\\bpcall\\b)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-lua-command-parser$cq$, $cq$mastery$cq$, $cq$Final Challenge: Command Router & Parser$cq$, $cq$Combine `string.match`, `string.gmatch`, closures, and multiple return values into a **Command Router**.$cq$, $cq$1. Write `local function parse_cmd(line)`:
+   - Match `local cmd, rest = string.match(line, "^(%a+)%s*(.*)$")`.
+   - If `not cmd`, return `nil, "empty"`.
+   - Collect all space-separated tokens from `rest` using `string.gmatch(rest, "%S+")` into `local args = {}`.
+   - Return `cmd:upper()`, `args` (2 return values!).
+2. Write `local function make_router(handlers)`:
+   - Returns a closure `function(line)` that calls `local cmd, args = parse_cmd(line)`.
+   - Looks up `local fn = handlers[cmd]`.
+   - If `not fn`, returns `"UNKNOWN:" .. tostring(cmd)`.
+   - Otherwise returns `fn(table.unpack(args))`.
+3. Create a router with handlers:
+   - `ADD = function(a, b) return tostring(tonumber(a) + tonumber(b)) end`
+   - `ECHO = function(...) return table.concat({...}, "-") end`
+4. Run and print results for `"add 12 8"`, `"echo lua 5 4"`, and `"ping"`.$cq$, $cq$Notice `fn(table.unpack(args))` passes every parsed argument to `ADD` or `ECHO`, where `ECHO` uses `...` to accept any number of words!$cq$, $cq$local function parse_cmd(line)
+  -- Return cmd:upper(), args using string.match and string.gmatch
+end
+
+local function make_router(handlers)
+  -- Return closure routing line to handlers[cmd](table.unpack(args))
+end
+
+local dispatch = make_router({
+  ADD = function(a, b) return tostring(tonumber(a) + tonumber(b)) end,
+  ECHO = function(...) return table.concat({...}, "-") end
+})
+
+print(dispatch("add 12 8"))
+print(dispatch("echo lua 5 4"))
+print(dispatch("ping"))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses commands, unpacks arguments into closures, and reports unknown","value":"20\\nlua-5-4\\nUNKNOWN:PING"},{"type":"code","name":"Uses string.match, string.gmatch, and table.unpack","value":"/string\\.match[\\s\\S]*string\\.gmatch[\\s\\S]*table\\.unpack/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-lua-budget-ledger$cq$, $cq$mastery$cq$, $cq$Final Challenge: Budget Ledger OOP$cq$, $cq$Combine prototype OOP (`__index`, `:new`, colon methods), `__tostring` / `__add` metamethods, `assert`, `pcall`, and `string.format` into a **Budget Ledger**.$cq$, $cq$Implement global `Ledger = {}` with `Ledger.__index = Ledger`:
+1. `function Ledger:new(name, limit)`:
+   - `assert(type(limit) == "number" and limit > 0, "invalid limit")`
+   - Return `setmetatable({ name = name, limit = limit, spent = 0 }, self)`.
+2. `function Ledger:charge(amount)`:
+   - `assert(type(amount) == "number" and amount > 0, "invalid charge")`
+   - If `self.spent + amount > self.limit` then `error("over budget: " .. self.name)` end.
+   - Add `amount` to `self.spent` and return `self:remaining()`.
+3. `function Ledger:remaining()`: returns `self.limit - self.spent`.
+4. `function Ledger:__tostring()`: returns `string.format("%s %.2f/%.2f", self.name, self.spent, self.limit)`.
+5. `function Ledger.__add(a, b)`: returns a combined `Ledger` named `a.name .. "+" .. b.name` with limit `a.limit + b.limit` and `spent = a.spent + b.spent`.
+6. Execute:
+   - `local ops = Ledger:new("Ops", 100)` -> `ops:charge(35.5)` -> `local ok, err = pcall(function() ops:charge(80) end)`.
+   - `local dev = Ledger:new("Dev", 50)` -> `dev:charge(14.5)`.
+   - `local total = ops + dev`.
+   - Print `"ERR:" .. tostring(err)` and `tostring(total) .. " rem=" .. string.format("%.2f", total:remaining())`.$cq$, $cq$In `Ledger.__add(a, b)`, create `local res = Ledger:new(a.name .. "+" .. b.name, a.limit + b.limit)`, then set `res.spent = a.spent + b.spent` and return `res`.$cq$, $cq$Ledger = {}
+Ledger.__index = Ledger
+
+-- Implement :new, :charge, :remaining, __tostring, and __add
+
+local ops = Ledger:new("Ops", 100)
+ops:charge(35.5)
+local ok, err = pcall(function() ops:charge(80) end)
+local dev = Ledger:new("Dev", 50)
+dev:charge(14.5)
+local total = ops + dev
+
+print("ERR:" .. tostring(err))
+print(tostring(total) .. " rem=" .. string.format("%.2f", total:remaining()))$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Guards over-budget charge with pcall and combines ledgers with __add","value":"ERR:over budget: Ops\\nOps+Dev 50.00/150.00 rem=100.00"},{"type":"code","name":"Uses Ledger.__index, __tostring, __add, assert, and pcall","value":"/(?=[\\s\\S]*Ledger\\.__index)(?=[\\s\\S]*__tostring)(?=[\\s\\S]*__add)(?=[\\s\\S]*\\bassert\\b)(?=[\\s\\S]*\\bpcall\\b)/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$lua-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$lua-final-project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$## Final Project: Task Engine Package
+- Split domain models (`models.lua`), stateful task store (`store.lua`), and entry orchestration (`main.lua`) using `require(...)`.
+- Combine OOP metatables (`Task:new`, `__index`, `__tostring`), closure ID generators, `assert`/`error`/`pcall`, `pairs`/`ipairs`, and `string.format`.$cq$ from public.courses where slug = $cq$lua-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-lua-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$Unite everything from **Lua Fundamentals** into a multi-file **Task Engine Package** across `models.lua`, `store.lua`, and `main.lua`:
+- `models.lua`: `PRIORITY` lookup table (`LOW = 1`, `MEDIUM = 2`, `HIGH = 3`), closure ID generator `make_id_gen`, and OOP `Task` metatable prototype (`Task.__index = Task`, `:new`, `:start`, `:complete`, `:is_done`, `__tostring`).
+- `store.lua`: `TaskStore` metatable requiring `models`, validating input with `assert`/`error`, managing stateful tasks in 1-based array tables, and counting statuses via `pairs`/`ipairs`.
+- `main.lua`: Loads `models` and `store` with `require`, tests error handling with `pcall`, transitions task states, and prints the summary report and formatted tasks.$cq$, $cq$Complete all three Lua files:
+1. `models.lua` (returns `M`):
+   - `M.PRIORITY = { LOW = 1, MEDIUM = 2, HIGH = 3 }`.
+   - `M.make_id_gen(start)`: closure returning incrementing integers starting at `start or 1` (`1`, `2`, `3`...).
+   - `Task = {}` with `Task.__index = Task`:
+     - `Task:new(id, title, priority)`: sets `{ id = id, title = title, priority = priority or M.PRIORITY.MEDIUM, status = "todo" }`.
+     - `Task:start()`: sets `self.status = "in_progress"` and returns `self`.
+     - `Task:complete()`: sets `self.status = "done"` and returns `self`.
+     - `Task:is_done()`: returns `self.status == "done"`.
+     - `Task:__tostring()`: returns `string.format("[#%d] %s (P%d) - %s", self.id, self.title, self.priority, self.status)`.
+   - Export `M.Task = Task`.
+2. `store.lua` (requires `models`, returns `TaskStore`):
+   - `TaskStore.__index = TaskStore`.
+   - `TaskStore:new()`: returns `setmetatable({ tasks = {}, next_id = models.make_id_gen(1) }, self)`.
+   - `TaskStore:add(title, priority)`:
+     - Validate `assert(type(title) == "string" and string.match(title, "%S"), "Title cannot be empty")`.
+     - Create `models.Task:new(self.next_id(), title, priority)`, `table.insert(self.tasks, task)`, and return `task`.
+   - `TaskStore:find(id)`: loops `ipairs(self.tasks)` and returns matching task, or calls `error("Task not found")`.
+   - `TaskStore:start(id)` and `TaskStore:complete(id)`: look up via `self:find(id)` and call `:start()` or `:complete()`.
+   - `TaskStore:pending()`: returns array table of tasks where `not task:is_done()`.
+   - `TaskStore:status_counts()`: builds a dictionary `{ todo = 0, in_progress = 0, done = 0 }`, increments each task's `status` via `ipairs(self.tasks)`, and formats sorted `"key=count"` pairs using `pairs` + `table.sort`.
+   - `TaskStore:report()`: returns `string.format("Total: %d, Pending: %d (%s)", #self.tasks, #self:pending(), self:status_counts())`.
+3. `main.lua`:
+   - Require `models` and `store`, create global `appStore = TaskStore:new()`.
+   - Add `"Design schema"` (`models.PRIORITY.HIGH`), `"Write parser"` (`models.PRIORITY.MEDIUM`), and `"Polish docs"` (`models.PRIORITY.LOW`).
+   - Call `appStore:add("   ")` inside `pcall` and print `"Caught: " .. tostring(err)`.
+   - Call `appStore:start(2)` and `appStore:complete(1)`.
+   - Print `appStore:report()`, then print `tostring(task)` for every task in `ipairs(appStore.tasks)`.$cq$, $cq$Notice `appStore` is global in `main.lua` so tests can inspect it, while `models.lua` and `store.lua` return clean local module tables (`return M` / `return TaskStore`) loaded via `require(...)`.$cq$, $cq$==> main.lua <==
+local models = require("models")
+local TaskStore = require("store")
+
+appStore = TaskStore:new()
+
+-- Add 3 tasks, trap empty title with pcall, start task 2, complete task 1, and print report + tasks
+
+==> models.lua <==
+local M = {}
+
+M.PRIORITY = { LOW = 1, MEDIUM = 2, HIGH = 3 }
+
+function M.make_id_gen(start)
+  -- Return a closure generating 1, 2, 3...
+end
+
+local Task = {}
+Task.__index = Task
+
+-- Implement Task:new, Task:start, Task:complete, Task:is_done, and Task:__tostring
+
+M.Task = Task
+return M
+
+==> store.lua <==
+local models = require("models")
+
+local TaskStore = {}
+TaskStore.__index = TaskStore
+
+-- Implement TaskStore:new, :add, :find, :start, :complete, :pending, :status_counts, and :report
+
+return TaskStore$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Traps blank title, updates statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2 (done=1 in_progress=1 todo=1)\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo"},{"type":"expr","name":"Stores 3 tasks with correct statuses","value":"$var(\"appStore\").tasks.length === 3 && $var(\"appStore\").tasks[0].status === \"done\" && $var(\"appStore\").tasks[1].status === \"in_progress\""},{"type":"code","name":"Uses require for models and store","value":"/require\\s*\\(\\s*[\"']models[\"']\\s*\\)[\\s\\S]*require\\s*\\(\\s*[\"']store[\"']\\s*\\)/"},{"type":"code","name":"Uses metatables __index and __tostring","value":"/__index[\\s\\S]*__tostring/"},{"type":"code","name":"Uses assert, error, pcall, pairs, and ipairs","value":"/(?=[\\s\\S]*\\bassert\\b)(?=[\\s\\S]*\\berror\\b)(?=[\\s\\S]*\\bpcall\\b)(?=[\\s\\S]*\\bpairs\\b)(?=[\\s\\S]*\\bipairs\\b)/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$lua-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$lua-intermediate$cq$, $cq$Intermediate Lua$cq$, $cq$Coroutines, weak tables, custom iterators, LuaRocks modules, and structured testing with busted.$cq$, $cq$lua$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$lua$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$lua-advanced$cq$, $cq$Advanced Lua$cq$, $cq$Environments (_ENV), sandboxing, debug hooks, tail-call optimization, and LuaJIT FFI patterns.$cq$, $cq$lua$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$lua$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$lua-expert$cq$, $cq$Expert Lua$cq$, $cq$C API bindings, Neovim/OpenResty/LÖVE2D engine architecture, and high-throughput embedded scripting.$cq$, $cq$lua$cq$, $cq$expert$cq$ from public.paths where slug = $cq$lua$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

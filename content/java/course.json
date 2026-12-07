@@ -1,0 +1,141 @@
+{
+  "path": {
+    "slug": "java",
+    "title": "Java",
+    "description": "Write clean, strongly typed modern Java: primitives & var, switch expressions, arrays & collections, lambdas & Streams, Optionals, OOP, records, interfaces, generics, and exception handling."
+  },
+  "language": "java",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "java-fundamentals",
+      "title": "Java Fundamentals",
+      "description": "Primitives & Strings, control flow & arrays, List/Set/Map collections, methods, lambdas & Streams, Optionals, OOP & records, interfaces & generics, exceptions, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "java-intro",
+          "title": "Introduction & Basics",
+          "lessons": [
+            "java-hello",
+            "java-variables-types",
+            "java-strings-formatting"
+          ]
+        },
+        {
+          "slug": "java-control-flow",
+          "title": "Control Flow, Loops & Arrays",
+          "lessons": [
+            "java-if-ternary",
+            "java-switch",
+            "java-loops",
+            "java-arrays",
+            "mastery-java-access"
+          ]
+        },
+        {
+          "slug": "java-collections",
+          "title": "Collections: List, Set & Map",
+          "lessons": [
+            "java-arraylist",
+            "java-hashset",
+            "java-hashmap",
+            "recap-java-collections"
+          ]
+        },
+        {
+          "slug": "java-methods-lambdas",
+          "title": "Methods, Lambdas, Streams & Optional",
+          "lessons": [
+            "java-methods",
+            "java-lambdas",
+            "java-streams",
+            "java-optional",
+            "mastery-java-pipeline"
+          ]
+        },
+        {
+          "slug": "java-oop",
+          "title": "Object-Oriented Java",
+          "lessons": [
+            "java-classes-constructors",
+            "java-encapsulation",
+            "java-inheritance",
+            "java-abstract-classes",
+            "recap-java-oop"
+          ]
+        },
+        {
+          "slug": "java-types-generics",
+          "title": "Interfaces, Enums, Records & Generics",
+          "lessons": [
+            "java-interfaces",
+            "java-enums",
+            "java-records",
+            "java-generics"
+          ]
+        },
+        {
+          "slug": "java-exceptions",
+          "title": "Exceptions & Defensive Validation",
+          "lessons": [
+            "java-try-catch",
+            "java-throw-validation",
+            "java-custom-exceptions",
+            "mastery-java-validator"
+          ]
+        },
+        {
+          "slug": "java-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "java-reading-1",
+            "java-reading-2",
+            "java-reading-3",
+            "java-reading-4"
+          ]
+        },
+        {
+          "slug": "java-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-java-inventory",
+            "final-java-command-parser",
+            "final-java-budget-ledger"
+          ]
+        },
+        {
+          "slug": "java-final-project",
+          "title": "Final Project: Task Engine Package",
+          "lessons": [
+            "project-java-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "java-intermediate",
+      "title": "Intermediate Java",
+      "description": "Maven & Gradle builds, JUnit 5 testing, file I/O with NIO.2, Date/Time API, and concurrency basics.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "java-advanced",
+      "title": "Advanced Java",
+      "description": "Virtual threads, CompletableFuture, sealed hierarchies, pattern matching, reflection, and JVM memory tuning.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "java-expert",
+      "title": "Expert Java",
+      "description": "Spring Boot microservices, JDBC & JPA persistence, reactive pipelines, and production observability.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}
