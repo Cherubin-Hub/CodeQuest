@@ -21,6 +21,7 @@ import { runDocker } from "@/lib/runner/runDocker";
 import { runK8s } from "@/lib/runner/runK8s";
 import { runDart } from "@/lib/runner/runDart";
 import { runSwift } from "@/lib/runner/runSwift";
+import { runKotlin } from "@/lib/runner/runKotlin";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
@@ -87,8 +88,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isFlutter = lesson.language === "flutter";
   const isSwift = lesson.language === "swift";
   const isSwiftui = lesson.language === "swiftui";
+  const isKotlin = lesson.language === "kotlin";
   // Multi-file editors (one tab per file).
-  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui;
+  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui || isKotlin;
   // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular, Vue, Flutter and SwiftUI.
   const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue || isFlutter || isSwiftui;
   const hasTables = isSql && lesson.setup_code.trim() !== "";
@@ -110,6 +112,8 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           ? runDart(src, lesson.setup_code, tests)
           : isSwift
           ? runSwift(src, lesson.setup_code, tests)
+          : isKotlin
+          ? runKotlin(src, lesson.setup_code, tests)
           : isNode
           ? runNode(src, lesson.setup_code, tests)
           : isPhp
@@ -139,7 +143,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isNext, isAngular, isVue, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isKotlin, isNext, isAngular, isVue, lesson.setup_code],
   );
 
   // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -339,7 +343,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isKotlin ? "Kotlin project" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -357,7 +361,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               <MultiFileEditor
                 value={code}
                 onChange={setCode}
-                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : isDart ? "dart" : isFlutter ? "flutter" : isSwift ? "swift" : isSwiftui ? "swiftui" : "node"}
+                language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : isDart ? "dart" : isFlutter ? "flutter" : isSwift ? "swift" : isSwiftui ? "swiftui" : isKotlin ? "kotlin" : "node"}
                 setup={lesson.setup_code}
                 starter={lesson.starter_code}
               />
@@ -452,6 +456,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isFlutter && " Your Flutter widget tree renders inside the mobile Preview tab with interactive state."}
                     {isSwift && " Your Swift program runs in a sandboxed Swift runtime."}
                     {isSwiftui && " Your SwiftUI ContentView renders inside the mobile Preview tab with live @State updates."}
+                    {isKotlin && " Your Kotlin program runs in a sandboxed Kotlin runtime."}
                   </p>
                 )
               ) : result ? (

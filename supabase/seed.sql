@@ -61194,6 +61194,1155 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$swiftui-expert$cq$, $cq$Expert SwiftUI$cq$, $cq$Canvas graphics, performance profiling, accessibility auditing and multi-platform apps.$cq$, $cq$swiftui$cq$, $cq$expert$cq$ from public.paths where slug = $cq$swiftui$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.paths (slug, title, description) values ($cq$kotlin$cq$, $cq$Kotlin$cq$, $cq$Write expressive, null-safe Kotlin: val/var, when expressions, collections, lambdas, data classes, sealed hierarchies, interfaces, generics, and safe error handling.$cq$)
+on conflict (slug) do update set title = excluded.title, description = excluded.description;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 1, $cq$kotlin-fundamentals$cq$, $cq$Kotlin Fundamentals$cq$, $cq$Null safety, when expressions, collections, lambdas & scope functions, data classes, sealed classes & generics, error handling, project reading, and a multi-file Task Engine.$cq$, $cq$kotlin$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$kotlin$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$kt-intro$cq$, $cq$Introduction$cq$, $cq$## Introduction to Kotlin
+- Every Kotlin program starts in `fun main()` — semicolons `;` are optional.
+- Print lines with `println("...")` or inline text with `print("...")`.
+- Prefer `val` (read-only reference) over `var` (mutable variable).
+- Types are inferred automatically or written after a colon: `val score: Int = 100`.
+- Interpolate variables with `$name` and expressions with `${score + 1}`.
+- Use triple quotes `"""..."""` with `.trimIndent()` for clean multi-line strings.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-hello$cq$, $cq$theory_practice$cq$, $cq$Hello, Kotlin$cq$, $cq$Every Kotlin program begins executing inside `fun main()`. Use `println(...)` to print a line to the console — semicolons `;` are optional:
+```kotlin
+fun main() {
+  println("Hello, World!")
+}
+```
+You can also add `//` single-line comments or `/* ... */` multi-line comments.$cq$, $cq$Inside `fun main()`, print two lines:
+1. `Kotlin Ready`
+2. `Welcome to CodeQuest`$cq$, $cq$Call `println("Kotlin Ready")` on the first line inside `main()` and `println("Welcome to CodeQuest")` on the second line.$cq$, $cq$fun main() {
+  // Print the two welcome lines here
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both welcome lines","value":"Kotlin Ready\\nWelcome to CodeQuest"},{"type":"code","name":"Uses println() inside fun main()","value":"/fun\\s+main\\s*\\([^)]*\\)[\\s\\S]*println\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-val-var$cq$, $cq$theory_practice$cq$, $cq$Variables: val vs var & Types$cq$, $cq$Kotlin encourages immutability with two keywords:
+- `val` declares a **read-only** variable (cannot be reassigned).
+- `var` declares a **mutable** variable (can be reassigned).
+
+Kotlin infers types automatically, or you can write them explicitly after a colon:
+```kotlin
+val language: String = "Kotlin"
+val version = 2
+var score: Int = 95
+score += 5
+val rating: Double = 4.9
+val ready: Boolean = true
+```$cq$, $cq$Inside `fun main()`:
+1. Declare an immutable `val language: String = "Kotlin"`
+2. Declare a mutable `var level: Int = 1`, then increment it to `2` (`level += 1` or `level = 2`)
+3. Declare `val rating: Double = 4.9` and `val active: Boolean = true`
+4. Print: `Kotlin L2 | 4.9 | true`$cq$, $cq$Use `println("$language L$level | $rating | $active")` after updating `level`.$cq$, $cq$fun main() {
+  // Declare language, level, rating, active and print the summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted variable summary","value":"Kotlin L2 | 4.9 | true"},{"type":"code","name":"Uses val and var","value":"/\\bval\\b[\\s\\S]*\\bvar\\b/"},{"type":"code","name":"Uses explicit type annotations","value":"/:\\s*(String|Int|Double|Boolean)\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-strings-templates$cq$, $cq$theory_practice$cq$, $cq$Strings and Templates$cq$, $cq$Kotlin strings support inline **string templates**:
+- `$name` inserts a variable's value
+- `${expr}` evaluates any expression inside braces
+- Triple-quoted raw strings `"""..."""` span multiple lines and pair with `.trimIndent()` to strip shared leading spaces
+
+Common helpers: `.trim()`, `.uppercase()`, `.lowercase()`, `.length`, `.replace(old, new)`.$cq$, $cq$Inside `fun main()`:
+1. Clean `rawName = "  ada lovelace  "` using `.trim()` and `.uppercase()` into `val user`.
+2. Compute `val nextLevel = 3 + 1` inside a string template `${...}` or variable.
+3. Build a 2-line raw string with `"""...""".trimIndent()` containing:
+   - Line 1: `User: ADA LOVELACE`
+   - Line 2: `Next: L4`
+4. Print the multi-line banner.$cq$, $cq$Use `val banner = """` followed by `User: $user` and `Next: L${3 + 1}` and end with `""".trimIndent()`.$cq$, $cq$fun main() {
+  val rawName = "  ada lovelace  "
+  // Clean rawName, build the multi-line banner with trimIndent(), and print it
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints cleaned 2-line banner","value":"User: ADA LOVELACE\\nNext: L4"},{"type":"code","name":"Uses trimIndent on raw string","value":"/\"\"\"[\\s\\S]*\"\"\"\\.trimIndent\\s*\\(/"},{"type":"code","name":"Uses string template expression","value":"/\\$\\{[^}]+\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-intro$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$kt-flow-null$cq$, $cq$Control Flow and Null Safety$cq$, $cq$## Control Flow and Null Safety
+- `if (cond) a else b` is an expression that returns a value.
+- Ranges: `1..5` (inclusive), `1 until 5` / `1..<5` (half-open), `5 downTo 1 step 2`.
+- `when` replaces `switch` and supports values, comma lists (`1, 2 ->`), `in` ranges, `is` type checks, and subjectless conditions.
+- Nullable types end with `?` (e.g. `String?`).
+- Safe call `name?.length` returns `null` if `name` is `null`; Elvis `name ?: "Guest"` supplies a fallback.
+- Use `is` / `!is` for type checks with smart casts, and `as?` for safe casts.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-if-ranges$cq$, $cq$theory_practice$cq$, $cq$If Expressions and Ranges$cq$, $cq$In Kotlin, `if / else` is an **expression** that returns a value — you don't need a ternary `? :` operator:
+```kotlin
+val status = if (score >= 60) "Pass" else "Retry"
+```
+Ranges use `..` (inclusive) or `until` / `..<` (half-open), and `in` / `!in` checks membership:
+```kotlin
+val inRange = 75 in 60..100     // true
+val outside = 10 !in 1 until 10 // true
+```$cq$, $cq$Write a top-level function `fun classifyScore(score: Int): String`:
+1. Use an `if / else if / else` expression to return:
+   - `"Invalid"` if `score !in 0..100`
+   - `"Gold"` if `score in 90..100`
+   - `"Pass"` if `score in 60..89`
+   - `"Retry"` otherwise
+2. In `main()`, print `classifyScore(score)` on separate lines for `105`, `94`, `72`, and `45`.$cq$, $cq$Return the result of `if (score !in 0..100) "Invalid" else if (score in 90..100) "Gold" ...` directly!$cq$, $cq$fun classifyScore(score: Int): String {
+  return ""
+}
+
+fun main() {
+  println(classifyScore(105))
+  println(classifyScore(94))
+  println(classifyScore(72))
+  println(classifyScore(45))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all four score classifications","value":"Invalid\\nGold\\nPass\\nRetry"},{"type":"expr","name":"Classifies extra inputs accurately","value":"$call(\"classifyScore\", 90) === \"Gold\" && $call(\"classifyScore\", 60) === \"Pass\" && $call(\"classifyScore\", -1) === \"Invalid\""},{"type":"code","name":"Uses in / !in with ranges","value":"/!?\\bin\\b\\s+\\d+\\.\\.\\d+/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-when-loops$cq$, $cq$theory_practice$cq$, $cq$When Expressions and Loops$cq$, $cq$`when` is Kotlin's expressive replacement for `switch`. It works as an expression and supports comma-separated values, ranges, and `else`:
+```kotlin
+val label = when (code) {
+  200, 201 -> "OK"
+  in 400..499 -> "Client Error"
+  else -> "Other"
+}
+```
+`for` loops iterate over ranges (`1..5`), `downTo` (`5 downTo 1`), and `step` (`0..10 step 2`), while `while` repeats while a condition holds.$cq$, $cq$Inside `fun main()`:
+1. Write a `when` expression over `val codes = listOf(200, 404, 503)` mapping:
+   - `200, 201` -> `"OK"`
+   - `in 400..499` -> `"Client"`
+   - `in 500..599` -> `"Server"`
+   - `else` -> `"Unknown"`
+   Print `"$c -> $label"` for each code.
+2. Use a `for` loop with `downTo` and `step` (`for (n in 6 downTo 2 step 2)`) and print `"Count: $n"` for each number.$cq$, $cq$Put the `when (c) { ... }` inside `for (c in codes)` to compute `val label`.$cq$, $cq$fun main() {
+  val codes = listOf(200, 404, 503)
+  // Classify each code with when, then count down 6 downTo 2 step 2
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints mapped HTTP codes and countdown","value":"200 -> OK\\n404 -> Client\\n503 -> Server\\nCount: 6\\nCount: 4\\nCount: 2"},{"type":"code","name":"Uses when expression","value":"/\\bwhen\\s*\\(/"},{"type":"code","name":"Uses downTo and step","value":"/\\bdownTo\\b[\\s\\S]*\\bstep\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-null-safety$cq$, $cq$theory_practice$cq$, $cq$Nullable Types, Safe Calls, and Elvis$cq$, $cq$Kotlin distinguishes non-null types (`String`) from nullable types (`String?`) at compile time:
+- Safe call `?.` runs only when the receiver isn't `null`, otherwise returns `null`: `name?.trim()`
+- Elvis operator `?:` supplies a fallback if the left side is `null`: `val display = name ?: "Guest"`
+- `?.let { ... }` runs a block only when a value is non-null: `email?.let { println("Sent to $it") }`$cq$, $cq$Write `fun formatGreeting(nickname: String?, city: String?): String`:
+1. Clean `nickname` safely (`nickname?.trim()?.takeIf { it.isNotEmpty() }`) or fall back with `?: "Traveler"`.
+2. Fall back `city ?: "Unknown"`.
+3. Return `"Hello, <name> from <city>!"`.
+4. In `main()`, print `formatGreeting("  Kai ", "Tokyo")`, `formatGreeting(null, "Seoul")`, and `formatGreeting("   ", null)`.$cq$, $cq$Chain safe calls: `val cleanName = nickname?.trim()?.takeIf { it.isNotEmpty() } ?: "Traveler"`.$cq$, $cq$fun formatGreeting(nickname: String?, city: String?): String {
+  return ""
+}
+
+fun main() {
+  println(formatGreeting("  Kai ", "Tokyo"))
+  println(formatGreeting(null, "Seoul"))
+  println(formatGreeting("   ", null))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints formatted greetings with fallbacks","value":"Hello, Kai from Tokyo!\\nHello, Traveler from Seoul!\\nHello, Traveler from Unknown!"},{"type":"expr","name":"Handles null and blank inputs","value":"$call(\"formatGreeting\", null, null) === \"Hello, Traveler from Unknown!\" && $call(\"formatGreeting\", \"Ada\", null) === \"Hello, Ada from Unknown!\""},{"type":"code","name":"Uses safe call ?. and Elvis ?:","value":"/\\?\\.[\\s\\S]*\\?:/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$kt-type-checks$cq$, $cq$theory_practice$cq$, $cq$Type Checks and Smart Casts$cq$, $cq$Use `is` and `!is` to check a value's runtime type. Inside `if (x is String)` or a `when` branch `is String ->`, Kotlin **smart-casts** `x` automatically so you can call `String` methods without an explicit cast:
+```kotlin
+fun describe(value: Any?): String = when (value) {
+  null -> "Nothing"
+  is String -> "Text(${value.length})"
+  is Int -> "Int(${value * 2})"
+  else -> "Other"
+}
+```
+For uncertain casts, use the safe cast operator `as?`, which returns `null` instead of throwing.$cq$, $cq$Write `fun inspectValue(item: Any?): String` using `when (item)`:
+- `null` -> `"Empty"`
+- `is String` -> `"Str:${item.uppercase()}"`
+- `is Int` -> `"Num:${item + 10}"`
+- `is Boolean` -> `"Flag:$item"`
+- `else` -> `"Other"`
+
+In `main()`, test `inspectValue` with `"kotlin"`, `32`, `true`, and `null` and print each result.$cq$, $cq$In each `is Type ->` branch, `item` is already smart-cast to that type!$cq$, $cq$fun inspectValue(item: Any?): String {
+  return ""
+}
+
+fun main() {
+  for (v in listOf("kotlin", 32, true, null)) {
+    println(inspectValue(v))
+  }
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Smart-casts String, Int, Boolean, and null","value":"Str:KOTLIN\\nNum:42\\nFlag:true\\nEmpty"},{"type":"expr","name":"Handles other values too","value":"$call(\"inspectValue\", 3.5) === \"Other\" && $call(\"inspectValue\", \"hi\") === \"Str:HI\""},{"type":"code","name":"Uses is type checks inside when","value":"/\\bwhen\\b[\\s\\S]*\\bis\\s+String\\b[\\s\\S]*\\bis\\s+Int\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-kt-access$cq$, $cq$mastery$cq$, $cq$Challenge: Access Policy Resolver$cq$, $cq$Combine nullable parameters, the Elvis operator `?:`, early `return`, and `when` expressions into an **Access Policy Resolver**.$cq$, $cq$Implement `fun accessStatus(user: String?, role: String?, suspended: Boolean): String`:
+1. If `suspended` is `true`, return `"Blocked"` immediately.
+2. If `user` is `null` or blank (`user.isNullOrBlank()` or `user?.trim()?.isEmpty()`), return `"Anonymous"`.
+3. Use `when (role ?: "viewer")`:
+   - `"admin"` -> `"$name: Full"`
+   - `"editor"` -> `"$name: Edit"`
+   - `else` -> `"$name: Read"`
+4. In `main()`, print `accessStatus` for:
+   - `(null, "admin", false)`
+   - `("Kai", "editor", true)`
+   - `("Kai", null, false)`
+   - `("Ada", "admin", false)`$cq$, $cq$Unwrap the cleaned name first: `val name = user?.trim()?.takeIf { it.isNotEmpty() } ?: return "Anonymous"`.$cq$, $cq$fun accessStatus(user: String?, role: String?, suspended: Boolean): String {
+  return ""
+}
+
+fun main() {
+  println(accessStatus(null, "admin", false))
+  println(accessStatus("Kai", "editor", true))
+  println(accessStatus("Kai", null, false))
+  println(accessStatus("Ada", "admin", false))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all four access policy results","value":"Anonymous\\nBlocked\\nKai: Read\\nAda: Full"},{"type":"expr","name":"Evaluates extra access policy cases","value":"$call(\"accessStatus\", \"  \", \"admin\", false) === \"Anonymous\" && $call(\"accessStatus\", \"Leo\", \"editor\", false) === \"Leo: Edit\""},{"type":"code","name":"Uses Elvis operator ?:","value":"/\\?:/"},{"type":"code","name":"Uses when expression","value":"/\\bwhen\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-flow-null$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$kt-collections$cq$, $cq$Collections and Pairs$cq$, $cq$## Collections and Pairs
+- Lists: `listOf(1, 2, 3)` (read-only) and `mutableListOf(...)` (`.add`, `.removeAt`, `.getOrNull`).
+- Sets: `setOf(...)` and `mutableSetOf(...)` store unique values.
+- Maps: `mapOf("a" to 1, "b" to 2)` and `mutableMapOf(...)` using the infix `to` helper; read safely with `map["a"]` or `map.getOrDefault("a", 0)`.
+- `Pair(a, b)` and `Triple(a, b, c)` group values without defining a new class.
+- Destructuring unpacks pairs, map entries, and `.withIndex()`: `for ((k, v) in map)`.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-lists$cq$, $cq$theory_practice$cq$, $cq$Lists and MutableLists$cq$, $cq$Kotlin separates read-only lists from mutable ones:
+- `listOf("a", "b")` — read-only `List<String>`
+- `mutableListOf("a", "b")` — `MutableList<String>` with `.add(...)`, `.remove(...)`, `.removeAt(i)`, `list[i] = value`
+- Safe lookups: `.first()`, `.last()`, `.getOrNull(i)`, `.size`, `.contains(...)`$cq$, $cq$Inside `fun main()`:
+1. Create `val queue = mutableListOf("Auth", "Billing", "Search")`.
+2. Add `"Cache"` to the end, remove `"Billing"`, and insert `"Metrics"` at index `1` (`queue.add(1, "Metrics")`).
+3. Print `"First=${queue.first()} Last=${queue.last()} Size=${queue.size}"`.
+4. Print `"Index10=${queue.getOrNull(10) ?: "None"}"`.$cq$, $cq$Use `queue.add("Cache")`, `queue.remove("Billing")`, and `queue.add(1, "Metrics")`.$cq$, $cq$fun main() {
+  val queue = mutableListOf("Auth", "Billing", "Search")
+  // Mutate queue and print the two summary lines
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Mutates MutableList and prints safe bounds","value":"First=Auth Last=Cache Size=4\\nIndex10=None"},{"type":"code","name":"Uses mutableListOf and getOrNull","value":"/\\bmutableListOf\\b[\\s\\S]*\\.getOrNull\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-sets-maps$cq$, $cq$theory_practice$cq$, $cq$Sets, Maps, and the to Infix$cq$, $cq$- **Sets** (`setOf`, `mutableSetOf`) automatically discard duplicates and support `.union(...)` and `.intersect(...)`.
+- **Maps** (`mapOf`, `mutableMapOf`) pair keys and values with the infix `to` helper:
+```kotlin
+val scores = mutableMapOf("Ada" to 10, "Kai" to 8)
+scores["Ada"] = scores.getOrDefault("Ada", 0) + 5
+for ((name, pts) in scores) {
+  println("$name: $pts")
+}
+```$cq$, $cq$Inside `fun main()`:
+1. Build `val tags = setOf("kotlin", "jvm", "kotlin", "mobile")`.
+2. Create `val stock = mutableMapOf("Notebook" to 4, "Pen" to 10)`.
+3. Update `"Pen"` to `12`, add `"Marker" to 3`, and read `"Eraser"` safely with `stock.getOrDefault("Eraser", 0)`.
+4. Print `"UniqueTags=${tags.size} Pen=${stock["Pen"]} Eraser=${stock.getOrDefault("Eraser", 0)} Keys=${stock.keys.size}"`.$cq$, $cq$Use `stock["Pen"] = 12` and `stock["Marker"] = 3` (or `stock.put(...)`).$cq$, $cq$fun main() {
+  // Build tags set and stock mutableMapOf, update entries, and print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Set size and Map counts","value":"UniqueTags=3 Pen=12 Eraser=0 Keys=3"},{"type":"code","name":"Uses setOf and mutableMapOf with to","value":"/\\bsetOf\\b[\\s\\S]*\\bmutableMapOf\\b[\\s\\S]*\\bto\\b/"},{"type":"code","name":"Uses getOrDefault","value":"/\\.getOrDefault\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-pairs-destructuring$cq$, $cq$theory_practice$cq$, $cq$Pairs, Triples, and Destructuring$cq$, $cq$When you want to return or store 2 or 3 values together without creating a class, use `Pair` or `Triple`:
+```kotlin
+val coord = "NYC" to 40.7          // Pair<String, Double>
+val rgb = Triple(255, 128, 0)      // Triple<Int, Int, Int>
+val (city, lat) = coord            // destructuring!
+```
+You can also destructure inside `for` loops over maps (`for ((k, v) in map)`) or `.withIndex()` (`for ((i, item) in list.withIndex())`).$cq$, $cq$Write `fun minMax(nums: List<Int>): Pair<Int, Int>` returning `Pair(nums.minOrNull() ?: 0, nums.maxOrNull() ?: 0)`.
+In `main()`:
+1. Destructure `val (low, high) = minMax(listOf(14, 3, 27, 9))`.
+2. Create `val box = Triple("Crate", 12, true)` and destructure `val (label, qty, _) = box` (ignoring the third field with `_`).
+3. Print `"Min=$low Max=$high"` and `"Item=$label Qty=$qty"`.$cq$, $cq$Return `Pair(nums.minOrNull() ?: 0, nums.maxOrNull() ?: 0)` (or `(nums.minOrNull() ?: 0) to (nums.maxOrNull() ?: 0)`).$cq$, $cq$fun minMax(nums: List<Int>): Pair<Int, Int> {
+  return Pair(0, 0)
+}
+
+fun main() {
+  // Destructure minMax and Triple, then print both lines
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints destructured Pair and Triple values","value":"Min=3 Max=27\\nItem=Crate Qty=12"},{"type":"expr","name":"minMax works on other lists","value":"$call(\"minMax\", [5, 1, 9]).first === 1 && $call(\"minMax\", [5, 1, 9]).second === 9"},{"type":"code","name":"Uses destructuring declarations","value":"/val\\s*\\([^)]+\\)\\s*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$recap-kt-collections$cq$, $cq$mastery$cq$, $cq$Recap: Cart & Inventory Aggregator$cq$, $cq$Combine `List`, `Set`, `MutableMap`, `Pair`, and destructuring into a **Cart & Inventory Aggregator**.$cq$, $cq$Write `fun summarizeOrders(orders: List<Pair<String, Int>>): Pair<Int, Set<String>>`:
+1. Accumulate total quantities per SKU in a `mutableMapOf<String, Int>()`.
+2. Compute `totalUnits` across all orders and collect unique SKUs into a `Set<String>`.
+3. Return `Pair(totalUnits, uniqueSkus)`.
+4. In `main()`:
+   - Pass `listOf("A1" to 2, "B2" to 1, "A1" to 3, "C3" to 4)` into `summarizeOrders`.
+   - Destructure `val (total, skus) = summarizeOrders(...)`.
+   - Also build a `totals` map in `main` or print `"Total=$total SKUs=${skus.size}"` and `"List=${skus.joinToString(",")}"`.$cq$, $cq$Iterate `for ((sku, qty) in orders)` to update `counts[sku] = counts.getOrDefault(sku, 0) + qty` and `totalUnits += qty`.$cq$, $cq$fun summarizeOrders(orders: List<Pair<String, Int>>): Pair<Int, Set<String>> {
+  return Pair(0, emptySet())
+}
+
+fun main() {
+  val orders = listOf("A1" to 2, "B2" to 1, "A1" to 3, "C3" to 4)
+  // Call summarizeOrders, destructure, and print Total/SKUs and List
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints total units and unique SKU summary","value":"Total=10 SKUs=3\\nList=A1,B2,C3"},{"type":"expr","name":"Aggregates other order batches accurately","value":"$call(\"summarizeOrders\", [{first:\"X\",second:4},{first:\"X\",second:6}]).first === 10"},{"type":"code","name":"Destructures pairs in loop","value":"/for\\s*\\(\\s*\\([^)]+\\)\\s+in\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$kt-functions$cq$, $cq$Functions and Lambdas$cq$, $cq$## Functions and Lambdas
+- Declare functions with `fun name(param: Type = default): ReturnType` or single-expression `fun add(a: Int, b: Int) = a + b`.
+- Call arguments by name in any order: `formatTag(label = "API", urgent = true)`.
+- Lambdas use `{ a, b -> a + b }`; single-parameter lambdas can use implicit `it`, and trailing lambdas sit outside `()`: `nums.filter { it > 0 }`.
+- Core collection pipelines: `.filter`, `.map`, `.fold`, `.reduce`, `.groupBy`, `.sortedBy`, `.joinToString`.
+- Extension functions add methods to existing types: `fun String.shout() = this.uppercase() + "!"`.
+- Scope functions: `.let` (`it` -> result), `.also` (`it` -> object), `.apply` (`this` -> object), `.run` (`this` -> result).$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-functions$cq$, $cq$theory_practice$cq$, $cq$Functions, Defaults, and Named Args$cq$, $cq$Kotlin functions support **default parameter values** and **named arguments** at the call site, making calls self-documenting without needing function overloads:
+```kotlin
+fun formatBadge(label: String, prefix: String = "[", suffix: String = "]"): String =
+  "$prefix$label$suffix"
+
+println(formatBadge("VIP"))                     // [VIP]
+println(formatBadge("BETA", suffix = "!"))      // [BETA!
+```
+Short functions can use the `= expr` single-expression syntax.$cq$, $cq$1. Define a single-expression or block function `fun buildTicket(title: String, priority: String = "P2", urgent: Boolean = false): String` that returns:
+   - `"[URGENT][$priority] $title"` when `urgent` is `true`
+   - `"[$priority] $title"` when `urgent` is `false`
+2. In `main()`, print:
+   - `buildTicket("Fix login")` (using defaults)
+   - `buildTicket(title = "DB outage", urgent = true, priority = "P0")` (using named arguments in any order)$cq$, $cq$Use an `if (urgent) "[URGENT][$priority] $title" else "[$priority] $title"` body!$cq$, $cq$// Define buildTicket with defaults priority = "P2" and urgent = false
+
+fun main() {
+  // Call buildTicket with defaults and with named arguments
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints default and named-argument tickets","value":"[P2] Fix login\\n[URGENT][P0] DB outage"},{"type":"expr","name":"Supports default parameters directly","value":"$call(\"buildTicket\", \"Ping\") === \"[P2] Ping\""},{"type":"code","name":"Uses named arguments","value":"/buildTicket\\s*\\([^)]*urgent\\s*=/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-lambdas$cq$, $cq$theory_practice$cq$, $cq$Lambdas and Trailing Syntax$cq$, $cq$A **lambda** in Kotlin is enclosed in `{ ... }`:
+- Multi-parameter: `{ a, b -> a + b }`
+- Single-parameter: uses implicit `it` when `->` is omitted: `{ it * 2 }`
+- **Trailing lambda**: if the last argument to a function is a lambda, place it *after* the closing `)` (or omit `()` entirely if it's the only argument!):
+```kotlin
+fun applyTwice(x: Int, op: (Int) -> Int): Int = op(op(x))
+println(applyTwice(3) { it + 5 }) // 13
+```$cq$, $cq$1. Write `fun transformAll(nums: List<Int>, fn: (Int) -> Int): List<Int>` that maps every element through `fn` (e.g. `nums.map(fn)`).
+2. In `main()`:
+   - Call `transformAll(listOf(2, 4, 6)) { it * 10 }` using trailing lambda syntax with `it`.
+   - Define `val addTax: (Int) -> Int = { price -> price + 5 }` and pass it to `transformAll(listOf(10, 20), addTax)`.
+   - Print both resulting lists on separate lines.$cq$, $cq$`transformAll(listOf(2, 4, 6)) { it * 10 }` prints `[20, 40, 60]`.$cq$, $cq$fun transformAll(nums: List<Int>, fn: (Int) -> Int): List<Int> {
+  return emptyList()
+}
+
+fun main() {
+  // Call transformAll with a trailing lambda and with a lambda variable
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints transformed lists","value":"[20, 40, 60]\\n[15, 25]"},{"type":"code","name":"Uses trailing lambda with implicit it","value":"/\\)\\s*\\{[^}]*\\bit\\b[^}]*\\}/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-collection-ops$cq$, $cq$theory_practice$cq$, $cq$Collection Operations$cq$, $cq$Kotlin's standard library gives collections rich, chainable functional pipelines:
+- `.filter { ... }` — keep matching items
+- `.map { ... }` — transform each item
+- `.sortedBy { ... }` / `.sortedByDescending { ... }` — sort by a key
+- `.fold(initial) { acc, item -> ... }` — accumulate with an initial value
+- `.groupBy { ... }` — group items into a `Map<K, List<V>>`
+- `.joinToString(separator = ", ")` — format into a single `String`$cq$, $cq$Inside `fun main()`, given `val scores = listOf("Ada" to 92, "Kai" to 58, "Leo" to 85, "Mia" to 74)`:
+1. Filter pairs where `it.second >= 70`.
+2. Sort descending by score (`.sortedByDescending { it.second }`).
+3. Format passing names with `.joinToString(", ") { "${it.first}:${it.second}" }` into `val summary`.
+4. Compute total passing points with `.fold(0) { acc, pair -> acc + pair.second }` into `val total`.
+5. Print `"Passing: $summary"` and `"Total: $total"`.$cq$, $cq$Chain `.filter { it.second >= 70 }.sortedByDescending { it.second }` into `val passing`.$cq$, $cq$fun main() {
+  val scores = listOf("Ada" to 92, "Kai" to 58, "Leo" to 85, "Mia" to 74)
+  // Filter >= 70, sort descending, build summary with joinToString, compute total with fold, and print
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Filters, sorts, joins, and folds passing scores","value":"Passing: Ada:92, Leo:85, Mia:74\\nTotal: 251"},{"type":"code","name":"Uses filter, sortedByDescending, joinToString, and fold","value":"/\\.filter\\b[\\s\\S]*\\.sortedByDescending\\b[\\s\\S]*\\.joinToString\\b[\\s\\S]*\\.fold\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$kt-scope-extensions$cq$, $cq$theory_practice$cq$, $cq$Extension and Scope Functions$cq$, $cq$**Extension functions** add new methods to existing types without subclassing:
+```kotlin
+fun String.slugify(): String = this.trim().lowercase().replace(" ", "-")
+```
+**Scope functions** execute a block on an object:
+- `.let { ... }` — transforms `it` and returns the lambda's result (great with `?.let`)
+- `.also { ... }` — runs side effects with `it` and returns the original object
+- `.apply { ... }` — configures `this` and returns the original object$cq$, $cq$1. Write an extension function `fun String.slugify(): String` that trims spaces, lowercases, and replaces `" "` with `"-"`.
+2. Write `fun buildSlug(raw: String?): String` that uses `raw?.let { it.slugify() } ?: "untitled"`.
+3. In `main()`:
+   - Call `buildSlug("  Kotlin Basics 101 ")` and chain `.also { println("Generated: $it") }`.
+   - Print `buildSlug(null)`.$cq$, $cq$Inside `String.slugify()`, `this.trim().lowercase().replace(" ", "-")` handles everything cleanly.$cq$, $cq$// Define fun String.slugify(): String
+
+fun buildSlug(raw: String?): String {
+  return ""
+}
+
+fun main() {
+  // Call buildSlug with .also { ... } and print buildSlug(null)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints generated slug and null fallback","value":"Generated: kotlin-basics-101\\nuntitled"},{"type":"expr","name":"Extension and buildSlug work on extra strings","value":"$call(\"buildSlug\", \" Hello World \") === \"hello-world\" && $call(\"buildSlug\", null) === \"untitled\""},{"type":"code","name":"Defines String.slugify extension function","value":"/fun\\s+String\\.slugify\\s*\\(/"},{"type":"code","name":"Uses let and also scope functions","value":"/\\.let\\b[\\s\\S]*\\.also\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-kt-pipeline$cq$, $cq$mastery$cq$, $cq$Challenge: Analytics Pipeline$cq$, $cq$Combine extension functions, default arguments, `.filter`, `.groupBy`, `.map`, and `.joinToString` into an **Analytics Pipeline**.$cq$, $cq$Given event strings like `"auth:ok"`, `"api:err"`, `"auth:err"`, `"api:ok"`, `"api:ok"`:
+1. Write `fun List<String>.countByService(statusFilter: String? = null): Map<String, Int>`:
+   - Split each string on `":"` into `(service, status)`.
+   - If `statusFilter != null`, keep only entries where `status == statusFilter`.
+   - Group by `service` and map values to their count (`.groupBy { ... }.mapValues { it.value.size }`).
+2. In `main()`:
+   - Given `val events = listOf("auth:ok", "api:err", "auth:err", "api:ok", "api:ok")`.
+   - Call `val allCounts = events.countByService()` and `val errCounts = events.countByService(statusFilter = "err")`.
+   - Print `"All: auth=${allCounts["auth"]} api=${allCounts["api"]}"`.
+   - Print `"Errors: auth=${errCounts["auth"]} api=${errCounts["api"]}"`.$cq$, $cq$Use `.map { it.split(":") }` first so each item is `[service, status]`, then `.filter { statusFilter == null || it[1] == statusFilter }`.$cq$, $cq$fun List<String>.countByService(statusFilter: String? = null): Map<String, Int> {
+  return emptyMap()
+}
+
+fun main() {
+  val events = listOf("auth:ok", "api:err", "auth:err", "api:ok", "api:ok")
+  // Compute allCounts and errCounts and print both lines
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints total and error counts per service","value":"All: auth=2 api=3\\nErrors: auth=1 api=1"},{"type":"code","name":"Defines List<String>.countByService extension","value":"/fun\\s+List\\s*<\\s*String\\s*>\\s*\\.countByService/"},{"type":"code","name":"Uses groupBy and mapValues","value":"/\\.groupBy\\b[\\s\\S]*\\.mapValues\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-functions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$kt-oop$cq$, $cq$Classes, Data Classes, and Objects$cq$, $cq$## Classes, Data Classes, and Objects
+- Primary constructors declare properties directly: `class User(val name: String, var role: String = "member")`.
+- Use `init { ... }` for setup and validation when an instance is created.
+- `data class` auto-generates structural `equals()` (`==`), `toString()`, `.copy(...)`, and destructuring (`component1()`, `component2()`...).
+- Classes are `final` by default — mark a parent `open class` and overridable members `open fun` / `override fun`.
+- Define computed properties with `val summary: String get() = ...`.
+- `object` declares a singleton; `companion object` holds class-level constants and factory methods.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-classes-init$cq$, $cq$theory_practice$cq$, $cq$Classes, Primary Constructors, and init$cq$, $cq$In Kotlin, a class's **primary constructor** sits right in the header, and `val` / `var` parameters automatically become properties:
+```kotlin
+class Counter(val name: String, var value: Int = 0) {
+  init {
+    require(name.isNotBlank()) { "Name required" }
+  }
+  fun step(by: Int = 1) {
+    value += by
+  }
+}
+```
+`init` blocks run immediately when an instance is created.$cq$, $cq$1. Define `class Wallet(val owner: String, var balance: Int = 0)`:
+   - In `init`, if `balance < 0`, reset `balance = 0`.
+   - Add `fun deposit(amount: Int)` that adds `amount` to `balance` when `amount > 0`.
+   - Add `fun withdraw(amount: Int): Boolean` that subtracts `amount` and returns `true` if `amount in 1..balance`, otherwise returns `false`.
+2. In `main()`:
+   - Create `val w = Wallet("Ada", 100)`.
+   - Call `w.deposit(50)`, `val ok1 = w.withdraw(40)`, `val ok2 = w.withdraw(500)`.
+   - Print `"${w.owner}: ${w.balance} ($ok1, $ok2)"`.$cq$, $cq$Use `if (amount in 1..balance) { balance -= amount; return true } else return false`.$cq$, $cq$class Wallet(val owner: String, var balance: Int = 0) {
+  // Add init block, deposit, and withdraw
+}
+
+fun main() {
+  val w = Wallet("Ada", 100)
+  // Deposit 50, withdraw 40 and 500, and print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Deposits, validates withdrawals, and prints balance","value":"Ada: 110 (true, false)"},{"type":"code","name":"Uses class primary constructor and init","value":"/\\bclass\\s+Wallet\\s*\\([\\s\\S]*\\binit\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-data-classes$cq$, $cq$theory_practice$cq$, $cq$Data Classes, copy, and Equality$cq$, $cq$Mark a model `data class` and Kotlin automatically generates:
+- Structural `equals()` (`==` compares values, not object references)
+- Clean `toString()` (`Book(title=Kotlin, pages=240)`)
+- `.copy(...)` to clone an immutable object while overriding selected fields
+- Destructuring (`val (title, pages) = book`)$cq$, $cq$1. Define `data class Profile(val username: String, val level: Int, val pro: Boolean = false)`.
+2. In `main()`:
+   - Create `val p1 = Profile("kai", 4)` and `val p2 = Profile("kai", 4)`.
+   - Create `val upgraded = p1.copy(level = 5, pro = true)`.
+   - Destructure `val (name, lvl, isPro) = upgraded`.
+   - Print `"Same=${p1 == p2} Upgraded=$name:$lvl:$isPro"`.
+   - Print `upgraded` directly (using generated `toString()`).$cq$, $cq$Use `val upgraded = p1.copy(level = 5, pro = true)` so `p1` stays unchanged!$cq$, $cq$// Define data class Profile
+
+fun main() {
+  // Create p1, p2, upgraded via copy(), destructure, and print both lines
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Compares data classes, copies, destructures, and prints toString","value":"Same=true Upgraded=kai:5:true\\nProfile(username=kai, level=5, pro=true)"},{"type":"code","name":"Uses data class and copy()","value":"/\\bdata\\s+class\\s+Profile\\b[\\s\\S]*\\.copy\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-inheritance-props$cq$, $cq$theory_practice$cq$, $cq$Inheritance, open, and Custom Getters$cq$, $cq$In Kotlin, classes and methods are `final` by default. To allow subclassing:
+- Mark the base class `open class` and overridable methods `open fun`
+- Use `: BaseClass(args)` and `override fun` in subclasses (calling `super.method()` when needed)
+- Define **computed properties** with a custom `get()`:
+```kotlin
+open class Item(val name: String, val price: Int) {
+  open val label: String
+    get() = "$name ($$price)"
+}
+```$cq$, $cq$1. Define `open class Account(val owner: String, var balance: Int)`:
+   - Computed property `open val tier: String get() = if (balance >= 1000) "Gold" else "Standard"`
+   - `open fun summary(): String = "$owner [$tier]: $balance"`
+2. Define `class SavingsAccount(owner: String, balance: Int, val rate: Double) : Account(owner, balance)`:
+   - Override `override fun summary(): String = "${super.summary()} @ ${rate}%"`
+3. In `main()`:
+   - Create `val basic = Account("Mia", 400)` and `val sav = SavingsAccount("Leo", 1500, 4.5)`.
+   - Print `basic.summary()` and `sav.summary()`.$cq$, $cq$Pass `owner, balance` up to `: Account(owner, balance)` and call `super.summary()` inside `SavingsAccount`.$cq$, $cq$open class Account(val owner: String, var balance: Int) {
+  // Add computed tier property and open fun summary()
+}
+
+// Define SavingsAccount : Account
+
+fun main() {
+  // Instantiate basic and sav and print their summaries
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints base and overridden summaries with computed tiers","value":"Mia [Standard]: 400\\nLeo [Gold]: 1500 @ 4.5%"},{"type":"code","name":"Uses open class, override, and super","value":"/\\bopen\\s+class\\s+Account\\b[\\s\\S]*\\boverride\\s+fun\\s+summary[\\s\\S]*\\bsuper\\.summary\\b/"},{"type":"code","name":"Uses custom property getter","value":"/\\bget\\s*\\(\\s*\\)/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$kt-objects-singletons$cq$, $cq$theory_practice$cq$, $cq$Object Declarations and Companions$cq$, $cq$Kotlin replaces `static` members with two clean constructs:
+- `object AppConfig { ... }` declares a thread-safe **singleton** instance directly.
+- `companion object { ... }` inside a class holds class-level constants and factory methods, accessed via `ClassName.member`.$cq$, $cq$1. Define singleton `object IdGenerator`:
+   - `private var next = 1`
+   - `fun nextId(): String` returning `"ID-${next++}"`
+2. Define `class Ticket(val id: String, val title: String)`:
+   - Add a `companion object` with `val DEFAULT_TITLE = "Untitled"` and `fun create(title: String = DEFAULT_TITLE): Ticket` that calls `IdGenerator.nextId()`.
+3. In `main()`:
+   - Create `val t1 = Ticket.create("Bug fix")` and `val t2 = Ticket.create()`.
+   - Print `"${t1.id}: ${t1.title}"` and `"${t2.id}: ${t2.title}"`.$cq$, $cq$Call `Ticket(IdGenerator.nextId(), title)` inside `companion object`'s `create` method.$cq$, $cq$object IdGenerator {
+  // Implement nextId()
+}
+
+class Ticket(val id: String, val title: String) {
+  // Add companion object with DEFAULT_TITLE and create()
+}
+
+fun main() {
+  val t1 = Ticket.create("Bug fix")
+  val t2 = Ticket.create()
+  println("${t1.id}: ${t1.title}")
+  println("${t2.id}: ${t2.title}")
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Generates sequential IDs with singleton and companion factory","value":"ID-1: Bug fix\\nID-2: Untitled"},{"type":"code","name":"Uses object singleton and companion object","value":"/\\bobject\\s+IdGenerator\\b[\\s\\S]*\\bcompanion\\s+object\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$recap-kt-oop$cq$, $cq$mastery$cq$, $cq$Recap: Bank Account & Ledger$cq$, $cq$Combine `data class`, `class`, `init`, computed properties, `companion object`, and `.copy()` into a **Bank Account & Ledger**.$cq$, $cq$1. Define `data class Entry(val kind: String, val amount: Int)`.
+2. Define `class BankAccount(val holder: String, var balance: Int)`:
+   - `val entries = mutableListOf<Entry>()`
+   - `val isOverdrawn: Boolean get() = balance < 0`
+   - `companion object { fun starter(holder: String) = BankAccount(holder, 50) }`
+   - `fun post(entry: Entry)` that appends `entry` to `entries` and adds `entry.amount` (when `kind == "DEPOSIT"`) or subtracts `entry.amount` (when `kind == "WITHDRAW"`) from `balance`.
+   - `fun report(): String = "$holder: balance=$balance entries=${entries.size} overdrawn=$isOverdrawn"`
+3. In `main()`:
+   - Create `val acc = BankAccount.starter("Nora")`.
+   - Create `val pay = Entry("DEPOSIT", 100)` and `val bill = pay.copy(kind = "WITHDRAW", amount = 30)`.
+   - Post both to `acc` and print `acc.report()`.$cq$, $cq$Inside `post(entry: Entry)`, use `if (entry.kind == "DEPOSIT") balance += entry.amount else balance -= entry.amount`.$cq$, $cq$data class Entry(val kind: String, val amount: Int)
+
+class BankAccount(val holder: String, var balance: Int) {
+  // Add entries, isOverdrawn, companion object starter(), post(), and report()
+}
+
+fun main() {
+  val acc = BankAccount.starter("Nora")
+  // Post deposit 100 and copied withdraw 30, then print acc.report()
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints bank account report after starter, deposit, and withdraw","value":"Nora: balance=120 entries=2 overdrawn=false"},{"type":"code","name":"Uses data class, companion object, and copy()","value":"/\\bdata\\s+class\\s+Entry\\b[\\s\\S]*\\bcompanion\\s+object\\b[\\s\\S]*\\.copy\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-oop$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$kt-types-generics$cq$, $cq$Interfaces, Enums, Sealed Classes, and Generics$cq$, $cq$## Interfaces, Enums, Sealed Classes, and Generics
+- `interface` defines contracts and can include default method implementations.
+- `enum class` models a fixed set of constants with optional properties, methods, and `.entries` / `.valueOf(...)`.
+- `sealed class` restricts subclasses to a closed hierarchy so `when` can cover every state cleanly.
+- Generics (`class Box<T>`, `fun <T> firstOrDefault(...)`) write reusable, type-safe code across any type.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-interfaces$cq$, $cq$theory_practice$cq$, $cq$Interfaces and Default Methods$cq$, $cq$Kotlin **interfaces** define abstract contracts and can also provide **default method implementations**:
+```kotlin
+interface Printable {
+  fun label(): String
+  fun printLine() = println("> ${label()}")
+}
+```
+A class implements one or more interfaces with `: InterfaceA, InterfaceB` and marks overridden members with `override`.$cq$, $cq$1. Define `interface Notifier`:
+   - `fun channel(): String`
+   - Default method `fun send(message: String): String = "[${channel()}] $message"`
+2. Implement `class EmailNotifier(val address: String) : Notifier` overriding `channel()` to return `"EMAIL:$address"`.
+3. Implement `class SmsNotifier(val phone: String) : Notifier` overriding `channel()` to return `"SMS:$phone"` and overriding `send(message: String)` to return `"[SMS:$phone] ${message.uppercase()}"`.
+4. In `main()`, put both in `val notifiers: List<Notifier> = listOf(EmailNotifier("dev@cq.io"), SmsNotifier("555-0100"))` and print `n.send("Deploy complete")` for each.$cq$, $cq$Notice `EmailNotifier` inherits the default `send(...)` from `Notifier`, while `SmsNotifier` overrides `send(...)`!$cq$, $cq$interface Notifier {
+  fun channel(): String
+  fun send(message: String): String = "[${channel()}] $message"
+}
+
+// Implement EmailNotifier and SmsNotifier
+
+fun main() {
+  // Loop over listOf(EmailNotifier("dev@cq.io"), SmsNotifier("555-0100")) and print n.send("Deploy complete")
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Polymorphically dispatches default and overridden send()","value":"[EMAIL:dev@cq.io] Deploy complete\\n[SMS:555-0100] DEPLOY COMPLETE"},{"type":"code","name":"Defines interface Notifier with override classes","value":"/\\binterface\\s+Notifier\\b[\\s\\S]*\\boverride\\s+fun\\s+channel\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-enums$cq$, $cq$theory_practice$cq$, $cq$Enum Classes with Properties$cq$, $cq$In Kotlin, `enum class` constants are full objects that can hold constructor properties and methods (separated from constants by `;`):
+```kotlin
+enum class Priority(val weight: Int, val tag: String) {
+  LOW(1, "low"),
+  HIGH(3, "high");
+
+  fun isUrgent(): Boolean = weight >= 3
+}
+```
+Each constant also has `.name` and `.ordinal`, and `Priority.entries` / `Priority.valueOf("HIGH")` work out of the box.$cq$, $cq$1. Define `enum class HttpStatus(val code: Int, val label: String)`:
+   - `OK(200, "Success")`
+   - `NOT_FOUND(404, "Missing")`
+   - `ERROR(500, "Server Error");`
+   - Add `fun isSuccess(): Boolean = code in 200..299`.
+2. In `main()`:
+   - Loop over `HttpStatus.entries` and print `"${s.code} ${s.name}: ${s.label} (ok=${s.isSuccess()})"`.
+   - Look up `val parsed = HttpStatus.valueOf("NOT_FOUND")` and print `"Parsed=${parsed.code}"`.$cq$, $cq$Don't forget the semicolon `;` after the last enum entry `ERROR(500, "Server Error");` before defining `fun isSuccess()`.$cq$, $cq$enum class HttpStatus(val code: Int, val label: String) {
+  // Define OK, NOT_FOUND, ERROR and fun isSuccess()
+}
+
+fun main() {
+  // Print each entry in HttpStatus.entries, then print HttpStatus.valueOf("NOT_FOUND").code
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints all enum entries and valueOf lookup","value":"200 OK: Success (ok=true)\\n404 NOT_FOUND: Missing (ok=false)\\n500 ERROR: Server Error (ok=false)\\nParsed=404"},{"type":"code","name":"Uses enum class with entries and valueOf","value":"/\\benum\\s+class\\s+HttpStatus\\b[\\s\\S]*\\.entries\\b[\\s\\S]*\\.valueOf\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-sealed-classes$cq$, $cq$theory_practice$cq$, $cq$Sealed Classes and Exhaustive when$cq$, $cq$A `sealed class` models a **closed set of states** where each variant can carry its own data (or be a singleton `object`):
+```kotlin
+sealed class LoadState {
+  object Loading : LoadState()
+  data class Ready(val items: List<String>) : LoadState()
+  data class Failed(val reason: String) : LoadState()
+}
+```
+Paired with `when (state)` and `is` smart casts, sealed hierarchies eliminate invalid states and messy boolean flags.$cq$, $cq$1. Define `sealed class LoadState`:
+   - `object Loading : LoadState()`
+   - `data class Ready(val items: List<String>) : LoadState()`
+   - `data class Failed(val reason: String) : LoadState()`
+2. Write `fun renderState(state: LoadState): String` using `when (state)`:
+   - `is LoadState.Loading` -> `"Loading..."`
+   - `is LoadState.Ready` -> `"Loaded ${state.items.size}: ${state.items.joinToString(",")}"`
+   - `is LoadState.Failed` -> `"Error: ${state.reason}"`
+3. In `main()`, print `renderState` for `LoadState.Loading`, `LoadState.Ready(listOf("A", "B"))`, and `LoadState.Failed("Timeout")`.$cq$, $cq$Use `when (state) { is LoadState.Loading -> ... is LoadState.Ready -> ... is LoadState.Failed -> ... }`.$cq$, $cq$sealed class LoadState {
+  // Define Loading, Ready, Failed
+}
+
+fun renderState(state: LoadState): String {
+  return ""
+}
+
+fun main() {
+  println(renderState(LoadState.Loading))
+  println(renderState(LoadState.Ready(listOf("A", "B"))))
+  println(renderState(LoadState.Failed("Timeout")))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Renders all three sealed LoadState branches","value":"Loading...\\nLoaded 2: A,B\\nError: Timeout"},{"type":"code","name":"Defines sealed class and matches with when","value":"/\\bsealed\\s+class\\s+LoadState\\b[\\s\\S]*\\bwhen\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$kt-generics$cq$, $cq$theory_practice$cq$, $cq$Generic Functions and Classes$cq$, $cq$**Generics** let you write one class or function that works safely with any type `T`:
+```kotlin
+class Box<T>(val value: T) {
+  fun describe(): String = "Box($value)"
+}
+
+fun <T> firstOrDefault(items: List<T>, fallback: T): T =
+  items.firstOrNull() ?: fallback
+```$cq$, $cq$1. Define `class Stack<T>`:
+   - `private val items = mutableListOf<T>()`
+   - `fun push(item: T)` appending `item`
+   - `fun popOrNull(): T?` removing and returning the last item (or `null` if empty)
+   - `fun peekOrNull(): T?` returning `items.lastOrNull()`
+   - `fun size(): Int = items.size`
+2. Write generic function `fun <T> swapPair(p: Pair<T, T>): Pair<T, T> = Pair(p.second, p.first)`.
+3. In `main()`:
+   - Create `val stack = Stack<String>()`, push `"alpha"`, `"beta"`, pop once into `val top`, and print `"Pop=$top Peek=${stack.peekOrNull()} Size=${stack.size()}"`.
+   - Print `swapPair(10 to 20)`.$cq$, $cq$Inside `popOrNull()`, check `if (items.isEmpty()) return null`, otherwise `return items.removeAt(items.size - 1)`.$cq$, $cq$class Stack<T> {
+  // Implement push, popOrNull, peekOrNull, size
+}
+
+// Implement fun <T> swapPair
+
+fun main() {
+  // Test Stack<String> and swapPair(10 to 20)
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Runs generic Stack<String> and swapPair","value":"Pop=beta Peek=alpha Size=1\\n(20, 10)"},{"type":"expr","name":"swapPair works on strings too","value":"$call(\"swapPair\", {first:\"a\",second:\"b\"}).first === \"b\""},{"type":"code","name":"Uses generic class and generic function","value":"/\\bclass\\s+Stack\\s*<\\s*T\\s*>[\\s\\S]*\\bfun\\s*<\\s*T\\s*>\\s*swapPair/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-types-generics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$kt-errors$cq$, $cq$Exceptions and Safe Validation$cq$, $cq$## Exceptions and Safe Validation
+- `throw IllegalArgumentException("...")` signals invalid inputs; `try { ... } catch (e: Exception) { ... }` is an expression that can return a fallback value.
+- `require(cond) { "msg" }` throws `IllegalArgumentException` for invalid arguments; `check(cond) { "msg" }` throws `IllegalStateException` for invalid object state.
+- Custom exceptions extend `Exception(message)` so callers can catch specific failure types.
+- `runCatching { ... }` returns a `Result` you can handle functionally with `.getOrNull()`, `.getOrElse { ... }`, `.onSuccess { ... }`, and `.onFailure { ... }`.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-try-catch$cq$, $cq$theory_practice$cq$, $cq$Try-Catch Expressions and Throwing$cq$, $cq$In Kotlin, `try / catch` is an **expression** that returns either the last expression of the `try` block or the matching `catch` block:
+```kotlin
+val port = try {
+  raw.toInt()
+} catch (e: NumberFormatException) {
+  8080
+}
+```
+Throw errors with `throw IllegalArgumentException("Invalid port")` (Kotlin does not have checked exceptions).$cq$, $cq$1. Write `fun parsePositiveInt(raw: String): Int`:
+   - Convert `raw.trim().toInt()`
+   - If the parsed number `<= 0`, `throw IllegalArgumentException("Must be positive")`
+   - Return the number.
+2. Write `fun safePort(raw: String): Int` using a `try / catch` expression that calls `parsePositiveInt(raw)` and falls back to `8080` on `Exception`.
+3. In `main()`, print `safePort("3000")`, `safePort("-5")`, and `safePort("abc")`.$cq$, $cq$Return `try { parsePositiveInt(raw) } catch (e: Exception) { 8080 }` inside `safePort`.$cq$, $cq$fun parsePositiveInt(raw: String): Int {
+  return 0
+}
+
+fun safePort(raw: String): Int {
+  return 0
+}
+
+fun main() {
+  println(safePort("3000"))
+  println(safePort("-5"))
+  println(safePort("abc"))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Parses valid port and falls back to 8080 on errors","value":"3000\\n8080\\n8080"},{"type":"expr","name":"safePort handles other inputs","value":"$call(\"safePort\", \"9000\") === 9000 && $call(\"safePort\", \"0\") === 8080"},{"type":"code","name":"Uses try/catch expression","value":"/\\btry\\s*\\{[\\s\\S]*\\bcatch\\s*\\(/"},{"type":"code","name":"Throws IllegalArgumentException","value":"/\\bthrow\\s+IllegalArgumentException\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-require-check$cq$, $cq$theory_practice$cq$, $cq$Preconditions: require and check$cq$, $cq$Kotlin includes concise built-in precondition functions:
+- `require(condition) { "message" }` — validates **caller arguments** (throws `IllegalArgumentException`)
+- `check(condition) { "message" }` — validates **object state** (throws `IllegalStateException`)
+```kotlin
+fun reserveSeats(count: Int) {
+  require(count > 0) { "Count must be > 0" }
+}
+```$cq$, $cq$1. Define `class Deployment(val service: String)`:
+   - `var locked = false`
+   - `fun deploy(replicas: Int): String`:
+     - `require(replicas in 1..10) { "Replicas must be 1..10" }`
+     - `check(!locked) { "Deployment is locked" }`
+     - Set `locked = true` and return `"Deployed $service x$replicas"`.
+2. In `main()`:
+   - Create `val d = Deployment("auth")`.
+   - Call `d.deploy(0)` inside `try/catch (e: IllegalArgumentException)` and print `"ArgErr: ${e.message}"`.
+   - Print `d.deploy(3)`.
+   - Call `d.deploy(2)` inside `try/catch (e: IllegalStateException)` and print `"StateErr: ${e.message}"`.$cq$, $cq$Call `require(replicas in 1..10) { "Replicas must be 1..10" }` before `check(!locked) { "Deployment is locked" }`.$cq$, $cq$class Deployment(val service: String) {
+  var locked = false
+
+  fun deploy(replicas: Int): String {
+    return ""
+  }
+}
+
+fun main() {
+  val d = Deployment("auth")
+  // Test invalid replicas, valid deploy(3), and locked state error
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Enforces require and check preconditions","value":"ArgErr: Replicas must be 1..10\\nDeployed auth x3\\nStateErr: Deployment is locked"},{"type":"code","name":"Uses require and check","value":"/\\brequire\\s*\\([\\s\\S]*\\bcheck\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-runcatching$cq$, $cq$theory_practice$cq$, $cq$Functional Errors with runCatching$cq$, $cq$Instead of verbose `try / catch` blocks, `runCatching { ... }` captures either a success value or an exception into a `Result<T>`:
+```kotlin
+val res = runCatching { raw.toInt() }
+  .getOrElse { -1 }
+```
+Useful methods on `Result`: `.getOrNull()`, `.getOrDefault(fallback)`, `.getOrElse { err -> ... }`, `.onSuccess { ... }`, `.onFailure { ... }`.$cq$, $cq$Write `fun divideSafe(a: Int, b: Int): String`:
+1. Use `runCatching`:
+   - Inside `runCatching { ... }`, `require(b != 0) { "Division by zero" }` and compute `a / b`.
+2. Chain `.onSuccess { ... }` or `.fold({ "OK=$it" }, { "ERR=${it.message}" })` (or `.getOrElse`) so:
+   - Success returns `"OK=<quotient>"`
+   - Failure returns `"ERR=<message>"`
+3. In `main()`, print `divideSafe(20, 4)` and `divideSafe(20, 0)`.$cq$, $cq$`return runCatching { require(b != 0) { "Division by zero" }; a / b }.fold({ "OK=$it" }, { "ERR=${it.message}" })` is clean and concise!$cq$, $cq$fun divideSafe(a: Int, b: Int): String {
+  return ""
+}
+
+fun main() {
+  println(divideSafe(20, 4))
+  println(divideSafe(20, 0))
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints OK=5 and ERR=Division by zero","value":"OK=5\\nERR=Division by zero"},{"type":"expr","name":"divideSafe handles other pairs","value":"$call(\"divideSafe\", 15, 3) === \"OK=5\" && $call(\"divideSafe\", 7, 0) === \"ERR=Division by zero\""},{"type":"code","name":"Uses runCatching","value":"/\\brunCatching\\s*\\{/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$mastery-kt-validator$cq$, $cq$mastery$cq$, $cq$Challenge: Config Parser & Validator$cq$, $cq$Combine custom exceptions, `require`, `runCatching`, and `data class` into a **Config Parser & Validator**.$cq$, $cq$1. Define `class ConfigException(message: String) : Exception(message)`.
+2. Define `data class ServerConfig(val host: String, val port: Int)`.
+3. Write `fun parseConfig(line: String): ServerConfig`:
+   - Split `line` on `":"` into `parts`.
+   - If `parts.size != 2`, `throw ConfigException("Expected host:port")`.
+   - Clean `val host = parts[0].trim()`. If `host.isEmpty()`, `throw ConfigException("Empty host")`.
+   - Parse `port = parts[1].trim().toIntOrNull() ?: throw ConfigException("Invalid port")`.
+   - If `port !in 1..65535`, `throw ConfigException("Port out of range")`.
+   - Return `ServerConfig(host, port)`.
+4. In `main()`:
+   - Loop over `listOf("localhost:8080", "badline", ":80", "api.dev:99999")`.
+   - Wrap `parseConfig(raw)` in `runCatching { ... }`, and print `"OK: $it"` on success or `"FAIL: ${it.message}"` on failure.$cq$, $cq$Use `.onSuccess { println("OK: $it") }.onFailure { println("FAIL: ${it.message}") }` on `runCatching { parseConfig(raw) }`!$cq$, $cq$class ConfigException(message: String) : Exception(message)
+
+data class ServerConfig(val host: String, val port: Int)
+
+fun parseConfig(line: String): ServerConfig {
+  throw ConfigException("Not implemented")
+}
+
+fun main() {
+  val lines = listOf("localhost:8080", "badline", ":80", "api.dev:99999")
+  // Parse each line with runCatching and print OK / FAIL
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Validates config lines and catches custom ConfigException","value":"OK: ServerConfig(host=localhost, port=8080)\\nFAIL: Expected host:port\\nFAIL: Empty host\\nFAIL: Port out of range"},{"type":"code","name":"Defines custom ConfigException subclassing Exception","value":"/\\bclass\\s+ConfigException\\b[\\s\\S]*:\\s*Exception\\b/"},{"type":"code","name":"Uses runCatching","value":"/\\brunCatching\\b/"},{"type":"code","name":"Uses toIntOrNull","value":"/\\.toIntOrNull\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-errors$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$kt-reading$cq$, $cq$Project Reading$cq$, $cq$## Project Reading
+- In multi-file Kotlin projects, read model and domain files (`Models.kt`, `State.kt`, `Pricing.kt`, `Parser.kt`) before editing `main.kt`.
+- Look for `data class` properties, `sealed class` variants, `interface` contracts, and validation helpers (`require`, `runCatching`) you can reuse directly.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$kt-reading-1$cq$, $cq$theory_practice$cq$, $cq$Reading a Multi-File Catalog$cq$, $cq$When reading a multi-file Kotlin project, inspect model files like `Models.kt` first to understand the `data class` fields, computed properties, and helper methods available to `main.kt`.$cq$, $cq$Read `Models.kt` and `main.kt`, then complete `main.kt`:
+1. Filter `catalog` to items where `it.stock > 0` into `val available`.
+2. Sum `totalValue` across `available` using `.sumOf { it.totalValue }` into `val grandTotal`.
+3. Print `"Available: ${available.size}, Value: $grandTotal"`.$cq$, $cq$Notice `Product` in `Models.kt` already exposes the computed property `totalValue` (`price * stock`).$cq$, $cq$==> Models.kt <==
+data class Product(val name: String, val price: Int, val stock: Int) {
+  val totalValue: Int
+    get() = price * stock
+}
+
+==> main.kt <==
+val catalog = listOf(
+  Product("Keyboard", 80, 2),
+  Product("Monitor", 300, 0),
+  Product("Mouse", 40, 3)
+)
+
+fun main() {
+  // Filter in-stock products, compute grandTotal with sumOf, and print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Available: 2, Value: 280","value":"Available: 2, Value: 280"},{"type":"code","name":"Uses filter and sumOf","value":"/\\.filter\\b[\\s\\S]*\\.sumOf\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$kt-reading-2$cq$, $cq$theory_practice$cq$, $cq$Reading a Sealed State Machine$cq$, $cq$Projects often isolate domain state and reducers in a dedicated file (`State.kt`) and drive transitions from `main.kt`. Read `State.kt` first to see which sealed variants and actions exist.$cq$, $cq$Read `State.kt`, then complete `main.kt`:
+1. Start with `var state: PlayerState = PlayerState.Idle`.
+2. Apply `Action.Play("Intro")` -> `Action.Pause` -> `Action.Stop` using `reduce(state, action)`.
+3. After each transition, print `describe(state)`.$cq$, $cq$Call `state = reduce(state, action)` for each action in `listOf(Action.Play("Intro"), Action.Pause, Action.Stop)`.$cq$, $cq$==> State.kt <==
+sealed class PlayerState {
+  object Idle : PlayerState()
+  data class Playing(val track: String) : PlayerState()
+  data class Paused(val track: String) : PlayerState()
+}
+
+sealed class Action {
+  data class Play(val track: String) : Action()
+  object Pause : Action()
+  object Stop : Action()
+}
+
+fun reduce(state: PlayerState, action: Action): PlayerState = when (action) {
+  is Action.Play -> PlayerState.Playing(action.track)
+  is Action.Pause -> if (state is PlayerState.Playing) PlayerState.Paused(state.track) else state
+  is Action.Stop -> PlayerState.Idle
+}
+
+fun describe(state: PlayerState): String = when (state) {
+  is PlayerState.Idle -> "Idle"
+  is PlayerState.Playing -> "Playing: ${state.track}"
+  is PlayerState.Paused -> "Paused: ${state.track}"
+}
+
+==> main.kt <==
+fun main() {
+  var state: PlayerState = PlayerState.Idle
+  // Apply Play("Intro"), Pause, Stop and print describe(state) after each
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints Playing, Paused, and Idle states","value":"Playing: Intro\\nPaused: Intro\\nIdle"},{"type":"code","name":"Calls reduce and describe","value":"/\\breduce\\s*\\([\\s\\S]*\\bdescribe\\s*\\(/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$kt-reading-3$cq$, $cq$theory_practice$cq$, $cq$Reading a Service Interface$cq$, $cq$Interfaces decouple pricing or business rules from callers. Read `Pricing.kt` to see the `DiscountRule` contract and `CartLine` model, then implement a new rule in `main.kt`.$cq$, $cq$Read `Pricing.kt`, then complete `main.kt`:
+1. Implement `class PercentDiscount(val percent: Int) : DiscountRule` where `apply(subtotal: Int)` returns `subtotal - (subtotal * percent) / 100`.
+2. Given `lines = listOf(CartLine("Book", 50, 2), CartLine("Pen", 10, 5))`, compute `val subtotal = lines.sumOf { it.lineTotal }` (`150`).
+3. Apply `PercentDiscount(20)` and print `"Subtotal=$subtotal Final=${discount.apply(subtotal)}"`.$cq$, $cq$Notice `CartLine` in `Pricing.kt` already provides `val lineTotal: Int get() = unitPrice * qty`.$cq$, $cq$==> Pricing.kt <==
+interface DiscountRule {
+  fun apply(subtotal: Int): Int
+}
+
+data class CartLine(val item: String, val unitPrice: Int, val qty: Int) {
+  val lineTotal: Int
+    get() = unitPrice * qty
+}
+
+==> main.kt <==
+// Implement PercentDiscount : DiscountRule
+
+fun main() {
+  val lines = listOf(CartLine("Book", 50, 2), CartLine("Pen", 10, 5))
+  // Compute subtotal, apply PercentDiscount(20), and print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Applies 20% discount to 150 subtotal","value":"Subtotal=150 Final=120"},{"type":"code","name":"Implements DiscountRule interface","value":"/\\bclass\\s+PercentDiscount\\b[\\s\\S]*:\\s*DiscountRule\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$kt-reading-4$cq$, $cq$theory_practice$cq$, $cq$Reading Validation and Result Code$cq$, $cq$When a helper returns `Result<T>` via `runCatching`, read the parser module (`Parser.kt`) to see what invariants `require` enforces and what data type is returned on success.$cq$, $cq$Read `Parser.kt`, then complete `main.kt`:
+1. Call `parseUserRow(row)` for each item in `listOf("101,Ada,admin", "bad", "102, ,viewer")`.
+2. Print `"OK: ${u.id}:${u.name}:${u.role}"` on success, or `"ERR: ${e.message}"` on failure.$cq$, $cq$Use `.onSuccess { u -> ... }.onFailure { e -> ... }` on the `Result<UserRow>` returned by `parseUserRow(row)`.$cq$, $cq$==> Parser.kt <==
+data class UserRow(val id: Int, val name: String, val role: String)
+
+fun parseUserRow(csv: String): Result<UserRow> = runCatching {
+  val cols = csv.split(",")
+  require(cols.size == 3) { "Expected 3 columns" }
+  val id = cols[0].trim().toIntOrNull() ?: throw IllegalArgumentException("Invalid id")
+  val name = cols[1].trim()
+  require(name.isNotEmpty()) { "Missing name" }
+  UserRow(id, name, cols[2].trim())
+}
+
+==> main.kt <==
+fun main() {
+  val rows = listOf("101,Ada,admin", "bad", "102, ,viewer")
+  // Call parseUserRow for each row and print OK / ERR
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints parsed user and both validation errors","value":"OK: 101:Ada:admin\\nERR: Expected 3 columns\\nERR: Missing name"},{"type":"code","name":"Uses parseUserRow with onSuccess and onFailure","value":"/\\bparseUserRow\\s*\\([\\s\\S]*\\.onSuccess\\b[\\s\\S]*\\.onFailure\\b/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$kt-reading$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 9, $cq$kt-final$cq$, $cq$Final Challenges$cq$, $cq$## Final Challenges
+- Combine `data class`, `copy()`, `sealed class`, `enum class`, `interface`, `companion object`, extension functions, and `runCatching` / `try-catch` into self-contained mini-systems.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$final-kt-inventory$cq$, $cq$mastery$cq$, $cq$Challenge: Warehouse Inventory Data Class$cq$, $cq$Combine `data class` immutability, `.copy()`, computed properties, `require`, and `runCatching` into a **Warehouse Inventory** system.$cq$, $cq$1. Define `data class StockItem(val sku: String, val name: String, val qty: Int, val unitPrice: Int)`:
+   - Computed property `val totalValue: Int get() = qty * unitPrice`.
+   - `fun restock(amount: Int): StockItem` — `require(amount > 0) { "Invalid restock" }` and return `copy(qty = qty + amount)`.
+   - `fun sell(amount: Int): StockItem` — `require(amount > 0) { "Invalid qty" }`, `require(amount <= qty) { "Out of stock" }`, and return `copy(qty = qty - amount)`.
+2. In `main()`:
+   - Create `val initial = StockItem("DK-1", "Desk", 5, 120)`.
+   - Compute `val updated = initial.restock(3).sell(2)` (`qty = 6`, `totalValue = 720`).
+   - Attempt `updated.sell(20)` inside `runCatching { ... }` and print `"Error: ${it.message}"` in `.onFailure`.
+   - Compute `val diff = updated.totalValue - initial.totalValue` (`120`).
+   - Print `"Updated=${updated.qty} Initial=${initial.qty} Diff=$diff"`.$cq$, $cq$Because `StockItem` is an immutable `data class`, `restock` and `sell` return new copies via `.copy(...)`, leaving `initial.qty == 5` untouched!$cq$, $cq$data class StockItem(val sku: String, val name: String, val qty: Int, val unitPrice: Int) {
+  // Add totalValue, restock(), and sell()
+}
+
+fun main() {
+  val initial = StockItem("DK-1", "Desk", 5, 120)
+  // Restock 3, sell 2, attempt selling 20 inside runCatching, and print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches Out of stock and preserves immutable data class","value":"Error: Out of stock\\nUpdated=6 Initial=5 Diff=120"},{"type":"code","name":"Uses data class with copy()","value":"/\\bdata\\s+class\\s+StockItem\\b[\\s\\S]*\\bcopy\\s*\\(/"},{"type":"code","name":"Uses require and runCatching","value":"/\\brequire\\b[\\s\\S]*\\brunCatching\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$final-kt-command-parser$cq$, $cq$mastery$cq$, $cq$Challenge: Command Router with Sealed Classes$cq$, $cq$Combine `sealed class`, `when`, `mapOf`, and string parsing into a **Command Router**.$cq$, $cq$1. Define `sealed class Command`:
+   - `data class Set(val key: String, val value: String) : Command()`
+   - `data class Get(val key: String) : Command()`
+   - `data class Invalid(val raw: String) : Command()`
+2. Write `fun parseCommand(line: String): Command`:
+   - Split trimmed `line` on `" "`.
+   - `"SET"` with 3 parts -> `Command.Set(parts[1], parts[2])`
+   - `"GET"` with 2 parts -> `Command.Get(parts[1])`
+   - Anything else -> `Command.Invalid(line)`
+3. In `main()`:
+   - Create `val store = mutableMapOf<String, String>()`
+   - Process `listOf("SET theme dark", "GET theme", "GET lang", "NOOP")` using `when (val cmd = parseCommand(line))`:
+     - `is Command.Set`: store `cmd.key -> cmd.value` and print `"SET ${cmd.key}=${cmd.value}"`
+     - `is Command.Get`: print `"GET ${cmd.key}=${store[cmd.key] ?: "null"}"`
+     - `is Command.Invalid`: print `"ERR ${cmd.raw}"`$cq$, $cq$Note that `when (cmd)` on `parseCommand(line)` lets you access `cmd.key` and `cmd.value` directly via smart casts!$cq$, $cq$sealed class Command {
+  // Define Set, Get, Invalid
+}
+
+fun parseCommand(line: String): Command {
+  return Command.Invalid(line)
+}
+
+fun main() {
+  val store = mutableMapOf<String, String>()
+  val script = listOf("SET theme dark", "GET theme", "GET lang", "NOOP")
+  // Parse and execute each command
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Routes SET, GET, and Invalid commands","value":"SET theme=dark\\nGET theme=dark\\nGET lang=null\\nERR NOOP"},{"type":"code","name":"Uses sealed class Command and when","value":"/\\bsealed\\s+class\\s+Command\\b[\\s\\S]*\\bwhen\\s*\\(/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$final-kt-budget-ledger$cq$, $cq$mastery$cq$, $cq$Challenge: Budget Ledger with Interfaces$cq$, $cq$Combine `interface`, `enum class`, extension functions, `companion object`, and `try/catch` into a **Budget Ledger**.$cq$, $cq$1. Define `enum class TxKind { INCOME, EXPENSE }`.
+2. Define `interface Reportable { fun summary(): String }`.
+3. Define extension function `fun Int.toDollars(): String = "$$this"`.
+4. Define `class BudgetLedger(val owner: String) : Reportable`:
+   - `private val balances = mutableListOf<Pair<TxKind, Int>>()`
+   - `companion object { fun create(owner: String) = BudgetLedger(owner) }`
+   - `fun record(kind: TxKind, amount: Int)`:
+     - `require(amount > 0) { "Amount must be positive" }`
+     - Append `kind to amount` to `balances`.
+   - `fun netBalance(): Int` summing `+amount` for `TxKind.INCOME` and `-amount` for `TxKind.EXPENSE`.
+   - `override fun summary(): String = "$owner Net: ${netBalance().toDollars()} (${balances.size} tx)"`.
+5. In `main()`:
+   - Create `val ledger = BudgetLedger.create("Studio")`.
+   - Record `TxKind.INCOME` `500`, `TxKind.EXPENSE` `125`, and attempt `ledger.record(TxKind.EXPENSE, -10)` inside `try/catch (e: IllegalArgumentException)` printing `"Caught: ${e.message}"`.
+   - Print `ledger.summary()`.$cq$, $cq$Use `balances.sumOf { (kind, amt) -> if (kind == TxKind.INCOME) amt else -amt }` inside `netBalance()`!$cq$, $cq$enum class TxKind { INCOME, EXPENSE }
+
+interface Reportable {
+  fun summary(): String
+}
+
+// Add Int.toDollars() extension and class BudgetLedger : Reportable
+
+fun main() {
+  // Create ledger, record 500 income & 125 expense, catch -10 error, print summary
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches invalid amount and prints formatted net balance","value":"Caught: Amount must be positive\\nStudio Net: $375 (2 tx)"},{"type":"code","name":"Defines enum, interface, companion object, and extension","value":"/\\benum\\s+class\\s+TxKind\\b[\\s\\S]*\\binterface\\s+Reportable\\b[\\s\\S]*\\bfun\\s+Int\\.toDollars\\b[\\s\\S]*\\bcompanion\\s+object\\b/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$kt-final$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 10, $cq$kt-final-project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$## Final Project: Task Engine Package
+- Split domain models (`Models.kt`), stateful manager (`TaskStore.kt`), and entry orchestration (`main.kt`) across files.
+- Validate inputs with `require`, preserve immutability via `data class` `.copy()`, and handle errors cleanly with `try/catch`.$cq$ from public.courses where slug = $cq$kotlin-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-kt-tasks$cq$, $cq$project$cq$, $cq$Final Project: Task Engine Package$cq$, $cq$Unite everything from **Kotlin Fundamentals** into a multi-file **Task Engine Package**:
+- `Models.kt`: `Priority` enum (`LOW`, `MEDIUM`, `HIGH`), `TaskStatus` enum (`TODO`, `IN_PROGRESS`, `DONE`), `Summarizable` interface, and `TaskItem` data class with computed `isDone` and `summary()`.
+- `TaskStore.kt`: `TaskStore` class managing stateful tasks using `require` validation, `.copy(...)` updates, `.filter`, and reporting.
+- `main.kt`: Orchestrates task creation, `try/catch` error handling, status transitions, and final reporting.$cq$, $cq$Complete the three Kotlin files:
+1. `Models.kt`:
+   - `enum class Priority(val level: Int)` with `LOW(1)`, `MEDIUM(2)`, `HIGH(3)`.
+   - `enum class TaskStatus(val code: String)` with `TODO("todo")`, `IN_PROGRESS("in_progress")`, `DONE("done")`.
+   - `interface Summarizable { fun summary(): String }`.
+   - `data class TaskItem(val id: Int, val title: String, val priority: Priority, val status: TaskStatus) : Summarizable`:
+     - Computed property `val isDone: Boolean get() = status == TaskStatus.DONE`
+     - `override fun summary(): String = "[#$id] $title (P${priority.level}) - ${status.code}"`
+2. `TaskStore.kt`:
+   - `class TaskStore`:
+     - `val tasks = mutableListOf<TaskItem>()`
+     - `private var nextId = 1`
+     - `fun add(title: String, priority: Priority = Priority.MEDIUM): TaskItem`:
+       - Call `require(title.isNotBlank()) { "Title cannot be empty" }`.
+       - Create `TaskItem(nextId++, title, priority, TaskStatus.TODO)`, append to `tasks`, and return it.
+     - `fun start(id: Int): TaskItem` and `fun complete(id: Int): TaskItem`:
+       - Find task index where `tasks[i].id == id`; if missing, `throw NoSuchElementException("Task not found")`.
+       - Replace `tasks[i]` using `.copy(status = TaskStatus.IN_PROGRESS)` or `.copy(status = TaskStatus.DONE)` and return the updated `TaskItem`.
+     - `fun pending(): List<TaskItem>` returning `tasks.filter { !it.isDone }`.
+     - `fun report(): String = "Total: ${tasks.size}, Pending: ${pending().size}"`.
+3. `main.kt`:
+   - Use the top-level `val store = TaskStore()`.
+   - Inside `fun main()`:
+     - Add `"Design schema"` (`Priority.HIGH`), `"Write parser"` (`Priority.MEDIUM`), and `"Polish docs"` (`Priority.LOW`).
+     - Test `store.add("   ")` inside `try / catch (e: IllegalArgumentException)` and print `"Caught: ${e.message}"`.
+     - Call `store.start(2)` and `store.complete(1)`.
+     - Print `store.report()`, then print `task.summary()` for every task in `store.tasks`.$cq$, $cq$Because `TaskItem` is an immutable `data class`, update an item in `tasks` by replacing the slot with `tasks[i] = tasks[i].copy(status = ...)`.$cq$, $cq$==> main.kt <==
+val store = TaskStore()
+
+fun main() {
+  // Add 3 tasks, catch empty title error, start task 2, complete task 1, and print report + summaries
+}
+
+==> Models.kt <==
+enum class Priority(val level: Int) {
+  LOW(1), MEDIUM(2), HIGH(3)
+}
+
+enum class TaskStatus(val code: String) {
+  TODO("todo"), IN_PROGRESS("in_progress"), DONE("done")
+}
+
+interface Summarizable {
+  fun summary(): String
+}
+
+// Implement data class TaskItem(...) : Summarizable
+
+==> TaskStore.kt <==
+class TaskStore {
+  val tasks = mutableListOf<TaskItem>()
+  private var nextId = 1
+
+  // Implement add, start, complete, pending, and report
+}$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Catches empty title, updates statuses, and prints full report","value":"Caught: Title cannot be empty\\nTotal: 3, Pending: 2\\n[#1] Design schema (P3) - done\\n[#2] Write parser (P2) - in_progress\\n[#3] Polish docs (P1) - todo"},{"type":"expr","name":"Stores 3 tasks with 2 pending","value":"$var(\"store\").tasks.length === 3 && $var(\"store\").tasks[0].status === \"TaskStatus.DONE\" && $var(\"store\").tasks[1].status === \"TaskStatus.IN_PROGRESS\""},{"type":"code","name":"Defines interface Summarizable","value":"/\\binterface\\s+Summarizable\\b/"},{"type":"code","name":"Defines data class TaskItem","value":"/\\bdata\\s+class\\s+TaskItem\\b/"},{"type":"code","name":"Validates blank title with require","value":"/\\brequire\\s*\\(/"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$kt-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 2, $cq$kotlin-intermediate$cq$, $cq$Intermediate Kotlin$cq$, $cq$Coroutines, Flow, Gradle project structure, JUnit testing, and Kotlin Multiplatform foundations.$cq$, $cq$kotlin$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$kotlin$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 3, $cq$kotlin-advanced$cq$, $cq$Advanced Kotlin$cq$, $cq$Type-safe DSL builders, inline & value classes, reified generics, and structured concurrency.$cq$, $cq$kotlin$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$kotlin$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$kotlin-expert$cq$, $cq$Expert Kotlin$cq$, $cq$Ktor backends, Jetpack Compose architecture, compiler plugins, and production JVM performance.$cq$, $cq$kotlin$cq$, $cq$expert$cq$ from public.paths where slug = $cq$kotlin$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$complete_lessons$cq$, $cq$Complete 3 lessons$cq$, 3, 15, 5, 1)
 on conflict (code) do update set title = excluded.title, target = excluded.target, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward, position = excluded.position;
 insert into public.missions (code, title, target, xp_reward, gem_reward, position) values ($cq$earn_xp$cq$, $cq$Earn 50 XP$cq$, 50, 10, 5, 2)

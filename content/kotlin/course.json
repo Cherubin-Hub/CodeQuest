@@ -1,0 +1,141 @@
+{
+  "path": {
+    "slug": "kotlin",
+    "title": "Kotlin",
+    "description": "Write expressive, null-safe Kotlin: val/var, when expressions, collections, lambdas, data classes, sealed hierarchies, interfaces, generics, and safe error handling."
+  },
+  "language": "kotlin",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "kotlin-fundamentals",
+      "title": "Kotlin Fundamentals",
+      "description": "Null safety, when expressions, collections, lambdas & scope functions, data classes, sealed classes & generics, error handling, project reading, and a multi-file Task Engine.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "kt-intro",
+          "title": "Introduction",
+          "lessons": [
+            "kt-hello",
+            "kt-val-var",
+            "kt-strings-templates"
+          ]
+        },
+        {
+          "slug": "kt-flow-null",
+          "title": "Control Flow and Null Safety",
+          "lessons": [
+            "kt-if-ranges",
+            "kt-when-loops",
+            "kt-null-safety",
+            "kt-type-checks",
+            "mastery-kt-access"
+          ]
+        },
+        {
+          "slug": "kt-collections",
+          "title": "Collections and Pairs",
+          "lessons": [
+            "kt-lists",
+            "kt-sets-maps",
+            "kt-pairs-destructuring",
+            "recap-kt-collections"
+          ]
+        },
+        {
+          "slug": "kt-functions",
+          "title": "Functions and Lambdas",
+          "lessons": [
+            "kt-functions",
+            "kt-lambdas",
+            "kt-collection-ops",
+            "kt-scope-extensions",
+            "mastery-kt-pipeline"
+          ]
+        },
+        {
+          "slug": "kt-oop",
+          "title": "Classes, Data Classes, and Objects",
+          "lessons": [
+            "kt-classes-init",
+            "kt-data-classes",
+            "kt-inheritance-props",
+            "kt-objects-singletons",
+            "recap-kt-oop"
+          ]
+        },
+        {
+          "slug": "kt-types-generics",
+          "title": "Interfaces, Enums, Sealed Classes, and Generics",
+          "lessons": [
+            "kt-interfaces",
+            "kt-enums",
+            "kt-sealed-classes",
+            "kt-generics"
+          ]
+        },
+        {
+          "slug": "kt-errors",
+          "title": "Exceptions and Safe Validation",
+          "lessons": [
+            "kt-try-catch",
+            "kt-require-check",
+            "kt-runcatching",
+            "mastery-kt-validator"
+          ]
+        },
+        {
+          "slug": "kt-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "kt-reading-1",
+            "kt-reading-2",
+            "kt-reading-3",
+            "kt-reading-4"
+          ]
+        },
+        {
+          "slug": "kt-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-kt-inventory",
+            "final-kt-command-parser",
+            "final-kt-budget-ledger"
+          ]
+        },
+        {
+          "slug": "kt-final-project",
+          "title": "Final Project: Task Engine Package",
+          "lessons": [
+            "project-kt-tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "kotlin-intermediate",
+      "title": "Intermediate Kotlin",
+      "description": "Coroutines, Flow, Gradle project structure, JUnit testing, and Kotlin Multiplatform foundations.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "kotlin-advanced",
+      "title": "Advanced Kotlin",
+      "description": "Type-safe DSL builders, inline & value classes, reified generics, and structured concurrency.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "kotlin-expert",
+      "title": "Expert Kotlin",
+      "description": "Ktor backends, Jetpack Compose architecture, compiler plugins, and production JVM performance.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

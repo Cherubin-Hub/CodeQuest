@@ -58,6 +58,7 @@ export const JOURNEY_ICONS: Record<string, string> = {
   flutter: "🦋",
   swift: "🦅",
   swiftui: "📲",
+  kotlin: "💎",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -115,7 +116,7 @@ export const SECTIONS: CatalogSection[] = [
       { slug: "csharp", title: "C#", badge: "C#", color: "#68217a" },
       { slug: "go", title: "Go", badge: "Go", color: "#00add8" },
       { slug: "ruby", title: "Ruby", badge: "Rb", color: "#cc342d" },
-      { slug: "kotlin", title: "Kotlin", badge: "K", color: "#7f52ff" },
+      { slug: "kotlin", title: "Kotlin", badge: "K", color: "#7f52ff", available: true, journey: "kotlin" },
       { slug: "lua", title: "Lua", badge: "Lua", color: "#000080" },
     ],
   },
