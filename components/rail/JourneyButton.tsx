@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Terminal } from "lucide-react";
 import { setJourney } from "@/app/actions";
 import type { JourneySummary } from "@/lib/data";
-import { JOURNEY_ICONS } from "@/lib/catalog";
+import { JOURNEY_ICONS, journeyTopic } from "@/lib/catalog";
+import { TechLogo } from "@/components/journeys/TechLogo";
 import { StatPopover } from "./StatPopover";
 import { levelInfo } from "@/lib/levels";
 
@@ -16,7 +17,9 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
       triggerClassName="text-primary"
       panelClassName="w-[310px] p-4"
       trigger={
-        current.slug !== "software-engineer" && JOURNEY_ICONS[current.slug] ? (
+        journeyTopic(current.slug) ? (
+          <TechLogo topic={journeyTopic(current.slug)!} size={24} />
+        ) : current.slug !== "software-engineer" && JOURNEY_ICONS[current.slug] ? (
           <span className="text-lg leading-none" aria-hidden>
             {JOURNEY_ICONS[current.slug]}
           </span>
@@ -32,11 +35,10 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
           <Link
             href="/"
             onClick={close}
-            className="mt-3 flex items-center gap-3 rounded-xl border border-line-2 bg-card-2 p-3 transition-colors hover:border-primary/60"
+            className="tech-card mt-3 flex items-center gap-3 rounded-xl border border-line-2 bg-card-2 p-3"
+            style={{ "--brand": journeyTopic(current.slug)?.color } as React.CSSProperties}
           >
-            <span className="text-3xl leading-none" aria-hidden>
-              {JOURNEY_ICONS[current.slug] ?? "📘"}
-            </span>
+            <JourneyIcon slug={current.slug} size={40} />
             <span className="min-w-0 flex-1">
               <span className="block font-extrabold">{current.title}</span>
               <span className="block truncate text-xs text-muted">
@@ -55,11 +57,10 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
                   <form action={setJourney.bind(null, j.slug)}>
                     <button
                       type="submit"
-                      className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-card-2"
+                      className="tech-card flex w-full items-center gap-3 rounded-lg border border-transparent px-2 py-1.5 text-left hover:bg-card-2"
+                      style={{ "--brand": journeyTopic(j.slug)?.color } as React.CSSProperties}
                     >
-                      <span className="text-2xl leading-none" aria-hidden>
-                        {JOURNEY_ICONS[j.slug] ?? "📘"}
-                      </span>
+                      <JourneyIcon slug={j.slug} size={32} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-extrabold">{j.title}</span>
                         <span className="block text-xs text-muted">
@@ -83,5 +84,15 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
         </>
       )}
     </StatPopover>
+  );
+}
+
+function JourneyIcon({ slug, size }: { slug: string; size: number }) {
+  const topic = journeyTopic(slug);
+  if (topic) return <TechLogo topic={topic} size={size} />;
+  return (
+    <span className="leading-none" style={{ fontSize: size * 0.75 }} aria-hidden>
+      {JOURNEY_ICONS[slug] ?? "📘"}
+    </span>
   );
 }

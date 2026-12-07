@@ -423,3 +423,77 @@ body {
   .qr-rise, .qr-pop, .qr-popover, .qr-ring-fg, .ld-hop, .ld-shadow, .ld-orbit, .ld-wave, .ld-stripes, .ld-progress, .sk::after { animation: none; }
   .qr-draw { stroke-dashoffset: 0; }
 }
+
+/* ---------------------------------------------------------------------------
+   Journeys catalog: logo tiles and card hover animations.
+   .tech-card = a topic or learning-path card; .tech-tile = its logo tile (TechLogo).
+   --------------------------------------------------------------------------- */
+.tech-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.tech-card::after {
+  /* light sweep that crosses the card on hover */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.09), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  opacity: 0;
+}
+.tech-card:hover,
+.tech-card:focus-visible,
+.tech-card:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--brand, var(--color-primary)) 70%, transparent);
+  box-shadow: 0 7px 0 0 rgb(0 0 0 / 0.35), 0 10px 26px -10px color-mix(in srgb, var(--brand, var(--color-primary)) 65%, transparent);
+}
+.tech-card:hover::after { animation: tech-sweep 0.75s ease-out; }
+.tech-card:active { transform: translateY(1px); box-shadow: 0 1px 0 0 rgb(0 0 0 / 0.35); }
+
+.tech-tile {
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgb(255 255 255 / 0.16), transparent 55%),
+    linear-gradient(150deg, color-mix(in srgb, var(--brand) 34%, var(--color-card)), color-mix(in srgb, var(--brand) 12%, var(--color-card)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent), 0 3px 0 0 color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.6));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+.tech-tile.solid {
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgb(255 255 255 / 0.28), transparent 55%),
+    linear-gradient(150deg, var(--brand), color-mix(in srgb, var(--brand) 70%, #000));
+}
+.tech-tile.light {
+  background:
+    radial-gradient(120% 90% at 30% 15%, #fff, transparent 60%),
+    linear-gradient(150deg, #f4f6fa, #d9dee7);
+}
+.tech-logo { filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tech-logo.mono { filter: brightness(0) invert(1) drop-shadow(0 2px 2px rgb(0 0 0 / 0.35)); }
+
+.tech-card:hover .tech-tile,
+.tech-card:focus-visible .tech-tile,
+.tech-card:focus-within .tech-tile {
+  transform: rotate(-7deg) scale(1.1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 70%, transparent), 0 6px 14px -4px color-mix(in srgb, var(--brand) 80%, transparent);
+}
+.tech-card:hover .tech-logo { animation: tech-wiggle 0.6s ease-in-out; }
+
+/* Learning paths: the emoji hops and the technology logos fan out. */
+.tech-card .path-emoji { display: inline-block; transition: transform 0.3s ease; }
+.tech-card:hover .path-emoji { animation: tech-hop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tech-stack > * { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--n, 0) * 40ms); }
+.tech-card:hover .tech-stack > * { transform: translateY(-3px) translateX(calc(var(--n, 0) * 3px)); }
+
+@keyframes tech-sweep { from { left: -60%; opacity: 1 } to { left: 130%; opacity: 1 } }
+@keyframes tech-wiggle { 0%, 100% { transform: rotate(0) scale(1) } 30% { transform: rotate(8deg) scale(1.08) } 60% { transform: rotate(-5deg) scale(1.04) } }
+@keyframes tech-hop { 0% { transform: translateY(0) scale(1) } 35% { transform: translateY(-9px) scale(1.12) rotate(-6deg) } 65% { transform: translateY(0) scale(0.96) } 100% { transform: translateY(0) scale(1) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-card, .tech-tile, .tech-logo, .tech-stack > * { transition: border-color 0.2s ease; }
+  .tech-card:hover, .tech-card:focus-within, .tech-card:hover .tech-tile, .tech-card:focus-within .tech-tile, .tech-card:hover .tech-stack > * { transform: none; }
+  .tech-card:hover::after, .tech-card:hover .tech-logo, .tech-card:hover .path-emoji { animation: none; }
+}
