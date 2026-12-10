@@ -1,0 +1,98 @@
+{
+  "path": {
+    "slug": "power-bi",
+    "title": "Power BI",
+    "description": "Model data and write DAX like a Power BI pro: star schemas and relationships, calculated columns vs measures, filter context, CALCULATE, iterators, variables, ranking, DAX queries, and time intelligence."
+  },
+  "language": "powerbi",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "pbi-fundamentals",
+      "title": "Power BI Fundamentals",
+      "description": "Power Query, model and report; star schemas and relationships; calculated columns vs measures; aggregations; filter context and CALCULATE; iterators, logic and variables; DAX queries and ranking; time intelligence; project reading; and a complete sales dashboard model.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "pbi-intro",
+          "title": "Introduction",
+          "lessons": ["pbi-what-is-power-bi", "pbi-dax-syntax", "pbi-evaluate-queries"]
+        },
+        {
+          "slug": "pbi-model",
+          "title": "Star Schemas and Relationships",
+          "lessons": ["pbi-star-schema", "pbi-filter-direction", "pbi-related", "mastery-pbi-model"]
+        },
+        {
+          "slug": "pbi-columns-measures",
+          "title": "Calculated Columns vs Measures",
+          "lessons": ["pbi-calculated-columns", "pbi-measures", "recap-pbi-column-vs-measure"]
+        },
+        {
+          "slug": "pbi-aggregations",
+          "title": "Aggregations",
+          "lessons": ["pbi-sum-average", "pbi-count-functions", "pbi-divide-blank", "mastery-pbi-kpis"]
+        },
+        {
+          "slug": "pbi-filter-context",
+          "title": "Filter Context and CALCULATE",
+          "lessons": ["pbi-filter-context", "pbi-values-selectedvalue", "pbi-calculate-basics", "pbi-all-removefilters", "pbi-allexcept-keepfilters", "mastery-pbi-share"]
+        },
+        {
+          "slug": "pbi-iterators-logic",
+          "title": "Iterators, Logic and Variables",
+          "lessons": ["pbi-sumx", "pbi-iterator-family", "pbi-context-transition", "pbi-if-switch", "pbi-variables", "recap-pbi-segments"]
+        },
+        {
+          "slug": "pbi-tables-ranking",
+          "title": "Tables, Queries and Ranking",
+          "lessons": ["pbi-summarizecolumns", "pbi-addcolumns-selectcolumns", "pbi-topn-rankx", "mastery-pbi-leaderboard"]
+        },
+        {
+          "slug": "pbi-time",
+          "title": "Time Intelligence",
+          "lessons": ["pbi-date-table", "pbi-ytd", "pbi-prior-year", "mastery-pbi-trends"]
+        },
+        {
+          "slug": "pbi-reading",
+          "title": "Project Reading",
+          "lessons": ["pbi-reading-1", "pbi-reading-2", "pbi-reading-3"]
+        },
+        {
+          "slug": "pbi-final",
+          "title": "Final Challenges",
+          "lessons": ["final-pbi-category-report", "final-pbi-customer-insights", "final-pbi-monthly-trend"]
+        },
+        {
+          "slug": "pbi-final-project",
+          "title": "Final Project: Sales Dashboard Model",
+          "lessons": ["project-pbi-sales-dashboard"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "pbi-intermediate",
+      "title": "Intermediate Power BI",
+      "description": "Power Query M transformations, role-playing dates with USERELATIONSHIP, many-to-many and bidirectional relationships, calculation groups, field parameters, and what-if analysis.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "pbi-advanced",
+      "title": "Advanced Power BI",
+      "description": "Expanded tables and filter propagation in depth, ALLSELECTED and shadow filter contexts, fiscal calendars and semi-additive measures, row-level security, and incremental refresh.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "pbi-expert",
+      "title": "Expert Power BI",
+      "description": "VertiPaq storage and compression, DAX query plans and performance tuning, composite models and aggregations, DirectQuery design, and enterprise deployment with pipelines and XMLA endpoints.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

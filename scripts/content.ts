@@ -36,9 +36,9 @@ import { LEVEL_KEYS, type LevelKey } from "../lib/levels.ts";
 const contentRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** Journey folders, relative to /content. Add a folder here to ship a new journey. */
-export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind", "php", "django", "aspnet", "terminal", "powershell", "git", "docker", "kubernetes", "dart", "flutter", "swift", "swiftui", "kotlin", "java", "csharp", "go", "ruby", "lua"];
+export const JOURNEY_DIRS = ["", "python", "sql", "react", "typescript", "react-native", "html-css", "nodejs", "nextjs", "angular", "vue", "tailwind", "php", "django", "aspnet", "terminal", "powershell", "git", "docker", "kubernetes", "dart", "flutter", "swift", "swiftui", "kotlin", "java", "csharp", "go", "ruby", "lua", "postgresql", "r", "excel", "power-bi", "machine-learning", "ai-prompts", "ai-engineering", "pyspark"];
 
-export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin" | "java" | "csharp" | "go" | "ruby" | "lua";
+export type Language = "javascript" | "python" | "sql" | "react" | "typescript" | "react-native" | "html" | "tailwind" | "node" | "nextjs" | "angular" | "vue" | "php" | "django" | "aspnet" | "terminal" | "powershell" | "git" | "docker" | "kubernetes" | "dart" | "flutter" | "swift" | "swiftui" | "kotlin" | "java" | "csharp" | "go" | "ruby" | "lua" | "postgresql" | "r" | "excel" | "powerbi" | "prompt";
 
 export type Lesson = {
   slug: string;

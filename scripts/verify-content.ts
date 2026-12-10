@@ -30,11 +30,14 @@
 //      npm run content:verify -- --path go a b         (only these lessons from content/go)
 //      npm run content:verify -- --path ruby a b       (only these lessons from content/ruby)
 //      npm run content:verify -- --path lua a b        (only these lessons from content/lua)
+//      npm run content:verify -- --path postgresql a b (likewise for postgresql, r, excel, power-bi,
+//                                                       machine-learning, ai-prompts, ai-engineering, pyspark)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { RUNNER_SOURCE, type RunResult, type LessonTest } from "../lib/runner/harness.ts";
 import { PY_RUNNER } from "../lib/runner/pyHarness.ts";
+import { pyModulesSetup } from "../lib/runner/pyModules.ts";
 import { SQL_RUNNER } from "../lib/runner/sqlHarness.ts";
 import { REACT_RUNNER } from "../lib/runner/reactHarness.ts";
 import { compileReact } from "../lib/runner/compileReact.ts";
@@ -66,6 +69,7 @@ import { LUA_RUNNER } from "../lib/runner/luaHarness.ts";
 import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
+import { getExtraRunner } from "./runners/extra.ts";
 import { checkLevels, loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
 
 type Runner = (code: string, tests: LessonTest[], setup: string) => RunResult | Promise<RunResult>;
@@ -98,9 +102,10 @@ async function getPyRunner(): Promise<Runner> {
   if (pyRunner) return pyRunner;
   const py = (await getPyodideInstance()) as { runPython: (s: string) => void; globals: { get: (k: string) => unknown } };
   py.runPython(PY_RUNNER);
-  const run = py.globals.get("__cq_run") as (code: string, tests: string) => string;
-  pyRunner = (code, tests) => {
-    const r = JSON.parse(run(code, JSON.stringify(tests)));
+  py.runPython(pyModulesSetup());
+  const run = py.globals.get("__cq_run") as (code: string, tests: string, setup: string) => string;
+  pyRunner = (code, tests, setup) => {
+    const r = JSON.parse(run(code, JSON.stringify(tests), setup));
     return { ...r, error: r.error ?? undefined };
   };
   return pyRunner;
@@ -415,7 +420,8 @@ if (!args.length) {
 }
 for (const { lesson: l, language } of items) {
   const run =
-    language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "dart" ? getDartRunner() : language === "flutter" ? getFlutterRunner() : language === "swift" ? getSwiftRunner() : language === "swiftui" ? getSwiftuiRunner() : language === "kotlin" ? getKotlinRunner() : language === "java" ? getJavaRunner() : language === "csharp" ? getCsharpRunner() : language === "go" ? getGoRunner() : language === "ruby" ? getRubyRunner() : language === "lua" ? getLuaRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs;
+    (await getExtraRunner(language)) ??
+    (language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "dart" ? getDartRunner() : language === "flutter" ? getFlutterRunner() : language === "swift" ? getSwiftRunner() : language === "swiftui" ? getSwiftuiRunner() : language === "kotlin" ? getKotlinRunner() : language === "java" ? getJavaRunner() : language === "csharp" ? getCsharpRunner() : language === "go" ? getGoRunner() : language === "ruby" ? getRubyRunner() : language === "lua" ? getLuaRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs);
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {

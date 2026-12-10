@@ -1,5 +1,6 @@
 import type { LessonTest, RunResult } from "./harness";
 import { PY_RUNNER } from "./pyHarness";
+import { pyModulesSetup } from "./pyModules";
 
 /** Keep in sync with the `pyodide` devDependency used by the content checker. */
 export const PYODIDE_VERSION = "314.0.8";
@@ -16,6 +17,7 @@ var ready = import(${JSON.stringify(PYODIDE_URL + "pyodide.mjs")}).then(function
   return m.loadPyodide({ indexURL: ${JSON.stringify(PYODIDE_URL)} });
 }).then(function (py) {
   py.runPython(${JSON.stringify(PY_RUNNER)});
+  py.runPython(${JSON.stringify(pyModulesSetup())});
   var block = ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "indexedDB", "caches", "BroadcastChannel"];
   for (var i = 0; i < block.length; i++) {
     try { Object.defineProperty(self, block[i], { value: undefined, configurable: false, writable: false }); } catch (e) {}
@@ -29,7 +31,7 @@ self.onmessage = function (e) {
   ready.then(function (py) {
     var run = py.globals.get("__cq_run");
     var json;
-    try { json = run(e.data.code, JSON.stringify(e.data.tests)); }
+    try { json = run(e.data.code, JSON.stringify(e.data.tests), e.data.setup || ""); }
     catch (err) { json = JSON.stringify({ logs: [], error: String(err), results: [] }); }
     finally { run.destroy(); }
     self.postMessage({ type: "result", result: JSON.parse(json) });
@@ -65,8 +67,8 @@ export function warmUpPython() {
   if (typeof window !== "undefined") getWorker();
 }
 
-/** Runs learner Python code in a sandboxed Pyodide worker with a timeout. */
-export function runPython(code: string, tests: LessonTest[]): Promise<RunResult> {
+/** Runs learner Python code (after the lesson's hidden setup, if any) in a sandboxed Pyodide worker with a timeout. */
+export function runPython(code: string, tests: LessonTest[], setup = ""): Promise<RunResult> {
   return new Promise((resolve) => {
     const w = getWorker();
     const wasReady = workerReady;
@@ -103,6 +105,6 @@ export function runPython(code: string, tests: LessonTest[]): Promise<RunResult>
     }
     w.addEventListener("message", onMessage);
     w.addEventListener("error", onError, { once: true });
-    w.postMessage({ code, tests });
+    w.postMessage({ code, tests, setup });
   });
 }

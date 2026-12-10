@@ -1,0 +1,103 @@
+{
+  "path": {
+    "slug": "machine-learning",
+    "title": "Machine Learning",
+    "description": "Build machine learning from scratch in plain Python: datasets and splits, scaling and encoding, k-nearest neighbours, linear and logistic regression, evaluation metrics, cross-validation, decision stumps, k-means, and responsible ML."
+  },
+  "language": "python",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "ml-fundamentals",
+      "title": "Machine Learning Fundamentals",
+      "description": "Learn how models learn by coding them yourself: features and labels, train/test splits, standardization and one-hot encoding, k-NN, linear and logistic regression, confusion matrices and F1, overfitting and k-fold cross-validation, Gini impurity, k-means, data leakage, and an end-to-end classifier pipeline.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "ml-intro",
+          "title": "Introduction",
+          "lessons": ["ml-what-is-ml", "ml-features-labels", "ml-train-vs-inference"]
+        },
+        {
+          "slug": "ml-data",
+          "title": "Datasets and Splitting",
+          "lessons": ["ml-dataset-rows", "ml-train-test-split", "mastery-ml-data-prep"]
+        },
+        {
+          "slug": "ml-preprocessing",
+          "title": "Preprocessing Features",
+          "lessons": ["ml-mean-variance", "ml-scaling", "ml-one-hot", "recap-ml-preprocess"]
+        },
+        {
+          "slug": "ml-knn",
+          "title": "Distances and k-Nearest Neighbours",
+          "lessons": ["ml-distance-metrics", "ml-knn-classify", "mastery-ml-knn"]
+        },
+        {
+          "slug": "ml-linear",
+          "title": "Linear Regression",
+          "lessons": ["ml-line-mse", "ml-least-squares", "ml-gradient-descent", "mastery-ml-house-prices"]
+        },
+        {
+          "slug": "ml-logistic",
+          "title": "Logistic Regression",
+          "lessons": ["ml-sigmoid", "ml-log-loss", "ml-decision-threshold", "recap-ml-logistic"]
+        },
+        {
+          "slug": "ml-evaluation",
+          "title": "Evaluating Classifiers",
+          "lessons": ["ml-confusion-matrix", "ml-precision-recall-f1", "ml-imbalanced-accuracy", "mastery-ml-eval-report"]
+        },
+        {
+          "slug": "ml-generalization",
+          "title": "Overfitting, Validation, and Responsible ML",
+          "lessons": ["ml-overfitting", "ml-kfold-cv", "ml-data-leakage", "ml-responsible-ml"]
+        },
+        {
+          "slug": "ml-trees-clusters",
+          "title": "Decision Stumps and k-Means",
+          "lessons": ["ml-gini-impurity", "ml-decision-stump", "ml-kmeans", "mastery-ml-kmeans"]
+        },
+        {
+          "slug": "ml-reading",
+          "title": "Project Reading",
+          "lessons": ["ml-reading-leakage", "ml-reading-metric", "ml-reading-training-loop"]
+        },
+        {
+          "slug": "ml-final",
+          "title": "Final Challenges",
+          "lessons": ["final-ml-spam-filter", "final-ml-best-threshold", "final-ml-choose-k"]
+        },
+        {
+          "slug": "ml-final-project",
+          "title": "Final Project: Student Pass Predictor",
+          "lessons": ["project-ml-pipeline"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "ml-intermediate",
+      "title": "Intermediate Machine Learning",
+      "description": "Move to NumPy, pandas, and scikit-learn: Pipelines and ColumnTransformer, regularized regression, decision trees and random forests, gradient boosting, and hyperparameter search.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "ml-advanced",
+      "title": "Advanced Machine Learning",
+      "description": "Neural networks and backpropagation, PyTorch training loops, embeddings, handling imbalanced and time-series data, and model interpretability with SHAP.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "ml-expert",
+      "title": "Expert Machine Learning",
+      "description": "Production ML: feature stores, experiment tracking, model serving and monitoring, drift detection, fairness audits, and MLOps pipelines at scale.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

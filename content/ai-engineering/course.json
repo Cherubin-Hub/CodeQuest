@@ -1,0 +1,149 @@
+{
+  "path": {
+    "slug": "ai-engineering",
+    "title": "AI Engineering",
+    "description": "Build real applications on LLMs with the Claude API and the Anthropic Python SDK: requests and responses, chat state, tokens and cost, streaming, tool use and agent loops, structured outputs, retrieval-augmented generation, prompt caching, retries, evaluation, and guardrails."
+  },
+  "language": "python",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "aie-fundamentals",
+      "title": "AI Engineering Fundamentals",
+      "description": "Call Claude from Python, keep chat state, control tokens, cost and models, stream replies, run tool loops, get structured JSON, ground answers with retrieval, handle errors and caching, and measure quality with evals and guardrails, ending with a support desk assistant.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "aie-intro",
+          "title": "Introduction",
+          "lessons": [
+            "aie-first-request",
+            "aie-tokens-context",
+            "aie-stateless"
+          ]
+        },
+        {
+          "slug": "aie-messages",
+          "title": "Messages and Responses",
+          "lessons": [
+            "aie-reading-responses",
+            "aie-system-prompts",
+            "aie-multi-turn",
+            "mastery-aie-chat-session"
+          ]
+        },
+        {
+          "slug": "aie-cost",
+          "title": "Usage, Limits and Models",
+          "lessons": [
+            "aie-usage-cost",
+            "aie-stop-reasons",
+            "aie-model-choice",
+            "aie-streaming",
+            "recap-aie-budget"
+          ]
+        },
+        {
+          "slug": "aie-tools",
+          "title": "Tool Use",
+          "lessons": [
+            "aie-tool-define",
+            "aie-tool-loop",
+            "aie-parallel-tools",
+            "aie-tool-errors",
+            "mastery-aie-agent-loop"
+          ]
+        },
+        {
+          "slug": "aie-structured",
+          "title": "Structured Outputs and Prompt Templates",
+          "lessons": [
+            "aie-json-output",
+            "aie-prompt-templates",
+            "recap-aie-ticket-triage"
+          ]
+        },
+        {
+          "slug": "aie-rag",
+          "title": "Retrieval-Augmented Generation",
+          "lessons": [
+            "aie-chunking",
+            "aie-keyword-retrieval",
+            "aie-rag-prompt",
+            "mastery-aie-rag-sources"
+          ]
+        },
+        {
+          "slug": "aie-production",
+          "title": "Caching, Errors and Retries",
+          "lessons": [
+            "aie-prompt-caching",
+            "aie-error-handling",
+            "aie-retries-backoff",
+            "recap-aie-resilient-ask"
+          ]
+        },
+        {
+          "slug": "aie-quality",
+          "title": "Evaluation and Guardrails",
+          "lessons": [
+            "aie-eval-harness",
+            "aie-eval-graders",
+            "aie-guardrails",
+            "mastery-aie-guarded-refunds"
+          ]
+        },
+        {
+          "slug": "aie-reading",
+          "title": "Project Reading",
+          "lessons": [
+            "aie-reading-1",
+            "aie-reading-2",
+            "aie-reading-3",
+            "aie-reading-4"
+          ]
+        },
+        {
+          "slug": "aie-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-aie-router",
+            "final-aie-summarizer",
+            "final-aie-invoices"
+          ]
+        },
+        {
+          "slug": "aie-final-project",
+          "title": "Final Project: Support Desk Assistant",
+          "lessons": [
+            "project-aie-support-desk"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "aie-intermediate",
+      "title": "Intermediate AI Engineering",
+      "description": "Async clients and concurrency, the Batches API, vision and PDF inputs, embeddings-based retrieval with vector stores, citations, and conversation memory strategies.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "aie-advanced",
+      "title": "Advanced AI Engineering",
+      "description": "Agent architectures and orchestration, MCP servers and connectors, server tools like web search and code execution, adaptive thinking and effort tuning, and LLM-as-judge evaluation pipelines.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "aie-expert",
+      "title": "Expert AI Engineering",
+      "description": "Production LLM platforms: observability and tracing, cost and latency optimisation at scale, red-teaming and safety systems, multi-agent systems, and continuous evaluation in CI.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

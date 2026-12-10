@@ -1,0 +1,98 @@
+{
+  "path": {
+    "slug": "pyspark",
+    "title": "PySpark",
+    "description": "Process big data with Apache Spark from Python: SparkSession, DataFrames and schemas, column expressions, aggregations, joins, missing data, Spark SQL, window functions, reading files, and RDD basics."
+  },
+  "language": "python",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "ps-fundamentals",
+      "title": "PySpark Fundamentals",
+      "description": "Lazy evaluation and partitions, DataFrames and schemas, selecting and filtering, column expressions, aggregations, joins and missing data, Spark SQL and window functions, reading files and RDDs, project reading, and a Sales ETL pipeline.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "ps-spark-intro",
+          "title": "Introduction",
+          "lessons": ["ps-hello-spark", "ps-lazy-evaluation", "ps-partitions"]
+        },
+        {
+          "slug": "ps-dataframes",
+          "title": "Creating DataFrames and Schemas",
+          "lessons": ["ps-create-df", "ps-print-schema", "ps-explicit-schema", "mastery-ps-rows"]
+        },
+        {
+          "slug": "ps-select-filter",
+          "title": "Selecting and Filtering",
+          "lessons": ["ps-select", "ps-filter", "ps-conditions", "mastery-ps-catalog-search"]
+        },
+        {
+          "slug": "ps-columns",
+          "title": "Columns and Expressions",
+          "lessons": ["ps-column-expressions", "ps-add-rename-drop", "ps-when-otherwise", "ps-string-functions"]
+        },
+        {
+          "slug": "ps-sort-agg",
+          "title": "Sorting and Aggregations",
+          "lessons": ["ps-sort-limit", "ps-groupby", "ps-agg-functions", "mastery-ps-sales-summary"]
+        },
+        {
+          "slug": "ps-joins",
+          "title": "Joins and Missing Data",
+          "lessons": ["ps-inner-join", "ps-outer-joins", "ps-semi-anti-union", "ps-missing-data", "mastery-ps-orders-customers"]
+        },
+        {
+          "slug": "ps-sql-windows",
+          "title": "Spark SQL and Window Functions",
+          "lessons": ["ps-spark-sql", "ps-sql-aggregate-join", "ps-window-ranking", "ps-window-lag-running", "mastery-ps-sql-window"]
+        },
+        {
+          "slug": "ps-files-rdds",
+          "title": "Reading Files and RDDs",
+          "lessons": ["ps-read-csv", "ps-read-json-write", "ps-rdd-basics", "recap-ps-word-count"]
+        },
+        {
+          "slug": "ps-spark-reading",
+          "title": "Project Reading",
+          "lessons": ["ps-job-reading-1", "ps-job-reading-2", "ps-job-reading-3"]
+        },
+        {
+          "slug": "ps-spark-final",
+          "title": "Final Challenges",
+          "lessons": ["final-ps-log-analytics", "final-ps-top-sellers", "final-ps-inactive-customers"]
+        },
+        {
+          "slug": "ps-spark-final-project",
+          "title": "Final Project: Sales ETL Pipeline",
+          "lessons": ["project-ps-sales-etl"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "ps-intermediate",
+      "title": "Intermediate PySpark",
+      "description": "Complex types (arrays, maps, structs), explode and pivot, user-defined functions vs built-ins, Parquet and partitioned datasets, and testing Spark jobs.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "ps-advanced",
+      "title": "Advanced PySpark",
+      "description": "The Catalyst optimizer and query plans, shuffles and skew, broadcast joins, caching strategy, partition tuning, and Structured Streaming.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "ps-expert",
+      "title": "Expert PySpark",
+      "description": "Cluster sizing and Spark UI diagnostics, Delta Lake tables, pandas UDFs with Arrow, MLlib pipelines, and production data platform architecture.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

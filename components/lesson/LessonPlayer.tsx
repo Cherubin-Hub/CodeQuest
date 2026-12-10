@@ -29,6 +29,7 @@ import { runRuby } from "@/lib/runner/runRuby";
 import { runLua } from "@/lib/runner/runLua";
 import { runNode } from "@/lib/runner/runNode";
 import { previewTables, runSql, warmUpSql, type TablePreview } from "@/lib/runner/runSql";
+import { extraLanguage } from "@/lib/runner/extraLanguages";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
 import type { CompleteLessonResult, LessonFull, LessonStatus } from "@/lib/types";
 import { RewardModal } from "./RewardModal";
@@ -99,11 +100,13 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isGo = lesson.language === "go";
   const isRuby = lesson.language === "ruby";
   const isLua = lesson.language === "lua";
+  // PostgreSQL, R, Excel, Power BI and AI prompts (single-file, see lib/runner/extraLanguages.ts).
+  const extra = extraLanguage(lesson.language);
   // Multi-file editors (one tab per file).
   const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui || isKotlin || isJava || isCsharp || isGo || isRuby || isLua;
   // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular, Vue, Flutter and SwiftUI.
   const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue || isFlutter || isSwiftui;
-  const hasTables = isSql && lesson.setup_code.trim() !== "";
+  const hasTables = (isSql || !!extra?.previewTables) && lesson.setup_code.trim() !== "";
   const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
     hasTables ? "tables" : hasPreview ? "preview" : "console",
   );
@@ -118,7 +121,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     (src: string, tests: LessonTest[]) =>
       (isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
         ? preview.current.run(src, tests, lesson.setup_code)
-        : isDart
+        : extra
+          ? extra.run(src, lesson.setup_code, tests)
+          : isDart
           ? runDart(src, lesson.setup_code, tests)
           : isSwift
           ? runSwift(src, lesson.setup_code, tests)
@@ -157,13 +162,13 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           : isTailwind
           ? Promise.resolve(runTailwind(src, tests))
           : isPython
-          ? runPython(src, tests)
+          ? runPython(src, tests, lesson.setup_code)
           : isSql
             ? runSql(src, lesson.setup_code, tests)
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isKotlin, isJava, isCsharp, isGo, isRuby, isLua, isNext, isAngular, isVue, lesson.setup_code],
+    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isKotlin, isJava, isCsharp, isGo, isRuby, isLua, isNext, isAngular, isVue, extra, lesson.setup_code],
   );
 
   // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -172,19 +177,20 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     if (isDjango) warmUpDjango();
     if (isSql) warmUpSql();
     if (isTs) warmUpTypeScript();
-  }, [isPython, isDjango, isSql, isTs]);
+    extra?.warmUp?.();
+  }, [isPython, isDjango, isSql, isTs, extra]);
 
   // SQL lessons: show the starting tables so learners know what they can query.
   useEffect(() => {
     if (!hasTables) return;
     let live = true;
-    void previewTables(lesson.setup_code).then((t) => {
+    void (extra?.previewTables ?? previewTables)(lesson.setup_code).then((t) => {
       if (live) setTables(t);
     });
     return () => {
       live = false;
     };
-  }, [hasTables, lesson.setup_code]);
+  }, [hasTables, extra, lesson.setup_code]);
 
   // Persist the learner's code per lesson (best effort).
   useEffect(() => {
@@ -363,7 +369,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         {/* Editor + output */}
         <section className="flex min-h-[560px] flex-col lg:min-h-0">
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
-            <span className="font-mono text-xs text-muted">{isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isKotlin ? "Kotlin project" : isJava ? "Java project" : isCsharp ? "C# project" : isGo ? "Go project" : isRuby ? "Ruby project" : isLua ? "Lua project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="font-mono text-xs text-muted">{extra ? extra.file : isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isKotlin ? "Kotlin project" : isJava ? "Java project" : isCsharp ? "C# project" : isGo ? "Go project" : isRuby ? "Ruby project" : isLua ? "Lua project" : isNode ? "Node.js project" : "main.js"}</span>
             <button
               type="button"
               onClick={() => {
@@ -482,6 +488,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     {isGo && " Your Go program runs in a sandboxed Go runtime."}
                     {isRuby && " Your Ruby program runs in a sandboxed Ruby runtime."}
                     {isLua && " Your Lua script runs in a sandboxed Lua runtime."}
+                    {extra?.note}
                   </p>
                 )
               ) : result ? (

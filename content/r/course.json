@@ -1,0 +1,103 @@
+{
+  "path": {
+    "slug": "r",
+    "title": "R",
+    "description": "Analyse data with R: vectors and vectorized math, strings, control flow, functions and closures, lists and factors, data frames, the apply family, statistics, and error handling."
+  },
+  "language": "r",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "r-fundamentals",
+      "title": "R Fundamentals",
+      "description": "The console and types, vectors and indexing, strings, control flow, functions, lists and factors, data frames, apply-family and statistics, error handling, project reading, and an end-to-end sales report.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "r-intro",
+          "title": "Introduction",
+          "lessons": ["r-hello", "r-variables-types", "r-arithmetic"]
+        },
+        {
+          "slug": "r-vectors",
+          "title": "Vectors and Indexing",
+          "lessons": ["r-vectors-create", "r-vectorized-math", "r-indexing", "r-logical-filter", "mastery-r-temperatures"]
+        },
+        {
+          "slug": "r-strings",
+          "title": "Strings",
+          "lessons": ["r-paste-cat", "r-string-functions", "r-sprintf-format", "mastery-r-name-tags"]
+        },
+        {
+          "slug": "r-control-flow",
+          "title": "Logic and Control Flow",
+          "lessons": ["r-if-else", "r-for-loops", "r-while-repeat", "recap-r-fizzbuzz"]
+        },
+        {
+          "slug": "r-functions",
+          "title": "Functions",
+          "lessons": ["r-functions-basics", "r-functions-defaults", "r-closures-scope", "recap-r-grade-calculator"]
+        },
+        {
+          "slug": "r-lists-factors",
+          "title": "Lists and Factors",
+          "lessons": ["r-lists", "r-list-modify", "r-factors", "mastery-r-survey"]
+        },
+        {
+          "slug": "r-data-frames",
+          "title": "Data Frames",
+          "lessons": ["r-df-create", "r-df-filter-sort", "r-df-new-columns", "mastery-r-class-report"]
+        },
+        {
+          "slug": "r-apply-stats",
+          "title": "Apply Family and Statistics",
+          "lessons": ["r-sapply-lapply", "r-map-filter-reduce", "r-basic-stats", "r-group-summaries", "mastery-r-sales-stats"]
+        },
+        {
+          "slug": "r-errors",
+          "title": "Error Handling",
+          "lessons": ["r-stop-trycatch", "r-warnings-finally", "recap-r-safe-parse"]
+        },
+        {
+          "slug": "r-reading",
+          "title": "Project Reading",
+          "lessons": ["r-reading-1", "r-reading-2", "r-reading-3"]
+        },
+        {
+          "slug": "r-final",
+          "title": "Final Challenges",
+          "lessons": ["final-r-inventory", "final-r-text-stats", "final-r-grade-book"]
+        },
+        {
+          "slug": "r-final-project",
+          "title": "Final Project: Sales Data Report",
+          "lessons": ["project-r-sales-report"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "r-intermediate",
+      "title": "Intermediate R",
+      "description": "The tidyverse: dplyr verbs, tidyr reshaping, readr imports, string and date handling with stringr and lubridate, and ggplot2 charts.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "r-advanced",
+      "title": "Advanced R",
+      "description": "Environments and lazy evaluation, S3/S4/R6 object systems, functional programming with purrr, tidy evaluation, and writing tested packages.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "r-expert",
+      "title": "Expert R",
+      "description": "Statistical modelling and inference, performance with data.table and Rcpp, reproducible pipelines, Shiny apps, and production deployment.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

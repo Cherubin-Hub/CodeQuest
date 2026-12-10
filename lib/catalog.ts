@@ -72,6 +72,14 @@ export const JOURNEY_ICONS: Record<string, string> = {
   go: "🐹",
   ruby: "♦️",
   lua: "🌙",
+  postgresql: "🐘",
+  r: "📈",
+  excel: "📗",
+  "power-bi": "📊",
+  "machine-learning": "🤖",
+  "ai-prompts": "💬",
+  "ai-engineering": "🧠",
+  pyspark: "⚡",
 };
 
 export const PATHS: CatalogPath[] = [
@@ -177,14 +185,14 @@ export const SECTIONS: CatalogSection[] = [
     blurb: "Query, analyze and chart data, and put AI to work.",
     topics: [
       { slug: "sql", title: "SQL", badge: "SQL", color: "#0f80cc", available: true, journey: "sql" },
-      { slug: "postgresql", title: "PostgreSQL", badge: "PG", color: "#336791", logo: "/logos/postgresql.svg" },
-      { slug: "r", title: "R", badge: "R", color: "#276dc3", logo: "/logos/r.svg" },
-      { slug: "excel", title: "Excel", badge: "X", color: "#217346" },
-      { slug: "power-bi", title: "Power BI", badge: "BI", color: "#f2c811", ink: "#1d1e20" },
-      { slug: "machine-learning", title: "Machine Learning", badge: "ML", color: "#00897b" },
-      { slug: "ai-prompts", title: "AI Prompts", badge: "AI", color: "#8e44ad" },
-      { slug: "ai-engineering", title: "AI Engineering", badge: "</>", color: "#5b3fd1" },
-      { slug: "pyspark", title: "PySpark", badge: "Sp", color: "#e25a1c", logo: "/logos/pyspark.svg" },
+      { slug: "postgresql", title: "PostgreSQL", badge: "PG", color: "#336791", logo: "/logos/postgresql.svg", available: true, journey: "postgresql" },
+      { slug: "r", title: "R", badge: "R", color: "#276dc3", logo: "/logos/r.svg", available: true, journey: "r" },
+      { slug: "excel", title: "Excel", badge: "X", color: "#217346", available: true, journey: "excel" },
+      { slug: "power-bi", title: "Power BI", badge: "BI", color: "#f2c811", ink: "#1d1e20", available: true, journey: "power-bi" },
+      { slug: "machine-learning", title: "Machine Learning", badge: "ML", color: "#00897b", available: true, journey: "machine-learning" },
+      { slug: "ai-prompts", title: "AI Prompts", badge: "AI", color: "#8e44ad", available: true, journey: "ai-prompts" },
+      { slug: "ai-engineering", title: "AI Engineering", badge: "</>", color: "#5b3fd1", available: true, journey: "ai-engineering" },
+      { slug: "pyspark", title: "PySpark", badge: "Sp", color: "#e25a1c", logo: "/logos/pyspark.svg", available: true, journey: "pyspark" },
     ],
   },
   {

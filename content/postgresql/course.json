@@ -1,0 +1,93 @@
+{
+  "path": {
+    "slug": "postgresql",
+    "title": "PostgreSQL",
+    "description": "Build and query real PostgreSQL databases: typed tables and constraints, INSERT ... RETURNING, upserts, joins, CTEs, window functions, arrays, JSONB, views, indexes, and transactions."
+  },
+  "language": "postgresql",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "pg-fundamentals",
+      "title": "PostgreSQL Fundamentals",
+      "description": "Create typed tables with identity keys and constraints, change data with RETURNING and ON CONFLICT, filter, group and join, then use CTEs, window functions, arrays, JSONB, views, indexes and transactions, and finish by building a bookstore database.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "pg-intro",
+          "title": "Introduction",
+          "lessons": ["pg-hello", "pg-psql-basics", "pg-select-basics"]
+        },
+        {
+          "slug": "pg-tables",
+          "title": "Tables, Types, and Constraints",
+          "lessons": ["pg-data-types", "pg-identity", "pg-constraints", "pg-foreign-keys", "mastery-pg-schema"]
+        },
+        {
+          "slug": "pg-changing-data",
+          "title": "Changing Data",
+          "lessons": ["pg-insert-returning", "pg-update-delete", "pg-upsert", "recap-pg-changes"]
+        },
+        {
+          "slug": "pg-filtering",
+          "title": "Filtering and Sorting",
+          "lessons": ["pg-where-order", "pg-ilike", "pg-null-coalesce", "recap-pg-filtering"]
+        },
+        {
+          "slug": "pg-grouping-joins",
+          "title": "Grouping, Joins, and CTEs",
+          "lessons": ["pg-group-having", "pg-joins", "pg-subqueries", "pg-cte", "mastery-pg-reports"]
+        },
+        {
+          "slug": "pg-functions",
+          "title": "CASE, Functions, and Casts",
+          "lessons": ["pg-case", "pg-string-functions", "pg-date-functions", "pg-casts-series", "recap-pg-functions"]
+        },
+        {
+          "slug": "pg-power-features",
+          "title": "PostgreSQL Power Features",
+          "lessons": ["pg-window-functions", "pg-arrays", "pg-jsonb", "pg-views-indexes", "pg-transactions"]
+        },
+        {
+          "slug": "pg-reading",
+          "title": "Project Reading",
+          "lessons": ["pg-reading-1", "pg-reading-2", "pg-reading-3", "pg-reading-4"]
+        },
+        {
+          "slug": "pg-final",
+          "title": "Final Challenges",
+          "lessons": ["final-pg-leaderboard", "final-pg-monthly-revenue", "final-pg-inventory-sync"]
+        },
+        {
+          "slug": "pg-final-project",
+          "title": "Final Project: Bookstore Database",
+          "lessons": ["project-pg-bookstore"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "pg-intermediate",
+      "title": "Intermediate PostgreSQL",
+      "description": "Schema design and normalization, advanced joins and LATERAL, recursive CTEs, full-text search, ENUM and domain types, and writing PL/pgSQL functions and triggers.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "pg-advanced",
+      "title": "Advanced PostgreSQL",
+      "description": "Query planning with EXPLAIN ANALYZE, index types (B-tree, GIN, GiST, BRIN), partitioning, isolation levels and locking, row-level security, and roles and privileges.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "pg-expert",
+      "title": "Expert PostgreSQL",
+      "description": "Replication and high availability, backup and point-in-time recovery, VACUUM and MVCC internals, performance tuning at scale, extensions like PostGIS and pgvector, and production operations.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

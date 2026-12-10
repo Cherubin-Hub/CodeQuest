@@ -1,0 +1,98 @@
+{
+  "path": {
+    "slug": "excel",
+    "title": "Excel",
+    "description": "Build real Microsoft Excel workbooks: cells and formulas, relative and absolute references, SUM/AVERAGE, IF logic, SUMIFS/COUNTIFS, VLOOKUP/XLOOKUP/INDEX-MATCH, text and date functions, error handling, and dynamic arrays."
+  },
+  "language": "excel",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "xl-fundamentals",
+      "title": "Excel Fundamentals",
+      "description": "Cells and values, formulas and operator order, the fill handle and $ references, everyday functions, IF/AND/OR/IFS, COUNTIFS/SUMIFS, VLOOKUP/XLOOKUP/INDEX-MATCH, text and dates, errors and dynamic arrays, workbook reading, and a multi-sheet Sales Report project.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "xl-intro",
+          "title": "Introduction",
+          "lessons": ["xl-hello-workbook", "xl-first-formulas", "xl-operator-order", "recap-xl-receipt"]
+        },
+        {
+          "slug": "xl-references",
+          "title": "References and the Fill Handle",
+          "lessons": ["xl-fill-down", "xl-absolute-refs", "xl-sheets-names", "mastery-xl-price-grid"]
+        },
+        {
+          "slug": "xl-functions",
+          "title": "Everyday Functions",
+          "lessons": ["xl-sum-average", "xl-min-max-count", "xl-rounding", "recap-xl-gradebook"]
+        },
+        {
+          "slug": "xl-logic",
+          "title": "Logical Functions",
+          "lessons": ["xl-if", "xl-and-or-not", "xl-ifs", "mastery-xl-shipping"]
+        },
+        {
+          "slug": "xl-conditional",
+          "title": "Conditional Counting and Summing",
+          "lessons": ["xl-countif", "xl-sumif", "xl-multi-criteria", "mastery-xl-sales-summary"]
+        },
+        {
+          "slug": "xl-lookups",
+          "title": "Lookups",
+          "lessons": ["xl-vlookup", "xl-approx-lookup", "xl-xlookup", "xl-index-match"]
+        },
+        {
+          "slug": "xl-text-dates",
+          "title": "Text and Dates",
+          "lessons": ["xl-text-extract", "xl-text-clean", "xl-text-format", "xl-dates", "recap-xl-member-ids"]
+        },
+        {
+          "slug": "xl-errors-arrays",
+          "title": "Errors and Dynamic Arrays",
+          "lessons": ["xl-errors", "xl-iferror", "xl-dynamic-arrays"]
+        },
+        {
+          "slug": "xl-reading",
+          "title": "Project Reading",
+          "lessons": ["xl-reading-budget", "xl-reading-orders", "xl-reading-payroll"]
+        },
+        {
+          "slug": "xl-final",
+          "title": "Final Challenges",
+          "lessons": ["final-xl-invoice", "final-xl-attendance", "final-xl-inventory"]
+        },
+        {
+          "slug": "xl-final-project",
+          "title": "Final Project: Quarterly Sales Report",
+          "lessons": ["project-xl-sales-report"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "xl-intermediate",
+      "title": "Intermediate Excel",
+      "description": "Excel Tables and structured references, PivotTables and PivotCharts, conditional formatting, data validation drop-downs, charts, and LET/LAMBDA for reusable formulas.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "xl-advanced",
+      "title": "Advanced Excel",
+      "description": "Power Query for cleaning and combining data, the Data Model and Power Pivot, advanced dynamic arrays (LET, LAMBDA, MAP, REDUCE), what-if analysis, and financial modeling patterns.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "xl-expert",
+      "title": "Expert Excel",
+      "description": "DAX measures in Power Pivot, Office Scripts and VBA automation, Python in Excel, model auditing and performance tuning, and building robust, shareable reporting workbooks.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { setDiagnostics } from "@codemirror/lint";
 import type { CodeMarker } from "@/lib/runner/harness";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
-import { sql, SQLite } from "@codemirror/lang-sql";
+import { sql, SQLite, PostgreSQL } from "@codemirror/lang-sql";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
 import { vscodeDark, vscodeLight } from "@uiw/codemirror-theme-vscode";
@@ -52,6 +52,11 @@ const EXTENSIONS = {
   go: [javascript({ typescript: true }), theme],
   ruby: [python(), theme],
   lua: [theme],
+  postgresql: [sql({ dialect: PostgreSQL, upperCaseKeywords: true }), theme],
+  r: [python(), theme],
+  excel: [theme],
+  powerbi: [theme],
+  prompt: [theme],
   // Per-file modes for multi-file lessons.
   jsx: [javascript({ jsx: true }), theme],
   ts: [javascript({ typescript: true }), theme],

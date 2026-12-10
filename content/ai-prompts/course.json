@@ -1,0 +1,98 @@
+{
+  "path": {
+    "slug": "ai-prompts",
+    "title": "AI Prompts",
+    "description": "Write clear, reliable prompts for Claude and other large language models: direct instructions with context, XML tags, examples, system prompts, step-by-step reasoning, grounding in documents, output formats, templates, and prompt chains."
+  },
+  "language": "prompt",
+  "courses": [
+    {
+      "step": 1,
+      "slug": "pr-fundamentals",
+      "title": "Prompting Fundamentals",
+      "description": "Clear and direct instructions, XML tags, multishot examples, system prompts, letting Claude think, long-document grounding, output formats and templates, diagnosing weak prompts, and a reusable support-reply template.",
+      "level": "beginner",
+      "chapters": [
+        {
+          "slug": "pr-intro",
+          "title": "Introduction",
+          "lessons": ["pr-hello", "pr-anatomy", "pr-roles-layout"]
+        },
+        {
+          "slug": "pr-clarity",
+          "title": "Be Clear and Direct",
+          "lessons": ["pr-golden-rule", "pr-context-why", "pr-sequential-steps", "pr-calm-emphasis", "mastery-pr-clear-brief"]
+        },
+        {
+          "slug": "pr-xml",
+          "title": "Structuring with XML Tags",
+          "lessons": ["pr-xml-separate", "pr-xml-balanced", "pr-xml-documents", "recap-pr-xml"]
+        },
+        {
+          "slug": "pr-examples",
+          "title": "Examples and Multishot Prompting",
+          "lessons": ["pr-one-example", "pr-multishot", "pr-example-io", "mastery-pr-classifier"]
+        },
+        {
+          "slug": "pr-system",
+          "title": "System Prompts and Roles",
+          "lessons": ["pr-system-role", "pr-system-vs-user", "mastery-pr-support-persona"]
+        },
+        {
+          "slug": "pr-thinking",
+          "title": "Letting Claude Think",
+          "lessons": ["pr-step-by-step", "pr-guided-reasoning", "pr-thinking-tags", "recap-pr-thinking"]
+        },
+        {
+          "slug": "pr-grounding",
+          "title": "Long Documents and Grounding",
+          "lessons": ["pr-docs-first", "pr-quote-first", "pr-allow-unknown", "mastery-pr-grounded-qa"]
+        },
+        {
+          "slug": "pr-format",
+          "title": "Output Formats, Templates, and Chains",
+          "lessons": ["pr-describe-format", "pr-no-prefill", "pr-template-vars", "pr-chaining", "pr-test-cases"]
+        },
+        {
+          "slug": "pr-reading",
+          "title": "Prompt Reading",
+          "lessons": ["pr-reading-1", "pr-reading-2", "pr-reading-3", "pr-reading-4"]
+        },
+        {
+          "slug": "pr-final",
+          "title": "Final Challenges",
+          "lessons": ["final-pr-meeting-notes", "final-pr-code-review", "final-pr-invoice-extract"]
+        },
+        {
+          "slug": "pr-final-project",
+          "title": "Final Project: Support Reply Template",
+          "lessons": ["project-pr-support-template"]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "slug": "pr-intermediate",
+      "title": "Intermediate Prompting",
+      "description": "Tool use and function definitions, structured outputs with JSON schemas, prompt caching for long contexts, evaluation sets with graded test cases, and iterating on prompts with data.",
+      "level": "intermediate",
+      "chapters": []
+    },
+    {
+      "step": 3,
+      "slug": "pr-advanced",
+      "title": "Advanced Prompting",
+      "description": "Agentic workflows, long-horizon tasks with state tracking, retrieval-augmented generation, LLM-as-judge grading, and guarding against prompt injection.",
+      "level": "advanced",
+      "chapters": []
+    },
+    {
+      "step": 4,
+      "slug": "pr-expert",
+      "title": "Expert Prompting",
+      "description": "Designing multi-agent systems, production prompt pipelines with versioning and regression evals, cost and latency trade-offs, and safety reviews for deployed assistants.",
+      "level": "expert",
+      "chapters": []
+    }
+  ]
+}

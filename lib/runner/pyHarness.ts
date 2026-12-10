@@ -9,6 +9,9 @@
  *   expr     — Python expression, evaluated in the learner's globals, must be truthy
  *   code     — /regex/flags must match the source
  *   nocode   — /regex/flags must NOT match the source
+ *
+ * A lesson's setup (optional) is Python run in the same globals just before the learner's code,
+ * with its output hidden, e.g. to prepare data or script a stand-in module.
  */
 export const PY_RUNNER = String.raw`
 import sys, io, re, json, builtins
@@ -28,8 +31,32 @@ def __cq_no_input(*args, **kwargs):
 def __cq_error(e):
     return type(e).__name__ + ": " + str(e)
 
-def __cq_run(code, tests_json):
+# Built-in stand-in modules (see lib/runner/pyModules.ts), imported on demand like real
+# packages. Each run gets fresh copies, so state never leaks from one run to the next.
+import importlib.abc, importlib.util
+_cq_module_sources = {}
+
+class __CqModuleFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    def find_spec(self, name, path=None, target=None):
+        if name not in _cq_module_sources:
+            return None
+        is_pkg = any(k.startswith(name + ".") for k in _cq_module_sources)
+        return importlib.util.spec_from_loader(name, self, is_package=is_pkg)
+    def create_module(self, spec):
+        return None
+    def exec_module(self, module):
+        exec(compile(_cq_module_sources[module.__name__], "<" + module.__name__ + ">", "exec"), module.__dict__)
+
+sys.meta_path.insert(0, __CqModuleFinder())
+
+def __cq_define_modules(modules_json):
+    _cq_module_sources.update(json.loads(modules_json))
+
+def __cq_run(code, tests_json, setup=""):
     tests = json.loads(tests_json)
+    for _name in list(sys.modules):
+        if _name in _cq_module_sources:
+            del sys.modules[_name]
     buf = io.StringIO()
     g = {"__name__": "__main__", "__builtins__": builtins}
     real_stdout, real_input = sys.stdout, builtins.input
@@ -37,6 +64,10 @@ def __cq_run(code, tests_json):
     builtins.input = __cq_no_input
     error = None
     try:
+        if setup.strip():
+            exec(compile(setup, "setup.py", "exec"), g)
+            buf.seek(0)
+            buf.truncate()
         exec(compile(code, "main.py", "exec"), g)
     except SystemExit:
         pass
