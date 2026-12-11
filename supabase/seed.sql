@@ -125,6 +125,30 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-introduction$cq$, $cq$mastery$cq$, $cq$Quest Welcome Screen$cq$, $cq$🎮 **Game start!** Before a player begins their quest, the game prints a small welcome screen in the console.
+
+Use what you know about `console.log`, comments, printing several values and clean code structure.$cq$, $cq$Write a program that prints exactly:
+
+```
+=== CodeQuest ===
+Player: Nova
+Level 1
+Gems: 25
+Ready to learn!
+```
+
+Rules:
+
+- Start the program with a `//` comment that says what it does.
+- Print `Level 1` by passing **two values** to `console.log`: the string `"Level"` and the number `1`.
+- Print `Gems: 25` the same way: the string `"Gems:"` and the number `25`.
+- Put one statement per line and end every statement with `;`.$cq$, $cq$Each line of output needs its own `console.log(...)`. For the numbers, separate the text and the number with a comma: `console.log("Level", 1);`$cq$, $cq$// Your code here$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the welcome screen","value":"=== CodeQuest ===\\nPlayer: Nova\\nLevel 1\\nGems: 25\\nReady to learn!"},{"type":"code","name":"Starts with a comment","value":"/^\\s*\\/\\/[^\\n]*\\S/"},{"type":"code","name":"Passes the level as a separate number","value":"/\"Level\"\\s*,\\s*1\\s*\\)/"},{"type":"code","name":"Passes the gems as a separate number","value":"/\"Gems:\"\\s*,\\s*25\\s*\\)/"},{"type":"nocode","name":"One statement per line","value":"/;[ \\t]*console/"},{"type":"nocode","name":"Uses lowercase console.log","value":"/console\\.Log/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$introduction$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 2, $cq$js-learning-debugging$cq$, $cq$Reading, Predicting & Debugging$cq$, $cq$# Reading, Predicting & Debugging
 
@@ -142,6 +166,31 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 2, $cq$js-syntax-errors$cq$, $cq$theory_practice$cq$, $cq$Repair a Syntax Error$cq$, $cq$A SyntaxError means JavaScript cannot parse the program. An unclosed string or parenthesis prevents even earlier lines from running. Error messages point near the problem, sometimes just after its actual location. Check matching quotes, parentheses, braces, and spelling before changing the program’s intended behavior.$cq$, $cq$Fix the missing quote and parenthesis so the program prints Ready to learn.$cq$, $cq$The text needs matching double quotes, and console.log needs matching parentheses.$cq$, $cq$console.log("Ready to learn;$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Repaired syntax prints the message","value":"Ready to learn"}]$cq$::jsonb, $cq$[{"question":"What does a `SyntaxError` mean?","choices":["The program printed the wrong text","JavaScript can't read (parse) the program","A variable has the wrong value"],"answer":1,"explain":"A syntax error means the code isn't valid JavaScript, so it can't even start running."},{"question":"Which line has a syntax error?","choices":["`console.log(\"Hi\");`","`console.log(\"Hi);`","`console.log('Hi');`"],"answer":1,"explain":"In `\"Hi);` the string never closes, so JavaScript can't tell where the text ends."},{"question":"What does this program print?\n```js\nconsole.log(\"One\");\nconsole.log(\"Two\";\n```","choices":["`One`, then an error","`One` and `Two`","Nothing, only a `SyntaxError`"],"answer":2,"explain":"The whole program is read before any line runs. A syntax error anywhere stops even the earlier lines."},{"question":"Which is the correct fix for `console.log(\"Go\"`?","choices":["`console.log(\"Go\"`;","`console.log(\"Go\");`","`console.log(\"Go)\";`"],"answer":1,"explain":"The string must close with `\"` and then the parenthesis with `)`."},{"question":"An error message points to line 5. Where should you look?","choices":["Only at line 1","At line 5, and just before it","At the last line of the file"],"answer":1,"explain":"Error messages point near the problem, sometimes just after the real mistake."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-learning-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 3, $cq$js-mastery-learning-debugging$cq$, $cq$mastery$cq$, $cq$Fix the Launch Countdown$cq$, $cq$🚀 **Mission control has a bug!** The rocket's countdown program won't even start, and the lines are in the wrong order.
+
+Trace the program line by line and repair the syntax, just like a real debugging session.$cq$, $cq$The starter code has **two syntax errors** and its lines are in the wrong order.
+
+Fix the missing quote and the missing parenthesis, then reorder the lines so the program prints exactly:
+
+```
+Countdown started
+3
+2
+1
+Liftoff!
+```
+
+Keep five separate `console.log` statements, one per line.$cq$, $cq$First make the program run: every string needs matching `"` quotes and every `console.log(` needs a closing `)`. Then read the expected output top to bottom and move the lines to match.$cq$, $cq$console.log("Liftoff!");
+console.log("Countdown started");
+console.log("1);
+console.log("2");
+console.log("3";$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the countdown in order","value":"Countdown started\\n3\\n2\\n1\\nLiftoff!"},{"type":"code","name":"Has five console.log statements","value":"/^(\\s*console\\.log\\([^\\n]*\\);?\\s*){5}$/"},{"type":"nocode","name":"One statement per line","value":"/\\)[ \\t]*;?[ \\t]*console/"},{"type":"nocode","name":"Prints each line separately","value":"/\\\\n/"},{"type":"nocode","name":"No leftover unclosed string","value":"/\"[123]\\)/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-learning-debugging$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -377,6 +426,33 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 8, $cq$js-read-reference-error$cq$, $cq$theory_practice$cq$, $cq$Read a ReferenceError$cq$, $cq$A ReferenceError often means a variable name is misspelled or has not been declared. JavaScript names are case-sensitive. `score`, `Score`, and `SCORE` are different names. Find the identifier mentioned by the error, compare it with its declaration, and fix the spelling instead of creating unrelated variables to hide the error.$cq$, $cq$Fix only the misspelled name in the log. The declared playerName should print Nova.$cq$, $cq$Compare the capital N in playerName with the name in console.log.$cq$, $cq$const playerName="Nova";
 console.log(playername);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Reads the declared variable","value":"Nova"}]$cq$::jsonb, $cq$[{"question":"What does a `ReferenceError` usually mean?","choices":["A string is missing a quote","A name is misspelled or was never declared","A number was divided by zero"],"answer":1,"explain":"JavaScript can't find a variable with that exact name."},{"question":"What happens when this runs?\n```js\nconst score = 10;\nconsole.log(Score);\n```","choices":["It prints `10`","It prints `undefined`","It throws a `ReferenceError`"],"answer":2,"explain":"Names are case sensitive. `Score` was never declared, only `score`."},{"question":"Which line correctly prints the variable declared as `let playerLevel = 3;`?","choices":["`console.log(playerlevel);`","`console.log(PlayerLevel);`","`console.log(playerLevel);`"],"answer":2,"explain":"The name must match the declaration exactly, including every capital letter."},{"question":"The error says `heroName is not defined`, but you declared `heroNmae`. What's the best fix?","choices":["Add a new variable `heroName` with any value","Fix the spelling so both names match","Delete the `console.log`"],"answer":1,"explain":"Fix the typo itself. Creating extra variables only hides the real problem."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$variables$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 9, $cq$js-mastery-variables$cq$, $cq$mastery$cq$, $cq$New Player Setup$cq$, $cq$🧙 **New player joined!** The game stores a profile for every player and shows a short summary card.
+
+Combine `let`, `const`, strings, numbers, booleans and empty values to build it.$cq$, $cq$The starter gives you `playerName` and a `bonusInput` that arrived as **text**.
+
+1. Declare `coins` with `let`, starting at `50`.
+2. Create a constant `bonus` holding `bonusInput` converted to a **number**.
+3. Add `bonus` to `coins` (reassign `coins`, don't create a new variable).
+4. Create a constant `isVip` set to `false`.
+5. Declare `currentQuest` with `let` and set it to `null` on purpose.
+6. Print the card. The first line must use a **template literal** with `playerName` and `coins`; the second line passes several values to one `console.log`.
+
+Expected output:
+
+```
+Nova has 75 coins
+VIP: false | Quest: null
+```
+
+Don't type `75` yourself — let the variables do the work.$cq$, $cq$`Number(bonusInput)` turns `"25"` into `25`. Then `coins = coins + bonus;`. For the second line: `console.log("VIP:", isVip, "| Quest:", currentQuest);`$cq$, $cq$const playerName = "Nova";
+const bonusInput = "25";
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"bonus is the number 25","value":"bonus === 25"},{"type":"expr","name":"coins ends at 75","value":"coins === 75"},{"type":"expr","name":"isVip is false and currentQuest is null","value":"isVip === false && currentQuest === null"},{"type":"code","name":"Declares coins with let and reassigns it","value":"/let\\s+coins\\s*=\\s*50[\\s\\S]*\\bcoins\\s*(=|\\+=)/"},{"type":"code","name":"Uses a template literal with playerName","value":"/`[^`]*\\$\\{\\s*playerName\\s*\\}/"},{"type":"nocode","name":"Doesn't hard-code 75","value":"/75/"},{"type":"output","name":"Prints the profile card","value":"Nova has 75 coins\\nVIP: false | Quest: null"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3273,6 +3349,41 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 8, $cq$js-mastery-beginner-boundaries$cq$, $cq$mastery$cq$, $cq$Quiz Score Cleanup$cq$, $cq$📝 **Messy score sheet!** A teacher pasted quiz scores as one line of text, with extra spaces and a few empty slots, and wants the class average.
+
+Clean the text, handle the edges carefully and return results instead of printing them inside your functions.$cq$, $cq$Write two functions:
+
+- `averageScore(text)` — `text` holds comma-separated scores such as `" 80, 90 ,, 70 "`. Trim each piece, skip empty pieces, convert the rest to numbers and **return** their average. Return `null` when there are no scores at all.
+- `hasPassed(average)` — return `true` when `average` is `60` or more, otherwise `false` (also `false` for `null`).
+
+Both functions must only return values. Then, outside the functions, print:
+
+```js
+console.log(averageScore(" 80, 90 ,, 70 "));
+console.log(hasPassed(averageScore(" 80, 90 ,, 70 ")));
+```
+
+Expected output:
+
+```
+80
+true
+```$cq$, $cq$`text.split(",")` gives you the pieces. Count the scores you keep in a loop, and check that count before dividing. The pass mark is an inclusive boundary.$cq$, $cq$function averageScore(text) {
+  // Your code here
+}
+
+function hasPassed(average) {
+  // Your code here
+}
+
+console.log(averageScore(" 80, 90 ,, 70 "));
+console.log(hasPassed(averageScore(" 80, 90 ,, 70 ")));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the average and the result","value":"80\\ntrue"},{"type":"expr","name":"Averages the cleaned scores","value":"averageScore(\" 80, 90 ,, 70 \") === 80 && averageScore(\"59\") === 59"},{"type":"expr","name":"Keeps zero scores","value":"averageScore(\"0, 0\") === 0 && averageScore(\" 0 , 10\") === 5"},{"type":"expr","name":"Returns null when there are no scores","value":"averageScore(\"\") === null && averageScore(\" , ,\") === null"},{"type":"expr","name":"Checks the pass boundary","value":"hasPassed(60) === true && hasPassed(59) === false && hasPassed(100) === true"},{"type":"expr","name":"Fails a missing average","value":"hasPassed(null) === false"},{"type":"code","name":"Splits the text","value":"/\\.split\\(/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 16, $cq$final-challenges$cq$, $cq$Final Challenges$cq$, $cq$## Nested loops (rows and columns)
 ```js
@@ -3539,6 +3650,46 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 7, $cq$js-mastery-object-records$cq$, $cq$mastery$cq$, $cq$Adventurer's Backpack$cq$, $cq$🎒 **Loot time!** Every adventurer carries a backpack record that maps item names to how many of each they own. Items can have any name, even odd ones like `constructor`.
+
+Use object records, dynamic keys, own-property checks and entries to manage it without surprises.$cq$, $cq$Write two functions:
+
+- `addItem(bag, name, qty)` — return a **new** bag object where `name`'s count is increased by `qty` (start from `0` if the bag doesn't **own** that key yet). Keep every other item, and leave `bag` unchanged.
+- `describeBag(bag)` — return the bag's own items as text like `"potion x3, arrow x3"`, in the order they were added. Return `""` for an empty bag.
+
+Then run this and print the description:
+
+```js
+let bag = {};
+bag = addItem(bag, "potion", 2);
+bag = addItem(bag, "arrow", 3);
+bag = addItem(bag, "potion", 1);
+console.log(describeBag(bag));
+```
+
+Expected output:
+
+```
+potion x3, arrow x3
+```$cq$, $cq$Read the old count with `Object.hasOwn(bag, name) ? bag[name] : 0`, then build the new record with a spread and a computed key `[name]`. `Object.entries` gives you `[name, count]` pairs to turn into text.$cq$, $cq$function addItem(bag, name, qty) {
+  // Your code here
+}
+
+function describeBag(bag) {
+  // Your code here
+}
+
+let bag = {};
+bag = addItem(bag, "potion", 2);
+bag = addItem(bag, "arrow", 3);
+bag = addItem(bag, "potion", 1);
+console.log(describeBag(bag));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the backpack","value":"potion x3, arrow x3"},{"type":"expr","name":"Adds to existing and new items","value":"(()=>{const b=addItem(addItem({rope:1},\"rope\",4),\"torch\",2);return b.rope===5&&b.torch===2;})()"},{"type":"expr","name":"Leaves the original bag unchanged","value":"(()=>{const a={gem:1};const b=addItem(a,\"gem\",2);return a!==b&&a.gem===1&&b.gem===3&&Object.keys(a).length===1;})()"},{"type":"expr","name":"Handles inherited-looking names","value":"addItem({},\"constructor\",2).constructor===2&&addItem({},\"toString\",1).toString===1"},{"type":"expr","name":"Describes other and empty bags","value":"describeBag({map:1,key:0})===\"map x1, key x0\"&&describeBag({})===\"\""},{"type":"expr","name":"Ignores inherited fields","value":"(()=>{const b=Object.create({hidden:9});b.coin=4;return describeBag(b)===\"coin x4\"&&addItem(b,\"hidden\",1).hidden===1;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 2, $cq$js-object-essentials$cq$, $cq$Destructuring, Copies & Optional Data$cq$, $cq$# Object Operations in Small Steps
 
@@ -3581,6 +3732,45 @@ insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, 
 select id, 5, $cq$js-optional-chaining$cq$, $cq$theory_practice$cq$, $cq$Read Optional Nested Data$cq$, $cq$External records may omit entire branches. `record.contact?.email` returns `undefined` if contact is nullish instead of throwing. Chain each optional branch, and use `??` for a fallback. Optional chaining is for genuinely optional data; it should not hide missing fields that your program requires.$cq$, $cq$Write `cityOf(user)` returning `user.profile.address.city`, or `Unknown` when the user or any branch or city is nullish. Keep a deliberately empty city string.$cq$, $cq$Every optional branch needs ?. Use ?? for the final fallback so an empty string survives.$cq$, $cq$function cityOf(user) {
   // Safely read optional data.
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reads a present city","value":"cityOf({profile:{address:{city:\"Cebu\"}}}) === \"Cebu\""},{"type":"expr","name":"Handles missing branches","value":"cityOf(null) === \"Unknown\" && cityOf({profile:{}}) === \"Unknown\""},{"type":"expr","name":"Keeps an empty string","value":"cityOf({profile:{address:{city:\"\"}}}) === \"\""}]$cq$::jsonb, $cq$[{"question":"With `const u = {};`, what is `u.contact?.email`?","choices":["`undefined`","`null`","A `TypeError` is thrown"],"answer":0,"explain":"`?.` stops and returns `undefined` when `contact` is nullish."},{"question":"With the same `u`, what happens with `u.contact.email`?","choices":["It returns `undefined`","A `TypeError` is thrown","It returns `\"\"`"],"answer":1,"explain":"Reading a property of `undefined` throws. That is what `?.` guards against."},{"question":"What does `\"\" ?? \"Unknown\"` give?","choices":["`\"Unknown\"`","`\"\"`","`undefined`"],"answer":1,"explain":"`??` uses the fallback only for `null` or `undefined`, so an empty string is kept."},{"question":"What does `\"\" || \"Unknown\"` give?","choices":["`\"Unknown\"`","`\"\"`","`false`"],"answer":0,"explain":"`||` treats any falsy value, including `\"\"`, as missing. That's why `??` suits this task better."},{"question":"If `user` itself may be `null`, which expression is safe?","choices":["`user.profile?.address?.city`","`user?.profile?.address?.city`","`user?.profile.address.city`"],"answer":1,"explain":"Every branch that may be nullish needs its own `?.`, including `user`."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 6, $cq$js-mastery-object-essentials$cq$, $cq$mastery$cq$, $cq$Order Summary from API Data$cq$, $cq$📦 **Orders are arriving from an online shop's API.** Some orders have no customer details, some have no address, and the support team wants to fix quantities without breaking the original data.
+
+Use destructuring, safe optional reads and careful copies to handle them.$cq$, $cq$Each order looks like `{ id, customer: { name, address: { city } }, items: [{ name, qty }] }`, but `customer`, `address`, `city` and `items` may be missing.
+
+Write two functions:
+
+- `summarizeOrder(order)` — return `"#<id> for <name> in <city>: <first item> +<n> more"`. Use `"Guest"` for a missing name, `"Unknown"` for a missing city, `"nothing"` when there are no items, and `n` is the number of items after the first. Use destructuring to get the first item and the rest.
+- `updateQty(order, index, qty)` — return a new order whose item at `index` has the new `qty`. Copy the order, the `items` array and the changed item; leave the input untouched.
+
+Then print:
+
+```js
+const order = { id: 7, customer: { name: "Ana", address: { city: "Cebu" } }, items: [{ name: "tea", qty: 1 }, { name: "mug", qty: 2 }, { name: "spoon", qty: 4 }] };
+console.log(summarizeOrder(order));
+console.log(summarizeOrder({ id: 8 }));
+```
+
+Expected output:
+
+```
+#7 for Ana in Cebu: tea +2 more
+#8 for Guest in Unknown: nothing +0 more
+```$cq$, $cq$`const [first, ...rest] = items;` with an `items = []` default handles empty orders. Chain `?.` for every optional branch and `??` for the fallbacks. For the update, spread the order, map the items and spread only the changed one.$cq$, $cq$function summarizeOrder(order) {
+  // Your code here
+}
+
+function updateQty(order, index, qty) {
+  // Your code here
+}
+
+const order = { id: 7, customer: { name: "Ana", address: { city: "Cebu" } }, items: [{ name: "tea", qty: 1 }, { name: "mug", qty: 2 }, { name: "spoon", qty: 4 }] };
+console.log(summarizeOrder(order));
+console.log(summarizeOrder({ id: 8 }));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints both summaries","value":"#7 for Ana in Cebu: tea +2 more\\n#8 for Guest in Unknown: nothing +0 more"},{"type":"expr","name":"Handles a missing address","value":"summarizeOrder({id:1,customer:{name:\"Bo\"},items:[{name:\"pen\",qty:1}]})===\"#1 for Bo in Unknown: pen +0 more\""},{"type":"expr","name":"Handles a null customer and empty items","value":"summarizeOrder({id:2,customer:null,items:[]})===\"#2 for Guest in Unknown: nothing +0 more\""},{"type":"expr","name":"Keeps an empty city string","value":"summarizeOrder({id:3,customer:{name:\"Cy\",address:{city:\"\"}},items:[{name:\"a\"},{name:\"b\"}]})===\"#3 for Cy in : a +1 more\""},{"type":"expr","name":"Updates only the requested item","value":"(()=>{const o={id:1,items:[{name:\"a\",qty:1},{name:\"b\",qty:2}]};const u=updateQty(o,1,5);return u.items[1].qty===5&&u.items[1].name===\"b\"&&u.items[0].qty===1&&u.id===1;})()"},{"type":"expr","name":"Leaves the original order untouched","value":"(()=>{const o={id:1,items:[{name:\"a\",qty:1},{name:\"b\",qty:2}]};const u=updateQty(o,0,9);return u!==o&&u.items!==o.items&&u.items[0]!==o.items[0]&&o.items[0].qty===1;})()"},{"type":"code","name":"Uses array destructuring with rest","value":"/\\[\\s*\\w+\\s*,\\s*\\.\\.\\.\\w+\\s*\\]\\s*=/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-object-essentials$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3637,6 +3827,57 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 6, $cq$js-mastery-array-pipelines$cq$, $cq$mastery$cq$, $cq$Tournament Leaderboard$cq$, $cq$🏆 **The tournament just ended!** The organisers need a leaderboard of qualified players and a few quick stats about the whole team list.
+
+Chain `filter`, `map`, `reduce`, `find`/`some`/`every` and a safe sort, without changing the original array.$cq$, $cq$Each player is `{ name, score, active }`.
+
+Write two functions:
+
+- `leaderboard(players, minScore)` — keep only **active** players with `score >= minScore`, sort them by score (highest first, ties by name A→Z) and return strings like `"Ana: 95"`. Don't change `players`.
+- `teamStats(players)` — return `{ total, hasPerfect, allActive, firstInactive }`: the sum of all scores (`0` for none), whether any score is `100`, whether the list is **nonempty** and every player is active, and the name of the first inactive player (or `null`).
+
+Then print:
+
+```js
+const players = [
+  { name: "Kai", score: 80, active: true },
+  { name: "Ana", score: 95, active: true },
+  { name: "Bo", score: 95, active: true },
+  { name: "Lee", score: 100, active: false },
+  { name: "Mo", score: 40, active: true },
+];
+console.log(leaderboard(players, 50).join(" | "));
+console.log(teamStats(players));
+```
+
+Expected output:
+
+```
+Ana: 95 | Bo: 95 | Kai: 80
+{ total: 410, hasPerfect: true, allActive: false, firstInactive: 'Lee' }
+```$cq$, $cq$Filter first, then copy-and-sort, then map to text. For `firstInactive`, `find` returns a whole player (or `undefined`), so read its name with `?.` and fall back with `?? null`.$cq$, $cq$function leaderboard(players, minScore) {
+  // Your code here
+}
+
+function teamStats(players) {
+  // Your code here
+}
+
+const players = [
+  { name: "Kai", score: 80, active: true },
+  { name: "Ana", score: 95, active: true },
+  { name: "Bo", score: 95, active: true },
+  { name: "Lee", score: 100, active: false },
+  { name: "Mo", score: 40, active: true },
+];
+console.log(leaderboard(players, 50).join(" | "));
+console.log(teamStats(players));$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the leaderboard and stats","value":"Ana: 95 | Bo: 95 | Kai: 80\\n{ total: 410, hasPerfect: true, allActive: false, firstInactive: 'Lee' }"},{"type":"expr","name":"Includes the boundary and skips inactive players","value":"leaderboard([{name:\"Z\",score:50,active:true},{name:\"Y\",score:49,active:true},{name:\"X\",score:90,active:false}],50).join()===\"Z: 50\""},{"type":"expr","name":"Breaks ties by name","value":"leaderboard([{name:\"Cy\",score:7,active:true},{name:\"Al\",score:7,active:true},{name:\"Bo\",score:9,active:true}],0).join()===\"Bo: 9,Al: 7,Cy: 7\""},{"type":"expr","name":"Does not change the input order","value":"(()=>{const a=[{name:\"B\",score:1,active:true},{name:\"A\",score:3,active:true}];leaderboard(a,0);return a[0].name===\"B\"&&leaderboard([],0).length===0;})()"},{"type":"expr","name":"Computes stats for an empty list","value":"(()=>{const s=teamStats([]);return s.total===0&&s.hasPerfect===false&&s.allActive===false&&s.firstInactive===null;})()"},{"type":"expr","name":"Computes stats for an all-active list","value":"(()=>{const s=teamStats([{name:\"A\",score:30,active:true},{name:\"B\",score:12,active:true}]);return s.total===42&&!s.hasPerfect&&s.allActive&&s.firstInactive===null;})()"},{"type":"code","name":"Uses filter and map","value":"/\\.filter\\([\\s\\S]*\\.map\\(|\\.map\\([\\s\\S]*\\.filter\\(/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 4, $cq$js-built-in-data$cq$, $cq$Practical Built-in Data Tools$cq$, $cq$# Practical Built-in Data Tools
 
@@ -3666,6 +3907,54 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 4, $cq$js-unicode-codepoints$cq$, $cq$theory_practice$cq$, $cq$Know What a String Length Counts$cq$, $cq$JavaScript string.length counts UTF-16 code units. A for...of loop or spread iterates Unicode code points instead. Neither necessarily counts user-perceived characters: a grapheme can contain several code points, such as a base letter plus a combining mark. Choose the model your product needs rather than labeling every length as a character count.$cq$, $cq$Write codePointCount(text) returning the number of Unicode code points. Do not claim it counts grapheme clusters.$cq$, $cq$Spread the string into an array of code points.$cq$, $cq$function codePointCount(text){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Counts an astral symbol as one code point","value":"codePointCount(\"A😀B\")===3&&codePointCount(\"\")===0"},{"type":"expr","name":"Keeps combining code points distinct","value":"codePointCount(\"e\"+String.fromCharCode(769))===2"}]$cq$::jsonb, $cq$[{"question":"What is `\"😀\".length`?","choices":["`1`","`2`","`4`"],"answer":1,"explain":"`length` counts UTF-16 code units, and this emoji needs two of them."},{"question":"What is `[...\"😀\"].length`?","choices":["`1`","`2`","`0`"],"answer":0,"explain":"Spreading a string iterates Unicode code points, and this emoji is a single code point."},{"question":"`\"é\"` shows as one accented \"é\". What is `[...\"é\"].length`?","choices":["`1`","`2`","`3`"],"answer":1,"explain":"It's a base letter plus a combining mark: two code points that people see as one character (one grapheme)."},{"question":"Which statement is accurate?","choices":["`length` counts the characters a person sees","Spreading a string always counts the characters a person sees","Code units, code points and user-perceived characters can all give different counts"],"answer":2,"explain":"Choose the model your product needs and name it honestly, e.g. \"code points\", not \"characters\"."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-built-in-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-built-in-data$cq$, $cq$mastery$cq$, $cq$Worldwide Receipt Lines$cq$, $cq$🧾 **Orders from around the world!** A shop receives orders stamped in different time zones, each with several items priced in cents. The receipt printer needs one tidy line per item, dated by the UTC day, with short labels that never cut an emoji in half.
+
+Combine `flatMap`, UTC dates, `Intl.NumberFormat` and code-point-aware strings.$cq$, $cq$Each order is `{ at, items: [{ name, cents }] }`, where `at` is an ISO timestamp with a `Z` or numeric offset.
+
+Write `receiptLines(orders)` returning a **flat** array with one string per item, in order:
+
+```
+<UTC day YYYY-MM-DD> <label> <price>
+```
+
+- The day is the order's **UTC** calendar day.
+- The label is the item name cut to at most **8 Unicode code points** (no extra characters added).
+- The price is formatted from cents with `Intl.NumberFormat` using locale `en-US` and currency `USD`.
+- Orders with no items produce no lines.
+
+Then print:
+
+```js
+const orders = [
+  { at: "2026-03-02T01:30:00+08:00", items: [{ name: "Green tea", cents: 350 }, { name: "Cookie🍪", cents: 125 }] },
+  { at: "2026-03-02T12:00:00Z", items: [] },
+  { at: "2026-03-02T23:00:00-03:00", items: [{ name: "Gift box", cents: 123456 }] },
+];
+for (const line of receiptLines(orders)) console.log(line);
+```
+
+Expected output:
+
+```
+2026-03-01 Green te $3.50
+2026-03-01 Cookie🍪 $1.25
+2026-03-03 Gift box $1,234.56
+```$cq$, $cq$`flatMap` over the orders and `map` over each order's items. `new Date(at).toISOString().slice(0, 10)` gives the UTC day. Spread the name into code points, keep the first 8 and join them back.$cq$, $cq$function receiptLines(orders) {
+  // Your code here
+}
+
+const orders = [
+  { at: "2026-03-02T01:30:00+08:00", items: [{ name: "Green tea", cents: 350 }, { name: "Cookie🍪", cents: 125 }] },
+  { at: "2026-03-02T12:00:00Z", items: [] },
+  { at: "2026-03-02T23:00:00-03:00", items: [{ name: "Gift box", cents: 123456 }] },
+];
+for (const line of receiptLines(orders)) console.log(line);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the receipt lines","value":"2026-03-01 Green te $3.50\\n2026-03-01 Cookie🍪 $1.25\\n2026-03-03 Gift box $1,234.56"},{"type":"expr","name":"Returns a flat array of strings","value":"(()=>{const r=receiptLines([{at:\"2026-01-01T00:00:00Z\",items:[{name:\"a\",cents:1},{name:\"b\",cents:2}]}]);return Array.isArray(r)&&r.length===2&&r[1]===\"2026-01-01 b $0.02\";})()"},{"type":"expr","name":"Handles empty input and empty orders","value":"receiptLines([]).length===0&&receiptLines([{at:\"2026-01-01T00:00:00Z\",items:[]}]).length===0"},{"type":"expr","name":"Uses the UTC day across offsets","value":"receiptLines([{at:\"2026-12-31T22:00:00-05:00\",items:[{name:\"Hat\",cents:0}]}])[0]===\"2027-01-01 Hat $0.00\""},{"type":"expr","name":"Cuts labels by code points","value":"receiptLines([{at:\"2026-05-05T10:00:00Z\",items:[{name:\"😀😀😀😀😀😀😀😀😀😀\",cents:100}]}])[0]===\"2026-05-05 😀😀😀😀😀😀😀😀 $1.00\""},{"type":"expr","name":"Keeps short names whole","value":"receiptLines([{at:\"2026-05-05T10:00:00Z\",items:[{name:\"Tea\",cents:99}]}])[0]===\"2026-05-05 Tea $0.99\""},{"type":"code","name":"Uses flatMap and Intl.NumberFormat","value":"/\\.flatMap\\([\\s\\S]*Intl\\.NumberFormat|Intl\\.NumberFormat[\\s\\S]*\\.flatMap\\(/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-built-in-data$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3715,6 +4004,50 @@ select id, 4, $cq$js-throw-catch$cq$, $cq$theory_practice$cq$, $cq$Throw and Rec
 function safeDivide(a,b) {
   // Convert the operation into a result record.
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Divides valid inputs","value":"divide(9,3)===3 && safeDivide(-8,2).value===-4"},{"type":"expr","name":"Throws the specified error","value":"(() => { try { divide(1,0); return false; } catch(e) { return e instanceof RangeError && e.message===\"Cannot divide by zero\"; } })()"},{"type":"expr","name":"Recovers with an error record","value":"safeDivide(1,0).ok===false && safeDivide(1,0).error===\"Cannot divide by zero\" && safeDivide(0,2).ok===true"}]$cq$::jsonb, $cq$[{"question":"What does this print?\n```js\ntry {\n  throw new RangeError(\"Too big\");\n  console.log(\"after\");\n} catch (e) {\n  console.log(e.message);\n}\n```","choices":["`after`","`Too big`","`after`, then `Too big`"],"answer":1,"explain":"`throw` stops normal execution right away, so `\"after\"` never prints and `catch` runs."},{"question":"When does a `finally` block run?","choices":["Only when an error was thrown","Only when no error was thrown","Both on success and on failure"],"answer":2,"explain":"`finally` always runs after `try` (and `catch`, if one ran)."},{"question":"What does `1 / 0` give in JavaScript?","choices":["`Infinity`","It throws an error","`NaN`"],"answer":0,"explain":"Division by zero doesn't throw, which is why you add your own check and `throw`."},{"question":"Given `e = new RangeError(\"Cannot divide by zero\")`, what is `e.message`?","choices":["`\"RangeError\"`","`\"Cannot divide by zero\"`","`\"RangeError: Cannot divide by zero\"`"],"answer":1,"explain":"`message` holds just the text you passed; `e.name` is `\"RangeError\"`."},{"question":"Why validate **before** updating state?","choices":["It makes the code shorter","So an invalid operation can't partly succeed and leave the data half-changed","`throw` doesn't work after an update"],"answer":1,"explain":"Check first, then change; an error thrown midway would leave inconsistent state."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-data-boundaries$cq$, $cq$mastery$cq$, $cq$Support Ticket Import$cq$, $cq$🎫 **The help desk is importing tickets** that other systems sent as JSON text. Some are broken, some have bad ticket codes, and one bad ticket must not stop the whole import.
+
+Combine rest/spread, JSON validation, regular expressions and `throw`/`try`/`catch`.$cq$, $cq$A valid ticket is JSON for an object (not `null`, not an array) with:
+
+- `code`: a string of two uppercase letters, a hyphen and four digits, like `"AB-0042"`
+- `hours`: a finite number greater than `0`
+
+Write two functions:
+
+- `readTicket(text)` — parse `text` and return a new object with **only** `code` and `hours`. If the data has the wrong shape or values, `throw` a `TypeError` with the message `Invalid ticket`. (Malformed JSON may simply throw its own `SyntaxError`.)
+- `importTickets(...texts)` — accept any number of JSON texts, read each with `readTicket`, and return `{ tickets, rejected }`: the valid tickets in order and the **count** of texts that failed.
+
+Then print:
+
+```js
+const batch = ['{"code":"AB-0042","hours":2,"secret":"x"}', '{"code":"ab-1","hours":1}', '{oops', '{"code":"ZZ-9999","hours":0.5}'];
+const result = importTickets(...batch);
+console.log(JSON.stringify(result.tickets));
+console.log("Rejected:", result.rejected);
+```
+
+Expected output:
+
+```
+[{"code":"AB-0042","hours":2},{"code":"ZZ-9999","hours":0.5}]
+Rejected: 2
+```$cq$, $cq$In `readTicket`, check the parsed value step by step and throw as soon as something is wrong; anchor the pattern with `^` and `$`. In `importTickets`, the rest parameter is an array: loop over it and wrap each `readTicket` call in its own `try`/`catch`.$cq$, $cq$function readTicket(text) {
+  // Your code here
+}
+
+function importTickets(...texts) {
+  // Your code here
+}
+
+const batch = ['{"code":"AB-0042","hours":2,"secret":"x"}', '{"code":"ab-1","hours":1}', '{oops', '{"code":"ZZ-9999","hours":0.5}'];
+const result = importTickets(...batch);
+console.log(JSON.stringify(result.tickets));
+console.log("Rejected:", result.rejected);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the import result","value":"[{\"code\":\"AB-0042\",\"hours\":2},{\"code\":\"ZZ-9999\",\"hours\":0.5}]\\nRejected: 2"},{"type":"expr","name":"Reads only the needed fields","value":"JSON.stringify(readTicket('{\"hours\":3,\"code\":\"QA-1234\",\"x\":1}'))==='{\"code\":\"QA-1234\",\"hours\":3}'"},{"type":"expr","name":"Throws a TypeError for bad shapes","value":"['null','[]','\"AB-1234\"','{\"code\":\"AB-1234\"}'].every(t=>{try{readTicket(t);return false;}catch(e){return e instanceof TypeError&&e.message===\"Invalid ticket\";}})"},{"type":"expr","name":"Rejects bad codes and hours","value":"['{\"code\":\"AB-12345\",\"hours\":1}','{\"code\":\" AB-1234\",\"hours\":1}','{\"code\":\"AB-1234\",\"hours\":0}','{\"code\":\"AB-1234\",\"hours\":\"2\"}'].every(t=>{try{readTicket(t);return false;}catch(e){return e.message===\"Invalid ticket\";}})"},{"type":"expr","name":"Imports with no texts","value":"(()=>{const r=importTickets();return Array.isArray(r.tickets)&&r.tickets.length===0&&r.rejected===0;})()"},{"type":"expr","name":"Keeps going after failures","value":"(()=>{const r=importTickets(\"{\",\"[1]\",'{\"code\":\"CD-0001\",\"hours\":1}');return r.rejected===2&&r.tickets.length===1&&r.tickets[0].code===\"CD-0001\";})()"},{"type":"code","name":"Uses a rest parameter","value":"/importTickets\\s*\\(\\s*\\.\\.\\.\\w+\\s*\\)/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-data-boundaries$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3814,6 +4147,29 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-browser-dom-basics$cq$, $cq$mastery$cq$, $cq$Shopping List Builder$cq$, $cq$🛒 **Grocery run!** A small shopping-list page has two inputs and a list. Read what the user typed, check it, and update the page safely, using only the DOM tools from this chapter.$cq$, $cq$The page contains:
+
+```html
+<label>Item <input id="item"></label>
+<label>Qty <input id="qty" value="1"></label>
+<p id="error" hidden></p>
+<ul id="list"></ul>
+```
+
+Write `addItem()`:
+
+- Read `#item` (trimmed) and `#qty` (trimmed). The quantity must be a whole number of at least `1`.
+- **Invalid** (blank item, or blank, fractional, zero, negative or non-numeric quantity): set `#error`'s text to `Enter an item and a quantity of at least 1`, show it (`hidden = false`), set `aria-invalid="true"` on `#qty`, leave the list unchanged and return `false`.
+- **Valid**: append an `li` with class `item` and text `<qty> x <item>` (e.g. `2 x Milk`) to `#list`, hide `#error`, set `aria-invalid="false"` on `#qty`, clear `#item`, and return `true`.
+- Item names are text, never HTML.$cq$, $cq$Validate both values first and return early on failure. For the item, build the `li` with `createElement` and set its `textContent`.$cq$, $cq$function addItem() {
+  // Your code here
+}$cq$, $cq${"runtime":"browser","html":"<label>Item <input id=\"item\"></label><label>Qty <input id=\"qty\" value=\"1\"></label><p id=\"error\" hidden></p><ul id=\"list\"></ul>"}$cq$, $cq$[{"type":"expr","name":"Adds a valid item and clears the name","value":"(()=>{document.querySelector(\"#item\").value=\" Milk \";document.querySelector(\"#qty\").value=\" 2 \";const ok=addItem();const li=document.querySelector(\"#list li\");return ok===true&&li&&li.textContent===\"2 x Milk\"&&li.classList.contains(\"item\")&&document.querySelector(\"#item\").value===\"\";})()"},{"type":"expr","name":"Keeps names as literal text and appends in order","value":"(()=>{document.querySelector(\"#item\").value=\"<b>Tea</b>\";document.querySelector(\"#qty\").value=\"1\";addItem();const items=[...document.querySelectorAll(\"#list li\")];return items.length===2&&items[1].textContent===\"1 x <b>Tea</b>\"&&!document.querySelector(\"#list b\");})()"},{"type":"expr","name":"Rejects a bad quantity and shows the error","value":"(()=>{document.querySelector(\"#item\").value=\"Eggs\";const q=document.querySelector(\"#qty\"),e=document.querySelector(\"#error\");return [\"2.5\",\"0\",\"-1\",\"lots\",\"\",\" \"].every(v=>{q.value=v;return addItem()===false;})&&!e.hidden&&e.textContent===\"Enter an item and a quantity of at least 1\"&&q.getAttribute(\"aria-invalid\")===\"true\"&&document.querySelectorAll(\"#list li\").length===2;})()"},{"type":"expr","name":"Rejects a blank item","value":"(()=>{document.querySelector(\"#item\").value=\"   \";document.querySelector(\"#qty\").value=\"3\";return addItem()===false&&document.querySelectorAll(\"#list li\").length===2;})()"},{"type":"expr","name":"A valid add clears the error state","value":"(()=>{document.querySelector(\"#item\").value=\"Bread\";document.querySelector(\"#qty\").value=\"3\";const ok=addItem(),e=document.querySelector(\"#error\");return ok&&e.hidden&&document.querySelector(\"#qty\").getAttribute(\"aria-invalid\")===\"false\"&&document.querySelectorAll(\"#list li\")[2].textContent===\"3 x Bread\";})()"},{"type":"nocode","name":"Does not use innerHTML","value":"/innerHTML/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-browser-dom-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 4, $cq$js-browser-events$cq$, $cq$Events, Forms & Cleanup$cq$, $cq$# Events, Forms & Cleanup
 
@@ -3848,6 +4204,30 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-browser-events$cq$, $cq$mastery$cq$, $cq$To-Do List with Events$cq$, $cq$✅ **Daily tasks!** A to-do widget needs to add tasks from a form, mark them done with one delegated listener, let the keyboard clear the field, and tidy up its listeners when it is removed.$cq$, $cq$The page contains:
+
+```html
+<form><label>Task <input name="task"></label><button>Add</button></form>
+<output role="status"></output>
+<ul></ul>
+```
+
+Write `connectTodos(form, status, list)` that returns `cleanup()`:
+
+- **Submit** on the form: prevent the default, trim `form.elements.task.value`.
+  - Blank: show `Task is required` in `status` and keep the input as it is.
+  - Otherwise: append an `li` containing a `span` with the task text and a `button` with a `data-done` attribute and text `Done`. Show `Added: <task>` in `status` and clear the input.
+- **Click** inside `list` (one delegated listener): when a `button[data-done]` is clicked, toggle class `done` on its `li` (only an `li` that belongs to `list`).
+- **Keydown** `Escape` in the task input clears it; other keys do nothing.
+- `cleanup()` removes every listener you added.$cq$, $cq$Keep each handler in a named variable so `cleanup` can pass the same function to `removeEventListener`. In the click handler, start with `event.target.closest("button[data-done]")`.$cq$, $cq$function connectTodos(form, status, list) {
+  // Your code here
+}$cq$, $cq${"runtime":"browser","html":"<form><label>Task <input name=\"task\"></label><button>Add</button></form><output role=\"status\"></output><ul></ul>"}$cq$, $cq$[{"type":"expr","name":"Adds a task on submit","value":"(()=>{const f=document.querySelector(\"form\"),s=document.querySelector(\"output\"),l=document.querySelector(\"ul\"),off=connectTodos(f,s,l);f.elements.task.value=\" Water plants \";const e=new Event(\"submit\",{bubbles:true,cancelable:true});f.dispatchEvent(e);off();const li=l.querySelector(\"li\");return e.defaultPrevented&&li&&li.querySelector(\"span\").textContent===\"Water plants\"&&li.querySelector(\"button[data-done]\").textContent===\"Done\"&&s.textContent===\"Added: Water plants\"&&f.elements.task.value===\"\";})()"},{"type":"expr","name":"Reports a blank task","value":"(()=>{const f=document.querySelector(\"form\"),s=document.querySelector(\"output\"),l=document.querySelector(\"ul\"),off=connectTodos(f,s,l);f.elements.task.value=\"  \";f.dispatchEvent(new Event(\"submit\",{cancelable:true}));off();return s.textContent===\"Task is required\"&&l.children.length===1&&f.elements.task.value===\"  \";})()"},{"type":"expr","name":"Toggles done on new items through delegation","value":"(()=>{const f=document.querySelector(\"form\"),s=document.querySelector(\"output\"),l=document.querySelector(\"ul\"),off=connectTodos(f,s,l);f.elements.task.value=\"<i>Read</i>\";f.dispatchEvent(new Event(\"submit\",{cancelable:true}));const li=l.children[1],b=li.querySelector(\"button\");b.click();const on=li.classList.contains(\"done\");b.click();const off2=!li.classList.contains(\"done\");li.querySelector(\"span\").click();off();return on&&off2&&!li.classList.contains(\"done\")&&!l.querySelector(\"i\")&&!l.children[0].classList.contains(\"done\");})()"},{"type":"expr","name":"Escape clears the input, other keys do not","value":"(()=>{const f=document.querySelector(\"form\"),i=f.elements.task,off=connectTodos(f,document.querySelector(\"output\"),document.querySelector(\"ul\"));i.value=\"draft\";i.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"Enter\",bubbles:true}));const kept=i.value===\"draft\";i.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"Escape\",bubbles:true}));off();return kept&&i.value===\"\";})()"},{"type":"expr","name":"Cleanup removes every listener","value":"(()=>{const f=document.querySelector(\"form\"),s=document.querySelector(\"output\"),l=document.querySelector(\"ul\"),off=connectTodos(f,s,l);off();f.elements.task.value=\"Late\";f.dispatchEvent(new Event(\"submit\",{cancelable:true}));l.querySelector(\"button\").click();const i=f.elements.task;i.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"Escape\",bubbles:true}));return l.children.length===2&&!l.children[0].classList.contains(\"done\")&&i.value===\"Late\";})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-browser-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 5, $cq$js-browser-storage$cq$, $cq$Storage and State at Boundaries$cq$, $cq$# Storage and State at Boundaries
 
@@ -3864,6 +4244,30 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 2, $cq$js-storage-failure$cq$, $cq$theory_practice$cq$, $cq$Keep the Application Working When Saving Fails$cq$, $cq$Storage failures are normal boundary failures, not a reason to destroy the current interface state. A save helper can return a success flag while the caller keeps its in-memory result. Be clear about durability: a failed save means a refresh may lose changes. Catch the storage operation itself, not just JSON conversion.$cq$, $cq$Write trySave(storage,key,value) serializing value as JSON and returning true if setItem succeeds, false if serialization or storage throws. Do not hide failures behind a true result.$cq$, $cq$Put both stringify and setItem inside try, returning false from catch.$cq$, $cq$function trySave(storage,key,value){}$cq$, $cq${"runtime":"browser","html":""}$cq$, $cq$[{"type":"expr","name":"Stores serialized data","value":"(()=>{localStorage.clear();return trySave(localStorage,\"x\",{n:2})&&localStorage.getItem(\"x\")===\"{\\\"n\\\":2}\";})()"},{"type":"expr","name":"Reports a failing boundary","value":"!trySave({setItem(){throw new Error(\"full\");}},\"x\",[])"},{"type":"expr","name":"Rejects values without a JSON representation","value":"!trySave(localStorage,\"missing\",undefined) && (() => { const circular = {}; circular.self = circular; return !trySave(localStorage,\"cycle\",circular); })()"}]$cq$::jsonb, $cq$[{"question":"Which can throw while saving?","choices":["Only `JSON.stringify`","Only `storage.setItem`","Both `JSON.stringify` (e.g. circular data) and `setItem` (e.g. storage full)"],"answer":2,"explain":"Put both calls inside the `try`, not just the JSON conversion."},{"question":"What does `JSON.stringify` do with an object that refers to itself?","choices":["Returns `\"{}\"`","Throws a `TypeError`","Returns `undefined`"],"answer":1,"explain":"Circular structures can't be turned into JSON, so serialization itself can fail."},{"question":"A save failed. What should happen to the current in-memory data?","choices":["Keep it, and report that the save failed","Clear it, so it matches storage","Reload the page"],"answer":0,"explain":"Storage failure is a normal boundary failure; don't destroy the interface state."},{"question":"Why should `trySave` return `false` instead of `true` when saving fails?","choices":["`true` would throw an error","The caller needs to know a refresh may lose the changes","`false` retries the save automatically"],"answer":1,"explain":"Hiding a failure behind `true` makes the caller believe the data is durable."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-storage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 3, $cq$js-mastery-browser-storage$cq$, $cq$mastery$cq$, $cq$Saved Reading List$cq$, $cq$📚 **Book club!** Your reading list should survive a page refresh. Load it carefully from storage, and when saving fails, keep the list in memory and tell the caller instead of losing the user's work.$cq$, $cq$The list is stored as JSON under the key `books`.
+
+Write `loadBooks(storage)`:
+
+- Return the stored array when it is an array whose every entry is a nonempty string.
+- Return `[]` when the key is missing, the text is not valid JSON, or the data has the wrong shape.
+
+Write `addBook(storage, books, title)`:
+
+- Trim `title`. If it is blank, throw an `Error` without saving anything.
+- Build a **new** array with the trimmed title at the end (do not change `books`).
+- Try to save it under `books`. Return `{ books: newArray, saved }`, where `saved` is `false` if saving throws and `true` otherwise.$cq$, $cq$Wrap `JSON.parse` in `try`/`catch` and check the shape with `Array.isArray` and `every`. Put `setItem` inside its own `try` so a failure only changes `saved`.$cq$, $cq$function loadBooks(storage) {
+  // Your code here
+}
+
+function addBook(storage, books, title) {
+  // Your code here
+}$cq$, $cq${"runtime":"browser","html":""}$cq$, $cq$[{"type":"expr","name":"Saves and reloads the list","value":"(()=>{localStorage.clear();const r=addBook(localStorage,[],\" Dune \");const r2=addBook(localStorage,r.books,\"Emma\");return r.saved&&r2.saved&&loadBooks(localStorage).join(\"|\")===\"Dune|Emma\";})()"},{"type":"expr","name":"Does not mutate the given array","value":"(()=>{const a=[\"A\"];const r=addBook(localStorage,a,\"B\");return a.length===1&&r.books!==a&&r.books.join()===\"A,B\";})()"},{"type":"expr","name":"Missing or malformed data loads as empty","value":"(()=>{localStorage.clear();if(loadBooks(localStorage).length!==0)return false;localStorage.setItem(\"books\",\"[oops\");return Array.isArray(loadBooks(localStorage))&&loadBooks(localStorage).length===0;})()"},{"type":"expr","name":"Wrong-shaped data loads as empty","value":"[\"null\",\"{\\\"books\\\":[]}\",\"[1,\\\"A\\\"]\",\"[\\\"\\\"]\",\"\\\"Dune\\\"\"].every(t=>{localStorage.setItem(\"books\",t);const r=loadBooks(localStorage);return Array.isArray(r)&&r.length===0;})"},{"type":"expr","name":"Keeps the list when saving fails","value":"(()=>{const r=addBook({setItem(){throw new Error(\"full\");}},[\"A\"],\"B\");return r.saved===false&&r.books.join()===\"A,B\";})()"},{"type":"expr","name":"Rejects a blank title without saving","value":"(()=>{localStorage.clear();try{addBook(localStorage,[],\"   \");return false;}catch(e){return e instanceof Error&&localStorage.getItem(\"books\")===null;}})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-browser-storage$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3914,6 +4318,27 @@ select id, 4, $cq$js-module-boundaries$cq$, $cq$theory_practice$cq$, $cq$Separat
 // Pure total calculation.
 ==> index.js <==
 // Compose an invoice summary.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Calculates using a module dependency","value":"(()=>{const a=[{price:3,quantity:2},{price:5,quantity:1}],before=JSON.stringify(a),r=entry.invoice(a);return r.count===3&&r.total===11&&JSON.stringify(a)===before;})()"},{"type":"expr","name":"Handles empty input","value":"entry.invoice([]).total===0&&entry.invoice([]).count===0"}]$cq$::jsonb, $cq$[{"question":"Which belongs in a pure calculation module like `totals.js`?","choices":["`lines.reduce((sum, l) => sum + l.price * l.quantity, 0)`","`document.querySelector(\"#total\").textContent = sum`","`localStorage.setItem(\"total\", sum)`"],"answer":0,"explain":"Domain code computes values; the DOM and storage are presentation and side effects."},{"question":"Why keep calculations free of `document`, storage and network?","choices":["They run faster that way","They are easy to test and reusable in a browser, CLI or server","Modules can't access `document`"],"answer":1,"explain":"Pure modules have small tests and fit any environment."},{"question":"What does `[].reduce((sum, l) => sum + l.price * l.quantity, 0)` return?","choices":["`undefined`","It throws a `TypeError`","`0`"],"answer":2,"explain":"With an initial value, an empty array returns that initial value."},{"question":"Which statement about an `invoice` that uses `total` is right?","choices":["It should copy the arithmetic from `totals.js`","It should import `total` from `totals.js` and combine the results","It should change `lines` to store the total"],"answer":1,"explain":"The composition module reuses the calculation instead of duplicating or mutating."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-javascript-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-javascript-modules$cq$, $cq$mastery$cq$, $cq$Tip Calculator Modules$cq$, $cq$🧾 **Restaurant receipts!** Split a tip calculator into modules: a formatter, pure tip math, and a small shared counter of issued receipts. The entry module wires them together.$cq$, $cq$Create four files:
+
+- `money.js` **default-exports** `formatCents(cents)`, returning dollars with two decimals and a leading `$` (`2000` → `$20.00`).
+- `tips.js` **named-exports** `tipCents(cents, percent)`, returning `Math.round(cents * percent / 100)`. Keep it pure.
+- `history.js` keeps a module-local count starting at `0` and named-exports `record()` (adds one) and `count()` (returns it).
+- `index.js` imports them and exports:
+  - `receipt(cents, percent)` that calls `record()` and returns `Bill <bill> + tip <tip> = <total>`, e.g. `receipt(2000, 15)` → `Bill $20.00 + tip $3.00 = $23.00`.
+  - `receiptsIssued()` returning the count from `history.js`.$cq$, $cq$A default export is imported without braces; named exports need braces. Only `history.js` should hold the count, so every import shares it.$cq$, $cq$==> money.js <==
+// Default-export formatCents.
+==> tips.js <==
+// Export tipCents.
+==> history.js <==
+// Count issued receipts.
+==> index.js <==
+// Import the modules and export receipt and receiptsIssued.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Formats a full receipt","value":"entry.receipt(2000,15)===\"Bill $20.00 + tip $3.00 = $23.00\""},{"type":"expr","name":"Rounds the tip and handles zero","value":"entry.receipt(1999,10)===\"Bill $19.99 + tip $2.00 = $21.99\"&&entry.receipt(0,20)===\"Bill $0.00 + tip $0.00 = $0.00\""},{"type":"expr","name":"Counts receipts in shared module state","value":"(()=>{const before=entry.receiptsIssued();entry.receipt(500,10);entry.receipt(500,10);return entry.receiptsIssued()===before+2;})()"},{"type":"code","name":"money.js uses a default export","value":"/export\\s+default\\s+function\\s+formatCents/"},{"type":"code","name":"index.js imports the named tip function","value":"/import\\s*\\{[^}]*tipCents[^}]*\\}\\s*from\\s*[\"']\\.\\/tips(\\.js)?[\"']/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-javascript-modules$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4055,6 +4480,21 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 10, $cq$js-mastery-promise-foundations$cq$, $cq$mastery$cq$, $cq$Resilient Dashboard Loader$cq$, $cq$📊 **Monday dashboard!** A dashboard loads several widgets at once. One flaky widget should be retried, a broken one must not blank the whole page, and the user can navigate away at any time.$cq$, $cq$Write async `loadDashboard(widgets, attempts, signal)`. Each widget is `{ name, load }`, where `load(attempt)` may return a value, return a Promise, reject, or throw synchronously.
+
+- Validate `attempts` first: if it is not a positive integer, reject with a `RangeError` without calling any loader.
+- Start **all** widgets at once (do not wait for one before starting the next).
+- Each widget tries `load` up to `attempts` times, passing the 1-based attempt number, and stops at the first success.
+- Before **every** attempt, if `signal.aborted` is `true`, that widget fails with `Error("Aborted")` instead.
+- Resolve with results in input order: `{ name, ok: true, value }` or `{ name, ok: false, error }`, where `error` is the last error's message. One failed widget never rejects the whole call.$cq$, $cq$Write a helper that loads one widget with a retry loop and `try`/`catch` around `await`. Map every widget through it, then use `Promise.allSettled` and turn each outcome into a result record.$cq$, $cq$async function loadDashboard(widgets, attempts, signal) {
+  // Your code here
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Loads widgets in input order","value":"await (async()=>{const c=new AbortController();const r=await loadDashboard([{name:\"sales\",load:async()=>10},{name:\"users\",load:()=>0}],1,c.signal);return JSON.stringify(r)==='[{\"name\":\"sales\",\"ok\":true,\"value\":10},{\"name\":\"users\",\"ok\":true,\"value\":0}]';})()"},{"type":"expr","name":"Starts every widget before any finishes","value":"await (async()=>{const c=new AbortController();let release,secondStarted=false;const slow=new Promise(r=>{release=r;});const p=loadDashboard([{name:\"a\",load:()=>slow},{name:\"b\",load:()=>{secondStarted=true;release(\"A\");return \"B\";}}],1,c.signal);const r=await p;return secondStarted&&r.map(x=>x.value).join()===\"A,B\";})()"},{"type":"expr","name":"Retries with attempt numbers until success","value":"await (async()=>{const c=new AbortController(),seen=[];const r=await loadDashboard([{name:\"flaky\",load:async i=>{seen.push(i);if(i<3)throw new Error(\"busy\");return \"ok\";}}],3,c.signal);return seen.join()===\"1,2,3\"&&r[0].ok&&r[0].value===\"ok\";})()"},{"type":"expr","name":"Reports the last error without hiding other widgets","value":"await (async()=>{const c=new AbortController();let n=0;const r=await loadDashboard([{name:\"bad\",load:i=>{n++;throw new Error(\"fail \"+i);}},{name:\"good\",load:async()=>\"fine\"}],2,c.signal);return n===2&&JSON.stringify(r)==='[{\"name\":\"bad\",\"ok\":false,\"error\":\"fail 2\"},{\"name\":\"good\",\"ok\":true,\"value\":\"fine\"}]';})()"},{"type":"expr","name":"Stops retrying once aborted","value":"await (async()=>{const c=new AbortController();let n=0;const r=await loadDashboard([{name:\"x\",load:async()=>{n++;c.abort();throw new Error(\"down\");}}],5,c.signal);return n===1&&r[0].ok===false&&r[0].error===\"Aborted\";})()"},{"type":"expr","name":"Does nothing when already aborted","value":"await (async()=>{const c=new AbortController();c.abort();let n=0;const r=await loadDashboard([{name:\"x\",load:()=>n++}],2,c.signal);return n===0&&r[0].error===\"Aborted\";})()"},{"type":"expr","name":"Rejects an invalid attempt count before loading","value":"await (async()=>{let n=0;for(const a of [0,-1,1.5,\"2\"]){try{await loadDashboard([{name:\"x\",load:()=>n++}],a,new AbortController().signal);return false;}catch(e){if(!(e instanceof RangeError))return false;}}return n===0;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 2, $cq$js-keyed-collections$cq$, $cq$Keyed Collections for Application Data$cq$, $cq$# Keyed Collections
 
@@ -4074,6 +4514,27 @@ console.log(byId.get("a").name); // Ada
 ```$cq$, $cq$Write `uniqueById(records)` using a Map. Keep the last record for each id, but order the output by when each id first appeared. Return [] for empty input.$cq$, $cq$Map.set replaces duplicate keys without moving their insertion position. Return the Map values as an array.$cq$, $cq$function uniqueById(records) {
   // Index records by id.
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps last records in first-key order","value":"JSON.stringify(uniqueById([{id:\"a\",v:1},{id:\"b\",v:2},{id:\"a\",v:3}]))==='[{\"id\":\"a\",\"v\":3},{\"id\":\"b\",\"v\":2}]'"},{"type":"expr","name":"Handles unusual keys and empty input","value":"uniqueById([{id:\"__proto__\"},{id:\"constructor\"}]).length===2 && uniqueById([]).length===0"}]$cq$::jsonb, $cq$[{"question":"What does `new Set([\"a\", \"a\", \"b\"]).size` evaluate to?","choices":["`2`","`3`","`1`"],"answer":0,"explain":"A Set keeps only unique values, so the duplicate `\"a\"` is stored once."},{"question":"What does this print?\n```js\nconst s = new Set();\ns.add({ id: 1 });\ns.add({ id: 1 });\nconsole.log(s.size);\n```","choices":["`2`","`1`","`0`"],"answer":0,"explain":"Objects are compared by identity. Two separate object literals are different values even when they look the same."},{"question":"What does this print?\n```js\nconst m = new Map();\nm.set(\"a\", 1);\nm.set(\"b\", 2);\nm.set(\"a\", 3);\nconsole.log(JSON.stringify([...m]));\n```","choices":["`[[\"b\",2],[\"a\",3]]`","`[[\"a\",3],[\"b\",2]]`","`[[\"a\",1],[\"b\",2]]`"],"answer":1,"explain":"Setting an existing key replaces its value but keeps the key in its original insertion position."},{"question":"What does this print?\n```js\nconst o = {};\no[\"__proto__\"] = \"x\";\nconst m = new Map();\nm.set(\"__proto__\", \"x\");\nconsole.log(Object.keys(o).length, m.size);\n```","choices":["`1 1`","`1 0`","`0 1`"],"answer":2,"explain":"On a plain object, `__proto__` is a special accessor, so no own key is created. A Map treats it as an ordinary key."},{"question":"How do you get a Map's values as an array?","choices":["`Object.values(map)`","`map.values`","`[...map.values()]`","`map.toArray()`"],"answer":2,"explain":"`map.values()` returns an iterator; spreading it fills an array. `Object.values` only sees own object properties, which a Map does not use for entries."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-keyed-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 2, $cq$js-mastery-keyed-collections$cq$, $cq$mastery$cq$, $cq$Club Attendance Report$cq$, $cq$🏃 **Running club!** Members tap in at every session, sometimes twice on the same day. Build an attendance report that counts each member's distinct days, using a Map for members and a Set for days.$cq$, $cq$Write `attendanceReport(checkIns)`. Each check-in is `{ member, day }` (both strings).
+
+Return an array of `{ member, days }`, one per member, where `days` is the number of **distinct** days that member checked in. Order members by their **first** check-in. Return `[]` for no check-ins and do not change the input.
+
+```js
+attendanceReport([
+  { member: "Ana", day: "Mon" },
+  { member: "Ben", day: "Mon" },
+  { member: "Ana", day: "Mon" },
+  { member: "Ana", day: "Wed" },
+]);
+// [{ member: "Ana", days: 2 }, { member: "Ben", days: 1 }]
+```$cq$, $cq$Map each member to a Set of days. A Map keeps keys in first-insertion order, and a Set ignores repeated days.$cq$, $cq$function attendanceReport(checkIns) {
+  // Your code here
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Counts distinct days per member","value":"JSON.stringify(attendanceReport([{member:\"Ana\",day:\"Mon\"},{member:\"Ben\",day:\"Mon\"},{member:\"Ana\",day:\"Mon\"},{member:\"Ana\",day:\"Wed\"}]))==='[{\"member\":\"Ana\",\"days\":2},{\"member\":\"Ben\",\"days\":1}]'"},{"type":"expr","name":"Orders by first check-in","value":"attendanceReport([{member:\"Zed\",day:\"1\"},{member:\"Amy\",day:\"1\"},{member:\"Zed\",day:\"2\"},{member:\"Amy\",day:\"2\"},{member:\"Amy\",day:\"3\"}]).map(r=>r.member+r.days).join()===\"Zed2,Amy3\""},{"type":"expr","name":"Handles empty input","value":"Array.isArray(attendanceReport([]))&&attendanceReport([]).length===0"},{"type":"expr","name":"Handles unusual member names","value":"(()=>{const r=attendanceReport([{member:\"__proto__\",day:\"Mon\"},{member:\"constructor\",day:\"Mon\"},{member:\"__proto__\",day:\"Tue\"}]);return r.length===2&&r[0].member===\"__proto__\"&&r[0].days===2&&r[1].days===1;})()"},{"type":"expr","name":"Does not change the input","value":"(()=>{const a=[{member:\"A\",day:\"x\"},{member:\"A\",day:\"x\"}],before=JSON.stringify(a);attendanceReport(a);return JSON.stringify(a)===before;})()"},{"type":"code","name":"Uses a Map and a Set","value":"/new Map[\\s\\S]*new Set|new Set[\\s\\S]*new Map/"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-keyed-collections$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4136,6 +4597,24 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 8, $cq$js-mastery-http-data$cq$, $cq$mastery$cq$, $cq$Book Search Client$cq$, $cq$🔎 **Library search!** A search box loads books from a paged API. Build the client: query URLs, HTTP and shape checks, every page in order, loading/success/error states, and no flicker when an older search finishes late.$cq$, $cq$Write `createSearch(base, request, publish)` returning async `search(query)`.
+
+Each call to `search(query)`:
+
+1. Publishes `{ status: "loading", query }`.
+2. Requests pages starting at `1`. The URL is `base` with `q` and `page` search params set (keep params already in `base`). `request(url)` resolves to a response with `ok`, `status` and `json()`.
+3. A response that is not `ok` fails with `Error("HTTP <status>")`.
+4. The body is `{ items, next }`: `items` must be an array of records with a safe-integer `id` and a nonempty string `title`; keep only `{ id, title }` with the title trimmed. Anything else fails with an `Error`. `next` is the next page number or `null`. A page number that repeats fails with an `Error`.
+5. The final state is `{ status: "success", query, items }` (all pages in order) or `{ status: "error", query, message }`.
+6. Publish the final state **only if this is the most recently started search**. Always return the call's own final state.$cq$, $cq$Keep a version counter in `createSearch`. Inside `search`, wrap the whole page loop in one `try`/`catch` that builds the final state, then compare versions before publishing.$cq$, $cq$function createSearch(base, request, publish) {
+  // Your code here
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Builds the query URL and publishes success","value":"await (async()=>{const urls=[],out=[];const s=createSearch(\"https://api.example.test/books?lang=en\",async u=>{urls.push(u);return {ok:true,status:200,json:async()=>({items:[{id:1,title:\" Dune \",extra:true}],next:null})};},x=>out.push(x));const r=await s(\"sci & fi\");const u=new URL(urls[0]);return urls.length===1&&u.searchParams.get(\"q\")===\"sci & fi\"&&u.searchParams.get(\"page\")===\"1\"&&u.searchParams.get(\"lang\")===\"en\"&&out.length===2&&out[0].status===\"loading\"&&out[0].query===\"sci & fi\"&&out[1]===r&&JSON.stringify(r)==='{\"status\":\"success\",\"query\":\"sci & fi\",\"items\":[{\"id\":1,\"title\":\"Dune\"}]}';})()"},{"type":"expr","name":"Collects every page in order","value":"await (async()=>{const pages={1:{items:[{id:1,title:\"A\"}],next:2},2:{items:[{id:2,title:\"B\"}],next:3},3:{items:[],next:null}};const s=createSearch(\"https://x.test/b\",async u=>({ok:true,status:200,json:async()=>pages[new URL(u).searchParams.get(\"page\")]}),()=>{});const r=await s(\"q\");return r.status===\"success\"&&r.items.map(b=>b.title).join()===\"A,B\";})()"},{"type":"expr","name":"Turns HTTP failures into an error state","value":"await (async()=>{const out=[];const s=createSearch(\"https://x.test/b\",async()=>({ok:false,status:503,json:async()=>({})}),x=>out.push(x));const r=await s(\"q\");return JSON.stringify(r)==='{\"status\":\"error\",\"query\":\"q\",\"message\":\"HTTP 503\"}'&&out[1]===r;})()"},{"type":"expr","name":"Rejects badly shaped data","value":"await (async()=>{let n=0;for(const body of [null,{items:\"no\"},{items:[{id:\"1\",title:\"A\"}],next:null},{items:[{id:1,title:\"  \"}],next:null}]){const s=createSearch(\"https://x.test/b\",async()=>({ok:true,status:200,json:async()=>body}),()=>{});if((await s(\"q\")).status===\"error\")n++;}return n===4;})()"},{"type":"expr","name":"Detects a repeated page","value":"await (async()=>{let calls=0;const s=createSearch(\"https://x.test/b\",async()=>{calls++;return {ok:true,status:200,json:async()=>({items:[],next:1})};},()=>{});const r=await s(\"q\");return r.status===\"error\"&&calls===1;})()"},{"type":"expr","name":"Ignores a late older search","value":"await (async()=>{const out=[];let finish;const s=createSearch(\"https://x.test/b\",u=>new URL(u).searchParams.get(\"q\")===\"old\"?new Promise(r=>{finish=r;}):Promise.resolve({ok:true,status:200,json:async()=>({items:[{id:2,title:\"New\"}],next:null})}),x=>out.push(x));const first=s(\"old\");const second=await s(\"new\");finish({ok:true,status:200,json:async()=>({items:[{id:1,title:\"Old\"}],next:null})});const old=await first;return old.status===\"success\"&&old.items[0].title===\"Old\"&&second.items[0].title===\"New\"&&out.map(x=>x.status+\":\"+x.query).join()===\"loading:old,loading:new,success:new\";})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 4, $cq$js-async-control$cq$, $cq$Async Control Flow in Small Steps$cq$, $cq$# Async Control Flow in Small Steps
 
@@ -4165,6 +4644,21 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 4, $cq$js-async-assert-rejects$cq$, $cq$theory_practice$cq$, $cq$Test Rejections Instead of Forgetting to Await$cq$, $cq$A test that starts an async operation without awaiting it may finish before a failure occurs. An assertion for rejection must await the operation and fail when it unexpectedly succeeds. Distinguish the expected error contract from unrelated failures. Test helpers should not swallow exceptions and then report a pass.$cq$, $cq$Write async rejectsWith(operation,message) returning true only when awaiting operation throws an Error with the exact message. Return false for success or a different error.$cq$, $cq$Return false after a successful await; compare the caught error in catch.$cq$, $cq$async function rejectsWith(operation,message){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Awaits and matches actual rejection","value":"await rejectsWith(async()=>{await Promise.resolve();throw new Error(\"expected\");},\"expected\")"},{"type":"expr","name":"Fails on success and wrong errors","value":"!(await rejectsWith(async()=>3,\"expected\"))&&!(await rejectsWith(async()=>{throw new Error(\"other\");},\"expected\"))"}]$cq$::jsonb, $cq$[{"question":"What does `test()` return?\n```js\nasync function failsLater() {\n  await null;\n  throw new Error(\"expected\");\n}\nfunction test() {\n  try {\n    failsLater();\n    return \"no error\";\n  } catch {\n    return \"caught\";\n  }\n}\nconsole.log(test());\n```","choices":["`\"caught\"`","`\"no error\"`","It throws synchronously"],"answer":1,"explain":"Without `await`, the call just returns a promise. The rejection happens later, after `try` has finished."},{"question":"What does this print?\n```js\nasync function rejects(op) {\n  try {\n    await op();\n  } catch {}\n  return true;\n}\nrejects(async () => 3).then(console.log);\n```","choices":["`true`","`false`","`3`"],"answer":0,"explain":"The helper swallows the outcome and reports a pass even when the operation succeeds. A success must return `false`."},{"question":"Why does `try { await op(); } catch (e) { ... }` catch a rejection?","choices":["`await` turns the rejection into a throw at that line","`try` catches every promise automatically","`catch` waits for all pending promises"],"answer":0,"explain":"Awaiting a rejected promise throws its reason inside the async function, so the surrounding `catch` sees it."},{"question":"Which check matches only an Error with exactly the expected message?","choices":["`e.message.includes(message)`","`String(e) === message`","`e instanceof Error && e.message === message`"],"answer":2,"explain":"`includes` also accepts longer messages, and `String(e)` adds the `Error: ` prefix. Exact comparison on an Error fits the contract."},{"question":"What should `rejectsWith(async () => { throw \"expected\"; }, \"expected\")` return?","choices":["`true`, since the text matches","`false`, since a string is not an Error"],"answer":1,"explain":"The contract asks for an Error with that message. A thrown string has no `message` property."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-async-control$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-async-control$cq$, $cq$mastery$cq$, $cq$Upload Queue with Timeouts$cq$, $cq$☁️ **Photo backup!** An old upload library reports results through callbacks. Wrap it in Promises, upload files one at a time, and give up on a file that takes too long instead of waiting forever.$cq$, $cq$Write async `uploadAll(files, upload, ms)` that resolves with the uploaded URLs in order.
+
+- `upload(file, done)` is callback-style: it calls `done(error, url)`. A non-null, non-undefined `error` means failure. `upload` may also throw synchronously.
+- Upload files **one at a time**: start the next file only after the previous one succeeded.
+- If a file's upload does not finish within `ms` milliseconds, reject with `Error("Timeout: <file>")`.
+- Stop at the first failure (callback error, throw, or timeout) and reject with that error. Later files are never started.
+- No files resolves with `[]`.$cq$, $cq$Turn one upload into a Promise with `new Promise((resolve, reject) => ...)`. Race it against a Promise that rejects after `setTimeout`, and `await` the race inside a `for...of` loop.$cq$, $cq$async function uploadAll(files, upload, ms) {
+  // Your code here
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uploads one file at a time in order","value":"await (async()=>{const trace=[];const r=await uploadAll([\"a.jpg\",\"b.jpg\"],(f,done)=>{trace.push(\"start \"+f);Promise.resolve().then(()=>{trace.push(\"end \"+f);done(null,\"/u/\"+f);});},100);return r.join()===\"/u/a.jpg,/u/b.jpg\"&&trace.join()===\"start a.jpg,end a.jpg,start b.jpg,end b.jpg\";})()"},{"type":"expr","name":"Treats a missing error as success","value":"await (async()=>{const r=await uploadAll([\"x\"],(f,done)=>done(undefined,\"\"),100);return r.length===1&&r[0]===\"\";})()"},{"type":"expr","name":"Stops at a callback error","value":"await (async()=>{const e=new Error(\"denied\");const started=[];try{await uploadAll([\"a\",\"b\",\"c\"],(f,done)=>{started.push(f);f===\"b\"?done(e):done(null,f);},100);return false;}catch(err){return err===e&&started.join()===\"a,b\";}})()"},{"type":"expr","name":"Rejects a synchronous throw","value":"await (async()=>{const e=new Error(\"crash\");try{await uploadAll([\"a\"],()=>{throw e;},100);return false;}catch(err){return err===e;}})()"},{"type":"expr","name":"Times out a stuck upload","value":"await (async()=>{const started=[];try{await uploadAll([\"a\",\"b\",\"c\"],(f,done)=>{started.push(f);if(f!==\"b\")done(null,f);},20);return false;}catch(e){return e.message===\"Timeout: b\"&&started.join()===\"a,b\";}})()"},{"type":"expr","name":"Handles no files","value":"(await uploadAll([],()=>{throw new Error(\"x\");},10)).length===0"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-async-control$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4223,6 +4717,46 @@ select id, 5, $cq$js-prototype-methods$cq$, $cq$theory_practice$cq$, $cq$Underst
 function createScore(initial) {
   // Create an object delegating to scoreMethods.
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shares methods but not state","value":"(()=>{const a=createScore(1),b=createScore(5);a.add(2);return a.value()===3&&b.value()===5&&a.add===b.add;})()"},{"type":"expr","name":"Delegates rather than copying methods","value":"(()=>{const a=createScore(0);return Object.getPrototypeOf(a)===scoreMethods&&!Object.hasOwn(a,\"add\")&&!Object.hasOwn(a,\"value\");})()"}]$cq$::jsonb, $cq$[{"question":"What does this print?\n```js\nconst proto = {\n  greet() {\n    return \"hi \" + this.name;\n  },\n};\nconst a = Object.create(proto);\na.name = \"Ada\";\nconsole.log(a.greet(), Object.hasOwn(a, \"greet\"));\n```","choices":["`hi Ada true`","`hi undefined false`","`hi Ada false`"],"answer":2,"explain":"`greet` is found on the prototype, not copied. `this` is `a`, so it reads `a.name`."},{"question":"What does this print?\n```js\nconst proto = { kind: \"base\" };\nconst a = Object.create(proto);\nconst b = Object.create(proto);\na.kind = \"own\";\nconsole.log(a.kind, b.kind);\n```","choices":["`own own`","`base base`","`own base`"],"answer":2,"explain":"Assigning on `a` creates an own property that shadows the inherited one. `b` still reads from the prototype."},{"question":"What does this print?\n```js\nconst proto = {};\nconst a = Object.create(proto);\nproto.hello = () => \"hello\";\nconsole.log(a.hello());\n```","choices":["`hello`","It throws `TypeError: a.hello is not a function`","`undefined`"],"answer":0,"explain":"`Object.create` links to the prototype instead of copying it, so later additions are visible."},{"question":"When you call `a.add(2)` and `add` lives on the prototype, what is `this` inside `add`?","choices":["`a`, the object before the dot","The prototype object","`undefined`"],"answer":0,"explain":"`this` is set by how a method is called, not where it is stored, so each instance updates its own data."},{"question":"What does this print?\n```js\nclass Score {\n  add() {}\n}\nconsole.log(new Score().add === new Score().add);\n```","choices":["`false`","`true`"],"answer":1,"explain":"Class methods live on `Score.prototype`, so every instance shares the same function."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 6, $cq$js-mastery-data-structures$cq$, $cq$mastery$cq$, $cq$Org Chart Explorer$cq$, $cq$🏢 An HR tool shows a company org chart level by level and can explain the reporting line from the CEO down to any employee. Combine a head-index queue, an explicit stack, and a generator to explore the tree without recursion limits.$cq$, $cq$Each node is `{ name, reports }`; `reports` is an optional array of child nodes.
+
+1. Write generator `levelOrder(root)` yielding `{ name, depth }` in breadth-first order (root has depth 0, siblings left to right). Use an array with a head index instead of `shift()`. Yield each node **before** reading its `reports`, so taking only the first value never touches the children. A `null` root yields nothing.
+2. Write `chainTo(root, name)` returning the array of names from the root down to the first node with that name in depth-first, left-to-right order, or `null` when it is missing. Use an explicit stack (no recursion).
+
+The starter prints:
+
+```
+0 Ada
+1 Ben
+1 Cy
+2 Dee
+2 Eve
+Ada > Cy > Eve
+null
+```$cq$, $cq$Queue entries can carry their depth: `{ node, depth }`. For `chainTo`, push `{ node, path }` pairs and push children from last to first.$cq$, $cq$const org = {
+  name: "Ada",
+  reports: [
+    { name: "Ben", reports: [{ name: "Dee" }] },
+    { name: "Cy", reports: [{ name: "Eve" }] },
+  ],
+};
+
+function* levelOrder(root) {
+  // Your code here
+}
+
+function chainTo(root, name) {
+  // Your code here
+}
+
+for (const { name, depth } of levelOrder(org)) console.log(depth, name);
+console.log(chainTo(org, "Eve")?.join(" > "));
+console.log(chainTo(org, "Zed"));$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Avoids shifting the queue","value":"/[.]shift[(]/"},{"type":"output","name":"Prints the org chart and a reporting line","value":"0 Ada\\n1 Ben\\n1 Cy\\n2 Dee\\n2 Eve\\nAda > Cy > Eve\\nnull"},{"type":"expr","name":"Visits a wider tree level by level","value":"(()=>{const t={name:\"r\",reports:[{name:\"a\",reports:[{name:\"c\"},{name:\"d\"}]},{name:\"b\",reports:[{name:\"e\"}]}]};return [...levelOrder(t)].map(x=>x.depth+x.name).join()===\"0r,1a,1b,2c,2d,2e\"&&[...levelOrder(null)].length===0;})()"},{"type":"expr","name":"Yields lazily before reading reports","value":"(()=>{const it=levelOrder({name:\"A\",get reports(){throw new Error(\"too early\");}});const first=it.next().value;return first.name===\"A\"&&first.depth===0;})()"},{"type":"expr","name":"Finds the first match depth-first","value":"(()=>{const t={name:\"r\",reports:[{name:\"a\",reports:[{name:\"x\"}]},{name:\"x\"}]};return chainTo(t,\"x\").join()===\"r,a,x\"&&chainTo(t,\"r\").join()===\"r\"&&chainTo(null,\"r\")===null;})()"},{"type":"expr","name":"Handles very deep chains without recursion","value":"(()=>{let node={name:\"n0\"};const root=node;for(let i=1;i<20000;i++){const c={name:\"n\"+i};node.reports=[c];node=c;}return chainTo(root,\"n19999\").length===20000&&[...levelOrder(root)].length===20000;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-data-structures$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4287,6 +4821,44 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 8, $cq$js-iterable-protocol$cq$, $cq$theory_practice$cq$, $cq$Implement a Small Iterable$cq$, $cq$for...of asks an object for a fresh iterator through Symbol.iterator. An iterator’s next() returns {value,done}; done marks completion. A generator method is a concise way to implement the protocol. Return a fresh iterator for each traversal so consuming one does not exhaust all future traversals of the object.$cq$, $cq$Write countdown(start) returning an iterable object yielding start down to 1. Traversing it twice must work. Inputs are nonnegative integers.$cq$, $cq$Return an object with a generator method stored at Symbol.iterator.$cq$, $cq$function countdown(start){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Supports independent traversals","value":"(()=>{const c=countdown(3);return [...c].join()===\"3,2,1\"&&[...c].join()===\"3,2,1\"&&[...countdown(0)].length===0;})()"}]$cq$::jsonb, $cq$[{"question":"What does `for...of` call to start a traversal?","choices":["`obj.next()`","`Object.values(obj)`","`obj[Symbol.iterator]()`"],"answer":2,"explain":"`for...of` asks the object for an iterator, then calls that iterator's `next()`."},{"question":"What does an iterator's `next()` return?","choices":["The next value, or `undefined` at the end","An object `{ value, done }`","An array `[value, done]`"],"answer":1,"explain":"`done: true` marks completion; otherwise `value` holds the next item."},{"question":"What does this print?\n```js\nconst it = [1, 2][Symbol.iterator]();\nconsole.log([...it].length, [...it].length);\n```","choices":["`2 2`","`2 0`","`0 0`"],"answer":1,"explain":"An iterator is consumed as you read it. The second spread finds it already done."},{"question":"What does this print?\n```js\nconst pair = {\n  *[Symbol.iterator]() {\n    yield \"a\";\n    yield \"b\";\n  },\n};\nconsole.log([...pair].join(), [...pair].join());\n```","choices":["`a,b`","`a,b` and then an empty string","`a,b a,b`"],"answer":2,"explain":"Each spread calls the generator method again and gets a fresh iterator."},{"question":"Why should `Symbol.iterator` return a new iterator every time?","choices":["It makes `next()` faster","`for...of` throws if the same iterator is returned","So a second traversal starts over instead of finding the first one exhausted"],"answer":2,"explain":"Returning one shared iterator would make the object usable only once."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 9, $cq$js-mastery-language-mechanics$cq$, $cq$mastery$cq$, $cq$Exact Money Ledger$cq$, $cq$💰 A payments dashboard must total amounts that can exceed `Number.MAX_SAFE_INTEGER` cents, reject duplicate entry IDs, and let reports loop over the entries. Combine strict text parsing, BigInt arithmetic, identity rules, and the iterable protocol.$cq$, $cq$1. Write `parseAmount(text)` returning the amount as **BigInt cents** for text like `"12"`, `"12.5"` or `"12.34"` (digits, optional `.` and 1–2 digits; no sign, spaces or exponent). Return `null` for anything else, including non-strings. Never convert through `Number` or `parseFloat`.
+2. Write `formatCents(cents)` turning nonnegative BigInt cents into text with exactly two decimals (`1250n` → `"12.50"`).
+3. Write `createLedger()` returning an object with:
+   - `add(id, text)`: stores the entry and returns `true`; returns `false` without storing when the amount is invalid or an entry with the same `id` (compared with `===`) already exists.
+   - `total()`: the formatted sum of all entries (`"0.00"` when empty).
+   - `[Symbol.iterator]`: yields `[id, formattedAmount]` pairs in insertion order, with a fresh iterator for every loop.
+
+The starter prints:
+
+```
+true true false false
+9007199254740993.30
+a 9007199254740993.10
+b 0.20
+2
+```$cq$, $cq$Split on `"."`, pad the fraction to two digits, then `BigInt(whole) * 100n + BigInt(fraction)`. A `Map` keyed by id already compares keys by identity and keeps insertion order.$cq$, $cq$function parseAmount(text) {
+  // Your code here
+}
+
+function formatCents(cents) {
+  // Your code here
+}
+
+function createLedger() {
+  // Your code here
+}
+
+const ledger = createLedger();
+console.log(ledger.add("a", "9007199254740993.10"), ledger.add("b", "0.2"), ledger.add("a", "1"), ledger.add("c", "1.234"));
+console.log(ledger.total());
+for (const [id, amount] of ledger) console.log(id, amount);
+console.log([...ledger].length);$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Does not parse through Number","value":"/Number[(]|parseFloat|parseInt|[*]\\s*100[^n]/"},{"type":"output","name":"Prints exact totals and entries","value":"true true false false\\n9007199254740993.30\\na 9007199254740993.10\\nb 0.20\\n2"},{"type":"expr","name":"Parses amounts exactly as BigInt cents","value":"parseAmount(\"0.29\")===29n&&parseAmount(\"12.5\")===1250n&&parseAmount(\"3\")===300n&&parseAmount(\"90071992547409931\")===9007199254740993100n"},{"type":"expr","name":"Rejects unsupported syntax","value":"[\"-1\",\" 2\",\"1e2\",\"2.345\",\"1.\",\"\",\".5\"].every(t=>parseAmount(t)===null)&&parseAmount(5)===null"},{"type":"expr","name":"Formats cents with two decimals","value":"formatCents(5n)===\"0.05\"&&formatCents(1250n)===\"12.50\"&&formatCents(0n)===\"0.00\""},{"type":"expr","name":"Compares ids by identity and totals empty ledgers","value":"(()=>{const l=createLedger(),k={};return l.total()===\"0.00\"&&l.add(k,\"1\")&&l.add({},\"2\")&&!l.add(k,\"3\")&&l.add(1,\"1\")&&l.add(\"1\",\"1\")&&l.total()===\"5.00\";})()"},{"type":"expr","name":"Returns a fresh iterator for each loop","value":"(()=>{const l=createLedger();l.add(\"x\",\"1.5\");l.add(\"y\",\"2\");const a=[...l].map(p=>p.join(\"=\")).join(),b=[...l].map(p=>p.join(\"=\")).join();return a===\"x=1.50,y=2.00\"&&a===b;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-language-mechanics$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4375,6 +4947,49 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 6, $cq$js-mastery-testing-debugging$cq$, $cq$mastery$cq$, $cq$Mini Test Runner$cq$, $cq$🧪 Your team's checkout has a discount bug that slipped past a demo. Build a tiny table-driven test runner with an injected logger so the bug shows up as a clear, reproducible failure instead of a silent pass.$cq$, $cq$Write `async runCases(fn, cases, log)`. Each case is `{ name, input, expected }` or `{ name, input, throws: true }`. Run the cases in order; `fn` may be sync or async, and one failing case must not stop the others.
+
+- A value case passes when `Object.is(await fn(input), expected)`; otherwise log `FAIL <name>: expected <expected>, got <actual>`.
+- A `throws` case passes when `fn` throws or rejects; otherwise log `FAIL <name>: expected an error, got <actual>`.
+- An unexpected error logs `FAIL <name>: threw <message>`.
+- A passing case logs `PASS <name>`.
+
+Write every line through the injected `log` (not `console.log`), and return `{ passed, failed }` where `passed` is a count and `failed` is an array of failing case names.
+
+The starter prints:
+
+```
+PASS small order
+FAIL boundary gets 10% off: expected 45, got 50
+PASS large order
+PASS rejects negative totals
+FAIL rejects text totals: threw Invalid total
+3 passed, failed: boundary gets 10% off, rejects text totals
+```$cq$, $cq$Wrap each case in its own try/catch around `await fn(case.input)`. Decide the message inside the try (value or missing error) and inside the catch (expected or unexpected error).$cq$, $cq$function discounted(total) {
+  if (typeof total !== "number" || total < 0) throw new RangeError("Invalid total");
+  return total > 50 ? total * 0.9 : total;
+}
+
+const cases = [
+  { name: "small order", input: 20, expected: 20 },
+  { name: "boundary gets 10% off", input: 50, expected: 45 },
+  { name: "large order", input: 100, expected: 90 },
+  { name: "rejects negative totals", input: -1, throws: true },
+  { name: "rejects text totals", input: "80", expected: 72 },
+];
+
+async function runCases(fn, cases, log) {
+  // Your code here
+}
+
+const summary = await runCases(discounted, cases, console.log);
+console.log(`${summary.passed} passed, failed: ${summary.failed.join(", ")}`);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Reports the discount bug clearly","value":"PASS small order\\nFAIL boundary gets 10% off: expected 45, got 50\\nPASS large order\\nPASS rejects negative totals\\nFAIL rejects text totals: threw Invalid total\\n3 passed, failed: boundary gets 10% off, rejects text totals"},{"type":"expr","name":"Logs only through the injected logger","value":"await (async()=>{const lines=[];const r=await runCases(n=>n+1,[{name:\"one\",input:1,expected:2}],l=>lines.push(l));return lines.join()===\"PASS one\"&&r.passed===1&&r.failed.length===0;})()"},{"type":"expr","name":"Awaits async functions and rejections","value":"await (async()=>{const lines=[];const r=await runCases(async n=>{if(n<0)throw new Error(\"neg\");return n;},[{name:\"a\",input:3,expected:3},{name:\"b\",input:-1,throws:true},{name:\"c\",input:-2,expected:0}],l=>lines.push(l));return r.passed===2&&r.failed.join()===\"c\"&&lines[2]===\"FAIL c: threw neg\";})()"},{"type":"expr","name":"Fails throws-cases that return normally","value":"await (async()=>{const lines=[];const r=await runCases(n=>n*2,[{name:\"x\",input:4,throws:true}],l=>lines.push(l));return r.failed.join()===\"x\"&&lines[0]===\"FAIL x: expected an error, got 8\";})()"},{"type":"expr","name":"Compares with Object.is","value":"await (async()=>{const r=await runCases(n=>n,[{name:\"nan\",input:NaN,expected:NaN},{name:\"zero\",input:-0,expected:0}],()=>{});return r.passed===1&&r.failed.join()===\"zero\";})()"},{"type":"expr","name":"Handles an empty table","value":"await (async()=>{const lines=[];const r=await runCases(()=>{throw new Error(\"never\");},[],l=>lines.push(l));return r.passed===0&&r.failed.length===0&&lines.length===0;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 5, $cq$js-advanced-project$cq$, $cq$Final Project: Bounded Task Pool$cq$, $cq$# Final Project: Bounded Task Pool
 
@@ -4437,6 +5052,50 @@ insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, 
 select id, 4, $cq$js-two-pointers$cq$, $cq$theory_practice$cq$, $cq$Solve a Sorted Pair Search$cq$, $cq$For an ascending numeric array, start one pointer at each end. If their sum is too small, moving the left pointer right is the only useful direction; if too large, move the right pointer left. The pointers move at most n times, yielding O(n) time and O(1) extra space. A pair must use two distinct positions.$cq$, $cq$Write `hasPairSum(sorted,target)` using two pointers, returning whether two distinct elements sum to target. Do not sort or mutate input. Empty and singleton arrays return false.$cq$, $cq$If the current sum is too small, increment left; if too large, decrement right. Stop when the indices meet.$cq$, $cq$function hasPairSum(sorted,target) {
   // Move the pointer justified by the current sum.
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds pairs including negatives and duplicates","value":"hasPairSum([-4,-1,2,5],1)&&hasPairSum([3,3],6)"},{"type":"expr","name":"Requires distinct positions","value":"!hasPairSum([3],6)&&!hasPairSum([],0)&&!hasPairSum([1,2,4],8)"}]$cq$::jsonb, $cq$[{"question":"The two ends of a sorted array sum to less than the target. Which move makes sense?","choices":["Move the right pointer left","Move the left pointer right","Move both pointers inward"],"answer":1,"explain":"Moving left gives a larger value. Moving right inward could only make the sum smaller."},{"question":"Why must the input be sorted for this technique?","choices":["So duplicates are removed","So moving a pointer predictably increases or decreases the sum","So the array can be searched with `indexOf`"],"answer":1,"explain":"The pointer decisions depend on order. Without it, skipping a value could skip the answer."},{"question":"What does this print?\n```js\nconst a = [1, 2, 4, 7];\nlet l = 0;\nlet r = a.length - 1;\nlet steps = 0;\nwhile (l < r) {\n  const s = a[l] + a[r];\n  steps++;\n  if (s === 6) break;\n  if (s < 6) l++;\n  else r--;\n}\nconsole.log(a[l], a[r], steps);\n```","choices":["`2 4 3`","`1 4 2`","`2 4 2`"],"answer":0,"explain":"1+7 is too big (move right), 1+4 is too small (move left), then 2+4 = 6 after 3 checks."},{"question":"Why loop while `left < right` instead of `left <= right`?","choices":["`<=` would skip the last pair","`<` is faster","With `<=`, both pointers could use the same element twice"],"answer":2,"explain":"A pair needs two distinct positions, so the pointers must not meet on one item."},{"question":"How does two pointers compare with checking every pair?","choices":["Both are O(n²)","Two pointers is O(n) time and O(1) extra space","Two pointers is O(n log n) because of sorting inside"],"answer":1,"explain":"Each step moves one pointer, so there are at most n steps. Nested loops check about n²/2 pairs."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-search-sort$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-search-sort$cq$, $cq$mastery$cq$, $cq$Budget Gift Finder$cq$, $cq$🎁 A gift shop app sorts its catalog by price, instantly tells shoppers how many items fit their budget, and suggests the best pair of gifts for a fixed amount. Combine a stable merge sort, binary search, and two pointers, each with the complexity you learned.$cq$, $cq$Items are `{ name, price }` with integer prices in cents.
+
+1. `sortByPrice(items)` returns a new array sorted by ascending price. Keep equal prices in their original order. Do not use `sort`/`toSorted` and do not mutate the input.
+2. `countAffordable(sorted, budget)` returns how many items cost **at most** `budget`, using binary search (O(log n) reads).
+3. `bestPair(sorted, budget)` uses two pointers to find two **different** items whose total is as large as possible without exceeding `budget`. Return their names `[cheaper, pricier]` (in sorted order), or `null` when no pair fits. On equal totals keep the first pair you find.
+
+The starter prints:
+
+```
+Pen, Mug, Cap, Book, Lamp
+3
+Mug + Book
+null
+```$cq$, $cq$For counting, search for the first index whose price is greater than the budget; that index is the count. For the pair, record a candidate whenever the sum fits, then move `left` right; otherwise move `right` left.$cq$, $cq$const items = [
+  { name: "Mug", price: 800 },
+  { name: "Pen", price: 150 },
+  { name: "Lamp", price: 2500 },
+  { name: "Book", price: 1200 },
+  { name: "Cap", price: 800 },
+];
+
+function sortByPrice(items) {
+  // Your code here
+}
+
+function countAffordable(sorted, budget) {
+  // Your code here
+}
+
+function bestPair(sorted, budget) {
+  // Your code here
+}
+
+const sorted = sortByPrice(items);
+console.log(sorted.map(item => item.name).join(", "));
+console.log(countAffordable(sorted, 800));
+console.log(bestPair(sorted, 2000)?.join(" + "));
+console.log(bestPair(sorted, 200));$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Sorts without built-in sorting","value":"/[.](sort|toSorted)[(]/"},{"type":"output","name":"Prints the sorted catalog, count and best pair","value":"Pen, Mug, Cap, Book, Lamp\\n3\\nMug + Book\\nnull"},{"type":"expr","name":"Sorts stably without mutating","value":"(()=>{const a=[{name:\"a\",price:5},{name:\"b\",price:1},{name:\"c\",price:5},{name:\"d\",price:0}];const s=sortByPrice(a);return s.map(x=>x.name).join(\"\")===\"dbac\"&&a[0].name===\"a\"&&s!==a&&sortByPrice([]).length===0;})()"},{"type":"expr","name":"Counts affordable items at the boundaries","value":"(()=>{const s=[100,200,200,300].map((price,i)=>({name:\"i\"+i,price}));return countAffordable(s,200)===3&&countAffordable(s,99)===0&&countAffordable(s,300)===4&&countAffordable([],5)===0;})()"},{"type":"expr","name":"Uses logarithmic reads when counting","value":"(()=>{let reads=0;const data=Array.from({length:4096},(_,i)=>({name:\"n\"+i,price:i}));const p=new Proxy(data,{get(t,k){if(/^\\d+$/.test(String(k)))reads++;return t[k];}});return countAffordable(p,3000)===3001&&reads<80;})()"},{"type":"expr","name":"Picks the best distinct pair","value":"(()=>{const s=[100,300,300,900].map((price,i)=>({name:\"i\"+i,price}));return bestPair(s,600).join()===\"i1,i2\"&&bestPair(s,1000).join()===\"i0,i3\"&&bestPair([{name:\"solo\",price:1}],5)===null;})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-search-sort$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -4564,6 +5223,46 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-secure-browser-code$cq$, $cq$mastery$cq$, $cq$Safe Profile Card$cq$, $cq$🛡️ A community site renders profile cards from JSON that any user can edit. One payload tries to inject markup, sneak in a `javascript:` link, escalate its theme to an arbitrary class, and leak a session token into the logs. Render it safely and return a minimal audit record.$cq$, $cq$Write `renderProfile(root, profile, base)`. Replace everything inside `root` with one `article` containing:
+
+- an `h2` with `profile.name` and a `p` with `profile.bio`, both as literal text;
+- an `a` whose text is `Website` and whose `href` is the resolved URL, **only** when `profile.website` resolves (against `base`) to an `http:` or `https:` URL; otherwise no link at all;
+- the class `card dark` when `profile.theme` is exactly `"dark"`, otherwise `card light`.
+
+Return the audit record `{ event: "profile_rendered", userId, linkBlocked }`, where `userId` is `profile.id` when it is a string (otherwise `null`) and `linkBlocked` is `true` when a website was given but rejected. Never copy other fields such as `token`.
+
+With the hostile profile in the starter, it prints:
+
+```
+<img src=x onerror=alert(1)>
+card light
+0
+{"event":"profile_rendered","userId":"u7","linkBlocked":true}
+```$cq$, $cq$Build nodes with `document.createElement` and `textContent`. Parse links with `new URL(value, base)` inside try/catch and compare `url.protocol` against an allowlist.$cq$, $cq$const profile = {
+  id: "u7",
+  name: "<img src=x onerror=alert(1)>",
+  bio: "Hi! <b>bold</b>",
+  website: "javascript:alert(document.cookie)",
+  theme: "dark evil-overlay",
+  token: "secret-session-token",
+};
+
+function renderProfile(root, profile, base) {
+  // Your code here
+}
+
+const app = document.querySelector("#app");
+const audit = renderProfile(app, profile, "https://community.example.test/u/7");
+console.log(app.querySelector("h2")?.textContent);
+console.log(app.querySelector("article")?.className);
+console.log(app.querySelectorAll("a, img, b").length);
+console.log(JSON.stringify(audit));$cq$, $cq${"runtime":"browser","html":"<div id=\"app\"><p>Loading…</p></div>"}$cq$, $cq$[{"type":"output","name":"Renders the hostile profile safely","value":"<img src=x onerror=alert(1)>\\ncard light\\n0\\n{\"event\":\"profile_rendered\",\"userId\":\"u7\",\"linkBlocked\":true}"},{"type":"nocode","name":"Never parses profile data as HTML","value":"/innerHTML|outerHTML|insertAdjacentHTML/"},{"type":"expr","name":"Replaces content with literal text","value":"(()=>{const r=document.createElement(\"div\");r.innerHTML=\"<span>old</span>\";renderProfile(r,{name:\"<i>N</i>\",bio:\"<script>x</script>\"},\"https://a.test/\");return r.children.length===1&&r.querySelector(\"article h2\").textContent===\"<i>N</i>\"&&r.querySelector(\"p\").textContent===\"<script>x</script>\"&&!r.querySelector(\"span,i,script,a\");})()"},{"type":"expr","name":"Resolves safe links against the base","value":"(()=>{const r=document.createElement(\"div\");const a=renderProfile(r,{id:\"u1\",name:\"A\",bio:\"\",website:\"/blog\",theme:\"dark\"},\"https://site.test/u/1\");const link=r.querySelector(\"a\");return link.href===\"https://site.test/blog\"&&link.textContent===\"Website\"&&r.querySelector(\"article\").className===\"card dark\"&&a.linkBlocked===false;})()"},{"type":"expr","name":"Blocks data and malformed links","value":"[\"data:text/html,x\",\"http://[bad\",\"vbscript:x\"].every(w=>{const r=document.createElement(\"div\");const a=renderProfile(r,{name:\"A\",bio:\"\",website:w},\"https://site.test/\");return !r.querySelector(\"a\")&&a.linkBlocked===true;})"},{"type":"expr","name":"Returns only the allowlisted audit fields","value":"(()=>{const a=renderProfile(document.createElement(\"div\"),{id:7,name:\"A\",bio:\"\",token:\"t\",password:\"p\"},\"https://site.test/\");return JSON.stringify(a)==='{\"event\":\"profile_rendered\",\"userId\":null,\"linkBlocked\":false}';})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-secure-browser-code$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 3, $cq$js-performance-lifecycle$cq$, $cq$Performance, Scheduling & Resource Ownership$cq$, $cq$# Performance, Scheduling & Resource Ownership
 
@@ -4605,6 +5304,49 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 6, $cq$js-mastery-performance-lifecycle$cq$, $cq$mastery$cq$, $cq$Autosaving Draft Editor$cq$, $cq$📝 A notes editor should save drafts after the user pauses typing, never save stale text, report how long saves take, and leave no timers behind when the editor closes. Combine debouncing with an injected scheduler, resource cleanup, and measurement with an injected clock.$cq$, $cq$Write `createAutosave(save, { delay, schedule, cancel, now })` returning `{ change, flush, close, stats }`:
+
+- `change(text)` debounces: it cancels any pending save handle and schedules a new one with `schedule(job, delay)`. Only the latest text is saved. Throws an `Error` after `close()`.
+- When a save runs (from the scheduler or `flush`), call `save(text)` once, timing it with `now()` before and after.
+- `flush()` saves pending text immediately (cancelling its handle); with nothing pending it does nothing.
+- `close()` flushes pending text, then closes. Calling it again does nothing.
+- `stats()` returns `{ saves, lastDuration }`, with `lastDuration` `null` before the first save.
+
+Handles may be `0`, so track "pending" separately from the handle. The starter prints:
+
+```
+Hello | Hello!
+{"saves":2,"lastDuration":5}
+0
+```$cq$, $cq$Keep `pending` (boolean), `handle`, and `latestText`. Write one internal `runSave()` that both the scheduled job and `flush` use.$cq$, $cq$// A fake scheduler so time is controlled by the test, not the clock.
+const jobs = new Map();
+let nextId = -1, time = 0;
+const schedule = (job, delay) => { jobs.set(++nextId, job); return nextId; };
+const cancel = id => { jobs.delete(id); };
+const runJobs = () => { for (const [id, job] of [...jobs]) { jobs.delete(id); job(); } };
+
+function createAutosave(save, { delay, schedule, cancel, now }) {
+  // Your code here
+}
+
+const saved = [];
+const editor = createAutosave(text => { time += 5; saved.push(text); }, { delay: 300, schedule, cancel, now: () => time });
+editor.change("H");
+editor.change("He");
+editor.change("Hello");
+runJobs();
+editor.change("Hello!");
+editor.close();
+editor.close();
+console.log(saved.join(" | "));
+console.log(JSON.stringify(editor.stats()));
+console.log(jobs.size);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Saves only settled text and cleans up","value":"Hello | Hello!\\n{\"saves\":2,\"lastDuration\":5}\\n0"},{"type":"expr","name":"Keeps one pending job with the given delay","value":"(()=>{const q=new Map();let id=0,delays=[];const out=[];const e=createAutosave(t=>out.push(t),{delay:250,schedule:(j,d)=>{delays.push(d);q.set(++id,j);return id;},cancel:h=>q.delete(h),now:()=>0});e.change(\"a\");e.change(\"b\");e.change(\"c\");if(q.size!==1||delays.join()!==\"250,250,250\")return false;[...q.values()][0]();return out.join()===\"c\"&&e.stats().saves===1;})()"},{"type":"expr","name":"Cancels a pending handle of zero","value":"(()=>{const cancelled=[];let id=-1;const e=createAutosave(()=>{},{delay:1,schedule:()=>++id,cancel:h=>cancelled.push(h),now:()=>0});e.change(\"a\");e.change(\"b\");e.flush();return cancelled.join()===\"0,1\"&&e.stats().saves===1;})()"},{"type":"expr","name":"Flush and close do nothing without pending work","value":"(()=>{let calls=0,cancels=0;const e=createAutosave(()=>calls++,{delay:1,schedule:()=>1,cancel:()=>cancels++,now:()=>0});e.flush();e.close();return calls===0&&cancels===0&&JSON.stringify(e.stats())==='{\"saves\":0,\"lastDuration\":null}';})()"},{"type":"expr","name":"Measures each save with the injected clock","value":"(()=>{const ticks=[100,130,200,204];const e=createAutosave(()=>{},{delay:1,schedule:()=>1,cancel:()=>{},now:()=>ticks.shift()});e.change(\"x\");e.flush();const first=e.stats().lastDuration;e.change(\"y\");e.flush();return first===30&&e.stats().lastDuration===4&&e.stats().saves===2;})()"},{"type":"expr","name":"Rejects changes after closing","value":"(()=>{const e=createAutosave(()=>{},{delay:1,schedule:()=>1,cancel:()=>{},now:()=>0});e.close();try{e.change(\"late\");return false;}catch(err){return err instanceof Error;}})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 4, $cq$js-delivery-tooling$cq$, $cq$Tooling, Documentation & Delivery$cq$, $cq$# Tooling, Documentation & Delivery
 
@@ -4639,6 +5381,37 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-delivery-tooling$cq$, $cq$mastery$cq$, $cq$Deploy Preflight Check$cq$, $cq$🚀 Before a release, CI runs one preflight step that checks the package manifest, builds the public browser config from the environment, and confirms every release gate. Instead of stopping at the first issue, it lists every problem so the team can fix them in one pass.$cq$, $cq$Write `preflight({ manifest, env, report })` returning `{ ready, config, problems }`. Collect problems in this exact order and wording:
+
+1. Manifest: `manifest: type must be "module"` unless `manifest.type === "module"`; then `manifest: missing script "test"` and `manifest: missing script "build"` for each script that is not a non-empty string.
+2. Config: `config: API_URL must be https without credentials` when `env.API_URL` is malformed, not `https:`, or contains a username/password; `config: MODE must be production or development` otherwise invalid. `config` is `{ apiURL, mode }` (with the normalized URL `href`) only when both are valid, else `null`. Never copy other env fields.
+3. Gates: `gate: <key>` for each of `tests`, `lint`, `build`, `keyboard`, `secretsReviewed`, `rollbackPlan` that is not exactly `true`.
+
+`ready` is `true` only when there are no problems. The starter prints:
+
+```
+manifest: missing script "build"
+config: API_URL must be https without credentials
+gate: keyboard
+gate: rollbackPlan
+ready: false
+```$cq$, $cq$Push into one `problems` array as you go. Parse the URL inside try/catch and treat a throw like any other invalid value.$cq$, $cq$const manifest = { name: "notes-app", private: true, type: "module", scripts: { test: "node --test", build: "" } };
+const env = { API_URL: "https://deploy:hunter2@api.notes.example.test", MODE: "production", PRIVATE_TOKEN: "sk-secret" };
+const report = { tests: true, lint: true, build: true, keyboard: "mostly", secretsReviewed: true };
+
+function preflight({ manifest, env, report }) {
+  // Your code here
+}
+
+const result = preflight({ manifest, env, report });
+for (const problem of result.problems) console.log(problem);
+console.log("ready:", result.ready);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Lists every release problem","value":"manifest: missing script \"build\"\\nconfig: API_URL must be https without credentials\\ngate: keyboard\\ngate: rollbackPlan\\nready: false"},{"type":"expr","name":"Passes a complete release","value":"(()=>{const r=preflight({manifest:{type:\"module\",scripts:{test:\"node --test\",build:\"vite build\"}},env:{API_URL:\"https://api.example.test\",MODE:\"development\",PRIVATE_TOKEN:\"x\"},report:{tests:true,lint:true,build:true,keyboard:true,secretsReviewed:true,rollbackPlan:true}});return r.ready===true&&r.problems.length===0&&JSON.stringify(r.config)==='{\"apiURL\":\"https://api.example.test/\",\"mode\":\"development\"}';})()"},{"type":"expr","name":"Checks manifest type and missing scripts","value":"(()=>{const r=preflight({manifest:{type:\"commonjs\"},env:{API_URL:\"https://a.test\",MODE:\"production\"},report:{tests:true,lint:true,build:true,keyboard:true,secretsReviewed:true,rollbackPlan:true}});return r.problems.join(\"|\")==='manifest: type must be \"module\"|manifest: missing script \"test\"|manifest: missing script \"build\"'&&r.ready===false&&r.config!==null;})()"},{"type":"expr","name":"Rejects insecure, malformed and mode-less config","value":"[\"http://a.test\",\"not a url\",undefined].every(u=>{const r=preflight({manifest:{type:\"module\",scripts:{test:\"t\",build:\"b\"}},env:{API_URL:u,MODE:\"staging\"},report:{}});return r.config===null&&r.problems[0]===\"config: API_URL must be https without credentials\"&&r.problems[1]===\"config: MODE must be production or development\";})"},{"type":"expr","name":"Requires gates to be exactly true","value":"(()=>{const r=preflight({manifest:{type:\"module\",scripts:{test:\"t\",build:\"b\"}},env:{API_URL:\"https://a.test\",MODE:\"production\"},report:{tests:1,lint:\"yes\",build:true,keyboard:true,secretsReviewed:true}});return r.problems.join()===\"gate: tests,gate: lint,gate: rollbackPlan\";})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-delivery-tooling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 5, $cq$js-design-contracts$cq$, $cq$Contracts, Invariants & Maintainability$cq$, $cq$# Contracts, Invariants & Maintainability
 
@@ -4661,6 +5434,48 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
 select id, 3, $cq$js-adapter-boundary$cq$, $cq$theory_practice$cq$, $cq$Keep Domain Logic Independent of Transport$cq$, $cq$An adapter translates an external interface into the domain contract. The domain should not depend on a particular response object or storage API. This lets tests use in-memory collaborators and lets production switch transport without rewriting business rules. Keep validation close to the adapter so malformed external records never reach core calculations unchecked.$cq$, $cq$Write createUserRepository(request) returning async find(id). Call request("/users/"+encodeURIComponent(id)); return null for status 404, throw Error("HTTP <status>") for other !ok responses, otherwise parse JSON and require a string name before returning {id,name}. id comes from the requested key.$cq$, $cq$Keep transport status handling inside the repository adapter.$cq$, $cq$function createUserRepository(request){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Encodes the lookup key and selects domain fields","value":"await(async()=>{let url;const repo=createUserRepository(async u=>{url=u;return {ok:true,status:200,json:async()=>({name:\"Ada\",secret:1})};});const user=await repo.find(\"a/b\");return url===\"/users/a%2Fb\"&&user.id===\"a/b\"&&user.name===\"Ada\"&&Object.keys(user).length===2;})()"},{"type":"expr","name":"Distinguishes not found from server failure","value":"await(async()=>{if(await createUserRepository(async()=>({status:404,ok:false})).find(\"x\")!==null)return false;try{await createUserRepository(async()=>({status:500,ok:false})).find(\"x\");return false;}catch(e){return e.message===\"HTTP 500\";}})()"}]$cq$::jsonb, $cq$[{"question":"What does an adapter do?","choices":["Stores data in memory for speed","Translates an external interface into the shape your domain code expects","Retries failing requests"],"answer":1,"explain":"The domain works with `{ id, name }` and never needs to know about response objects."},{"question":"What does this print?\n```js\nconsole.log(encodeURIComponent(\"a/b\"), encodeURI(\"a/b\"));\n```","choices":["`a%2Fb a/b`","`a/b a/b`","`a%2Fb a%2Fb`"],"answer":0,"explain":"`encodeURIComponent` encodes `/` so the id stays one path segment. `encodeURI` leaves it as a separator."},{"question":"Why return `null` for a 404 but throw for a 500?","choices":["A 404 has no status code","\"Not found\" is an expected answer; a 500 is a failure","Throwing is only allowed for server errors"],"answer":1,"explain":"Missing users are a normal domain result. Server failures need to surface as errors."},{"question":"Why validate the `name` inside the adapter?","choices":["The domain can't read strings","Validation is faster in adapters","So malformed external records never reach core logic"],"answer":2,"explain":"Checking at the boundary means the rest of the code can trust what it receives."},{"question":"How does the adapter help testing?","choices":["It removes the need for tests","It makes requests run synchronously","Tests can pass an in-memory `request` fake instead of using the network"],"answer":2,"explain":"Because `request` is injected, a fake can return any status or body instantly."}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-design-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
+select id, 4, $cq$js-mastery-design-contracts$cq$, $cq$mastery$cq$, $cq$Wallet Transfer Service$cq$, $cq$👛 A wallet app moves money between accounts. The business rules must not know how balances are stored, expected mistakes should come back as explicit results, and money must never appear or vanish. Combine an adapter boundary, result contracts, and an invariant check.$cq$, $cq$Write `createTransferService(store)`. `store` is an adapter with async `load()` (returns a balances record like `{ alice: 500 }`, in cents) and async `save(balances)`. Return `{ transfer(from, to, amountText) }`, an async function resolving to:
+
+- `{ ok: false, error: "Invalid amount" }` unless `amountText` is a string of digits for a positive integer;
+- `{ ok: false, error: "Same account" }` when `from === to`;
+- `{ ok: false, error: "Unknown account" }` when either account is not an own property of the balances;
+- `{ ok: false, error: "Insufficient funds" }` when `from` has less than the amount;
+- otherwise `{ ok: true, balances }` after saving the new balances.
+
+Check the rules in that order, and call `save` only on success. Never mutate the record returned by `load`. Before saving, verify the invariant that the total is unchanged and throw an `Error` if it is not. Store failures should reject, not become results.
+
+The starter prints:
+
+```
+{"ok":true,"balances":{"alice":250,"bob":350}}
+{"ok":false,"error":"Insufficient funds"}
+{"ok":false,"error":"Invalid amount"}
+1
+```$cq$, $cq$Validate the text with a regex before converting it. Copy the loaded record with spread, update the copy, then compare totals with `Object.values(...).reduce(...)`.$cq$, $cq$function createMemoryStore(initial) {
+  let data = { ...initial };
+  return {
+    saves: 0,
+    async load() { return { ...data }; },
+    async save(balances) { this.saves++; data = { ...balances }; },
+  };
+}
+
+function createTransferService(store) {
+  // Your code here
+}
+
+const store = createMemoryStore({ alice: 500, bob: 100 });
+const service = createTransferService(store);
+console.log(JSON.stringify(await service.transfer("alice", "bob", "250")));
+console.log(JSON.stringify(await service.transfer("alice", "bob", "900")));
+console.log(JSON.stringify(await service.transfer("bob", "alice", "1.5")));
+console.log(store.saves);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Transfers and reports expected failures","value":"{\"ok\":true,\"balances\":{\"alice\":250,\"bob\":350}}\\n{\"ok\":false,\"error\":\"Insufficient funds\"}\\n{\"ok\":false,\"error\":\"Invalid amount\"}\\n1"},{"type":"expr","name":"Saves a new record without mutating the loaded one","value":"await (async()=>{const loaded={a:10,b:0};let saved;const s=createTransferService({load:async()=>loaded,save:async b=>{saved=b;}});const r=await s.transfer(\"a\",\"b\",\"10\");return r.ok===true&&saved.a===0&&saved.b===10&&loaded.a===10&&saved!==loaded&&r.balances.b===10;})()"},{"type":"expr","name":"Validates amounts before loading","value":"await (async()=>{let loads=0;const s=createTransferService({load:async()=>{loads++;return {a:5,b:5};},save:async()=>{}});const bad=[\"0\",\"-1\",\" 1\",\"1e2\",\"2.5\",3];for(const v of bad){const r=await s.transfer(\"a\",\"b\",v);if(r.ok!==false||r.error!==\"Invalid amount\")return false;}return loads===0;})()"},{"type":"expr","name":"Checks rules in order and only saves on success","value":"await (async()=>{let saves=0;const s=createTransferService({load:async()=>({a:5,b:5}),save:async()=>{saves++;}});const same=await s.transfer(\"a\",\"a\",\"1\"),unknown=await s.transfer(\"a\",\"toString\",\"1\"),poor=await s.transfer(\"a\",\"b\",\"6\"),exact=await s.transfer(\"a\",\"b\",\"5\");return same.error===\"Same account\"&&unknown.error===\"Unknown account\"&&poor.error===\"Insufficient funds\"&&exact.ok&&exact.balances.a===0&&saves===1;})()"},{"type":"expr","name":"Lets store failures reject","value":"await (async()=>{const e=new Error(\"db down\");const s=createTransferService({load:async()=>({a:5,b:0}),save:async()=>{throw e;}});try{await s.transfer(\"a\",\"b\",\"1\");return false;}catch(err){return err===e;}})()"},{"type":"expr","name":"Conserves the total across many transfers","value":"await (async()=>{let data={a:300,b:200,c:100};const s=createTransferService({load:async()=>({...data}),save:async b=>{data=b;}});const names=[\"a\",\"b\",\"c\"];for(let i=0;i<60;i++){const r=await s.transfer(names[i%3],names[(i*7+1)%3],String(i*13%170));if(r.ok===false&&![\"Insufficient funds\",\"Invalid amount\",\"Same account\"].includes(r.error))return false;}return Object.values(data).reduce((x,y)=>x+y,0)===600&&Object.values(data).every(v=>v>=0);})()"}]$cq$::jsonb, $cq$[]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$js-design-contracts$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,

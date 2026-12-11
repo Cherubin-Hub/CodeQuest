@@ -120,7 +120,18 @@ export const getJourney = cache(async (pathSlug?: string): Promise<Journey | nul
   const allLessons: Journey["allLessons"] = [];
 
   // Lessons unlock one by one across the whole journey (so a level opens only after the
-  // previous level's final project); the first unfinished lesson is "current".
+  // previous level's final project); the first unfinished lesson after the furthest finished one
+  // is "current". Unfinished lessons before that point (lessons added after the learner passed
+  // them) are open too, without moving the learner back.
+  const order = rawCourses.flatMap((c) =>
+    [...c.chapters].sort((a, b) => a.position - b.position).flatMap((ch) => [...ch.lessons].sort((a, b) => a.position - b.position)),
+  );
+  let furthestDone = -1;
+  order.forEach((l, i) => {
+    if (done.has(l.id)) furthestDone = i;
+  });
+  const opened = new Set(order.slice(0, furthestDone).map((l) => l.id));
+  let currentId: string | null = null;
   let foundCurrent = false;
   const courses: CourseView[] = rawCourses.map((c) => {
     const chapters: ChapterView[] = c.chapters
@@ -131,9 +142,11 @@ export const getJourney = cache(async (pathSlug?: string): Promise<Journey | nul
           .map((l) => {
             let status: LessonSummary["status"] = "locked";
             if (done.has(l.id)) status = "completed";
+            else if (opened.has(l.id)) status = "current";
             else if (!foundCurrent) {
               status = "current";
               foundCurrent = true;
+              currentId = l.id;
             }
             return { ...l, status };
           });
@@ -154,7 +167,7 @@ export const getJourney = cache(async (pathSlug?: string): Promise<Journey | nul
     for (const ch of chapters) {
       for (const l of ch.lessons) {
         allLessons.push({ ...l, chapterTitle: ch.title, courseTitle: c.title });
-        if (!current && l.status === "current") current = { course, chapter: ch, lesson: l };
+        if (l.id === currentId) current = { course, chapter: ch, lesson: l };
       }
     }
     return course;

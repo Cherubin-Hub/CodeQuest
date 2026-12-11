@@ -19,7 +19,8 @@
             "hello-world",
             "comments",
             "printing-values",
-            "code-structure"
+            "code-structure",
+            "js-mastery-introduction"
           ]
         },
         {
@@ -27,7 +28,8 @@
           "title": "Reading, Predicting & Debugging",
           "lessons": [
             "js-trace-order",
-            "js-syntax-errors"
+            "js-syntax-errors",
+            "js-mastery-learning-debugging"
           ]
         },
         {
@@ -41,7 +43,8 @@
             "booleans",
             "naming-conventions",
             "empty-values",
-            "js-read-reference-error"
+            "js-read-reference-error",
+            "js-mastery-variables"
           ]
         },
         {
@@ -187,7 +190,8 @@
             "js-empty-array-contract",
             "js-return-versus-log",
             "js-debug-loop-boundary",
-            "js-beginner-pure-functions"
+            "js-beginner-pure-functions",
+            "js-mastery-beginner-boundaries"
           ]
         },
         {
@@ -224,7 +228,8 @@
             "js-object-methods",
             "js-dynamic-properties",
             "js-own-properties",
-            "js-object-entries"
+            "js-object-entries",
+            "js-mastery-object-records"
           ]
         },
         {
@@ -235,7 +240,8 @@
             "js-destructuring",
             "js-reference-copies",
             "js-shallow-copy-limits",
-            "js-optional-chaining"
+            "js-optional-chaining",
+            "js-mastery-object-essentials"
           ]
         },
         {
@@ -246,7 +252,8 @@
             "js-array-filter",
             "js-array-reduce",
             "js-array-predicates",
-            "js-immutable-sorting"
+            "js-immutable-sorting",
+            "js-mastery-array-pipelines"
           ]
         },
         {
@@ -256,7 +263,8 @@
             "js-array-flatmap",
             "js-date-instants",
             "js-intl-formatting",
-            "js-unicode-codepoints"
+            "js-unicode-codepoints",
+            "js-mastery-built-in-data"
           ]
         }
       ]
@@ -275,7 +283,8 @@
             "js-rest-spread",
             "js-json-validation",
             "js-regular-expressions",
-            "js-throw-catch"
+            "js-throw-catch",
+            "js-mastery-data-boundaries"
           ]
         },
         {
@@ -296,7 +305,8 @@
             "js-dom-select",
             "js-dom-create",
             "js-dom-classes",
-            "js-dom-input-values"
+            "js-dom-input-values",
+            "js-mastery-browser-dom-basics"
           ]
         },
         {
@@ -306,7 +316,8 @@
             "js-click-events",
             "js-form-submit",
             "js-event-delegation",
-            "js-keyboard-accessibility"
+            "js-keyboard-accessibility",
+            "js-mastery-browser-events"
           ]
         },
         {
@@ -314,7 +325,8 @@
           "title": "Storage and State at Boundaries",
           "lessons": [
             "js-storage-json",
-            "js-storage-failure"
+            "js-storage-failure",
+            "js-mastery-browser-storage"
           ]
         },
         {
@@ -324,7 +336,8 @@
             "js-named-modules",
             "js-default-modules",
             "js-module-state",
-            "js-module-boundaries"
+            "js-module-boundaries",
+            "js-mastery-javascript-modules"
           ]
         },
         {
@@ -362,14 +375,16 @@
             "js-promise-all",
             "js-promise-settled",
             "js-async-retry",
-            "js-cooperative-cancellation"
+            "js-cooperative-cancellation",
+            "js-mastery-promise-foundations"
           ]
         },
         {
           "slug": "js-keyed-collections",
           "title": "Keyed Collections for Application Data",
           "lessons": [
-            "js-map-set"
+            "js-map-set",
+            "js-mastery-keyed-collections"
           ]
         },
         {
@@ -382,7 +397,8 @@
             "js-response-shape",
             "js-request-state",
             "js-stale-requests",
-            "js-pagination"
+            "js-pagination",
+            "js-mastery-http-data"
           ]
         },
         {
@@ -392,7 +408,8 @@
             "js-callback-to-promise",
             "js-async-loop",
             "js-promise-race",
-            "js-async-assert-rejects"
+            "js-async-assert-rejects",
+            "js-mastery-async-control"
           ]
         }
       ]
@@ -412,7 +429,8 @@
             "js-recursive-traversal",
             "js-tree-search",
             "js-generators",
-            "js-prototype-methods"
+            "js-prototype-methods",
+            "js-mastery-data-structures"
           ]
         },
         {
@@ -426,7 +444,8 @@
             "js-equality-identity",
             "js-property-descriptors",
             "js-symbols",
-            "js-iterable-protocol"
+            "js-iterable-protocol",
+            "js-mastery-language-mechanics"
           ]
         },
         {
@@ -447,7 +466,8 @@
             "js-table-driven-tests",
             "js-dependency-injection",
             "js-error-context",
-            "js-debug-minimal-reproduction"
+            "js-debug-minimal-reproduction",
+            "js-mastery-testing-debugging"
           ]
         },
         {
@@ -473,7 +493,8 @@
             "js-binary-search",
             "js-merge-sort",
             "js-sliding-window",
-            "js-two-pointers"
+            "js-two-pointers",
+            "js-mastery-search-sort"
           ]
         },
         {
@@ -512,7 +533,8 @@
             "js-safe-rendering",
             "js-safe-navigation",
             "js-allowlist-updates",
-            "js-secret-redaction"
+            "js-secret-redaction",
+            "js-mastery-secure-browser-code"
           ]
         },
         {
@@ -523,7 +545,8 @@
             "js-throttle-clock",
             "js-disposable-resources",
             "js-weakmap-metadata",
-            "js-performance-measurement"
+            "js-performance-measurement",
+            "js-mastery-performance-lifecycle"
           ]
         },
         {
@@ -533,7 +556,8 @@
             "js-package-manifest",
             "js-public-configuration",
             "js-feature-detection",
-            "js-release-gates"
+            "js-release-gates",
+            "js-mastery-delivery-tooling"
           ]
         },
         {
@@ -542,7 +566,8 @@
           "lessons": [
             "js-invariant-tests",
             "js-result-contracts",
-            "js-adapter-boundary"
+            "js-adapter-boundary",
+            "js-mastery-design-contracts"
           ]
         },
         {
