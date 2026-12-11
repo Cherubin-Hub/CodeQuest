@@ -114,7 +114,9 @@ function __cq_react_run(env, compiled, source, tests, compileError) {
     renderErrors = [];
     root = createRoot(container, {
       onUncaughtError: function (err) { renderErrors.push(err); },
-      onCaughtError: function (err) { renderErrors.push(err); },
+      // A boundary already recovered from this error. Keep it visible in the
+      // console without turning a successful fallback render into a failed run.
+      onCaughtError: function (err) { sink.push("Boundary caught: " + __cq_react_errmsg(err)); },
       onRecoverableError: function () {},
     });
     var r = root;

@@ -127,11 +127,19 @@ npm run seed:generate             # generate database content, excluding solutio
 
 Apply the updated generated supabase/seed.sql to Supabase (or run npm run db:apply with the configured database connection) for the content to appear in the app. Generating the seed does not update a live database.
 
+## React curriculum
+
+React contains **164 lessons**: 84 Beginner, 30 Intermediate, 28 Advanced and 22 Expert. The original 76 lessons retain their identities, with corrected identity/effect guidance and eight new foundational exercises. Previously empty later levels now teach reducers, context, custom hooks, reliable requests, accessible interactions, routing contracts, error boundaries, Suspense, Actions, optimistic updates, external stores, caching and measured performance.
+
+Each level ends with a project: Workout Tracker, Reading Planner, Project Explorer and Team Workspace. See [React curriculum and required delivery review](content/react-curriculum.md) for prerequisites, coverage, sandbox limitations and the independent real-application assessment. Live backend integration, framework routing, server rendering/hydration and deployment must be practiced outside the client sandbox.
+
+Run `npm run content:verify:react` and `npm run test:react-runner` to validate content and grading. Run `npm run seed:generate` followed by the configured `npm run db:apply` to publish database content. The shared lesson-loading feedback and complete level totals also apply to React.
+
 ## News and release announcements
 
 Signed-in learners can open `/news` from the desktop sidebar or mobile navigation. The latest release also appears as a dismissible “What's new” dialog once per account and release, on their first signed-in visit after that release. Opening the News page directly counts as viewing it and does not interrupt the reader with the dialog. Full-screen lessons are not interrupted.
 
-Release content lives in `lib/news.ts`, newest first. Add a new, unique release ID when publishing a new announcement; retain old entries for the News archive. The initial announcement covers the JavaScript curriculum and loading feedback changes.
+Release content lives in `lib/news.ts`, newest first. Add a new, unique release ID when publishing a new announcement; retain old entries for the News archive. Announcements cover the JavaScript and React curriculum updates and loading feedback changes.
 
 Apply `supabase/migrations/20261221000000_news_receipts.sql` through the project's database migration workflow (`npm run db:apply`). Account-level receipts and an atomic `claim_news` function prevent the same release being shown again across logins, tabs, or devices. Receipt writes happen only after the signed-in client mounts, not during rendering or prefetching. If the database is temporarily unavailable, learning continues and a later visit can retry. The News page remains readable.
 

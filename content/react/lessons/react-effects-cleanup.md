@@ -19,10 +19,12 @@ React runs the cleanup when the component is removed from the screen (and before
 
 Two details matter here:
 
-- The dependency array is `[]`, so only one interval is created.
+- The dependency array is `[]`, so the effect does not resubscribe for ordinary state changes.
 - The updater form `setFuel((f) => f - 1)` always uses the latest value, even though the interval's function was created during the first render.
 
 In the Preview, watch the number tick, then hide the timer: its interval stops with it.
+
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.
 === task
 Finish the `Timer` component so the pizza actually bakes:
 

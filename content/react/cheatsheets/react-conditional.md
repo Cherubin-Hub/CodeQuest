@@ -46,3 +46,6 @@ function SaleBanner({ discount }) {
 - `{count && ...}` shows `0` when `count` is `0`
 - Writing `if` inside `{}` in JSX → syntax error (use a ternary)
 - Forgetting the `:` part of a ternary
+
+## Zero and empty results
+Use an explicit boolean such as `items.length > 0` before `&&`: otherwise a zero count can render as text. Explain an empty collection rather than leaving the interface blank.

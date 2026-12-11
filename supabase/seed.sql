@@ -11834,11 +11834,11 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 4, $cq$sql-expert$cq$, $cq$SQL Mastery$cq$, $cq$Query plans and performance, recursive queries, advanced analytics and complete database projects.$cq$, $cq$sql$cq$, $cq$expert$cq$ from public.paths where slug = $cq$sql$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
-insert into public.paths (slug, title, description) values ($cq$react$cq$, $cq$React$cq$, $cq$Build interactive user interfaces with React components, props, state and effects.$cq$)
+insert into public.paths (slug, title, description) values ($cq$react$cq$, $cq$React$cq$, $cq$Build accessible, resilient React applications from component foundations through independent delivery.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;
 
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 1, $cq$react-fundamentals$cq$, $cq$React Fundamentals$cq$, $cq$Components, JSX, props, lists, events, state, forms and effects, with three small apps.$cq$, $cq$react$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$react$cq$
+select id, 1, $cq$react-fundamentals$cq$, $cq$React Fundamentals$cq$, $cq$JSX, props, state, forms, stable identities, validation and effect foundations, ending with a Workout Tracker.$cq$, $cq$react$cq$, $cq$beginner$cq$ from public.paths where slug = $cq$react$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
@@ -12752,7 +12752,10 @@ function SaleBanner({ discount }) {
 ## Common mistakes
 - `{count && ...}` shows `0` when `count` is `0`
 - Writing `if` inside `{}` in JSX → syntax error (use a ternary)
-- Forgetting the `:` part of a ternary$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+- Forgetting the `:` part of a ternary
+
+## Zero and empty results
+Use an explicit boolean such as `items.length > 0` before `&&`: otherwise a zero count can render as text. Explain an empty collection rather than leaving the interface blank.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -13247,6 +13250,18 @@ function Roster({ crew }) {
 function App() {
   return <Roster crew={crew} />;
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"App counts 3 on duty","value":"text(\"h2\") === \"On duty: 3\""},{"type":"expr","name":"App lists only on-duty crew","value":"$$(\"li\").length === 3 && text(\"li:nth-child(1)\") === \"Juno - Pilot\" && text(\"li:nth-child(2)\") === \"Vega - Medic\""},{"type":"expr","name":"Works with another crew","value":"(await render(Roster, { crew: [{ id: 9, name: \"Lyra\", role: \"Captain\", onDuty: true }, { id: 8, name: \"Rigel\", role: \"Cook\", onDuty: false }] }), text(\"h2\") === \"On duty: 1\" && $$(\"li\").length === 1 && text(\"li\") === \"Lyra - Captain\")"},{"type":"expr","name":"Shows the message when nobody is on duty","value":"(await render(Roster, { crew: [{ id: 5, name: \"Pip\", role: \"Cadet\", onDuty: false }] }), text(\"h2\") === \"On duty: 0\" && text(\"p\") === \"Everyone is off duty.\" && $(\"ul\") === null)"},{"type":"code","name":"Uses keys","value":"/key=\\{/"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-lists$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-empty-zero$cq$, $cq$theory_practice$cq$, $cq$Rendering Zero and Empty Results$cq$, $cq$The && operator returns one of its operands. In JSX, 0 && <p>...</p> evaluates to 0, which React renders. Convert counts to a boolean explicitly. Empty lists also need an explanation so users can distinguish no matches from an interface that failed to load.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts items, defaulting to []. Render <p id="empty">No results</p> only for an empty list. For nonempty items render #count as N results and one li per string. Never render a bare 0.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App({ items = [] }) {
+  return <div>{items.length && <p id="count">{items.length} results</p>}</div>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Empty input is explained","value":"text()===\"No results\" && $$(\"li\").length===0"},{"type":"expr","name":"Populated input renders all results","value":"(await render(App,{items:[\"Ada\",\"Lin\"]}),text(\"#count\")===\"2 results\" && $(\"#empty\")===null && $$(\"li\").length===2)"}]$cq$::jsonb, 20, 5
 from public.chapters where slug = $cq$react-lists$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -13753,7 +13768,10 @@ Use it when the new value depends on the old one, especially for several updates
 |---|---|
 | change state with the setter | `coins = 5` or `coins++` |
 | call `useState` at the top of the component | call it inside `if`, loops or handlers |
-| expect the new value on the next render | read the new value right after `setCoins` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+| expect the new value on the next render | read the new value right after `setCoins` |
+
+## Snapshots and hook rules
+State setters queue a later render. When queuing dependent updates, use separate pure updaters: `setCount(n => n + 1)`. Declare ordinary hooks before early returns. Pass event handlers as functions, rather than calling them while rendering.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -14015,6 +14033,88 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$react-state-snapshot$cq$, $cq$theory_practice$cq$, $cq$State Is a Render Snapshot$cq$, $cq$A render sees one snapshot of state. Calling a setter queues the next render; it does not rewrite a value captured by the current handler. When two updates depend on the previous value, pass an updater function for each. React processes those updaters in order. Updaters must be pure because development checks may call them again.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$The #add button must add exactly 2 per click, starting at 0 in #count. Queue two separate updater calls, each adding 1. Keep Reset working.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button
+        id="add"
+        onClick={() => {
+          setCount(count + 1);
+          setCount(count + 1);
+        }}
+      >
+        Add two
+      </button>
+      <button id="reset" onClick={() => setCount(0)}>
+        Reset
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Queues both increments","value":"text(\"#count\")===\"0\" && (await click(\"#add\"),text(\"#count\")===\"2\") && (await click(\"#add\"),text(\"#count\")===\"4\")"},{"type":"expr","name":"Reset works","value":"(await click(\"#add\"),await click(\"#reset\"),text(\"#count\")===\"0\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$react-hooks-top-level$cq$, $cq$theory_practice$cq$, $cq$Keep Hook Calls in Order$cq$, $cq$React associates hook state with call order. Ordinary hooks must run at the top level of a component or custom hook, before early returns. Do not place useState inside a condition or event handler. Conditionally render the output after declaring the hooks. The special use API has different rules; this lesson concerns ordinary hooks.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Repair Counter so it always declares its state, even when hidden. App toggles #toggle between hiding and showing it. #count starts at 0; #inc adds one. Hiding and showing must preserve the count because the Counter component remains mounted.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Counter({ visible }) {
+  if (!visible) return null;
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button id="inc" onClick={() => setCount((n) => n + 1)}>
+        Add
+      </button>
+    </>
+  );
+}
+function App() {
+  const [visible, setVisible] = useState(true);
+  return (
+    <>
+      <button id="toggle" onClick={() => setVisible((v) => !v)}>
+        Toggle
+      </button>
+      <Counter visible={visible} />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps state through conditional output","value":"(await click(\"#inc\"),await click(\"#toggle\"),$(\"#count\")===null) && (await click(\"#toggle\"),text(\"#count\")===\"1\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 9, $cq$react-debug-event-binding$cq$, $cq$theory_practice$cq$, $cq$Debug an Event Handler Binding$cq$, $cq$Passing a function gives React work to do later. Writing onClick={save()} calls save during rendering. If that function updates state, rendering can loop. Read the first useful Console error, reduce the failing example, and decide whether a value is a function or the result of calling one.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$The Save button must increment #saved only when clicked. The initial count is 0. Repair the binding without removing the save function or calling it during render.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [saved, setSaved] = useState(0);
+  function save() {
+    setSaved((n) => n + 1);
+  }
+  return (
+    <>
+      <p id="saved">{saved}</p>
+      <button onClick={save()}>Save</button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Saves only on interaction","value":"text(\"#saved\")===\"0\" && (await click(\"button\"),text(\"#saved\")===\"1\") && (await click(\"button\"),text(\"#saved\")===\"2\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 10, $cq$react-forms$cq$, $cq$Forms$cq$, $cq$## Text input
 ```jsx
@@ -14057,7 +14157,10 @@ function handleSubmit(e) {
 |---|---|---|
 | `<input>` / `<textarea>` | `value` | `e.target.value` |
 | `<select>` | `value` | `e.target.value` |
-| `<input type="checkbox">` | `checked` | `e.target.checked` |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+| `<input type="checkbox">` | `checked` | `e.target.checked` |
+
+## Labels and validation feedback
+Associate visible labels with input ids using `htmlFor`. Preserve invalid input, explain the error, and link it with `aria-describedby`. Use `aria-invalid` for invalid state and status/alert messages for meaningful feedback. Server validation is still required.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -14299,6 +14402,43 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-accessible-labels$cq$, $cq$theory_practice$cq$, $cq$Labels and Native Controls$cq$, $cq$An input needs an accessible name. A visible label with htmlFor equal to the input id lets pointer users click the label and lets assistive technology announce its purpose. Placeholder text disappears and is not a substitute for a label. Use native buttons for actions so keyboard activation works without rebuilding button behavior.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Render a controlled #name input labeled Your name, a #greeting paragraph that initially says Hello, guest and changes to Hello, Ada when Ada is typed, and a native button #clear that clears the value. Associate the label using htmlFor.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <>
+      <input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+      <p id="greeting">Hello, guest</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Input has a visible associated label","value":"$(\"label\").htmlFor===\"name\" && text(\"label\")===\"Your name\""},{"type":"expr","name":"Typing and clearing work","value":"text(\"#greeting\")===\"Hello, guest\" && (await type(\"#name\",\"Ada\"),text(\"#greeting\")===\"Hello, Ada\") && (await click(\"#clear\"),$(\"#name\").value===\"\" && $(\"#clear\").tagName===\"BUTTON\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$react-form-errors$cq$, $cq$theory_practice$cq$, $cq$Explain Invalid Form Input$cq$, $cq$Silently ignoring invalid input makes a form look broken. Keep the entered value, explain the error in text, connect it with aria-describedby, and use aria-invalid only when invalid. A status region announces successful completion without moving focus. Client validation improves usability; a real server must validate again.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Build a name form with #name and a Save button. Blank or whitespace submission shows #error reading Enter a name, role alert, aria-invalid=true, and aria-describedby=error on the input. Valid submission trims the name, clears the error and shows #status reading Saved Ada when entered as " Ada ". Prevent page navigation.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <form onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor="name">Name</label>
+      <input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+      <button>Save</button>
+    </form>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Explains blank input accessibly","value":"((await submit()).defaultPrevented && text(\"#error\")===\"Enter a name\" && $(\"#error\").getAttribute(\"role\")===\"alert\" && $(\"#name\").getAttribute(\"aria-invalid\")===\"true\" && $(\"#name\").getAttribute(\"aria-describedby\")===\"error\")"},{"type":"expr","name":"Recovers from validation errors","value":"(await submit(),await type(\"#name\",\" Ada \"),await submit(),$(\"#error\")===null && text(\"#status\")===\"Saved Ada\" && $(\"#status\").getAttribute(\"role\")===\"status\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-forms$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 11, $cq$react-state-collections$cq$, $cq$Objects and Arrays in State$cq$, $cq$## Golden rule
 Never change state in place. Build a **new** object or array and pass it to the setter.
@@ -14339,7 +14479,10 @@ if (existing) {
 } else {
   // add a new one with spread
 }
-```$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+```
+
+## Nested updates and local ids
+Copy every changed object layer, not only the outer object. Stable keys belong to records, not array positions. A timestamp can collide; choose an unused local id or a data-layer id appropriate to the record lifetime.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -14547,7 +14690,7 @@ Below the list there is a `<form>` with an `<input>` and a `<button>` with the t
 
 - ignore an empty or spaces-only input,
 - if an item with exactly that name already exists, raise its quantity by 1,
-- otherwise add `{ id: Date.now(), name: <input text>, qty: 1 }` to the end,
+- otherwise add `{ id: Math.max(0, ...items.map(item => item.id)) + 1, name: <input text>, qty: 1 }` to the end,
 - then clear the input.
 
 Never mutate state: no `push`, `splice` or `+=` on items.$cq$, $cq$Use `items.find((item) => item.name === name)` to check if it exists. Write a helper `changeQty(id, amount)` with `map`, and remove with `filter` when the quantity would hit 0.$cq$, $cq$import { useState } from "react";
@@ -14566,9 +14709,7 @@ function App() {
   return (
     <div>
       <h2>Packing List</h2>
-      <ul>
-        {/* one <li> per item */}
-      </ul>
+      <ul>{/* one <li> per item */}</ul>
       <form>
         <input value={name} onChange={(e) => setName(e.target.value)} />
         <button>Pack</button>
@@ -14576,6 +14717,34 @@ function App() {
     </div>
   );
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows each item with its quantity","value":"$$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Lantern\" && text(\"li:nth-child(2) .qty\") === \"x3\""},{"type":"expr","name":"+ and - change the quantity","value":"(await click(\"li:nth-child(2) .plus\"), await click(\"li:nth-child(2) .plus\"), await click(\"li:nth-child(2) .minus\"), text(\"li:nth-child(2) .qty\") === \"x4\" && text(\"li:nth-child(1) .qty\") === \"x1\")"},{"type":"expr","name":"- on a single item removes it","value":"(await click(\"li:nth-child(1) .minus\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Lantern\")"},{"type":"expr","name":"Packing a new item adds it with x1 and clears the input","value":"(await type(\"input\", \"Compass\"), await submit(), $$(\"li\").length === 3 && text(\"li:nth-child(3) .name\") === \"Compass\" && text(\"li:nth-child(3) .qty\") === \"x1\" && $(\"input\").value === \"\")"},{"type":"expr","name":"Packing an existing item raises its quantity","value":"(await type(\"input\", \"Tent\"), await submit(), await type(\"input\", \" \"), await submit(), $$(\"li\").length === 2 && text(\"li:nth-child(1) .qty\") === \"x2\")"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$react-state-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-immutable-nested$cq$, $cq$theory_practice$cq$, $cq$Copy Every Changed State Layer$cq$, $cq$A spread copies only one level. Mutating user.address.city still changes the original nested object, even after copying user. Copy each object on the path you change. This keeps previous render snapshots intact and makes state updates predictable.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Start with user {name:"Ada",address:{city:"Oslo",country:"NO"}}. #move changes city to Tokyo without changing name or country. Export a pure moveUser(user, city) helper and use it from the updater.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function moveUser(user, city) {
+  return user;
+}
+function App() {
+  const [user, setUser] = useState({
+    name: "Ada",
+    address: { city: "Oslo", country: "NO" },
+  });
+  return (
+    <>
+      <p>
+        {user.name}: {user.address.city}, {user.address.country}
+      </p>
+      <button id="move" onClick={() => setUser((u) => moveUser(u, "Tokyo"))}>
+        Move
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves other fields","value":"(await click(\"#move\"),text(\"p\")===\"Ada: Tokyo, NO\")"},{"type":"expr","name":"Original nested object stays unchanged","value":"(()=>{const u={name:\"Lin\",address:{city:\"Rome\",country:\"IT\"}};const v=moveUser(u,\"Lima\");return u.address.city===\"Rome\" && v!==u && v.address!==u.address && v.address.country===\"IT\";})()"}]$cq$::jsonb, 20, 5
 from public.chapters where slug = $cq$react-state-collections$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -14680,13 +14849,13 @@ select id, 2, $cq$react-quests-2$cq$, $cq$theory_practice$cq$, $cq$Step 2: Add N
 You already know controlled inputs and `onSubmit`. The new trick is updating an **array** in state. Don't `push` into the old array: build a **new** array that has all the old quests plus the new one, and hand it to the setter:
 
 ```jsx
-setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+setQuests([...quests, { id: Math.max(0, ...quests.map(item => item.id)) + 1, title: title, done: false }]);
 ```
 
-The `...quests` spread copies every existing quest into the new array. `Date.now()` gives a fresh number to use as the `id`. It works just like the playlist you built in the last chapter.$cq$, $cq$Finish the form in `App`:
+The `...quests` spread copies every existing quest into the new array. `Math.max(0, ...quests.map(item => item.id)) + 1` chooses an id larger than every current quest id. A timestamp alone can collide when two items are added quickly. This local-list strategy keeps existing row identities distinct; persistent records should use ids assigned by the data layer. It works just like the playlist you built in the last chapter.$cq$, $cq$Finish the form in `App`:
 
 1. Keep the input's text in a state variable called `title` (a controlled input).
-2. When the form is submitted, call `e.preventDefault()`, then add a new quest `{ id: Date.now(), title: title, done: false }` to the **end** of `quests` using the spread syntax.
+2. When the form is submitted, call `e.preventDefault()`, then add a new quest `{ id: Math.max(0, ...quests.map(item => item.id)) + 1, title: title, done: false }` to the **end** of `quests` using the spread syntax.
 3. After adding, clear the input (set `title` back to `""`).
 4. If the input is empty (or only spaces), don't add anything.$cq$, $cq$Check `if (title.trim() === "") return;` first, then `setQuests([...quests, newQuest])` and `setTitle("")`.$cq$, $cq$import { useState } from "react";
 
@@ -14750,7 +14919,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -14806,7 +14982,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -14874,7 +15057,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -14963,7 +15153,10 @@ const starredCount = drinks.filter((d) => d.starred).length;
 | Used by one component | that component's state |
 | Used by siblings | parent's state, passed as props |
 | Computable from other state | a plain variable in render |
-| Child needs to change it | parent passes a callback prop |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+| Child needs to change it | parent passes a callback prop |
+
+## Derive instead of synchronize
+Calculate totals and filtered collections from current props/state during rendering. Keep only the minimal source data in state. Effects synchronize external systems rather than duplicate derived render values.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -15135,6 +15328,30 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-derived-no-effect$cq$, $cq$theory_practice$cq$, $cq$Derive Values Without an Effect$cq$, $cq$A value calculated entirely from props and state can usually be calculated during render. Keeping both a collection and its total in state creates two sources of truth. An effect to synchronize them adds an avoidable render and can show a stale total. Effects are for synchronizing external systems.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Keep quantities in state, starting [2,3]. #total displays their sum. #add appends 4; #clear empties the list and displays 0. Calculate the total during render; do not use an effect or a separate total setter.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [quantities, setQuantities] = useState([2, 3]);
+  const total = 0;
+  return (
+    <>
+      <p id="total">{total}</p>
+      <button id="add" onClick={() => setQuantities((q) => [...q, 4])}>
+        Add
+      </button>
+      <button id="clear" onClick={() => setQuantities([])}>
+        Clear
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Always derives the current total","value":"text(\"#total\")===\"5\" && (await click(\"#add\"),text(\"#total\")===\"9\") && (await click(\"#clear\"),text(\"#total\")===\"0\")"},{"type":"nocode","name":"No synchronization effect","value":"/useEffect|setTotal/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-sharing-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
 select id, 14, $cq$react-effects$cq$, $cq$Effects and Refs$cq$, $cq$## useEffect basics
 ```jsx
@@ -15148,14 +15365,14 @@ useEffect(() => {
 ## Dependency array
 ```jsx
 useEffect(() => { /* ... */ });          // after every render
-useEffect(() => { /* ... */ }, []);      // once, after the first render
+useEffect(() => { /* ... */ }, []);      // after mounting; cleanup runs on unmount
 useEffect(() => { /* ... */ }, [song]);  // first render + when song changes
 ```
 
 | Second argument | Runs |
 | --- | --- |
 | none | after every render |
-| `[]` | once |
+| `[]` | setup on mount, cleanup on unmount |
 | `[a, b]` | when `a` or `b` changed |
 
 ## Cleanup
@@ -15189,7 +15406,9 @@ const inputRef = useRef(null);           // { current: null }
 | | State | Ref |
 | --- | --- | --- |
 | Changing it re-renders? | yes | no |
-| Use for | what's on screen | DOM elements, behind-the-scenes values |$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
+| Use for | what's on screen | DOM elements, behind-the-scenes values |
+
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.$cq$ from public.courses where slug = $cq$react-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -15239,7 +15458,7 @@ select id, 2, $cq$react-effects-deps$cq$, $cq$theory_practice$cq$, $cq$Effect De
 ```jsx
 useEffect(() => {
   console.log("Shop opened");
-}, []); // [] = only once, after the first render
+}, []); // [] = only after mounting; cleanup runs on unmount
 
 useEffect(() => {
   console.log(`Flavor changed to ${flavor}`);
@@ -15249,14 +15468,16 @@ useEffect(() => {
 | Second argument | When the effect runs |
 | --- | --- |
 | *(none)* | after every render |
-| `[]` | once, after the first render |
+| `[]` | after mounting; cleanup runs on unmount |
 | `[a, b]` | first render, then whenever `a` or `b` changed |
 
 React compares each value in the array with the one from the previous render. If nothing changed, the effect is skipped. Other state changes (like a volume counter) re-render the component but won't re-run an effect that doesn't list them.
 
-Open the **Console** tab after clicking around to see when each effect fires.$cq$, $cq$This music player logs too much: both effects run after every render. Fix them with dependency arrays:
+Open the **Console** tab after clicking around to see when each effect fires.
 
-1. The effect that logs `Player ready` must run **only once**, after the first render.
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.$cq$, $cq$This music player logs too much: both effects run after every render. Fix them with dependency arrays:
+
+1. The effect that logs `Player ready` uses an empty dependency array and runs on mount (once in this sandbox, which does not enable Strict Mode by default).
 2. The effect that logs `Now playing: <song>` must run after the first render and then **only when `song` changes** (not when the volume changes).
 
 Keep the buttons (`#lofi`, `#synth`, `#vol`) and the paragraphs as they are.$cq$, $cq$Add `[]` as the second argument of the first effect, and `[song]` to the second one.$cq$, $cq$import { useState, useEffect } from "react";
@@ -15278,9 +15499,15 @@ function App() {
     <div>
       <p id="now">Now playing: {song}</p>
       <p id="volume">Volume: {volume}</p>
-      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>Lo-fi Beats</button>
-      <button id="synth" onClick={() => setSong("Synthwave")}>Synthwave</button>
-      <button id="vol" onClick={() => setVolume(volume + 1)}>Volume up</button>
+      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>
+        Lo-fi Beats
+      </button>
+      <button id="synth" onClick={() => setSong("Synthwave")}>
+        Synthwave
+      </button>
+      <button id="vol" onClick={() => setVolume(volume + 1)}>
+        Volume up
+      </button>
     </div>
   );
 }$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Both effects run after the first render","value":"logs().join(\"|\") === \"Player ready|Now playing: Lo-fi Beats\""},{"type":"expr","name":"Changing the volume runs no effect","value":"(await click(\"#vol\"), await click(\"#vol\"), text(\"#volume\") === \"Volume: 7\" && logs().length === 2)"},{"type":"expr","name":"Changing the song re-runs only the song effect","value":"(await click(\"#synth\"), logs().join(\"|\") === \"Player ready|Now playing: Lo-fi Beats|Now playing: Synthwave\")"},{"type":"code","name":"Uses an empty dependency array","value":"/\\},\\s*\\[\\s*\\]\\s*\\)/"},{"type":"code","name":"Lists song as a dependency","value":"/\\[\\s*song\\s*\\]/"}]$cq$::jsonb, 10, 2
@@ -15306,10 +15533,12 @@ React runs the cleanup when the component is removed from the screen (and before
 
 Two details matter here:
 
-- The dependency array is `[]`, so only one interval is created.
+- The dependency array is `[]`, so the effect does not resubscribe for ordinary state changes.
 - The updater form `setFuel((f) => f - 1)` always uses the latest value, even though the interval's function was created during the first render.
 
-In the Preview, watch the number tick, then hide the timer: its interval stops with it.$cq$, $cq$Finish the `Timer` component so the pizza actually bakes:
+In the Preview, watch the number tick, then hide the timer: its interval stops with it.
+
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.$cq$, $cq$Finish the `Timer` component so the pizza actually bakes:
 
 1. Add a `useEffect` with an empty dependency array that starts a `setInterval` running every `1000` ms and adds 1 to `seconds` (use the updater form).
 2. Return a cleanup function that calls `clearInterval`.
@@ -15996,7 +16225,7 @@ select id, 1, $cq$project-react-workouts$cq$, $cq$project$cq$, $cq$Final Project
 1. `App` renders an `<h1>` with the text `Workout Tracker`.
 2. A `<form>` holds a controlled `<input id="exercise" placeholder="Exercise" />`, a controlled `<input id="minutes" type="number" placeholder="Minutes" />` and a `<button>` with the text `Add workout`.
 3. Use a ref and an effect so the `#exercise` input is **focused** when the app first loads.
-4. Submitting the form calls `e.preventDefault()` and adds `{ id: Date.now(), name, minutes, done: false }` to the **end** of the workouts list (store `minutes` as a number), then clears both inputs. If the exercise name is blank (after `trim()`) or the minutes are not more than `0`, nothing is added.
+4. Keep a `nextId` ref initialized to `1` so rapid additions have distinct ids. Submitting the form calls `e.preventDefault()` and adds `{ id: nextId.current++, name, minutes, done: false }` to the **end** of the workouts list (store `minutes` as a number), then clears both inputs. If the exercise name is blank (after `trim()`) or the minutes are not a finite number greater than `0`, nothing is added.
 5. The workouts start as an empty array. While there are no workouts at all, show `<p className="empty">No workouts yet.</p>`.
 6. Make a `WorkoutItem` component that takes the props `workout`, `onToggle` and `onRemove` and renders an `<li>` containing:
    - `<span className="name">` with the exercise name
@@ -16022,23 +16251,2161 @@ function App() {
       {/* the form, the summary, the filter buttons and the list go here */}
     </div>
   );
-}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the title and \"No workouts yet.\" when the list is empty","value":"text(\"h1\") === \"Workout Tracker\" && text(\".empty\") === \"No workouts yet.\" && $$(\"li\").length === 0"},{"type":"expr","name":"The form has an Exercise input, a number Minutes input and an Add workout button","value":"$(\"form #exercise\").placeholder === \"Exercise\" && $(\"form #minutes\").placeholder === \"Minutes\" && $(\"#minutes\").type === \"number\" && text(\"form button\") === \"Add workout\""},{"type":"expr","name":"The exercise input is focused when the app loads","value":"root.ownerDocument.activeElement === $(\"#exercise\")"},{"type":"expr","name":"Adding a workout shows it in the list","value":"(await type(\"#exercise\", \"Push-ups\"), await type(\"#minutes\", \"15\"), await submit(), $$(\"li\").length === 1 && text(\"li .name\") === \"Push-ups\" && text(\"li .minutes\") === \"15 min\" && $(\".empty\") === null)"},{"type":"expr","name":"New workouts go to the end, the form clears and the page doesn't reload","value":"(await type(\"#exercise\", \"Squats\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Plank\"), await type(\"#minutes\", \"5\"), (await submit()).defaultPrevented && $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Plank\" && $(\"#exercise\").value === \"\" && $(\"#minutes\").value === \"\")"},{"type":"expr","name":"A blank exercise or minutes of 0 or less are ignored","value":"(await type(\"#exercise\", \"   \"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Run\"), await type(\"#minutes\", \"0\"), await submit(), await type(\"#exercise\", \"Swim\"), await type(\"#minutes\", \"\"), await submit(), $$(\"li\").length === 0)"},{"type":"expr","name":"The Done button marks a workout done and Undo reverts it","value":"(await type(\"#exercise\", \"Yoga\"), await type(\"#minutes\", \"20\"), await submit(), await click(\"li .toggle\"), $(\"li\").className === \"done\" && text(\"li .toggle\") === \"Undo\") && (await click(\"li .toggle\"), $(\"li\").className !== \"done\" && text(\"li .toggle\") === \"Done\")"},{"type":"expr","name":"Remove deletes only that workout","value":"(await type(\"#exercise\", \"Lunges\"), await type(\"#minutes\", \"8\"), await submit(), await type(\"#exercise\", \"Burpees\"), await type(\"#minutes\", \"6\"), await submit(), await click(\"li:nth-child(1) .remove\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Burpees\")"},{"type":"expr","name":"The summary counts done workouts and their minutes","value":"text(\".summary\") === \"0 of 0 done, 0 min completed\" && (await type(\"#exercise\", \"Cycling\"), await type(\"#minutes\", \"20\"), await submit(), await type(\"#exercise\", \"Rowing\"), await type(\"#minutes\", \"30\"), await submit(), await click(\"li:nth-child(2) .toggle\"), text(\".summary\") === \"1 of 2 done, 30 min completed\") && (await click(\"li:nth-child(1) .toggle\"), text(\".summary\") === \"2 of 2 done, 50 min completed\")"},{"type":"expr","name":"Filter buttons are labelled All, To do and Done","value":"text(\"#show-all\") === \"All\" && text(\"#show-active\") === \"To do\" && text(\"#show-done\") === \"Done\""},{"type":"expr","name":"The filters show to-do, done or all workouts","value":"(await type(\"#exercise\", \"Jog\"), await type(\"#minutes\", \"25\"), await submit(), await type(\"#exercise\", \"Stretch\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Pull-ups\"), await type(\"#minutes\", \"5\"), await submit(), await click(\"li:nth-child(2) .toggle\"), await click(\"#show-active\"), $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Pull-ups\" && text(\".summary\") === \"1 of 3 done, 10 min completed\") && (await click(\"#show-done\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Stretch\") && (await click(\"#show-all\"), $$(\"li\").length === 3)"},{"type":"expr","name":"WorkoutItem shows a workout from its props and calls onToggle and onRemove","value":"await (async () => { const calls = []; await render(WorkoutItem, { workout: { id: 7, name: \"Plank\", minutes: 5, done: true }, onToggle: () => calls.push(\"toggle\"), onRemove: () => calls.push(\"remove\") }); const ok = text(\".name\") === \"Plank\" && text(\".minutes\") === \"5 min\" && text(\".toggle\") === \"Undo\" && text(\".remove\") === \"Remove\" && $(\"li\").className === \"done\"; await click(\".toggle\"); await click(\".remove\"); return ok && calls.join(\",\") === \"toggle,remove\"; })()"}]$cq$::jsonb, 100, 25
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows the title and \"No workouts yet.\" when the list is empty","value":"text(\"h1\") === \"Workout Tracker\" && text(\".empty\") === \"No workouts yet.\" && $$(\"li\").length === 0"},{"type":"expr","name":"The form has an Exercise input, a number Minutes input and an Add workout button","value":"$(\"form #exercise\").placeholder === \"Exercise\" && $(\"form #minutes\").placeholder === \"Minutes\" && $(\"#minutes\").type === \"number\" && text(\"form button\") === \"Add workout\""},{"type":"expr","name":"The exercise input is focused when the app loads","value":"root.ownerDocument.activeElement === $(\"#exercise\")"},{"type":"expr","name":"Adding a workout shows it in the list","value":"(await type(\"#exercise\", \"Push-ups\"), await type(\"#minutes\", \"15\"), await submit(), $$(\"li\").length === 1 && text(\"li .name\") === \"Push-ups\" && text(\"li .minutes\") === \"15 min\" && $(\".empty\") === null)"},{"type":"expr","name":"New workouts go to the end, the form clears and the page doesn't reload","value":"(await type(\"#exercise\", \"Squats\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Plank\"), await type(\"#minutes\", \"5\"), (await submit()).defaultPrevented && $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Plank\" && $(\"#exercise\").value === \"\" && $(\"#minutes\").value === \"\")"},{"type":"expr","name":"A blank exercise or minutes of 0 or less are ignored","value":"(await type(\"#exercise\", \"   \"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Run\"), await type(\"#minutes\", \"0\"), await submit(), await type(\"#exercise\", \"Swim\"), await type(\"#minutes\", \"\"), await submit(), $$(\"li\").length === 0)"},{"type":"expr","name":"The Done button marks a workout done and Undo reverts it","value":"(await type(\"#exercise\", \"Yoga\"), await type(\"#minutes\", \"20\"), await submit(), await click(\"li .toggle\"), $(\"li\").className === \"done\" && text(\"li .toggle\") === \"Undo\") && (await click(\"li .toggle\"), $(\"li\").className !== \"done\" && text(\"li .toggle\") === \"Done\")"},{"type":"expr","name":"Remove deletes only that workout","value":"(await type(\"#exercise\", \"Lunges\"), await type(\"#minutes\", \"8\"), await submit(), await type(\"#exercise\", \"Burpees\"), await type(\"#minutes\", \"6\"), await submit(), await click(\"li:nth-child(1) .remove\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Burpees\")"},{"type":"expr","name":"The summary counts done workouts and their minutes","value":"text(\".summary\") === \"0 of 0 done, 0 min completed\" && (await type(\"#exercise\", \"Cycling\"), await type(\"#minutes\", \"20\"), await submit(), await type(\"#exercise\", \"Rowing\"), await type(\"#minutes\", \"30\"), await submit(), await click(\"li:nth-child(2) .toggle\"), text(\".summary\") === \"1 of 2 done, 30 min completed\") && (await click(\"li:nth-child(1) .toggle\"), text(\".summary\") === \"2 of 2 done, 50 min completed\")"},{"type":"expr","name":"Filter buttons are labelled All, To do and Done","value":"text(\"#show-all\") === \"All\" && text(\"#show-active\") === \"To do\" && text(\"#show-done\") === \"Done\""},{"type":"expr","name":"The filters show to-do, done or all workouts","value":"(await type(\"#exercise\", \"Jog\"), await type(\"#minutes\", \"25\"), await submit(), await type(\"#exercise\", \"Stretch\"), await type(\"#minutes\", \"10\"), await submit(), await type(\"#exercise\", \"Pull-ups\"), await type(\"#minutes\", \"5\"), await submit(), await click(\"li:nth-child(2) .toggle\"), await click(\"#show-active\"), $$(\"li\").length === 2 && text(\"li:nth-child(2) .name\") === \"Pull-ups\" && text(\".summary\") === \"1 of 3 done, 10 min completed\") && (await click(\"#show-done\"), $$(\"li\").length === 1 && text(\"li .name\") === \"Stretch\") && (await click(\"#show-all\"), $$(\"li\").length === 3)"},{"type":"expr","name":"WorkoutItem shows a workout from its props and calls onToggle and onRemove","value":"await (async () => { const calls = []; await render(WorkoutItem, { workout: { id: 7, name: \"Plank\", minutes: 5, done: true }, onToggle: () => calls.push(\"toggle\"), onRemove: () => calls.push(\"remove\") }); const ok = text(\".name\") === \"Plank\" && text(\".minutes\") === \"5 min\" && text(\".toggle\") === \"Undo\" && text(\".remove\") === \"Remove\" && $(\"li\").className === \"done\"; await click(\".toggle\"); await click(\".remove\"); return ok && calls.join(\",\") === \"toggle,remove\"; })()"},{"type":"expr","name":"Rapid additions keep separate workout identities","value":"await (async () => { const original = Date.now; Date.now = () => 123; try { await type(\"#exercise\", \"Run\"); await type(\"#minutes\", \"10\"); await submit(); await type(\"#exercise\", \"Walk\"); await type(\"#minutes\", \"5\"); await submit(); await click(\"li:first-child .toggle\"); return text(\".summary\") === \"1 of 2 done, 10 min completed\" && text(\"li:nth-child(2) .toggle\") === \"Done\"; } finally { Date.now = original; } })()"}]$cq$::jsonb, 100, 25
 from public.chapters where slug = $cq$react-final-project$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 2, $cq$react-hooks$cq$, $cq$React Hooks in Depth$cq$, $cq$useReducer, context, custom hooks, memoization and data fetching patterns.$cq$, $cq$react$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$react$cq$
+select id, 2, $cq$react-hooks$cq$, $cq$React Hooks in Depth$cq$, $cq$Reducers, context, reusable hooks, reliable requests and accessible component contracts, ending with a Reading Planner.$cq$, $cq$react$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$react$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
-insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 3, $cq$react-apps$cq$, $cq$Building React Apps$cq$, $cq$Routing, component architecture, testing and shipping a complete app.$cq$, $cq$react$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$react$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$react-reducer-design$cq$, $cq$Reducers and State Design$cq$, $cq$# Reducers and State Design
+
+Model related transitions with pure reducers. Preserve object identity for unchanged records, use keys intentionally for resets, and store selected IDs rather than duplicate objects.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-reducer-pure$cq$, $cq$theory_practice$cq$, $cq$Describe Updates with a Pure Reducer$cq$, $cq$A reducer receives the previous state and an action and returns the next state. It must not mutate its inputs, start requests, or read the DOM. Named actions describe what happened. Unknown actions can return the same state. This makes transitions testable without rendering a component.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement counterReducer(state, action). increment adds 1, reset returns 0, and unknown types preserve state. App dispatches these through useReducer; #count, #inc and #reset are supplied.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useReducer } from "react";
+function counterReducer(state, action) {
+  return state;
+}
+function App() {
+  const [count, dispatch] = useReducer(counterReducer, 0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button id="inc" onClick={() => dispatch({ type: "increment" })}>
+        Add
+      </button>
+      <button id="reset" onClick={() => dispatch({ type: "reset" })}>
+        Reset
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Pure transitions","value":"counterReducer(4,{type:\"increment\"})===5 && counterReducer(8,{type:\"reset\"})===0 && counterReducer(3,{type:\"unknown\"})===3"},{"type":"expr","name":"Dispatch updates the view","value":"(await click(\"#inc\"),await click(\"#inc\"),text(\"#count\")===\"2\") && (await click(\"#reset\"),text(\"#count\")===\"0\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-reducer-records$cq$, $cq$theory_practice$cq$, $cq$Reducer Actions with Payloads$cq$, $cq$An action can carry data such as an item id. Store the minimal domain state and keep filtering and totals as derived values. Return new arrays and objects for changed items; retain unaffected item references. A reducer is especially useful when several event handlers change the same collection.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement taskReducer for add {id,title}, toggle {id}, and remove {id}; new tasks have done:false. Unknown actions return the original array. App starts empty and adds a task through #add. Test the pure reducer with more than one task.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useReducer } from "react";
+function taskReducer(state, action) {
+  return state;
+}
+function App() {
+  const [tasks, dispatch] = useReducer(taskReducer, []);
+  return (
+    <>
+      <button
+        id="add"
+        onClick={() => dispatch({ type: "add", id: "a", title: "Read" })}
+      >
+        Add
+      </button>
+      <p id="count">{tasks.length}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adds and removes by id","value":"(()=>{const a=taskReducer([],{type:\"add\",id:\"a\",title:\"Read\"});return a[0].title===\"Read\" && a[0].done===false && taskReducer(a,{type:\"remove\",id:\"a\"}).length===0;})()"},{"type":"expr","name":"Does not mutate other tasks","value":"(()=>{const a=[{id:\"a\",done:false},{id:\"b\",done:false}];const b=taskReducer(a,{type:\"toggle\",id:\"b\"});return !a[1].done && b[1].done && b[0]===a[0] && taskReducer(a,{type:\"unknown\"})===a;})()"},{"type":"expr","name":"Connects actions to UI","value":"(await click(\"#add\"),text(\"#count\")===\"1\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-state-status$cq$, $cq$theory_practice$cq$, $cq$Avoid Impossible State Combinations$cq$, $cq$Separate isLoading, hasError, and isSuccess booleans can accidentally all become true. A single status value makes mutually exclusive states explicit. Keep data and error details beside that status. Think through which events are allowed in each state before adding JSX.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Use status starting idle. #load changes it to loading, #fail to error, and #retry to loading again. Render exactly one #status paragraph. The error message is Could not load; loading is Loading; idle is Ready. Show Retry only during error.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return <p id="status">Ready</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Transitions through failure and retry","value":"text(\"#status\")===\"Ready\" && $(\"#retry\")===null && (await click(\"#load\"),text(\"#status\")===\"Loading\") && (await click(\"#fail\"),text(\"#status\")===\"Could not load\") && (await click(\"#retry\"),text(\"#status\")===\"Loading\" && $(\"#retry\")===null)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-reset-key$cq$, $cq$theory_practice$cq$, $cq$Reset State with Identity$cq$, $cq$React preserves state when the same component stays at the same position in the tree. Changing its key tells React it represents a different identity and resets its subtree. This is useful when switching between draft owners. Do not synchronize a draft reset with an effect when the entire editor should be recreated.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App switches between Ada and Lin using #switch. Editor has a controlled #draft initialized empty. Entering a draft for Ada then switching to Lin must clear it. Render Editor with key={person}; keep Editor defined outside App.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Editor() {
+  const [draft, setDraft] = useState("");
+  return (
+    <input
+      id="draft"
+      aria-label="Draft"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+    />
+  );
+}
+function App() {
+  const [person, setPerson] = useState("Ada");
+  return (
+    <>
+      <p id="person">{person}</p>
+      <button
+        id="switch"
+        onClick={() => setPerson((p) => (p === "Ada" ? "Lin" : "Ada"))}
+      >
+        Switch
+      </button>
+      <Editor />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Draft belongs to selected identity","value":"(await type(\"#draft\",\"Private draft\"),await click(\"#switch\"),text(\"#person\")===\"Lin\" && $(\"#draft\").value===\"\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-state-normalized$cq$, $cq$theory_practice$cq$, $cq$Store Selection by ID$cq$, $cq$Storing both an array of records and a selected record object duplicates data. An edit to the array can leave the selection stale. Store selectedId instead, derive the selected object with find, and handle missing ids. This is a small normalization step, not a reason to build a global store for every input.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Start with [{id:"a",name:"Ada"},{id:"b",name:"Lin"}], selectedId "a". #selected shows the selected name. #rename changes Ada to Ada Lovelace in the array; selection must update immediately. #remove deletes the selected record and shows Nothing selected.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return <p id="selected">Ada</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Selection follows edits","value":"(await click(\"#rename\"),text(\"#selected\")===\"Ada Lovelace\")"},{"type":"expr","name":"Missing selection is safe","value":"(await click(\"#remove\"),text(\"#selected\")===\"Nothing selected\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-reducer-history$cq$, $cq$mastery$cq$, $cq$Mastery — Undo with Immutable History$cq$, $cq$Undo is a state transition, not a DOM operation. Keep the current value and prior values together. Increment pushes the previous value; undo restores the last prior value and shortens history. Empty history must be a safe no-op. Redo and bounded histories are useful extensions after this contract is correct.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement historyReducer({value,past},action) for increment and undo. App starts {value:0,past:[]}. #inc adds one; #undo restores the previous value and is disabled when history is empty. Preserve reducer inputs.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useReducer } from "react";
+function historyReducer(state, action) {
+  return state;
+}
+function App() {
+  const [state, dispatch] = useReducer(historyReducer, { value: 0, past: [] });
+  return (
+    <>
+      <p id="value">{state.value}</p>
+      <button id="inc" onClick={() => dispatch({ type: "increment" })}>
+        Add
+      </button>
+      <button
+        id="undo"
+        disabled={!state.past.length}
+        onClick={() => dispatch({ type: "undo" })}
+      >
+        Undo
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Undo restores each snapshot","value":"$(\"#undo\").disabled && (await click(\"#inc\"),await click(\"#inc\"),await click(\"#undo\"),text(\"#value\")===\"1\") && (await click(\"#undo\"),text(\"#value\")===\"0\" && $(\"#undo\").disabled)"},{"type":"expr","name":"History input is not mutated","value":"(()=>{const s={value:2,past:[0,1]};const n=historyReducer(s,{type:\"increment\"});return s.past.length===2 && n.past.join(\",\")===\"0,1,2\" && historyReducer({value:0,past:[]},{type:\"undo\"}).value===0;})()"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-reducer-design$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$react-context-composition$cq$, $cq$Context and Component Contracts$cq$, $cq$# Context and Component Contracts
+
+Use props for local ownership, composition for flexible layouts, and context for shared subtree values. Providers are scoped, and controlled components report changes to their owner.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-context-provider$cq$, $cq$theory_practice$cq$, $cq$Read Shared Values with Context$cq$, $cq$Context supplies a value to descendants without passing it through every intermediate component. A consumer reads the closest provider above it. The createContext default applies only when no provider exists. Prefer props when the relationship is local; context is useful for values needed across a subtree.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Create ThemeContext with default "light". ThemeLabel reads it and displays #theme. App supplies theme state through ThemeContext.Provider and #toggle switches light/dark. ThemeLabel must also work alone with its default.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, createContext } from "react";
+const ThemeContext = createContext("light");
+function ThemeLabel() {
+  return <p id="theme">light</p>;
+}
+function App() {
+  const [theme, setTheme] = useState("light");
+  return (
+    <ThemeContext.Provider value={theme}>
+      <ThemeLabel />
+      <button
+        id="toggle"
+        onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+      >
+        Toggle
+      </button>
+    </ThemeContext.Provider>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Provider value updates consumers","value":"text(\"#theme\")===\"light\" && (await click(\"#toggle\"),text(\"#theme\")===\"dark\")"},{"type":"expr","name":"No provider uses default","value":"(await render(ThemeLabel),text(\"#theme\")===\"light\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-context-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-context-scope$cq$, $cq$theory_practice$cq$, $cq$Providers Define Scope$cq$, $cq$Nested providers override a value only for their own descendants. A context is not a global variable: separate subtrees can use different values simultaneously. Put a provider at the smallest shared owner that needs it.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Create CurrencyContext default USD and Price({id}) displaying its context in a p with that id. App wraps #outer and a nested provider around #inner: outer must read EUR and inner JPY. Price alone must read USD.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { createContext } from "react";
+const CurrencyContext = createContext("USD");
+function Price({ id }) {
+  return <p id={id}>USD</p>;
+}
+function App() {
+  return (
+    <>
+      <Price id="outer" />
+      <Price id="inner" />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Nested providers scope values","value":"text(\"#outer\")===\"EUR\" && text(\"#inner\")===\"JPY\""},{"type":"expr","name":"Default remains independent","value":"(await render(Price,{id:\"price\"}),text(\"#price\")===\"USD\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-context-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-context-dispatch$cq$, $cq$theory_practice$cq$, $cq$Share State and Dispatch Deliberately$cq$, $cq$A reducer can own shared state while context exposes that state and dispatch to descendants. Keep the provider responsible for updates and make consumer contracts explicit. Splitting state and dispatch contexts can help avoid sending changing state to components that only dispatch, but measure before optimizing.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App owns useReducer with increment actions. Provide {count,dispatch} through CountContext. Count reads #count; Increment reads dispatch and renders #inc. Neither receives count or dispatch through props. Two clicks must show 2.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { createContext } from "react";
+const CountContext = createContext(null);
+function Count() {
+  return <p id="count">0</p>;
+}
+function Increment() {
+  return <button id="inc">Add</button>;
+}
+function App() {
+  return (
+    <>
+      <Count />
+      <Increment />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shared dispatch updates consumer","value":"(await click(\"#inc\"),await click(\"#inc\"),text(\"#count\")===\"2\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-context-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-controlled-component$cq$, $cq$theory_practice$cq$, $cq$Design a Controlled Component$cq$, $cq$A controlled component receives its current value and reports requested changes. Its parent owns the state. This gives multiple views one source of truth and makes the component easy to test with injected callbacks. Do not copy the value prop into another state variable just to keep it synchronized.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Rating({value,onChange}) as #rating output and #plus button requesting value+1. App owns value initially 2 and renders Rating. Rating must work with supplied props without its own state.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Rating({ value, onChange }) {
+  return (
+    <>
+      <output id="rating">{value}</output>
+      <button id="plus">Increase</button>
+    </>
+  );
+}
+function App() {
+  const [rating, setRating] = useState(2);
+  return <Rating value={rating} onChange={setRating} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Parent owns the value","value":"text(\"#rating\")===\"2\" && (await click(\"#plus\"),text(\"#rating\")===\"3\")"},{"type":"expr","name":"Reports changes through callback","value":"await (async()=>{const calls=[];await render(Rating,{value:7,onChange:n=>calls.push(n)});await click(\"#plus\");return calls[0]===8 && text(\"#rating\")===\"7\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-context-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-composition-slots$cq$, $cq$theory_practice$cq$, $cq$Compose UI with Named Slots$cq$, $cq$Composition lets a container arrange content without knowing its business logic. children is the main slot; additional React-node props can define a header or actions. Avoid one giant component with dozens of boolean flags for unrelated variants. Keep the semantics of the container and the content clear.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Panel({title,children,actions}) with h2 title, div.body children and footer actions. App supplies title Profile, body Ada, and a button that toggles #saved from Unsaved to Saved.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Panel({ title, children, actions }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+    </section>
+  );
+}
+function App() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <>
+      <Panel
+        title="Profile"
+        actions={<button onClick={() => setSaved(true)}>Save</button>}
+      >
+        Ada
+      </Panel>
+      <p id="saved">{saved ? "Saved" : "Unsaved"}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Renders all slots","value":"text(\"h2\")===\"Profile\" && text(\".body\")===\"Ada\" && text(\"footer\")===\"Save\""},{"type":"expr","name":"Slotted action retains behavior","value":"(await click(\"footer button\"),text(\"#saved\")===\"Saved\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-context-composition$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$react-custom-hooks$cq$, $cq$Reusable Hooks and Lifetimes$cq$, $cq$# Reusable Hooks and Lifetimes
+
+Custom hooks reuse behavior with independent state. Effects own subscriptions and clean them up; refs hold resources while state drives visible output.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-custom-toggle$cq$, $cq$theory_practice$cq$, $cq$Extract Reusable Stateful Logic$cq$, $cq$A custom hook is a function whose name starts with use and that calls hooks. It shares logic, not state: each call gets its own state. Return a small, predictable API. Avoid hiding unrelated effects behind a generic useMount helper; name the actual behavior.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement useToggle(initial=false) returning [value,toggle]. App calls it twice; #first starts off and #second starts on. Buttons #a and #b toggle only their own value. Use a functional updater.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function useToggle(initial = false) {
+  return [initial, () => {}];
+}
+function App() {
+  const [a, toggleA] = useToggle();
+  const [b, toggleB] = useToggle(true);
+  return (
+    <>
+      <p id="first">{a ? "on" : "off"}</p>
+      <p id="second">{b ? "on" : "off"}</p>
+      <button id="a" onClick={toggleA}>
+        First
+      </button>
+      <button id="b" onClick={toggleB}>
+        Second
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Each hook call has independent state","value":"text(\"#first\")===\"off\" && text(\"#second\")===\"on\" && (await click(\"#a\"),text(\"#first\")===\"on\" && text(\"#second\")===\"on\") && (await click(\"#b\"),text(\"#second\")===\"off\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-custom-hooks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-custom-counter$cq$, $cq$theory_practice$cq$, $cq$Custom Hook Invariants$cq$, $cq$A hook can enforce a reusable state rule such as a nonnegative count. Keep the invariant inside the hook so every consumer gets the same behavior. Expose domain operations rather than a raw setter when callers should not bypass that rule.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement useCounter(initial=0) returning {count,increment,decrement,reset}. Count must never be negative. Reset restores the initial value. App starts at 1 and wires #inc, #dec and #reset.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function useCounter(initial = 0) {
+  return { count: initial, increment() {}, decrement() {}, reset() {} };
+}
+function App() {
+  const c = useCounter(1);
+  return (
+    <>
+      <p id="count">{c.count}</p>
+      <button id="inc" onClick={c.increment}>
+        Add
+      </button>
+      <button id="dec" onClick={c.decrement}>
+        Subtract
+      </button>
+      <button id="reset" onClick={c.reset}>
+        Reset
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Enforces floor and reset","value":"(await click(\"#dec\"),await click(\"#dec\"),text(\"#count\")===\"0\") && (await click(\"#inc\"),await click(\"#inc\"),await click(\"#reset\"),text(\"#count\")===\"1\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-custom-hooks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-effect-subscription$cq$, $cq$theory_practice$cq$, $cq$Own Subscription Cleanup$cq$, $cq$An effect that subscribes to an event must unsubscribe the same callback. Dependencies describe when the synchronization changes. Cleanup happens before the next setup and on unmount. Missing cleanup can duplicate notifications when a view remounts.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement useSignalCount() using window event "cq-signal" and an effect with cleanup. App has #send dispatching that event, #toggle mounting/unmounting Counter, and #count showing notifications. Remount starts at zero and one signal increments only once.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function useSignalCount() {
+  return 0;
+}
+function Counter() {
+  return <p id="count">{useSignalCount()}</p>;
+}
+function App() {
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <button
+        id="send"
+        onClick={() => window.dispatchEvent(new window.Event("cq-signal"))}
+      >
+        Send
+      </button>
+      <button id="toggle" onClick={() => setShow((v) => !v)}>
+        Toggle
+      </button>
+      {show && <Counter />}
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Receives signals and remounts safely","value":"(await click(\"#send\"),text(\"#count\")===\"1\") && (await click(\"#toggle\"),await click(\"#send\"),await click(\"#toggle\"),text(\"#count\")===\"0\") && (await click(\"#send\"),text(\"#count\")===\"1\")"},{"type":"code","name":"Removes the listener","value":"/removeEventListener[\\s\\S]*listener/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-custom-hooks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-ref-vs-state$cq$, $cq$theory_practice$cq$, $cq$Refs Remember Without Rendering$cq$, $cq$Changing ref.current does not schedule a render. Use refs for resources or mutable values that are not themselves displayed; use state for information the screen must reflect. A ref can hold a lifetime counter while state controls a preview snapshot, but deriving visible UI directly from an untracked ref creates stale output.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App has a ref visits initially 0 and state shown initially 0. #record increments visits.current without changing #shown. #show copies the current count into shown. #reset clears both. Do not trigger a render when recording.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useRef } from "react";
+function App() {
+  const visits = useRef(0);
+  const [shown, setShown] = useState(0);
+  return (
+    <>
+      <p id="shown">{shown}</p>
+      <button id="record">Record</button>
+      <button id="show" onClick={() => setShown(visits.current)}>
+        Show
+      </button>
+      <button id="reset">Reset</button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Ref changes are explicitly displayed","value":"(await click(\"#record\"),await click(\"#record\"),text(\"#shown\")===\"0\") && (await click(\"#show\"),text(\"#shown\")===\"2\") && (await click(\"#reset\"),await click(\"#show\"),text(\"#shown\")===\"0\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-custom-hooks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-effect-dependencies$cq$, $cq$theory_practice$cq$, $cq$Resynchronize When a Dependency Changes$cq$, $cq$An effect reads reactive values from the render that created it. If it synchronizes a selected room, room must be in the dependencies. Cleanup should undo the old synchronization before setting up the new one. Suppressing the dependency lint rule hides stale-data bugs instead of fixing their ownership.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Room({name}) subscribes to window event "room:"+name and shows #count. Implement its effect with [name] and cleanup. App #switch changes alpha to beta; #old and #new send alpha/beta events. After switching, only beta increments the retained count.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Room({ name }) {
+  const [count, setCount] = useState(0);
+  return <p id="count">{count}</p>;
+}
+function App() {
+  const [name, setName] = useState("alpha");
+  return (
+    <>
+      <Room name={name} />
+      <button id="switch" onClick={() => setName("beta")}>
+        Switch
+      </button>
+      <button
+        id="old"
+        onClick={() => window.dispatchEvent(new window.Event("room:alpha"))}
+      >
+        Alpha
+      </button>
+      <button
+        id="new"
+        onClick={() => window.dispatchEvent(new window.Event("room:beta"))}
+      >
+        Beta
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Replaces old subscription","value":"(await click(\"#old\"),text(\"#count\")===\"1\") && (await click(\"#switch\"),await click(\"#old\"),text(\"#count\")===\"1\") && (await click(\"#new\"),text(\"#count\")===\"2\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-custom-hooks$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$react-data-lifecycles$cq$, $cq$Loading, Failures and Stale Requests$cq$, $cq$# Loading, Failures and Stale Requests
+
+Treat loading, empty, success and failure as separate states. Inject loaders for deterministic testing. Effect cleanup prevents stale writes and aborts operations that support cancellation.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-request-loading$cq$, $cq$theory_practice$cq$, $cq$Show a Loading State$cq$, $cq$An asynchronous operation needs visible progress. Represent idle, loading, and success explicitly; disable a duplicate action while it runs. This lab injects a loader instead of using live network access. In production, a framework or data library may own caching and fetching; the same visible states still matter.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts load, defaulting to a promise resolving ["Ada","Lin"]. #load starts it, is disabled while pending, and #status shows Loading. Success shows Loaded and renders names in li elements. Use an async click handler.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultLoad = () => Promise.resolve(["Ada", "Lin"]);
+function App({ load = defaultLoad }) {
+  return <button id="load">Load</button>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Success renders data","value":"(await click(\"#load\"),text(\"#status\")===\"Loaded\" && $$(\"li\").length===2)"},{"type":"expr","name":"Pending work is visible","value":"await (async()=>{let finish;await render(App,{load:()=>new Promise(r=>{finish=r;})});await click(\"#load\");const pending=text(\"#status\")===\"Loading\" && $(\"#load\").disabled;finish([\"Mira\"]);await wait(30);return pending && text(\"li\")===\"Mira\" && !$(\"#load\").disabled;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-request-retry$cq$, $cq$theory_practice$cq$, $cq$Recover from Request Failures$cq$, $cq$A rejected request should become an actionable error state. Catch errors inside the event handler, clear previous errors on a new attempt, and restore enabled controls. Do not expose raw infrastructure errors that may contain sensitive details. A Retry button can reuse the same operation.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts load defaulting to Promise.resolve("Done"). #load calls it; #status starts Ready, changes to Loading, then displays its resolved string. Rejection displays Could not load in role alert and leaves #load enabled for retry.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultLoad = () => Promise.resolve("Done");
+function App({ load = defaultLoad }) {
+  return (
+    <>
+      <button id="load">Load / Retry</button>
+      <p id="status">Ready</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Catches failures and permits retry","value":"await (async()=>{let calls=0;await render(App,{load:()=>++calls===1?Promise.reject(new Error(\"offline\")):Promise.resolve(\"Recovered\")});await click(\"#load\");const failed=text(\"#status\")===\"Could not load\" && $(\"#status\").getAttribute(\"role\")===\"alert\" && !$(\"#load\").disabled;await click(\"#load\");return failed && text(\"#status\")===\"Recovered\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-request-empty$cq$, $cq$theory_practice$cq$, $cq$Distinguish Empty Data from Loading$cq$, $cq$An empty successful response is not the same as a pending response. Model status separately from rows.length. Otherwise an empty result can leave a spinner running forever. Keep a meaningful message for every state, including a successful empty collection.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Result({status,items=[]}). loading renders #message Loading; error renders Could not load; success with no items renders No matches; success with items renders Ready plus one li each. App renders a successful empty result.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Result({ status, items = [] }) {
+  return <p id="message">Loading</p>;
+}
+function App() {
+  return <Result status="success" items={[]} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Empty success is not a spinner","value":"text(\"#message\")===\"No matches\""},{"type":"expr","name":"All request states are distinct","value":"(await render(Result,{status:\"loading\"}),text(\"#message\")===\"Loading\") && (await render(Result,{status:\"error\"}),text(\"#message\")===\"Could not load\") && (await render(Result,{status:\"success\",items:[\"A\"]}),text(\"#message\")===\"Ready\" && text(\"li\")===\"A\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-request-stale$cq$, $cq$theory_practice$cq$, $cq$Ignore Outdated Responses$cq$, $cq$Requests can finish out of order. An effect cleanup can mark its own request inactive so an old response cannot overwrite the latest selection. This does not cancel the network request; it prevents stale writes. Keep this guard even when cancellation is available, since not every operation honors a signal.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Profile({id,load}) loads on [id,load] changes and displays #name. Implement an active flag with cleanup. App switches id a to b through #switch. When b resolves before a, the final name must stay the b result. Default loader resolves the id in uppercase.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useEffect } from "react";
+const defaultLoad = (id) => Promise.resolve(id.toUpperCase());
+function Profile({ id, load }) {
+  const [name, setName] = useState("Loading");
+  useEffect(() => {
+    setName("Loading");
+    load(id).then(setName, () => {});
+  }, [id, load]);
+  return <p id="name">{name}</p>;
+}
+function App({ load = defaultLoad }) {
+  const [id, setId] = useState("a");
+  return (
+    <>
+      <Profile id={id} load={load} />
+      <button id="switch" onClick={() => setId("b")}>
+        Switch
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Outdated response cannot overwrite current data","value":"await (async()=>{const finish={};await render(App,{load:id=>new Promise(r=>{finish[id]=r;})});await click(\"#switch\");finish.b(\"Beta\");await wait(30);finish.a(\"Alpha\");await wait(30);return text(\"#name\")===\"Beta\";})()"},{"type":"expr","name":"Rejection has a visible outcome","value":"(await render(App,{load:()=>Promise.reject(new Error(\"offline\"))}),text(\"#name\")===\"Could not load\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-request-cancel$cq$, $cq$theory_practice$cq$, $cq$Cancel Work During Effect Cleanup$cq$, $cq$AbortController lets compatible operations stop work. Create one for each effect setup and abort it in cleanup. Aborting is a request to the operation, not proof it stopped, so also prevent inactive effects from updating the view. Expected cancellation should not produce a user-facing failure.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Loader({load}) calls load({signal}) once per load identity. Pass a fresh AbortController signal, abort it on unmount, and ignore late settlements. App #toggle hides Loader. On success show its string in #result; on genuine failure show Could not load.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+const defaultLoad = () => Promise.resolve("Ready");
+function Loader({ load }) {
+  return <p id="result">Loading</p>;
+}
+function App({ load = defaultLoad }) {
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <button id="toggle" onClick={() => setShow((v) => !v)}>
+        Toggle
+      </button>
+      {show && <Loader load={load} />}
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Unmount aborts the owned request","value":"await (async()=>{let signal;await render(App,{load:options=>{signal=options.signal;return new Promise(()=>{});}});const before=signal && !signal.aborted;await click(\"#toggle\");return before && signal.aborted && $(\"#result\")===null;})()"},{"type":"expr","name":"Successful loader is rendered","value":"text(\"#result\")===\"Ready\""}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-custom-resource$cq$, $cq$mastery$cq$, $cq$Mastery — Reusable Resource Hook$cq$, $cq$A custom data hook should expose a small state contract and own its request lifetime. The component then describes loading, empty, success, and failure without duplicating orchestration. Real applications also need a deliberate caching, invalidation, authentication, and request-deduplication strategy; this hook intentionally has no shared cache.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement useResource(load) returning {status,data}, initially loading/null. Resolve to success/value, reject to error/null, and ignore settlements after cleanup. App accepts a stable load function and renders #status plus #data when successful. Reuse this hook in another component during manual practice.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultLoad = () => Promise.resolve("Guide");
+function useResource(load) {
+  return { status: "loading", data: null };
+}
+function App({ load = defaultLoad }) {
+  const resource = useResource(load);
+  return (
+    <>
+      <p id="status">{resource.status}</p>
+      {resource.status === "success" && <p id="data">{resource.data}</p>}
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Exposes successful resource","value":"text(\"#status\")===\"success\" && text(\"#data\")===\"Guide\""},{"type":"expr","name":"Exposes failure without stale data","value":"(await render(App,{load:()=>Promise.reject(new Error(\"offline\"))}),text(\"#status\")===\"error\" && $(\"#data\")===null)"},{"type":"expr","name":"Waits for pending resource","value":"await (async()=>{let finish;await render(App,{load:()=>new Promise(r=>{finish=r;})});const pending=text(\"#status\")===\"loading\";finish(\"Resolved\");await wait(30);return pending && text(\"#data\")===\"Resolved\";})()"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-data-lifecycles$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$react-accessible-interactions$cq$, $cq$Reusable Forms and Accessible Interactions$cq$, $cq$# Reusable Forms and Accessible Interactions
+
+Use stable IDs for labels, stable record keys for list identity, native controls for actions, and explicit state ownership for forms. Errors must be visible and associated with their fields.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-generated-ids$cq$, $cq$theory_practice$cq$, $cq$Generate IDs for Reusable Fields$cq$, $cq$Hardcoded input ids collide when a field component is rendered twice. useId creates a stable identifier for accessibility relationships. Use that id for htmlFor and aria-describedby. Do not use useId to generate list keys; list identity must come from the data.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Field({label}) must call useId, render a label associated with its input and connect a help paragraph reading Required through aria-describedby. App renders Name and Email fields; all ids must be unique.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Field({ label }) {
+  return (
+    <>
+      <label htmlFor="field">{label}</label>
+      <input id="field" />
+      <p>Required</p>
+    </>
+  );
+}
+function App() {
+  return (
+    <>
+      <Field label="Name" />
+      <Field label="Email" />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Field ids do not collide","value":"$$(\"input\").length===2 && $(\"input\").id!==$$(\"input\")[1].id"},{"type":"expr","name":"Labels and descriptions target their own input","value":"$$(\"input\").every(el=>{const label=$$(\"label\").find(l=>l.htmlFor===el.id);const help=root.ownerDocument.getElementById(el.getAttribute(\"aria-describedby\"));return label && help?.textContent===\"Required\";})"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-touched-validation$cq$, $cq$theory_practice$cq$, $cq$Validate After Interaction$cq$, $cq$Displaying an error before the user has interacted can be distracting. Track whether a field was touched, but derive its validity from its current value. A change should immediately clear a resolved error. This is UI timing policy; it does not replace validation at the server boundary.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement EmailField with #email and a visible Email label. Show #error reading Include @ only after the input blurs and its value lacks @. Set aria-invalid accordingly. App renders EmailField. A valid edit clears the error.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function EmailField() {
+  const [email, setEmail] = useState("");
+  return (
+    <>
+      <label htmlFor="email">Email</label>
+      <input
+        id="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+    </>
+  );
+}
+function App() {
+  return <EmailField />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No error before interaction","value":"$(\"#error\")===null"},{"type":"expr","name":"Blur reveals error and editing repairs it","value":"await (async()=>{const el=$(\"#email\");el.dispatchEvent(new window.FocusEvent(\"focusout\",{bubbles:true}));await wait(30);const error=text(\"#error\")===\"Include @\" && el.getAttribute(\"aria-invalid\")===\"true\";await type(\"#email\",\"ada@example.test\");return error && $(\"#error\")===null && el.getAttribute(\"aria-invalid\")===\"false\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-focus-invalid$cq$, $cq$theory_practice$cq$, $cq$Focus the Invalid Field$cq$, $cq$A validation summary explains what went wrong, while focus helps keyboard users reach the correction. Refs give an imperative handle to the actual input. Only move focus in response to a meaningful action, such as submitting an invalid form; do not steal it on every render.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$A form has #name, #error, and a Save button. On blank submission prevent navigation, show Enter a name and focus #name. On valid input clear the error and show #status Saved. Give the input a visible associated label.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <form onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor="name">Name</label>
+      <input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+      <button>Save</button>
+    </form>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Invalid submission focuses the input","value":"(await submit(),text(\"#error\")===\"Enter a name\" && root.ownerDocument.activeElement===$(\"#name\"))"},{"type":"expr","name":"Correction succeeds","value":"(await submit(),await type(\"#name\",\"Ada\"),await submit(),$(\"#error\")===null && text(\"#status\")===\"Saved\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-disclosure$cq$, $cq$theory_practice$cq$, $cq$Build a Semantic Disclosure$cq$, $cq$A disclosure shows or hides supporting content. A native button provides keyboard activation. aria-expanded communicates the state and aria-controls identifies the controlled region. This pattern is simpler than a full tab or dialog widget and should not claim those roles.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Disclosure starts closed. #toggle is a button labeled Details with aria-expanded=false and aria-controls=details. Clicking reveals #details reading Delivery takes two days and sets expanded=true; clicking again hides it. App renders Disclosure.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Disclosure() {
+  return <button id="toggle">Details</button>;
+}
+function App() {
+  return <Disclosure />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Communicates state and target","value":"$(\"#toggle\").tagName===\"BUTTON\" && $(\"#toggle\").getAttribute(\"aria-expanded\")===\"false\" && $(\"#toggle\").getAttribute(\"aria-controls\")===\"details\""},{"type":"expr","name":"Opens and closes","value":"(await click(\"#toggle\"),text(\"#details\")===\"Delivery takes two days\" && $(\"#toggle\").getAttribute(\"aria-expanded\")===\"true\") && (await click(\"#toggle\"),$(\"#details\")===null)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-step-form$cq$, $cq$theory_practice$cq$, $cq$Preserve State Across Form Steps$cq$, $cq$When a step component unmounts, its own state is discarded. A multi-step form should keep durable draft data in the shared parent and pass values and callbacks down. Navigation state and draft state have different responsibilities. Validate before advancing and give Back an explicit type=button.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Build two steps owned by App: step 1 has controlled #name and #next; step 2 shows #review with the name and #back. Blank names cannot advance. Typing Ada, advancing and returning must preserve Ada in the input. #step shows 1 or 2.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return (
+    <>
+      <p id="step">1</p>
+      <input id="name" aria-label="Name" />
+      <button id="next">Next</button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Blocks invalid advance","value":"(await click(\"#next\"),text(\"#step\")===\"1\")"},{"type":"expr","name":"Draft survives navigation","value":"(await type(\"#name\",\"Ada\"),await click(\"#next\"),text(\"#review\")===\"Ada\" && text(\"#step\")===\"2\") && (await click(\"#back\"),$(\"#name\").value===\"Ada\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$react-keyed-row-state$cq$, $cq$theory_practice$cq$, $cq$Keep Row State with Stable Keys$cq$, $cq$When a row has local state, a stable key keeps that state attached to the same record during reordering. Array indices describe positions, not records. A list can look correct until a user edits a row and then changes the order; include that sequence in your regression checks.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Row({item}) owns a draft initialized from item.name. App starts a/Ada then b/Lin and #reverse reverses the array. Use item.id as each Row key. Each input has data-id and aria-label from the item id. Editing a to Augusta then reversing must keep Augusta with a.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Row({ item }) {
+  const [draft, setDraft] = useState(item.name);
+  return (
+    <li>
+      <input
+        data-id={item.id}
+        aria-label={item.id}
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+      />
+    </li>
+  );
+}
+function App() {
+  const [items, setItems] = useState([
+    { id: "a", name: "Ada" },
+    { id: "b", name: "Lin" },
+  ]);
+  return (
+    <>
+      <button id="reverse" onClick={() => setItems((xs) => [...xs].reverse())}>
+        Reverse
+      </button>
+      <ul>
+        {items.map((item, index) => (
+          <Row key={index} item={item} />
+        ))}
+      </ul>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Draft follows record through reordering","value":"(await type(\"input[data-id=a]\",\"Augusta\"),await click(\"#reverse\"),$(\"input[data-id=a]\").value===\"Augusta\" && $(\"li:first-child input\").getAttribute(\"data-id\")===\"b\" && $(\"input[data-id=b]\").value===\"Lin\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$react-field-contract$cq$, $cq$mastery$cq$, $cq$Mastery — A Reusable Controlled Field$cq$, $cq$A reusable field should connect its label, input, help, and error while leaving data ownership with its parent. Spread only the props you deliberately support. Component tests should check both the accessibility relationships and the value/callback contract; looking correct is not sufficient.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement TextField({label,value,onChange,error=""}). Generate its input id with useId. Render a label, controlled input and optional role=alert error linked by aria-describedby; set aria-invalid from error. Call onChange with the new string, not the event. App owns a Name field and #value output.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function TextField({ label, value, onChange, error = "" }) {
+  return <input value={value} readOnly aria-label={label} />;
+}
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <>
+      <TextField label="Name" value={name} onChange={setName} />
+      <p id="value">{name}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Parent receives a string","value":"(await type(\"input\",\"Ada\"),text(\"#value\")===\"Ada\" && $(\"label\").htmlFor===$(\"input\").id)"},{"type":"expr","name":"Error is associated with the field","value":"(await render(TextField,{label:\"Email\",value:\"bad\",onChange:()=>{},error:\"Invalid email\"}),$(\"input\").getAttribute(\"aria-invalid\")===\"true\" && $(\"input\").getAttribute(\"aria-describedby\")===$(\"[role=alert]\").id && text(\"[role=alert]\")===\"Invalid email\")"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-accessible-interactions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$react-intermediate-project$cq$, $cq$Final Project: Reading Planner$cq$, $cq$# Final Project: Reading Planner
+
+Integrate reducer state, context, controlled input, validation, stable identities, accessible labels, derived filters and independently testable row contracts.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-hooks$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-react-reading-planner$cq$, $cq$project$cq$, $cq$Final Project: Reading Planner$cq$, $cq$Build a small application from a behavior contract. Keep the book collection in a reducer, let a provider expose the collection and actions, and derive filters and counts. The form must work with keyboard submission and explain rejected input. Use a monotonic id source owned by App instead of assuming Date.now is unique for rapid inserts.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Build Reading Planner with h1; a labeled controlled #title input and form Add button; blank submission shows #error Enter a title. Add trimmed titles with unique stable ids, initially unread, then clear the input. BookRow({book,onToggle,onRemove}) renders li with .title, .toggle (Read/Unread) and .remove (Remove). Filters #all/#unread/#read show matching books. #summary always reads N of M read from the complete collection. #empty says No matching books whenever the filtered list is empty. Use useReducer and context for shared list/actions. Keep reducer pure. Test rapid adds, filtering, toggling and removal.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return <h1>Reading Planner</h1>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initial state and input label","value":"text(\"h1\")===\"Reading Planner\" && text(\"#summary\")===\"0 of 0 read\" && text(\"#empty\")===\"No matching books\" && $(\"label\").htmlFor===\"title\""},{"type":"expr","name":"Validates and trims without navigating","value":"(await type(\"#title\",\"   \"),await submit(),text(\"#error\")===\"Enter a title\") && (await type(\"#title\",\" React Guide \"),(await submit()).defaultPrevented && text(\"li .title\")===\"React Guide\" && $(\"#title\").value===\"\" && $(\"#error\")===null)"},{"type":"expr","name":"Rapid additions have separate identities","value":"(await type(\"#title\",\"One\"),await submit(),await type(\"#title\",\"Two\"),await submit(),await click(\"li:first-child .toggle\"),text(\"#summary\")===\"1 of 2 read\" && text(\"li:nth-child(2) .toggle\")===\"Read\")"},{"type":"expr","name":"Filters preserve global summary","value":"(await type(\"#title\",\"One\"),await submit(),await type(\"#title\",\"Two\"),await submit(),await click(\"li:first-child .toggle\"),await click(\"#read\"),$$(\"li\").length===1 && text(\"li .title\")===\"One\" && text(\"#summary\")===\"1 of 2 read\") && (await click(\"#unread\"),text(\"li .title\")===\"Two\") && (await click(\"#all\"),$$(\"li\").length===2)"},{"type":"expr","name":"Removing last result reveals empty message","value":"(await type(\"#title\",\"One\"),await submit(),await click(\"li .remove\"),text(\"#summary\")===\"0 of 0 read\" && text(\"#empty\")===\"No matching books\")"},{"type":"expr","name":"BookRow honors its callback contract","value":"await (async()=>{const calls=[];await render(BookRow,{book:{id:1,title:\"Test\",read:true},onToggle:()=>calls.push(\"toggle\"),onRemove:()=>calls.push(\"remove\")});await click(\".toggle\");await click(\".remove\");return text(\".title\")===\"Test\" && calls.join(\",\")===\"toggle,remove\";})()"},{"type":"code","name":"Uses shared reducer state","value":"/useReducer\\([\\s\\S]*useContext\\(|useContext\\([\\s\\S]*useReducer\\(/"}]$cq$::jsonb, 120, 30
+from public.chapters where slug = $cq$react-intermediate-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 4, $cq$react-expert$cq$, $cq$Expert React$cq$, $cq$Performance profiling, advanced component patterns, Server Components and large-app architecture.$cq$, $cq$react$cq$, $cq$expert$cq$ from public.paths where slug = $cq$react$cq$
+select id, 3, $cq$react-apps$cq$, $cq$Building React Apps$cq$, $cq$Feature architecture, navigation contracts, error recovery, concurrent rendering, performance and tests, ending with a Project Explorer.$cq$, $cq$react$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$react$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$react-feature-architecture$cq$, $cq$Feature Boundaries and Domain Logic$cq$, $cq$# Feature Boundaries and Domain Logic
+
+Separate domain rules, validated data, repository adapters and component state. Browser configuration is public; trusted authorization and secrets stay on the server.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-domain-functions$cq$, $cq$theory_practice$cq$, $cq$Separate Domain Rules from JSX$cq$, $cq$Pure domain functions make rules testable without mounting a UI. The component owns input and presentation; the function validates and calculates. Return an explicit result instead of throwing for expected user mistakes. Keep unexpected failures distinct from validation.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement quoteSeats(raw): accept a nonblank numeric string representing an integer from 1 to 10, return {ok:true,total:n*12}; otherwise return {ok:false,error:"Choose 1–10 seats"}. App #seats controls input; #quote displays total or error after #calculate.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function quoteSeats(raw) {
+  return { ok: true, total: 0 };
+}
+function App() {
+  const [seats, setSeats] = useState("");
+  const [quote, setQuote] = useState("");
+  return (
+    <>
+      <input
+        id="seats"
+        aria-label="Seats"
+        value={seats}
+        onChange={(e) => setSeats(e.target.value)}
+      />
+      <button
+        id="calculate"
+        onClick={() => {
+          const r = quoteSeats(seats);
+          setQuote(r.ok ? String(r.total) : r.error);
+        }}
+      >
+        Calculate
+      </button>
+      <p id="quote">{quote}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Validates boundaries","value":"quoteSeats(\"1\").total===12 && quoteSeats(\"10\").total===120 && [\"\",\" \",\"0\",\"11\",\"2.5\",\"bad\"].every(x=>quoteSeats(x).ok===false)"},{"type":"expr","name":"Connects domain result to UI","value":"(await type(\"#seats\",\"3\"),await click(\"#calculate\"),text(\"#quote\")===\"36\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-feature-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-repository-adapter$cq$, $cq$theory_practice$cq$, $cq$Inject a Repository Boundary$cq$, $cq$Components should not need to know whether data comes from HTTP, a local fixture, or a cache. A narrow repository interface gives tests control over failures. Keep authentication and authorization at trusted server boundaries; swapping an adapter is not a security mechanism.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$People({repository}) uses repository.list() after #load and shows returned {id,name} records in li elements. Show #status Loading, Loaded or Could not load, starting Ready. App provides a default repository with Ada. Tests inject success and failure repositories.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const repository = { list: () => Promise.resolve([{ id: "a", name: "Ada" }]) };
+function People({ repository }) {
+  return <button id="load">Load</button>;
+}
+function App() {
+  return <People repository={repository} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses injected repository","value":"(await render(People,{repository:{list:()=>Promise.resolve([{id:7,name:\"Lin\"}])}}),await click(\"#load\"),text(\"li\")===\"Lin\" && text(\"#status\")===\"Loaded\")"},{"type":"expr","name":"Failure is visible","value":"(await render(People,{repository:{list:()=>Promise.reject(new Error(\"offline\"))}}),await click(\"#load\"),text(\"#status\")===\"Could not load\" && $$(\"li\").length===0)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-feature-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-feature-state$cq$, $cq$theory_practice$cq$, $cq$Keep Independent Features Independent$cq$, $cq$Moving all state to the app root makes unrelated features harder to reuse and can increase work on each change. Keep local state near its owner. Share state only when separate views need the same source of truth. Extraction should preserve behavior rather than simply reduce line count.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Create Counter({id}) with its own count and a button identified by id, reading id: count. App renders left and right counters. Clicking left twice must not change right, and vice versa. Do not keep both counts in App.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Counter({ id }) {
+  return <button id={id}>{id}: 0</button>;
+}
+function App() {
+  return (
+    <>
+      <Counter id="left" />
+      <Counter id="right" />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Feature instances are independent","value":"(await click(\"#left\"),await click(\"#left\"),text(\"#left\")===\"left: 2\" && text(\"#right\")===\"right: 0\") && (await click(\"#right\"),text(\"#left\")===\"left: 2\" && text(\"#right\")===\"right: 1\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-feature-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-prop-contracts$cq$, $cq$theory_practice$cq$, $cq$Validate Data at the Boundary$cq$, $cq$Type annotations do not validate a JSON response at runtime. Validate untrusted data before passing it into components so the view can rely on a small contract. Decide whether invalid data rejects the whole response or is skipped; silently mixing policies leads to difficult bugs.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement parsePeople(value): return a new array of {id,name} if value is an array and every row has a nonempty string id and nonempty trimmed string name, with unique ids. Trim names; reject invalid input with null. App displays Valid or Invalid in #result for a supplied value prop.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function parsePeople(value) {
+  return [];
+}
+function App({ value = [{ id: "a", name: "Ada" }] }) {
+  return <p id="result">{parsePeople(value) ? "Valid" : "Invalid"}</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts empty and valid arrays without mutation","value":"(()=>{const row={id:\"a\",name:\" Ada \"};return parsePeople([]).length===0 && parsePeople([row])[0].name===\"Ada\" && row.name===\" Ada \";})()"},{"type":"expr","name":"Rejects malformed and duplicate data","value":"[null,{},[{id:1,name:\"A\"}],[{id:\"a\",name:\" \"}],[{id:\"a\",name:\"A\"},{id:\"a\",name:\"B\"}]].every(v=>parsePeople(v)===null)"},{"type":"expr","name":"UI explains invalid data","value":"(await render(App,{value:{bad:true}}),text(\"#result\")===\"Invalid\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-feature-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-public-config$cq$, $cq$theory_practice$cq$, $cq$Keep Client Configuration Public$cq$, $cq$Any code or configuration sent to a browser can be inspected. Never include database passwords or private API keys in client props, bundles, or logs. Select an explicit public configuration shape at the server boundary rather than spreading the whole environment into a client component. This lab checks a projection; real secret handling belongs outside the client.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement publicConfig(config) returning only {appName,apiBase}, using defaults CodeQuest and /api when either is missing or not a string. Do not mutate input or forward other keys. App renders appName in h1 and apiBase in #api.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function publicConfig(config) {
+  return config;
+}
+function App() {
+  const config = publicConfig({ appName: "Quest", apiBase: "/v1" });
+  return (
+    <>
+      <h1>{config.appName}</h1>
+      <p id="api">{config.apiBase}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Projects only explicit public fields","value":"(()=>{const source={appName:\"A\",apiBase:\"/api\",secret:\"private\"};const result=publicConfig(source);return Object.keys(result).sort().join(\",\")===\"apiBase,appName\" && source.secret===\"private\" && result!==source;})()"},{"type":"expr","name":"Missing configuration has defaults","value":"publicConfig(null).appName===\"CodeQuest\" && publicConfig({apiBase:42}).apiBase===\"/api\""}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-feature-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$react-routing-contracts$cq$, $cq$Routing and Navigation Contracts$cq$, $cq$# Routing and Navigation Contracts
+
+Practice route contracts and navigation adapters in memory. A real framework router is required for browser history, direct links, redirects, loaders and server rendering.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-route-matching$cq$, $cq$theory_practice$cq$, $cq$Match Routes Explicitly$cq$, $cq$Routing chooses a view from a URL. Make supported patterns explicit and provide a not-found result. A framework router also handles history, navigation, accessibility and server integration. This lesson tests a small pure matcher, not a replacement for those production features.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement matchRoute(path): / returns {page:"home"}; /projects returns {page:"projects"}; /projects/<id> with exactly one nonempty path segment returns {page:"detail",id:decodedId}; malformed encoding or any other path returns {page:"not-found"}. App displays the page for /projects/alpha in #page.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function matchRoute(path) {
+  return { page: "home" };
+}
+function App() {
+  return <p id="page">{matchRoute("/projects/alpha").page}</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Matches known patterns","value":"matchRoute(\"/\").page===\"home\" && matchRoute(\"/projects\").page===\"projects\" && matchRoute(\"/projects/A%20B\").id===\"A B\""},{"type":"expr","name":"Rejects unknown and malformed routes","value":"[\"/missing\",\"/projects/\",\"/projects/a/b\",\"/projects/%ZZ\"].every(p=>matchRoute(p).page===\"not-found\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-routing-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-navigation-adapter$cq$, $cq$theory_practice$cq$, $cq$Inject Navigation Instead of Reloading$cq$, $cq$Client navigation should preserve meaningful app state while changing views. An anchor retains link semantics, and a router adapter owns the navigation. Only intercept unmodified primary clicks; modified clicks should keep browser behavior. This lab uses in-memory navigation because the sandbox has no application history.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement NavLink({to,navigate,children}) as an anchor with href=to. For primary clicks with no modifier, prevent default and call navigate(to). Ignore modified clicks. App switches #page from home to projects using this link and retains #count when navigating.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function NavLink({ to, navigate, children }) {
+  return <a href={to}>{children}</a>;
+}
+function App() {
+  const [page, setPage] = useState("home");
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <NavLink to="projects" navigate={setPage}>
+        Projects
+      </NavLink>
+      <p id="page">{page}</p>
+      <button id="count" onClick={() => setCount((n) => n + 1)}>
+        {count}
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Navigation keeps independent state","value":"(await click(\"#count\"),await click(\"a\"),text(\"#page\")===\"projects\" && text(\"#count\")===\"1\")"},{"type":"expr","name":"Respects modified clicks","value":"await (async()=>{const calls=[];await render(NavLink,{to:\"#project\",navigate:p=>calls.push(p),children:\"Open\"});const e=new window.MouseEvent(\"click\",{bubbles:true,cancelable:true,ctrlKey:true,button:0});$(\"a\").dispatchEvent(e);await wait(20);return calls.length===0 && !e.defaultPrevented;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-routing-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-url-search$cq$, $cq$theory_practice$cq$, $cq$Encode Search State in a URL$cq$, $cq$Shareable filters belong in URL state when users need refresh, bookmarks and back navigation. Use URLSearchParams rather than concatenating raw text. Define how invalid values normalize and omit defaults to keep URLs readable. A production router should own writing and subscribing to browser history.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement searchUrl(query,page=1) returning /projects with q (trimmed, omitted if empty) and page (only integer >1, otherwise omitted) using URLSearchParams. Implement readSearch(search) returning normalized {query,page}, with page default 1. App displays searchUrl("React hooks",2) in #url.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function searchUrl(query, page = 1) {
+  return "/projects";
+}
+function readSearch(search) {
+  return { query: "", page: 1 };
+}
+function App() {
+  return <p id="url">{searchUrl("React hooks", 2)}</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Encodes reserved characters safely","value":"readSearch(searchUrl(\"a&b\",3).split(\"?\")[1]).query===\"a&b\" && searchUrl(\" \",1)===\"/projects\""},{"type":"expr","name":"Normalizes invalid pagination","value":"readSearch(\"?q=react&page=-1\").page===1 && readSearch(\"?page=2.5\").page===1 && readSearch(\"?page=4\").page===4"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-routing-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-navigation-focus$cq$, $cq$theory_practice$cq$, $cq$Announce Navigation with Focus$cq$, $cq$When a single-page app changes its main content, keyboard focus can remain on an unrelated navigation control. A deliberate focus policy can move focus to the new view heading after navigation. Use tabIndex=-1 for a programmatically focusable heading. Test browser history and screen-reader announcements in a real application too.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App has #navigate switching from Home to Projects. #heading is the current h1, with tabIndex=-1 and a ref. After the page changes, focus the heading in an effect. Keep navigation a button for this in-memory exercise.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [page, setPage] = useState("Home");
+  return (
+    <>
+      <button id="navigate" onClick={() => setPage("Projects")}>
+        Projects
+      </button>
+      <h1 id="heading">{page}</h1>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"New view receives focus","value":"(await click(\"#navigate\"),text(\"#heading\")===\"Projects\" && root.ownerDocument.activeElement===$(\"#heading\") && $(\"#heading\").tabIndex===-1)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-routing-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$react-error-isolation$cq$, $cq$Error Boundaries and Recovery$cq$, $cq$# Error Boundaries and Recovery
+
+Error boundaries isolate descendant render failures. Event-handler and request failures need their own handling. Recovery should change the failure cause and reset the correct subtree.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-error-boundary$cq$, $cq$theory_practice$cq$, $cq$Isolate Render Failures$cq$, $cq$An error boundary catches rendering errors in its descendant tree and can show a fallback instead of removing the whole interface. A class with static getDerivedStateFromError can provide this behavior; production libraries often supply a reusable boundary. Boundaries do not catch ordinary event-handler errors or arbitrary rejected promises.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Boundary with getDerivedStateFromError and state.failed. On child render failure show role=alert with Widget unavailable. App renders a stable h1 Dashboard and a Broken child inside Boundary. The heading must survive.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { Component } from "react";
+class Boundary extends Component {
+  render() {
+    return this.props.children;
+  }
+}
+function Broken() {
+  throw new Error("widget broke");
+}
+function App() {
+  return (
+    <>
+      <h1>Dashboard</h1>
+      <Boundary>
+        <Broken />
+      </Boundary>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps the surrounding interface usable","value":"text(\"h1\")===\"Dashboard\" && text(\"[role=alert]\")===\"Widget unavailable\""}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-error-isolation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-boundary-reset$cq$, $cq$theory_practice$cq$, $cq$Reset a Failed Subtree$cq$, $cq$Recovery needs an explicit retry policy. Resetting a boundary with a new key recreates both its error state and the failed child. Retry only after the cause can change; remounting an unchanged broken component just fails again. Keep the recovery action outside the broken subtree.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Use the supplied Boundary. App initially renders Widget with fail=true inside it and shows Widget unavailable. #recover sets fail=false and increments an attempt key on Boundary. The recovered Widget renders #widget Ready.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, Component } from "react";
+class Boundary extends Component {
+  constructor(p) {
+    super(p);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p role="alert">Widget unavailable</p>
+    ) : (
+      this.props.children
+    );
+  }
+}
+function Widget({ fail }) {
+  if (fail) throw new Error("broken");
+  return <p id="widget">Ready</p>;
+}
+function App() {
+  const [fail, setFail] = useState(true);
+  return (
+    <>
+      <button id="recover" onClick={() => setFail(false)}>
+        Recover
+      </button>
+      <Boundary>
+        <Widget fail={fail} />
+      </Boundary>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Explicit recovery remounts failed subtree","value":"text(\"[role=alert]\")===\"Widget unavailable\" && (await click(\"#recover\"),text(\"#widget\")===\"Ready\" && $(\"[role=alert]\")===null)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-error-isolation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-async-event-errors$cq$, $cq$theory_practice$cq$, $cq$Catch Failures Where They Happen$cq$, $cq$An async event handler runs outside the rendering work an error boundary catches. Catch expected request failures inside the handler, present a safe message, and retain enough state for retry. An error boundary is still useful for unexpected render failures elsewhere.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$SavePanel({save}) has #save and #status initially Ready. Await save() inside try/catch: show Saving during work, Saved on success, or Save failed in role alert. Disable #save while saving. App injects a successful default save.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultSave = () => Promise.resolve();
+function SavePanel({ save }) {
+  return (
+    <>
+      <button id="save">Save</button>
+      <p id="status">Ready</p>
+    </>
+  );
+}
+function App() {
+  return <SavePanel save={defaultSave} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Async rejection becomes a recoverable message","value":"(await render(SavePanel,{save:()=>Promise.reject(new Error(\"private stack\"))}),await click(\"#save\"),text(\"#status\")===\"Save failed\" && $(\"#status\").getAttribute(\"role\")===\"alert\" && !$(\"#save\").disabled)"},{"type":"expr","name":"Successful save completes","value":"(await click(\"#save\"),text(\"#status\")===\"Saved\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-error-isolation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-boundary-placement$cq$, $cq$mastery$cq$, $cq$Mastery — Isolate Independent Widgets$cq$, $cq$One boundary around an entire dashboard replaces every widget when one fails. Place boundaries around independently recoverable features so unaffected work remains available. Too many tiny boundaries can obscure ownership; choose units users can understand and recover.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Boundary with fallback role=alert Unavailable. App h1 is Team dashboard. Wrap Broken and Counter in separate boundaries. Broken throws during render; Counter has #count initially 0 and #inc. The counter must keep working while the other widget shows fallback.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Broken() {
+  throw new Error("offline widget");
+}
+function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button id="inc" onClick={() => setCount((n) => n + 1)}>
+        Add
+      </button>
+    </>
+  );
+}
+function App() {
+  return (
+    <>
+      <h1>Team dashboard</h1>
+      <Broken />
+      <Counter />
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Healthy feature remains interactive","value":"text(\"h1\")===\"Team dashboard\" && text(\"[role=alert]\")===\"Unavailable\" && (await click(\"#inc\"),text(\"#count\")===\"1\")"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-error-isolation$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$react-concurrent-ui$cq$, $cq$Transitions, Deferred UI and Suspense$cq$, $cq$# Transitions, Deferred UI and Suspense
+
+Transitions schedule nonurgent updates, deferred values let results lag behind input, and Suspense handles supported loading reads. Ordinary effect-based requests still need explicit status handling.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-transition-work$cq$, $cq$theory_practice$cq$, $cq$Mark Nonurgent Work as a Transition$cq$, $cq$useTransition separates urgent feedback from a nonurgent update and reports whether its Action is pending. It does not make expensive synchronous JavaScript faster or move it to another thread. Keep text-input updates urgent; use transitions for work that can yield or wait. Catch failures inside asynchronous Actions.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts load resolving a label, default Ready. #load calls startTransition with an async function awaiting load, then updates #result. #pending shows Working during the Action and Idle afterward. Handle rejection by showing Failed. Initial result is Nothing loaded.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useTransition } from "react";
+const defaultLoad = () => Promise.resolve("Ready");
+function App({ load = defaultLoad }) {
+  const [result, setResult] = useState("Nothing loaded");
+  const [pending, startTransition] = useTransition();
+  return (
+    <>
+      <button id="load">Load</button>
+      <p id="pending">{pending ? "Working" : "Idle"}</p>
+      <p id="result">{result}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shows pending until the Action settles","value":"await (async()=>{let finish;await render(App,{load:()=>new Promise(r=>{finish=r;})});await click(\"#load\");const pending=text(\"#pending\")===\"Working\";finish(\"Complete\");await wait(50);return pending && text(\"#result\")===\"Complete\" && text(\"#pending\")===\"Idle\";})()"},{"type":"expr","name":"Handles Action rejection","value":"(await render(App,{load:()=>Promise.reject(new Error(\"offline\"))}),await click(\"#load\"),await wait(30),text(\"#result\")===\"Failed\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-concurrent-ui$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-deferred-search$cq$, $cq$theory_practice$cq$, $cq$Keep Input Urgent with Deferred Results$cq$, $cq$useDeferredValue lets a slower part of the UI lag behind the latest value while the input stays responsive. It is not a fixed-duration debounce and does not reduce network requests by itself. The final results must converge to the current query. Memoizing a costly child may be needed to benefit from deferred rendering.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App has controlled #query and uses useDeferredValue(query) for filtering ["React","Redux","Vue"], case-insensitively. Display matching li elements, #empty No matches when none, and aria-busy on the list while query differs from deferredQuery.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function App() {
+  const [query, setQuery] = useState("");
+  return (
+    <>
+      <input
+        id="query"
+        aria-label="Search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <ul>
+        <li>React</li>
+        <li>Redux</li>
+        <li>Vue</li>
+      </ul>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Results converge to input","value":"(await type(\"#query\",\"REA\"),await wait(40),$(\"#query\").value===\"REA\" && $$(\"li\").length===1 && text(\"li\")===\"React\")"},{"type":"expr","name":"Empty results are visible","value":"(await type(\"#query\",\"zz\"),await wait(40),text(\"#empty\")===\"No matches\")"},{"type":"code","name":"Uses deferred rendering","value":"/useDeferredValue\\(query\\)/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-concurrent-ui$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-lazy-component$cq$, $cq$theory_practice$cq$, $cq$Load a Component Lazily$cq$, $cq$lazy expects a function returning a promise that resolves to a module with a default component export. Declare the lazy component outside rendering so its identity remains stable. Wrap it in Suspense for a loading fallback and an error boundary for rejected imports. This fixture resolves a module in memory; production code normally uses import().
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Define LazyGuide outside App with lazy(() => Promise.resolve({default:Guide})). Guide renders #guide React guide. App wraps LazyGuide in Suspense with role=status Loading guide. Do not create LazyGuide inside App.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Guide() {
+  return <h2 id="guide">React guide</h2>;
+}
+function App() {
+  return <p>Guide not connected</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Lazy module eventually renders","value":"(await wait(350),text(\"#guide\")===\"React guide\")"},{"type":"code","name":"Uses a Suspense fallback","value":"/<Suspense[\\s\\S]*fallback=/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-concurrent-ui$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-suspense-resource$cq$, $cq$theory_practice$cq$, $cq$Read a Stable Promise with use$cq$, $cq$Suspense reacts to supported suspending reads, such as use of a stable promise; fetching inside an ordinary effect does not activate it. Supply a promise whose identity is stable for the request. A new promise on every render can cause repeated suspension. Rejections need an error boundary.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Message({resource}) reads a supplied promise with use(resource), rendering #message. App accepts resource (default stable promise resolving Welcome) and wraps Message in Suspense with #loading Loading message. Tests supply a pending promise and resolve it. Keep resource creation outside render.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { Suspense } from "react";
+const defaultResource = Promise.resolve("Welcome");
+function Message({ resource }) {
+  return <p id="message">Not read</p>;
+}
+function App({ resource = defaultResource }) {
+  return (
+    <Suspense fallback={<p id="loading">Loading message</p>}>
+      <Message resource={resource} />
+    </Suspense>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reads a resolved promise","value":"(await wait(350),text(\"#message\")===\"Welcome\")"},{"type":"expr","name":"Fallback covers a genuinely pending resource","value":"await (async()=>{let finish;const resource=new Promise(r=>{finish=r;});await render(App,{resource});const pending=text(\"#loading\")===\"Loading message\";finish(\"Available\");await wait(350);return pending && text(\"#message\")===\"Available\" && $(\"#loading\")===null;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-concurrent-ui$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$react-performance-measurement$cq$, $cq$Measure and Optimize Rendering$cq$, $cq$# Measure and Optimize Rendering
+
+Measure work before optimizing. Memoization and callback identity are optional performance tools, not correctness mechanisms. Debounce owns time; deferred values and transitions own scheduling priorities.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-memo-derived$cq$, $cq$theory_practice$cq$, $cq$Memoize an Expensive Calculation$cq$, $cq$useMemo can reuse a calculation while its dependencies are unchanged. It is an optimization, not semantic storage: code must remain correct if React recalculates it. Measure first; memoizing trivial values everywhere adds complexity. React Compiler can automate many optimizations in configured applications; this sandbox does not enable it.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App receives stable items (default [2,3]) and calculate (default sum). Use useMemo to calculate total from [items,calculate]. #unrelated increments unrelated state without recalculating. #total displays the result. Tests count injected calculation calls rather than wall-clock time.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+const defaultItems = [2, 3];
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+function App({ items = defaultItems, calculate = sum }) {
+  const [clicks, setClicks] = useState(0);
+  const total = calculate(items);
+  return (
+    <>
+      <p id="total">{total}</p>
+      <button id="unrelated" onClick={() => setClicks((n) => n + 1)}>
+        {clicks}
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Unrelated state does not repeat calculation","value":"await (async()=>{let calls=0;await render(App,{items:[4,5],calculate:xs=>{calls++;return xs.reduce((a,b)=>a+b,0);}});const before=calls;await click(\"#unrelated\");return text(\"#total\")===\"9\" && calls===before;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-performance-measurement$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-memo-component$cq$, $cq$theory_practice$cq$, $cq$Skip Unchanged Child Props$cq$, $cq$memo can skip rerendering a component when its props compare equal. It does not block the component’s own state or context updates, and unstable object/function props can defeat the optimization. Prefer clear state placement before adding memo. This lesson measures render calls only as an optimization check, not an app behavior contract.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Create Display=memo(function Display({label}){...}) rendering #label. Increment module-level displayRenders inside it for this diagnostic exercise only. App has an unrelated #tick counter and passes the constant label Stable. Clicking Tick should not increase displayRenders.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+let displayRenders = 0;
+function Display({ label }) {
+  displayRenders++;
+  return <p id="label">{label}</p>;
+}
+function App() {
+  const [tick, setTick] = useState(0);
+  return (
+    <>
+      <Display label="Stable" />
+      <button id="tick" onClick={() => setTick((n) => n + 1)}>
+        {tick}
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Skips an unchanged child","value":"await (async()=>{const before=displayRenders;await click(\"#tick\");return text(\"#label\")===\"Stable\" && text(\"#tick\")===\"1\" && displayRenders===before;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-performance-measurement$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-callback-identity$cq$, $cq$theory_practice$cq$, $cq$Stabilize a Callback without Stale State$cq$, $cq$useCallback retains a function identity until its dependencies change. This matters when a memoized child receives that function. A functional state updater can remove a dependency on the current count while preserving correct increments. Never omit real dependencies simply to make a callback appear stable.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Button is memoized and increments diagnostic buttonRenders. App passes add to Button, has #count and an unrelated #tick. Use useCallback with a functional updater so ticking skips Button but clicking #add twice still reaches 2.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, memo } from "react";
+let buttonRenders = 0;
+const Button = memo(function Button({ onAdd }) {
+  buttonRenders++;
+  return (
+    <button id="add" onClick={onAdd}>
+      Add
+    </button>
+  );
+});
+function App() {
+  const [count, setCount] = useState(0);
+  const [tick, setTick] = useState(0);
+  const add = () => setCount(count + 1);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <Button onAdd={add} />
+      <button id="tick" onClick={() => setTick((n) => n + 1)}>
+        {tick}
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stable callback skips unrelated rerenders","value":"await (async()=>{const before=buttonRenders;await click(\"#tick\");return buttonRenders===before;})()"},{"type":"expr","name":"Callback never captures stale count","value":"(await click(\"#add\"),await click(\"#add\"),text(\"#count\")===\"2\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-performance-measurement$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-debounce-cleanup$cq$, $cq$theory_practice$cq$, $cq$Debounce a Value with Timer Ownership$cq$, $cq$Debouncing waits for a quiet period before publishing a value. Unlike deferred rendering, it deliberately uses time. Clear the previous timeout whenever the value or delay changes and on unmount. In a search app, consider both request cancellation and response ordering after reducing request frequency.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement useDebounced(value,delay) using state and an effect with timeout cleanup. App #query stays immediately controlled, while #published uses useDebounced(query,40). After typing React and waiting, published must be React. Clear the input and verify empty publication.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function useDebounced(value, delay) {
+  return "";
+}
+function App() {
+  const [query, setQuery] = useState("");
+  const published = useDebounced(query, 40);
+  return (
+    <>
+      <input
+        id="query"
+        aria-label="Search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <p id="published">{published}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Publishes the latest value and empty input","value":"(await type(\"#query\",\"Re\"),await type(\"#query\",\"React\"),await wait(80),text(\"#published\")===\"React\") && (await type(\"#query\",\"\"),await wait(80),text(\"#published\")===\"\")"},{"type":"code","name":"Owns timeout cleanup","value":"/clearTimeout\\(/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-performance-measurement$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-profiler-evidence$cq$, $cq$theory_practice$cq$, $cq$Collect Commit Evidence with Profiler$cq$, $cq$Profiler reports committed render work to onRender. Use it with browser DevTools and representative interactions to investigate a slow subtree. Do not write React state from every onRender callback or you can create a measurement loop. Store diagnostic records outside render for this exercise and inspect them through an explicit action. Production profiling configuration differs from development.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Wrap Counter in Profiler id="counter". onRender records {id,phase,duration} in the supplied measurements array. Counter #inc increments #count. App #inspect shows measurements.length in #samples. Record actualDuration from the callback, not Date.now timing.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+const measurements = [];
+function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button id="inc" onClick={() => setCount((n) => n + 1)}>
+        Add
+      </button>
+    </>
+  );
+}
+function App() {
+  const [samples, setSamples] = useState(0);
+  return (
+    <>
+      <Counter />
+      <button id="inspect" onClick={() => setSamples(measurements.length)}>
+        Inspect
+      </button>
+      <p id="samples">{samples}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Records mount and update commits","value":"(await click(\"#inc\"),await click(\"#inspect\"),Number(text(\"#samples\"))>=2 && measurements.some(m=>m.id===\"counter\" && m.phase===\"update\" && typeof m.duration===\"number\"))"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-performance-measurement$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$react-testing-regressions$cq$, $cq$Testing Contracts and Debugging Regressions$cq$, $cq$# Testing Contracts and Debugging Regressions
+
+Test boundary cases, callback contracts, rapid interactions, cleanup and safe rendering. Use component integration tests plus real-browser keyboard checks; source-pattern checks alone do not establish correctness.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-table-tests$cq$, $cq$theory_practice$cq$, $cq$Write Boundary Test Cases$cq$, $cq$A good test suite covers valid input, boundaries and invalid input. Testing only the sample in the task can leave obvious defects unnoticed. Table-driven cases make the contract visible and let the same assertions exercise multiple implementations. In a real repository, use a test runner and assertion library; this lab practices the cases themselves.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement checkSeatRule(candidate), returning true only when candidate returns true for 1 and 10 and false for 0,11,2.5 and NaN. A candidate returning truthy nonbooleans must fail. App shows Verified for a correct seat predicate in #result.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function checkSeatRule(candidate) {
+  return true;
+}
+function App() {
+  return (
+    <p id="result">
+      {checkSeatRule((n) => Number.isInteger(n) && n >= 1 && n <= 10)
+        ? "Verified"
+        : "Failed"}
+    </p>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts correct behavior","value":"checkSeatRule(n=>Number.isInteger(n)&&n>=1&&n<=10)===true"},{"type":"expr","name":"Rejects plausible buggy implementations","value":"[()=>true,()=>false,n=>n>=1&&n<=10,n=>Number.isInteger(n)&&n>1&&n<=10,n=>Number.isInteger(n)&&n>=1&&n<10,()=>1].every(f=>checkSeatRule(f)===false)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-testing-regressions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-regression-duplicate-id$cq$, $cq$theory_practice$cq$, $cq$Regression — Rapid Adds Need Distinct IDs$cq$, $cq$Two events can occur within the same clock tick. Date.now alone is not a uniqueness guarantee. A regression test should recreate the failure and verify that updating one record does not update another. Choose an id strategy appropriate to ownership: a local monotonic ref works for one mounted list; distributed records need a server or suitable UUID strategy.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App has #add creating local tasks and .toggle buttons that mark one task Done. Replace Date.now ids with a useRef counter. Export makeLocalIdFactory() returning a function producing a distinct increasing integer on each call. App owns one such factory through a ref. Tests add twice while Date.now is fixed.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useRef } from "react";
+function makeLocalIdFactory() {
+  return () => Date.now();
+}
+function App() {
+  const factory = useRef(null);
+  if (factory.current === null) factory.current = makeLocalIdFactory();
+  const [items, setItems] = useState([]);
+  return (
+    <>
+      <button
+        id="add"
+        onClick={() =>
+          setItems((xs) => [...xs, { id: factory.current(), done: false }])
+        }
+      >
+        Add
+      </button>
+      <ul>
+        {items.map((item) => (
+          <li key={item.id}>
+            <button
+              className="toggle"
+              onClick={() =>
+                setItems((xs) =>
+                  xs.map((x) =>
+                    x.id === item.id ? { ...x, done: !x.done } : x,
+                  ),
+                )
+              }
+            >
+              {item.done ? "Done" : "Todo"}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Factory produces distinct increasing ids","value":"(()=>{const next=makeLocalIdFactory();const a=next(),b=next();return Number.isInteger(a)&&b>a;})()"},{"type":"expr","name":"One toggle affects one rapid addition","value":"await (async()=>{const original=Date.now;Date.now=()=>123;try{await click(\"#add\");await click(\"#add\");await click(\"li:first-child .toggle\");return text(\"li:first-child .toggle\")===\"Done\" && text(\"li:nth-child(2) .toggle\")===\"Todo\";}finally{Date.now=original;}})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-testing-regressions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-test-callback-contract$cq$, $cq$theory_practice$cq$, $cq$Test a Component Through Its Public Contract$cq$, $cq$Component tests should observe output and user actions instead of private hook state. A controlled component can be rendered with a callback spy to verify requested changes. Keep the parent integration test too: a callback can fire correctly while the parent ignores it.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement Quantity({value,onChange}) with #value output, #increase requesting value+1, and #decrease requesting max(0,value-1). Disable decrease at zero. App controls value initially 1. Do not keep a second quantity state inside Quantity.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Quantity({ value, onChange }) {
+  return (
+    <>
+      <output id="value">{value}</output>
+      <button id="increase">Increase</button>
+      <button id="decrease">Decrease</button>
+    </>
+  );
+}
+function App() {
+  const [value, setValue] = useState(1);
+  return <Quantity value={value} onChange={setValue} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Callback reports requested next value","value":"await (async()=>{const calls=[];await render(Quantity,{value:4,onChange:n=>calls.push(n)});await click(\"#increase\");await click(\"#decrease\");return calls.join(\",\")===\"5,3\" && text(\"#value\")===\"4\";})()"},{"type":"expr","name":"Parent updates and enforces zero floor","value":"(await click(\"#decrease\"),text(\"#value\")===\"0\" && $(\"#decrease\").disabled) && (await click(\"#increase\"),text(\"#value\")===\"1\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-testing-regressions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-safe-user-text$cq$, $cq$theory_practice$cq$, $cq$Keep User Text as Text$cq$, $cq$React escapes text interpolated into JSX. Passing untrusted content to dangerouslySetInnerHTML bypasses that protection. Treat rich HTML as a separate boundary with a reviewed sanitization policy; do not invent a regex sanitizer. URL and server-side authorization rules need separate defenses.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Comment({body}) renders body as text inside #comment. App supplies the literal string <img src=x onerror=alert(1)>. It must remain readable text with no img or script element. Do not use dangerouslySetInnerHTML.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Comment({ body }) {
+  return <div id="comment" dangerouslySetInnerHTML={{ __html: body }} />;
+}
+function App() {
+  return <Comment body="<img src=x onerror=alert(1)>" />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Untrusted markup stays inert text","value":"text(\"#comment\")===\"<img src=x onerror=alert(1)>\" && $(\"img\")===null && $(\"script\")===null"},{"type":"expr","name":"Works with another payload","value":"(await render(Comment,{body:\"<script>bad()</script>\"}),text(\"#comment\")===\"<script>bad()</script>\" && $(\"script\")===null)"},{"type":"nocode","name":"Does not opt out of escaping","value":"/dangerouslySetInnerHTML/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-testing-regressions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-test-cleanup$cq$, $cq$mastery$cq$, $cq$Mastery — Find a Leaking Subscription$cq$, $cq$A leak can hide behind a UI that still looks right. Test setup and teardown counts with an injected adapter and repeatedly mount the subscriber. The important invariant is that each active subscription has one owner and is disposed once. Development Strict Mode may deliberately replay setup and cleanup to expose missing teardown.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Subscriber({subscribe}) calls subscribe(callback) in an effect, where subscribe returns a dispose function. callback receives a string shown in #message, initially Waiting. Return the disposer from the effect and depend on subscribe. App #toggle mounts/unmounts Subscriber and accepts a subscribe prop; default subscribe returns a no-op disposer.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useEffect } from "react";
+const noopSubscribe = () => () => {};
+function Subscriber({ subscribe }) {
+  const [message, setMessage] = useState("Waiting");
+  useEffect(() => {
+    subscribe(setMessage);
+  }, [subscribe]);
+  return <p id="message">{message}</p>;
+}
+function App({ subscribe = noopSubscribe }) {
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <button id="toggle" onClick={() => setShow((v) => !v)}>
+        Toggle
+      </button>
+      {show && <Subscriber subscribe={subscribe} />}
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Every mounted subscription is disposed once","value":"await (async()=>{let setups=0,cleanups=0,notify;const subscribe=callback=>{setups++;notify=callback;return ()=>{cleanups++;};};await render(App,{subscribe});notify(\"Update\");await wait(30);const received=text(\"#message\")===\"Update\";await click(\"#toggle\");await click(\"#toggle\");await click(\"#toggle\");return received && setups===2 && cleanups===2;})()"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-testing-regressions$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$react-advanced-project$cq$, $cq$Final Project: Project Explorer$cq$, $cq$# Final Project: Project Explorer
+
+Deliver an integrated read-only application: injected repository, validation, loading and failure recovery, search, selection, empty states and preserved navigation state.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-apps$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-react-project-explorer$cq$, $cq$project$cq$, $cq$Final Project: Project Explorer$cq$, $cq$Build a resilient read-only feature with an injected repository, validated data and in-memory navigation. The list and detail view share one source of data. Loading, retry, search, empty results and selection must work together. This sandbox project deliberately has no backend; a real delivery exercise must add a router and API integration.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Build h1 Project Explorer. App accepts load(), default resolving [{id:"a",name:"Atlas"},{id:"b",name:"Beacon"}]. Load on mount with cleanup. #status displays Loading, Ready, or Could not load. #retry reruns after failure. Validate every row has a unique nonempty string id and nonempty string name; invalid payload is failure. On success show labeled #search filtering names case-insensitively, one li with button.open per result, #empty No projects when none, and #detail with selected name after clicking Open. #back clears selection. A new load must not accept stale results. Preserve search input when entering and leaving details.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return <h1>Project Explorer</h1>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Loads and filters projects","value":"text(\"h1\")===\"Project Explorer\" && text(\"#status\")===\"Ready\" && $$(\"li\").length===2 && (await type(\"#search\",\"BEA\"),$$(\"li\").length===1 && text(\"li span\")===\"Beacon\")"},{"type":"expr","name":"Selection and Back preserve search","value":"(await type(\"#search\",\"Atl\"),await click(\".open\"),text(\"#detail\")===\"Atlas\") && (await click(\"#back\"),$(\"#search\").value===\"Atl\" && $$(\"li\").length===1)"},{"type":"expr","name":"Empty collection is a successful state","value":"(await render(App,{load:()=>Promise.resolve([])}),text(\"#status\")===\"Ready\" && text(\"#empty\")===\"No projects\")"},{"type":"expr","name":"Retries a failed load","value":"await (async()=>{let calls=0;const load=()=>++calls===1?Promise.reject(new Error(\"offline\")):Promise.resolve([{id:\"x\",name:\"Recovered\"}]);await render(App,{load});const failed=text(\"#status\")===\"Could not load\" && $(\"#retry\");await click(\"#retry\");return !!failed && text(\"li span\")===\"Recovered\";})()"},{"type":"expr","name":"Rejects malformed responses","value":"(await render(App,{load:()=>Promise.resolve([{id:\"x\",name:\"One\"},{id:\"x\",name:\"Two\"}])}),text(\"#status\")===\"Could not load\")"},{"type":"expr","name":"Shows pending state before data arrives","value":"await (async()=>{let finish;await render(App,{load:()=>new Promise(r=>{finish=r;})});const loading=text(\"#status\")===\"Loading\";finish([{id:\"z\",name:\"Later\"}]);await wait(40);return loading && text(\"li span\")===\"Later\";})()"}]$cq$::jsonb, 120, 30
+from public.chapters where slug = $cq$react-advanced-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 4, $cq$react-expert$cq$, $cq$Expert React$cq$, $cq$External stores, reusable APIs, Actions, optimistic recovery, server/client boundaries, caching and release evidence, ending with a Team Workspace.$cq$, $cq$react$cq$, $cq$expert$cq$ from public.paths where slug = $cq$react$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$react-external-stores$cq$, $cq$External State and Subscription Contracts$cq$, $cq$# External State and Subscription Contracts
+
+External stores need stable snapshots, unsubscribe ownership, immutable state and explicit batching semantics. Scope private stores per account/request and define SSR snapshots before using them during hydration.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-external-store-core$cq$, $cq$theory_practice$cq$, $cq$Design an External Store Contract$cq$, $cq$An external store lives outside React and needs explicit ownership. getSnapshot must return the same value while nothing changed; subscribe returns an unsubscribe function. Immutable updates make changes detectable. Avoid a module-global store for private user data in a server-rendered app, where requests could share a process.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement createStore(initial) returning getSnapshot, subscribe(listener), and set(next). set notifies listeners only when !Object.is(old,next). subscribe returns an idempotent unsubscribe. App uses a local store and #change sets 2, then shows #snapshot. Tests inspect the contract directly.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useRef } from "react";
+function createStore(initial) {
+  return { getSnapshot: () => initial, subscribe: () => () => {}, set() {} };
+}
+function App() {
+  const store = useRef(null);
+  if (!store.current) store.current = createStore(1);
+  const [snapshot, setSnapshot] = useState(1);
+  return (
+    <>
+      <button
+        id="change"
+        onClick={() => {
+          store.current.set(2);
+          setSnapshot(store.current.getSnapshot());
+        }}
+      >
+        Change
+      </button>
+      <p id="snapshot">{snapshot}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stable snapshots and meaningful notification","value":"(()=>{const original={count:1};const s=createStore(original);let calls=0;const stop=s.subscribe(()=>calls++);s.set(original);const stable=s.getSnapshot()===original && calls===0;s.set({count:2});stop();stop();s.set({count:3});return stable && calls===1 && s.getSnapshot().count===3;})()"},{"type":"expr","name":"Store instances do not share private state","value":"(()=>{const a=createStore(1),b=createStore(1);a.set(2);return b.getSnapshot()===1;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-external-stores$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-sync-external-store$cq$, $cq$theory_practice$cq$, $cq$Subscribe with useSyncExternalStore$cq$, $cq$useSyncExternalStore connects React to a store with a stable snapshot contract. Subscribe and getSnapshot should have stable identities. The server snapshot, when needed for SSR, must match the data used for initial hydration. This lab exercises the client subscription; a real SSR app must serialize its initial snapshot deliberately.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Use the supplied createCounterStore. Counter({store}) calls useSyncExternalStore(store.subscribe,store.getSnapshot) and renders #count. App owns one store through a ref and #inc calls store.increment. Updates outside React must still appear.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useRef } from "react";
+function createCounterStore() {
+  let count = 0;
+  const listeners = new Set();
+  return {
+    getSnapshot: () => count,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    increment() {
+      count++;
+      listeners.forEach((fn) => fn());
+    },
+  };
+}
+function Counter({ store }) {
+  return <p id="count">0</p>;
+}
+function App() {
+  const store = useRef(null);
+  if (!store.current) store.current = createCounterStore();
+  return (
+    <>
+      <Counter store={store.current} />
+      <button id="inc" onClick={() => store.current.increment()}>
+        Add
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reflects external updates","value":"(await click(\"#inc\"),await click(\"#inc\"),text(\"#count\")===\"2\")"},{"type":"expr","name":"Works with an independently injected store","value":"await (async()=>{const store=createCounterStore();await render(Counter,{store});store.increment();await wait(30);return text(\"#count\")===\"1\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-external-stores$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-store-selection$cq$, $cq$theory_practice$cq$, $cq$Subscribe to a Stable Selected Snapshot$cq$, $cq$A selected snapshot should stay equal when unrelated store data changes. Returning a new object on every getSnapshot call breaks the caching contract and may loop. For a simple selector, return a primitive; for structured results, cache or use a library with a documented selector API.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$createStore starts {count:0,theme:"light"}, with set(patch) merging immutably. Count({store}) subscribes using useSyncExternalStore and getSnapshot returning store.getSnapshot().count, a number. App #theme changes theme, #inc changes count. Count must remain correct after either update.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useRef } from "react";
+function createStore() {
+  let value = { count: 0, theme: "light" };
+  const listeners = new Set();
+  return {
+    getSnapshot: () => value,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    set(patch) {
+      value = { ...value, ...patch };
+      listeners.forEach((fn) => fn());
+    },
+  };
+}
+function Count({ store }) {
+  return <p id="count">0</p>;
+}
+function App() {
+  const store = useRef(null);
+  if (!store.current) store.current = createStore();
+  return (
+    <>
+      <Count store={store.current} />
+      <button id="theme" onClick={() => store.current.set({ theme: "dark" })}>
+        Theme
+      </button>
+      <button
+        id="inc"
+        onClick={() =>
+          store.current.set({ count: store.current.getSnapshot().count + 1 })
+        }
+      >
+        Add
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Selected value ignores unrelated fields","value":"(await click(\"#theme\"),text(\"#count\")===\"0\") && (await click(\"#inc\"),text(\"#count\")===\"1\")"},{"type":"code","name":"Uses the external-store subscription API","value":"/useSyncExternalStore\\(/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-external-stores$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-store-batching$cq$, $cq$mastery$cq$, $cq$Mastery — Batch Store Notifications$cq$, $cq$External stores may need atomic multi-field updates so consumers never observe a partially updated domain operation. A batch can defer notifications until the outermost batch ends. Use try/finally so an exception does not leave the store permanently muted. This is a local store exercise, not a database transaction or rollback implementation.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement createBatchedStore(initial) with getSnapshot, subscribe, set and batch(fn). set uses Object.is, and batch emits at most one notification if any set changed a value. Nested batches notify only at outer completion. Exceptions still release batching and rethrow; this contract commits preceding sets and does not roll them back. App runs set(1),set(2) in one batch and displays 2 in #value.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function createBatchedStore(initial) {
+  let value = initial;
+  return {
+    getSnapshot: () => value,
+    subscribe: () => () => {},
+    set(next) {
+      value = next;
+    },
+    batch(fn) {
+      fn();
+    },
+  };
+}
+function App() {
+  const [value, setValue] = useState(0);
+  return (
+    <>
+      <button
+        onClick={() => {
+          const store = createBatchedStore(0);
+          store.batch(() => {
+            store.set(1);
+            store.set(2);
+          });
+          setValue(store.getSnapshot());
+        }}
+      >
+        Batch
+      </button>
+      <p id="value">{value}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Nested batches notify once with final snapshot","value":"(()=>{const s=createBatchedStore(0),seen=[];s.subscribe(()=>seen.push(s.getSnapshot()));s.batch(()=>{s.set(1);s.batch(()=>s.set(2));s.set(3);});return seen.join(\",\")===\"3\";})()"},{"type":"expr","name":"Exceptions cannot leave notifications muted","value":"(()=>{const s=createBatchedStore(0),seen=[];s.subscribe(()=>seen.push(s.getSnapshot()));try{s.batch(()=>{s.set(1);throw new Error(\"stop\");});}catch{}s.set(2);return seen.join(\",\")===\"1,2\";})()"}]$cq$::jsonb, 45, 10
+from public.chapters where slug = $cq$react-external-stores$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$react-component-patterns$cq$, $cq$Reusable Components and Interaction Design$cq$, $cq$# Reusable Components and Interaction Design
+
+Reusable component APIs need explicit ownership, semantic interaction contracts and keyboard tests. Portals change DOM placement; imperative handles should expose only necessary operations.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-controllable-state$cq$, $cq$theory_practice$cq$, $cq$Controlled and Uncontrolled Ownership$cq$, $cq$A reusable component can support either a value prop or an internal defaultValue, but ownership must be unambiguous. Detect controlled mode with value !== undefined so zero is not mistaken for missing input. Do not switch modes during a mounted component’s lifetime. Report requested changes through onChange in both modes.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Stepper({value,defaultValue=0,onChange=()=>{}}) renders #value and #add. In controlled mode it reports value+1 without storing a competing value. Otherwise it owns state starting at defaultValue. App renders an uncontrolled Stepper starting 2.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Stepper({ value, defaultValue = 0, onChange = () => {} }) {
+  return (
+    <>
+      <p id="value">{value ?? defaultValue}</p>
+      <button id="add">Add</button>
+    </>
+  );
+}
+function App() {
+  return <Stepper defaultValue={2} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uncontrolled mode owns its value","value":"(await click(\"#add\"),text(\"#value\")===\"3\")"},{"type":"expr","name":"Zero remains controlled","value":"await (async()=>{const calls=[];await render(Stepper,{value:0,onChange:n=>calls.push(n)});await click(\"#add\");return text(\"#value\")===\"0\" && calls[0]===1;})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-component-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-compound-tabs$cq$, $cq$theory_practice$cq$, $cq$Compound Tabs with Keyboard Navigation$cq$, $cq$Compound components can share state through context while exposing an understandable public API. Tabs also require keyboard and accessibility behavior: tablist, selected tab, tabpanel, associated ids and a roving tabIndex. This exercise uses automatic activation for two immediately available panels; asynchronous panels may need manual activation.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Build App with two tabs Overview and Activity, IDs tab-0/tab-1, inside role=tablist. Selected tab has aria-selected=true and tabIndex=0; other is -1. Each controls panel-0/panel-1; render only the active role=tabpanel with aria-labelledby. Clicking selects. ArrowRight/ArrowLeft wrap and Home/End select first/last, moving focus. Use context to share active index between Tabs and Tab components.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return (
+    <div role="tablist">
+      <button role="tab">Overview</button>
+      <button role="tab">Activity</button>
+    </div>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Click selects the matching panel","value":"$(\"#tab-0\").getAttribute(\"aria-selected\")===\"true\" && (await click(\"#tab-1\"),text(\"[role=tabpanel]\")===\"Activity content\" && $(\"#panel-1\").getAttribute(\"aria-labelledby\")===\"tab-1\" && $(\"#tab-0\").tabIndex===-1)"},{"type":"expr","name":"Arrow and Home update selection and focus","value":"await (async()=>{$(\"#tab-0\").dispatchEvent(new window.KeyboardEvent(\"keydown\",{key:\"ArrowRight\",bubbles:true,cancelable:true}));await wait(30);const right=root.ownerDocument.activeElement===$(\"#tab-1\") && $(\"#tab-1\").getAttribute(\"aria-selected\")===\"true\";$(\"#tab-1\").dispatchEvent(new window.KeyboardEvent(\"keydown\",{key:\"Home\",bubbles:true,cancelable:true}));await wait(30);return right && root.ownerDocument.activeElement===$(\"#tab-0\") && text(\"[role=tabpanel]\")===\"Overview content\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-component-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-portals$cq$, $cq$theory_practice$cq$, $cq$Place UI Outside Its DOM Parent$cq$, $cq$createPortal changes where content is placed in the DOM while preserving its React parent relationships. Events still propagate through the React tree. A portal alone is not a dialog: modal focus trapping, outside inertness, accessible naming and focus restoration require additional design. This lesson builds a nonmodal notification.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Notice({message,onClose}) portals an aside #notice with role=status and a #dismiss button into document.body. App #show opens Saved; dismiss removes it. Portal content must be outside #root and leave no notice after closing.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function Notice({ message, onClose }) {
+  return null;
+}
+function App() {
+  const [show, setShow] = useState(false);
+  return (
+    <>
+      <button id="show" onClick={() => setShow(true)}>
+        Show notice
+      </button>
+      {show && <Notice message="Saved" onClose={() => setShow(false)} />}
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Notification is in a portal and can be dismissed","value":"(await click(\"#show\"),$(\"#notice\")!==null && !root.contains($(\"#notice\")) && text(\"#notice span\")===\"Saved\") && (await click(\"#dismiss\"),$(\"#notice\")===null)"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-component-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-imperative-handle$cq$, $cq$theory_practice$cq$, $cq$Expose a Narrow Imperative API$cq$, $cq$Refs are an escape hatch for operations such as focus. In React 19, function components can receive ref as a prop. useImperativeHandle can expose focus and clear without exposing the whole DOM node. Prefer declarative props for data flow; do not turn every component operation into an imperative method.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$SearchBox({ref}) owns its controlled input #query. Expose focus() and clear() using useImperativeHandle. App #focus and #clear invoke those methods through a ref. clear empties the input and focuses it. Keep the DOM input ref private.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useRef } from "react";
+function SearchBox({ ref }) {
+  const [query, setQuery] = useState("");
+  return (
+    <input
+      id="query"
+      aria-label="Search"
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+    />
+  );
+}
+function App() {
+  const search = useRef(null);
+  return (
+    <>
+      <SearchBox ref={search} />
+      <button id="focus" onClick={() => search.current?.focus()}>
+        Focus
+      </button>
+      <button id="clear" onClick={() => search.current?.clear()}>
+        Clear
+      </button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Parent can focus and clear through narrow methods","value":"(await click(\"#focus\"),root.ownerDocument.activeElement===$(\"#query\")) && (await type(\"#query\",\"React\"),await click(\"#clear\"),$(\"#query\").value===\"\" && root.ownerDocument.activeElement===$(\"#query\"))"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-component-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$react-actions-optimism$cq$, $cq$React Actions and Optimistic Recovery$cq$, $cq$# React Actions and Optimistic Recovery
+
+Actions coordinate pending work and returned results. Form status belongs to a form descendant. Optimistic UI needs confirmed state, explicit failure recovery and a concurrency policy.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-form-action-state$cq$, $cq$theory_practice$cq$, $cq$Return Validation Results from an Action$cq$, $cq$useActionState connects an Action result to rendered state and exposes pending work. A form action receives FormData; useActionState adds the previous state as the first argument. Expected validation errors should be returned as data. This is a client Action lab with an injected save function, not a Server Function or server authorization check.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts save(name), default resolving immediately. Use useActionState with initial message Ready. A form action validates a named input name, trimming its value. Blank input returns Enter a name without saving; success awaits save(name) and returns Saved NAME; rejection returns Save failed. Render #message in role=status, and disable the submit button while pending. Label the #name input.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultSave = () => Promise.resolve();
+function App({ save = defaultSave }) {
+  return (
+    <>
+      <form>
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" />
+        <button>Save</button>
+      </form>
+      <p id="message">Ready</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns validation errors as state","value":"(await submit(),await wait(40),text(\"#message\")===\"Enter a name\")"},{"type":"expr","name":"Action receives trimmed form data","value":"await (async()=>{const names=[];await render(App,{save:name=>{names.push(name);return Promise.resolve();}});await type(\"#name\",\" Ada \");await submit();await wait(40);return names[0]===\"Ada\" && text(\"#message\")===\"Saved Ada\";})()"},{"type":"expr","name":"Rejected save is recoverable","value":"(await render(App,{save:()=>Promise.reject(new Error(\"offline\"))}),await type(\"#name\",\"Lin\"),await submit(),await wait(40),text(\"#message\")===\"Save failed\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-actions-optimism$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-form-pending-status$cq$, $cq$theory_practice$cq$, $cq$Read the Parent Form Status$cq$, $cq$useFormStatus reads the nearest parent form’s submission status. The consuming component must be rendered inside that form; calling it in the component that creates the form does not subscribe to its own form. Use pending feedback and disabled controls to prevent duplicate submissions. Progressive enhancement with Server Functions requires framework support beyond this client lab.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$SaveButton reads useFormStatus and renders #save as Saving… and disabled while pending, otherwise Save. App accepts save(), uses an async form action that awaits save, and shows #result Saved or Failed. Catch failures. Tests hold a pending promise to inspect the button.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+const defaultSave = () => Promise.resolve();
+function SaveButton() {
+  return <button id="save">Save</button>;
+}
+function App({ save = defaultSave }) {
+  const [result, setResult] = useState("Ready");
+  async function action() {
+    try {
+      await save();
+      setResult("Saved");
+    } catch {
+      setResult("Failed");
+    }
+  }
+  return (
+    <>
+      <form action={action}>
+        <SaveButton />
+      </form>
+      <p id="result" role="status">
+        {result}
+      </p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Button reads pending from its parent form","value":"await (async()=>{let finish;await render(App,{save:()=>new Promise(r=>{finish=r;})});await submit();const pending=$(\"#save\").disabled && text(\"#save\")===\"Saving…\";finish();await wait(50);return pending && !$(\"#save\").disabled && text(\"#save\")===\"Save\" && text(\"#result\")===\"Saved\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-actions-optimism$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-optimistic-rollback$cq$, $cq$theory_practice$cq$, $cq$Optimistic Feedback with Rollback$cq$, $cq$An optimistic update shows the expected result before confirmation. Keep confirmed state separate and perform optimistic updates inside an Action or Transition. If saving fails, the optimistic view must return to confirmed state and explain the failure. Disabling concurrent writes is one simple policy; more complex apps need request identities and conflict handling.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts save(nextCount), resolving the confirmed count. Start confirmed count 0. #like runs an async Transition, optimistically adds 1 with useOptimistic, awaits save, then commits its result. While pending disable #like. Rejection rolls back and shows #error Could not save. Display the optimistic value in #count.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+const defaultSave = (n) => Promise.resolve(n);
+function App({ save = defaultSave }) {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p id="count">{count}</p>
+      <button id="like">Like</button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Optimistic value is visible before confirmation","value":"await (async()=>{let finish;await render(App,{save:n=>new Promise(r=>{finish=()=>r(n);})});await click(\"#like\");const pending=text(\"#count\")===\"1\" && $(\"#like\").disabled;finish();await wait(50);return pending && text(\"#count\")===\"1\" && !$(\"#like\").disabled;})()"},{"type":"expr","name":"Failure reverts to confirmed state","value":"await (async()=>{let reject;await render(App,{save:()=>new Promise((resolve,no)=>{reject=no;})});await click(\"#like\");const optimistic=text(\"#count\")===\"1\";reject(new Error(\"offline\"));await wait(50);return optimistic && text(\"#count\")===\"0\" && text(\"#error\")===\"Could not save\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-actions-optimism$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-action-state-queue$cq$, $cq$theory_practice$cq$, $cq$Sequence Actions Against Previous State$cq$, $cq$useActionState passes each Action the prior result and queues its Actions. This can represent ordered stateful operations, but a UI still needs a policy for duplicate requests, failures and server idempotency. Calling dispatch outside a form action requires a Transition. An expected failure should return a result that allows later Actions to continue.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$App accepts step(previousCount), default resolving previous+1. Use useActionState with {count:0,error:""}. #add dispatches inside startTransition. Success returns the awaited count and clears errors; rejection retains previous count and sets Could not update. #count and #error show those values. Queue two increments and verify no lost update.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultStep = (n) => Promise.resolve(n + 1);
+function App({ step = defaultStep }) {
+  return (
+    <>
+      <p id="count">0</p>
+      <p id="error"></p>
+      <button id="add">Add</button>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Actions use the previous Action result","value":"(await click(\"#add\"),await click(\"#add\"),await wait(40),text(\"#count\")===\"2\")"},{"type":"expr","name":"Failure preserves count and later action recovers","value":"await (async()=>{let calls=0;await render(App,{step:n=>++calls===1?Promise.reject(new Error(\"offline\")):Promise.resolve(n+1)});await click(\"#add\");await wait(30);const failed=text(\"#count\")===\"0\" && text(\"#error\")===\"Could not update\";await click(\"#add\");await wait(30);return failed && text(\"#count\")===\"1\" && text(\"#error\")===\"\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-actions-optimism$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$react-server-client-boundaries$cq$, $cq$Server, Client and Security Boundaries$cq$, $cq$# Server, Client and Security Boundaries
+
+Server rendering, Server Components and client interaction are different boundaries. Serialize intentional initial data, project public props, validate destinations, and enforce authorization on the server. Complete the external framework/hydration exercise in the delivery rubric.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-client-prop-boundary$cq$, $cq$theory_practice$cq$, $cq$Project Data Before Sending It to the Client$cq$, $cq$Server Components can access trusted server resources; interactive client components must receive only the data they need. Props crossing that boundary become visible to the user. Project explicit public fields instead of sending database records containing secrets. This exercise tests that projection in the browser; it does not execute a Server Component.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement toClientUser(record): return null unless record has a string id and displayName; otherwise return only {id,displayName}. Discard email, passwordHash, accessToken and all other fields. UserBadge({user}) renders displayName or Guest. App projects an Ada record before rendering the badge.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function toClientUser(record) {
+  return record;
+}
+function UserBadge({ user }) {
+  return <p id="user">{user?.displayName ?? "Guest"}</p>;
+}
+function App() {
+  return (
+    <UserBadge
+      user={toClientUser({
+        id: "a",
+        displayName: "Ada",
+        accessToken: "private",
+      })}
+    />
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Only public fields cross the boundary","value":"(()=>{const input={id:\"a\",displayName:\"Ada\",accessToken:\"private\",passwordHash:\"secret\"};const output=toClientUser(input);return Object.keys(output).sort().join(\",\")===\"displayName,id\" && output!==input && input.accessToken===\"private\";})()"},{"type":"expr","name":"Invalid records become Guest","value":"toClientUser(null)===null && toClientUser({id:3,displayName:\"A\"})===null && (await render(UserBadge,{user:null}),text(\"#user\")===\"Guest\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-server-client-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-hydration-initial-state$cq$, $cq$theory_practice$cq$, $cq$Render from a Deterministic Initial Snapshot$cq$, $cq$Hydration expects the initial client render to match the server HTML. Reading Date.now, random values, a browser-only preference or locale-dependent formatting during initial rendering can create mismatches. Pass a serialized initial snapshot and use it for the first render; synchronize browser-only state later when needed. Actual hydration must be tested in a framework app.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Clock({initialIso}) renders a time element with dateTime equal to initialIso and text equal to its UTC HH:MM prefix from ISO. Use only the provided value, not the current time or browser locale. App passes 2026-12-11T09:30:00.000Z. Invalid dates render Time unavailable with no time element.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function Clock({ initialIso }) {
+  return <time>{new Date().toLocaleTimeString()}</time>;
+}
+function App() {
+  return <Clock initialIso="2026-12-11T09:30:00.000Z" />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses the serialized initial value","value":"text(\"time\")===\"09:30\" && $(\"time\").getAttribute(\"datetime\")===\"2026-12-11T09:30:00.000Z\""},{"type":"expr","name":"Handles another snapshot and invalid input","value":"(await render(Clock,{initialIso:\"2026-01-01T23:05:00.000Z\"}),text(\"time\")===\"23:05\") && (await render(Clock,{initialIso:\"invalid\"}),$(\"time\")===null && text()===\"Time unavailable\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-server-client-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-permission-ui$cq$, $cq$theory_practice$cq$, $cq$Treat Permission UI as Presentation$cq$, $cq$Hiding a button is useful UI policy but cannot enforce authorization. A trusted server must authenticate each mutation and check ownership or permissions there. The browser should present server-denied actions clearly. Do not optimistically claim an operation succeeded merely because the button was visible.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$DeleteControl({canDelete,remove}) hides #delete when permission is false. When true, #delete awaits remove() and displays #status Deleted on success or Not permitted if it rejects. App supplies permission true and a resolved default remove. Catch rejection even when canDelete is true.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+const defaultRemove = () => Promise.resolve();
+function DeleteControl({ canDelete, remove }) {
+  return <button id="delete">Delete</button>;
+}
+function App() {
+  return <DeleteControl canDelete={true} remove={defaultRemove} />;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Permission controls presentation","value":"(await render(DeleteControl,{canDelete:false,remove:()=>Promise.resolve()}),$(\"#delete\")===null)"},{"type":"expr","name":"Server denial overrides client permission","value":"(await render(DeleteControl,{canDelete:true,remove:()=>Promise.reject(new Error(\"forbidden\"))}),await click(\"#delete\"),text(\"#status\")===\"Not permitted\")"},{"type":"expr","name":"Successful action is confirmed","value":"(await click(\"#delete\"),text(\"#status\")===\"Deleted\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-server-client-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-safe-links$cq$, $cq$theory_practice$cq$, $cq$Validate Link Schemes Separately from Text$cq$, $cq$Text escaping does not establish that an href is an acceptable destination. Apply a narrow URL policy at the boundary. This exercise allows only same-site paths starting with one slash or absolute HTTPS URLs. Protocol-relative, javascript, data and malformed URLs are rejected. Real applications may also need a host allowlist and redirect policy.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement safeHref(value): accept a trimmed string starting with a single / (reject // and any backslash or control characters) or an absolute https: URL with a host and no username/password. Return the trimmed string when allowed, otherwise null. SafeLink renders an anchor for an allowed href and a span for rejected input. App shows a React documentation link.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function safeHref(value) {
+  return value;
+}
+function SafeLink({ href, children }) {
+  return <a href={href}>{children}</a>;
+}
+function App() {
+  return <SafeLink href="https://react.dev">React docs</SafeLink>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects dangerous and ambiguous schemes","value":"[\"javascript:alert(1)\",\"data:text/html,x\",\"//evil.test\",\"/\\\\evil.test\",\"https://user:pass@example.test\",\"http://example.test\",null].every(x=>safeHref(x)===null)"},{"type":"expr","name":"Allows explicit HTTPS and local paths","value":"safeHref(\" /projects?q=react \")===\"/projects?q=react\" && safeHref(\"https://react.dev/learn\")===\"https://react.dev/learn\""},{"type":"expr","name":"Rejected destination is not clickable","value":"(await render(SafeLink,{href:\"javascript:bad()\",children:\"Open\"}),$(\"a\")===null && text(\"span\")===\"Open\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-server-client-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$react-production-delivery$cq$, $cq$Caching, Diagnostics and Release Evidence$cq$, $cq$# Caching, Diagnostics and Release Evidence
+
+Own cache scope and invalidation, balance resources under development checks, minimize diagnostic data, and collect reproducible evidence before release. The independent delivery rubric requires real tooling and browser/framework validation.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$react-request-cache$cq$, $cq$theory_practice$cq$, $cq$Deduplicate In-Flight Requests$cq$, $cq$Two components may request the same resource before either receives a response. Caching the in-flight promise can deduplicate the work. Define cache scope, key ownership and rejection policy explicitly. This lab cache is created per owner and retains successful promises until invalidation; it is not a general data library, eviction policy or safe global cache for private SSR data.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement createRequestCache(load) returning get(key). The first call stores a promise; concurrent calls for the same key return that exact promise. Different keys are independent. Failed requests are evicted so a later call retries. Convert synchronous loader throws into rejected promises. App gets guide twice and shows the resolved value in #result after #load.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function createRequestCache(load) {
+  return { get: (key) => Promise.resolve().then(() => load(key)) };
+}
+function App() {
+  const [result, setResult] = useState("Ready");
+  return (
+    <>
+      <button
+        id="load"
+        onClick={async () => {
+          const cache = createRequestCache((key) => Promise.resolve(key));
+          setResult(await cache.get("guide"));
+        }}
+      >
+        Load
+      </button>
+      <p id="result">{result}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Concurrent same-key calls share one promise","value":"await (async()=>{let calls=0;const cache=createRequestCache(async key=>{calls++;return key;});const a=cache.get(\"a\"),b=cache.get(\"a\"),c=cache.get(\"b\");return a===b && a!==c && (await a)===\"a\" && (await c)===\"b\" && calls===2;})()"},{"type":"expr","name":"Failure can retry, including synchronous throws","value":"await (async()=>{let calls=0;const cache=createRequestCache(()=>{if(++calls===1)throw new Error(\"offline\");return \"ok\";});try{await cache.get(\"a\");}catch{}return await cache.get(\"a\")===\"ok\" && calls===2;})()"},{"type":"expr","name":"UI shows shared request result","value":"(await click(\"#load\"),text(\"#result\")===\"guide:shared\")"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-production-delivery$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$react-cache-invalidation$cq$, $cq$theory_practice$cq$, $cq$Invalidate without Resurrecting Stale Cache Entries$cq$, $cq$After a mutation, cached data may no longer be valid. Invalidation should make the next read request fresh data. An old request can still settle later, so its failure must not delete a newer cache entry for the same key. Promise identity provides a useful ownership check. Components must still guard their own stale view updates.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement createCache(load) with get(key) sharing promises and invalidate(key) deleting that entry. Rejection deletes only if its promise is still current. Tests invalidate a pending request, start another, then reject the old one: the newer promise must remain cached. App #load/#refresh demonstrates a local incrementing loader and #value.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useRef } from "react";
+function createCache(load) {
+  return {
+    get: (key) => Promise.resolve().then(() => load(key)),
+    invalidate() {},
+  };
+}
+function App() {
+  const calls = useRef(0);
+  const cache = useRef(null);
+  if (!cache.current) cache.current = createCache(() => ++calls.current);
+  const [value, setValue] = useState(0);
+  return (
+    <>
+      <button
+        id="load"
+        onClick={async () => setValue(await cache.current.get("a"))}
+      >
+        Load
+      </button>
+      <button
+        id="refresh"
+        onClick={async () => {
+          cache.current.invalidate("a");
+          setValue(await cache.current.get("a"));
+        }}
+      >
+        Refresh
+      </button>
+      <p id="value">{value}</p>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Refresh fetches again while ordinary read reuses","value":"(await click(\"#load\"),text(\"#value\")===\"1\") && (await click(\"#load\"),text(\"#value\")===\"1\") && (await click(\"#refresh\"),text(\"#value\")===\"2\")"},{"type":"expr","name":"Old failure cannot evict a new request","value":"await (async()=>{const requests=[];const cache=createCache(()=>new Promise((resolve,reject)=>requests.push({resolve,reject})));const old=cache.get(\"a\");const handled=old.catch(()=>{});await Promise.resolve();cache.invalidate(\"a\");const current=cache.get(\"a\");await Promise.resolve();requests[0].reject(new Error(\"old\"));await handled;const kept=cache.get(\"a\")===current;requests[1].resolve(\"new\");return kept && await current===\"new\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-production-delivery$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$react-safe-diagnostics$cq$, $cq$theory_practice$cq$, $cq$Report Failures without Leaking User Data$cq$, $cq$Diagnostic events should answer a specific operational question while excluding private content, access tokens and raw request bodies. Prefer an allowlist of known event fields and codes. Error messages and stacks may contain sensitive details; use a trusted reporting pipeline with a reviewed privacy policy rather than logging every object.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement diagnostic(operation,error) returning only {operation,code}. Allowed operations are load/save, otherwise unknown. Allowed error.code values are OFFLINE/FORBIDDEN/INVALID, otherwise UNKNOWN. Do not include message, stack, token, user data or extra fields. App #report shows JSON of a safe save failure in #event.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState } from "react";
+function diagnostic(operation, error) {
+  return { operation, error };
+}
+function App() {
+  const [event, setEvent] = useState("");
+  return (
+    <>
+      <button
+        id="report"
+        onClick={() =>
+          setEvent(
+            JSON.stringify(
+              diagnostic("save", {
+                code: "OFFLINE",
+                message: "private form content",
+              }),
+            ),
+          )
+        }
+      >
+        Report
+      </button>
+      <pre id="event">{event}</pre>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reports only known safe fields","value":"(()=>{const event=diagnostic(\"save\",{code:\"OFFLINE\",message:\"secret\",token:\"private\"});return Object.keys(event).sort().join(\",\")===\"code,operation\" && event.operation===\"save\" && event.code===\"OFFLINE\" && !JSON.stringify(event).includes(\"secret\");})()"},{"type":"expr","name":"Unknown values are normalized","value":"diagnostic(\"private document\",null).operation===\"unknown\" && diagnostic(\"load\",{code:\"raw secret\"}).code===\"UNKNOWN\""}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-production-delivery$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$react-strict-mode-lifetimes$cq$, $cq$theory_practice$cq$, $cq$Verify Lifetimes under Strict Mode$cq$, $cq$Strict Mode performs additional development checks that help reveal impure rendering and missing cleanup. Do not silence these checks by using a ref to skip effect setup. Design setup and cleanup as a reversible pair. Check resource balance, not an exact development render count, because scheduling details can change.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Session({subscribe}) calls subscribe() in an effect and returns its disposer. App wraps Session in StrictMode and #toggle mounts/unmounts it. Tests inject a resource counter: active must be 1 while mounted and 0 after hiding, even through repeated setup. Do not use a run-once guard.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React, { useState, useEffect, StrictMode } from "react";
+const defaultSubscribe = () => () => {};
+function Session({ subscribe }) {
+  useEffect(() => {
+    subscribe();
+  }, [subscribe]);
+  return <p>Connected</p>;
+}
+function App({ subscribe = defaultSubscribe }) {
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <button id="toggle" onClick={() => setShow((v) => !v)}>
+        Toggle
+      </button>
+      <StrictMode>{show && <Session subscribe={subscribe} />}</StrictMode>
+    </>
+  );
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Resource balance survives Strict Mode and remounts","value":"await (async()=>{let active=0;const subscribe=()=>{active++;return ()=>{active--;};};await render(App,{subscribe});const mounted=active===1;await click(\"#toggle\");const hidden=active===0;await click(\"#toggle\");const remounted=active===1;await click(\"#toggle\");return mounted && hidden && remounted && active===0;})()"},{"type":"code","name":"Enables development checks","value":"/<StrictMode>/"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-production-delivery$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$react-release-gates$cq$, $cq$theory_practice$cq$, $cq$Require Concrete Delivery Evidence$cq$, $cq$A passing browser exercise is not a deployed application. A release should have reproducible setup, checked types/lint/build, meaningful unit/component/browser tests, keyboard and failure-path review, safe configuration, and a rollback plan. These checks are evidence requirements, not a guarantee of security or job readiness. Practice the actual commands and collect artifacts in your own repository.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.$cq$, $cq$Implement releaseReadiness(report): required keys are install,types,lint,unit,component,browser,build,accessibility,security,rollback. Return {ready,missing}; missing lists keys whose value is not exactly true, in that order. App shows Ready only when all evidence is present. After this lab, complete the independent delivery review in the final Team Workspace project; the code check cannot verify your real deployment.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function releaseReadiness(report) {
+  return { ready: true, missing: [] };
+}
+function App() {
+  return <p id="release">{releaseReadiness({}).ready ? "Ready" : "Blocked"}</p>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"No evidence cannot pass","value":"releaseReadiness({}).ready===false && releaseReadiness({}).missing.length===10 && text(\"#release\")===\"Blocked\""},{"type":"expr","name":"Requires every explicit evidence value","value":"(()=>{const keys=[\"install\",\"types\",\"lint\",\"unit\",\"component\",\"browser\",\"build\",\"accessibility\",\"security\",\"rollback\"];const report=Object.fromEntries(keys.map(k=>[k,true]));const ready=releaseReadiness(report).ready;report.browser=\"passed\";const blocked=releaseReadiness(report);return ready && !blocked.ready && blocked.missing.join(\",\")===\"browser\";})()"}]$cq$::jsonb, 20, 5
+from public.chapters where slug = $cq$react-production-delivery$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$react-expert-project$cq$, $cq$Final Project: Team Workspace and Independent Delivery$cq$, $cq$# Final Project: Team Workspace and Independent Delivery
+
+Combine validated reads, optimistic writes with mutation ownership, independent settlement, reducer invariants, filtering, accessible feedback and a required real-application delivery review.
+
+Practice the examples in the Preview, test a failure, and describe the state owner and cleanup responsibilities. See [React documentation](https://react.dev/learn) for the full API contracts.$cq$ from public.courses where slug = $cq$react-expert$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$project-react-team-workspace$cq$, $cq$project$cq$, $cq$Final Project: Team Workspace and Independent Delivery$cq$, $cq$Deliver a workspace that remains coherent during asynchronous reads and writes. Optimistic updates require ownership: each mutation has an id and a token, and settlement applies only to its matching pending operation. A rejected mutation restores only its own prior value. This prevents a response for one task from overwriting a concurrent change to another. Keep the reducer pure and validate data at the repository boundary.
+
+The lab is the first acceptance stage. Complete the independent real-application delivery review below after it: real routing, API and authorization boundaries, tests, keyboard review, server/hydration checks when applicable, documentation, deployment and rollback evidence.
+
+Use Run to inspect the Preview and Console. Submit checks observable behavior on fresh renders; keep components pure and preserve the specified DOM contract. Explain why your change works before continuing.
+## Independent application delivery
+
+After the Team Workspace lab, build and deliver a separate application in a real repository. Another developer must be able to reproduce the following from its README and evidence:
+
+1. **Reproducible setup.** Use a documented current React build tool or framework, a pinned/locked dependency set, development/build/start scripts, an environment example containing public placeholders and clear prerequisites. Explain where secrets live. Install and run from a fresh checkout.
+2. **Working feature.** Provide real create, read, edit and delete flows against an API or documented persistence adapter. Include controlled forms, validation, loading, empty and error states, retry, stable record identities and a deliberate policy for stale requests and optimistic failures.
+3. **Real routing.** Use a supported router or framework router. Demonstrate direct nested URLs, refresh, back/forward, search parameters, unknown routes, navigation focus and meaningful page titles. Explain which state belongs in the URL, component tree or data cache.
+4. **Trusted boundaries.** Authenticate and authorize mutations on the server, including attempts using another account's record id. Validate inbound data, project public props and prevent private credentials or raw user content from entering client bundles and diagnostics. Hiding a button does not satisfy this requirement.
+5. **Server/client rendering.** In an appropriate framework example, keep interactive state in a client boundary and trusted reads in server code. Demonstrate matching initial server/client output and no hydration warnings. Explain SSR versus Server Components, serializable public data, Server Function validation, cache scope and request isolation. The in-browser lab cannot certify this work.
+6. **Testing and debugging.** Run domain unit tests, component interaction tests with a standard React testing library, and real-browser end-to-end tests. Include an out-of-order response, a rejected mutation with rollback, duplicate clicks, cleanup/remount, a validation failure and an empty response. Show a minimal reproduction and regression test for one defect you repaired. Treat Strict Mode and hook/dependency lint findings as feedback to resolve.
+7. **Accessibility.** Review semantic headings and controls, labels/descriptions, validation messages, keyboard-only forms, tabs, navigation and any modal. For a modal, demonstrate accessible naming, focus containment, Escape, inert background and restored focus. Check contrast and a screen-reader flow in a real browser. This curriculum's portal notice is nonmodal and supplies none of those modal guarantees.
+8. **Performance.** Capture a representative interaction with React/browser profiling tools. Identify the work or network bottleneck, apply one justified change and compare evidence. Explain whether state placement, code splitting, data caching, virtualization or memoization is appropriate. If React Compiler is configured, explain what it does and what correctness responsibilities remain.
+9. **Types and maintenance.** Apply the TypeScript journey to type at least one reusable component and an asynchronous result with explicit success/error variants. Keep runtime validation at untrusted boundaries. Document component contracts, hook cleanup, cache invalidation and deliberate tradeoffs; add CI commands for types, lint, meaningful tests and production build.
+10. **Release and rollback.** Deploy a production build, verify routes and real data operations, collect smoke-test results, document an actionable rollback and confirm it against a preview or prior artifact. Provide the commit, deployment URL and test/build evidence. Use remaining failures to plan further practice.
+
+Passing the editor tests is the first stage. The application, failure demonstrations and independent review establish whether the learner can deliver these skills outside a controlled exercise.$cq$, $cq$Build h1 Team Workspace. App accepts load() and save(id,done), with defaults loading a/Plan false and b/Build false and saving the supplied done. Load on mount with cleanup; show #status Loading, Ready or Could not load, and #reload Reload / Retry. Validate rows: unique nonempty string id, nonempty string title, boolean done. On success show labeled #search, filters #all/#active/#done, #summary X of Y done, #empty No matching tasks and li[data-id] with .title and .toggle. A toggle optimistically flips done, changes its text to Undo or Complete, and is disabled for that task while pending. save must return a boolean; success confirms it, failure rolls back that task and shows #error Could not save. Other tasks may save concurrently without lost updates. Disable Reload while any mutation is pending. Use a pure workspaceReducer with load-start/load-success/load-error/begin/resolve/reject actions and matching mutation tokens; stale resolve/reject actions are no-ops. begin carries id,token; resolve carries id,token,done. Ignore late load results after cleanup. Keep filtering and totals derived from the complete list.$cq$, $cq$Start with the smallest state and the supplied props. Derive everything else during rendering. Exercise both the normal path and the failure or empty case in the Preview.$cq$, $cq$import React from "react";
+function App() {
+  return <h1>Team Workspace</h1>;
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Loads, searches and derives global totals","value":"text(\"h1\")===\"Team Workspace\" && text(\"#status\")===\"Ready\" && text(\"#summary\")===\"0 of 2 done\" && (await type(\"#search\",\"bui\"),$$(\"li\").length===1 && text(\".title\")===\"Build\")"},{"type":"expr","name":"Confirms a mutation and filters its result","value":"(await click(\"li[data-id=a] .toggle\"),text(\"#summary\")===\"1 of 2 done\") && (await click(\"#done\"),$$(\"li\").length===1 && text(\".title\")===\"Plan\") && (await click(\"#active\"),text(\".title\")===\"Build\")"},{"type":"expr","name":"Failure rolls back an optimistic change","value":"await (async()=>{let reject;await render(App,{save:()=>new Promise((yes,no)=>{reject=no;})});await click(\"li[data-id=a] .toggle\");const pending=text(\"#summary\")===\"1 of 2 done\" && $(\"li[data-id=a] .toggle\").disabled && $(\"#reload\").disabled;reject(new Error(\"offline\"));await wait(40);return pending && text(\"#summary\")===\"0 of 2 done\" && text(\"#error\")===\"Could not save\" && !$(\"#reload\").disabled;})()"},{"type":"expr","name":"Concurrent task writes settle independently","value":"await (async()=>{const requests={};await render(App,{save:(id,done)=>new Promise((resolve,reject)=>{requests[id]={resolve,reject,done};})});await click(\"li[data-id=a] .toggle\");await click(\"li[data-id=b] .toggle\");requests.b.resolve(true);await wait(30);requests.a.reject(new Error(\"offline\"));await wait(30);return text(\"#summary\")===\"1 of 2 done\" && text(\"li[data-id=a] .toggle\")===\"Complete\" && text(\"li[data-id=b] .toggle\")===\"Undo\";})()"},{"type":"expr","name":"Malformed data does not enter the workspace","value":"(await render(App,{load:()=>Promise.resolve([{id:\"x\",title:\"Bad\",done:\"yes\"}])}),text(\"#status\")===\"Could not load\")"},{"type":"expr","name":"Failed loads can retry","value":"await (async()=>{let calls=0;await render(App,{load:()=>++calls===1?Promise.reject(new Error(\"offline\")):Promise.resolve([])});const failed=text(\"#status\")===\"Could not load\";await click(\"#reload\");return failed && text(\"#status\")===\"Ready\" && text(\"#empty\")===\"No matching tasks\";})()"},{"type":"expr","name":"Stale settlements cannot alter pending ownership","value":"(()=>{const start={status:\"Ready\",tasks:[{id:\"a\",title:\"A\",done:false}],pending:{},error:\"\"};const next=workspaceReducer(start,{type:\"begin\",id:\"a\",token:2});const stale=workspaceReducer(next,{type:\"resolve\",id:\"a\",token:1,done:false});const failed=workspaceReducer(next,{type:\"reject\",id:\"a\",token:2});return stale===next && start.tasks[0].done===false && next.tasks[0].done===true && failed.tasks[0].done===false && !failed.pending.a;})()"},{"type":"expr","name":"Arbitrary valid record ids do not inherit dictionary flags","value":"(await render(App,{load:()=>Promise.resolve([{id:\"__proto__\",title:\"Edge\",done:false}]),save:(id,done)=>Promise.resolve(done)}), !$(\".toggle\").disabled && (await click(\".toggle\"),text(\"#summary\")===\"1 of 1 done\"))"}]$cq$::jsonb, 120, 30
+from public.chapters where slug = $cq$react-expert-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.paths (slug, title, description) values ($cq$typescript$cq$, $cq$TypeScript$cq$, $cq$Add types to your JavaScript and let the compiler catch bugs before your code ever runs.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;

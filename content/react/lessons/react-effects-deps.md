@@ -8,7 +8,7 @@ Running an effect after *every* render is often wasteful. The second argument to
 ```jsx
 useEffect(() => {
   console.log("Shop opened");
-}, []); // [] = only once, after the first render
+}, []); // [] = only after mounting; cleanup runs on unmount
 
 useEffect(() => {
   console.log(`Flavor changed to ${flavor}`);
@@ -18,16 +18,18 @@ useEffect(() => {
 | Second argument | When the effect runs |
 | --- | --- |
 | *(none)* | after every render |
-| `[]` | once, after the first render |
+| `[]` | after mounting; cleanup runs on unmount |
 | `[a, b]` | first render, then whenever `a` or `b` changed |
 
 React compares each value in the array with the one from the previous render. If nothing changed, the effect is skipped. Other state changes (like a volume counter) re-render the component but won't re-run an effect that doesn't list them.
 
 Open the **Console** tab after clicking around to see when each effect fires.
+
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.
 === task
 This music player logs too much: both effects run after every render. Fix them with dependency arrays:
 
-1. The effect that logs `Player ready` must run **only once**, after the first render.
+1. The effect that logs `Player ready` uses an empty dependency array and runs on mount (once in this sandbox, which does not enable Strict Mode by default).
 2. The effect that logs `Now playing: <song>` must run after the first render and then **only when `song` changes** (not when the volume changes).
 
 Keep the buttons (`#lofi`, `#synth`, `#vol`) and the paragraphs as they are.
@@ -53,9 +55,15 @@ function App() {
     <div>
       <p id="now">Now playing: {song}</p>
       <p id="volume">Volume: {volume}</p>
-      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>Lo-fi Beats</button>
-      <button id="synth" onClick={() => setSong("Synthwave")}>Synthwave</button>
-      <button id="vol" onClick={() => setVolume(volume + 1)}>Volume up</button>
+      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>
+        Lo-fi Beats
+      </button>
+      <button id="synth" onClick={() => setSong("Synthwave")}>
+        Synthwave
+      </button>
+      <button id="vol" onClick={() => setVolume(volume + 1)}>
+        Volume up
+      </button>
     </div>
   );
 }
@@ -78,9 +86,15 @@ function App() {
     <div>
       <p id="now">Now playing: {song}</p>
       <p id="volume">Volume: {volume}</p>
-      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>Lo-fi Beats</button>
-      <button id="synth" onClick={() => setSong("Synthwave")}>Synthwave</button>
-      <button id="vol" onClick={() => setVolume(volume + 1)}>Volume up</button>
+      <button id="lofi" onClick={() => setSong("Lo-fi Beats")}>
+        Lo-fi Beats
+      </button>
+      <button id="synth" onClick={() => setSong("Synthwave")}>
+        Synthwave
+      </button>
+      <button id="vol" onClick={() => setVolume(volume + 1)}>
+        Volume up
+      </button>
     </div>
   );
 }

@@ -16,7 +16,7 @@ Below the list there is a `<form>` with an `<input>` and a `<button>` with the t
 
 - ignore an empty or spaces-only input,
 - if an item with exactly that name already exists, raise its quantity by 1,
-- otherwise add `{ id: Date.now(), name: <input text>, qty: 1 }` to the end,
+- otherwise add `{ id: Math.max(0, ...items.map(item => item.id)) + 1, name: <input text>, qty: 1 }` to the end,
 - then clear the input.
 
 Never mutate state: no `push`, `splice` or `+=` on items.
@@ -39,9 +39,7 @@ function App() {
   return (
     <div>
       <h2>Packing List</h2>
-      <ul>
-        {/* one <li> per item */}
-      </ul>
+      <ul>{/* one <li> per item */}</ul>
       <form>
         <input value={name} onChange={(e) => setName(e.target.value)} />
         <button>Pack</button>
@@ -64,8 +62,8 @@ function App() {
   function changeQty(id, amount) {
     setItems(
       items.map((item) =>
-        item.id === id ? { ...item, qty: item.qty + amount } : item
-      )
+        item.id === id ? { ...item, qty: item.qty + amount } : item,
+      ),
     );
   }
 
@@ -84,7 +82,14 @@ function App() {
     if (existing) {
       changeQty(existing.id, 1);
     } else {
-      setItems([...items, { id: Date.now(), name: name, qty: 1 }]);
+      setItems([
+        ...items,
+        {
+          id: Math.max(0, ...items.map((item) => item.id)) + 1,
+          name: name,
+          qty: 1,
+        },
+      ]);
     }
     setName("");
   }
@@ -97,8 +102,12 @@ function App() {
           <li key={item.id}>
             <span className="name">{item.name}</span>{" "}
             <span className="qty">x{item.qty}</span>{" "}
-            <button className="plus" onClick={() => changeQty(item.id, 1)}>+</button>
-            <button className="minus" onClick={() => decrease(item)}>-</button>
+            <button className="plus" onClick={() => changeQty(item.id, 1)}>
+              +
+            </button>
+            <button className="minus" onClick={() => decrease(item)}>
+              -
+            </button>
           </li>
         ))}
       </ul>

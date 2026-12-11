@@ -9,15 +9,15 @@ A quest log that can't grow isn't much use. Let's add a form so the adventurer c
 You already know controlled inputs and `onSubmit`. The new trick is updating an **array** in state. Don't `push` into the old array: build a **new** array that has all the old quests plus the new one, and hand it to the setter:
 
 ```jsx
-setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+setQuests([...quests, { id: Math.max(0, ...quests.map(item => item.id)) + 1, title: title, done: false }]);
 ```
 
-The `...quests` spread copies every existing quest into the new array. `Date.now()` gives a fresh number to use as the `id`. It works just like the playlist you built in the last chapter.
+The `...quests` spread copies every existing quest into the new array. `Math.max(0, ...quests.map(item => item.id)) + 1` chooses an id larger than every current quest id. A timestamp alone can collide when two items are added quickly. This local-list strategy keeps existing row identities distinct; persistent records should use ids assigned by the data layer. It works just like the playlist you built in the last chapter.
 === task
 Finish the form in `App`:
 
 1. Keep the input's text in a state variable called `title` (a controlled input).
-2. When the form is submitted, call `e.preventDefault()`, then add a new quest `{ id: Date.now(), title: title, done: false }` to the **end** of `quests` using the spread syntax.
+2. When the form is submitted, call `e.preventDefault()`, then add a new quest `{ id: Math.max(0, ...quests.map(item => item.id)) + 1, title: title, done: false }` to the **end** of `quests` using the spread syntax.
 3. After adding, clear the input (set `title` back to `""`).
 4. If the input is empty (or only spaces), don't add anything.
 === hint
@@ -66,7 +66,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 

@@ -40,3 +40,6 @@ function handleSubmit(e) {
 | `<input>` / `<textarea>` | `value` | `e.target.value` |
 | `<select>` | `value` | `e.target.value` |
 | `<input type="checkbox">` | `checked` | `e.target.checked` |
+
+## Labels and validation feedback
+Associate visible labels with input ids using `htmlFor`. Preserve invalid input, explain the error, and link it with `aria-describedby`. Use `aria-invalid` for invalid state and status/alert messages for meaningful feedback. Server validation is still required.

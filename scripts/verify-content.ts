@@ -159,6 +159,9 @@ function getDomEnv() {
   }
   g.window = dom.window;
   g.document = dom.window.document;
+  // React form Actions construct FormData from a DOM form. Node's fetch FormData
+  // cannot read jsdom elements; use the implementation belonging to this document.
+  g.FormData = dom.window.FormData;
   // react-native-web measures layout with ResizeObserver, which jsdom lacks.
   const ro = class { observe() {} unobserve() {} disconnect() {} };
   g.ResizeObserver ??= ro;

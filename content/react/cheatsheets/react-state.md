@@ -40,3 +40,6 @@ Use it when the new value depends on the old one, especially for several updates
 | change state with the setter | `coins = 5` or `coins++` |
 | call `useState` at the top of the component | call it inside `if`, loops or handlers |
 | expect the new value on the next render | read the new value right after `setCoins` |
+
+## Snapshots and hook rules
+State setters queue a later render. When queuing dependent updates, use separate pure updaters: `setCount(n => n + 1)`. Declare ordinary hooks before early returns. Pass event handlers as functions, rather than calling them while rendering.

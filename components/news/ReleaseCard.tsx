@@ -19,7 +19,7 @@ export function ReleaseCard({ release, latest = false }: { release: NewsRelease;
         {release.levels && (
           <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full text-left text-sm">
-              <caption className="sr-only">JavaScript lessons and final projects by skill level</caption>
+              <caption className="sr-only">Lessons and final projects by skill level for {release.title}</caption>
               <thead className="bg-card-2 text-xs uppercase tracking-wide text-muted">
                 <tr><th scope="col" className="px-4 py-3">Level</th><th scope="col" className="px-4 py-3">Lessons</th><th scope="col" className="px-4 py-3">Final project</th></tr>
               </thead>

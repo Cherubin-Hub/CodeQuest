@@ -38,7 +38,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -100,7 +107,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -134,9 +148,15 @@ function App() {
         {doneCount} of {quests.length} done
       </p>
       <div>
-        <button id="show-all" onClick={() => setFilter("all")}>All</button>
-        <button id="show-active" onClick={() => setFilter("active")}>Active</button>
-        <button id="show-done" onClick={() => setFilter("done")}>Done</button>
+        <button id="show-all" onClick={() => setFilter("all")}>
+          All
+        </button>
+        <button id="show-active" onClick={() => setFilter("active")}>
+          Active
+        </button>
+        <button id="show-done" onClick={() => setFilter("done")}>
+          Done
+        </button>
       </div>
       {quests.length === 0 ? (
         <p>No quests yet. Time to rest!</p>

@@ -10,14 +10,14 @@ useEffect(() => {
 ## Dependency array
 ```jsx
 useEffect(() => { /* ... */ });          // after every render
-useEffect(() => { /* ... */ }, []);      // once, after the first render
+useEffect(() => { /* ... */ }, []);      // after mounting; cleanup runs on unmount
 useEffect(() => { /* ... */ }, [song]);  // first render + when song changes
 ```
 
 | Second argument | Runs |
 | --- | --- |
 | none | after every render |
-| `[]` | once |
+| `[]` | setup on mount, cleanup on unmount |
 | `[a, b]` | when `a` or `b` changed |
 
 ## Cleanup
@@ -52,3 +52,5 @@ const inputRef = useRef(null);           // { current: null }
 | --- | --- | --- |
 | Changing it re-renders? | yes | no |
 | Use for | what's on screen | DOM elements, behind-the-scenes values |
+
+Development Strict Mode can run an extra setup → cleanup → setup cycle to check that synchronization is reversible. Empty dependencies do not guarantee that setup runs only once for the lifetime of an application. List every reactive dependency; calculate derived render values without an effect.

@@ -38,3 +38,6 @@ if (existing) {
   // add a new one with spread
 }
 ```
+
+## Nested updates and local ids
+Copy every changed object layer, not only the outer object. Stable keys belong to records, not array positions. A timestamp can collide; choose an unused local id or a data-layer id appropriate to the record lifetime.

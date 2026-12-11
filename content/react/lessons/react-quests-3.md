@@ -39,7 +39,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 
@@ -80,7 +87,14 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") return;
-    setQuests([...quests, { id: Date.now(), title: title, done: false }]);
+    setQuests([
+      ...quests,
+      {
+        id: Math.max(0, ...quests.map((item) => item.id)) + 1,
+        title: title,
+        done: false,
+      },
+    ]);
     setTitle("");
   }
 

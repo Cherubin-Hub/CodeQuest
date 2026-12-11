@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "content:verify": "node scripts/verify-content.ts",
     "content:verify:javascript": "node scripts/verify-content.ts --path javascript",
+    "content:verify:react": "node scripts/verify-content.ts --path react",
+    "test:react-runner": "node --test scripts/verify-react-runner.ts",
     "test:js-runner": "node --test scripts/verify-js-runner.ts",
     "test:js-labs": "node --test scripts/verify-js-labs.ts",
     "test:news": "node --test scripts/verify-news.ts scripts/verify-news-popup.ts",

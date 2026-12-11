@@ -37,3 +37,6 @@ const starredCount = drinks.filter((d) => d.starred).length;
 | Used by siblings | parent's state, passed as props |
 | Computable from other state | a plain variable in render |
 | Child needs to change it | parent passes a callback prop |
+
+## Derive instead of synchronize
+Calculate totals and filtered collections from current props/state during rendering. Keep only the minimal source data in state. Effects synchronize external systems rather than duplicate derived render values.

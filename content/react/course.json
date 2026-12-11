@@ -2,7 +2,7 @@
   "path": {
     "slug": "react",
     "title": "React",
-    "description": "Build interactive user interfaces with React components, props, state and effects."
+    "description": "Build accessible, resilient React applications from component foundations through independent delivery."
   },
   "language": "react",
   "courses": [
@@ -10,51 +10,417 @@
       "step": 1,
       "slug": "react-fundamentals",
       "title": "React Fundamentals",
-      "description": "Components, JSX, props, lists, events, state, forms and effects, with three small apps.",
+      "description": "JSX, props, state, forms, stable identities, validation and effect foundations, ending with a Workout Tracker.",
       "level": "beginner",
       "chapters": [
-        { "slug": "react-introduction", "title": "Introduction", "lessons": ["react-hello", "react-first-component", "react-jsx-rules"] },
-        { "slug": "react-jsx", "title": "JSX", "lessons": ["react-jsx-expressions", "react-jsx-attributes", "react-jsx-style", "react-jsx-self-closing", "mastery-react-jsx"] },
-        { "slug": "react-components", "title": "Components", "lessons": ["react-components-multiple", "react-components-nesting", "react-components-reuse", "recap-react-components"] },
-        { "slug": "react-props", "title": "Props", "lessons": ["react-props-intro", "react-props-destructuring", "react-props-defaults", "react-props-children", "react-props-values", "mastery-react-props"] },
-        { "slug": "react-conditional", "title": "Conditional Rendering", "lessons": ["react-conditional-ternary", "react-conditional-and", "react-conditional-return-null", "react-conditional-classes", "recap-react-conditional"] },
-        { "slug": "react-lists", "title": "Rendering Lists", "lessons": ["react-lists-map", "react-lists-keys", "react-lists-objects", "react-lists-filter", "mastery-react-lists"] },
-        { "slug": "react-project-pets", "title": "Project: Pet Adoption Board", "lessons": ["react-pets-1", "react-pets-2", "react-pets-3", "react-pets-4"] },
-        { "slug": "react-events", "title": "Events", "lessons": ["react-events-click", "react-events-handlers", "react-events-arguments", "react-events-object", "recap-react-events"] },
-        { "slug": "react-state", "title": "State", "lessons": ["react-state-intro", "react-state-counter", "react-state-toggle", "react-state-multiple", "react-state-updater", "mastery-react-state"] },
-        { "slug": "react-forms", "title": "Forms", "lessons": ["react-forms-input", "react-forms-checkbox", "react-forms-select", "react-forms-submit", "recap-react-forms"] },
-        { "slug": "react-state-collections", "title": "Objects and Arrays in State", "lessons": ["react-state-objects", "react-state-array-add", "react-state-array-remove", "react-state-array-update", "mastery-react-collections"] },
-        { "slug": "react-project-quests", "title": "Project: Quest Log", "lessons": ["react-quests-1", "react-quests-2", "react-quests-3", "react-quests-4", "react-quests-5"] },
-        { "slug": "react-sharing-state", "title": "Sharing State", "lessons": ["react-lifting-state", "react-callback-props", "react-derived-state", "recap-react-sharing"] },
-        { "slug": "react-effects", "title": "Effects and Refs", "lessons": ["react-effects-intro", "react-effects-deps", "react-effects-cleanup", "react-refs", "recap-react-effects"] },
-        { "slug": "react-project-shop", "title": "Project: Snack Shop", "lessons": ["react-shop-1", "react-shop-2", "react-shop-3", "react-shop-4", "react-shop-5"] },
-        { "slug": "react-final", "title": "Final Challenges", "lessons": ["final-react-scoreboard", "final-react-search", "final-react-wizard"] },
-        { "slug": "react-final-project", "title": "Final Project: Workout Tracker", "lessons": ["project-react-workouts"] }
+        {
+          "slug": "react-introduction",
+          "title": "Introduction",
+          "lessons": [
+            "react-hello",
+            "react-first-component",
+            "react-jsx-rules"
+          ]
+        },
+        {
+          "slug": "react-jsx",
+          "title": "JSX",
+          "lessons": [
+            "react-jsx-expressions",
+            "react-jsx-attributes",
+            "react-jsx-style",
+            "react-jsx-self-closing",
+            "mastery-react-jsx"
+          ]
+        },
+        {
+          "slug": "react-components",
+          "title": "Components",
+          "lessons": [
+            "react-components-multiple",
+            "react-components-nesting",
+            "react-components-reuse",
+            "recap-react-components"
+          ]
+        },
+        {
+          "slug": "react-props",
+          "title": "Props",
+          "lessons": [
+            "react-props-intro",
+            "react-props-destructuring",
+            "react-props-defaults",
+            "react-props-children",
+            "react-props-values",
+            "mastery-react-props"
+          ]
+        },
+        {
+          "slug": "react-conditional",
+          "title": "Conditional Rendering",
+          "lessons": [
+            "react-conditional-ternary",
+            "react-conditional-and",
+            "react-conditional-return-null",
+            "react-conditional-classes",
+            "recap-react-conditional"
+          ]
+        },
+        {
+          "slug": "react-lists",
+          "title": "Rendering Lists",
+          "lessons": [
+            "react-lists-map",
+            "react-lists-keys",
+            "react-lists-objects",
+            "react-lists-filter",
+            "mastery-react-lists",
+            "react-empty-zero"
+          ]
+        },
+        {
+          "slug": "react-project-pets",
+          "title": "Project: Pet Adoption Board",
+          "lessons": [
+            "react-pets-1",
+            "react-pets-2",
+            "react-pets-3",
+            "react-pets-4"
+          ]
+        },
+        {
+          "slug": "react-events",
+          "title": "Events",
+          "lessons": [
+            "react-events-click",
+            "react-events-handlers",
+            "react-events-arguments",
+            "react-events-object",
+            "recap-react-events"
+          ]
+        },
+        {
+          "slug": "react-state",
+          "title": "State",
+          "lessons": [
+            "react-state-intro",
+            "react-state-counter",
+            "react-state-toggle",
+            "react-state-multiple",
+            "react-state-updater",
+            "mastery-react-state",
+            "react-state-snapshot",
+            "react-hooks-top-level",
+            "react-debug-event-binding"
+          ]
+        },
+        {
+          "slug": "react-forms",
+          "title": "Forms",
+          "lessons": [
+            "react-forms-input",
+            "react-forms-checkbox",
+            "react-forms-select",
+            "react-forms-submit",
+            "recap-react-forms",
+            "react-accessible-labels",
+            "react-form-errors"
+          ]
+        },
+        {
+          "slug": "react-state-collections",
+          "title": "Objects and Arrays in State",
+          "lessons": [
+            "react-state-objects",
+            "react-state-array-add",
+            "react-state-array-remove",
+            "react-state-array-update",
+            "mastery-react-collections",
+            "react-immutable-nested"
+          ]
+        },
+        {
+          "slug": "react-project-quests",
+          "title": "Project: Quest Log",
+          "lessons": [
+            "react-quests-1",
+            "react-quests-2",
+            "react-quests-3",
+            "react-quests-4",
+            "react-quests-5"
+          ]
+        },
+        {
+          "slug": "react-sharing-state",
+          "title": "Sharing State",
+          "lessons": [
+            "react-lifting-state",
+            "react-callback-props",
+            "react-derived-state",
+            "recap-react-sharing",
+            "react-derived-no-effect"
+          ]
+        },
+        {
+          "slug": "react-effects",
+          "title": "Effects and Refs",
+          "lessons": [
+            "react-effects-intro",
+            "react-effects-deps",
+            "react-effects-cleanup",
+            "react-refs",
+            "recap-react-effects"
+          ]
+        },
+        {
+          "slug": "react-project-shop",
+          "title": "Project: Snack Shop",
+          "lessons": [
+            "react-shop-1",
+            "react-shop-2",
+            "react-shop-3",
+            "react-shop-4",
+            "react-shop-5"
+          ]
+        },
+        {
+          "slug": "react-final",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-react-scoreboard",
+            "final-react-search",
+            "final-react-wizard"
+          ]
+        },
+        {
+          "slug": "react-final-project",
+          "title": "Final Project: Workout Tracker",
+          "lessons": [
+            "project-react-workouts"
+          ]
+        }
       ]
     },
     {
       "step": 2,
       "slug": "react-hooks",
       "title": "React Hooks in Depth",
-      "description": "useReducer, context, custom hooks, memoization and data fetching patterns.",
+      "description": "Reducers, context, reusable hooks, reliable requests and accessible component contracts, ending with a Reading Planner.",
       "level": "intermediate",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "react-reducer-design",
+          "title": "Reducers and State Design",
+          "lessons": [
+            "react-reducer-pure",
+            "react-reducer-records",
+            "react-state-status",
+            "react-reset-key",
+            "react-state-normalized",
+            "react-reducer-history"
+          ]
+        },
+        {
+          "slug": "react-context-composition",
+          "title": "Context and Component Contracts",
+          "lessons": [
+            "react-context-provider",
+            "react-context-scope",
+            "react-context-dispatch",
+            "react-controlled-component",
+            "react-composition-slots"
+          ]
+        },
+        {
+          "slug": "react-custom-hooks",
+          "title": "Reusable Hooks and Lifetimes",
+          "lessons": [
+            "react-custom-toggle",
+            "react-custom-counter",
+            "react-effect-subscription",
+            "react-ref-vs-state",
+            "react-effect-dependencies"
+          ]
+        },
+        {
+          "slug": "react-data-lifecycles",
+          "title": "Loading, Failures and Stale Requests",
+          "lessons": [
+            "react-request-loading",
+            "react-request-retry",
+            "react-request-empty",
+            "react-request-stale",
+            "react-request-cancel",
+            "react-custom-resource"
+          ]
+        },
+        {
+          "slug": "react-accessible-interactions",
+          "title": "Reusable Forms and Accessible Interactions",
+          "lessons": [
+            "react-generated-ids",
+            "react-touched-validation",
+            "react-focus-invalid",
+            "react-disclosure",
+            "react-step-form",
+            "react-keyed-row-state",
+            "react-field-contract"
+          ]
+        },
+        {
+          "slug": "react-intermediate-project",
+          "title": "Final Project: Reading Planner",
+          "lessons": [
+            "project-react-reading-planner"
+          ]
+        }
+      ]
     },
     {
       "step": 3,
       "slug": "react-apps",
       "title": "Building React Apps",
-      "description": "Routing, component architecture, testing and shipping a complete app.",
+      "description": "Feature architecture, navigation contracts, error recovery, concurrent rendering, performance and tests, ending with a Project Explorer.",
       "level": "advanced",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "react-feature-architecture",
+          "title": "Feature Boundaries and Domain Logic",
+          "lessons": [
+            "react-domain-functions",
+            "react-repository-adapter",
+            "react-feature-state",
+            "react-prop-contracts",
+            "react-public-config"
+          ]
+        },
+        {
+          "slug": "react-routing-contracts",
+          "title": "Routing and Navigation Contracts",
+          "lessons": [
+            "react-route-matching",
+            "react-navigation-adapter",
+            "react-url-search",
+            "react-navigation-focus"
+          ]
+        },
+        {
+          "slug": "react-error-isolation",
+          "title": "Error Boundaries and Recovery",
+          "lessons": [
+            "react-error-boundary",
+            "react-boundary-reset",
+            "react-async-event-errors",
+            "react-boundary-placement"
+          ]
+        },
+        {
+          "slug": "react-concurrent-ui",
+          "title": "Transitions, Deferred UI and Suspense",
+          "lessons": [
+            "react-transition-work",
+            "react-deferred-search",
+            "react-lazy-component",
+            "react-suspense-resource"
+          ]
+        },
+        {
+          "slug": "react-performance-measurement",
+          "title": "Measure and Optimize Rendering",
+          "lessons": [
+            "react-memo-derived",
+            "react-memo-component",
+            "react-callback-identity",
+            "react-debounce-cleanup",
+            "react-profiler-evidence"
+          ]
+        },
+        {
+          "slug": "react-testing-regressions",
+          "title": "Testing Contracts and Debugging Regressions",
+          "lessons": [
+            "react-table-tests",
+            "react-regression-duplicate-id",
+            "react-test-callback-contract",
+            "react-safe-user-text",
+            "react-test-cleanup"
+          ]
+        },
+        {
+          "slug": "react-advanced-project",
+          "title": "Final Project: Project Explorer",
+          "lessons": [
+            "project-react-project-explorer"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
       "slug": "react-expert",
       "title": "Expert React",
-      "description": "Performance profiling, advanced component patterns, Server Components and large-app architecture.",
+      "description": "External stores, reusable APIs, Actions, optimistic recovery, server/client boundaries, caching and release evidence, ending with a Team Workspace.",
       "level": "expert",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "react-external-stores",
+          "title": "External State and Subscription Contracts",
+          "lessons": [
+            "react-external-store-core",
+            "react-sync-external-store",
+            "react-store-selection",
+            "react-store-batching"
+          ]
+        },
+        {
+          "slug": "react-component-patterns",
+          "title": "Reusable Components and Interaction Design",
+          "lessons": [
+            "react-controllable-state",
+            "react-compound-tabs",
+            "react-portals",
+            "react-imperative-handle"
+          ]
+        },
+        {
+          "slug": "react-actions-optimism",
+          "title": "React Actions and Optimistic Recovery",
+          "lessons": [
+            "react-form-action-state",
+            "react-form-pending-status",
+            "react-optimistic-rollback",
+            "react-action-state-queue"
+          ]
+        },
+        {
+          "slug": "react-server-client-boundaries",
+          "title": "Server, Client and Security Boundaries",
+          "lessons": [
+            "react-client-prop-boundary",
+            "react-hydration-initial-state",
+            "react-permission-ui",
+            "react-safe-links"
+          ]
+        },
+        {
+          "slug": "react-production-delivery",
+          "title": "Caching, Diagnostics and Release Evidence",
+          "lessons": [
+            "react-request-cache",
+            "react-cache-invalidation",
+            "react-safe-diagnostics",
+            "react-strict-mode-lifetimes",
+            "react-release-gates"
+          ]
+        },
+        {
+          "slug": "react-expert-project",
+          "title": "Final Project: Team Workspace and Independent Delivery",
+          "lessons": [
+            "project-react-team-workspace"
+          ]
+        }
+      ]
     }
   ]
 }

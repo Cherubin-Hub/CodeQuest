@@ -29,7 +29,7 @@ Build the app in `App.jsx`. The tests rely on the exact text, ids and class name
 1. `App` renders an `<h1>` with the text `Workout Tracker`.
 2. A `<form>` holds a controlled `<input id="exercise" placeholder="Exercise" />`, a controlled `<input id="minutes" type="number" placeholder="Minutes" />` and a `<button>` with the text `Add workout`.
 3. Use a ref and an effect so the `#exercise` input is **focused** when the app first loads.
-4. Submitting the form calls `e.preventDefault()` and adds `{ id: Date.now(), name, minutes, done: false }` to the **end** of the workouts list (store `minutes` as a number), then clears both inputs. If the exercise name is blank (after `trim()`) or the minutes are not more than `0`, nothing is added.
+4. Keep a `nextId` ref initialized to `1` so rapid additions have distinct ids. Submitting the form calls `e.preventDefault()` and adds `{ id: nextId.current++, name, minutes, done: false }` to the **end** of the workouts list (store `minutes` as a number), then clears both inputs. If the exercise name is blank (after `trim()`) or the minutes are not a finite number greater than `0`, nothing is added.
 5. The workouts start as an empty array. While there are no workouts at all, show `<p className="empty">No workouts yet.</p>`.
 6. Make a `WorkoutItem` component that takes the props `workout`, `onToggle` and `onRemove` and renders an `<li>` containing:
    - `<span className="name">` with the exercise name
@@ -71,7 +71,9 @@ function WorkoutItem({ workout, onToggle, onRemove }) {
       <button className="toggle" onClick={onToggle}>
         {workout.done ? "Undo" : "Done"}
       </button>
-      <button className="remove" onClick={onRemove}>Remove</button>
+      <button className="remove" onClick={onRemove}>
+        Remove
+      </button>
     </li>
   );
 }
@@ -82,6 +84,7 @@ function App() {
   const [minutes, setMinutes] = useState("");
   const [filter, setFilter] = useState("all");
   const exerciseRef = useRef(null);
+  const nextId = useRef(1);
 
   useEffect(() => {
     exerciseRef.current.focus();
@@ -90,14 +93,24 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();
     const mins = Number(minutes);
-    if (exercise.trim() === "" || !(mins > 0)) return;
-    setWorkouts([...workouts, { id: Date.now(), name: exercise, minutes: mins, done: false }]);
+    if (exercise.trim() === "" || !(mins > 0) || !Number.isFinite(mins)) return;
+    setWorkouts([
+      ...workouts,
+      {
+        id: nextId.current++,
+        name: exercise.trim(),
+        minutes: mins,
+        done: false,
+      },
+    ]);
     setExercise("");
     setMinutes("");
   }
 
   function toggle(id) {
-    setWorkouts(workouts.map((w) => (w.id === id ? { ...w, done: !w.done } : w)));
+    setWorkouts(
+      workouts.map((w) => (w.id === id ? { ...w, done: !w.done } : w)),
+    );
   }
 
   function remove(id) {
@@ -136,13 +149,20 @@ function App() {
       </form>
 
       <p className="summary">
-        {finished.length} of {workouts.length} done, {finishedMinutes} min completed
+        {finished.length} of {workouts.length} done, {finishedMinutes} min
+        completed
       </p>
 
       <div>
-        <button id="show-all" onClick={() => setFilter("all")}>All</button>
-        <button id="show-active" onClick={() => setFilter("active")}>To do</button>
-        <button id="show-done" onClick={() => setFilter("done")}>Done</button>
+        <button id="show-all" onClick={() => setFilter("all")}>
+          All
+        </button>
+        <button id="show-active" onClick={() => setFilter("active")}>
+          To do
+        </button>
+        <button id="show-done" onClick={() => setFilter("done")}>
+          Done
+        </button>
       </div>
 
       {workouts.length === 0 && <p className="empty">No workouts yet.</p>}
@@ -173,3 +193,5 @@ expr | The summary counts done workouts and their minutes | text(".summary") ===
 expr | Filter buttons are labelled All, To do and Done | text("#show-all") === "All" && text("#show-active") === "To do" && text("#show-done") === "Done"
 expr | The filters show to-do, done or all workouts | (await type("#exercise", "Jog"), await type("#minutes", "25"), await submit(), await type("#exercise", "Stretch"), await type("#minutes", "10"), await submit(), await type("#exercise", "Pull-ups"), await type("#minutes", "5"), await submit(), await click("li:nth-child(2) .toggle"), await click("#show-active"), $$("li").length === 2 && text("li:nth-child(2) .name") === "Pull-ups" && text(".summary") === "1 of 3 done, 10 min completed") && (await click("#show-done"), $$("li").length === 1 && text("li .name") === "Stretch") && (await click("#show-all"), $$("li").length === 3)
 expr | WorkoutItem shows a workout from its props and calls onToggle and onRemove | await (async () => { const calls = []; await render(WorkoutItem, { workout: { id: 7, name: "Plank", minutes: 5, done: true }, onToggle: () => calls.push("toggle"), onRemove: () => calls.push("remove") }); const ok = text(".name") === "Plank" && text(".minutes") === "5 min" && text(".toggle") === "Undo" && text(".remove") === "Remove" && $("li").className === "done"; await click(".toggle"); await click(".remove"); return ok && calls.join(",") === "toggle,remove"; })()
+
+expr | Rapid additions keep separate workout identities | await (async () => { const original = Date.now; Date.now = () => 123; try { await type("#exercise", "Run"); await type("#minutes", "10"); await submit(); await type("#exercise", "Walk"); await type("#minutes", "5"); await submit(); await click("li:first-child .toggle"); return text(".summary") === "1 of 2 done, 10 min completed" && text("li:nth-child(2) .toggle") === "Done"; } finally { Date.now = original; } })()
