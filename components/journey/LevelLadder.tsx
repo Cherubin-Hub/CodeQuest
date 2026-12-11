@@ -8,9 +8,11 @@ import type { LevelView } from "@/lib/data";
 export function LevelLadder({ levels }: { levels: LevelView[] }) {
   return (
     <section aria-label="Skill levels" className="qr-rise mt-[22px]" style={{ "--i": 1 } as React.CSSProperties}>
-      <div className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
+      <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 px-1">
         <h2 className="text-[13px] font-extrabold tracking-[0.08em] text-muted">SKILL LEVELS</h2>
-        <p className="text-[12px] text-faint">Each level ends with a final project</p>
+        <p className="text-[12px] text-muted">
+          {levels.reduce((total, level) => total + level.totalLessons, 0)} lessons across {levels.length} levels
+        </p>
       </div>
       <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {levels.map((lv, i) => (
@@ -36,7 +38,7 @@ function LevelCard({ level, index }: { level: LevelView; index: number }) {
       : comingSoon
         ? "Coming soon"
         : status === "current"
-          ? `${level.completedLessons} of ${level.totalLessons} lessons`
+          ? `${level.completedLessons} completed · In progress`
           : "Locked";
 
   const projectDone = project?.status === "completed";
@@ -53,7 +55,8 @@ function LevelCard({ level, index }: { level: LevelView; index: number }) {
           <p className="truncate text-[15px] font-black leading-tight">{level.title}</p>
         </div>
       </div>
-      <p className="mt-2 text-[12px] font-bold text-muted">{note}</p>
+      {!comingSoon && <p className="mt-2 text-[13px] font-extrabold">{level.totalLessons} lessons in this level</p>}
+      <p className="mt-1 text-[12px] font-bold text-muted">{note}</p>
       {!comingSoon && (
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
           <i className={`block h-full rounded-full ${status === "completed" ? "bg-success" : "bg-gem"}`} style={{ width: `${pct}%` }} />

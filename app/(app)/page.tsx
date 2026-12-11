@@ -37,7 +37,6 @@ export default async function JourneyPage() {
 
       {journey.courses
         .filter((c) => c.step > course.step)
-        .slice(0, 3)
         .map((c, i) => (
           <div
             key={c.id}
@@ -53,9 +52,14 @@ export default async function JourneyPage() {
               </p>
               <p className="truncate text-[17px] font-black">{c.title}</p>
               <p className="text-[13px] text-muted">
-                {c.totalLessons ? `${c.totalLessons} lessons` : "Coming soon"}
+                {c.totalLessons ? `${c.totalLessons} lessons in this course` : "Coming soon"}
                 {journey.courses.findLast((x) => x.level === c.level)?.id === c.id && " · ends with a 🏆 final project"}
               </p>
+              {c.totalLessons > 0 && (
+                <p className="mt-1 text-[12px] text-muted">
+                  {journey.levels.find((level) => level.key === c.level)?.totalLessons} lessons across the {levelInfo(c.level).title} level
+                </p>
+              )}
             </div>
           </div>
         ))}
