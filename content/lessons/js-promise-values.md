@@ -19,3 +19,28 @@ function loadGreeting(name) {
 === tests
 expr | Returns a Promise | loadGreeting("Ada") instanceof Promise
 expr | Resolves using each name | (await loadGreeting("Ada"))==="Hello, Ada!" && (await loadGreeting("Bo"))==="Hello, Bo!"
+
+=== quiz
+? What does `console.log(Promise.resolve(5))` print?
+- `5`
++ `Promise { 5 }`
+- `undefined`
+> A Promise is not the value itself; you need `.then` or `await` to get `5`.
+
+? How do you get the value of `Promise.resolve(5)`?
++ `await Promise.resolve(5)` or `.then(v => ...)`
+- `Promise.resolve(5).value`
+- `Number(Promise.resolve(5))`
+> `then` receives the fulfilled value, and `await` unwraps it.
+
+? What does an `async function` return?
+- Whatever value you `return`
++ Always a Promise
+- `undefined`
+> The returned value becomes the fulfillment value of the Promise.
+
+? What does `typeof Promise.resolve(5)` give?
+- `"promise"`
+- `"number"`
++ `"object"`
+> Promises are objects; they wrap a future value.

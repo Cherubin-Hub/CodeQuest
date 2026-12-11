@@ -67,3 +67,70 @@ code | Uses break | /break\s*;/
 code | Has a default case | /default\s*:/
 expr | enemyCount is 8 | enemyCount === 8
 output | Prints Enemies: 8 | Enemies: 8
+=== quiz
+? What does this print?
+```js
+const drink = "latte";
+let price;
+switch (drink) {
+  case "espresso":
+    price = 2;
+    break;
+  case "latte":
+    price = 4;
+    break;
+  default:
+    price = 3;
+}
+console.log(price);
+```
+- `2`
++ `4`
+- `3`
+> The `"latte"` case matches, sets `price` to `4`, and `break` stops the `switch`.
+
+? When does the `default` block run?
+- Always
++ When no `case` matches
+- When the first `case` matches
+> `default` works like a final `else`.
+
+? What does this print? (Notice the missing `break`.)
+```js
+const size = "S";
+switch (size) {
+  case "S":
+    console.log("Small");
+  case "M":
+    console.log("Medium");
+    break;
+  default:
+    console.log("Other");
+}
+```
+- `Small`
++ `Small` and then `Medium`
+- `Small`, `Medium` and `Other`
+> Without `break`, the code falls through into the next case until it reaches a `break`.
+
+? How does `switch` compare the value with each `case`?
+- With `==` (loose equality)
++ With `===` (strict equality)
+- With `>=`
+> `switch` uses strict equality, so the types must match too.
+
+? What does this print?
+```js
+const level = "2";
+switch (level) {
+  case 2:
+    console.log("Number two");
+    break;
+  default:
+    console.log("No match");
+}
+```
+- `Number two`
++ `No match`
+- An error
+> `"2"` is a string and `2` is a number. Strict equality says they aren't equal.

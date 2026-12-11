@@ -50,3 +50,45 @@ expr | product is 48 | product === 48
 expr | quotient is 3 | quotient === 3
 code | Uses operators on a and b | /a\s*\*\s*b/
 output | Prints 16 8 48 3 | 16 8 48 3
+=== quiz
+? What does this print?
+```js
+console.log(2 + 3 * 4);
+```
+- `20`
++ `14`
+- `24`
+> `*` happens before `+`, so it's `2 + 12`.
+
+? What does this print?
+```js
+console.log((2 + 3) * 4);
+```
++ `20`
+- `14`
+- `9`
+> Parentheses run first: `5 * 4` is `20`.
+
+? What does `7 / 2` evaluate to?
+- `3`
++ `3.5`
+- `1`
+> `/` is normal division and keeps the decimal part.
+
+? Which operator means "to the power of"?
+- `^`
+- `*`
++ `**`
+- `^^`
+> `2 ** 3` is `2 * 2 * 2`, which is `8`. In JavaScript `^` means something else entirely.
+
+? What does this print?
+```js
+const a = 10;
+const b = 5;
+console.log(a - b, a * b);
+```
+- `5, 50`
++ `5 50`
+- `a - b a * b`
+> Each expression is calculated, then `console.log` prints the results with a space between them.

@@ -82,3 +82,42 @@ code | Uses includes | /\.includes\s*\(/
 expr | Refuses a duplicate | typeof addTask === 'function' && addTask('Walk the dog') === false && tasks.length === 3
 expr | Adds a new task to the end | addTask('Bake cookies') === true && tasks[tasks.length - 1] === 'Bake cookies'
 output | Prints the expected output | Tasks: 2\ntrue\nfalse\nTasks: 3
+
+=== quiz
+? What does `["sword"].includes("Sword")` return?
+- `true`
++ `false`
+- `0`
+> `includes` compares strings exactly, and `"Sword"` with a capital S is a different string from `"sword"`.
+
+? What does this print?
+```js
+const inventory = [];
+
+function pickUp(item) {
+  if (inventory.includes(item)) {
+    return false;
+  }
+  inventory.push(item);
+  return true;
+}
+
+console.log(pickUp("bow"));
+console.log(pickUp("bow"));
+```
++ `true`, then `false`
+- `true`, then `true`
+- `false`, then `true`
+> The first call adds `"bow"` and returns `true`. The second finds it already there and returns `false`.
+
+? What happens when `return false;` runs inside a function?
+- The next lines still run, then the function returns `false`
++ The function stops right away and gives back `false`
+- The program stops completely
+> `return` ends the function immediately, so the `push` below it is skipped.
+
+? Where does `push` add a new item?
+- At the start of the array
+- In alphabetical order
++ At the end of the array
+> `push` always appends to the end.

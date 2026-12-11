@@ -31,3 +31,28 @@ function loadTheme(storage) {
 === tests
 expr | Round-trips an accepted setting | (()=>{localStorage.clear();saveTheme(localStorage,"light");return loadTheme(localStorage)==="light";})()
 expr | Recovers from malformed and missing records | (()=>{localStorage.clear();if(loadTheme(localStorage)!=="dark")return false;localStorage.setItem("settings","{");return loadTheme(localStorage)==="dark";})()
+
+=== quiz
+? What does `storage.getItem("settings")` return when nothing is stored?
+- `undefined`
+- `"{}"`
++ `null`
+> `getItem` returns a string, or `null` when the key is missing.
+
+? What does `JSON.stringify({ theme: "dark" })` return?
++ `'{"theme":"dark"}'`
+- `{ theme: "dark" }`
+- `"[object Object]"`
+> Storage holds strings, so serialize records with `JSON.stringify` before saving.
+
+? What does `JSON.parse(null)` return?
+- It throws a `SyntaxError`
++ `null`
+- `{}`
+> `null` becomes the text `"null"`, which is valid JSON. Reading `.theme` from the result would then throw, so validate the shape.
+
+? Stored text is `"[1,2]"`. Why can't `loadTheme` just return `JSON.parse(text).theme`?
+- Arrays can't be parsed
++ It parses fine but has the wrong shape, so `theme` is `undefined`
+- `JSON.parse` returns a string
+> Valid JSON can still be the wrong shape. Check that the parsed theme is `"light"` or `"dark"`.

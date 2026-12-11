@@ -27,6 +27,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[slug]">
 
   return (
     <LessonPlayer
+      key={lesson.slug}
       lesson={lesson}
       completed={summary.status === "completed"}
       chapterTitle={chapter.title}

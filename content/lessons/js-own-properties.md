@@ -17,3 +17,33 @@ function readOwn(record, key, fallback) {
 === tests
 expr | Preserves own falsy values | readOwn({a:0},"a",9)===0&&readOwn({a:undefined},"a",9)===undefined
 expr | Does not expose inherited fields | readOwn({},"constructor","missing")==="missing"
+
+=== quiz
+? What does this print?
+```js
+const defaults = { theme: "dark" };
+const settings = Object.create(defaults);
+console.log(settings.theme, Object.hasOwn(settings, "theme"));
+```
+- `undefined false`
+- `dark true`
++ `dark false`
+> `settings.theme` finds the inherited value, but `settings` does not own a `theme` property itself.
+
+? For `const r = { x: undefined };`, what is `Object.hasOwn(r, "x")`?
++ `true`
+- `false`
+- `undefined`
+> The property exists on `r` even though its value is `undefined`. Ownership and value are separate questions.
+
+? Which check is `true` for inherited properties too, so it can't tell own from inherited?
+- `Object.hasOwn(obj, key)`
++ `key in obj`
+- `Object.keys(obj).length`
+> The `in` operator also looks up the prototype chain. `Object.hasOwn` checks only the object itself.
+
+? Why is `record[key] || fallback` the wrong way to read an own value?
+- `||` only works with strings
++ It replaces real values such as `0` or `""` with the fallback
+- It throws when `key` is missing
+> `||` treats every falsy value as missing. Decide with `Object.hasOwn` instead of truthiness.

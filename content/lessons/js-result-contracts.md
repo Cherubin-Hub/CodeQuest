@@ -20,3 +20,37 @@ function parsePort(text) {
 === tests
 expr | Handles valid boundaries | parsePort("1").value===1&&parsePort("65535").value===65535
 expr | Keeps invalid results explicit | ["0","65536"," 80","1e2","2.5"].every(v=>{const r=parsePort(v);return r.ok===false&&r.error==="Invalid port";})
+=== quiz
+? Why give results an `ok` field instead of returning `null` on failure?
+- It uses less memory
++ It separates success, even with a falsy value, from failure
+- `null` can't be returned from functions
+> A discriminant like `ok` makes callers check the outcome explicitly instead of guessing from the value.
+
+? What does this print?
+```js
+console.log(Number(" 80"), Number("1e2"), Number("0x10"));
+```
+- `NaN NaN NaN`
++ `80 100 16`
+- `80 1 0`
+> `Number` accepts whitespace, exponents and hex, so it can't enforce a strict decimal format on its own.
+
+? What does `parseInt("2.5")` return?
++ `2`
+- `2.5`
+- `NaN`
+> `parseInt` stops at the first non-digit and silently accepts the fraction. Validate the whole text first.
+
+? Which text is a valid port?
+- `"0"`
+- `"65536"`
+- `"+80"`
++ `"65535"`
+> Ports run from 1 to 65535 and the contract rejects signs.
+
+? When is throwing still appropriate in a result-object API?
++ For unexpected programming errors, not for expected invalid input
+- Whenever the input is invalid
+- Never; everything must be a result object
+> Expected failures get `{ ok: false }`. Bugs in the program can still throw.

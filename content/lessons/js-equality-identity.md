@@ -17,3 +17,43 @@ function sameEntity(a, b) {
 === tests
 expr | Uses explicit identity fields | sameEntity({id:0},{id:0})&&!sameEntity({id:1},{id:"1"})
 expr | Rejects absent identities | !sameEntity({},{})&&!sameEntity(null,{id:1})&&!sameEntity(1,1)
+=== quiz
+? What does this print?
+```js
+const a = { id: 1 };
+const b = a;
+const c = { id: 1 };
+console.log(a === b, a === c);
+```
+- `true true`
+- `false false`
++ `true false`
+> `b` points at the same object as `a`. `c` is a separate object, so `===` says it is different even with the same fields.
+
+? What does this print?
+```js
+console.log(NaN === NaN, Object.is(NaN, NaN));
+```
+- `false false`
++ `false true`
+- `true true`
+> `===` treats NaN as unequal to itself. `Object.is` reports that both values are NaN.
+
+? What does this print?
+```js
+console.log(0 === -0, Object.is(0, -0));
+```
++ `true false`
+- `false false`
+- `true true`
+> `===` treats signed zeros as equal, while `Object.is` tells them apart.
+
+? What does `({}).id === ({}).id` evaluate to?
+- `false`
++ `true`
+> Both sides are `undefined`, and `undefined === undefined`. That's why two empty objects must not match just by comparing `id`.
+
+? What does `1 === "1"` evaluate to?
+- `true`
++ `false`
+> Strict equality does not convert types. A numeric id and a string id are different keys.

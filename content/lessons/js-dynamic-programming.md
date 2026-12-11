@@ -25,3 +25,36 @@ function minCoins(coins, amount) {
 === tests
 expr | Handles a greedy counterexample | minCoins([1,3,4],6)===2&&minCoins([1,5,10],18)===5
 expr | Distinguishes impossible and zero | minCoins([2],3)===-1&&minCoins([],0)===0&&minCoins([],3)===-1
+=== quiz
+? With coins `[1, 3, 4]` and amount `6`, how many coins does "always take the largest coin" use?
++ `3`
+- `2`
+- `6`
+> Greedy takes 4 + 1 + 1. The best answer is 3 + 3, two coins, which is why greedy alone fails.
+
+? What is `best[0]`, and why?
+- `1`, because one coin is the minimum
++ `0`, because no coins are needed to make zero
+- `Infinity`, because zero is unreachable
+> This base case lets `best[t - coin] + 1` work when a coin equals the total exactly.
+
+? What does this print?
+```js
+console.log(Math.min(Infinity + 1, 3));
+```
+- `Infinity`
+- `NaN`
++ `3`
+> `Infinity + 1` is still `Infinity`, so unreachable totals never win a `Math.min` against a real count.
+
+? With coins `[1, 3, 4]`, `best[5] = 2`, `best[3] = 1` and `best[2] = 2`. What is `best[6]`?
++ `2`
+- `3`
+- `1`
+> Try each coin: best[5]+1 = 3, best[3]+1 = 2, best[2]+1 = 3. The minimum is 2.
+
+? After filling the table, `best[amount]` is still `Infinity`. What should be returned?
+- `Infinity`
++ `-1`
+- `0`
+> Infinity means no combination reached the amount, which the contract reports as -1.

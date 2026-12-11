@@ -44,3 +44,51 @@ expr | square(-3) returns 9 | square(-3) === 9
 expr | isAdult(18) returns true | isAdult(18) === true
 expr | isAdult(16) returns false | isAdult(16) === false
 output | Prints 49 false | 49 false
+=== quiz
+? What does this print?
+```js
+const double = (n) => n * 2;
+console.log(double(4));
+```
+- `4`
++ `8`
+- `undefined`
+> With no braces, the single expression `n * 2` is returned automatically.
+
+? What does this print?
+```js
+const double = (n) => {
+  n * 2;
+};
+console.log(double(4));
+```
+- `8`
++ `undefined`
+- An error
+> With braces, you need an explicit `return`. Without it, the function returns `undefined`.
+
+? Which arrow function returns a greeting?
++ ``const greet = (name) => `Hi, ${name}!`;``
+- ``const greet = (name) => { `Hi, ${name}!` };``
+- ``const greet = name => return `Hi, ${name}!`;``
+> The short form drops both the braces and `return`. Writing `return` without braces is a syntax error.
+
+? What does this print?
+```js
+const isEven = (n) => n % 2 === 0;
+console.log(isEven(7), isEven(10));
+```
+- `true false`
++ `false true`
+- `1 0`
+> The comparison itself is returned: 7 leaves a remainder, 10 doesn't.
+
+? What does this print?
+```js
+const add = (a, b) => a + b;
+console.log(add(2, 5));
+```
+- `25`
++ `7`
+- `a + b`
+> Arrow functions can take several parameters, listed in the parentheses.

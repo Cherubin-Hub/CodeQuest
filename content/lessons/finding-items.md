@@ -61,3 +61,45 @@ code | Uses indexOf | /\.indexOf\(/
 code | Uses join | /\.join\(/
 expr | hasBadge works | typeof hasBadge === 'function' && hasBadge('Helper') === true && hasBadge('Bug Hunter') === true && hasBadge('Ninja') === false
 output | Prints the four results | 2\n-1\ntrue\nBug Hunter / Night Owl / Speedrunner / Helper
+=== quiz
+? What does this print?
+```js
+const tools = ["hammer", "wrench", "laser"];
+console.log(tools.indexOf("wrench"));
+```
+- `2`
++ `1`
+- `true`
+> `indexOf` returns the position, and indexes start at 0.
+
+? What does `indexOf` return when the item isn't in the array?
+- `0`
+- `undefined`
++ `-1`
+> `-1` means "not found". Watch out: `0` is a real index (the first item).
+
+? What does this print?
+```js
+const tools = ["hammer", "wrench"];
+console.log(tools.includes("spoon"), tools.includes("hammer"));
+```
++ `false true`
+- `-1 0`
+- `true true`
+> `includes` answers with a boolean: is the item in the array or not?
+
+? What does this print?
+```js
+const tools = ["hammer", "wrench", "laser"];
+console.log(tools.join(" + "));
+```
+- `[ 'hammer', 'wrench', 'laser' ]`
++ `hammer + wrench + laser`
+- `hammer + wrench + laser +`
+> `join` glues the items into one string, putting the separator only **between** items.
+
+? What does `["a", "b", "c"].join()` give with no argument?
+- `"abc"`
+- `"a b c"`
++ `"a,b,c"`
+> Without an argument, `join` uses a comma with no spaces.

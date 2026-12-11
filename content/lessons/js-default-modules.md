@@ -24,3 +24,28 @@ import upper,{separator as divider} from "./format.js";
 export function joinLabels(a,b){return upper(a)+divider+upper(b);}
 === tests
 expr | Combines default and named imports | entry.joinLabels("tea","coffee")==="TEA | COFFEE"&&entry.joinLabels("a","b")==="A | B"
+
+=== quiz
+? `format.js` has `export default function upper(t) { ... }`. Which import works?
++ `import shout from "./format.js";`
+- `import { shout } from "./format.js";`
+- `import default from "./format.js";`
+> A default import has no braces and can use any local name.
+
+? How do you import a named export `separator` under the local name `sep`?
+- `import sep from "./format.js";`
+- `import { sep = separator } from "./format.js";`
++ `import { separator as sep } from "./format.js";`
+> Named imports are renamed with `as` inside the braces.
+
+? Which line imports both the default and the named export?
+- `import { upper, separator } from "./format.js";`
++ `import upper, { separator } from "./format.js";`
+- `import { default upper }, separator from "./format.js";`
+> The default import comes first without braces, then the named ones in braces.
+
+? What happens with `import { upper } from "./format.js";` when `upper` is only the **default** export?
+- It works the same as a default import
++ A `SyntaxError`: no export named `upper`
+- `upper` is `undefined` but no error
+> The default slot is separate from named exports, even if the function is called `upper`.

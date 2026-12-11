@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CircleX, Lightbulb, Loader2, Play, RotateCcw, Send, Table2, X, Zap } from "lucide-react";
+import { Check, CircleX, Lightbulb, ListChecks, Loader2, Play, RotateCcw, Send, Table2, X, Zap } from "lucide-react";
 import { completeLesson } from "@/app/actions";
 import { Markdown } from "@/components/ui/Markdown";
 import { runCode } from "@/lib/runner/runCode";
@@ -34,6 +34,8 @@ import { extraLanguage } from "@/lib/runner/extraLanguages";
 import type { LessonTest, RunResult } from "@/lib/runner/harness";
 import type { CompleteLessonResult, LessonFull, LessonStatus } from "@/lib/types";
 import { RewardModal } from "./RewardModal";
+import { LessonQuiz } from "./LessonQuiz";
+import { markQuizDone, setSkipQuizzes, useQuizGate } from "@/lib/quizPrefs";
 import { ReactPreview, type ReactPreviewHandle } from "./ReactPreview";
 import { HtmlPreview } from "./HtmlPreview";
 
@@ -120,6 +122,17 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [showHint, setShowHint] = useState(false);
   const [reward, setReward] = useState<CompleteLessonResult | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  // Quiz before the editor (theory + practice lessons with questions). Skipped once taken, or
+  // when the learner turned quizzes off; "Quiz" in the editor bar reopens it.
+  const quiz = lesson.quiz ?? [];
+  const quizGate = useQuizGate(lesson.slug);
+  const [quizDismissed, setQuizDismissed] = useState(false);
+  const [quizForced, setQuizForced] = useState(false);
+  const quizOpen = quiz.length > 0 && (quizForced || (quizGate !== "skip" && !quizDismissed));
+  const closeQuiz = () => {
+    setQuizForced(false);
+    setQuizDismissed(true);
+  };
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
       (isJsLab || isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
@@ -262,6 +275,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        if (quizOpen) return;
         e.preventDefault();
         if (!busy) {
           if (e.shiftKey) void submit();
@@ -271,7 +285,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [busy, run, submit]);
+  }, [busy, run, submit, quizOpen]);
 
   const passedCount = result?.results.filter((r) => r.passed).length ?? 0;
   const isMastery = lesson.kind === "mastery";
@@ -384,9 +398,37 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         </section>
 
         {/* Editor + output */}
-        <section className="flex min-h-[560px] flex-col lg:min-h-0">
+        <section className="relative flex min-h-[560px] flex-col lg:min-h-0">
+          {quizOpen && (
+            <div className="absolute inset-0 z-20 bg-bg">
+              {quizGate === "pending" && !quizForced ? null : (
+                <LessonQuiz
+                  quiz={quiz}
+                  onSkip={closeQuiz}
+                  onAlwaysSkip={() => {
+                    setSkipQuizzes(true);
+                    closeQuiz();
+                  }}
+                  onFinish={() => {
+                    markQuizDone(lesson.slug);
+                    closeQuiz();
+                  }}
+                />
+              )}
+            </div>
+          )}
           <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
             <span className="font-mono text-xs text-muted">{extra ? extra.file : isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isKotlin ? "Kotlin project" : isJava ? "Java project" : isCsharp ? "C# project" : isGo ? "Go project" : isRuby ? "Ruby project" : isLua ? "Lua project" : isNode ? "Node.js project" : "main.js"}</span>
+            <span className="flex items-center gap-1">
+            {quiz.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setQuizForced(true)}
+                className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-muted hover:bg-card hover:text-ink"
+              >
+                <ListChecks size={13} /> Quiz
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -397,6 +439,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             >
               <RotateCcw size={13} /> Reset
             </button>
+            </span>
           </div>
 
           <div className="min-h-[240px] flex-1 overflow-hidden">

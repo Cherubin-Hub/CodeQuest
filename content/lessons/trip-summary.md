@@ -91,3 +91,36 @@ expr | summary holds the trip details | typeof summary === "string" && summary.i
 expr | summary includes the share | summary.includes("Each pays: $146.67")
 code | Uses ${tripName} in the summary | /summary\s*=\s*`[\s\S]*\$\{\s*tripName\s*\}/
 output | Prints the full trip report | Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.\nSubtotal: $400\nTotal with 10% fee: $440\nEach friend pays $146.67\n===== Trip Summary =====\nTrip: Pixel Beach Weekend\nFriends: 3\nCosts: fuel $55, food $85, lodging $260\nFee: $40.00\nTotal: $440.00\nEach pays: $146.67
+=== quiz
+? What does this print?
+```js
+const report = `== Report ==
+Gold: 5`;
+console.log(report);
+```
+- `== Report == Gold: 5` on one line
++ `== Report ==` and `Gold: 5` on two lines
+- An error, strings can't span lines
+> A line break inside backticks becomes part of the string.
+
+? What does this print?
+```js
+const reward = 120.5;
+console.log(`Reward: ${reward.toFixed(2)} gold`);
+```
+- `Reward: 120.5 gold`
++ `Reward: 120.50 gold`
+- `Reward: ${reward.toFixed(2)} gold`
+> Method calls work inside `${ }` too, so the formatted value is inserted.
+
+? Why shouldn't you indent the lines inside a multi-line template literal?
+- Indentation causes a syntax error
++ The spaces would be printed as part of the text
+- Template literals ignore indentation anyway
+> Everything between the backticks is kept, including leading spaces.
+
+? What is the plan for printing the summary card?
++ Build the whole card in one variable, then print it once
+- Use one `console.log` per character
+- Print each variable without labels
+> One template literal held in a variable keeps the card tidy and easy to print.

@@ -62,3 +62,45 @@ code | Uses typeof | /typeof/
 expr | sameType is false | sameType === false
 code | sameType compares two typeof results | /sameType\s*=\s*typeof[\s\S]*===\s*typeof/
 output | Prints the four types and false | number\nstring\nboolean\nundefined\nfalse
+=== quiz
+? What does this print?
+```js
+console.log(typeof "99");
+```
+- `number`
++ `string`
+- `99`
+> The quotes make `"99"` a string, even though it looks like a number.
+
+? What does this print?
+```js
+let loot;
+console.log(typeof loot);
+```
+- `null`
++ `undefined`
+- `object`
+> A variable with no value yet is `undefined`, and so is its type.
+
+? What does `typeof null` give?
+- `"null"`
+- `"undefined"`
++ `"object"`
+> It's a famous old JavaScript quirk: `typeof null` is `"object"`.
+
+? What type of value does `typeof` itself return?
++ Always a string, like `"number"`
+- A boolean
+- The value itself
+> That's why you can compare it: `typeof score === "number"`.
+
+? What does this print?
+```js
+const a = 5;
+const b = "5";
+console.log(typeof a === typeof b);
+```
+- `true`
++ `false`
+- `number`
+> `typeof a` is `"number"` and `typeof b` is `"string"`, which aren't equal.

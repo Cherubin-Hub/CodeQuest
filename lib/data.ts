@@ -207,7 +207,7 @@ export async function getLesson(slug: string): Promise<LessonFull | null> {
   const { data } = await supabase
     .from("lessons")
     .select(
-      "id, slug, title, kind, position, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward, chapter_id, chapters(courses(language, paths(slug)))",
+      "id, slug, title, kind, position, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward, chapter_id, chapters(courses(language, paths(slug)))",
     )
     .eq("slug", slug)
     .maybeSingle();

@@ -17,3 +17,35 @@ function conserved(before, after) {
 }
 === tests
 expr | Accepts rearranged totals and rejects lost value | conserved({a:10,b:2},{a:5,b:7})&&!conserved({a:10},{a:9})&&conserved({},{})
+=== quiz
+? What is an invariant?
++ A property that must stay true across an operation
+- A value that never changes in the program
+- A test that always passes
+> For a transfer, the total of all balances is the same before and after.
+
+? What does this print?
+```js
+console.log(0.1 + 0.2 - 0.3 === 0, Math.abs(0.1 + 0.2 - 0.3) < 1e-9);
+```
++ `false true`
+- `true true`
+- `false false`
+> Floating-point sums can be off by a tiny amount, so totals are compared within a tolerance.
+
+? What does `Object.values({}).reduce((s, v) => s + v, 0)` evaluate to?
+- `undefined`
++ `0`
+- It throws a `TypeError`
+> With an initial value of 0, an empty record totals zero.
+
+? Why aren't example tables enough to prove correctness?
+- They can only test one case
++ They only check the cases you chose, not every possible input
+- Tables can't contain numbers
+> Examples give evidence, not proof. Invariants add a check that applies to every case you run.
+
+? A buggy transfer sends money to the wrong account but keeps the total the same. Which check catches it?
+- The conservation invariant
++ A concrete expected result for that transfer
+> The total is conserved, so the invariant passes. Combining both kinds of checks catches different mistakes.

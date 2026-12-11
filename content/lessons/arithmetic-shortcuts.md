@@ -49,3 +49,50 @@ code | Uses ++ | /\+\+/
 nocode | Doesn't write xp = xp ... | /xp\s*=\s*xp/
 expr | xp is 276 | xp === 276
 output | Prints 276 | 276
+=== quiz
+? Which shortcut means the same as `x = x + 5`?
+- `x =+ 5`
++ `x += 5`
+- `x++ 5`
+> `+=` adds to the variable and stores the result back in it.
+
+? What does this print?
+```js
+let gems = 10;
+gems += 5;
+gems++;
+console.log(gems);
+```
+- `15`
++ `16`
+- `11`
+> `10 + 5` is `15`, then `++` adds one more: `16`.
+
+? What does this print?
+```js
+let power = 3;
+power *= 2;
+power -= 1;
+console.log(power);
+```
++ `5`
+- `4`
+- `6`
+> `3 * 2` is `6`, then `6 - 1` is `5`.
+
+? Which line decreases `lives` by exactly one?
+- `lives -= lives;`
+- `lives = -1;`
++ `lives--;`
+> `lives--` is short for `lives = lives - 1`. The others set `lives` to `0` or `-1`.
+
+? What does this print?
+```js
+let n = 40;
+n /= 4;
+console.log(n);
+```
+- `36`
++ `10`
+- `160`
+> `/=` divides and stores the result: `40 / 4` is `10`.

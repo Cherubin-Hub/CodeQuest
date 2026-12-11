@@ -69,3 +69,48 @@ nocode | Doesn't assign by index | /shop\s*\[[^\]]*\]\s*=[^=]/
 expr | sold holds the removed bomb | Array.isArray(sold) && sold.length === 1 && sold[0] === 'bomb'
 expr | shop is updated correctly | shop.join(',') === 'potion,torch,ether,compass,rope'
 output | Prints sold and shop | [ 'bomb' ]\n[ 'potion', 'torch', 'ether', 'compass', 'rope' ]
+=== quiz
+? What's the big difference between `slice` and `splice`?
+- `splice` makes a copy; `slice` changes the original
++ `splice` changes the original array; `slice` doesn't
+- There is no difference
+> `slice` = take a copy, `splice` = perform surgery on the original.
+
+? What does this print?
+```js
+const deck = ["ace", "king", "joker", "queen"];
+const removed = deck.splice(2, 1);
+console.log(removed, deck);
+```
++ `[ 'joker' ] [ 'ace', 'king', 'queen' ]`
+- `joker [ 'ace', 'king', 'queen' ]`
+- `[ 'joker' ] [ 'ace', 'king', 'joker', 'queen' ]`
+> `splice` removes 1 item at index 2 from the original and returns the removed items **as an array**.
+
+? What does this print?
+```js
+const deck = ["ace", "king"];
+deck.splice(1, 0, "jack");
+console.log(deck);
+```
+- `[ 'ace', 'jack' ]`
++ `[ 'ace', 'jack', 'king' ]`
+- `[ 'jack', 'ace', 'king' ]`
+> A `deleteCount` of `0` removes nothing and just inserts at index 1.
+
+? What does this print?
+```js
+const deck = ["ace", "jack", "king"];
+deck.splice(2, 1, "ten");
+console.log(deck);
+```
+- `[ 'ace', 'jack', 'king', 'ten' ]`
+- `[ 'ace', 'ten', 'king' ]`
++ `[ 'ace', 'jack', 'ten' ]`
+> Removing 1 item at index 2 and inserting `"ten"` there replaces `"king"`.
+
+? What does `splice` return when it removes nothing?
+- `undefined`
+- `-1`
++ An empty array `[]`
+> `splice` always returns an array of the removed items, even if that's none.

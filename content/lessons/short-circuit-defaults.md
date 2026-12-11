@@ -57,3 +57,42 @@ expr | volume keeps 0 | volume === 0
 expr | theme is "dark" | theme === 'dark'
 expr | title is "Rookie" | title === 'Rookie'
 output | Prints 0 dark Rookie | 0 dark Rookie
+=== quiz
+? What does this print?
+```js
+const savedName = "";
+console.log(savedName || "Guest");
+```
+- `""` (an empty line)
++ `Guest`
+- `false`
+> `""` is falsy, so `||` moves on and returns `"Guest"`.
+
+? What does `0 || 10` evaluate to?
+- `0`
++ `10`
+- `true`
+> `||` returns the first truthy value. `0` is falsy, so you get `10`.
+
+? What does `0 ?? 10` evaluate to?
++ `0`
+- `10`
+- `null`
+> `??` only falls back for `null` or `undefined`. `0` is a real value, so it's kept.
+
+? What does this print?
+```js
+let a;
+const b = null;
+console.log(a ?? "A", b ?? "B");
+```
+- `undefined null`
++ `A B`
+- `A null`
+> Both `undefined` and `null` count as missing for `??`, so both fall back.
+
+? A saved score of `0` is a real score. Which line keeps it but defaults to `100` when the score is missing?
+- `const score = savedScore || 100;`
++ `const score = savedScore ?? 100;`
+- `const score = savedScore && 100;`
+> `||` would replace `0` with `100`. `??` only replaces `null` and `undefined`.

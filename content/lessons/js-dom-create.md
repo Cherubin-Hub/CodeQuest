@@ -25,3 +25,28 @@ function renderNames(names) {
 === tests
 expr | Renders literal text and order | (()=>{renderNames(["A","<img>"]);const nodes=[...document.querySelectorAll("#names li")];return nodes.length===2&&nodes[1].textContent==="<img>"&&!document.querySelector("#names img");})()
 expr | Replaces rather than accumulating | (()=>{renderNames(["B"]);if(document.querySelectorAll("li").length!==1)return false;renderNames([]);return document.querySelector("#names").children.length===0;})()
+
+=== quiz
+? After `const li = document.createElement("li");`, where is `li`?
+- At the end of the page
+- Inside the first list
++ Not in the page yet
+> `createElement` only creates a node; you must append it to a parent.
+
+? Why use `textContent` instead of `innerHTML` for a user's name?
++ `innerHTML` parses markup, so text like `<img ...>` could become a real element
+- `textContent` is the only one that works on `li`
+- `innerHTML` can't show text
+> `textContent` keeps user text as literal text, which is safer.
+
+? What does `list.replaceChildren()` with no arguments do?
+- Nothing
++ Removes all of `list`'s children
+- Removes `list` from the page
+> `replaceChildren` replaces the children with whatever you pass, and with nothing it clears them.
+
+? What is a `DocumentFragment` useful for?
+- Deleting several nodes at once
++ Collecting several new nodes and inserting them together
+- Copying the whole page
+> Build items into the fragment, then append it once.

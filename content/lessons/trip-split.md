@@ -81,3 +81,39 @@ expr | shareText is "146.67" | shareText === "146.67"
 code | Checks for a solo trip | /if\s*\(\s*friends\s*===\s*1\s*\)/
 code | Has an else branch | /else/
 output | Prints each friend's share | Welcome to Pixel Beach Weekend! Splitting costs for 3 friends.\nSubtotal: $400\nTotal with 10% fee: $440\nEach friend pays $146.67
+=== quiz
+? What does this print?
+```js
+const share = 100 / 3;
+console.log(share.toFixed(2));
+```
+- `33.333333333333336`
++ `33.33`
+- `33`
+> `toFixed(2)` rounds the number to 2 decimals, perfect for money.
+
+? What does `(146.666).toFixed(2)` give?
+- `"146.66"`
++ `"146.67"`
+- `146.67`
+> `toFixed` rounds (`.666` becomes `.67`) and returns a string.
+
+? What does this print?
+```js
+const players = 1;
+if (players === 1) {
+  console.log("Solo run!");
+} else {
+  console.log("Party mode!");
+}
+```
++ `Solo run!`
+- `Party mode!`
+- Both lines
+> `players === 1` is true, so only the `if` block runs.
+
+? How do you get each friend's share of `total`?
+- `total * friends`
++ `total / friends`
+- `friends / total`
+> Split the total evenly by dividing it by the number of friends.

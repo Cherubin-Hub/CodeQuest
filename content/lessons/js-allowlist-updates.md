@@ -22,3 +22,45 @@ function updatePreferences(current, patch) {
 === tests
 expr | Allows only valid preference updates | (()=>{const a={theme:"dark",pageSize:10,role:"user"},b=updatePreferences(a,{theme:"light",pageSize:20,role:"admin"});return b.theme==="light"&&b.pageSize===20&&b.role==="user"&&a.theme==="dark";})()
 expr | Rejects invalid and prototype-like keys | (()=>{const b=updatePreferences({theme:"dark",pageSize:10},JSON.parse('{"__proto__":{"admin":true},"pageSize":0}'));return b.pageSize===10&&!Object.hasOwn(b,"__proto__")&&b.admin===undefined;})()
+=== quiz
+? What does this print?
+```js
+const current = { theme: "dark", role: "user" };
+const next = Object.assign({}, current, { role: "admin" });
+console.log(next.role);
+```
+- `user`
+- `undefined`
++ `admin`
+> `Object.assign` copies every incoming key, including ones that were never meant to be editable.
+
+? What does this print?
+```js
+const patch = JSON.parse('{"__proto__": {"admin": true}}');
+console.log(Object.hasOwn(patch, "__proto__"));
+const target = {};
+Object.assign(target, patch);
+console.log(target.admin);
+```
++ `true`, then `true`
+- `false`, then `undefined`
+- `true`, then `undefined`
+> `JSON.parse` creates an own `__proto__` key. Copying it with assignment changes the target's prototype.
+
+? Which approach is strongest for accepting updates?
+- Copy everything except `__proto__`
+- Copy everything, then delete `role`
++ Read only the known allowed fields and validate each value
+> Blocking individual keys misses whatever you didn't think of. An exact schema accepts only what you intend.
+
+? Which `pageSize` value should be ignored?
+- `1`
+- `100`
++ `"20"`
+- `50`
+> The rule is an integer from 1 to 100. The string `"20"` is not a number, so it is invalid.
+
+? Does a client-side allowlist protect a user's `role` from being changed?
+- Yes, the field is ignored
++ No, the server must also enforce authorization
+> Anyone can send requests directly. The allowlist is a good habit, not a security boundary.

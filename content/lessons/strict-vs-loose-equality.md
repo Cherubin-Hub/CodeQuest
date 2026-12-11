@@ -53,3 +53,33 @@ expr | looseMatch is true | looseMatch === true
 expr | strictMatch is false | strictMatch === false
 expr | isDifferent is true | isDifferent === true
 output | Prints true false true | true false true
+=== quiz
+? What does `7 === "7"` evaluate to?
+- `true`
++ `false`
+> `===` checks value **and** type. A number and a string are different types.
+
+? What does `7 == "7"` evaluate to?
++ `true`
+- `false`
+> `==` converts `"7"` to the number 7 first, then compares.
+
+? What does this print?
+```js
+console.log(0 == "", 0 === "");
+```
+- `false false`
+- `true true`
++ `true false`
+> Loose `==` converts `""` to `0`, so they match. Strict `===` sees a number and a string.
+
+? What does `7 !== "7"` evaluate to?
+- `false`
++ `true`
+> Strict "not equal": the types differ, so they are not equal.
+
+? Which operator should you use by default to compare values?
+- `==`
+- `=`
++ `===`
+> `===` compares exactly what you wrote, without hidden conversions.

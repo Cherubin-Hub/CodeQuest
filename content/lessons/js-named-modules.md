@@ -23,3 +23,28 @@ import {centsToText} from "./money.js";
 export function receipt(cents){return "Total: "+centsToText(cents);}
 === tests
 expr | Connects exported functions | entry.receipt(125)==="Total: $1.25"&&entry.receipt(0)==="Total: $0.00"
+
+=== quiz
+? `money.js` has `export function centsToText(c) { ... }`. Which import works?
+- `import centsToText from "./money.js";`
++ `import { centsToText } from "./money.js";`
+- `import { CentsToText } from "./money.js";`
+> Named exports are imported with braces, using the exact exported name.
+
+? A relative path like `"./money.js"` is resolved from…
+- The project root
++ The folder of the file that has the `import`
+- The folder where Node was started
+> Relative imports are relative to the importing file.
+
+? What does `(1234 / 100).toFixed(2)` return?
+- `12.34`
++ `"12.34"`
+- `"1234.00"`
+> `toFixed` returns a **string** with exactly that many decimals.
+
+? What does `(12.5).toFixed(2)` return?
++ `"12.50"`
+- `"12.5"`
+- `"13.00"`
+> `toFixed(2)` pads to two decimals.

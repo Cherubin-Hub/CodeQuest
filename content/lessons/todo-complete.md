@@ -116,3 +116,45 @@ code | Uses indexOf and splice | /\.indexOf\s*\([\s\S]*\.splice\s*\(/
 expr | Moves a task from tasks to done | typeof completeTask === 'function' && completeTask('Water plants') === true && !tasks.includes('Water plants') && done[done.length - 1] === 'Water plants'
 expr | Returns false for a missing task | completeTask('Take a nap') === false && !done.includes('Take a nap')
 output | Prints the expected output | Tasks: 2\ntrue\nfalse\nTasks: 3\ntrue\nfalse\n[ 'Buy milk' ]
+
+=== quiz
+? What does `["a", "b"].indexOf("z")` return?
+- `undefined`
+- `0`
++ `-1`
+- `false`
+> `indexOf` returns `-1` when the item is not in the array.
+
+? What does `list.splice(2, 1)` do?
+- Removes 2 items starting at index 1
++ Removes 1 item at index 2
+- Returns a copy of the item at index 2 and leaves `list` unchanged
+> The first argument is the start index; the second is how many items to remove. `splice` changes the array.
+
+? What does this print?
+```js
+const list = ["a", "b", "c"];
+list.splice(1, 1);
+console.log(list);
+```
+- `[ 'b' ]`
+- `[ 'a', 'b' ]`
++ `[ 'a', 'c' ]`
+> Index 1 holds `"b"`, and that single item is removed.
+
+? Why check `pos !== -1` before splicing? What does this print?
+```js
+const list = ["a", "b", "c"];
+list.splice(list.indexOf("z"), 1);
+console.log(list);
+```
+- `[ 'a', 'b', 'c' ]`
++ `[ 'a', 'b' ]`
+- `[ 'b', 'c' ]`
+> `indexOf` gives `-1`, and `splice(-1, 1)` removes the **last** item. That is why you check for `-1` first.
+
+? To move a finished task into `done`, which pair of steps is right?
+- `done.splice(task)` and `tasks.push(task)`
++ `tasks.splice(index, 1)` and `done.push(task)`
+- `tasks.push(task)` and `done.indexOf(task)`
+> Remove the task from `tasks` with `splice`, then add it to `done` with `push`.

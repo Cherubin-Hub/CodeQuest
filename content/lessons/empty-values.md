@@ -49,3 +49,41 @@ expr | secretLevel is undefined | secretLevel === undefined
 code | currentPet starts as null | /currentPet\s*=\s*null/
 expr | currentPet ends as "Dragon" | currentPet === 'Dragon'
 output | Prints undefined null, then Dragon | undefined null\nDragon
+=== quiz
+? What does this print?
+```js
+let nextQuest;
+console.log(nextQuest);
+```
+- `null`
++ `undefined`
+- An error
+> A variable that's declared but never assigned holds `undefined` automatically.
+
+? Which value means "intentionally empty", set by you on purpose?
++ `null`
+- `undefined`
+- `0`
+> You assign `null` yourself to say "there's nothing here, on purpose".
+
+? What does this print?
+```js
+let pet = null;
+pet = "Cat";
+console.log(pet);
+```
+- `null`
+- `null Cat`
++ `Cat`
+> `null` was only the starting value. Reassigning `pet` replaces it with `"Cat"`.
+
+? What does this print?
+```js
+let a;
+let b = null;
+console.log(a, b);
+```
+- `null null`
++ `undefined null`
+- `undefined undefined`
+> `a` was never given a value, so it's `undefined`. `b` was set to `null` on purpose.

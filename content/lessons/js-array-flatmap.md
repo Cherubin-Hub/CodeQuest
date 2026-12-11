@@ -16,3 +16,28 @@ function expandOrders(orders) {
 }
 === tests
 expr | Expands grouped records in order | JSON.stringify(expandOrders([{id:1,items:["a","b"]},{id:2,items:[]},{id:3,items:["c"]}]))==='[{"orderId":1,"item":"a"},{"orderId":1,"item":"b"},{"orderId":3,"item":"c"}]'
+
+=== quiz
+? What does `[[1, 2], [3]].flatMap(x => x)` return?
+- `[ [ 1, 2 ], [ 3 ] ]`
++ `[ 1, 2, 3 ]`
+- `[ 1, 2 ]`
+> `flatMap` maps, then flattens one level.
+
+? What does `[1, 2, 3].flatMap(n => n % 2 ? [n] : [])` return?
+- `[ [ 1 ], [], [ 3 ] ]`
++ `[ 1, 3 ]`
+- `[ 2 ]`
+> Returning `[]` drops an item and `[n]` keeps it, so the callback can produce zero or one result.
+
+? What does `[[1, [2]]].flatMap(x => x)` return?
+- `[ 1, 2 ]`
++ `[ 1, [ 2 ] ]`
+- `[ [ 1, [ 2 ] ] ]`
+> `flatMap` flattens only one level, not arbitrary depth.
+
+? What is the difference between `map` and `flatMap` with `o => o.items`?
++ `map` gives an array of arrays; `flatMap` gives one flat array of items
+- They give the same result
+- `flatMap` sorts the items
+> `map` keeps one result per order; `flatMap` spreads each returned array into the output.

@@ -54,3 +54,42 @@ expr | glued is the string "204" | glued === '204'
 expr | total is the number 24 | total === 24
 expr | discounted is 15 and vipBonus is 2 | discounted === 15 && vipBonus === 2
 output | Prints 204 24 15 2 | 204 24 15 2
+=== quiz
+? What does this print?
+```js
+console.log("5" + 1);
+```
+- `6`
++ `51`
+- An error
+> `+` prefers strings: if either side is a string, it joins them.
+
+? What does this print?
+```js
+console.log("5" - 1);
+```
++ `4`
+- `51`
+- `"5-1"`
+> `-` only works on numbers, so `"5"` is converted to `5` first.
+
+? What does `true + 1` evaluate to?
+- `"true1"`
+- `1`
++ `2`
+> In math, `true` becomes `1` and `false` becomes `0`.
+
+? What does this print?
+```js
+console.log("3" * "4");
+```
+- `34`
++ `12`
+- `NaN`
+> `*` converts both strings to numbers, then multiplies.
+
+? `typed` holds `"5"`. Which line reliably prints `6`?
+- `console.log(typed + 1);`
++ `console.log(Number(typed) + 1);`
+- `console.log("typed" + 1);`
+> Converting explicitly with `Number()` makes `+` do real addition.

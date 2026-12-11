@@ -21,3 +21,28 @@ function setSelected(selected) {
 === tests
 expr | Keeps visual and accessible state aligned | (()=>{setSelected(true);const b=document.querySelector("#choice");return b.classList.contains("selected")&&b.classList.contains("base")&&b.getAttribute("aria-pressed")==="true";})()
 expr | Can return to the off state | (()=>{setSelected(false);const b=document.querySelector("#choice");return !b.classList.contains("selected")&&b.getAttribute("aria-pressed")==="false";})()
+
+=== quiz
+? An element has `class="choice"`. What happens with `el.className = "selected";`?
+- It now has both `choice` and `selected`
++ `choice` is replaced; only `selected` remains
+- Nothing changes
+> Assigning `className` replaces all classes. `classList` adds or removes one without touching others.
+
+? What does `el.classList.toggle("selected", false)` do?
++ Makes sure `selected` is removed
+- Flips `selected` on or off
+- Adds `selected`
+> The second argument forces the state: `true` adds, `false` removes.
+
+? What type is an attribute's value, such as `aria-pressed`?
+- A boolean
++ A string, such as `"true"` or `"false"`
+- A number
+> Attributes are strings, so set `"true"` or `"false"` explicitly, e.g. with `String(selected)`.
+
+? Why set `aria-pressed` as well as a CSS class?
+- CSS classes don't work on buttons
++ Assistive technology can announce the state, not just show a color change
+- It's needed for `classList` to work
+> Appearance alone shouldn't be the only sign that a control changed.

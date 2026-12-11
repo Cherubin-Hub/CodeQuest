@@ -20,3 +20,28 @@ function namesOf(players) {
 code | Uses map to transform the records | /[.]map[(]/
 expr | Extracts ordered names | JSON.stringify(namesOf([{name:"B"},{name:"A"}])) === '["B","A"]'
 expr | Handles an empty list | Array.isArray(namesOf([])) && namesOf([]).length === 0
+
+=== quiz
+? What does `[1, 2, 3].map(n => n * 2)` return?
+- `6`
++ `[ 2, 4, 6 ]`
+- `[ 1, 2, 3 ]`
+> `map` returns a new array with one result per item.
+
+? What does `[1, 2].map(n => { n * 2 })` return?
+- `[ 2, 4 ]`
++ `[ undefined, undefined ]`
+- `[]`
+> With curly braces the arrow has a block body, which needs an explicit `return`.
+
+? Which callback correctly returns each player's name?
+- `p => { p.name }`
++ `p => p.name`
+- `p => { name: p.name }`
+> A concise arrow returns its expression. The block versions return `undefined`.
+
+? What does `[].map(n => n * 2)` return?
++ `[]`
+- `undefined`
+- An error is thrown
+> Mapping an empty array gives a new empty array.

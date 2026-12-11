@@ -20,3 +20,28 @@ function sumOwnValues(record) {
 === tests
 expr | Sums own fields | sumOwnValues({a:3,b:7})===10&&sumOwnValues({})===0
 expr | Ignores inherited fields | (()=>{const r=Object.create({hidden:100});r.own=2;return sumOwnValues(r)===2;})()
+
+=== quiz
+? What does `Object.entries({ a: 1, b: 2 })` return?
+- `[ 'a', 'b' ]`
++ `[ [ 'a', 1 ], [ 'b', 2 ] ]`
+- `{ a: 1, b: 2 }`
+> `entries` gives an array of `[key, value]` pairs.
+
+? What does `Object.values({ a: 1, b: 2 })` return?
+- `[ 'a', 'b' ]`
+- `3`
++ `[ 1, 2 ]`
+> `values` returns just the values, in property order.
+
+? `child` owns `own` and inherits `inh`. Which statement is true?
+- Both `for...in` and `Object.keys(child)` see only `own`
++ `for...in` sees `own` and `inh`, while `Object.keys(child)` sees only `own`
+- `Object.keys(child)` sees both, `for...in` sees only `own`
+> `for...in` walks inherited enumerable properties. `Object.keys`, `values` and `entries` list only own ones.
+
+? Which loop correctly destructures each pair?
+- `for (const key, value of Object.entries(obj))`
++ `for (const [key, value] of Object.entries(obj))`
+- `for (const {key, value} of Object.entries(obj))`
+> Each entry is a two-item array, so use array destructuring `[key, value]`.

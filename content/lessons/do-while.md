@@ -55,3 +55,52 @@ do {
 code | Uses a do...while loop | /do\s*\{[\s\S]*\}\s*while\s*\(/
 expr | Shield ends at 100 | shield === 100
 output | Prints the charging steps | Shield: 25%\nShield: 50%\nShield: 75%\nShield: 100%
+=== quiz
+? What's the key difference between `do...while` and `while`?
+- `do...while` checks the condition before each round
++ `do...while` always runs its body at least once
+- `do...while` can't use variables
+> It runs the body first and checks the condition after, so the minimum is one round.
+
+? What does this print?
+```js
+let lives = 0;
+do {
+  console.log("Game over!");
+} while (lives > 0);
+```
+- Nothing
++ `Game over!` once
+- `Game over!` forever
+> The body runs once before the condition is checked. `lives > 0` is false, so it stops.
+
+? What does this print?
+```js
+let lives = 0;
+while (lives > 0) {
+  console.log("Game over!");
+}
+```
++ Nothing
+- `Game over!` once
+- `Game over!` forever
+> A `while` loop checks first. The condition is false, so the body never runs.
+
+? What does this print?
+```js
+let n = 0;
+do {
+  n += 3;
+  console.log(n);
+} while (n < 9);
+```
+- `0`, `3`, `6`
+- `3`, `6`
++ `3`, `6`, `9`
+> After printing `9`, the check `9 < 9` is false, so the loop ends.
+
+? Which is the correct ending of a `do...while` loop?
+- `} while (x < 5)`, with nothing after it
++ `} while (x < 5);`
+- `} while x < 5;`
+> The condition needs parentheses, and you should end the statement with a semicolon.

@@ -19,3 +19,28 @@ function inspectTasks(tasks) {
 === tests
 expr | Finds first open task and urgency | (() => { const r=inspectTasks([{id:1,done:true},{id:2,done:false,urgent:true},{id:3,done:false}]); return r.firstOpen.id===2 && r.hasUrgent && !r.allDone; })()
 expr | Handles empty and completed lists | inspectTasks([]).firstOpen===null && !inspectTasks([]).allDone && inspectTasks([{done:true}]).allDone
+
+=== quiz
+? What does `[1, 2, 3].find(n => n > 5)` return?
+- `null`
+- `-1`
++ `undefined`
+> `find` returns `undefined` when nothing matches, so add your own fallback if you need `null`.
+
+? What does `[1, 2, 3].find(n => n > 1)` return?
++ `2`
+- `[ 2, 3 ]`
+- `true`
+> `find` returns the first matching item itself.
+
+? What does `[].every(x => x > 0)` return?
+- `false`
++ `true`
+- `undefined`
+> An empty array has no counterexample, so `every` is `true`. Add a length check if you need at least one item.
+
+? What does `[1, 2].some(n => n > 1)` return?
++ `true`
+- `false`
+- `2`
+> `some` returns a boolean: `true` if at least one item matches.

@@ -23,3 +23,34 @@ function readQuantity() {
 === tests
 expr | Reads live valid values including zero | (()=>{const i=document.querySelector("#quantity");i.value=" 12 ";if(readQuantity()!==12)return false;i.value="0";return readQuantity()===0;})()
 expr | Rejects invalid or blank values | (()=>{const i=document.querySelector("#quantity");return [""," ","-1","2.5","oops"].every(v=>{i.value=v;return readQuantity()===null;});})()
+
+=== quiz
+? What type is `input.value` for `<input type="number">`?
+- A number
++ A string
+- Either, depending on what was typed
+> Input values are strings; you must convert explicitly.
+
+? What does `Number("")` return?
++ `0`
+- `NaN`
+- `null`
+> An empty string converts to `0`, so check for blank text before converting.
+
+? What does `Number("3a")` return?
+- `3`
++ `NaN`
+- `"3a"`
+> `Number` needs the whole string to be numeric, otherwise it gives `NaN`.
+
+? Which check rejects `2.5` but accepts `4`?
+- `Number.isFinite(n)`
+- `n >= 0`
++ `Number.isInteger(n)`
+> `Number.isInteger` is true only for whole numbers.
+
+? Which gives what the user typed right now?
+- `input.getAttribute("value")`
++ `input.value`
+- `input.defaultValue`
+> The `value` property is live. The `value` attribute (and `defaultValue`) is only the initial value from the HTML.

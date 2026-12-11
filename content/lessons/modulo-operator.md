@@ -41,3 +41,37 @@ expr | hours is 2 | hours === 2
 expr | minutes is 15 | minutes === 15
 code | Uses the % operator | /%\s*60/
 output | Prints 2h 15m | 2h 15m
+=== quiz
+? What does `10 % 3` evaluate to?
+- `3`
++ `1`
+- `3.33`
+> `%` gives the remainder: 10 = 3 × 3 + 1, so the remainder is `1`.
+
+? What does `12 % 4` evaluate to?
++ `0`
+- `3`
+- `4`
+> 4 divides 12 evenly, so there's nothing left over.
+
+? What does `7 % 10` evaluate to?
+- `0`
+- `3`
++ `7`
+> 10 fits into 7 zero times, so all of 7 is left over.
+
+? Which expression is `true` when `n` is even?
+- `n / 2 === 0`
++ `n % 2 === 0`
+- `n % 2 === 1`
+> Even numbers leave no remainder when divided by 2.
+
+? What does this print?
+```js
+const total = 150;
+console.log(Math.floor(total / 60), total % 60);
+```
+- `2.5 30`
++ `2 30`
+- `2 0`
+> 150 minutes is 2 full hours (`Math.floor` drops the .5), with 30 minutes left over.

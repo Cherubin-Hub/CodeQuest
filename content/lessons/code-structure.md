@@ -44,3 +44,31 @@ nocode | No capitalised console.Log | /console\.Log/
 nocode | One statement per line | /;[ \t]*console/
 code | Every statement ends with a semicolon | /^(\s*console\.log\([^\n]*\);\s*)+$/
 output | Prints the three lines | Level 1\nPlayer: Nova\nCoins: 50
+=== quiz
+? In what order do the statements of a program run?
++ Top to bottom, one after another
+- Bottom to top
+- All at the same time
+- Shortest line first
+> Statements run in order, from the first line to the last.
+
+? Why does this line crash?
+```js
+console.Log("Hi!");
+```
+- The text needs single quotes
+- It is missing a semicolon
++ JavaScript is case sensitive, and `console.Log` doesn't exist
+> Only the lowercase `console.log` exists. A capital `L` makes it a different name, so you get a `TypeError`.
+
+? Which habit makes code easiest to read?
+- Put as many statements as possible on one line
++ One statement per line, each ending with `;`
+- Leave out every semicolon
+> One statement per line keeps code readable, and ending each with `;` avoids surprises.
+
+? What does the semicolon in `console.log("Ready");` mark?
+- The start of a comment
++ The end of a statement
+- A line break in the output
+> Like a full stop at the end of a sentence, `;` ends a statement.

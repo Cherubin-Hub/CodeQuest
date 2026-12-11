@@ -25,3 +25,34 @@ function cleanList(text) {
 === tests
 expr | Cleans words without inventing entries | cleanList(" tea, ,coffee ,milk ")==="tea / coffee / milk"
 expr | Handles empty input | cleanList("")===""&&cleanList(",,")===""
+
+=== quiz
+? What does `"a, b".split(",")` return?
+- `[ 'a', 'b' ]`
++ `[ 'a', ' b' ]`
+- `[ 'a,', ' b' ]`
+> Splitting on `","` only removes the comma. The space before `b` stays, which is why you `trim` each item.
+
+? What does `"a,,b".split(",")` return?
+- `[ 'a', 'b' ]`
+- `[ 'a', ',', 'b' ]`
++ `[ 'a', '', 'b' ]`
+> There is nothing between the two commas, so you get an empty string in the middle.
+
+? What does `"".split(",")` return?
+- `[]`
++ `[ '' ]`
+- `''`
+> Splitting an empty string gives an array with one empty string, so empty input still needs filtering.
+
+? What does `["tea", "milk"].join(" / ")` return?
++ `"tea / milk"`
+- `"tea/milk"`
+- `[ 'tea / milk' ]`
+> `join` places the separator exactly as written between items and returns one string.
+
+? What does `[].join(" / ")` return?
+- `" / "`
+- `undefined`
++ `""`
+> Joining an empty array gives an empty string, since there are no items to put separators between.

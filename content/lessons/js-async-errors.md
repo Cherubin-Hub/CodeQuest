@@ -27,3 +27,40 @@ async function loadWithFallback(load, fallback, cleanup) {
 === tests
 expr | Preserves a falsy successful value | await (async()=>{let n=0;const r=await loadWithFallback(async()=>0,9,()=>n++);return r===0&&n===1;})()
 expr | Recovers and always cleans up | await (async()=>{let n=0;const r=await loadWithFallback(async()=>{throw new Error("x");},"cached",()=>n++);return r==="cached"&&n===1;})()
+
+=== quiz
+? What happens at `await` when the Promise rejects?
++ The rejection is thrown as an error at that line
+- `await` returns `undefined`
+- Nothing; the error is ignored
+> That's why `try/catch` around an `await` can recover from rejections.
+
+? What does this print?
+```js
+async function load() {
+  try {
+    return await Promise.reject(new Error("x"));
+  } catch {
+    return "fallback";
+  } finally {
+    console.log("cleanup");
+  }
+}
+console.log(await load());
+```
+- `fallback`
++ `cleanup`, then `fallback`
+- `fallback`, then `cleanup`
+> `finally` runs before the function actually finishes, so `cleanup` prints first.
+
+? Inside `try`, why is `return await load()` safer than `return load()`?
+- It's shorter
++ Without `await`, a rejection escapes the `try`, so `catch` never runs
+- `return load()` returns `undefined`
+> The error must be thrown inside `try` to be caught there.
+
+? Why avoid catching an error and returning nothing?
+- It's a syntax error
++ Callers can't tell a missing value from a failed service
+- `catch` blocks must rethrow
+> Return a deliberate fallback or let the error reach the caller.

@@ -54,3 +54,51 @@ code | Uses a function expression | /const\s+xpForLevel\s*=\s*function/
 expr | xpForLevel(3) returns 90 | xpForLevel(3) === 90
 expr | Works for other levels | xpForLevel(1) === 10 && xpForLevel(10) === 1000
 output | Prints both results | 90\n250
+=== quiz
+? What is a function expression?
+- A function with no body
++ A function created and stored in a variable
+- A function that can only return numbers
+> For example `const greet = function () { ... };` stores the function in `greet`.
+
+? What does this print?
+```js
+const brew = function (cups) {
+  return `Brewing ${cups} cups`;
+};
+console.log(brew(2));
+```
++ `Brewing 2 cups`
+- `Brewing cups cups`
+- `undefined`
+> You call it with the variable name, just like a declared function.
+
+? What happens when this runs?
+```js
+sayBye();
+const sayBye = function () {
+  console.log("Bye!");
+};
+```
+- It prints `Bye!`
++ It throws a `ReferenceError`
+- It prints nothing and keeps going
+> A function expression only exists once its line has run, so calling it earlier fails.
+
+? What does this print?
+```js
+sayHi();
+function sayHi() {
+  console.log("Hi!");
+}
+```
+- A `ReferenceError`
++ `Hi!`
+- Nothing
+> Function declarations are hoisted: JavaScript knows about them before running your code.
+
+? Which function expression returns `level * 2`?
+- `const twice = function (level) { level * 2 };`
++ `const twice = function (level) { return level * 2; };`
+- `const twice = function { return level * 2; };`
+> A function body with braces needs `return` to send a value back, and the parameter goes in `( )`.

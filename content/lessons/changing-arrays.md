@@ -56,3 +56,37 @@ expr | Last item is pear | snacks.length === 3 && snacks[2] === 'pear'
 code | Uses snacks.length - 1 | /snacks\[\s*snacks\.length\s*-\s*1\s*\]/
 nocode | Doesn't reassign the whole array | /^\s*snacks\s*=[^=]/m
 output | Prints the updated array | [ 'chips', 'brownie', 'pear' ]
+=== quiz
+? What does this print?
+```js
+const party = ["Knight", "Mage", "Thief"];
+party[2] = "Archer";
+console.log(party);
+```
+- `[ 'Knight', 'Archer', 'Thief' ]`
++ `[ 'Knight', 'Mage', 'Archer' ]`
+- `[ 'Knight', 'Mage', 'Thief', 'Archer' ]`
+> Assigning to index 2 replaces the third item.
+
+? `party` was declared with `const`. Which line throws an error?
+- `party[0] = "Paladin";`
++ `party = ["Bard"];`
+- `party[party.length - 1] = "Ranger";`
+> `const` stops the variable from pointing to a different array, but its items can still change.
+
+? Which line replaces the **last** item of `party`, however long it is?
+- `party[party.length] = "Ranger";`
++ `party[party.length - 1] = "Ranger";`
+- `party[last] = "Ranger";`
+> The last index is `length - 1`. Using `party.length` would add a new item instead.
+
+? What does this print?
+```js
+const scores = [5, 8, 2];
+scores[0] = scores[0] + 10;
+console.log(scores);
+```
++ `[ 15, 8, 2 ]`
+- `[ 5, 8, 2 ]`
+- `[ 510, 8, 2 ]`
+> `scores[0]` is the number 5, so `5 + 10` is stored back at index 0.

@@ -62,3 +62,45 @@ console.log(levels[10]);
 code | Uses length - 1 for the last item | /levels\[\s*levels\.length\s*-\s*1\s*\]/
 expr | lastLevel is Volcano | lastLevel === 'Volcano'
 output | Prints the four values | Forest\nCastle\nVolcano\nundefined
+=== quiz
+? What is the index of the **first** item in an array?
++ `0`
+- `1`
+- `-1`
+> Array indexes start counting at 0.
+
+? What does this print?
+```js
+const quests = ["Key", "Gate", "Boss"];
+console.log(quests[1]);
+```
+- `Key`
++ `Gate`
+- `Boss`
+> Index 1 is the second item, because counting starts at 0.
+
+? Which expression always gives the **last** item of `arr`?
+- `arr[arr.length]`
++ `arr[arr.length - 1]`
+- `arr[-1]`
+> The last index is `length - 1`. `arr[arr.length]` is one past the end, and `arr[-1]` is `undefined` too.
+
+? What does this print?
+```js
+const colors = ["red", "green"];
+console.log(colors[5]);
+```
+- An error
+- `green`
++ `undefined`
+> Asking for an index that doesn't exist doesn't crash. You just get `undefined`.
+
+? What does this print?
+```js
+const nums = [10, 20, 30, 40];
+console.log(nums[nums.length - 1], nums.length);
+```
+- `30 4`
++ `40 4`
+- `40 3`
+> `length` is 4, so the last index is 3, which holds `40`.

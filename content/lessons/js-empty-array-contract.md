@@ -24,3 +24,28 @@ function average(numbers) {
 === tests
 expr | Defines empty and singleton results | average([])===null&&average([7])===7
 expr | Handles zero and negative averages | average([-2,2])===0&&average([2,4,9])===5
+
+=== quiz
+? What does `0 / 0` give in JavaScript?
+- `0`
+- An error is thrown
++ `NaN`
+> Dividing zero by zero is not a number, so JavaScript returns `NaN` instead of throwing.
+
+? Why return `null` (not `0`) for an empty array?
++ `0` is a real average, e.g. for `[-2, 2]`, so it can't also mean "no values"
+- `null` is a number
+- Returning `0` throws an error
+> `null` clearly signals "no average exists" and keeps `0` meaning a real average.
+
+? Where should the empty-array check go?
+- After dividing by `numbers.length`
++ At the start, before any division
+- Inside the loop
+> Return early before the division so the `0 / 0` case never happens.
+
+? What is the average of `[1, 2, 6]`?
+- `9`
++ `3`
+- `2`
+> The sum is `9`, and `9 / 3` is `3`.

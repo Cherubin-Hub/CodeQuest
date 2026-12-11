@@ -35,3 +35,37 @@ function createQueue() {
 nocode | Avoids shifting the backing array | /[.]shift[(]/
 expr | Preserves FIFO and counts falsy values | (()=>{const q=createQueue();q.enqueue(0);q.enqueue(undefined);q.enqueue(3);return q.size()===3&&q.dequeue()===0&&q.size()===2&&q.dequeue()===undefined&&q.dequeue()===3&&q.size()===0;})()
 expr | Can be reused after draining | (()=>{const q=createQueue();q.enqueue(1);q.dequeue();q.enqueue(2);return q.dequeue()===2&&q.dequeue()===undefined;})()
+=== quiz
+? What does this print?
+```js
+const a = [1, 2, 3];
+console.log(a.pop(), a.shift(), a);
+```
+- `1 3 [ 2 ]`
+- `3 2 [ 1 ]`
++ `3 1 [ 2 ]`
+> `pop` removes the last item (stack order), `shift` removes the first (queue order).
+
+? Why avoid `shift` in a busy queue?
+- It returns items in the wrong order
++ It may move every remaining element on each call
+- It does not work on arrays with `undefined`
+> Removing from the front can reindex the whole array. A head index just moves a pointer.
+
+? The backing array has 5 slots and `head` is `2`. How many values are still queued?
+- `2`
+- `5`
++ `3`
+> The queued values sit from index `head` to the end, so the size is `items.length - head`.
+
+? Why can't `dequeue` check emptiness with `if (!items[head])`?
++ `0` and `undefined` are valid queued values
+- `items[head]` throws when out of range
+- It works, but is slower
+> A falsy check confuses real falsy values with "nothing left". Compare the head with the length instead.
+
+? Why reset the backing array once the queue drains?
++ So consumed slots and old references don't pile up forever
+- `push` stops working after many dequeues
+- To change the queue into a stack
+> Without a reset, the array keeps growing as items pass through, even though the queue is empty.

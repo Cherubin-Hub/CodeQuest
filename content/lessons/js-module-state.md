@@ -30,3 +30,28 @@ export {increment as next} from "./counter.js";
 import {next as first} from "./first.js";import {next as second} from "./second.js";export function pair(){return [first(),second()];}
 === tests
 expr | Shares state across imports without re-evaluation | entry.pair().join()==="1,2"&&entry.pair().join()==="3,4"
+
+=== quiz
+? Two files both import `increment` from `counter.js`, which keeps `let n = 0` at the top. How many times does `counter.js` run?
++ Once; both importers share the same module
+- Once per importing file
+- Every time `increment()` is called
+> Modules are evaluated once per loader and cached, so the module-level state is shared.
+
+? `first.js` and `second.js` both re-export `counter.js`'s `increment` as `next`. What does `[first.next(), second.next(), first.next()]` give on a fresh run?
+- `[ 1, 1, 2 ]`
++ `[ 1, 2, 3 ]`
+- `[ 1, 1, 1 ]`
+> Both names point to the same function and the same `n`, so the count continues.
+
+? When should you use a factory instead of module-level state?
+- Never; module state is always better
++ When each caller needs its own independent instance
+- When the module is imported only once
+> Shared module state couples all importers. A factory gives each caller its own state.
+
+? Which re-exports `increment` under the name `next`?
+- `export increment as next;`
++ `export { increment as next } from "./counter.js";`
+- `import { next } from "./counter.js";`
+> `export { ... as ... } from` re-exports an import under a new name.

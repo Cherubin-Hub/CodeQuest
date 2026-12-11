@@ -56,7 +56,53 @@ export type Lesson = {
   /** SQL lessons: script that builds the starting database before each run. */
   setup: string;
   tests: LessonTest[];
+  /** Up to 5 multiple-choice questions shown before the code editor (theory + practice lessons). */
+  quiz: QuizQuestion[];
 };
+
+export type QuizQuestion = { question: string; choices: string[]; answer: number; explain: string };
+
+/**
+ * Parses a lesson's `=== quiz` section:
+ *
+ *   ? What does typeof "5" return?   (markdown; may continue on the next lines, code fences allowed)
+ *   - "number"                       (wrong choice)
+ *   + "string"                       (the one right choice)
+ *   > Quotes make a string.          (optional explanation shown after answering)
+ */
+export function parseQuiz(slug: string, text: string): QuizQuestion[] {
+  const out: (QuizQuestion & { right: number })[] = [];
+  let cur: (QuizQuestion & { right: number }) | null = null;
+  let fence = false;
+  for (const line of text.split("\n")) {
+    if (!fence && line.startsWith("? ")) {
+      cur = { question: line.slice(2), choices: [], answer: -1, explain: "", right: 0 };
+      out.push(cur);
+      continue;
+    }
+    if (!cur) {
+      if (line.trim()) throw new Error(`${slug}: quiz text before the first "? " question`);
+      continue;
+    }
+    if (/^\s*```/.test(line)) fence = !fence;
+    if (!fence && /^[-+] /.test(line)) {
+      if (line[0] === "+") (cur.answer = cur.choices.length), cur.right++;
+      cur.choices.push(line.slice(2).trim());
+    } else if (!fence && line.startsWith("> ")) {
+      cur.explain += (cur.explain ? "\n" : "") + line.slice(2);
+    } else if (!cur.choices.length) {
+      cur.question += "\n" + line;
+    } else if (line.trim()) {
+      throw new Error(`${slug}: unexpected quiz line after the choices: "${line}"`);
+    }
+  }
+  if (out.length > 5) throw new Error(`${slug}: a quiz has at most 5 questions`);
+  return out.map(({ right, ...q }, i) => {
+    if (q.choices.length < 2 || q.choices.length > 5) throw new Error(`${slug}: quiz question ${i + 1} needs 2 to 5 choices`);
+    if (right !== 1) throw new Error(`${slug}: quiz question ${i + 1} needs exactly one "+ " right choice`);
+    return { ...q, question: q.question.trim() };
+  });
+}
 
 export type Chapter = { slug: string; title: string; position: number; cheatSheet: string; lessons: Lesson[] };
 export type Course = { step: number; slug: string; title: string; description: string; language: Language; level: LevelKey; chapters: Chapter[] };
@@ -119,6 +165,7 @@ export function parseLesson(slug: string, position: number, dir = ""): Lesson {
     solution: sections.solution,
     setup: sections.setup ?? "",
     tests,
+    quiz: parseQuiz(slug, sections.quiz ?? ""),
   };
 }
 

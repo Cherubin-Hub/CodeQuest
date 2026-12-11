@@ -20,3 +20,31 @@ function playerLabel({ name = "Guest", level = 1 } = {}) {
 expr | Uses supplied fields | playerLabel({name:"Ada",level:4}) === "Ada: level 4"
 expr | Handles missing argument and fields | playerLabel() === "Guest: level 1" && playerLabel({name:"Bo"}) === "Bo: level 1"
 expr | Preserves zero | playerLabel({level:0}) === "Guest: level 0"
+
+=== quiz
+? What are `title` and `pages`?
+```js
+const { title, pages = 0 } = { title: "T", pages: null };
+```
+- `"T"` and `0`
++ `"T"` and `null`
+- `undefined` and `0`
+> Defaults apply only to `undefined`. `null` is a supplied value, so it stays.
+
+? With `function label({ title = "Untitled" } = {}) { return title; }`, what is `label()`?
++ `"Untitled"`
+- `undefined`
+- A `TypeError` is thrown
+> The outer `= {}` handles the missing argument, then the inner default fills in `title`.
+
+? What happens if you call `function f({ title = "U" }) {}` as `f()` (no outer `= {}`)?
+- `title` is `"U"`
+- `title` is `undefined`
++ A `TypeError` is thrown
+> You can't destructure `undefined`. The outer default `= {}` prevents that.
+
+? With `label({ title: "" })` using the same `label` function, what is returned?
+- `"Untitled"`
++ `""`
+- `undefined`
+> An empty string is not `undefined`, so the default does not apply.

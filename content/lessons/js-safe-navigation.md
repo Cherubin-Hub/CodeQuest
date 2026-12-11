@@ -23,3 +23,43 @@ function safeURL(value, base) {
 === tests
 expr | Resolves normal navigation | safeURL("/help","https://example.test/app")==="https://example.test/help"
 expr | Rejects executable and data protocols | safeURL("javascript:alert(1)","https://example.test") === null && safeURL("data:text/html,x","https://example.test") === null
+=== quiz
+? What does this print?
+```js
+const u = new URL("JaVaScRiPt:alert(1)", "https://example.test");
+console.log(u.protocol);
+```
+- `https:`
+- `JaVaScRiPt:`
++ `javascript:`
+> An absolute URL ignores the base, and the protocol is normalized to lowercase. Check the parsed protocol, not the raw text.
+
+? What does this print?
+```js
+console.log(new URL("/help", "https://example.test/app/page").href);
+```
+- `https://example.test/app/help`
+- `https://example.test/app/page/help`
++ `https://example.test/help`
+> A path starting with `/` replaces the whole path of the base.
+
+? What does this print?
+```js
+console.log(new URL("help", "https://example.test/app/page").href);
+```
+- `https://example.test/help`
+- `https://example.test/app/page/help`
++ `https://example.test/app/help`
+> A relative path without `/` replaces only the last segment of the base path.
+
+? Why allow only `http:` and `https:` instead of blocking `javascript:`?
+- Blocking is slower
+- `javascript:` cannot be detected after parsing
++ A blocklist misses other risky protocols like `data:`, while an allowlist names exactly what is permitted
+> Listing what your contract needs is safer than trying to list every dangerous scheme.
+
+? The URL constructor throws for some malformed input. What should `safeURL` do?
+- Let the `TypeError` escape to the caller
++ Catch it and return `null`
+- Return the original string
+> The contract says malformed input returns `null`, the same as a forbidden protocol.

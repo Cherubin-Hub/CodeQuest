@@ -27,3 +27,28 @@ function connectForm(form, output) {
 === tests
 expr | Handles submit and prevents navigation | (()=>{const f=document.querySelector("form"),o=document.querySelector("output");connectForm(f,o);f.elements.name.value=" Ada ";const e=new Event("submit",{bubbles:true,cancelable:true});f.dispatchEvent(e);return e.defaultPrevented&&o.textContent==="Hello, Ada!"&&f.elements.name.value==="";})()
 expr | Reports blank input | (()=>{const f=document.querySelector("form");f.elements.name.value=" ";f.dispatchEvent(new Event("submit",{cancelable:true}));return document.querySelector("output").textContent==="Name is required";})()
+
+=== quiz
+? Why listen for `submit` on the form instead of `click` on its button?
++ Pressing Enter in a field also submits the form
+- `click` events don't work on buttons
+- `submit` fires before the page loads
+> `submit` catches every way the form can be submitted, including the keyboard.
+
+? What does `event.preventDefault()` do in a submit handler?
+- Stops your handler from running
++ Stops the browser from sending the form and navigating away
+- Clears the form
+> JavaScript handles the data, so the default page navigation is cancelled.
+
+? When should the input be cleared?
+- Before validating
+- Always, after any submit
++ Only after a successful operation
+> If validation fails, keep the text so the person can fix it.
+
+? Which reads the trimmed value of the field named `name`?
+- `form.name.trim()`
++ `form.elements.name.value.trim()`
+- `form.elements.name.trim()`
+> `form.elements.name` is the input element; `.value` is its text, which you then trim.

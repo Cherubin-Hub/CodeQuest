@@ -26,3 +26,36 @@ async function postJSON(url, data, request) {
 === tests
 expr | Serializes one explicit request | await (async () => { let calls = 0; let options; const result = await postJSON("/tasks", { title: "Read" }, async (url, init) => { calls++; options = init; return { ok: true, status: 201, json: async () => ({ id: 8, url }) }; }); return calls === 1 && result.id === 8 && result.url === "/tasks" && options.method === "POST" && options.headers["Content-Type"] === "application/json" && JSON.parse(options.body).title === "Read"; })()
 expr | Rejects a failed response | await (async () => { try { await postJSON("/tasks", {}, async () => ({ ok: false, status: 403 })); return false; } catch (e) { return e.message === "HTTP 403"; } })()
+=== quiz
+? What does this print?
+```js
+console.log(String({ title: "Read" }));
+```
++ `[object Object]`
+- `{"title":"Read"}`
+- `title=Read`
+> Converting an object to a string does not produce JSON. A request body needs `JSON.stringify(data)`.
+
+? Which header tells the server that the request body is JSON?
+- `Accept: application/json`
+- `Content-Length: json`
++ `Content-Type: application/json`
+> `Content-Type` describes the body you send. `Accept` describes what you want back.
+
+? Which HTTP method is usually used to submit data that creates a resource?
++ `POST`
+- `GET`
+- `HEAD`
+> GET reads a representation and has no body. POST submits data, often to create something.
+
+? The server answers a POST with status `403`. What does the request promise do?
+- Rejects automatically
+- Fulfills with the parsed JSON body
++ Fulfills with a response whose `ok` is `false`, so your code must throw
+> Like GET, a POST with an error status is a completed exchange. Check `ok` and throw `HTTP 403` yourself.
+
+? Why is hiding the Delete button not enough to stop unauthorized deletes?
+- Buttons cannot be hidden reliably in CSS
++ Anyone can send the request directly, so the server must check permissions
+- Hidden buttons still submit forms
+> The frontend only controls what users see. Authorization must be enforced where the request is handled.

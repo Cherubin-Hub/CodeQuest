@@ -20,3 +20,34 @@ function cityOf(user) {
 expr | Reads a present city | cityOf({profile:{address:{city:"Cebu"}}}) === "Cebu"
 expr | Handles missing branches | cityOf(null) === "Unknown" && cityOf({profile:{}}) === "Unknown"
 expr | Keeps an empty string | cityOf({profile:{address:{city:""}}}) === ""
+
+=== quiz
+? With `const u = {};`, what is `u.contact?.email`?
++ `undefined`
+- `null`
+- A `TypeError` is thrown
+> `?.` stops and returns `undefined` when `contact` is nullish.
+
+? With the same `u`, what happens with `u.contact.email`?
+- It returns `undefined`
++ A `TypeError` is thrown
+- It returns `""`
+> Reading a property of `undefined` throws. That is what `?.` guards against.
+
+? What does `"" ?? "Unknown"` give?
+- `"Unknown"`
++ `""`
+- `undefined`
+> `??` uses the fallback only for `null` or `undefined`, so an empty string is kept.
+
+? What does `"" || "Unknown"` give?
++ `"Unknown"`
+- `""`
+- `false`
+> `||` treats any falsy value, including `""`, as missing. That's why `??` suits this task better.
+
+? If `user` itself may be `null`, which expression is safe?
+- `user.profile?.address?.city`
++ `user?.profile?.address?.city`
+- `user?.profile.address.city`
+> Every branch that may be nullish needs its own `?.`, including `user`.

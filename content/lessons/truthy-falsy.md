@@ -60,3 +60,36 @@ expr | hasCoins is false | hasCoins === false
 expr | hasName and hasMotto are true | hasName === true && hasMotto === true
 expr | hasPotion is false | hasPotion === false
 output | Prints false true false true | false true false true
+=== quiz
+? Which of these values is falsy?
+- `"0"`
++ `0`
+- `"false"`
+- `-1`
+> The number `0` is falsy. The strings `"0"` and `"false"` aren't empty, so they're truthy, and so are negative numbers.
+
+? What does this print?
+```js
+console.log(!!"Kai", !!"");
+```
++ `true false`
+- `true true`
+- `false false`
+> A non-empty string is truthy. An empty string `""` is falsy.
+
+? What does `!!" "` (a single space) evaluate to?
+- `false`
++ `true`
+> A space is a character, so `" "` is a non-empty string, which is truthy.
+
+? Which list contains **only** falsy values?
+- `0`, `"0"`, `null`
++ `null`, `undefined`, `NaN`
+- `false`, `"false"`, `""`
+> `"0"` and `"false"` are non-empty strings, so they're truthy.
+
+? What does `!!` do to a value?
+- Flips it twice, so it causes an error
++ Turns it into `true` or `false` based on whether it's truthy
+- Turns it into a string
+> The first `!` gives the opposite boolean, and the second flips it back. You end up with the value's true/false meaning.

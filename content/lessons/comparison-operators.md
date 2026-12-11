@@ -41,3 +41,35 @@ expr | perfect is false | perfect === false
 code | Uses >= | />=/
 code | Uses === | /===/
 output | Prints true false | true false
+=== quiz
+? What type of value does a comparison like `5 > 3` give back?
+- A number
++ A boolean
+- A string
+> Comparisons always answer with `true` or `false`.
+
+? What does `5 >= 5` evaluate to?
++ `true`
+- `false`
+> `>=` means "greater than **or equal to**", and 5 equals 5.
+
+? What does this print?
+```js
+const score = 60;
+console.log(score > 60, score < 100);
+```
+- `true true`
++ `false true`
+- `false false`
+> 60 is not greater than 60, but it is less than 100.
+
+? Which checks that `lives` is exactly `0`?
+- `lives = 0`
+- `lives => 0`
++ `lives === 0`
+> A single `=` assigns a value. `===` compares. (`=>` isn't a comparison at all.)
+
+? What does `4 !== 3` evaluate to?
+- `false`
++ `true`
+> `!==` means "not equal", and 4 is not equal to 3.

@@ -66,3 +66,45 @@ expr | potionsText is the string "3" | potionsText === "3"
 expr | hasName is false | hasName === false
 code | Uses typeof potionsText | /typeof\s+potionsText/
 output | Prints the three lines | Gold: 7.50\nPotions: 3 (string)\nHas name: false
+=== quiz
+? What does this print?
+```js
+const price = 4.5;
+console.log(price.toFixed(2));
+```
+- `4.5`
++ `4.50`
+- `5`
+> `toFixed(2)` always shows exactly 2 decimals.
+
+? What does `(2 / 3).toFixed(1)` give?
+- `"0.6"`
++ `"0.7"`
+- `0.66`
+> `toFixed` rounds, and it gives back a string.
+
+? What does this print?
+```js
+console.log(typeof (4.5).toFixed(2));
+```
+- `number`
++ `string`
+- `boolean`
+> `toFixed` returns text. Do any math before formatting.
+
+? Which of these is `false`?
+- `Boolean("Nova")`
+- `Boolean(17)`
++ `Boolean("")`
+- `Boolean("0")`
+> An empty string is falsy. `"0"` is a non-empty string, so it's truthy.
+
+? What does this print?
+```js
+const n = 3;
+console.log(String(n) + 1);
+```
+- `4`
++ `31`
+- `NaN`
+> `String(3)` is `"3"`, and `+` with a string joins the two.

@@ -47,3 +47,44 @@ expr | tasks holds the two starting tasks | Array.isArray(tasks) && tasks.length
 expr | countTasks is a function | typeof countTasks === 'function'
 expr | countTasks follows the array length | (tasks.push('Extra task'), countTasks() === 3)
 output | Prints the count | Tasks: 2
+
+=== quiz
+? Which line causes an error?
+```js
+const quests = ["Defeat the slime"];
+```
+- `quests.push("Find the key");`
++ `quests = [];`
+- `quests.pop();`
+> `const` stops you from replacing the whole array, but you can still add and remove items.
+
+? What does this print?
+```js
+const quests = ["a", "b"];
+quests.push("c");
+console.log(quests.length);
+```
+- `2`
++ `3`
+- `4`
+> After `push` the array holds three items, so `length` is `3`.
+
+? Which expression gives the number of items in `quests`?
+- `quests.length()`
+- `quests.count`
++ `quests.length`
+- `quests.size()`
+> `length` is a property, not a method, so it has no parentheses.
+
+? What does this print?
+```js
+const quests = ["a", "b"];
+function countQuests() {
+  quests.length;
+}
+console.log(countQuests());
+```
+- `2`
++ `undefined`
+- `0`
+> Without `return`, the function hands back `undefined`, even though it reads `quests.length`.

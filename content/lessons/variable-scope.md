@@ -80,3 +80,55 @@ expr | Global coins is unchanged | coins === 10
 expr | left stays inside the function | typeof left === 'undefined'
 expr | note stays inside the block | typeof note === 'undefined'
 output | Prints the note, 6 and 10 | Snack time!\n6\n10
+=== quiz
+? What happens when this runs?
+```js
+function showBadge() {
+  const badge = "Gold";
+}
+showBadge();
+console.log(badge);
+```
+- It prints `Gold`
+- It prints `undefined`
++ It throws a `ReferenceError`
+> `badge` lives only inside the function. Outside, it doesn't exist.
+
+? What does this print?
+```js
+let playerName = "Nova";
+function hello() {
+  console.log(playerName);
+}
+hello();
+```
++ `Nova`
+- `undefined`
+- A `ReferenceError`
+> Inner code can read variables from outer scopes. `playerName` is global.
+
+? A variable is declared with `let` inside an `if` block. Where can it be used?
+- Everywhere in the file
++ Only inside that block's `{ }`
+- Only after the `if` block
+> `let` and `const` are block scoped: they live only inside the braces where they're declared.
+
+? What does this print?
+```js
+const coins = 10;
+function spend(price) {
+  const left = coins - price;
+  return left;
+}
+console.log(spend(3), coins);
+```
+- `7 7`
++ `7 10`
+- `10 10`
+> The function computes a new local value. `coins` itself is never changed.
+
+? Why keep variables in the smallest scope you need?
++ To avoid accidental clashes with other code
+- It makes numbers more precise
+- Global variables can't hold strings
+> Small scopes mean names can't leak out and collide with or overwrite other variables.

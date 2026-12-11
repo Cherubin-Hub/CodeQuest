@@ -67,3 +67,53 @@ code | Uses an arrow function with an index parameter | /\(\s*\w+\s*,\s*\w+\s*\)
 nocode | Doesn't use a for loop | /\bfor\s*\(/
 expr | totalLetters is 11 | totalLetters === 11
 output | Prints every slot and the total | Slot 0: Zara\nSlot 1: Milo\nSlot 2: Pip\nTotal letters: 11
+=== quiz
+? What does `forEach` do?
+- Returns a new sorted array
++ Runs a function once for every item
+- Adds an item to the end
+> It calls your function for each item, in order.
+
+? What does this print?
+```js
+const pets = ["Mochi", "Rex"];
+pets.forEach((pet, index) => {
+  console.log(`${index}: ${pet}`);
+});
+```
+- `1: Mochi` and `2: Rex`
++ `0: Mochi` and `1: Rex`
+- `Mochi: 0` and `Rex: 1`
+> The first parameter is the item and the second is its index, which starts at 0.
+
+? What does this print?
+```js
+const words = ["hi", "hey"];
+let count = 0;
+words.forEach((w) => {
+  count += w.length;
+});
+console.log(count);
+```
+- `2`
++ `5`
+- `0`
+> The function can update an outside variable: 2 letters + 3 letters.
+
+? In `items.forEach((a, b) => ...)`, what does `b` hold?
++ The current item's index
+- The current item
+- The whole array's length
+> The names don't matter, the order does: item first, index second.
+
+? What does this print?
+```js
+const nums = [3, 6];
+nums.forEach((n) => {
+  console.log(n * 10);
+});
+```
+- `30`
++ `30` and `60`
+- `[ 30, 60 ]`
+> The function runs once per item, so `console.log` is called twice.

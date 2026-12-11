@@ -53,3 +53,38 @@ expr | canEnter is true | canEnter === true
 expr | getsBonus is true | getsBonus === true
 expr | isBeginner is false | isBeginner === false
 output | Prints true true false | true true false
+=== quiz
+? When is `a && b` true?
+- When at least one side is true
++ Only when both sides are true
+- When both sides are false
+> `&&` (AND) needs both sides to be true.
+
+? When is `a || b` true?
++ When at least one side is true
+- Only when both sides are true
+- Never
+> `||` (OR) is true if either side is true.
+
+? What does this print?
+```js
+const hasTicket = true;
+const isVip = false;
+console.log(hasTicket && isVip, hasTicket || isVip);
+```
+- `true true`
++ `false true`
+- `false false`
+> `&&` needs both, and `isVip` is false. `||` only needs one, and `hasTicket` is true.
+
+? What does `!true` evaluate to?
+- `true`
++ `false`
+- `"!true"`
+> `!` (NOT) flips a boolean.
+
+? Which expression is true when `level` is at least 5 **and** `hasMap` is true?
+- `level > 5 && hasMap`
+- `level >= 5 || hasMap`
++ `level >= 5 && hasMap`
+> "At least 5" means `>= 5`, and "and" means `&&`.

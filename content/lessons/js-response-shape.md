@@ -25,3 +25,37 @@ function readUsers(payload) {
 === tests
 expr | Selects and normalizes fields | JSON.stringify(readUsers([{id:0,name:" Ada ",secret:1}]))==='[{"id":0,"name":"Ada"}]'
 expr | Rejects invalid data and duplicate identities | (()=>{let n=0;for(const p of [null,[null],[{id:1,name:" "}],[{id:1,name:"A"},{id:1,name:"B"}]])try{readUsers(p);}catch{n++;}return n===4;})()
+=== quiz
+? `JSON.parse` succeeded on a response. What does that tell you?
+- The data matches what your app expects
++ Only that the text was valid JSON; the fields still need checking
+- That the server returned status 200
+> Parsing checks syntax, not your contract. A valid JSON value can still have missing or wrong fields.
+
+? What does this print?
+```js
+console.log(Number(undefined), Number(null), Number(""));
+```
+- `NaN NaN NaN`
++ `NaN 0 0`
+- `0 0 0`
+> `null` and `""` silently become `0`. That kind of coercion can hide a missing field.
+
+? Which check accepts the id `0` and rejects `1.5`, `-1` and `"1"`?
+- `id > 0`
+- `typeof id === "number"`
+- `Boolean(id)`
++ `Number.isSafeInteger(id) && id >= 0`
+> `id > 0` and `Boolean(id)` reject 0, and `typeof` accepts 1.5 and -1. Only the safe-integer check plus `>= 0` fits.
+
+? What does `Boolean("   ".trim())` evaluate to?
+- `true`
+- `undefined`
++ `false`
+> Trimming whitespace leaves an empty string, which is falsy, so a blank name can be rejected.
+
+? Why return new `{ id, name }` objects instead of the input records?
++ They keep only the needed fields and hold the normalized values
+- New objects are faster to compare
+- Input records cannot be read after validation
+> Building fresh records drops unexpected fields (like a secret) and stores the trimmed name.

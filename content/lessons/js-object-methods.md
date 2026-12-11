@@ -19,3 +19,36 @@ function makeRectangle(width, height) {
 === tests
 expr | Uses live receiver values | (()=>{const r=makeRectangle(3,4);if(r.area()!==12)return false;r.width=5;return r.area()===20;})()
 expr | Keeps separate records | makeRectangle(2,7).area()===14&&makeRectangle(0,4).area()===0
+
+=== quiz
+? What does `rect.area()` return here?
+```js
+const rect = {
+  w: 2,
+  area() {
+    return this.w * 3;
+  },
+};
+```
+- `NaN`
++ `6`
+- `undefined`
+> Called as `rect.area()`, `this` is `rect`, so `this.w` is `2`.
+
+? In the call `rect.area()`, what is `this`?
+- The `area` function
+- The global object
++ `rect`
+> The object before the dot is the receiver, and it becomes `this`.
+
+? Continuing the example, what does `rect.area()` return after `rect.w = 5;`?
+- `6`
++ `15`
+- `2`
+> The method reads `this.w` when it runs, so it sees the updated value.
+
+? Why should `area` not be written as an arrow function?
+- Arrow functions can't return values
++ Arrow functions don't get their own `this`, so `this` would not be the object
+- Arrow functions can't be stored in objects
+> A regular method receives the object as `this`; an arrow function keeps `this` from the surrounding code.

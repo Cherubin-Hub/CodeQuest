@@ -65,3 +65,47 @@ console.log(`Total: ${totalXp} XP`);
 code | Uses for...of over xpGains | /for\s*\(\s*(const|let)\s+\w+\s+of\s+xpGains\s*\)/
 expr | totalXp is 480 | totalXp === 480
 output | Prints each gain and the total | +120 XP\n+45 XP\n+300 XP\n+15 XP\nTotal: 480 XP
+=== quiz
+? What does `coin` hold in `for (const coin of coins)`?
+- The index of each item
++ Each item's value, one per round
+- The whole array
+> `for...of` gives you the values directly, no index needed.
+
+? What does this print?
+```js
+const coins = [5, 10, 25];
+let wallet = 0;
+for (const coin of coins) {
+  wallet += coin;
+}
+console.log(wallet);
+```
+- `3`
++ `40`
+- `51025`
+> The numbers are added together: 5 + 10 + 25.
+
+? Why can the loop variable in `for...of` be a `const`?
++ Each round gets a fresh variable
+- `const` variables can change inside loops
+- It can't, you must use `let`
+> The variable is never reassigned. A new one is created for each item.
+
+? Which loop is cleanest when you only need the values, not the positions?
+- `for (let i = 0; i < arr.length; i++)`
++ `for (const item of arr)`
+- `while (true)`
+> `for...of` hands you each item with no counter to manage.
+
+? What does this print?
+```js
+const names = ["Ana", "Bo"];
+for (const n of names) {
+  console.log(n.length);
+}
+```
+- `0` and `1`
+- `2`
++ `3` and `2`
+> `n` is each string, so `n.length` is the number of letters in each name.

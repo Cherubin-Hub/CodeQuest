@@ -73,3 +73,45 @@ expr | Stores the removed members | leftEnd === 'Bard' && leftStart === 'Knight'
 expr | newLength holds push's return value | newLength === 3
 expr | party ends as Healer, Mage, Archer | party.join(',') === 'Healer,Mage,Archer'
 output | Prints all three lines | Bard and Knight left\n3\n[ 'Healer', 'Mage', 'Archer' ]
+=== quiz
+? Which method adds an item to the **end** of an array?
++ `push()`
+- `pop()`
+- `unshift()`
+- `shift()`
+> `push` adds to the end. `unshift` adds to the start.
+
+? What does this print?
+```js
+const stack = ["pancake", "waffle"];
+const eaten = stack.pop();
+console.log(eaten, stack.length);
+```
+- `pancake 1`
++ `waffle 1`
+- `waffle 2`
+> `pop()` removes the last item and returns it. One item is left.
+
+? What does `push` return?
+- The item that was added
++ The new length of the array
+- The whole array
+> `push` returns the array's new length, which is easy to forget!
+
+? What does this print?
+```js
+const line = ["Ana", "Ben", "Cy"];
+const first = line.shift();
+line.unshift("Zed");
+console.log(first, line);
+```
+- `Zed [ 'Zed', 'Ben', 'Cy' ]`
++ `Ana [ 'Zed', 'Ben', 'Cy' ]`
+- `Ana [ 'Ben', 'Cy', 'Zed' ]`
+> `shift()` removes and returns `"Ana"` from the start, then `unshift` adds `"Zed"` to the start.
+
+? Which method removes the **first** item?
+- `pop()`
+- `unshift()`
++ `shift()`
+> `shift` removes from the start, `pop` removes from the end.

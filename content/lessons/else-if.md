@@ -46,3 +46,63 @@ console.log(badge);
 code | Uses else if | /else\s+if/
 expr | badge is Silver | badge === 'Silver'
 output | Prints Silver | Silver
+=== quiz
+? What does this print?
+```js
+const hour = 9;
+if (hour < 12) {
+  console.log("Good morning");
+} else if (hour < 18) {
+  console.log("Good afternoon");
+} else {
+  console.log("Good evening");
+}
+```
++ `Good morning`
+- `Good morning` and `Good afternoon`
+- `Good evening`
+> `9 < 12` is true, so the first block runs and the rest of the chain is skipped.
+
+? In an `if` / `else if` / `else` chain, how many blocks run?
+- Every block whose condition is true
++ Only the first block whose condition is true (or `else`)
+- Always the last one
+> JavaScript checks top to bottom and stops at the first match.
+
+? What does this print?
+```js
+const points = 50;
+if (points >= 10) {
+  console.log("Bronze");
+} else if (points >= 40) {
+  console.log("Silver");
+} else {
+  console.log("None");
+}
+```
+- `Silver`
++ `Bronze`
+- `Bronze` and `Silver`
+> `50 >= 10` is already true, so the chain stops there. Order matters: check the biggest threshold first.
+
+? When does the final `else` block run?
+- Always, at the end
++ Only when none of the conditions above it are true
+- When the first condition is true
+> `else` is the fallback when nothing else matched.
+
+? What does this print?
+```js
+const temp = 25;
+if (temp > 30) {
+  console.log("Hot");
+} else if (temp > 20) {
+  console.log("Warm");
+} else {
+  console.log("Cold");
+}
+```
+- `Hot`
++ `Warm`
+- `Cold`
+> `25 > 30` is false, so the next check runs: `25 > 20` is true.

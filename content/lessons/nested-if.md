@@ -59,3 +59,59 @@ console.log(message);
 code | Uses a nested if | /if\s*\([^)]*\)\s*\{[^}]*if\s*\(/
 expr | message is correct | message === 'Key accepted, but you need level 20.'
 output | Prints the vault message | Key accepted, but you need level 20.
+=== quiz
+? When does the inner `if` get checked?
+- Always, before the outer `if`
++ Only when the outer condition is true
+- Only when the outer condition is false
+> The inner `if` lives inside the outer block, so it only runs if you get through the first "door".
+
+? What does this print?
+```js
+const hasTicket = true;
+const age = 15;
+if (hasTicket) {
+  if (age >= 16) {
+    console.log("Late show");
+  } else {
+    console.log("Matinee");
+  }
+} else {
+  console.log("Buy a ticket");
+}
+```
+- `Late show`
++ `Matinee`
+- `Buy a ticket`
+> The outer check passes, then `15 >= 16` is false, so the inner `else` runs.
+
+? What does this print?
+```js
+const hasTicket = false;
+const age = 30;
+if (hasTicket) {
+  if (age >= 16) {
+    console.log("Late show");
+  } else {
+    console.log("Matinee");
+  }
+} else {
+  console.log("Buy a ticket");
+}
+```
+- `Late show`
+- `Late show` and `Buy a ticket`
++ `Buy a ticket`
+> The outer condition is false, so the inner `if` is never checked, no matter the age.
+
+? Why should you indent each nested level?
++ So you can see which `else` belongs to which `if`
+- JavaScript requires it, or the code crashes
+- It makes the code run faster
+> JavaScript doesn't care about indentation, but people do. It shows the structure at a glance.
+
+? Nesting is getting three levels deep. What's a good way to flatten it?
+- Remove all the `else` blocks
++ Combine conditions with `&&`
+- Use more variables named `x`
+> `if (hasTicket && age >= 16)` does the same check as two nested `if`s in one line.

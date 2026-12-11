@@ -23,3 +23,28 @@ import {total} from "./totals.js";export function invoice(lines){return {count:l
 === tests
 expr | Calculates using a module dependency | (()=>{const a=[{price:3,quantity:2},{price:5,quantity:1}],before=JSON.stringify(a),r=entry.invoice(a);return r.count===3&&r.total===11&&JSON.stringify(a)===before;})()
 expr | Handles empty input | entry.invoice([]).total===0&&entry.invoice([]).count===0
+
+=== quiz
+? Which belongs in a pure calculation module like `totals.js`?
++ `lines.reduce((sum, l) => sum + l.price * l.quantity, 0)`
+- `document.querySelector("#total").textContent = sum`
+- `localStorage.setItem("total", sum)`
+> Domain code computes values; the DOM and storage are presentation and side effects.
+
+? Why keep calculations free of `document`, storage and network?
+- They run faster that way
++ They are easy to test and reusable in a browser, CLI or server
+- Modules can't access `document`
+> Pure modules have small tests and fit any environment.
+
+? What does `[].reduce((sum, l) => sum + l.price * l.quantity, 0)` return?
+- `undefined`
+- It throws a `TypeError`
++ `0`
+> With an initial value, an empty array returns that initial value.
+
+? Which statement about an `invoice` that uses `total` is right?
+- It should copy the arithmetic from `totals.js`
++ It should import `total` from `totals.js` and combine the results
+- It should change `lines` to store the total
+> The composition module reuses the calculation instead of duplicating or mutating.

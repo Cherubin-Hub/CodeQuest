@@ -23,3 +23,28 @@ function setHeading(text) {
 === tests
 expr | Updates text safely | setHeading("<b>Hello</b>")&&document.querySelector("#heading").textContent==="<b>Hello</b>"&&document.querySelector("#heading b")===null
 expr | Handles a missing match | (()=>{document.querySelector("#heading").remove();return setHeading("x")===false;})()
+
+=== quiz
+? What does `document.querySelector("#missing")` return when nothing matches?
+- `undefined`
++ `null`
+- An empty list
+> `querySelector` gives the first match or `null`, so check before using the result.
+
+? Which selector finds the element with `id="heading"`?
+- `"heading"`
+- `".heading"`
++ `"#heading"`
+> `#` selects by id, `.` by class, and a bare word by tag name.
+
+? What does the page show after `el.textContent = "<b>Hi</b>";`?
++ The literal text `<b>Hi</b>`
+- **Hi** in bold
+- Nothing
+> `textContent` treats the value as plain text, never as HTML.
+
+? What happens with `document.querySelector("#missing").textContent = "Hi";`?
+- Nothing; it's ignored
++ A `TypeError` is thrown
+- A new element is created
+> You can't set a property on `null`. Check the result first.

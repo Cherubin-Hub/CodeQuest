@@ -49,3 +49,41 @@ expr | inventory has the three items | Array.isArray(inventory) && inventory.joi
 expr | emptyBag is an empty array | Array.isArray(emptyBag) && emptyBag.length === 0
 code | Uses .length | /\.length/
 output | Prints the array and both lengths | [ 'sword', 'shield', 'potion' ]\n3\n0
+=== quiz
+? Which line creates an array of three strings?
+- `const loot = "gold", "ruby", "map";`
+- `const loot = {"gold", "ruby", "map"};`
++ `const loot = ["gold", "ruby", "map"];`
+> Arrays use square brackets `[ ]`, with items separated by commas.
+
+? What does this print?
+```js
+const loot = ["coin", "ruby", "map"];
+console.log(loot.length);
+```
+- `2`
++ `3`
+- `4`
+> `.length` counts the items: there are three.
+
+? What does `[].length` evaluate to?
++ `0`
+- `1`
+- `undefined`
+> An empty array has no items, so its length is `0`.
+
+? Can one array hold values of different types?
+- No, all items must be the same type
++ Yes, like `["Kai", 7, true]`
+- Only numbers and strings
+> JavaScript arrays can mix any types.
+
+? What does this print?
+```js
+const pets = ["cat", "dog"];
+console.log(pets);
+```
+- `cat dog`
++ `[ 'cat', 'dog' ]`
+- `pets`
+> `console.log` shows the whole array in brackets, with each string in quotes.

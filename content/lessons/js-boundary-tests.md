@@ -17,3 +17,28 @@ function canRegister(age) {
 === tests
 expr | Checks below, at, and above the boundary | !canRegister(17)&&canRegister(18)&&canRegister(19)
 expr | Handles the lower end | !canRegister(0)
+
+=== quiz
+? Which set of ages best tests the rule `age >= 18`?
+- `5`, `30`, `60`
++ `17`, `18`, `19`
+- `18`, `18`, `18`
+> Test just below, exactly at, and just above the boundary.
+
+? With `function canRegister(age) { return age > 18; }`, what is `canRegister(18)`?
+- `true`
++ `false`
+- `undefined`
+> `18 > 18` is `false`. The boundary value itself is excluded by `>`.
+
+? Which single test would catch someone writing `>` instead of `>=`?
+- `canRegister(30)`
+- `canRegister(5)`
++ `canRegister(18)`
+> Only the exact boundary gives different results for `>` and `>=`.
+
+? For an array with `length` 5, which index is the last valid one?
+- `5`
++ `4`
+- `6`
+> Indexes run from `0` to `length - 1`, another boundary worth testing.

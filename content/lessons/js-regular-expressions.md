@@ -21,3 +21,32 @@ expr | Accepts valid codes | isTicketCode("AB-0042") && isTicketCode("XY-9999")
 expr | Rejects partial or lowercase matches | !isTicketCode("ab-1234") && !isTicketCode("AB-12345") && !isTicketCode(" AB-1234") && !isTicketCode("AB-1234\n")
 expr | Rejects nonstrings | !isTicketCode(1234) && !isTicketCode(null)
 expr | Rejects actual trailing line breaks | !isTicketCode("AB-1234" + String.fromCharCode(10)) && !isTicketCode("AB-1234" + String.fromCharCode(13))
+
+=== quiz
+? What does `/^[A-Z]{2}$/.test("ABC")` return?
+- `true`
++ `false`
+- `"AB"`
+> `^` and `$` anchor the whole string, so it must be exactly two uppercase letters.
+
+? What does `/[A-Z]{2}/.test("ABC")` (no anchors) return?
++ `true`
+- `false`
+> Without `^` and `$`, the pattern only needs to appear somewhere inside the text.
+
+? What does `/^[A-Z]{2}$/.test("ab")` return?
+- `true`
++ `false`
+> `[A-Z]` matches only uppercase ASCII letters.
+
+? Which pattern matches exactly four digits and nothing else?
+- `/\d{4}/`
++ `/^\d{4}$/`
+- `/^\d+$/`
+> `\d{4}` repeats a digit four times, and the anchors forbid anything extra. `\d+` allows any count.
+
+? What does `.test()` return?
+- The matched text
++ A boolean
+- The index of the match
+> `test` answers yes or no: `true` or `false`.

@@ -64,3 +64,52 @@ code | Uses a negative index for lastTwo | /slice\(\s*-2\s*\)/
 expr | copy is a separate copy of levels | Array.isArray(copy) && copy !== levels && copy.join(',') === levels.join(',')
 expr | levels is unchanged | levels.length === 6
 output | Prints the slices and the length | [ 'Tutorial', 'Forest', 'Cave' ]\n[ 'Volcano', 'Sky' ]\n6
+=== quiz
+? What does this print?
+```js
+const menu = ["soup", "salad", "pasta", "cake", "tea"];
+console.log(menu.slice(1, 3));
+```
+- `[ 'soup', 'salad', 'pasta' ]`
++ `[ 'salad', 'pasta' ]`
+- `[ 'salad', 'pasta', 'cake' ]`
+> `slice` includes the start index and stops **before** the end index.
+
+? What does this print?
+```js
+const menu = ["soup", "salad", "pasta", "cake", "tea"];
+console.log(menu.slice(-2));
+```
++ `[ 'cake', 'tea' ]`
+- `[ 'soup', 'salad' ]`
+- `[ 'tea' ]`
+> Negative indexes count from the back: `-2` starts at the second-to-last item.
+
+? What does this print?
+```js
+const menu = ["soup", "salad", "pasta"];
+const part = menu.slice(0, 1);
+console.log(menu.length);
+```
+- `1`
+- `2`
++ `3`
+> `slice` copies a piece into a new array. The original is never changed.
+
+? What does this print?
+```js
+const menu = ["soup", "salad"];
+const backup = menu.slice();
+backup[0] = "bread";
+console.log(menu[0]);
+```
+- `bread`
++ `soup`
+- `undefined`
+> `slice()` makes a separate copy, so changing `backup` doesn't affect `menu`.
+
+? Which gives the first two items of `arr`?
+- `arr.slice(1, 2)`
++ `arr.slice(0, 2)`
+- `arr.slice(2)`
+> Start at index 0 and stop before index 2. (`arr.slice(2)` gives everything **from** index 2.)

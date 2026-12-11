@@ -51,3 +51,45 @@ code | Uses a for loop with a counter | /for\s*\(\s*let\s+\w+\s*=\s*0/
 code | Loops up to orders.length | /<\s*orders\.length/
 code | Reads items by index | /orders\[\s*\w+\s*\]/
 output | Prints the numbered list | 1. latte\n2. mocha\n3. espresso
+=== quiz
+? What does this print?
+```js
+const quests = ["Herbs", "Slime"];
+for (let i = 0; i < quests.length; i++) {
+  console.log(i, quests[i]);
+}
+```
++ `0 Herbs` and `1 Slime`
+- `1 Herbs` and `2 Slime`
+- `0 Herbs`, `1 Slime` and `2 undefined`
+> `i` starts at 0, and the loop stops before `i` reaches `length` (2).
+
+? What goes wrong with `i <= arr.length` as the loop condition?
+- The first item is skipped
++ The last round reads one index past the end and gets `undefined`
+- The loop never ends
+> The last valid index is `length - 1`. Use `i < arr.length`.
+
+? Why use `arr.length` in the condition instead of a fixed number like `3`?
+- It runs faster
++ The loop keeps working when items are added or removed
+- Fixed numbers aren't allowed in loops
+> `.length` always matches the array's current size.
+
+? Inside the loop, the index is `i`. How do you print a human-friendly position starting at 1?
+- `i - 1`
++ `i + 1`
+- `arr[i + 1]`
+> Indexes start at 0, so adding 1 gives 1, 2, 3... (`arr[i + 1]` would be the next item instead).
+
+? What does this print?
+```js
+const nums = [4, 7, 1];
+for (let i = 0; i < nums.length; i++) {
+  console.log(nums[i] * 2);
+}
+```
+- `0`, `2`, `4`
++ `8`, `14`, `2`
+- `4`, `7`, `1`
+> `nums[i]` is the item at each index, so the items are doubled, not the indexes.

@@ -57,6 +57,8 @@ export type CourseView = {
   completedLessons: number;
 };
 
+export type QuizQuestion = { question: string; choices: string[]; answer: number; explain: string };
+
 export type LessonFull = {
   id: string;
   slug: string;
@@ -70,6 +72,8 @@ export type LessonFull = {
   /** SQL lessons: script that builds the starting database. Empty otherwise. */
   setup_code: string;
   tests: LessonTest[];
+  /** Multiple-choice questions shown before the code editor; empty for most lessons. */
+  quiz: QuizQuestion[];
   xp_reward: number;
   gem_reward: number;
   chapter_id: string;

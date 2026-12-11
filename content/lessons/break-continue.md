@@ -40,3 +40,45 @@ for (let i = 1; i <= 20; i++) {
 code | Uses continue | /continue/
 code | Uses break | /break/
 output | Prints the right numbers | 1\n2\n4\n5\n7\n8\n10
+=== quiz
+? What does `continue` do inside a loop?
++ Skips the rest of the current round and moves to the next one
+- Stops the loop completely
+- Restarts the loop from the beginning
+> `continue` only skips one round. The loop keeps going afterwards.
+
+? What does `break` do inside a loop?
+- Skips just the current round
++ Stops the loop completely
+- Pauses the loop for a moment
+> After `break`, the loop ends and the code after it runs.
+
+? What does this print?
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) continue;
+  console.log(i);
+}
+```
+- `1`, `2`
++ `1`, `2`, `4`, `5`
+- `1`, `2`, `3`, `4`, `5`
+> When `i` is 3, `continue` skips the `console.log`, but the loop carries on with 4 and 5.
+
+? What does this print?
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) break;
+  console.log(i);
+}
+```
++ `1`, `2`
+- `1`, `2`, `3`
+- `1`, `2`, `4`, `5`
+> When `i` is 3, `break` ends the loop before anything else is printed.
+
+? Which condition is true when `n` is divisible by 4?
+- `n / 4 === 0`
++ `n % 4 === 0`
+- `n % 4 === 4`
+> A number is divisible by 4 when dividing by 4 leaves no remainder.

@@ -51,12 +51,12 @@ for (const c of journeys) {
       );
       for (const l of ch.lessons) {
         sql.push(
-          `insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)`,
-          `select id, ${l.position}, ${q(l.slug)}, ${q(l.kind)}, ${q(l.title)}, ${q(l.theory)}, ${q(l.task)}, ${q(l.hint || null)}, ${q(l.starter)}, ${q(l.setup)}, ${q(JSON.stringify(l.tests))}::jsonb, ${l.xp}, ${l.gems}`,
+          `insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)`,
+          `select id, ${l.position}, ${q(l.slug)}, ${q(l.kind)}, ${q(l.title)}, ${q(l.theory)}, ${q(l.task)}, ${q(l.hint || null)}, ${q(l.starter)}, ${q(l.setup)}, ${q(JSON.stringify(l.tests))}::jsonb, ${q(JSON.stringify(l.quiz))}::jsonb, ${l.xp}, ${l.gems}`,
           `from public.chapters where slug = ${q(ch.slug)}`,
           `on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,`,
           `  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,`,
-          `  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;`,
+          `  tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;`,
           "",
         );
       }

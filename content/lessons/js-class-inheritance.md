@@ -43,3 +43,48 @@ class UrgentNotice extends Notice {
 expr | Honors the parent interface | (() => { const n = new UrgentNotice("Deploy", "high"); return n instanceof Notice && n.render() === "[high] Deploy"; })()
 expr | Uses current inherited state | (() => { const n = new UrgentNotice("Old", "low"); n.text = "New"; return n.render() === "[low] New"; })()
 code | Reuses parent rendering | /super[.]render[(]/
+
+=== quiz
+? In a subclass constructor, what must happen before using `this`?
+- Nothing special
++ Call `super(...)`
+- Call `this.render()`
+> Until `super(...)` runs, `this` isn't initialized; touching it throws a `ReferenceError`.
+
+? What does `new Urgent("Hi", "high").render()` return?
+```js
+class Notice {
+  constructor(text) { this.text = text; }
+  render() { return this.text; }
+}
+class Urgent extends Notice {
+  constructor(text, level) {
+    super(text);
+    this.level = level;
+  }
+  render() {
+    return `${this.level}! ${super.render()}`;
+  }
+}
+```
+- `"Hi"`
++ `"high! Hi"`
+- `"high! high! Hi"`
+> The override adds a prefix and calls the parent's `render` with `super.render()`.
+
+? For that `Urgent` instance `u`, what is `u instanceof Notice`?
++ `true`
+- `false`
+> A subclass instance is also an instance of its parent class.
+
+? Why would `this.render()` inside the override be a bug?
+- It returns `undefined`
++ It calls the override itself again, forever
+- It calls the parent's version
+> `this.render()` finds the child's method. `super.render()` explicitly reaches the parent.
+
+? When is composition often clearer than inheritance?
+- Whenever a class has more than one method
++ When the child can't honor the parent's contract
+- Never
+> Inheritance fits when the child truly behaves like the parent; otherwise combine objects instead.

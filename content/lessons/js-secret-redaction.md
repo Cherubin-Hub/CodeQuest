@@ -19,3 +19,39 @@ function auditEvent(input) {
 === tests
 expr | Selects minimal audit context | JSON.stringify(auditEvent({event:"login",userId:"u1",success:false,password:"secret",token:"secret"}))==='{"event":"login","userId":"u1","success":false}'
 expr | Validates field types | (()=>{try{auditEvent({event:"x",userId:1,success:"yes"});return false;}catch{return true;}})()
+=== quiz
+? What does this print?
+```js
+const input = { event: "login", password: "pw", apiKey: "k" };
+const { password, ...logged } = input;
+console.log(JSON.stringify(logged));
+```
+- `{"event":"login"}`
++ `{"event":"login","apiKey":"k"}`
+- `{"event":"login","password":"pw"}`
+> Removing known secret keys misses ones you didn't list. Picking only allowed fields avoids that.
+
+? What does `typeof null` evaluate to?
+- `"null"`
++ `"object"`
+- `"undefined"`
+> A historic quirk. To allow `null` for `userId`, compare with `=== null` explicitly.
+
+? Which `success` value is valid?
++ `false`
+- `"false"`
+- `1`
+- `"yes"`
+> Only a real boolean is valid. Strings and numbers must be rejected, not coerced.
+
+? Why is an allowlist easier to review than a list of secret key names?
+- It runs faster on large objects
+- Secret keys always follow a naming pattern
++ You only check a short list of fields that are allowed out
+> Secrets can hide under any name. A fixed set of output fields makes the logging contract clear.
+
+? What should a structured audit event contain?
+- Everything about the request, in case it helps later
+- Only the error message
++ The minimum context needed to understand the event
+> Logs are copies of data. Keeping them minimal limits what can leak.

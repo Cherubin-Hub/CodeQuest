@@ -25,3 +25,29 @@ Use `console.log("...")` and copy the text exactly — capital H, capital W and 
 console.log("Hello, World!");
 === tests
 output | Prints "Hello, World!" | Hello, World!
+=== quiz
+? Which line prints `Hi` to the console?
+- `console.print("Hi");`
+- `log.console("Hi");`
++ `console.log("Hi");`
+- `print("Hi");`
+> `console.log()` is how JavaScript prints to the console. The other names don't exist.
+
+? In JavaScript, a piece of text like `"Hello"` is called a...
++ string
+- number
+- comment
+- console
+> Text wrapped in quotes is called a string.
+
+? Which of these is a correctly written string?
+- `Hello`
+- `"Hello'`
++ `'Hello'`
+> Single and double quotes both work, but the opening and closing quotes must match. Without quotes, `Hello` isn't text at all.
+
+? What does the `;` at the end of `console.log("Hi");` do?
+- It prints an empty line
++ It marks the end of the statement
+- It turns the line into a comment
+> The semicolon ends a statement, like a full stop ends a sentence. It's often optional, but good practice.
