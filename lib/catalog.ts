@@ -89,7 +89,8 @@ export const PATHS: CatalogPath[] = [
     icon: "💻",
     blurb: "Start with JavaScript, then data structures, Git, SQL and writing code others can read.",
     stack: ["javascript", "git", "sql"],
-    available: true,
+    // Paths stay closed until every course in them is written; the topics stay open below.
+    available: false,
     journey: "software-engineer",
   },
   { slug: "frontend-developer", title: "Frontend Developer", icon: "🖥️", blurb: "HTML, CSS, JavaScript and TypeScript, then React and Next.js projects.", stack: ["html", "css", "javascript", "typescript", "react", "nextjs"] },

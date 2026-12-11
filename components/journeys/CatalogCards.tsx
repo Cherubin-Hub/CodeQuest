@@ -17,12 +17,15 @@ function SoonPill() {
   );
 }
 
+/** True once every lesson of the journey is completed. */
+const isFinished = (s?: JourneySummary) => !!s && s.totalLessons > 0 && s.completedLessons >= s.totalLessons;
+
 export function DoneBadge({ size = 16 }: { size?: number }) {
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded bg-success text-white"
       style={{ width: size, height: size }}
-      title="In progress"
+      title="Completed"
     >
       <Check size={size - 4} strokeWidth={4} />
     </span>
@@ -66,7 +69,7 @@ export function PathCard({ path, summary, isCurrent }: { path: CatalogPath; summ
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 font-extrabold">
           {path.title}
-          {summary && summary.completedLessons > 0 && <DoneBadge />}
+          {isFinished(summary) && <DoneBadge />}
           {isCurrent && (
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[0.65rem] font-extrabold uppercase text-primary">
               Current
@@ -128,7 +131,7 @@ export function TopicCard({ topic, summary }: { topic: CatalogTopic; summary?: J
         <span className="block truncate text-sm font-extrabold">{topic.title}</span>
         <span className={`block truncate text-xs ${topic.available ? "text-primary" : "text-muted"}`}>{subtitle}</span>
       </span>
-      {summary && summary.completedLessons > 0 && <DoneBadge size={20} />}
+      {isFinished(summary) && <DoneBadge size={20} />}
     </span>
   );
 
