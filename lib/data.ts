@@ -235,6 +235,8 @@ export type JourneySummary = {
   step: number;
   courseTitle: string;
   coursePercent: number;
+  /** When the learner last completed a lesson in this journey (ISO time), or null if never. */
+  lastActiveAt: string | null;
 };
 
 /** Every journey with the learner's progress — for the journey switcher and catalog. */
@@ -243,15 +245,23 @@ export const getJourneySummaries = cache(async (): Promise<JourneySummary[]> => 
   const supabase = await createClient();
   const [{ data: paths }, { data: progress }] = await Promise.all([
     supabase.from("paths").select("slug, title, courses(step, title, language, level, chapters(lessons(id)))"),
-    supabase.from("lesson_progress").select("lesson_id").eq("user_id", profile.id),
+    supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", profile.id),
   ]);
-  const done = new Set((progress ?? []).map((p) => p.lesson_id as string));
+  const doneAt = new Map((progress ?? []).map((p) => [p.lesson_id as string, p.completed_at as string]));
+  const done = new Set(doneAt.keys());
   type RawPath = {
     slug: string;
     title: string;
     courses: { step: number; title: string; language: Language; level: LevelKey; chapters: { lessons: { id: string }[] }[] }[];
   };
   return ((paths ?? []) as RawPath[]).map((p) => {
+    let lastActiveAt: string | null = null;
+    for (const c of p.courses)
+      for (const ch of c.chapters)
+        for (const l of ch.lessons) {
+          const at = doneAt.get(l.id);
+          if (at && (!lastActiveAt || at > lastActiveAt)) lastActiveAt = at;
+        }
     const courses = [...p.courses]
       .sort((a, b) => a.step - b.step)
       .map((c) => {
@@ -271,6 +281,7 @@ export const getJourneySummaries = cache(async (): Promise<JourneySummary[]> => 
       step: current?.step ?? 1,
       courseTitle: current?.title ?? "",
       coursePercent: current?.total ? Math.round((current.completed / current.total) * 100) : 0,
+      lastActiveAt,
     };
   });
 });

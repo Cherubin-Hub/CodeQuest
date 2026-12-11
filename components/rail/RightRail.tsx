@@ -60,7 +60,11 @@ export async function StatsBar({ profile: p }: { profile: Profile }) {
       {currentJourney ? (
         <JourneyButton
           current={currentJourney}
-          others={journeys.filter((j) => j.slug !== currentJourney.slug && j.completedLessons > 0)}
+          // The current journey plus the 4 most recently practised others.
+          others={journeys
+            .filter((j) => j.slug !== currentJourney.slug && j.lastActiveAt)
+            .sort((a, b) => b.lastActiveAt!.localeCompare(a.lastActiveAt!))
+            .slice(0, 4)}
         />
       ) : (
         <span className="px-2 text-primary">
