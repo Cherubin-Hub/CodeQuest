@@ -23,6 +23,14 @@
           ]
         },
         {
+          "slug": "js-learning-debugging",
+          "title": "Reading, Predicting & Debugging",
+          "lessons": [
+            "js-trace-order",
+            "js-syntax-errors"
+          ]
+        },
+        {
           "slug": "variables",
           "title": "Variables",
           "lessons": [
@@ -33,7 +41,7 @@
             "booleans",
             "naming-conventions",
             "empty-values",
-            "mastery-profile-card"
+            "js-read-reference-error"
           ]
         },
         {
@@ -43,10 +51,11 @@
             "arithmetic-operators",
             "mastery-pizza-split",
             "modulo-operator",
-            "mastery-even-odd",
             "arithmetic-shortcuts",
+            "mastery-profile-card",
             "comparison-operators",
             "strict-vs-loose-equality",
+            "mastery-even-odd",
             "recap-simple-math"
           ]
         },
@@ -169,6 +178,19 @@
           ]
         },
         {
+          "slug": "js-beginner-boundaries",
+          "title": "Strings, Boundaries & Small Tests",
+          "lessons": [
+            "js-string-cleanup",
+            "js-string-split-join",
+            "js-boundary-tests",
+            "js-empty-array-contract",
+            "js-return-versus-log",
+            "js-debug-loop-boundary",
+            "js-beginner-pure-functions"
+          ]
+        },
+        {
           "slug": "final-challenges",
           "title": "Final Challenges",
           "lessons": [
@@ -192,31 +214,250 @@
       "title": "Arrays & Objects",
       "description": "Store and organise collections of data.",
       "level": "intermediate",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-object-records",
+          "title": "Objects & References",
+          "lessons": [
+            "js-object-records",
+            "js-object-updates",
+            "js-object-methods",
+            "js-dynamic-properties",
+            "js-own-properties",
+            "js-object-entries"
+          ]
+        },
+        {
+          "slug": "js-object-essentials",
+          "title": "Destructuring, Copies & Optional Data",
+          "lessons": [
+            "js-array-destructuring",
+            "js-destructuring",
+            "js-reference-copies",
+            "js-shallow-copy-limits",
+            "js-optional-chaining"
+          ]
+        },
+        {
+          "slug": "js-array-pipelines",
+          "title": "Transforming Collections",
+          "lessons": [
+            "js-array-map",
+            "js-array-filter",
+            "js-array-reduce",
+            "js-array-predicates",
+            "js-immutable-sorting"
+          ]
+        },
+        {
+          "slug": "js-built-in-data",
+          "title": "Practical Built-in Data Tools",
+          "lessons": [
+            "js-array-flatmap",
+            "js-date-instants",
+            "js-intl-formatting",
+            "js-unicode-codepoints"
+          ]
+        }
+      ]
     },
     {
       "step": 3,
       "slug": "browser-dom",
-      "title": "The Browser & DOM",
-      "description": "Make web pages interactive.",
+      "title": "Browser JavaScript & Reliable Programs",
+      "description": "Build accessible interfaces with DOM events, forms, storage, modules, and tested application state.",
       "level": "intermediate",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-data-boundaries",
+          "title": "Inputs, JSON & Errors",
+          "lessons": [
+            "js-rest-spread",
+            "js-json-validation",
+            "js-regular-expressions",
+            "js-throw-catch"
+          ]
+        },
+        {
+          "slug": "js-functions-state",
+          "title": "Functions, State & Classes",
+          "lessons": [
+            "js-closures",
+            "js-this-bind",
+            "js-classes",
+            "js-class-inheritance",
+            "js-mastery-catalog"
+          ]
+        },
+        {
+          "slug": "js-browser-dom-basics",
+          "title": "The Browser DOM",
+          "lessons": [
+            "js-dom-select",
+            "js-dom-create",
+            "js-dom-classes",
+            "js-dom-input-values"
+          ]
+        },
+        {
+          "slug": "js-browser-events",
+          "title": "Events, Forms & Cleanup",
+          "lessons": [
+            "js-click-events",
+            "js-form-submit",
+            "js-event-delegation",
+            "js-keyboard-accessibility"
+          ]
+        },
+        {
+          "slug": "js-browser-storage",
+          "title": "Storage and State at Boundaries",
+          "lessons": [
+            "js-storage-json",
+            "js-storage-failure"
+          ]
+        },
+        {
+          "slug": "js-javascript-modules",
+          "title": "Organizing Code with ES Modules",
+          "lessons": [
+            "js-named-modules",
+            "js-default-modules",
+            "js-module-state",
+            "js-module-boundaries"
+          ]
+        },
+        {
+          "slug": "js-intermediate-project",
+          "title": "Mastery Project: Inventory Manager",
+          "lessons": [
+            "js-project-inventory"
+          ]
+        },
+        {
+          "slug": "js-browser-final-project",
+          "title": "Final Project: Accessible Task Board",
+          "lessons": [
+            "js-project-task-board"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
       "slug": "async-javascript",
       "title": "Async JavaScript",
-      "description": "Promises, async/await and fetching data.",
+      "description": "Promises, async/await, concurrency, failures, retries, and cooperative cancellation.",
       "level": "advanced",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-promise-foundations",
+          "title": "Promises & the Event Loop",
+          "lessons": [
+            "js-promise-values",
+            "js-promise-chains",
+            "js-async-await",
+            "js-microtask-order",
+            "js-async-errors",
+            "js-promise-all",
+            "js-promise-settled",
+            "js-async-retry",
+            "js-cooperative-cancellation"
+          ]
+        },
+        {
+          "slug": "js-keyed-collections",
+          "title": "Keyed Collections for Application Data",
+          "lessons": [
+            "js-map-set"
+          ]
+        },
+        {
+          "slug": "js-http-data",
+          "title": "HTTP, Fetch & Request State",
+          "lessons": [
+            "js-http-status",
+            "js-http-post",
+            "js-url-query",
+            "js-response-shape",
+            "js-request-state",
+            "js-stale-requests",
+            "js-pagination"
+          ]
+        },
+        {
+          "slug": "js-async-control",
+          "title": "Async Control Flow in Small Steps",
+          "lessons": [
+            "js-callback-to-promise",
+            "js-async-loop",
+            "js-promise-race",
+            "js-async-assert-rejects"
+          ]
+        }
+      ]
     },
     {
       "step": 5,
       "slug": "data-structures",
       "title": "Data Structures",
-      "description": "Stacks, queues, maps, trees and more.",
+      "description": "Maps, queues, trees, generators, reusable patterns, and a bounded asynchronous task pool.",
       "level": "advanced",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-data-structures",
+          "title": "Maps, Queues & Trees",
+          "lessons": [
+            "js-stack-queue",
+            "js-recursive-traversal",
+            "js-tree-search",
+            "js-generators",
+            "js-prototype-methods"
+          ]
+        },
+        {
+          "slug": "js-language-mechanics",
+          "title": "Language Mechanics & Data Semantics",
+          "lessons": [
+            "js-lexical-shadowing",
+            "js-temporal-dead-zone",
+            "js-numeric-precision",
+            "js-bigint",
+            "js-equality-identity",
+            "js-property-descriptors",
+            "js-symbols",
+            "js-iterable-protocol"
+          ]
+        },
+        {
+          "slug": "js-reusable-patterns",
+          "title": "Reusable Function Patterns",
+          "lessons": [
+            "js-function-composition",
+            "js-memoization",
+            "js-event-emitter",
+            "js-promise-cache"
+          ]
+        },
+        {
+          "slug": "js-testing-debugging",
+          "title": "Testing, Debugging & Error Contracts",
+          "lessons": [
+            "js-assertions",
+            "js-table-driven-tests",
+            "js-dependency-injection",
+            "js-error-context",
+            "js-debug-minimal-reproduction"
+          ]
+        },
+        {
+          "slug": "js-advanced-project",
+          "title": "Final Project: Bounded Task Pool",
+          "lessons": [
+            "js-project-task-pool"
+          ]
+        }
+      ]
     },
     {
       "step": 6,
@@ -224,15 +465,94 @@
       "title": "Algorithms",
       "description": "Searching, sorting and problem solving.",
       "level": "expert",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-search-sort",
+          "title": "Searching, Sorting & Complexity",
+          "lessons": [
+            "js-binary-search",
+            "js-merge-sort",
+            "js-sliding-window",
+            "js-two-pointers"
+          ]
+        },
+        {
+          "slug": "js-graphs-dynamic",
+          "title": "Graphs & Dynamic Programming",
+          "lessons": [
+            "js-breadth-first-path",
+            "js-topological-order",
+            "js-dynamic-programming"
+          ]
+        }
+      ]
     },
     {
       "step": 7,
       "slug": "capstone-projects",
-      "title": "Capstone Projects",
-      "description": "Build real projects for your portfolio.",
+      "title": "JavaScript Application Architecture",
+      "description": "Design bounded caches, middleware, immutable state, and a dependency workflow engine.",
       "level": "expert",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "js-application-architecture",
+          "title": "Application Design & State",
+          "lessons": [
+            "js-lru-cache",
+            "js-async-middleware",
+            "js-immutable-reducer",
+            "js-atomic-transactions",
+            "js-bounded-retry-policy"
+          ]
+        },
+        {
+          "slug": "js-secure-browser-code",
+          "title": "Security Boundaries in JavaScript",
+          "lessons": [
+            "js-safe-rendering",
+            "js-safe-navigation",
+            "js-allowlist-updates",
+            "js-secret-redaction"
+          ]
+        },
+        {
+          "slug": "js-performance-lifecycle",
+          "title": "Performance, Scheduling & Resource Ownership",
+          "lessons": [
+            "js-debounce-scheduler",
+            "js-throttle-clock",
+            "js-disposable-resources",
+            "js-weakmap-metadata",
+            "js-performance-measurement"
+          ]
+        },
+        {
+          "slug": "js-delivery-tooling",
+          "title": "Tooling, Documentation & Delivery",
+          "lessons": [
+            "js-package-manifest",
+            "js-public-configuration",
+            "js-feature-detection",
+            "js-release-gates"
+          ]
+        },
+        {
+          "slug": "js-design-contracts",
+          "title": "Contracts, Invariants & Maintainability",
+          "lessons": [
+            "js-invariant-tests",
+            "js-result-contracts",
+            "js-adapter-boundary"
+          ]
+        },
+        {
+          "slug": "js-expert-project",
+          "title": "Final Project: Dependency Workflow Engine",
+          "lessons": [
+            "js-project-workflow"
+          ]
+        }
+      ]
     }
   ],
   "missions": [

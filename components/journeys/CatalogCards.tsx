@@ -3,6 +3,7 @@ import { setJourney } from "@/app/actions";
 import type { JourneySummary } from "@/lib/data";
 import { TOPICS, type CatalogPath, type CatalogTopic } from "@/lib/catalog";
 import { TechLogo } from "./TechLogo";
+import { JourneySubmitButton } from "./JourneySubmitButton";
 
 // Cards for the Journeys catalog. Hover animations come from .tech-card / .tech-tile in globals.css.
 
@@ -42,9 +43,9 @@ function JourneyForm({
 }) {
   return (
     <form action={setJourney.bind(null, journey)} className="h-full">
-      <button type="submit" className={`${className} tech-card h-full w-full text-left`} style={style}>
+      <JourneySubmitButton className={`${className} tech-card h-full w-full text-left`} style={style}>
         {children}
-      </button>
+      </JourneySubmitButton>
     </form>
   );
 }

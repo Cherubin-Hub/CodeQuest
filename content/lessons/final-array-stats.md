@@ -15,6 +15,7 @@ Min: <smallest>, Max: <largest>, Avg: <average>
 
 - Find the min and max **with a loop** (don't use `Math.min` or `Math.max`).
 - The average must have exactly one decimal place (use `toFixed(1)`).
+- For an empty array, return `null`: there is no minimum, maximum, or average to report.
 
 Then print `stats(scores)` for the given array. Expected output:
 
@@ -35,6 +36,7 @@ console.log(stats(scores));
 const scores = [12, 45, 7, 30, 18];
 
 function stats(nums) {
+  if (nums.length === 0) return null;
   let min = nums[0];
   let max = nums[0];
   let sum = 0;
@@ -53,6 +55,7 @@ function stats(nums) {
 
 console.log(stats(scores));
 === tests
+expr | Defines an empty-input result | stats([]) === null
 nocode | Doesn't use Math.min or Math.max | /Math\.(min|max)/
 expr | Works with one number | stats([5]) === 'Min: 5, Max: 5, Avg: 5.0'
 expr | Works with negative numbers | stats([-2, 10, 3]) === 'Min: -2, Max: 10, Avg: 3.7'

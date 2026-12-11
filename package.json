@@ -10,6 +10,10 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "content:verify": "node scripts/verify-content.ts",
+    "content:verify:javascript": "node scripts/verify-content.ts --path javascript",
+    "test:js-runner": "node --test scripts/verify-js-runner.ts",
+    "test:js-labs": "node --test scripts/verify-js-labs.ts",
+    "test:news": "node --test scripts/verify-news.ts scripts/verify-news-popup.ts",
     "seed:generate": "node scripts/generate-seed.ts",
     "db:apply": "node --env-file=.env.local scripts/db-apply.ts"
   },

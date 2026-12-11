@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LearningLink } from "@/components/ui/LearningLink";
 import { Flame, Gem, Sparkles, Trophy } from "lucide-react";
 import { signOut } from "@/app/actions";
 import { Avatar } from "@/components/ui/Avatar";
@@ -64,11 +65,11 @@ export default async function ProfilePage() {
           {recent.map((r) =>
             r.lessons ? (
               <li key={r.lessons.slug}>
-                <Link href={`/lesson/${r.lessons.slug}`} className="flex items-center gap-3 rounded-lg p-1.5 hover:bg-card-2">
+                <LearningLink href={`/lesson/${r.lessons.slug}`} className="flex items-center gap-3 rounded-lg p-1.5 hover:bg-card-2">
                   <LessonTile status="completed" kind={r.lessons.kind} size={26} />
                   <span className="flex-1 font-semibold">{r.lessons.title}</span>
                   <span className="text-xs font-bold text-primary">+{r.xp_earned} XP</span>
-                </Link>
+                </LearningLink>
               </li>
             ) : null,
           )}

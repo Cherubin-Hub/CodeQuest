@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LearningLink as Link } from "@/components/ui/LearningLink";
 import { ChevronRight } from "lucide-react";
 import { ProgressBar, SegmentBar } from "@/components/ui/ProgressBar";
 import type { ChapterView, CourseView, LessonSummary } from "@/lib/types";

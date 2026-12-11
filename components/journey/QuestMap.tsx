@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LearningLink as Link } from "@/components/ui/LearningLink";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { ChapterList } from "@/components/journey/ChapterList";

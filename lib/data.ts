@@ -5,6 +5,7 @@ import { createClient } from "./supabase/server";
 import { isSupabaseConfigured } from "./supabase/env";
 import { todayIn } from "./game";
 import { LEVELS, type LevelKey } from "./levels";
+import { LATEST_NEWS } from "./news";
 import type {
   ChapterView,
   CourseView,
@@ -28,6 +29,14 @@ export const getProfile = cache(async (): Promise<Profile> => {
   const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
   if (error || !data) redirect("/login?error=profile");
   return data as Profile;
+});
+
+export const getNewsStatus = cache(async () => {
+  const profile = await getProfile();
+  const supabase = await createClient();
+  const { data } = await supabase.from("news_receipts").select("release_id")
+    .eq("user_id", profile.id).eq("release_id", LATEST_NEWS.id).maybeSingle();
+  return { userId: profile.id, unread: !data };
 });
 
 type RawLesson = { id: string; slug: string; title: string; kind: LessonKind; position: number; chapter_id: string };

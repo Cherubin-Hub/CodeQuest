@@ -5,6 +5,19 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import type { CompleteLessonResult } from "@/lib/types";
+import { findNewsRelease } from "@/lib/news";
+import type { NewsClaim } from "@/lib/news-session";
+
+/** Claim only when the signed-in client mounts, never during render/prefetch. */
+export async function claimNewsPopup(releaseId: string): Promise<NewsClaim> {
+  if (typeof releaseId !== "string" || !findNewsRelease(releaseId)) return { show: false };
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims?.sub) return { show: false, error: "Please sign in to check updates." };
+  const { data, error } = await supabase.rpc("claim_news", { p_release_id: releaseId });
+  if (error) return { show: false, error: "Could not check the latest update." };
+  return { show: data === true };
+}
 
 export type FormState =
   | { error?: string; message?: string; values?: { email?: string; username?: string } }

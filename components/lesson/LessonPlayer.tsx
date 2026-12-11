@@ -7,6 +7,7 @@ import { Check, CircleX, Lightbulb, Loader2, Play, RotateCcw, Send, Table2, X, Z
 import { completeLesson } from "@/app/actions";
 import { Markdown } from "@/components/ui/Markdown";
 import { runCode } from "@/lib/runner/runCode";
+import { getJavaScriptLab } from "@/lib/runner/javascriptLab";
 import { runPython, warmUpPython } from "@/lib/runner/runPython";
 import { runTypeScript, warmUpTypeScript } from "@/lib/runner/runTypeScript";
 import { runHtml } from "@/lib/runner/runHtml";
@@ -71,6 +72,8 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [code, setCode] = useState(() => loadDraft(lesson.slug, lesson.starter_code));
   const [result, setResult] = useState<RunResult | null>(null);
   const isPython = lesson.language === "python";
+  const jsLab = lesson.language === "javascript" ? getJavaScriptLab(lesson.setup_code) : null;
+  const isJsLab = jsLab !== null;
   const isSql = lesson.language === "sql";
   const isNative = lesson.language === "react-native";
   // React and React Native lessons both render into the live Preview.
@@ -103,9 +106,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   // PostgreSQL, R, Excel, Power BI and AI prompts (single-file, see lib/runner/extraLanguages.ts).
   const extra = extraLanguage(lesson.language);
   // Multi-file editors (one tab per file).
-  const isMulti = isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui || isKotlin || isJava || isCsharp || isGo || isRuby || isLua;
+  const isMulti = jsLab?.runtime === "modules" || isNode || isNext || isAngular || isVue || isPhp || isDjango || isAspnet || isTerminal || isPowershell || isGit || isDocker || isK8s || isDart || isFlutter || isSwift || isSwiftui || isKotlin || isJava || isCsharp || isGo || isRuby || isLua;
   // Lessons with a Preview tab: React, React Native, HTML & CSS, Tailwind CSS, Next.js, Angular, Vue, Flutter and SwiftUI.
-  const hasPreview = isReact || isHtml || isTailwind || isNext || isAngular || isVue || isFlutter || isSwiftui;
+  const hasPreview = jsLab?.runtime === "browser" || isReact || isHtml || isTailwind || isNext || isAngular || isVue || isFlutter || isSwiftui;
   const hasTables = (isSql || !!extra?.previewTables) && lesson.setup_code.trim() !== "";
   const [tab, setTab] = useState<"tables" | "preview" | "console" | "tests">(
     hasTables ? "tables" : hasPreview ? "preview" : "console",
@@ -119,7 +122,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const [serverError, setServerError] = useState<string | null>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
-      (isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
+      (isJsLab || isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
         ? preview.current.run(src, tests, lesson.setup_code)
         : extra
           ? extra.run(src, lesson.setup_code, tests)
@@ -168,7 +171,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             : isTs
               ? runTypeScript(src, tests)
               : runCode(src, tests),
-    [isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isKotlin, isJava, isCsharp, isGo, isRuby, isLua, isNext, isAngular, isVue, extra, lesson.setup_code],
+    [isJsLab, isPython, isSql, isReact, isTs, isHtml, isTailwind, isNode, isPhp, isDjango, isAspnet, isTerminal, isPowershell, isGit, isDocker, isK8s, isDart, isFlutter, isSwift, isSwiftui, isKotlin, isJava, isCsharp, isGo, isRuby, isLua, isNext, isAngular, isVue, extra, lesson.setup_code],
   );
 
   // Python / Django (Pyodide), SQL (sql.js) and the TypeScript compiler load from a CDN: start as soon as the lesson opens.
@@ -203,10 +206,16 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
   const run = useCallback(async () => {
     setBusy("run");
-    const r = await execute(code, lesson.tests);
-    setResult(r);
-    setTab(hasPreview && !r.error && r.logs.length === 0 ? "preview" : "console");
-    setBusy(null);
+    try {
+      const r = await execute(code, lesson.tests);
+      setResult(r);
+      setTab(hasPreview && !r.error && r.logs.length === 0 ? "preview" : "console");
+    } catch (error) {
+      setResult({ logs: [], error: error instanceof Error ? error.message : "Couldn't start the lesson runtime. Try again.", results: [] });
+      setTab("console");
+    } finally {
+      setBusy(null);
+    }
   }, [code, execute, hasPreview, lesson.tests]);
 
   // React lessons: console output from clicking around in the live preview.
@@ -222,7 +231,15 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const submit = useCallback(async () => {
     setBusy("submit");
     setServerError(null);
-    const r = await execute(code, lesson.tests);
+    let r: RunResult;
+    try {
+      r = await execute(code, lesson.tests);
+    } catch (error) {
+      setResult({ logs: [], error: error instanceof Error ? error.message : "Couldn't start the lesson runtime. Try again.", results: [] });
+      setTab("console");
+      setBusy(null);
+      return;
+    }
     setResult(r);
     setTab("tests");
     const passed = !r.error && r.results.length > 0 && r.results.every((t) => t.passed);
@@ -388,7 +405,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                 value={code}
                 onChange={setCode}
                 language={isNext ? "nextjs" : isAngular ? "angular" : isVue ? "vue" : isPhp ? "php" : isDjango ? "django" : isAspnet ? "aspnet" : isTerminal ? "terminal" : isPowershell ? "powershell" : isGit ? "git" : isDocker ? "docker" : isK8s ? "kubernetes" : isDart ? "dart" : isFlutter ? "flutter" : isSwift ? "swift" : isSwiftui ? "swiftui" : isKotlin ? "kotlin" : isJava ? "java" : isCsharp ? "csharp" : isGo ? "go" : isRuby ? "ruby" : isLua ? "lua" : "node"}
-                setup={lesson.setup_code}
+                setup={isJsLab ? "" : lesson.setup_code}
                 starter={lesson.starter_code}
               />
             ) : (
@@ -432,9 +449,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             </div>
 
-            {(isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && (
+            {(isJsLab || isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && (
               <div className={`min-h-0 flex-1 p-2 ${tab === "preview" ? "" : "hidden"}`}>
-                <ReactPreview ref={preview} onLog={appendLog} native={isNative} next={isNext} angular={isAngular} vue={isVue} flutter={isFlutter} swiftui={isSwiftui} />
+                <ReactPreview ref={preview} onLog={appendLog} javascript={isJsLab} native={isNative} next={isNext} angular={isAngular} vue={isVue} flutter={isFlutter} swiftui={isSwiftui} />
               </div>
             )}
             {(isHtml || isTailwind) && (

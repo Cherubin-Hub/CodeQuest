@@ -103,6 +103,40 @@ Every level that has lessons must **end with exactly one final project**: a less
 
 Lessons unlock in order across the whole journey, so the next level opens only after the previous level's final project is passed.
 
+## JavaScript curriculum
+
+The JavaScript journey now contains 210 lessons across four levels. See [the curriculum and readiness criteria](content/javascript-curriculum.md) for the coverage map, prerequisite audit, runtime limits, and independent delivery rubric.
+
+| Level | Lessons | Final project |
+| --- | ---: | --- |
+| Beginner | 92 | Expense Tracker |
+| Intermediate | 45 | Accessible Task Board |
+| Advanced | 44 | Bounded Task Pool |
+| Expert | 29 | Dependency Workflow Engine + independent application delivery |
+
+The original 82 Beginner lesson IDs are retained, with prerequisite ordering corrected and 10 new foundational exercises. Later levels add objects, modules, actual DOM/event/form labs, storage, HTTP fixtures, async control flow, testing, language mechanics, algorithms, security boundaries, resource ownership, tooling and delivery practice. The Inventory Manager is now an Intermediate mastery project before the browser final project.
+
+Console lessons run in a disposable worker. Browser lessons run in an isolated iframe; Storage and fetch use deterministic fixtures. Multi-file module labs support static relative imports and exports. The curriculum document explains the boundaries rather than treating the sandbox as a full production runtime. Existing course/lesson identities are retained for progress continuity.
+
+```bash
+npm run content:verify:javascript # verify all JavaScript solutions and starters
+npm run test:js-runner            # synchronous and asynchronous grading
+npm run test:js-labs              # DOM, modules, fixture HTTP, preview protocol
+npm run seed:generate             # generate database content, excluding solutions
+```
+
+Apply the updated generated supabase/seed.sql to Supabase (or run npm run db:apply with the configured database connection) for the content to appear in the app. Generating the seed does not update a live database.
+
+## News and release announcements
+
+Signed-in learners can open `/news` from the desktop sidebar or mobile navigation. The latest release also appears as a dismissible “What's new” dialog once per account and release, on their first signed-in visit after that release. Opening the News page directly counts as viewing it and does not interrupt the reader with the dialog. Full-screen lessons are not interrupted.
+
+Release content lives in `lib/news.ts`, newest first. Add a new, unique release ID when publishing a new announcement; retain old entries for the News archive. The initial announcement covers the JavaScript curriculum and loading feedback changes.
+
+Apply `supabase/migrations/20261221000000_news_receipts.sql` through the project's database migration workflow (`npm run db:apply`). Account-level receipts and an atomic `claim_news` function prevent the same release being shown again across logins, tabs, or devices. Receipt writes happen only after the signed-in client mounts, not during rendering or prefetching. If the database is temporarily unavailable, learning continues and a later visit can retry. The News page remains readable.
+
+Run `npm run test:news` for session deduplication, account/release separation, retry behavior, and dialog lifecycle checks. Dialog tests use jsdom with the native dialog API modeled; they do not replace real-browser keyboard/accessibility testing.
+
 ## Game rules
 
 - **XP & levels:** level *L* starts at `50·L·(L−1)` XP (100, 300, 600, 1000…).

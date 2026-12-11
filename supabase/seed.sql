@@ -126,7 +126,29 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 2, $cq$variables$cq$, $cq$Variables$cq$, $cq$## Declaring
+select id, 2, $cq$js-learning-debugging$cq$, $cq$Reading, Predicting & Debugging$cq$, $cq$# Reading, Predicting & Debugging
+
+Read the error name and first relevant source line. Predict output before running. Reproduce a bug with a small input, inspect values, fix the cause, then rerun both the failing case and a normal case. Syntax errors prevent execution; runtime errors occur while executing; logic errors produce the wrong answer.$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-trace-order$cq$, $cq$theory_practice$cq$, $cq$Trace Execution One Line at a Time$cq$, $cq$JavaScript executes ordinary statements in order. Reassignment changes what later reads observe; it does not rewrite output already printed. Before running a program, trace each variable on paper. This is a useful first debugging tool even before a debugger. Compare your prediction with the console and locate the first disagreement.$cq$, $cq$Repair the three lines so they print Start, Working, Done, each on its own line. Keep three separate console.log statements.$cq$, $cq$Read the requested order from top to bottom; each console.log produces the next line.$cq$, $cq$console.log("Done");
+console.log("Start");
+console.log("Working");$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Prints the execution sequence","value":"Start\\nWorking\\nDone"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-learning-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-syntax-errors$cq$, $cq$theory_practice$cq$, $cq$Repair a Syntax Error$cq$, $cq$A SyntaxError means JavaScript cannot parse the program. An unclosed string or parenthesis prevents even earlier lines from running. Error messages point near the problem, sometimes just after its actual location. Check matching quotes, parentheses, braces, and spelling before changing the program’s intended behavior.$cq$, $cq$Fix the missing quote and parenthesis so the program prints Ready to learn.$cq$, $cq$The text needs matching double quotes, and console.log needs matching parentheses.$cq$, $cq$console.log("Ready to learn;$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Repaired syntax prints the message","value":"Ready to learn"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-learning-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$variables$cq$, $cq$Variables$cq$, $cq$## Declaring
 ```js
 let score = 10;      // can change
 score = 15;
@@ -353,32 +375,15 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
-select id, 8, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put everything from this chapter together! 🏆
-
-You'll combine `const`, `let`, strings, numbers, booleans and template literals to build a small **player profile card**.
-
-No new theory here — just you and the code.$cq$, $cq$Create these variables:
-
-- `username` → `"pixel_dev"` (should never change)
-- `xp` → `120`
-- `isPro` → `false`
-
-Then **increase `xp` by 30** and print exactly:
-
-```
-Player: pixel_dev
-XP: 150
-Pro member: false
-```
-
-Use template literals for all three lines.$cq$, $cq$`xp` must be declared with `let` because it changes: `xp = xp + 30;`$cq$, $cq$// Build the profile card$cq$, $cq$$cq$, $cq$[{"type":"code","name":"username is a const","value":"/const\\s+username\\s*=/"},{"type":"code","name":"xp is declared with let","value":"/let\\s+xp\\s*=\\s*120/"},{"type":"expr","name":"xp ends at 150","value":"xp === 150"},{"type":"expr","name":"isPro is false","value":"isPro === false"},{"type":"output","name":"Prints the profile card","value":"Player: pixel_dev\\nXP: 150\\nPro member: false"}]$cq$::jsonb, 25, 5
+select id, 8, $cq$js-read-reference-error$cq$, $cq$theory_practice$cq$, $cq$Read a ReferenceError$cq$, $cq$A ReferenceError often means a variable name is misspelled or has not been declared. JavaScript names are case-sensitive. `score`, `Score`, and `SCORE` are different names. Find the identifier mentioned by the error, compare it with its declaration, and fix the spelling instead of creating unrelated variables to hide the error.$cq$, $cq$Fix only the misspelled name in the log. The declared playerName should print Nova.$cq$, $cq$Compare the capital N in playerName with the name in console.log.$cq$, $cq$const playerName="Nova";
+console.log(playername);$cq$, $cq$$cq$, $cq$[{"type":"output","name":"Reads the declared variable","value":"Nova"}]$cq$::jsonb, 10, 2
 from public.chapters where slug = $cq$variables$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 3, $cq$operators-part-1$cq$, $cq$Operators Part 1$cq$, $cq$## Arithmetic
+select id, 4, $cq$operators-part-1$cq$, $cq$Operators Part 1$cq$, $cq$## Arithmetic
 | Op   | Example  | Result |
 |------|----------|--------|
 | `+`  | `7 + 3`  | `10`   |
@@ -500,30 +505,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
-select id, 4, $cq$mastery-even-odd$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🎲 **Dice game.** In this game a player rolls two dice. The total decides what happens next.
-
-You'll need the modulo operator and a comparison (`===` checks whether two values are equal and gives a boolean).$cq$, $cq$Given `die1 = 4` and `die2 = 5`:
-
-- `total` → the sum of both dice
-- `isEven` → a **boolean**: `true` if `total` is even, otherwise `false` (use `%` and `===`)
-- `remainder` → what's left over when `total` is divided by `4`
-
-Print exactly:
-
-```
-Total: 9
-Even: false
-Remainder: 1
-```$cq$, $cq$`const isEven = total % 2 === 0;`$cq$, $cq$const die1 = 4;
-const die2 = 5;
-// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total is 9","value":"total === 9"},{"type":"expr","name":"isEven is the boolean false","value":"isEven === false"},{"type":"expr","name":"remainder is 1","value":"remainder === 1"},{"type":"code","name":"Checks evenness with % 2","value":"/%\\s*2/"},{"type":"output","name":"Prints all three lines","value":"Total: 9\\nEven: false\\nRemainder: 1"}]$cq$::jsonb, 25, 5
-from public.chapters where slug = $cq$operators-part-1$cq$
-on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
-  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
-  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
-
-insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
-select id, 5, $cq$arithmetic-shortcuts$cq$, $cq$theory_practice$cq$, $cq$Arithmetic Shortcuts$cq$, $cq$Updating a variable using its own value is so common that JavaScript has shortcuts:
+select id, 4, $cq$arithmetic-shortcuts$cq$, $cq$theory_practice$cq$, $cq$Arithmetic Shortcuts$cq$, $cq$Updating a variable using its own value is so common that JavaScript has shortcuts:
 
 | Long form    | Shortcut  |
 |--------------|-----------|
@@ -547,6 +529,31 @@ gems++;     // 16
 
 Print `xp` (it should be `276`).$cq$, $cq$`xp += 50; xp *= 2; xp -= 25; xp++;`$cq$, $cq$let xp = 100;
 // Use shortcut operators$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses +=","value":"/\\+=/"},{"type":"code","name":"Uses *=","value":"/\\*=/"},{"type":"code","name":"Uses -=","value":"/-=/"},{"type":"code","name":"Uses ++","value":"/\\+\\+/"},{"type":"nocode","name":"Doesn't write xp = xp ...","value":"/xp\\s*=\\s*xp/"},{"type":"expr","name":"xp is 276","value":"xp === 276"},{"type":"output","name":"Prints 276","value":"276"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$operators-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put everything from this chapter together! 🏆
+
+You'll combine `const`, `let`, strings, numbers, booleans and template literals to build a small **player profile card**.
+
+No new theory here — just you and the code.$cq$, $cq$Create these variables:
+
+- `username` → `"pixel_dev"` (should never change)
+- `xp` → `120`
+- `isPro` → `false`
+
+Then **increase `xp` by 30** and print exactly:
+
+```
+Player: pixel_dev
+XP: 150
+Pro member: false
+```
+
+Use template literals for all three lines.$cq$, $cq$`xp` must be declared with `let` because it changes: `xp = xp + 30;`$cq$, $cq$// Build the profile card$cq$, $cq$$cq$, $cq$[{"type":"code","name":"username is a const","value":"/const\\s+username\\s*=/"},{"type":"code","name":"xp is declared with let","value":"/let\\s+xp\\s*=\\s*120/"},{"type":"expr","name":"xp ends at 150","value":"xp === 150"},{"type":"expr","name":"isPro is false","value":"isPro === false"},{"type":"output","name":"Prints the profile card","value":"Player: pixel_dev\\nXP: 150\\nPro member: false"}]$cq$::jsonb, 25, 5
 from public.chapters where slug = $cq$operators-part-1$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -613,7 +620,30 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
-select id, 8, $cq$recap-simple-math$cq$, $cq$mastery$cq$, $cq$Recap: Simple Math$cq$, $cq$You can now crunch numbers like a pro: `+ - * / **` for arithmetic, `%` for remainders, `Math.floor` to drop decimals, shortcuts like `+=` and `++`, and comparisons such as `>=` and `===` that give you a boolean. Remember to prefer `===` over `==` so types never sneak past you. Time to put it all together in one loot calculation!$cq$, $cq$A party of heroes finds a pile of gold plus a bonus chest.
+select id, 8, $cq$mastery-even-odd$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🎲 **Dice game.** In this game a player rolls two dice. The total decides what happens next.
+
+You'll need the modulo operator and a comparison (`===` checks whether two values are equal and gives a boolean).$cq$, $cq$Given `die1 = 4` and `die2 = 5`:
+
+- `total` → the sum of both dice
+- `isEven` → a **boolean**: `true` if `total` is even, otherwise `false` (use `%` and `===`)
+- `remainder` → what's left over when `total` is divided by `4`
+
+Print exactly:
+
+```
+Total: 9
+Even: false
+Remainder: 1
+```$cq$, $cq$`const isEven = total % 2 === 0;`$cq$, $cq$const die1 = 4;
+const die2 = 5;
+// Your code here$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"total is 9","value":"total === 9"},{"type":"expr","name":"isEven is the boolean false","value":"isEven === false"},{"type":"expr","name":"remainder is 1","value":"remainder === 1"},{"type":"code","name":"Checks evenness with % 2","value":"/%\\s*2/"},{"type":"output","name":"Prints all three lines","value":"Total: 9\\nEven: false\\nRemainder: 1"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$operators-part-1$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 9, $cq$recap-simple-math$cq$, $cq$mastery$cq$, $cq$Recap: Simple Math$cq$, $cq$You can now crunch numbers like a pro: `+ - * / **` for arithmetic, `%` for remainders, `Math.floor` to drop decimals, shortcuts like `+=` and `++`, and comparisons such as `>=` and `===` that give you a boolean. Remember to prefer `===` over `==` so types never sneak past you. Time to put it all together in one loot calculation!$cq$, $cq$A party of heroes finds a pile of gold plus a bonus chest.
 
 1. Add the bonus: increase `gold` by `bonus` using `+=`.
 2. Create `share` → each hero's equal share, rounded **down** with `Math.floor`.
@@ -638,7 +668,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 4, $cq$operators-part-2$cq$, $cq$Operators Part 2$cq$, $cq$## Logical
+select id, 5, $cq$operators-part-2$cq$, $cq$Operators Part 2$cq$, $cq$## Logical
 | Op | Name | True when… |
 |----|------|------------|
 | `&&` | AND | both sides are true |
@@ -840,7 +870,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 5, $cq$conditionals$cq$, $cq$Decision Making$cq$, $cq$## Comparison
+select id, 6, $cq$conditionals$cq$, $cq$Decision Making$cq$, $cq$## Comparison
 `===` `!==` `>` `<` `>=` `<=` → always return a boolean.
 
 ## Logical
@@ -1053,7 +1083,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 6, $cq$output-types$cq$, $cq$Output & Types$cq$, $cq$## Template literals
+select id, 7, $cq$output-types$cq$, $cq$Output & Types$cq$, $cq$## Template literals
 ```js
 const xp = 340;
 console.log(`XP: ${xp + 60}`);   // any expression inside ${}
@@ -1320,7 +1350,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 7, $cq$project-trip-splitter$cq$, $cq$Project: Trip Cost Splitter$cq$, $cq$## What you used in this project
+select id, 8, $cq$project-trip-splitter$cq$, $cq$Project: Trip Cost Splitter$cq$, $cq$## What you used in this project
 | Step | Skill                          | Example                                  |
 |------|--------------------------------|------------------------------------------|
 | 1    | `const` + template literal     | `` `Welcome to ${tripName}!` ``          |
@@ -1517,7 +1547,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 8, $cq$loops$cq$, $cq$Loops$cq$, $cq$## for
+select id, 9, $cq$loops$cq$, $cq$Loops$cq$, $cq$## for
 ```js
 for (let i = 1; i <= 5; i++) {
   console.log(i);
@@ -1787,7 +1817,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 9, $cq$functions$cq$, $cq$Functions$cq$, $cq$## Declaration
+select id, 10, $cq$functions$cq$, $cq$Functions$cq$, $cq$## Declaration
 ```js
 function add(a, b) {
   return a + b;
@@ -2067,7 +2097,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 10, $cq$project-shipping$cq$, $cq$Project: Shipping Calculator$cq$, $cq$## Tiered pricing
+select id, 11, $cq$project-shipping$cq$, $cq$Project: Shipping Calculator$cq$, $cq$## Tiered pricing
 ```js
 function baseRate(weightKg) {
   if (weightKg <= 2) return 6;
@@ -2299,7 +2329,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 11, $cq$arrays-part-1$cq$, $cq$Arrays Part 1$cq$, $cq$## Creating arrays
+select id, 12, $cq$arrays-part-1$cq$, $cq$Arrays Part 1$cq$, $cq$## Creating arrays
 ```js
 const loot = ["coin", "gem", "map"];
 const mixed = ["Kai", 7, true];
@@ -2581,7 +2611,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 12, $cq$arrays-part-2$cq$, $cq$Arrays Part 2$cq$, $cq$## Looping
+select id, 13, $cq$arrays-part-2$cq$, $cq$Arrays Part 2$cq$, $cq$## Looping
 ```js
 for (let i = 0; i < arr.length; i++) {
   console.log(i, arr[i]);       // index + item
@@ -2912,7 +2942,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 13, $cq$project-todo-list$cq$, $cq$Project: To-Do List$cq$, $cq$## Store data in an array
+select id, 14, $cq$project-todo-list$cq$, $cq$Project: To-Do List$cq$, $cq$## Store data in an array
 ```js
 const tasks = ["Buy milk", "Walk the dog"];
 tasks.length; // 2
@@ -3179,7 +3209,72 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 14, $cq$final-challenges$cq$, $cq$Final Challenges$cq$, $cq$## Nested loops (rows and columns)
+select id, 15, $cq$js-beginner-boundaries$cq$, $cq$Strings, Boundaries & Small Tests$cq$, $cq$# Strings, Boundaries & Small Tests
+
+Trim boundary whitespace, normalize case only for comparison, and preserve original display values when appropriate. Test empty, exact-boundary and ordinary inputs. Choose an explicit contract for invalid inputs rather than relying on accidental JavaScript coercion.$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-string-cleanup$cq$, $cq$theory_practice$cq$, $cq$Clean Text at an Input Boundary$cq$, $cq$A string’s trim() method returns a copy without leading or trailing whitespace. toLowerCase() returns a lowercase copy. Neither changes the original string. Normalize user input at a boundary when the rule is case-insensitive; avoid changing a person’s display name just because a comparison needs lowercase text.$cq$, $cq$Write normalizeCommand(text) returning trimmed, lowercase text. Do not remove spaces inside the command.$cq$, $cq$Chain trim() and toLowerCase().$cq$, $cq$function normalizeCommand(text){
+ // Normalize the edges and capitalization.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Trims and lowercases","value":"normalizeCommand(\"  HeLP  \")===\"help\"&&normalizeCommand(\"GO NORTH\")===\"go north\""},{"type":"expr","name":"Handles empty text","value":"normalizeCommand(\"   \")===\"\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-string-split-join$cq$, $cq$theory_practice$cq$, $cq$Split and Rejoin Text$cq$, $cq$split(separator) turns a string into an array. join(separator) turns array items into a string. Choosing the separator matters: splitting on a comma keeps spaces around each resulting item. You can clean each item with a loop and trim(). This simple format has no quoted commas; real CSV needs a dedicated parser.$cq$, $cq$Write cleanList(text) for comma-separated words. Trim each word, discard empty words, and return the remaining words joined with " / ".$cq$, $cq$Build a new array with only nonempty trimmed words, then join it.$cq$, $cq$function cleanList(text){
+ // Split, clean with a loop, and join.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Cleans words without inventing entries","value":"cleanList(\" tea, ,coffee ,milk \")===\"tea / coffee / milk\""},{"type":"expr","name":"Handles empty input","value":"cleanList(\"\")===\"\"&&cleanList(\",,\")===\"\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-boundary-tests$cq$, $cq$theory_practice$cq$, $cq$Test the Exact Boundary$cq$, $cq$A condition such as age >= 18 has three important nearby cases: below the boundary, exactly at it, and above it. Testing only a typical successful value can miss a wrong > operator. Small examples act as a specification. Repeat this technique for ranges, loop limits, budgets, and array indices.$cq$, $cq$Repair canRegister(age) to return true at age 18 and above, false below 18. Inputs are nonnegative whole-number ages.$cq$, $cq$An inclusive lower bound uses >=.$cq$, $cq$function canRegister(age){return age>18;}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Checks below, at, and above the boundary","value":"!canRegister(17)&&canRegister(18)&&canRegister(19)"},{"type":"expr","name":"Handles the lower end","value":"!canRegister(0)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-empty-array-contract$cq$, $cq$theory_practice$cq$, $cq$Define Empty-Input Behavior$cq$, $cq$A function’s contract should say what happens for empty input. An average is not defined when there are no values, so blindly dividing a zero sum by zero produces NaN. Choose a deliberate result and test it. Returning null is a useful way to signal that no average exists while keeping zero as a valid average.$cq$, $cq$Write average(numbers) using a loop. Return null for [], otherwise return the numeric average. Do not format it as text.$cq$, $cq$Return early for an empty array, then sum and divide by length.$cq$, $cq$function average(numbers){
+ // Handle empty input before division.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Defines empty and singleton results","value":"average([])===null&&average([7])===7"},{"type":"expr","name":"Handles zero and negative averages","value":"average([-2,2])===0&&average([2,4,9])===5"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-return-versus-log$cq$, $cq$theory_practice$cq$, $cq$Separate a Return Value from Console Output$cq$, $cq$console.log is an observation tool; return sends a result back to the caller. A function that only logs its answer returns undefined. Keep calculations reusable by returning values, then print them at the call site. This makes the same calculation usable in a browser interface, another function, or an automated test.$cq$, $cq$Repair double(number) so it returns twice the number. Print double(6) once from outside the function.$cq$, $cq$Replace the internal console.log with return, then call console.log outside.$cq$, $cq$function double(number){console.log(number*2);}
+// Print the returned result here.$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns reusable values","value":"double(4)===8&&double(0)===0&&double(-2)===-4"},{"type":"output","name":"Prints only the requested result","value":"12"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$js-debug-loop-boundary$cq$, $cq$theory_practice$cq$, $cq$Repair an Off-by-One Error$cq$, $cq$An array of length n has valid indices 0 through n-1. Using <= length reads one extra undefined item. A loop can look correct on a quick glance while producing NaN or an extra line. Reproduce the bug with a singleton array, trace its indices, and check the condition before changing the loop body.$cq$, $cq$Repair sumValues so it sums every value and returns 0 for an empty array. Keep an indexed for loop.$cq$, $cq$The next index must be strictly less than the array length.$cq$, $cq$function sumValues(values){let total=0;for(let i=0;i<=values.length;i++){total+=values[i];}return total;}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Checks empty and singleton arrays","value":"sumValues([])===0&&sumValues([5])===5"},{"type":"expr","name":"Checks every element exactly once","value":"sumValues([2,4,6])===12&&sumValues([-3,3])===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$js-beginner-pure-functions$cq$, $cq$theory_practice$cq$, $cq$Keep a Calculation Free of Hidden State$cq$, $cq$A function that changes outside state is harder to predict. A pure calculation uses its arguments and returns a result without changing them. You can call it repeatedly and get the same answer for the same inputs. Not every operation can be pure, but separating calculations from printing and storage simplifies debugging.$cq$, $cq$Write discountedPrice(price,percent) returning price minus the requested percentage. Do not change the outside variable originalPrice. Percent is from 0 to 100.$cq$, $cq$Return price - price * percent / 100 without assigning to outside variables.$cq$, $cq$const originalPrice=100;
+function discountedPrice(price,percent){
+ // Calculate from the parameters only.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses each input without accumulated state","value":"discountedPrice(80,25)===60&&discountedPrice(80,25)===60&&discountedPrice(30,0)===30"},{"type":"expr","name":"Preserves outside state and handles full discount","value":"originalPrice===100&&discountedPrice(55,100)===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-beginner-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 16, $cq$final-challenges$cq$, $cq$Final Challenges$cq$, $cq$## Nested loops (rows and columns)
 ```js
 for (let row = 1; row <= n; row++) {
   for (let col = 1; col <= row; col++) {
@@ -3258,6 +3353,7 @@ Min: <smallest>, Max: <largest>, Avg: <average>
 
 - Find the min and max **with a loop** (don't use `Math.min` or `Math.max`).
 - The average must have exactly one decimal place (use `toFixed(1)`).
+- For an empty array, return `null`: there is no minimum, maximum, or average to report.
 
 Then print `stats(scores)` for the given array. Expected output:
 
@@ -3269,7 +3365,7 @@ function stats(nums) {
   // Your code here
 }
 
-console.log(stats(scores));$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Doesn't use Math.min or Math.max","value":"/Math\\.(min|max)/"},{"type":"expr","name":"Works with one number","value":"stats([5]) === 'Min: 5, Max: 5, Avg: 5.0'"},{"type":"expr","name":"Works with negative numbers","value":"stats([-2, 10, 3]) === 'Min: -2, Max: 10, Avg: 3.7'"},{"type":"expr","name":"Works with all-large numbers","value":"stats([100, 250, 175]) === 'Min: 100, Max: 250, Avg: 175.0'"},{"type":"output","name":"Prints the score stats","value":"Min: 7, Max: 45, Avg: 22.4"}]$cq$::jsonb, 40, 10
+console.log(stats(scores));$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Defines an empty-input result","value":"stats([]) === null"},{"type":"nocode","name":"Doesn't use Math.min or Math.max","value":"/Math\\.(min|max)/"},{"type":"expr","name":"Works with one number","value":"stats([5]) === 'Min: 5, Max: 5, Avg: 5.0'"},{"type":"expr","name":"Works with negative numbers","value":"stats([-2, 10, 3]) === 'Min: -2, Max: 10, Avg: 3.7'"},{"type":"expr","name":"Works with all-large numbers","value":"stats([100, 250, 175]) === 'Min: 100, Max: 250, Avg: 175.0'"},{"type":"output","name":"Prints the score stats","value":"Min: 7, Max: 45, Avg: 22.4"}]$cq$::jsonb, 40, 10
 from public.chapters where slug = $cq$final-challenges$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3279,7 +3375,7 @@ insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, 
 select id, 3, $cq$final-budget-check$cq$, $cq$mastery$cq$, $cq$Final: Budget Check$cq$, $cq$💸 Snacks, coffee, a new game... it adds up fast! Build a tiny budget checker that totals your spending and tells you whether you stayed on track.$cq$, $cq$Write three functions:
 
 1. `totalSpent(expenses)` returns the sum of all expenses.
-2. `largestExpense(expenses)` returns the biggest expense (use a loop, not `Math.max`).
+2. `largestExpense(expenses)` returns the biggest expense (use a loop, not `Math.max`), or `null` when there are no expenses. `totalSpent([])` returns `0`.
 3. `budgetCheck(expenses, budget)` returns one of these messages:
    - `Over budget by <amount>` when the total is more than the budget
    - `Under budget by <amount>` when the total is less than the budget
@@ -3296,14 +3392,14 @@ const budget = 70;
 
 // Your code here: write totalSpent, largestExpense and budgetCheck
 
-// Print Total, Largest and the budget message$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Doesn't use Math.max","value":"/Math\\.max/"},{"type":"expr","name":"totalSpent and largestExpense work","value":"totalSpent([1, 2, 3]) === 6 && largestExpense([4, 9, 2]) === 9"},{"type":"expr","name":"Reports being under budget","value":"budgetCheck([10, 20], 50) === 'Under budget by 20'"},{"type":"expr","name":"Reports being right on budget","value":"budgetCheck([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"Reports being over budget","value":"budgetCheck([40, 40, 5], 60) === 'Over budget by 25'"},{"type":"output","name":"Prints the budget report","value":"Total: 85\\nLargest: 30\\nOver budget by 15"}]$cq$::jsonb, 40, 10
+// Print Total, Largest and the budget message$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Handles an empty expense list deliberately","value":"totalSpent([]) === 0 && largestExpense([]) === null && budgetCheck([], 0) === 'Right on budget'"},{"type":"nocode","name":"Doesn't use Math.max","value":"/Math\\.max/"},{"type":"expr","name":"totalSpent and largestExpense work","value":"totalSpent([1, 2, 3]) === 6 && largestExpense([4, 9, 2]) === 9"},{"type":"expr","name":"Reports being under budget","value":"budgetCheck([10, 20], 50) === 'Under budget by 20'"},{"type":"expr","name":"Reports being right on budget","value":"budgetCheck([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"Reports being over budget","value":"budgetCheck([40, 40, 5], 60) === 'Over budget by 25'"},{"type":"output","name":"Prints the budget report","value":"Total: 85\\nLargest: 30\\nOver budget by 15"}]$cq$::jsonb, 40, 10
 from public.chapters where slug = $cq$final-challenges$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
   tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
-select id, 15, $cq$final-project$cq$, $cq$Final Project: Expense Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
+select id, 17, $cq$final-project$cq$, $cq$Final Project: Expense Tracker$cq$, $cq$$cq$ from public.courses where slug = $cq$javascript-fundamentals$cq$
 on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
@@ -3332,7 +3428,7 @@ This time there are no steps: you get the data and an almost empty editor, and y
 2. `expenseLine(name, category, amount)` returns one line like `"Coffee (food): $4.50"`.
 3. `total(amounts)` returns the sum of all amounts (`0` for an empty array).
 4. `categoryTotal(amounts, categories, category)` returns the sum of only the amounts whose category (at the same index) matches `category`, or `0` if none match.
-5. `biggestIndex(amounts)` returns the **index** of the largest amount. Use a loop, not `Math.max`.
+5. `biggestIndex(amounts)` returns the **index** of the largest amount, choosing the first index when amounts tie. Return `-1` for an empty array. Use a loop, not `Math.max`.
 6. `budgetStatus(amounts, budget)` returns:
    - `Over budget by <money>` when the total is more than the budget
    - `Under budget by <money>` when the total is less than the budget
@@ -3344,7 +3440,7 @@ This time there are no steps: you get the data and an almost empty editor, and y
    - one numbered line per expense, e.g. `1. Coffee (food): $4.50`
    - `Total: <money>`
    - one line each for the `food`, `transport` and `fun` totals, e.g. `food: $70.75`
-   - `Biggest: <item> (<money>)`
+   - `Biggest: <item> (<money>)`, or `Biggest: none` when there are no expenses
    - the budget status
 8. Finally, call `printReport(items, amounts, categories, budget)`. Expected output:
 
@@ -3381,7 +3477,7 @@ const budget = 100;
 
 // 7. printReport(items, amounts, categories, budget)
 
-// 8. Print the report for the data above$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"formatMoney adds a $ and two decimals","value":"formatMoney(7) === '$7.00' && formatMoney(3.5) === '$3.50'"},{"type":"expr","name":"expenseLine formats one expense","value":"expenseLine('Pizza', 'food', 9.5) === 'Pizza (food): $9.50'"},{"type":"expr","name":"total adds up all amounts","value":"total([5, 10, 2.5]) === 17.5 && total([]) === 0"},{"type":"expr","name":"categoryTotal sums only the matching category","value":"categoryTotal([10, 20, 5], ['fun', 'food', 'fun'], 'fun') === 15 && categoryTotal([10], ['fun'], 'food') === 0"},{"type":"expr","name":"biggestIndex returns the index of the largest amount","value":"biggestIndex([3, 99, 7]) === 1 && biggestIndex([50, 2, 8]) === 0 && biggestIndex([1, 2, 30]) === 2"},{"type":"nocode","name":"Finds the biggest expense without Math.max","value":"/Math\\.max/"},{"type":"expr","name":"budgetStatus reports being under budget","value":"budgetStatus([20, 10], 50) === 'Under budget by $20.00'"},{"type":"expr","name":"budgetStatus reports being right on budget","value":"budgetStatus([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"budgetStatus reports being over budget","value":"budgetStatus([40, 40, 5], 60) === 'Over budget by $25.00'"},{"type":"expr","name":"printReport works with any expense list","value":"(function () { const out = []; const old = console.log; console.log = function () { out.push(Array.prototype.slice.call(arguments).join(\" \")); }; try { printReport(['Tea', 'Taxi'], [3, 20], ['food', 'transport'], 30); } finally { console.log = old; } return out.join('/') === 'Expense Report/1. Tea (food): $3.00/2. Taxi (transport): $20.00/Total: $23.00/food: $3.00/transport: $20.00/fun: $0.00/Biggest: Taxi ($20.00)/Under budget by $7.00'; })()"},{"type":"nocode","name":"Doesn't hard-code the report","value":"/\\$115\\.75|\\$70\\.75|\\$15\\.75/"},{"type":"output","name":"Prints the full expense report","value":"Expense Report\\n1. Coffee (food): $4.50\\n2. Bus pass (transport): $30.00\\n3. Lunch (food): $12.00\\n4. Movie (fun): $15.00\\n5. Groceries (food): $48.25\\n6. Snacks (food): $6.00\\nTotal: $115.75\\nfood: $70.75\\ntransport: $30.00\\nfun: $15.00\\nBiggest: Groceries ($48.25)\\nOver budget by $15.75"}]$cq$::jsonb, 100, 25
+// 8. Print the report for the data above$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Handles empty and tied maximum values","value":"biggestIndex([]) === -1 && biggestIndex([7, 7, 2]) === 0"},{"type":"expr","name":"Prints a complete empty report without crashing","value":"(() => { const out = [], original = console.log; console.log = line => out.push(line); try { printReport([], [], [], 0); } finally { console.log = original; } return out.join('/') === 'Expense Report/Total: $0.00/food: $0.00/transport: $0.00/fun: $0.00/Biggest: none/Right on budget'; })()"},{"type":"expr","name":"formatMoney adds a $ and two decimals","value":"formatMoney(7) === '$7.00' && formatMoney(3.5) === '$3.50'"},{"type":"expr","name":"expenseLine formats one expense","value":"expenseLine('Pizza', 'food', 9.5) === 'Pizza (food): $9.50'"},{"type":"expr","name":"total adds up all amounts","value":"total([5, 10, 2.5]) === 17.5 && total([]) === 0"},{"type":"expr","name":"categoryTotal sums only the matching category","value":"categoryTotal([10, 20, 5], ['fun', 'food', 'fun'], 'fun') === 15 && categoryTotal([10], ['fun'], 'food') === 0"},{"type":"expr","name":"biggestIndex returns the index of the largest amount","value":"biggestIndex([3, 99, 7]) === 1 && biggestIndex([50, 2, 8]) === 0 && biggestIndex([1, 2, 30]) === 2"},{"type":"nocode","name":"Finds the biggest expense without Math.max","value":"/Math\\.max/"},{"type":"expr","name":"budgetStatus reports being under budget","value":"budgetStatus([20, 10], 50) === 'Under budget by $20.00'"},{"type":"expr","name":"budgetStatus reports being right on budget","value":"budgetStatus([25, 25], 50) === 'Right on budget'"},{"type":"expr","name":"budgetStatus reports being over budget","value":"budgetStatus([40, 40, 5], 60) === 'Over budget by $25.00'"},{"type":"expr","name":"printReport works with any expense list","value":"(function () { const out = []; const old = console.log; console.log = function () { out.push(Array.prototype.slice.call(arguments).join(\" \")); }; try { printReport(['Tea', 'Taxi'], [3, 20], ['food', 'transport'], 30); } finally { console.log = old; } return out.join('/') === 'Expense Report/1. Tea (food): $3.00/2. Taxi (transport): $20.00/Total: $23.00/food: $3.00/transport: $20.00/fun: $0.00/Biggest: Taxi ($20.00)/Under budget by $7.00'; })()"},{"type":"nocode","name":"Doesn't hard-code the report","value":"/\\$115\\.75|\\$70\\.75|\\$15\\.75/"},{"type":"output","name":"Prints the full expense report","value":"Expense Report\\n1. Coffee (food): $4.50\\n2. Bus pass (transport): $30.00\\n3. Lunch (food): $12.00\\n4. Movie (fun): $15.00\\n5. Groceries (food): $48.25\\n6. Snacks (food): $6.00\\nTotal: $115.75\\nfood: $70.75\\ntransport: $30.00\\nfun: $15.00\\nBiggest: Groceries ($48.25)\\nOver budget by $15.75"}]$cq$::jsonb, 100, 25
 from public.chapters where slug = $cq$final-project$cq$
 on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
   theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
@@ -3391,25 +3487,1223 @@ insert into public.courses (path_id, step, slug, title, description, language, l
 select id, 2, $cq$arrays-objects$cq$, $cq$Arrays & Objects$cq$, $cq$Store and organise collections of data.$cq$, $cq$javascript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$software-engineer$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
-insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 3, $cq$browser-dom$cq$, $cq$The Browser & DOM$cq$, $cq$Make web pages interactive.$cq$, $cq$javascript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$software-engineer$cq$
-on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-object-records$cq$, $cq$Objects & References$cq$, $cq$# Objects & References
+
+Objects group named properties. Use dot notation for fixed names and brackets for dynamic keys. Object spread copies one level; nested objects still share references. Destructuring extracts fields; optional chaining and ?? handle absent values without discarding zero.$cq$ from public.courses where slug = $cq$arrays-objects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-object-records$cq$, $cq$theory_practice$cq$, $cq$Model a Record with Objects$cq$, $cq$An object keeps related values together under property names. Unlike parallel arrays, each record carries its own meaning. For example, `const book = { title: "Orbit", pages: 120 };` lets you read `book.title` and update `book.pages`. A function can return an object as a structured result. Use the same property names consistently.$cq$, $cq$Write `makePlayer(name, level)` returning a new object with `name`, `level`, and `xp` equal to `level * 100`. Each call must create an independent record.$cq$, $cq$Return an object literal using the function parameters. Create it inside the function so calls do not share one record.$cq$, $cq$function makePlayer(name, level) {
+  // Return a player record.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Creates the requested fields","value":"makePlayer(\"Mia\", 3).name === \"Mia\" && makePlayer(\"Mia\", 3).xp === 300"},{"type":"expr","name":"Uses each input","value":"makePlayer(\"Kai\", 0).level === 0 && makePlayer(\"Kai\", 0).xp === 0"},{"type":"expr","name":"Creates separate objects","value":"(() => { const a = makePlayer(\"A\",1), b = makePlayer(\"A\",1); a.name = \"Changed\"; return b.name === \"A\" && a !== b; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-object-updates$cq$, $cq$theory_practice$cq$, $cq$Update One Named Property$cq$, $cq$Object properties are writable unless restricted. `item.stock = 4` changes one field on the same object. This differs from copying: every reference to that object sees the change. Mutation can be appropriate when an API explicitly owns the record, but a reusable helper should state whether it mutates or returns a new value.$cq$, $cq$Write renamePlayer(player,name) returning a new record with its name changed. Preserve every other property and leave player unchanged.$cq$, $cq$Spread the original before writing the replacement name.$cq$, $cq$function renamePlayer(player,name){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns a changed copy","value":"(()=>{const p={name:\"A\",xp:4},q=renamePlayer(p,\"B\");return q!==p&&q.name===\"B\"&&q.xp===4&&p.name===\"A\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-object-methods$cq$, $cq$theory_practice$cq$, $cq$Define a Method before Learning this$cq$, $cq$An object can store a function as a property. Calling a method with `record.method()` passes a receiver; this is the object used for that call. An arrow method does not receive a fresh this, so use a regular method when its behavior depends on the receiver. Later you will preserve the receiver when passing methods as callbacks.$cq$, $cq$Create makeRectangle(width,height) returning an object with width, height and a regular area() method using this. Updating the returned width should change area().$cq$, $cq$Return an object whose method reads this.width and this.height.$cq$, $cq$function makeRectangle(width,height){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses live receiver values","value":"(()=>{const r=makeRectangle(3,4);if(r.area()!==12)return false;r.width=5;return r.area()===20;})()"},{"type":"expr","name":"Keeps separate records","value":"makeRectangle(2,7).area()===14&&makeRectangle(0,4).area()===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-dynamic-properties$cq$, $cq$theory_practice$cq$, $cq$Dynamic Keys & Object Entries$cq$, $cq$Bracket notation reads a property whose name is stored in a variable: `counts[color]`. A computed property name works when writing too. `Object.entries(record)` gives an array of `[key, value]` pairs. Keys such as `constructor` can collide with inherited properties; `Object.create(null)` makes a dictionary without a prototype.$cq$, $cq$Write `countTags(tags)` returning an object with a count for every string. Support empty input and keys such as `constructor` and `__proto__`. Do not change the input.$cq$, $cq$Create the dictionary with Object.create(null), then increment counts[tag] using a zero fallback.$cq$, $cq$function countTags(tags) {
+  // Count by dynamic property name.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Counts repeats","value":"countTags([\"a\",\"b\",\"a\"]).a === 2 && countTags([\"a\",\"b\"]).b === 1"},{"type":"expr","name":"Handles empty input","value":"Object.keys(countTags([])).length === 0"},{"type":"expr","name":"Handles inherited-looking names safely","value":"countTags([\"constructor\",\"__proto__\",\"constructor\"]).constructor === 2 && countTags([\"__proto__\"]).__proto__ === 1"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-own-properties$cq$, $cq$theory_practice$cq$, $cq$Check Whether Data Is Actually Present$cq$, $cq$Reading record[key] can find an inherited property, and a real own field may contain undefined. Use Object.hasOwn(record,key) to distinguish ownership from value. This matters when interpreting settings and data sent by other systems. A missing setting and a present setting containing undefined are not always the same state.$cq$, $cq$Write readOwn(record,key,fallback) returning record[key] only when key is an own property; otherwise return fallback. Preserve own undefined and zero.$cq$, $cq$Choose based on Object.hasOwn, not truthiness or the in operator.$cq$, $cq$function readOwn(record,key,fallback){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves own falsy values","value":"readOwn({a:0},\"a\",9)===0&&readOwn({a:undefined},\"a\",9)===undefined"},{"type":"expr","name":"Does not expose inherited fields","value":"readOwn({},\"constructor\",\"missing\")===\"missing\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$js-object-entries$cq$, $cq$theory_practice$cq$, $cq$Enumerate a Record$cq$, $cq$Object.entries turns own enumerable string properties into pairs. A loop can destructure each pair as `[key,value]`. Unlike for...in, these helpers do not walk inherited enumerable properties. Enumeration is useful for settings, counters and small dictionaries; do not assume every object property, including Symbols, appears here.$cq$, $cq$Write sumOwnValues(record) summing its own enumerable numeric values. Ignore inherited values; inputs otherwise contain only numbers.$cq$, $cq$Object.values gives only the values you need for this total.$cq$, $cq$function sumOwnValues(record){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sums own fields","value":"sumOwnValues({a:3,b:7})===10&&sumOwnValues({})===0"},{"type":"expr","name":"Ignores inherited fields","value":"(()=>{const r=Object.create({hidden:100});r.own=2;return sumOwnValues(r)===2;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-records$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-object-essentials$cq$, $cq$Destructuring, Copies & Optional Data$cq$, $cq$# Object Operations in Small Steps
+
+Read and update named properties. Object.keys/values/entries enumerate own enumerable string keys. Object.hasOwn distinguishes inherited values. Spread is shallow. Arrays of records replace parallel arrays. Nested updates copy each changed branch.$cq$ from public.courses where slug = $cq$arrays-objects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-array-destructuring$cq$, $cq$theory_practice$cq$, $cq$Destructure Arrays and Rest Items$cq$, $cq$Array destructuring extracts values by position: `const [first,second] = pair`. A rest element gathers the remaining items: `const [head,...tail] = values`. Defaults apply when a position is undefined. Unlike a reference assignment, the rest array is a new array, although object elements inside it are still shared.$cq$, $cq$Write splitHead(values) returning {head,tail}. head is the first value or null when undefined; tail is a new array of remaining values. Preserve a first value of zero.$cq$, $cq$Use [head = null, ...tail] in a destructuring declaration.$cq$, $cq$function splitHead(values){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Splits and handles empty data","value":"splitHead([0,2,3]).head===0&&splitHead([0,2,3]).tail.join()===\"2,3\"&&splitHead([]).head===null"},{"type":"expr","name":"Does not alias the source array","value":"(()=>{const a=[1,2],r=splitHead(a);r.tail.push(3);return a.length===2;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-destructuring$cq$, $cq$theory_practice$cq$, $cq$Destructure Function Inputs$cq$, $cq$Destructuring names fields directly: `const { title, pages = 0 } = book`. Defaults apply to `undefined`, not to `null` or zero. A parameter can destructure a whole options object: `function label({ title = "Untitled" } = {})`. The outer default handles a missing argument; the inner default handles a missing field.$cq$, $cq$Write `playerLabel(options = {})` using object destructuring. Default `name` to `Guest` and `level` to `1`, and return `<name>: level <level>`. Preserve an explicitly supplied level of zero.$cq$, $cq$Destructure in the parameter list or the body. Give both fields defaults and keep an outer empty-object default.$cq$, $cq$function playerLabel(options = {}) {
+  // Destructure name and level.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses supplied fields","value":"playerLabel({name:\"Ada\",level:4}) === \"Ada: level 4\""},{"type":"expr","name":"Handles missing argument and fields","value":"playerLabel() === \"Guest: level 1\" && playerLabel({name:\"Bo\"}) === \"Bo: level 1\""},{"type":"expr","name":"Preserves zero","value":"playerLabel({level:0}) === \"Guest: level 0\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-reference-copies$cq$, $cq$theory_practice$cq$, $cq$Copy without Changing the Original$cq$, $cq$Objects are reference values. `const b = a` gives two names for the same object. `{ ...a }` makes a new outer object, but nested objects remain shared. To change one nested branch immutably, copy both levels: `{ ...record, settings: { ...record.settings, theme: "light" } }`. Preserve fields you are not changing.$cq$, $cq$Write `withTheme(profile, theme)` returning a new profile and a new `settings` object with the requested theme. Preserve all other fields, including other settings, and leave the input untouched.$cq$, $cq$Copy profile and profile.settings separately with object spread; place the changed theme after the spread.$cq$, $cq$function withTheme(profile, theme) {
+  // Copy the changed branch.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Updates only the requested setting","value":"(() => { const p = {name:\"A\", settings:{theme:\"dark\",volume:0}}; const q = withTheme(p,\"light\"); return q.name === \"A\" && q.settings.volume === 0 && q.settings.theme === \"light\"; })()"},{"type":"expr","name":"Does not mutate or alias the changed branch","value":"(() => { const p={settings:{theme:\"dark\"}}; const q=withTheme(p,\"light\"); return q!==p && q.settings!==p.settings && p.settings.theme===\"dark\"; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-shallow-copy-limits$cq$, $cq$theory_practice$cq$, $cq$Recognize a Shallow Copy$cq$, $cq$Spreading an array copies the array container, not its object elements. Spreading a record copies that record, not every nested branch. If a function promises independent editable records, copy the records too. Deep copying is a separate decision: copying functions, Dates, Maps and cycles requires understanding the data contract.$cq$, $cq$Write copyScores(scores) returning a new array containing new copies of flat {name,score} records. Changing a copied score must not change the original.$cq$, $cq$Map each element to an object spread copy.$cq$, $cq$function copyScores(scores){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Copies the array and records","value":"(()=>{const a=[{name:\"A\",score:3}],b=copyScores(a);b[0].score=9;return a!==b&&a[0]!==b[0]&&a[0].score===3;})()"},{"type":"expr","name":"Handles empty arrays","value":"copyScores([]).length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-optional-chaining$cq$, $cq$theory_practice$cq$, $cq$Read Optional Nested Data$cq$, $cq$External records may omit entire branches. `record.contact?.email` returns `undefined` if contact is nullish instead of throwing. Chain each optional branch, and use `??` for a fallback. Optional chaining is for genuinely optional data; it should not hide missing fields that your program requires.$cq$, $cq$Write `cityOf(user)` returning `user.profile.address.city`, or `Unknown` when the user or any branch or city is nullish. Keep a deliberately empty city string.$cq$, $cq$Every optional branch needs ?. Use ?? for the final fallback so an empty string survives.$cq$, $cq$function cityOf(user) {
+  // Safely read optional data.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reads a present city","value":"cityOf({profile:{address:{city:\"Cebu\"}}}) === \"Cebu\""},{"type":"expr","name":"Handles missing branches","value":"cityOf(null) === \"Unknown\" && cityOf({profile:{}}) === \"Unknown\""},{"type":"expr","name":"Keeps an empty string","value":"cityOf({profile:{address:{city:\"\"}}}) === \"\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-object-essentials$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$js-array-pipelines$cq$, $cq$Transforming Collections$cq$, $cq$# Transforming Collections
+
+map transforms each item; filter keeps matches; reduce combines values with an initial accumulator. find returns one item or undefined. some/every express predicates. Copy before sorting when callers own the input.$cq$ from public.courses where slug = $cq$arrays-objects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-array-map$cq$, $cq$theory_practice$cq$, $cq$Transform Records with map$cq$, $cq$`map` calls a callback for every array item and returns a new array of the results. The callback must return a value: `numbers.map(n => n * 2)`. With a block body, write `return`. Transform each record rather than changing its fields in place; this keeps callers in control of their own data.$cq$, $cq$Write `namesOf(players)` using `map` to return just the player names in the original order. Return an empty array for empty input.$cq$, $cq$Return players.map with a callback that returns player.name. A block callback needs an explicit return.$cq$, $cq$function namesOf(players) {
+  // Map each record to its name.
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses map to transform the records","value":"/[.]map[(]/"},{"type":"expr","name":"Extracts ordered names","value":"JSON.stringify(namesOf([{name:\"B\"},{name:\"A\"}])) === '[\"B\",\"A\"]'"},{"type":"expr","name":"Handles an empty list","value":"Array.isArray(namesOf([])) && namesOf([]).length === 0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-array-filter$cq$, $cq$theory_practice$cq$, $cq$Select Records with filter$cq$, $cq$`filter` creates a new array containing the elements for which a predicate is truthy. `items.filter(item => item.active)` selects active items. It keeps the original element references, so changing a selected object would still change the source object. Selection alone does not require mutation.$cq$, $cq$Write `affordable(items, budget)` using `filter` to return records whose `price` is less than or equal to budget. Keep input order and do not mutate records.$cq$, $cq$Return items.filter with a price <= budget predicate. A price exactly at budget must remain.$cq$, $cq$function affordable(items, budget) {
+  // Include the exact budget boundary.
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses filter to select records","value":"/[.]filter[(]/"},{"type":"expr","name":"Includes the boundary and zero","value":"affordable([{price:0},{price:5},{price:6}],5).length === 2"},{"type":"expr","name":"Keeps order and input","value":"(() => { const a=[{price:4},{price:2}]; const b=affordable(a,4); return b!==a && b[0]===a[0] && a.length===2; })()"},{"type":"expr","name":"Handles no matches","value":"affordable([{price:3}],2).length===0 && affordable([],10).length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-array-reduce$cq$, $cq$theory_practice$cq$, $cq$Aggregate with reduce$cq$, $cq$`reduce` passes an accumulator and each item to a callback. Always supply an initial value when empty input is valid: `values.reduce((sum, value) => sum + value, 0)`. The callback returns the next accumulator. An object accumulator can group totals by key, replacing several parallel arrays with a structured report.$cq$, $cq$Write `cartTotal(lines)` using `reduce`. Each line has `price` and `quantity`; return the sum of price times quantity, including zero for an empty cart.$cq$, $cq$Use an initial accumulator of zero and add line.price * line.quantity on each step.$cq$, $cq$function cartTotal(lines) {
+  // Reduce to one number.
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Uses reduce to aggregate records","value":"/[.]reduce[(]/"},{"type":"expr","name":"Calculates weighted totals","value":"cartTotal([{price:3,quantity:2},{price:5,quantity:3}])===21"},{"type":"expr","name":"Handles empty and zero quantities","value":"cartTotal([])===0 && cartTotal([{price:9,quantity:0}])===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-array-predicates$cq$, $cq$theory_practice$cq$, $cq$Find, some & every$cq$, $cq$`find` returns the first matching item or `undefined`. `some` asks whether at least one item matches; `every` asks whether all items match. An empty array has no counterexample, so `every` returns true on it. Combine that behavior with an explicit length check when a business rule requires at least one item.$cq$, $cq$Write `inspectTasks(tasks)` returning `{ firstOpen, hasUrgent, allDone }`. `firstOpen` is the first task with `done === false` or null; `hasUrgent` checks any task with `urgent === true`; `allDone` is true only for a nonempty list where every task is done.$cq$, $cq$Use find with a null fallback, some for urgency, and a nonempty check before every for completion.$cq$, $cq$function inspectTasks(tasks) {
+  // Return a summary object.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds first open task and urgency","value":"(() => { const r=inspectTasks([{id:1,done:true},{id:2,done:false,urgent:true},{id:3,done:false}]); return r.firstOpen.id===2 && r.hasUrgent && !r.allDone; })()"},{"type":"expr","name":"Handles empty and completed lists","value":"inspectTasks([]).firstOpen===null && !inspectTasks([]).allDone && inspectTasks([{done:true}]).allDone"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-immutable-sorting$cq$, $cq$theory_practice$cq$, $cq$Sort without Mutating$cq$, $cq$`sort` changes its array, which is surprising inside a reusable function. Copy first with `[...items].sort(compare)`. Comparators return a negative number, zero, or a positive number. Add a second comparison to make ties deterministic: `(a, b) => b.score - a.score || a.name.localeCompare(b.name)`.$cq$, $cq$Write `rankPlayers(players)` returning a new array sorted by descending score, then ascending name for ties. Preserve the input array order. Names are simple ASCII letters.$cq$, $cq$Spread the input into a new array, then compare scores descending and names when scores tie.$cq$, $cq$function rankPlayers(players) {
+  // Copy before sorting.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sorts scores and tie names","value":"rankPlayers([{name:\"Z\",score:2},{name:\"B\",score:5},{name:\"A\",score:5}]).map(p=>p.name).join() === \"A,B,Z\""},{"type":"expr","name":"Preserves source order","value":"(() => { const a=[{name:\"B\",score:1},{name:\"A\",score:3}]; const b=rankPlayers(a); return b!==a && a[0].name===\"B\" && rankPlayers([]).length===0; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-array-pipelines$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$js-built-in-data$cq$, $cq$Practical Built-in Data Tools$cq$, $cq$# Practical Built-in Data Tools
+
+flatMap transforms and flattens one array level. Dates represent instants; use UTC or an explicit timezone when the contract requires it. Intl formats display values with locale rules. Unicode code points are not the same as user-perceived characters. Keep parsing and display separate.$cq$ from public.courses where slug = $cq$arrays-objects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-array-flatmap$cq$, $cq$theory_practice$cq$, $cq$Transform One Item into Many$cq$, $cq$map returns one result per input. flatMap also flattens one level, so a callback can produce zero, one, or several output items. This is useful for expanding grouped records or discarding entries during transformation. It does not recursively flatten arbitrary depth. Preserve the original data when building a view.$cq$, $cq$Write expandOrders(orders) returning a flat array of {orderId,item} records for every item string in each {id,items} order. Keep order and item order.$cq$, $cq$Use flatMap on orders and map on each order’s items.$cq$, $cq$function expandOrders(orders){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Expands grouped records in order","value":"JSON.stringify(expandOrders([{id:1,items:[\"a\",\"b\"]},{id:2,items:[]},{id:3,items:[\"c\"]}]))==='[{\"orderId\":1,\"item\":\"a\"},{\"orderId\":1,\"item\":\"b\"},{\"orderId\":3,\"item\":\"c\"}]'"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-built-in-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-date-instants$cq$, $cq$theory_practice$cq$, $cq$Work with Instants and UTC Deliberately$cq$, $cq$A Date represents a timestamp, not a timezone-free calendar date. ISO strings with a Z suffix specify UTC. Use UTC getters or toISOString when the contract asks for a UTC result; local getters depend on the runtime timezone. Invalid dates contain an invalid numeric timestamp. Calendar days and fixed 24-hour durations are different concepts around timezone transitions.$cq$, $cq$Write utcDay(iso) accepting an ISO timestamp string with an explicit Z or numeric timezone offset. Return its UTC YYYY-MM-DD, or null if the timezone is missing or the built-in Date parser cannot parse it. This exercise follows Date's calendar normalization; it is not a strict calendar-date validator.$cq$, $cq$Require an explicit offset, validate getTime(), then slice the ISO output.$cq$, $cq$function utcDay(iso){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Normalizes an instant to the UTC day","value":"utcDay(\"2026-01-02T01:00:00+08:00\")===\"2026-01-01\"&&utcDay(\"2026-01-02T12:00:00Z\")===\"2026-01-02\""},{"type":"expr","name":"Rejects unparsable or ambiguous input","value":"utcDay(\"invalid\") === null && utcDay(\"2026-01-02T12:00:00\") === null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-built-in-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-intl-formatting$cq$, $cq$theory_practice$cq$, $cq$Separate Display Formatting from Arithmetic$cq$, $cq$Intl.NumberFormat formats values using explicit locale and currency rules. Display strings are not a reliable storage or arithmetic format: separators and symbol placement vary by locale. Keep amounts in integer cents, then format only at the interface boundary. An explicit locale makes tests and product requirements reproducible.$cq$, $cq$Write formatUSD(cents) using Intl.NumberFormat with locale en-US and currency USD. Inputs are safe integer cents. Return display text, preserving two currency fraction digits.$cq$, $cq$Create a currency formatter and pass cents/100 only for display.$cq$, $cq$function formatUSD(cents){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Formats integer cents at the display boundary","value":"formatUSD(125)===\"$1.25\"&&formatUSD(0)===\"$0.00\"&&formatUSD(123456)===\"$1,234.56\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-built-in-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-unicode-codepoints$cq$, $cq$theory_practice$cq$, $cq$Know What a String Length Counts$cq$, $cq$JavaScript string.length counts UTF-16 code units. A for...of loop or spread iterates Unicode code points instead. Neither necessarily counts user-perceived characters: a grapheme can contain several code points, such as a base letter plus a combining mark. Choose the model your product needs rather than labeling every length as a character count.$cq$, $cq$Write codePointCount(text) returning the number of Unicode code points. Do not claim it counts grapheme clusters.$cq$, $cq$Spread the string into an array of code points.$cq$, $cq$function codePointCount(text){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Counts an astral symbol as one code point","value":"codePointCount(\"A😀B\")===3&&codePointCount(\"\")===0"},{"type":"expr","name":"Keeps combining code points distinct","value":"codePointCount(\"e\"+String.fromCharCode(769))===2"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-built-in-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await and fetching data.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
+select id, 3, $cq$browser-dom$cq$, $cq$Browser JavaScript & Reliable Programs$cq$, $cq$Build accessible interfaces with DOM events, forms, storage, modules, and tested application state.$cq$, $cq$javascript$cq$, $cq$intermediate$cq$ from public.paths where slug = $cq$software-engineer$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-data-boundaries$cq$, $cq$Inputs, JSON & Errors$cq$, $cq$# Inputs, JSON & Errors
+
+Rest collects arguments; spread expands values. JSON represents data, not functions or shared object identity. Validate parsed shapes. A regular expression checks text patterns. Throw Error objects for invalid operations and catch at a boundary that can recover.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-rest-spread$cq$, $cq$theory_practice$cq$, $cq$Rest Parameters & Spread$cq$, $cq$A rest parameter gathers extra arguments into an array: `function collect(...values)`. Spread expands an iterable, as in `collect(...numbers)` or `[...first, ...second]`. Rest must be the last parameter. They share syntax but perform opposite jobs: rest gathers, spread expands.$cq$, $cq$Write `sumPrices(taxRate, ...prices)` returning the sum of prices multiplied by `1 + taxRate`. Tax is a fractional rate, such as 0.1. No prices means zero.$cq$, $cq$The rest parameter is an array. Reduce its sum from zero, then apply tax once to the total.$cq$, $cq$function sumPrices(taxRate, ...prices) {
+  // Total a variable number of prices.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts multiple prices","value":"Math.abs(sumPrices(0.1,10,20)-33)<1e-9"},{"type":"expr","name":"Supports spread and no prices","value":"sumPrices(0,...[2,4,6])===12 && sumPrices(0.2)===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-json-validation$cq$, $cq$theory_practice$cq$, $cq$Parse JSON at a Boundary$cq$, $cq$`JSON.stringify` serializes supported data; `JSON.parse` reconstructs it. Invalid JSON throws a SyntaxError, and valid JSON may still have the wrong shape. For example, parsing `"null"` succeeds but does not produce a record. Validate type and required fields after parsing. Use a try/catch only where you can give a useful fallback.$cq$, $cq$Write `readSettings(text)` returning `{ theme, volume }` only when parsed JSON is a non-null, non-array object, theme is `light` or `dark`, and volume is a finite number from 0 to 100. Return null otherwise. Do not return extra input fields.$cq$, $cq$Keep parsing inside try/catch. Reject null and arrays before validating theme and the numeric volume range.$cq$, $cq$function readSettings(text) {
+  // Parse, validate, then select fields.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reads valid settings including zero","value":"JSON.stringify(readSettings('{\"theme\":\"dark\",\"volume\":0,\"extra\":1}'))==='{\"theme\":\"dark\",\"volume\":0}'"},{"type":"expr","name":"Rejects malformed and wrong-shaped data","value":"readSettings(\"{\")===null && readSettings(\"null\")===null && readSettings(\"[]\")===null"},{"type":"expr","name":"Rejects invalid values","value":"readSettings('{\"theme\":\"blue\",\"volume\":1}')===null && readSettings('{\"theme\":\"light\",\"volume\":\"20\"}')===null && readSettings('{\"theme\":\"dark\",\"volume\":101}')===null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-regular-expressions$cq$, $cq$theory_practice$cq$, $cq$Validate Text with a Pattern$cq$, $cq$A regular expression describes a text pattern. `/^[A-Z]{2}$/` matches exactly two uppercase ASCII letters: ^ anchors the start, $ anchors the end, and {2} repeats a character class twice. `.test(text)` returns a boolean. Keep validation rules explicit rather than claiming that one short expression validates every possible real-world address or name.$cq$, $cq$Write `isTicketCode(value)` accepting only strings shaped as two uppercase ASCII letters, a hyphen, then exactly four digits. Example: `AB-0042`. Do not trim or coerce values.$cq$, $cq$Check the type first. Match uppercase letters, a literal hyphen and four digits; reject extra characters and line breaks.$cq$, $cq$function isTicketCode(value) {
+  // Check the type and entire string.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts valid codes","value":"isTicketCode(\"AB-0042\") && isTicketCode(\"XY-9999\")"},{"type":"expr","name":"Rejects partial or lowercase matches","value":"!isTicketCode(\"ab-1234\") && !isTicketCode(\"AB-12345\") && !isTicketCode(\" AB-1234\") && !isTicketCode(\"AB-1234\\n\")"},{"type":"expr","name":"Rejects nonstrings","value":"!isTicketCode(1234) && !isTicketCode(null)"},{"type":"expr","name":"Rejects actual trailing line breaks","value":"!isTicketCode(\"AB-1234\" + String.fromCharCode(10)) && !isTicketCode(\"AB-1234\" + String.fromCharCode(13))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-throw-catch$cq$, $cq$theory_practice$cq$, $cq$Throw and Recover from Errors$cq$, $cq$`throw new RangeError("...")` stops normal execution. A caller can recover with try/catch; a finally block runs on success or failure. Catch only when you can handle the failure, otherwise let it reach the caller. Validate before updating state so an invalid operation cannot partially succeed.$cq$, $cq$Write `divide(a,b)` that returns a/b, but throws a RangeError with message `Cannot divide by zero` for b=0. Write `safeDivide(a,b)` that returns `{ok:true,value}` on success or `{ok:false,error}` containing the error message on failure.$cq$, $cq$Throw before dividing by zero. In the wrapper, return the success record from try and the error record from catch.$cq$, $cq$function divide(a,b) {
+  // Reject a zero denominator.
+}
+function safeDivide(a,b) {
+  // Convert the operation into a result record.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Divides valid inputs","value":"divide(9,3)===3 && safeDivide(-8,2).value===-4"},{"type":"expr","name":"Throws the specified error","value":"(() => { try { divide(1,0); return false; } catch(e) { return e instanceof RangeError && e.message===\"Cannot divide by zero\"; } })()"},{"type":"expr","name":"Recovers with an error record","value":"safeDivide(1,0).ok===false && safeDivide(1,0).error===\"Cannot divide by zero\" && safeDivide(0,2).ok===true"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-boundaries$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-functions-state$cq$, $cq$Functions, State & Classes$cq$, $cq$# Functions, State & Classes
+
+Closures retain a lexical environment. Each factory call can own private state. this depends on how a regular function is called; bind fixes a receiver. Classes group state and methods. Keep mutation behind a small API and test independent instances.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-closures$cq$, $cq$theory_practice$cq$, $cq$Private State with a Closure$cq$, $cq$A closure is a function that retains access to variables from the scope where it was created. A factory can return functions that share private state. `function makeCounter(){ let n=0; return () => ++n; }` gives every factory call its own counter. The state survives after the factory returns without becoming global.$cq$, $cq$Write `createCounter(start = 0)` returning an object with `increment()` (add one and return the new count) and `value()` (return the current count). Separate counters must remain independent.$cq$, $cq$Declare count inside createCounter and return methods that close over it. Do not use a global counter.$cq$, $cq$function createCounter(start = 0) {
+  // Keep the count in this function scope.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tracks increments and starting value","value":"(() => { const c=createCounter(4); return c.value()===4 && c.increment()===5 && c.value()===5; })()"},{"type":"expr","name":"Keeps instances independent","value":"(() => { const a=createCounter(),b=createCounter(); a.increment(); return a.value()===1 && b.value()===0; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-functions-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-this-bind$cq$, $cq$theory_practice$cq$, $cq$Preserve a Method Receiver$cq$, $cq$For a regular method, `this` is set by the call site: `box.read()` uses box as the receiver. Passing `box.read` as a callback loses that receiver. `box.read.bind(box)` returns a new function with this fixed. Arrow functions capture their surrounding this instead of receiving a new one.$cq$, $cq$Write `bindReader(record)` returning a bound version of `record.read`. It must work when invoked as a plain function and must read the latest record value, not a copied value.$cq$, $cq$Return record.read.bind(record), which reads the live receiver instead of capturing its current value.$cq$, $cq$function bindReader(record) {
+  // Return a callable method with a fixed receiver.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves the receiver","value":"(() => { const r={value:8,read(){return this.value;}}; const f=bindReader(r); return f()===8; })()"},{"type":"expr","name":"Reads later changes","value":"(() => { const r={value:1,read(){return this.value;}}; const f=bindReader(r); r.value=9; return f()===9 && f.call({value:0})===9; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-functions-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-classes$cq$, $cq$theory_practice$cq$, $cq$Encapsulate State in a Class$cq$, $cq$A class defines a constructor and methods for its instances. `new` creates an instance and calls the constructor. Each instance owns its state; methods are shared through the prototype. Private fields such as `#balance` can only be read inside the class. Validate an operation before changing a field.$cq$, $cq$Implement `Wallet`. Its constructor accepts a nonnegative initial balance (default 0). `deposit(amount)` adds a positive finite amount; `spend(amount)` removes a positive finite amount only if sufficient funds exist. Invalid operations throw RangeError. `balance()` returns the current balance. Invalid construction also throws RangeError.$cq$, $cq$Initialize one field per instance. Check the whole operation before changing it, especially insufficient funds.$cq$, $cq$class Wallet {
+  // Constructor, private state, and three methods.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Updates a valid wallet","value":"(() => { const w=new Wallet(10); w.deposit(4); w.spend(3); return w.balance()===11; })()"},{"type":"expr","name":"Invalid spending leaves state intact","value":"(() => { const w=new Wallet(2); try { w.spend(3); return false; } catch(e) { return e instanceof RangeError && w.balance()===2; } })()"},{"type":"expr","name":"Validates construction and deposits","value":"(() => { let errors=0; for(const start of [-1,NaN,Infinity]) try { new Wallet(start); } catch(e) { if(e instanceof RangeError) errors++; } const w=new Wallet(); for(const n of [0,-1,NaN,Infinity]) try {w.deposit(n);} catch(e){if(e instanceof RangeError) errors++;} return errors===7 && w.balance()===0; })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-functions-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-class-inheritance$cq$, $cq$theory_practice$cq$, $cq$Extend a Class and Override a Method$cq$, $cq$A subclass uses `extends` to reuse another class's interface and behavior. Its constructor must call `super(...)` before reading `this`. An overriding method can call `super.method()` to reuse the parent implementation. Inheritance is useful when the child can honor the parent's contract; otherwise composition is often clearer. Avoid deep hierarchies created only to share a few lines of code.
+
+```js
+class Notice {
+  constructor(text) { this.text = text; }
+  render() { return this.text; }
+}
+```$cq$, $cq$Given `Notice`, implement `UrgentNotice extends Notice`. Accept `(text, priority)`, initialize the parent text, and store priority. Override `render()` to return `[<priority>] <parent rendering>`. Use `super.render()` and preserve the Notice interface.$cq$, $cq$Call super(text) first in the constructor; the override adds a prefix to super.render().$cq$, $cq$class Notice {
+  constructor(text) { this.text = text; }
+  render() { return this.text; }
+}
+// Define UrgentNotice here.$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Honors the parent interface","value":"(() => { const n = new UrgentNotice(\"Deploy\", \"high\"); return n instanceof Notice && n.render() === \"[high] Deploy\"; })()"},{"type":"expr","name":"Uses current inherited state","value":"(() => { const n = new UrgentNotice(\"Old\", \"low\"); n.text = \"New\"; return n.render() === \"[low] New\"; })()"},{"type":"code","name":"Reuses parent rendering","value":"/super[.]render[(]/"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-functions-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-mastery-catalog$cq$, $cq$mastery$cq$, $cq$Mastery: Searchable Product Catalog$cq$, $cq$Combine object records, array pipelines, and immutable sorting into one query function. Normalize only the comparison text, preserving original display names. Apply selection before ordering, and use explicit tie-breaking so results are reproducible. A function that owns no state is easier to reuse and test.$cq$, $cq$Write `searchProducts(products, query, maxPrice)` returning names for products whose name includes query case-insensitively and whose price is at most maxPrice. Sort by price ascending, then name ascending for ties. Do not mutate input. Names use ASCII letters.$cq$, $cq$Filter first, then sort the filtered array by price and name, and map the result to display names.$cq$, $cq$function searchProducts(products, query, maxPrice) {
+  // Select, sort a new array, then project names.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Combines case-insensitive search and price boundary","value":"searchProducts([{name:\"Tea\",price:3},{name:\"TEAPOT\",price:9},{name:\"Milk\",price:1}],\"tea\",3).join()===\"Tea\""},{"type":"expr","name":"Orders ties and preserves input","value":"(() => { const p=[{name:\"Z\",price:2},{name:\"B\",price:1},{name:\"A\",price:1}]; return searchProducts(p,\"\",2).join()===\"A,B,Z\" && p[0].name===\"Z\" && searchProducts([],\"\",5).length===0; })()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-functions-state$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$js-browser-dom-basics$cq$, $cq$The Browser DOM$cq$, $cq$# The Browser DOM
+
+document is the page tree. querySelector returns an element or null; querySelectorAll returns a collection. Create nodes and set textContent for untrusted text. Append nodes and update classList and attributes. HTML fixtures are supplied by each lab; code runs in an isolated preview.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-dom-select$cq$, $cq$theory_practice$cq$, $cq$Select Elements and Handle Missing Matches$cq$, $cq$The browser exposes a document tree. document.querySelector uses a CSS selector and returns the first matching element or null. querySelectorAll returns a static collection of matches. Always decide what to do when an expected node is absent. The Preview tab contains the supplied HTML; your editor contains JavaScript that operates on it.$cq$, $cq$Write setHeading(text) finding #heading and setting its textContent. Return true if found, false otherwise. Do not interpret the text as HTML.$cq$, $cq$Check the selector result before assigning textContent.$cq$, $cq$function setHeading(text){}$cq$, $cq${"runtime":"browser","html":"<h1 id=\"heading\">Welcome</h1>"}$cq$, $cq$[{"type":"expr","name":"Updates text safely","value":"setHeading(\"<b>Hello</b>\")&&document.querySelector(\"#heading\").textContent===\"<b>Hello</b>\"&&document.querySelector(\"#heading b\")===null"},{"type":"expr","name":"Handles a missing match","value":"(()=>{document.querySelector(\"#heading\").remove();return setHeading(\"x\")===false;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-dom-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-dom-create$cq$, $cq$theory_practice$cq$, $cq$Create and Append Elements$cq$, $cq$document.createElement creates a node without adding it to the page. Set its properties, then append it to a parent. textContent treats user text as text; innerHTML parses markup and can introduce security problems. replaceChildren clears or replaces a container. A DocumentFragment can collect multiple nodes before inserting them together.$cq$, $cq$Write renderNames(names) replacing #names with one li per name, in order. Preserve literal text such as <img>. Empty input clears the list.$cq$, $cq$Clear the container, create each li, set textContent, then append.$cq$, $cq$function renderNames(names){}$cq$, $cq${"runtime":"browser","html":"<ul id=\"names\"></ul>"}$cq$, $cq$[{"type":"expr","name":"Renders literal text and order","value":"(()=>{renderNames([\"A\",\"<img>\"]);const nodes=[...document.querySelectorAll(\"#names li\")];return nodes.length===2&&nodes[1].textContent===\"<img>\"&&!document.querySelector(\"#names img\");})()"},{"type":"expr","name":"Replaces rather than accumulating","value":"(()=>{renderNames([\"B\"]);if(document.querySelectorAll(\"li\").length!==1)return false;renderNames([]);return document.querySelector(\"#names\").children.length===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-dom-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-dom-classes$cq$, $cq$theory_practice$cq$, $cq$Update Classes and Accessible State$cq$, $cq$classList.add/remove/toggle changes CSS classes without replacing unrelated ones. Visual state should agree with programmatic state: a toggle button can expose aria-pressed for assistive technology. Attributes are strings, so use "true" or "false" explicitly. Appearance alone should not be the only indication that a control changed state.$cq$, $cq$Write setSelected(selected) updating #choice. Toggle class selected and set aria-pressed to the same boolean as text. Preserve its existing base class.$cq$, $cq$classList.toggle takes a second argument that forces the desired state.$cq$, $cq$function setSelected(selected){}$cq$, $cq${"runtime":"browser","html":"<button id=\"choice\" class=\"base\" aria-pressed=\"false\">Select</button>"}$cq$, $cq$[{"type":"expr","name":"Keeps visual and accessible state aligned","value":"(()=>{setSelected(true);const b=document.querySelector(\"#choice\");return b.classList.contains(\"selected\")&&b.classList.contains(\"base\")&&b.getAttribute(\"aria-pressed\")===\"true\";})()"},{"type":"expr","name":"Can return to the off state","value":"(()=>{setSelected(false);const b=document.querySelector(\"#choice\");return !b.classList.contains(\"selected\")&&b.getAttribute(\"aria-pressed\")===\"false\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-dom-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-dom-input-values$cq$, $cq$theory_practice$cq$, $cq$Read Input Values as Text$cq$, $cq$An input’s value is a string, even for many numeric controls. Read the live value property rather than the initial HTML value attribute. Validate empty text before Number conversion because Number("") equals zero. Convert explicitly, check finiteness and range, and return a deliberate invalid result.$cq$, $cq$Write readQuantity() reading #quantity. Return a nonnegative integer number, or null for empty, fractional, negative, or nonnumeric input. Trim surrounding spaces.$cq$, $cq$Read .value, trim it, reject blank, then convert and validate.$cq$, $cq$function readQuantity(){}$cq$, $cq${"runtime":"browser","html":"<label>Quantity <input id=\"quantity\" value=\"3\"></label>"}$cq$, $cq$[{"type":"expr","name":"Reads live valid values including zero","value":"(()=>{const i=document.querySelector(\"#quantity\");i.value=\" 12 \";if(readQuantity()!==12)return false;i.value=\"0\";return readQuantity()===0;})()"},{"type":"expr","name":"Rejects invalid or blank values","value":"(()=>{const i=document.querySelector(\"#quantity\");return [\"\",\" \",\"-1\",\"2.5\",\"oops\"].every(v=>{i.value=v;return readQuantity()===null;});})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-dom-basics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$js-browser-events$cq$, $cq$Events, Forms & Cleanup$cq$, $cq$# Events, Forms & Cleanup
+
+addEventListener registers a callback. Keep the same callback reference for removeEventListener. preventDefault cancels a cancelable default action; stopPropagation affects event travel. Delegation handles dynamic children from one ancestor. Use semantic buttons and forms so keyboard interactions follow browser conventions.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-click-events$cq$, $cq$theory_practice$cq$, $cq$Register and Remove an Event Listener$cq$, $cq$addEventListener attaches a listener without replacing other listeners. Removing it requires the same event type and function reference. Returning a cleanup function makes ownership explicit and prevents repeated mounting from accumulating listeners. Use real button elements for actions so click behavior also works with keyboard activation.$cq$, $cq$Write connectCounter(button,output). Start at 0, display it, increment on each click, and return cleanup() removing the listener. Keep independent state per connection.$cq$, $cq$Define a named local handler and close over it in cleanup.$cq$, $cq$function connectCounter(button,output){}$cq$, $cq${"runtime":"browser","html":"<button>Count</button><output></output>"}$cq$, $cq$[{"type":"expr","name":"Counts clicks and stops after cleanup","value":"(()=>{const b=document.querySelector(\"button\"),o=document.querySelector(\"output\"),off=connectCounter(b,o);b.click();b.click();if(o.textContent!==\"2\")return false;off();off();b.click();return o.textContent===\"2\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-form-submit$cq$, $cq$theory_practice$cq$, $cq$Handle Form Submission$cq$, $cq$Listen for submit on the form instead of only click on its button; submission can also happen from the keyboard. preventDefault keeps the page from navigating while JavaScript handles the data. Read values, validate, update the interface, and clear an input only after a successful operation. Validation failures need understandable messages.$cq$, $cq$Write connectForm(form,output) returning cleanup. On submit prevent default; trim form.elements.name.value. Show Hello, <name>! for nonempty text and Name is required for blank text. Clear the input only on success.$cq$, $cq$Call preventDefault at the start of the submit handler.$cq$, $cq$function connectForm(form,output){}$cq$, $cq${"runtime":"browser","html":"<form><label>Name <input name=\"name\"></label><button>Greet</button></form><output role=\"status\"></output>"}$cq$, $cq$[{"type":"expr","name":"Handles submit and prevents navigation","value":"(()=>{const f=document.querySelector(\"form\"),o=document.querySelector(\"output\");connectForm(f,o);f.elements.name.value=\" Ada \";const e=new Event(\"submit\",{bubbles:true,cancelable:true});f.dispatchEvent(e);return e.defaultPrevented&&o.textContent===\"Hello, Ada!\"&&f.elements.name.value===\"\";})()"},{"type":"expr","name":"Reports blank input","value":"(()=>{const f=document.querySelector(\"form\");f.elements.name.value=\" \";f.dispatchEvent(new Event(\"submit\",{cancelable:true}));return document.querySelector(\"output\").textContent===\"Name is required\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-event-delegation$cq$, $cq$theory_practice$cq$, $cq$Delegate Events to Dynamic Children$cq$, $cq$Events bubble from a target through its ancestors. One listener on a list can handle buttons added later. event.target may be an icon inside a button, so use closest to locate the action control. Check that the matched control belongs to the intended container. Delegation reduces listener management for changing collections.$cq$, $cq$Write delegateRemove(list) returning cleanup. On clicks inside a button with data-remove, remove its closest li only when that li belongs to list. Handle clicks on nested spans and buttons added after registration.$cq$, $cq$Find the action button with closest, then find and verify the li.$cq$, $cq$function delegateRemove(list){}$cq$, $cq${"runtime":"browser","html":"<ul><li><button data-remove><span>Delete</span></button></li></ul>"}$cq$, $cq$[{"type":"expr","name":"Handles nested targets and future children","value":"(()=>{const l=document.querySelector(\"ul\"),off=delegateRemove(l);l.querySelector(\"span\").click();if(l.children.length!==0)return false;const li=document.createElement(\"li\");li.innerHTML=\"<button data-remove>Delete</button>\";l.append(li);li.querySelector(\"button\").click();off();return l.children.length===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-keyboard-accessibility$cq$, $cq$theory_practice$cq$, $cq$Support Keyboard Dismissal$cq$, $cq$Semantic controls handle most keyboard activation for you. Custom interactions such as a dismissible panel still need a keyboard contract: Escape closes it, focus returns to its trigger, and hidden content is not left visually active. Key events include many other keys, so handle only the intended one. This exercise is a panel, not a complete modal focus trap.$cq$, $cq$Write connectDismiss(panel,trigger) returning cleanup. On panel keydown Escape, set panel.hidden=true and focus trigger. Ignore other keys.$cq$, $cq$Check event.key and call the trigger’s focus method after hiding the panel.$cq$, $cq$function connectDismiss(panel,trigger){}$cq$, $cq${"runtime":"browser","html":"<button>Open panel</button><section tabindex=\"-1\">Details</section>"}$cq$, $cq$[{"type":"expr","name":"Ignores unrelated keys and restores focus on Escape","value":"(()=>{const p=document.querySelector(\"section\"),b=document.querySelector(\"button\"),off=connectDismiss(p,b);p.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"Enter\"}));if(p.hidden)return false;p.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"Escape\"}));off();return p.hidden&&document.activeElement===b;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-events$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$js-browser-storage$cq$, $cq$Storage and State at Boundaries$cq$, $cq$# Storage and State at Boundaries
+
+localStorage stores strings and can throw. Serialize supported data with JSON and validate after parsing. Storage is synchronous and origin-scoped in real browsers; it is not suitable for secrets. Each lab supplies isolated in-memory Storage so exercises do not touch your actual account or drafts.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-storage-json$cq$, $cq$theory_practice$cq$, $cq$Persist a Small Preference Record$cq$, $cq$Storage.getItem returns a string or null. JSON converts supported records into strings and back, but invalid text throws while valid JSON can have an unexpected shape. Keep parsing and validation together. Real storage can be unavailable or full, so persistence should be treated as a fallible boundary. The lab storage is reset for each run.$cq$, $cq$Write saveTheme(storage,theme) storing JSON {theme} at key settings for light/dark only; throw Error otherwise. Write loadTheme(storage) returning the stored valid theme or dark if absent, malformed, or wrong-shaped.$cq$, $cq$Catch parse failures and validate the parsed theme before returning it.$cq$, $cq$function saveTheme(storage,theme){}
+function loadTheme(storage){}$cq$, $cq${"runtime":"browser","html":""}$cq$, $cq$[{"type":"expr","name":"Round-trips an accepted setting","value":"(()=>{localStorage.clear();saveTheme(localStorage,\"light\");return loadTheme(localStorage)===\"light\";})()"},{"type":"expr","name":"Recovers from malformed and missing records","value":"(()=>{localStorage.clear();if(loadTheme(localStorage)!==\"dark\")return false;localStorage.setItem(\"settings\",\"{\");return loadTheme(localStorage)===\"dark\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-storage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-storage-failure$cq$, $cq$theory_practice$cq$, $cq$Keep the Application Working When Saving Fails$cq$, $cq$Storage failures are normal boundary failures, not a reason to destroy the current interface state. A save helper can return a success flag while the caller keeps its in-memory result. Be clear about durability: a failed save means a refresh may lose changes. Catch the storage operation itself, not just JSON conversion.$cq$, $cq$Write trySave(storage,key,value) serializing value as JSON and returning true if setItem succeeds, false if serialization or storage throws. Do not hide failures behind a true result.$cq$, $cq$Put both stringify and setItem inside try, returning false from catch.$cq$, $cq$function trySave(storage,key,value){}$cq$, $cq${"runtime":"browser","html":""}$cq$, $cq$[{"type":"expr","name":"Stores serialized data","value":"(()=>{localStorage.clear();return trySave(localStorage,\"x\",{n:2})&&localStorage.getItem(\"x\")===\"{\\\"n\\\":2}\";})()"},{"type":"expr","name":"Reports a failing boundary","value":"!trySave({setItem(){throw new Error(\"full\");}},\"x\",[])"},{"type":"expr","name":"Rejects values without a JSON representation","value":"!trySave(localStorage,\"missing\",undefined) && (() => { const circular = {}; circular.self = circular; return !trySave(localStorage,\"cycle\",circular); })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-browser-storage$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$js-javascript-modules$cq$, $cq$Organizing Code with ES Modules$cq$, $cq$# Organizing Code with ES Modules
+
+Use named and default exports deliberately. Relative imports connect lesson files. The lab compiles static import/export syntax for an isolated cached module loader; entry exposes index.js exports to tests. It supports relative JavaScript modules, not npm packages, native import maps, dynamic import, or top-level await inside files.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-named-modules$cq$, $cq$theory_practice$cq$, $cq$Export and Import Named Functions$cq$, $cq$Modules make dependencies explicit and keep internal names out of unrelated files. A named export is imported with braces using its exported name. Relative paths are resolved from the importing file, not the project root. In these labs, index.js is the entry file and tests read its exported API through entry.$cq$, $cq$In money.js export centsToText(cents), returning dollars with two decimals and a leading $. In index.js import it and export receipt(cents), returning Total: followed by a space and the formatted amount.$cq$, $cq$Export a named formatter from money.js, then import it with braces.$cq$, $cq$==> money.js <==
+// Export centsToText here.
+==> index.js <==
+// Import the formatter and export receipt.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Connects exported functions","value":"entry.receipt(125)===\"Total: $1.25\"&&entry.receipt(0)===\"Total: $0.00\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-javascript-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-default-modules$cq$, $cq$theory_practice$cq$, $cq$Use Default Exports and Import Aliases$cq$, $cq$A default export has one default slot and can be imported under a local name without braces. Named exports can be renamed with as. Avoid exporting everything from every file: expose a small API and keep implementation details private. This lab makes you use both forms rather than assuming their syntax is interchangeable.$cq$, $cq$format.js must default-export a function upper(text) and named-export separator with value " | ". In index.js import them and export joinLabels(a,b) returning uppercase labels joined by separator.$cq$, $cq$Default import has no braces; the named import can use as.$cq$, $cq$==> format.js <==
+// Default function and named separator.
+==> index.js <==
+// Import and export joinLabels.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Combines default and named imports","value":"entry.joinLabels(\"tea\",\"coffee\")===\"TEA | COFFEE\"&&entry.joinLabels(\"a\",\"b\")===\"A | B\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-javascript-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-module-state$cq$, $cq$theory_practice$cq$, $cq$Understand Module Evaluation and Shared State$cq$, $cq$A module is evaluated once per loader instance and its exports are cached. Importing the same module through two consumers shares its module-level state. This can be useful for one service, but it can also cause surprising coupling. Use factories when callers need independent instances. Every lesson run gets a fresh module cache.$cq$, $cq$counter.js exports increment() using a module-local counter starting at 0. first.js and second.js each import and re-export it as next. index.js exports pair() returning [first.next(),second.next()]. Consecutive calls must continue the shared count.$cq$, $cq$Both consumers must import the same counter module instead of declaring separate counts.$cq$, $cq$==> counter.js <==
+// Shared counter.
+==> first.js <==
+// Re-export next.
+==> second.js <==
+// Re-export next.
+==> index.js <==
+// Export pair.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Shares state across imports without re-evaluation","value":"entry.pair().join()===\"1,2\"&&entry.pair().join()===\"3,4\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-javascript-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-module-boundaries$cq$, $cq$theory_practice$cq$, $cq$Separate Domain Logic from Presentation$cq$, $cq$A useful module boundary separates pure calculations from presentation and side effects. Domain code should not need document, storage, or network just to compute a value. The entry module can format the result. This separation makes tests small and allows the same calculation to serve a command line, browser page, or server.$cq$, $cq$Create totals.js exporting total(lines), summing price*quantity and handling []. index.js exports invoice(lines), returning {count,total} where count sums quantities. Do not mutate input.$cq$, $cq$Keep arithmetic in totals.js; import it from the composition module.$cq$, $cq$==> totals.js <==
+// Pure total calculation.
+==> index.js <==
+// Compose an invoice summary.$cq$, $cq${"runtime":"modules"}$cq$, $cq$[{"type":"expr","name":"Calculates using a module dependency","value":"(()=>{const a=[{price:3,quantity:2},{price:5,quantity:1}],before=JSON.stringify(a),r=entry.invoice(a);return r.count===3&&r.total===11&&JSON.stringify(a)===before;})()"},{"type":"expr","name":"Handles empty input","value":"entry.invoice([]).total===0&&entry.invoice([]).count===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-javascript-modules$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 7, $cq$js-intermediate-project$cq$, $cq$Mastery Project: Inventory Manager$cq$, $cq$# Final Project: Inventory Manager
+
+Design a small API before implementation. Validate before mutation. Return copies at state boundaries. Exercise duplicate IDs, zero stock, missing items, malformed JSON, and independent instances.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-project-inventory$cq$, $cq$mastery$cq$, $cq$Mastery Project: Inventory Manager$cq$, $cq$Build an in-memory inventory API for a small shop. This Intermediate mastery project combines objects, validation, collection transforms, closures, and JSON. The store owns its records; callers must not be able to change stored state by editing an input object or a returned list. Prices are integer cents, so totals avoid fractional currency rounding. `Number.isSafeInteger(value)` checks that a value is an integer representable exactly within JavaScript's safe integer range; combine it with `value >= 0` for prices and stock. No browser or network APIs are needed.$cq$, $cq$Implement `createInventory()` returning these methods:
+1. `add(item)` accepts `{id,name,price,stock}`: id and name must be nonempty strings after trimming; price and stock must be nonnegative safe integers. Store only these four fields, trimming id/name. Throw Error on invalid data or duplicate trimmed IDs; change nothing on failure.
+2. `list()` returns copies sorted by id ascending (ASCII IDs).
+3. `sell(id, quantity)` requires a positive safe integer quantity, an existing ID, and enough stock. Reduce stock; throw Error without mutation on failure.
+4. `totalValue()` sums price times stock.
+5. `exportJSON()` serializes the same sorted records as list().
+Each inventory must have independent state. Build from the brief; tests use different products and inspect state after failures.$cq$, $cq$Use a private array in a closure. Validate before pushing or selling. Implement list once, returning sorted copies, and reuse it for JSON export.$cq$, $cq$function createInventory() {
+  // Build the API from the brief.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Sorts IDs consistently without locale dependence","value":"(() => { const s=createInventory(); for(const id of [\"a\",\"Z\",\"A\"]) s.add({id,name:id,price:0,stock:0}); return s.list().map(p=>p.id).join() === \"A,Z,a\"; })()"},{"type":"expr","name":"Starts empty and independent","value":"(() => {const a=createInventory(),b=createInventory(); a.add({id:\"a\",name:\"Tea\",price:200,stock:2});return b.list().length===0&&b.totalValue()===0&&a.totalValue()===400;})()"},{"type":"expr","name":"Validates and normalizes records","value":"(() => {const s=createInventory();s.add({id:\" b \",name:\" Tea \",price:0,stock:0,extra:true});let n=0;for(const p of [{id:\"\",name:\"X\",price:1,stock:1},{id:\"x\",name:\"X\",price:-1,stock:1},{id:\"y\",name:\"Y\",price:1,stock:1.5}])try{s.add(p);}catch{n++;}return n===3&&JSON.stringify(s.list())==='[{\"id\":\"b\",\"name\":\"Tea\",\"price\":0,\"stock\":0}]';})()"},{"type":"expr","name":"Rejects duplicates without overwriting","value":"(() => {const s=createInventory();s.add({id:\"x\",name:\"X\",price:5,stock:2});try{s.add({id:\" x \",name:\"Other\",price:1,stock:1});return false;}catch{return s.list().length===1&&s.totalValue()===10;}})()"},{"type":"expr","name":"Sells and rejects invalid sales atomically","value":"(() => {const s=createInventory();s.add({id:\"a\",name:\"A\",price:3,stock:5});s.sell(\"a\",2);let n=0;for(const [id,q] of [[\"a\",4],[\"a\",0],[\"a\",1.5],[\"missing\",1]])try{s.sell(id,q);}catch{n++;}return n===4&&s.list()[0].stock===3&&s.totalValue()===9;})()"},{"type":"expr","name":"Defends state from input and output mutation","value":"(() => {const s=createInventory(),p={id:\"a\",name:\"A\",price:2,stock:3};s.add(p);p.stock=90;const out=s.list();out[0].stock=80;return s.list()[0].stock===3;})()"},{"type":"expr","name":"Exports sorted records","value":"(() => {const s=createInventory();s.add({id:\"z\",name:\"Z\",price:1,stock:1});s.add({id:\"a\",name:\"A\",price:2,stock:3});return JSON.stringify(JSON.parse(s.exportJSON()))===JSON.stringify(s.list())&&s.list()[0].id===\"a\";})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-intermediate-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 8, $cq$js-browser-final-project$cq$, $cq$Final Project: Accessible Task Board$cq$, $cq$# Final Project: Accessible Task Board
+
+Build a complete browser interaction from a brief. Keep domain state separate from rendering, validate stored data, use semantic controls, render user text safely, expose feedback through role=status, and make persistence failure visible.$cq$ from public.courses where slug = $cq$browser-dom$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-project-task-board$cq$, $cq$project$cq$, $cq$Final Project: Accessible Task Board$cq$, $cq$Build an accessible task board in the real DOM preview. This is the Intermediate final project: combine records, arrays, event handling, validation, rendering and JSON persistence. Automated tests exercise behavior; you should also run the app, tab through its controls and try the failure cases yourself. The supplied localStorage implements Storage in memory and resets between runs, so it does not access your real browsing data.$cq$, $cq$Implement mountTaskBoard(root,storage=localStorage), returning cleanup(). Also mount it on #app for the Preview.
+1. Render a form with a labelled input named title and an Add button, a select with aria-label="Filter tasks" and values all/active/done, a ul, and an output with role="status".
+2. Submit trims the title, rejects blank or >100 characters with status "Invalid title", and adds a new active task with an increasing positive integer id. Clear and focus the input after success.
+3. Render each task as li with its title in a span and a type=button toggle exposing aria-pressed. Use textContent for untrusted titles.
+4. Clicking a toggle flips done. Filter changes show only matching tasks.
+5. Status after a successful update is "<active> active, <done> done" for all tasks, regardless of filter.
+6. Save the full task array as JSON under key task-board after adding or toggling. On saving failure, keep the working in-memory state and display "Changes not saved".
+7. On mount, load only arrays whose records have unique positive safe-integer id, nonblank title of at most 100 trimmed characters, and boolean done. Invalid/malformed saved data becomes an empty list. New IDs exceed loaded IDs.
+8. cleanup removes this mount’s form, filter, and list listeners; repeated cleanup is safe. An empty saved list is valid.$cq$, $cq$Keep tasks private to the mount, render from state, validate storage before adopting it, and retain listener references for cleanup.$cq$, $cq$function mountTaskBoard(root,storage=localStorage){
+ // Build and connect the task board.
+}
+mountTaskBoard(document.querySelector("#app"));$cq$, $cq${"runtime":"browser","html":"<div id=\"app\"></div>"}$cq$, $cq$[{"type":"expr","name":"Adds trimmed text safely and restores input focus","value":"(()=>{localStorage.clear();const root=document.querySelector(\"#app\");mountTaskBoard(root);const input=root.querySelector(\"input\");input.value=\" <img src=x> \";root.querySelector(\"form\").dispatchEvent(new Event(\"submit\",{cancelable:true}));return root.querySelector(\"li span\").textContent===\"<img src=x>\"&&!root.querySelector(\"img\")&&input.value===\"\"&&document.activeElement===input&&root.querySelector(\"output\").textContent===\"1 active, 0 done\";})()"},{"type":"expr","name":"Rejects blank titles without adding records","value":"(()=>{localStorage.clear();const root=document.querySelector(\"#app\");mountTaskBoard(root);root.querySelector(\"input\").value=\" \";root.querySelector(\"form\").dispatchEvent(new Event(\"submit\",{cancelable:true}));return root.querySelectorAll(\"li\").length===0&&root.querySelector(\"output\").textContent===\"Invalid title\";})()"},{"type":"expr","name":"Toggles accessible state and filters completed tasks","value":"(()=>{localStorage.clear();const root=document.querySelector(\"#app\");mountTaskBoard(root);const form=root.querySelector(\"form\");for(const name of [\"A\",\"B\"]){root.querySelector(\"input\").value=name;form.dispatchEvent(new Event(\"submit\",{cancelable:true}));}root.querySelector(\"li button\").click();const pressed=root.querySelector(\"li button\").getAttribute(\"aria-pressed\");const select=root.querySelector(\"select\");select.value=\"done\";select.dispatchEvent(new Event(\"change\"));return pressed===\"true\"&&root.querySelectorAll(\"li\").length===1&&root.querySelector(\"li span\").textContent===\"A\"&&root.querySelector(\"output\").textContent===\"1 active, 1 done\";})()"},{"type":"expr","name":"Reloads persisted records and increments IDs","value":"(()=>{localStorage.setItem(\"task-board\",JSON.stringify([{id:8,title:\"Saved\",done:true}]));const root=document.querySelector(\"#app\");mountTaskBoard(root);root.querySelector(\"input\").value=\"New\";root.querySelector(\"form\").dispatchEvent(new Event(\"submit\",{cancelable:true}));const saved=JSON.parse(localStorage.getItem(\"task-board\"));return saved.length===2&&saved[0].done&&saved[1].id>8&&root.querySelectorAll(\"li\").length===2;})()"},{"type":"expr","name":"Recovers from malformed and duplicate stored records","value":"(()=>{const root=document.querySelector(\"#app\");for(const saved of [\"{\",JSON.stringify([{id:1,title:\"A\",done:false},{id:1,title:\"B\",done:true}]),JSON.stringify([{id:1,title:\"A\",done:\"yes\"}])]){localStorage.setItem(\"task-board\",saved);mountTaskBoard(root);if(root.querySelectorAll(\"li\").length!==0)return false;}return true;})()"},{"type":"expr","name":"Keeps usable state when storage fails","value":"(()=>{const root=document.querySelector(\"#app\"),storage={getItem(){return null;},setItem(){throw new Error(\"full\");}};mountTaskBoard(root,storage);root.querySelector(\"input\").value=\"Keep me\";root.querySelector(\"form\").dispatchEvent(new Event(\"submit\",{cancelable:true}));return root.querySelectorAll(\"li\").length===1&&root.querySelector(\"output\").textContent===\"Changes not saved\";})()"},{"type":"expr","name":"Cleanup stops event handling","value":"(()=>{localStorage.clear();const root=document.querySelector(\"#app\"),off=mountTaskBoard(root);off();off();root.querySelector(\"input\").value=\"No work\";root.querySelector(\"form\").dispatchEvent(new Event(\"submit\",{cancelable:true}));return root.querySelectorAll(\"li\").length===0;})()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$js-browser-final-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Stacks, queues, maps, trees and more.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
+select id, 4, $cq$async-javascript$cq$, $cq$Async JavaScript$cq$, $cq$Promises, async/await, concurrency, failures, retries, and cooperative cancellation.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-promise-foundations$cq$, $cq$Promises & the Event Loop$cq$, $cq$# Promises & the Event Loop
+
+A Promise represents eventual completion. Return a value or Promise from then. Await settles a Promise, not a timer. Promise callbacks run as microtasks after synchronous work. Lessons use injected functions instead of network requests; the worker disables network APIs and allows top-level await.$cq$ from public.courses where slug = $cq$async-javascript$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-promise-values$cq$, $cq$theory_practice$cq$, $cq$Resolve an Eventual Value$cq$, $cq$A Promise represents a future success or failure. `Promise.resolve(value)` produces a fulfilled Promise; `.then` receives its value. A Promise is not the value itself. These lessons run in an async function, so you may use top-level `await` to explore results. Network access remains disabled; later exercises accept injected asynchronous functions.$cq$, $cq$Write `loadGreeting(name)` returning a Promise that fulfills with `Hello, <name>!`. It must be a Promise for every input.$cq$, $cq$Wrap the computed greeting with Promise.resolve, or return it from an async function.$cq$, $cq$function loadGreeting(name) {
+  // Return an eventual greeting.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns a Promise","value":"loadGreeting(\"Ada\") instanceof Promise"},{"type":"expr","name":"Resolves using each name","value":"(await loadGreeting(\"Ada\"))===\"Hello, Ada!\" && (await loadGreeting(\"Bo\"))===\"Hello, Bo!\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-promise-chains$cq$, $cq$theory_practice$cq$, $cq$Return Values through a Promise Chain$cq$, $cq$Every `then` returns another Promise. Returning a value transforms the result; returning a Promise makes the chain wait for it. Forgetting a return causes the next step to receive undefined. For example, `Promise.resolve(3).then(n => n * 2)` fulfills with 6. Errors thrown in a callback reject the returned Promise.$cq$, $cq$Write `loadTotal(loadPrices)` calling the injected function once, waiting for its Promise of numbers, and returning a Promise of their sum. Empty input totals zero; propagate loader failure.$cq$, $cq$Return the Promise chain and return the reduced total from the callback. Do not swallow the loader error.$cq$, $cq$function loadTotal(loadPrices) {
+  // Return the whole chain.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Totals asynchronously loaded values","value":"(await loadTotal(()=>Promise.resolve([2,5,8])))===15 && (await loadTotal(()=>Promise.resolve([])))===0"},{"type":"expr","name":"Calls once and propagates rejection","value":"await (async()=>{let calls=0;const e=new Error(\"offline\");try{await loadTotal(()=>{calls++;return Promise.reject(e);});return false;}catch(err){return err===e&&calls===1;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-async-await$cq$, $cq$theory_practice$cq$, $cq$Write Async Functions with await$cq$, $cq$An async function always returns a Promise. `await` pauses that function until a value settles; it does not block the whole JavaScript runtime. Use sequential awaits when the second operation depends on the first. Return the final value instead of leaving a floating Promise that callers cannot observe.$cq$, $cq$Write async `loadProfile(loadUser, loadScore)`: await loadUser(), then call loadScore(user.id), and return `{name: user.name, score}`. Do not call loadScore until the user resolves.$cq$, $cq$Await loadUser before reading its id. Await loadScore with that id, then return a new result record.$cq$, $cq$async function loadProfile(loadUser, loadScore) {
+  // The score request depends on the user.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses the resolved user ID","value":"await (async()=>{const calls=[];const r=await loadProfile(async()=>{calls.push(\"user\");return {id:7,name:\"Mia\"};},async id=>{calls.push(id);return 42;});return r.name===\"Mia\"&&r.score===42&&calls.join()===\"user,7\";})()"},{"type":"expr","name":"Stops when the first operation fails","value":"await (async()=>{let called=false;try{await loadProfile(async()=>{throw new Error(\"failed\");},async()=>{called=true;});return false;}catch{return !called;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-microtask-order$cq$, $cq$theory_practice$cq$, $cq$Observe Microtask Ordering$cq$, $cq$JavaScript runs the current synchronous work to completion. Reactions scheduled with `.then` run afterward as microtasks. An async function runs synchronously until its first await; the continuation resumes later. `await Promise.resolve()` yields to already queued Promise reactions. This explains why logs around an await do not always appear together.$cq$, $cq$Write async `traceOrder()` returning an array. Push `start` synchronously, schedule a Promise reaction that pushes `microtask`, push `end` synchronously, await that reaction, then return the array. The array must be `start, end, microtask` in that order.$cq$, $cq$Save the Promise returned by then, push the synchronous end marker, then await the saved Promise.$cq$, $cq$async function traceOrder() {
+  // Schedule work and observe its order.
+}$cq$, $cq$$cq$, $cq$[{"type":"code","name":"Schedules a Promise reaction","value":"/[.]then[(]/"},{"type":"code","name":"Awaits the scheduled work","value":"/await/"},{"type":"expr","name":"Returns the observed sequence","value":"JSON.stringify(await traceOrder())==='[\"start\",\"end\",\"microtask\"]'"},{"type":"expr","name":"Each call has its own trace","value":"await (async()=>{const a=await traceOrder(),b=await traceOrder();return a!==b&&a.length===3&&b.length===3;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-async-errors$cq$, $cq$theory_practice$cq$, $cq$Recover from Async Failures$cq$, $cq$A rejected Promise becomes a thrown error at an await. Wrap the await in try/catch to recover. A finally block runs whether the operation succeeds or fails, which is useful for cleanup. Avoid catching and silently discarding failures when callers need to distinguish a missing value from an unavailable service.$cq$, $cq$Write async `loadWithFallback(load, fallback, cleanup)` returning the awaited loader result or fallback if it throws/rejects. Always call cleanup exactly once after the attempt. cleanup is synchronous and does not throw.$cq$, $cq$The await belongs inside try. Return fallback from catch and invoke cleanup from finally.$cq$, $cq$async function loadWithFallback(load, fallback, cleanup) {
+  // Use try, catch, and finally.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves a falsy successful value","value":"await (async()=>{let n=0;const r=await loadWithFallback(async()=>0,9,()=>n++);return r===0&&n===1;})()"},{"type":"expr","name":"Recovers and always cleans up","value":"await (async()=>{let n=0;const r=await loadWithFallback(async()=>{throw new Error(\"x\");},\"cached\",()=>n++);return r===\"cached\"&&n===1;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$js-promise-all$cq$, $cq$theory_practice$cq$, $cq$Start Independent Work Together$cq$, $cq$`Promise.all` waits for independent Promises and preserves their input order even when they finish in another order. It rejects when one rejects; it does not cancel the other operations. Start operations before awaiting the combined Promise, rather than awaiting inside a loop. This is concurrency, not a guarantee of parallel CPU execution.$cq$, $cq$Write async `loadTogether(loaders)` starting every loader and returning their results in input order with Promise.all. Empty input returns an empty array. Let failures reject.$cq$, $cq$Map each loader to its returned Promise first, then await Promise.all on that array.$cq$, $cq$async function loadTogether(loaders) {
+  // Start all loaders before waiting.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves input order","value":"JSON.stringify(await loadTogether([async()=>\"A\",async()=>\"B\"]))==='[\"A\",\"B\"]' && (await loadTogether([])).length===0"},{"type":"expr","name":"Starts both before awaiting the first","value":"await (async()=>{let release;let started=false;const first=new Promise(r=>{release=r;});const p=loadTogether([()=>first,()=>{started=true;release(1);return Promise.resolve(2);}]);const values=await p;return started&&values.join()===\"1,2\";})()"},{"type":"expr","name":"Propagates failures","value":"await (async()=>{try{await loadTogether([async()=>{throw new Error(\"no\");}]);return false;}catch(e){return e.message===\"no\";}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$js-promise-settled$cq$, $cq$theory_practice$cq$, $cq$Keep Partial Successes$cq$, $cq$`Promise.allSettled` waits for every operation and reports either `{status:"fulfilled", value}` or `{status:"rejected", reason}` for each. Use it when failures are independent and partial results are useful. A synchronous throw while starting an operation must also be converted into a rejected Promise to participate in the report.$cq$, $cq$Write async `settleJobs(jobs)` returning an ordered list of `{ok:true,value}` or `{ok:false,error}`. error is the Error message. Jobs may return values, return Promises, reject, or throw synchronously. Empty input returns [].$cq$, $cq$Promise.resolve().then(job) turns a synchronous throw into a rejection. Map each allSettled outcome to your API shape.$cq$, $cq$async function settleJobs(jobs) {
+  // Normalize start-up errors and settled outcomes.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Reports successes and both failure forms","value":"JSON.stringify(await settleJobs([()=>3,async()=>{throw new Error(\"async\");},()=>{throw new Error(\"sync\");}]))==='[{\"ok\":true,\"value\":3},{\"ok\":false,\"error\":\"async\"},{\"ok\":false,\"error\":\"sync\"}]'"},{"type":"expr","name":"Handles empty input","value":"(await settleJobs([])).length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$js-async-retry$cq$, $cq$theory_practice$cq$, $cq$Retry with a Bounded Budget$cq$, $cq$Retries can recover transient failures, but they need a strict limit. Count total attempts, not only retries, and return immediately on success. Preserve the final error if the budget is exhausted. In production you would usually add backoff, cancellation, and an idempotency policy; this exercise focuses on the control flow without real waits or network requests.$cq$, $cq$Write async `retry(operation, attempts)`. Validate attempts as a positive integer before calling operation. Try at most attempts times, passing the 1-based attempt number. Return the first success; reject with the last error if all fail. Invalid attempts throw RangeError.$cq$, $cq$Validate the budget first. Loop from attempt 1 to attempts, returning inside try and remembering errors in catch.$cq$, $cq$async function retry(operation, attempts) {
+  // Bound the loop and retain the final error.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Stops on the first success","value":"await (async()=>{const seen=[];const r=await retry(async i=>{seen.push(i);if(i<3)throw new Error(\"wait\");return 7;},4);return r===7&&seen.join()===\"1,2,3\";})()"},{"type":"expr","name":"Preserves the last failure","value":"await (async()=>{let n=0;const e=new Error(\"last\");try{await retry(()=>{n++;throw e;},2);return false;}catch(err){return err===e&&n===2;}})()"},{"type":"expr","name":"Rejects an invalid budget before side effects","value":"await (async()=>{let n=0;try{await retry(()=>n++,0);return false;}catch(e){return e instanceof RangeError&&n===0;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 9, $cq$js-cooperative-cancellation$cq$, $cq$theory_practice$cq$, $cq$Cooperate with Cancellation$cq$, $cq$AbortController provides a signal that cooperating operations can inspect. Calling abort does not magically stop arbitrary work. Check `signal.aborted` before starting each unit and after awaiting work if you must avoid starting later units. This exercise cancels between tasks; it cannot interrupt an already running task.$cq$, $cq$Write async `runUntilAborted(tasks, signal)`. Run tasks sequentially, collecting results. Stop before starting a task if signal.aborted is true, returning results collected so far. Propagate task errors. Never start a task after an earlier one aborts the signal.$cq$, $cq$Check signal.aborted immediately before each task. Await one task before considering the next.$cq$, $cq$async function runUntilAborted(tasks, signal) {
+  // Check before each unit of work.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Does no work when already aborted","value":"await (async()=>{const c=new AbortController();c.abort();let n=0;return (await runUntilAborted([()=>n++],c.signal)).length===0&&n===0;})()"},{"type":"expr","name":"Stops between tasks","value":"await (async()=>{const c=new AbortController();let called=false;const r=await runUntilAborted([async()=>{c.abort();return 1;},()=>{called=true;return 2;}],c.signal);return r.join()===\"1\"&&!called;})()"},{"type":"expr","name":"Runs all tasks without cancellation","value":"await (async()=>{const c=new AbortController();return (await runUntilAborted([async()=>2,async()=>4],c.signal)).join()===\"2,4\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-promise-foundations$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-keyed-collections$cq$, $cq$Keyed Collections for Application Data$cq$, $cq$# Keyed Collections
+
+Map stores arbitrary keys and preserves first-insertion order. Set deduplicates primitive values. Both use object identity for object keys. Use has to distinguish a missing entry from a stored undefined value.$cq$ from public.courses where slug = $cq$async-javascript$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-map-set$cq$, $cq$theory_practice$cq$, $cq$Index and Deduplicate with Map & Set$cq$, $cq$A Map stores key/value pairs without object-prototype key collisions. A Set stores unique values. Both use value equality for primitives and identity for objects. Map.set replaces a value for an existing key without changing that key’s insertion position. These tools can eliminate repeated scans when grouping or indexing data.
+
+```js
+const seen = new Set(["a", "a", "b"]);
+seen.add("c");
+console.log(seen.has("a")); // true
+const byId = new Map();
+byId.set("a", { name: "Ada" });
+console.log(byId.get("a").name); // Ada
+```$cq$, $cq$Write `uniqueById(records)` using a Map. Keep the last record for each id, but order the output by when each id first appeared. Return [] for empty input.$cq$, $cq$Map.set replaces duplicate keys without moving their insertion position. Return the Map values as an array.$cq$, $cq$function uniqueById(records) {
+  // Index records by id.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps last records in first-key order","value":"JSON.stringify(uniqueById([{id:\"a\",v:1},{id:\"b\",v:2},{id:\"a\",v:3}]))==='[{\"id\":\"a\",\"v\":3},{\"id\":\"b\",\"v\":2}]'"},{"type":"expr","name":"Handles unusual keys and empty input","value":"uniqueById([{id:\"__proto__\"},{id:\"constructor\"}]).length===2 && uniqueById([]).length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-keyed-collections$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$js-http-data$cq$, $cq$HTTP, Fetch & Request State$cq$, $cq$# HTTP, Fetch & Request State
+
+fetch rejects for network failures but generally resolves for HTTP error statuses. Check response.ok, parse JSON, and validate its shape. Use URLSearchParams to encode queries. Fixtures replace real network in these labs; status and response data still require explicit handling.$cq$ from public.courses where slug = $cq$async-javascript$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-http-status$cq$, $cq$theory_practice$cq$, $cq$Distinguish HTTP Failure from Network Failure$cq$, $cq$An HTTP response with status 404 or 500 is still a completed HTTP exchange. fetch normally fulfills with that Response, so a catch alone is insufficient. Check ok (statuses 200 through 299) before interpreting the body. A rejection represents a transport failure or cancellation instead. This lab provides a deterministic fetch fixture, not a real network connection.$cq$, $cq$Write async fetchJSON(url,request=fetch). Await request(url), reject with Error("HTTP <status>") when !ok, otherwise return response.json(). Propagate rejected requests.$cq$, $cq$Check response.ok before awaiting json().$cq$, $cq$async function fetchJSON(url,request=fetch){}$cq$, $cq${"runtime":"browser","html":"","responses":{"/ok":{"body":{"name":"Ada"}},"/missing":{"status":404,"body":{"error":"missing"}}}}$cq$, $cq$[{"type":"expr","name":"Parses successful JSON","value":"(await fetchJSON(\"/ok\")).name===\"Ada\""},{"type":"expr","name":"Rejects HTTP errors","value":"await(async()=>{try{await fetchJSON(\"/missing\");return false;}catch(e){return e.message===\"HTTP 404\";}})()"},{"type":"expr","name":"Propagates transport errors","value":"await(async()=>{const e=new Error(\"offline\");try{await fetchJSON(\"/x\",async()=>{throw e;});return false;}catch(err){return err===e;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-http-post$cq$, $cq$theory_practice$cq$, $cq$Send JSON with an Explicit Request Contract$cq$, $cq$An HTTP method expresses the kind of operation: GET reads a representation, while POST commonly submits data or creates a resource. A JSON request needs a serialized body and an appropriate Content-Type header. Check the response status even when sending succeeds. A frontend cannot make an operation authorized just by hiding a button; the server must enforce permissions. The request function here is injected, so no real data is sent.$cq$, $cq$Write async `postJSON(url, data, request)`. Call request once with method `POST`, headers `{ "Content-Type": "application/json" }`, and body `JSON.stringify(data)`. Return parsed response JSON on success. On !response.ok throw Error(`HTTP <status>`). Propagate request and parsing errors.$cq$, $cq$Construct the request options explicitly and reuse the response.ok pattern from reading JSON.$cq$, $cq$async function postJSON(url, data, request) {
+  // Submit a serialized payload and handle the response.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Serializes one explicit request","value":"await (async () => { let calls = 0; let options; const result = await postJSON(\"/tasks\", { title: \"Read\" }, async (url, init) => { calls++; options = init; return { ok: true, status: 201, json: async () => ({ id: 8, url }) }; }); return calls === 1 && result.id === 8 && result.url === \"/tasks\" && options.method === \"POST\" && options.headers[\"Content-Type\"] === \"application/json\" && JSON.parse(options.body).title === \"Read\"; })()"},{"type":"expr","name":"Rejects a failed response","value":"await (async () => { try { await postJSON(\"/tasks\", {}, async () => ({ ok: false, status: 403 })); return false; } catch (e) { return e.message === \"HTTP 403\"; } })()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-url-query$cq$, $cq$theory_practice$cq$, $cq$Encode Query Parameters Correctly$cq$, $cq$Hand-concatenating a query string breaks when values contain spaces, ampersands, equals signs, or Unicode. URL and URLSearchParams encode values and preserve the distinction between a delimiter and data. Encoding is not permission checking or sanitizing HTML; it solves a different boundary problem. Keep URL construction separate from actually sending a request.$cq$, $cq$Write searchURL(base,query,page) using URL and searchParams. Preserve existing parameters while setting q and page. base is an absolute URL. Return the resulting URL string.$cq$, $cq$Use new URL(base), then searchParams.set for each value.$cq$, $cq$function searchURL(base,query,page){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves data with reserved characters","value":"(()=>{const u=new URL(searchURL(\"https://example.test/search?lang=en\",\"tea & coffee\",2));return u.searchParams.get(\"q\")===\"tea & coffee\"&&u.searchParams.get(\"page\")===\"2\"&&u.searchParams.get(\"lang\")===\"en\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-response-shape$cq$, $cq$theory_practice$cq$, $cq$Validate Data after Parsing JSON$cq$, $cq$Successful parsing does not mean a response satisfies your application contract. Validate the fields you actually need and decide whether malformed records should be rejected or skipped. Silent coercion can turn a missing amount into zero and hide upstream mistakes. This exercise rejects the entire payload so callers can show an explicit error state.$cq$, $cq$Write readUsers(payload) requiring an array of non-null records with safe-integer id>=0 and nonempty string name after trimming. Return new {id,name} records with trimmed names. Throw Error for invalid data or duplicate IDs.$cq$, $cq$Validate the outer shape, then each record, keeping a Set of seen IDs.$cq$, $cq$function readUsers(payload){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Selects and normalizes fields","value":"JSON.stringify(readUsers([{id:0,name:\" Ada \",secret:1}]))==='[{\"id\":0,\"name\":\"Ada\"}]'"},{"type":"expr","name":"Rejects invalid data and duplicate identities","value":"(()=>{let n=0;for(const p of [null,[null],[{id:1,name:\" \"}],[{id:1,name:\"A\"},{id:1,name:\"B\"}]])try{readUsers(p);}catch{n++;}return n===4;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-request-state$cq$, $cq$theory_practice$cq$, $cq$Model Loading, Success & Error Explicitly$cq$, $cq$A request is more than a data variable. The interface must distinguish idle, loading, success, and error. Publish loading before awaiting; publish success or error after settlement. Preserve falsy successful values such as 0. An explicit state shape prevents a blank screen from being confused with an empty successful response.$cq$, $cq$Write async loadState(load,publish). Publish {status:"loading"}, then {status:"success",data} on success or {status:"error",message} for an Error failure. Return the final published state.$cq$, $cq$Publish the initial state before the try/await and the final state exactly once afterward.$cq$, $cq$async function loadState(load,publish){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Publishes loading before successful data","value":"await(async()=>{const states=[];const r=await loadState(async()=>0,s=>states.push(s));return states.length===2&&states[0].status===\"loading\"&&r.status===\"success\"&&r.data===0&&states[1]===r;})()"},{"type":"expr","name":"Publishes a recoverable error state","value":"await(async()=>{const states=[];const r=await loadState(async()=>{throw new Error(\"offline\");},s=>states.push(s));return states[0].status===\"loading\"&&r.status===\"error\"&&r.message===\"offline\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$js-stale-requests$cq$, $cq$theory_practice$cq$, $cq$Prevent an Older Response from Replacing Newer Data$cq$, $cq$Two requests can finish in the reverse order from which they started. Cancellation helps when supported, but a generation token also prevents stale completions from publishing. Increment the token when starting work, remember its local value, and publish only if it still matches. The operation itself may still finish; the guard controls ownership of the interface state.$cq$, $cq$Write createLatestLoader(publish) returning async run(load). Only the most recently started call may publish its successful result. Return every caller’s own result. Propagate errors; do not publish failures in this exercise.$cq$, $cq$Capture a version number before awaiting, then compare it with the latest version afterward.$cq$, $cq$function createLatestLoader(publish){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Ignores a late older success","value":"await(async()=>{const out=[];const run=createLatestLoader(v=>out.push(v));let finish;const first=run(()=>new Promise(r=>finish=r));const second=run(async()=>\"new\");await second;finish(\"old\");return(await first)===\"old\"&&out.join()===\"new\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$js-pagination$cq$, $cq$theory_practice$cq$, $cq$Page through Data with a Termination Contract$cq$, $cq$Pagination fetches manageable pieces rather than assuming one response contains everything. Follow the server’s next token, not a guessed page count. A repeated token can create an infinite loop; track visited tokens and reject a cycle. In a real client, also impose resource limits and cancellation appropriate to your use case.$cq$, $cq$Write async collectPages(fetchPage,start="first"). Each call returns {items,next}; next is a token or null. Return all items in order. Reject with Error if a token repeats. Propagate page errors.$cq$, $cq$Use a Set for tokens you have already requested, checking before the next request.$cq$, $cq$async function collectPages(fetchPage,start="first"){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Collects ordered pages until null","value":"await(async()=>{const pages={first:{items:[1,2],next:\"second\"},second:{items:[3],next:null}};return(await collectPages(async k=>pages[k])).join()===\"1,2,3\";})()"},{"type":"expr","name":"Detects a repeated token","value":"await(async()=>{try{await collectPages(async()=>({items:[],next:\"first\"}));return false;}catch{return true;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-http-data$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$js-async-control$cq$, $cq$Async Control Flow in Small Steps$cq$, $cq$# Async Control Flow in Small Steps
+
+Construct Promises only when adapting callback APIs. Catch errors at await boundaries. Sequential iteration with for...of differs from forEach(async...). Race selects the first settlement but does not cancel losers. Explicit cancellation and cleanup remain the owner’s responsibility.$cq$ from public.courses where slug = $cq$async-javascript$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-callback-to-promise$cq$, $cq$theory_practice$cq$, $cq$Adapt a Callback API to a Promise$cq$, $cq$A Promise constructor is useful when adapting an error-first callback API. Call resolve with the value on success and reject with the error on failure. The executor runs synchronously; settlement handlers run asynchronously. Do not wrap an API already returning a Promise just to add an unnecessary layer. The first settlement wins.$cq$, $cq$Write fromCallback(start) returning a Promise. start receives done(error,value). Reject when error is non-null/non-undefined; otherwise fulfill with value. Convert synchronous start throws to rejection as well.$cq$, $cq$Call the adapter inside the Promise executor and choose resolve or reject in done.$cq$, $cq$function fromCallback(start){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Adapts a successful callback","value":"(await fromCallback(done=>done(null,0)))===0"},{"type":"expr","name":"Preserves callback and startup failures","value":"await(async()=>{const e=new Error(\"x\");let n=0;for(const start of [done=>done(e),()=>{throw e;}])try{await fromCallback(start);}catch(err){if(err===e)n++;}return n===2;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-async-control$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-async-loop$cq$, $cq$theory_practice$cq$, $cq$Await Repeated Work in Order$cq$, $cq$Array.forEach ignores callback return values, so forEach(async ...) does not give the caller a Promise for all work. Use for...of with await for sequential tasks, or map plus Promise.all for independent concurrent work. Decide which ordering and failure behavior the application needs before choosing syntax.$cq$, $cq$Write async mapSequential(items,transform) returning transformed values in input order. Finish each transform before starting the next and stop on failure. Pass value and index.$cq$, $cq$Use an indexed loop whose body awaits transform before advancing.$cq$, $cq$async function mapSequential(items,transform){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finishes one operation before starting another","value":"await(async()=>{const trace=[];const out=await mapSequential([2,4],async(v,i)=>{trace.push(\"start\"+i);await Promise.resolve();trace.push(\"end\"+i);return v*2;});return trace.join()===\"start0,end0,start1,end1\"&&out.join()===\"4,8\";})()"},{"type":"expr","name":"Stops after the first failure","value":"await(async()=>{let n=0;try{await mapSequential([1,2,3],async()=>{if(++n===2)throw new Error(\"stop\");});return false;}catch{return n===2;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-async-control$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-promise-race$cq$, $cq$theory_practice$cq$, $cq$Race Settlement without Assuming Cancellation$cq$, $cq$Promise.race adopts the first fulfillment or rejection from its inputs. The other operations keep running unless they explicitly cooperate with cancellation. A timeout wrapper needs to clear its own timer when work finishes; merely racing a timer is not enough to release resources or stop a request. This exercise isolates first-settlement behavior.$cq$, $cq$Write firstSettled(promises) returning Promise.race(promises). Preserve the exact winning fulfillment value or rejection reason. Inputs are nonempty.$cq$, $cq$Return the race Promise and leave cancellation as an explicit separate policy.$cq$, $cq$function firstSettled(promises){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns the first settled value","value":"(await firstSettled([new Promise(()=>{}),Promise.resolve(0)]))===0"},{"type":"expr","name":"Does not turn a rejection into success","value":"await(async()=>{const e=new Error(\"first\"),rejected=Promise.reject(e);rejected.catch(()=>{});try{await firstSettled([rejected,new Promise(()=>{})]);return false;}catch(err){return err===e;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-async-control$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-async-assert-rejects$cq$, $cq$theory_practice$cq$, $cq$Test Rejections Instead of Forgetting to Await$cq$, $cq$A test that starts an async operation without awaiting it may finish before a failure occurs. An assertion for rejection must await the operation and fail when it unexpectedly succeeds. Distinguish the expected error contract from unrelated failures. Test helpers should not swallow exceptions and then report a pass.$cq$, $cq$Write async rejectsWith(operation,message) returning true only when awaiting operation throws an Error with the exact message. Return false for success or a different error.$cq$, $cq$Return false after a successful await; compare the caught error in catch.$cq$, $cq$async function rejectsWith(operation,message){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Awaits and matches actual rejection","value":"await rejectsWith(async()=>{await Promise.resolve();throw new Error(\"expected\");},\"expected\")"},{"type":"expr","name":"Fails on success and wrong errors","value":"!(await rejectsWith(async()=>3,\"expected\"))&&!(await rejectsWith(async()=>{throw new Error(\"other\");},\"expected\"))"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-async-control$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.courses (path_id, step, slug, title, description, language, level)
+select id, 5, $cq$data-structures$cq$, $cq$Data Structures$cq$, $cq$Maps, queues, trees, generators, reusable patterns, and a bounded asynchronous task pool.$cq$, $cq$javascript$cq$, $cq$advanced$cq$ from public.paths where slug = $cq$software-engineer$cq$
+on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-data-structures$cq$, $cq$Maps, Queues & Trees$cq$, $cq$# Maps, Queues & Trees
+
+Map supports arbitrary keys and insertion order. Set stores unique values. A stack is LIFO; a queue is FIFO. Recursion needs a base case. Trees branch into child nodes; generators can traverse lazily. Prototype methods are inherited rather than copied per instance.$cq$ from public.courses where slug = $cq$data-structures$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-stack-queue$cq$, $cq$theory_practice$cq$, $cq$A Queue without Repeated Shifts$cq$, $cq$A stack removes the most recently added item; a queue removes the earliest. Repeated array.shift operations may move remaining elements. A queue can instead track a head index and clear consumed slots. Reset the backing array when it becomes empty so old references do not accumulate indefinitely.$cq$, $cq$Write `createQueue()` returning `enqueue(value)`, `dequeue()` (undefined when empty), and `size()`. Use a head index rather than shift. Values may include zero and undefined; size must still count them.$cq$, $cq$Track a head index separately from items.length. Clear consumed slots and reset storage once the queue drains.$cq$, $cq$function createQueue() {
+  // Store items and the next unread index.
+}$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Avoids shifting the backing array","value":"/[.]shift[(]/"},{"type":"expr","name":"Preserves FIFO and counts falsy values","value":"(()=>{const q=createQueue();q.enqueue(0);q.enqueue(undefined);q.enqueue(3);return q.size()===3&&q.dequeue()===0&&q.size()===2&&q.dequeue()===undefined&&q.dequeue()===3&&q.size()===0;})()"},{"type":"expr","name":"Can be reused after draining","value":"(()=>{const q=createQueue();q.enqueue(1);q.dequeue();q.enqueue(2);return q.dequeue()===2&&q.dequeue()===undefined;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-recursive-traversal$cq$, $cq$theory_practice$cq$, $cq$Recursion with a Base Case$cq$, $cq$A recursive function solves a smaller version of the same problem. It needs a base case that stops calls and a step that makes progress toward it. Nested arrays are a natural example: a number is already a leaf, while an array contains more values to visit. Very deep recursion can exceed the call stack, so later lessons use explicit worklists.$cq$, $cq$Write `sumNested(value)` for finite numbers or nested arrays of these values. Return the total of all numbers; [] contributes zero. Do not mutate arrays.$cq$, $cq$Return a number directly. For an array, reduce from zero and recursively sum every child.$cq$, $cq$function sumNested(value) {
+  // Base case: a number. Recursive case: an array.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Traverses multiple depths","value":"sumNested([1,[2,[3]],[],4])===10 && sumNested([-2,[5]])===3"},{"type":"expr","name":"Handles leaves and empty arrays","value":"sumNested(7)===7 && sumNested([])===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-tree-search$cq$, $cq$theory_practice$cq$, $cq$Search a Tree Iteratively$cq$, $cq$A tree node can contain `{ id, children }`. Depth-first search explores a branch before its siblings. An explicit stack avoids one function call per depth. Push children in reverse order to visit them in their original left-to-right order. For this lesson inputs are acyclic trees; graphs will need a visited set.$cq$, $cq$Write `findNode(root,id)` using an explicit stack. Return the first matching node in depth-first left-to-right order, or null. A null root is empty. Nodes without children are leaves.$cq$, $cq$Pop one node at a time. Push its children from last to first so the leftmost child is visited next.$cq$, $cq$function findNode(root,id) {
+  // Use a work stack.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds nested nodes and respects traversal order","value":"(()=>{const first={id:\"x\"},second={id:\"x\"};const root={id:\"r\",children:[{id:\"a\",children:[first]},second]};return findNode(root,\"x\")===first&&findNode(root,\"r\")===root;})()"},{"type":"expr","name":"Handles missing and empty trees","value":"findNode(null,\"x\")===null && findNode({id:\"a\"},\"z\")===null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-generators$cq$, $cq$theory_practice$cq$, $cq$Yield Values Lazily$cq$, $cq$A generator function uses `function*` and pauses at each yield. Calling it returns an iterator; the body starts when next() is called. A for...of loop consumes yielded values. Generators can represent a sequence without building the whole array up front, although a consumer can still exhaust memory by collecting a huge sequence.$cq$, $cq$Implement generator `range(start,end,step=1)` yielding start up to but excluding end. Require a positive finite step, otherwise throw RangeError on iteration. If start>=end, yield nothing.$cq$, $cq$Validate the step when iteration begins, then use a for loop whose body yields the current value.$cq$, $cq$function* range(start,end,step=1) {
+  // Validate, then yield each value.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Yields correct exclusive ranges","value":"[...range(1,7,2)].join()===\"1,3,5\" && [...range(0,3)].join()===\"0,1,2\""},{"type":"expr","name":"Handles empty ranges and invalid steps","value":"(()=>{let n=0;for(const s of [0,-1,Infinity])try{[...range(0,3,s)];}catch(e){if(e instanceof RangeError)n++;}return n===3&&[...range(4,4)].length===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-prototype-methods$cq$, $cq$theory_practice$cq$, $cq$Understand Prototype Delegation$cq$, $cq$Property lookup checks an object, then follows its prototype chain. Class methods normally live on the prototype and are shared by instances. Assigning a same-named property on one instance shadows the inherited property. `Object.create(proto)` creates an object delegating to proto; it does not copy the prototype’s properties.$cq$, $cq$Write `createScore(initial)` using Object.create with a shared `scoreMethods` prototype. Provide `add(points)` returning the new score and `value()` reading it. Each object stores its own points. Do not copy methods onto instances.$cq$, $cq$Keep methods in scoreMethods. Object.create establishes delegation; assign only instance data afterward.$cq$, $cq$const scoreMethods = {
+  // Shared add and value methods.
+};
+function createScore(initial) {
+  // Create an object delegating to scoreMethods.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shares methods but not state","value":"(()=>{const a=createScore(1),b=createScore(5);a.add(2);return a.value()===3&&b.value()===5&&a.add===b.add;})()"},{"type":"expr","name":"Delegates rather than copying methods","value":"(()=>{const a=createScore(0);return Object.getPrototypeOf(a)===scoreMethods&&!Object.hasOwn(a,\"add\")&&!Object.hasOwn(a,\"value\");})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-data-structures$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-language-mechanics$cq$, $cq$Language Mechanics & Data Semantics$cq$, $cq$# Language Mechanics & Data Semantics
+
+Lexical scope, temporal dead zones, receiver binding, and prototype delegation explain many surprising failures. Numbers use floating-point arithmetic; use integer minor units for money. Map/Set use identity for objects. Symbols and descriptors control different aspects of object behavior.$cq$ from public.courses where slug = $cq$data-structures$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-lexical-shadowing$cq$, $cq$theory_practice$cq$, $cq$Reason about Lexical Scope$cq$, $cq$A function resolves names in the lexical scopes where it was defined, not in whichever function happens to call it. A block can shadow an outer name without changing it. Avoid accidental shadowing when two names represent the same business value; use it deliberately when it clarifies an independent scope. let and const also have a temporal dead zone before initialization.$cq$, $cq$Write makeMultiplier(factor) returning a function multiplying its argument by that captured factor. Later changes to an unrelated outside factor must not affect it.$cq$, $cq$The returned arrow resolves factor from its factory call’s scope.$cq$, $cq$let factor=100;
+function makeMultiplier(factor){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Captures the lexical parameter","value":"(()=>{const triple=makeMultiplier(3);factor=9;return triple(4)===12&&makeMultiplier(0)(5)===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-temporal-dead-zone$cq$, $cq$theory_practice$cq$, $cq$Diagnose Initialization Order$cq$, $cq$let and const names exist within their scope before their declaration executes, but cannot be read until initialized. Reading them in that temporal dead zone throws ReferenceError. Moving a declaration to the top of a block is not always the correct design: make the dependency order explicit so each value is initialized before use. Function declarations behave differently and should not be used to guess variable behavior.$cq$, $cq$Repair makeSummary(name) so it returns {label,length}, where label is trimmed name and length is label.length. Initialize label before reading it.$cq$, $cq$Move the label initialization before the length calculation.$cq$, $cq$function makeSummary(name){const length=label.length;const label=name.trim();return {label,length};}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Initializes dependencies in order","value":"makeSummary(\" Ada \").label===\"Ada\"&&makeSummary(\" Ada \").length===3&&makeSummary(\" \").length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-numeric-precision$cq$, $cq$theory_practice$cq$, $cq$Make Currency Rules Explicit$cq$, $cq$JavaScript Number uses binary floating-point, so many decimal fractions cannot be represented exactly. A display format such as toFixed does not change that arithmetic model. For prices with two decimal places, validate text and convert to integer cents at the boundary. Avoid parsing with Number(text)*100 and assuming every multiplication rounds exactly.$cq$, $cq$Write parseCents(text) accepting a nonnegative decimal string with at most two fractional digits, no sign or exponent, and no surrounding whitespace. Convert using the whole and fractional text parts. Return null for invalid text or an unsafe integer result.$cq$, $cq$Validate text first; pad the fractional part to two digits and add it to whole*100.$cq$, $cq$function parseCents(text){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Converts decimal text exactly","value":"parseCents(\"0.29\")===29&&parseCents(\"12.5\")===1250&&parseCents(\"3\")===300"},{"type":"expr","name":"Rejects unsupported numeric syntax","value":"parseCents(\"1e2\")===null&&parseCents(\" 2 \")===null&&parseCents(\"2.345\")===null&&parseCents(\"-1\")===null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-bigint$cq$, $cq$theory_practice$cq$, $cq$Use BigInt for Large Integer Arithmetic$cq$, $cq$BigInt represents integers beyond Number’s safe integer range. A literal ends with n, and BigInt(text) parses an integer string. Do not mix BigInt and Number arithmetic implicitly. JSON.stringify does not serialize BigInt by default, so an API boundary often represents a large integer as a decimal string. BigInt is not a replacement for decimal floating-point.$cq$, $cq$Write addLargeIntegers(a,b), accepting valid decimal integer strings and returning their exact sum as a string. Do not convert through Number.$cq$, $cq$Parse both strings with BigInt and stringify their sum.$cq$, $cq$function addLargeIntegers(a,b){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves values beyond safe Number precision","value":"addLargeIntegers(\"9007199254740993\",\"2\")===\"9007199254740995\""},{"type":"expr","name":"Handles signs and zero","value":"addLargeIntegers(\"-10\",\"3\")===\"-7\"&&addLargeIntegers(\"0\",\"0\")===\"0\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-equality-identity$cq$, $cq$theory_practice$cq$, $cq$Distinguish Value Equality from Object Identity$cq$, $cq$Two separately created objects are different identities even if their fields match. A Set deduplicates primitives by value but objects by identity. For business entities, define an explicit key rather than assuming object equality compares records. Object.is has useful distinctions for NaN and signed zero, while === follows its own numeric rules.$cq$, $cq$Write sameEntity(a,b) returning true only when both are non-null objects with own id properties and equal id values using ===. A missing id must not make two empty objects match.$cq$, $cq$Check both shapes and own-field presence before comparing IDs.$cq$, $cq$function sameEntity(a,b){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses explicit identity fields","value":"sameEntity({id:0},{id:0})&&!sameEntity({id:1},{id:\"1\"})"},{"type":"expr","name":"Rejects absent identities","value":"!sameEntity({},{})&&!sameEntity(null,{id:1})&&!sameEntity(1,1)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 6, $cq$js-property-descriptors$cq$, $cq$theory_practice$cq$, $cq$Control Writable and Enumerable Properties$cq$, $cq$Object.defineProperty can control whether a property is writable, enumerable and configurable. Defaults are false when these flags are omitted. A non-enumerable property does not appear in Object.keys but is still readable. This controls API behavior, not confidentiality: hiding a field from enumeration does not make it a secret.$cq$, $cq$Write tagRecord(record,id) returning the same record after defining a nonwritable, nonenumerable, nonconfigurable own property recordId with the supplied value.$cq$, $cq$Specify all three flags so the descriptor contract is visible.$cq$, $cq$function tagRecord(record,id){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Defines the requested descriptor","value":"(()=>{const a={name:\"A\"};if(tagRecord(a,7)!==a)return false;const d=Object.getOwnPropertyDescriptor(a,\"recordId\");return a.recordId===7&&!d.writable&&!d.enumerable&&!d.configurable&&!Object.keys(a).includes(\"recordId\");})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 7, $cq$js-symbols$cq$, $cq$theory_practice$cq$, $cq$Use Symbols for Noncolliding Keys$cq$, $cq$Every Symbol() call creates a unique primitive value, even when descriptions match. A Symbol can key metadata without colliding with ordinary string properties. Symbol properties are not returned by Object.keys, but they remain inspectable through reflection. Use a symbol exported by the owning module when multiple components must share the same metadata key.$cq$, $cq$Declare metadataKey as a Symbol. Write attachMetadata(record,value) returning a copied record with value stored under metadataKey. Preserve any ordinary metadata property.$cq$, $cq$Use a computed property keyed by the shared Symbol.$cq$, $cq$const metadataKey = undefined;
+function attachMetadata(record,value){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps metadata separate from string fields","value":"(()=>{const a={metadata:\"public\"},b=attachMetadata(a,\"internal\");return typeof metadataKey===\"symbol\"&&b[metadataKey]===\"internal\"&&b.metadata===\"public\"&&a[metadataKey]===undefined;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 8, $cq$js-iterable-protocol$cq$, $cq$theory_practice$cq$, $cq$Implement a Small Iterable$cq$, $cq$for...of asks an object for a fresh iterator through Symbol.iterator. An iterator’s next() returns {value,done}; done marks completion. A generator method is a concise way to implement the protocol. Return a fresh iterator for each traversal so consuming one does not exhaust all future traversals of the object.$cq$, $cq$Write countdown(start) returning an iterable object yielding start down to 1. Traversing it twice must work. Inputs are nonnegative integers.$cq$, $cq$Return an object with a generator method stored at Symbol.iterator.$cq$, $cq$function countdown(start){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Supports independent traversals","value":"(()=>{const c=countdown(3);return [...c].join()===\"3,2,1\"&&[...c].join()===\"3,2,1\"&&[...countdown(0)].length===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-language-mechanics$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$js-reusable-patterns$cq$, $cq$Reusable Function Patterns$cq$, $cq$# Reusable Function Patterns
+
+Composition passes results through small functions. Memoization caches completed values; has distinguishes a missing key from a cached undefined. Event emitters need unsubscribe semantics. Promise caches deduplicate in-flight work and should evict rejected operations to permit retry.$cq$ from public.courses where slug = $cq$data-structures$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-function-composition$cq$, $cq$theory_practice$cq$, $cq$Compose Small Functions$cq$, $cq$Composition builds a larger operation from small functions. A left-to-right pipe passes each result into the next function. Keeping steps pure makes each one independently testable and prevents hidden ordering dependencies. This lesson handles synchronous unary functions; async composition requires awaiting each step.$cq$, $cq$Write `pipe(...steps)` returning a function that applies steps left-to-right to its input. With no steps, return the input unchanged. Each call must start from its own input.$cq$, $cq$Return a function that reduces the steps, using the caller input as the initial accumulator.$cq$, $cq$function pipe(...steps) {
+  // Return the composed function.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Composes in left-to-right order","value":"pipe(x=>x+2,x=>x*3)(4)===18"},{"type":"expr","name":"Supports identity and repeated calls","value":"pipe()(9)===9 && (()=>{const f=pipe(x=>x*2);return f(2)===4&&f(5)===10;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-reusable-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-memoization$cq$, $cq$theory_practice$cq$, $cq$Memoize a Deterministic Function$cq$, $cq$Memoization trades memory for avoiding repeated work. It is appropriate when a function returns the same result for the same key and cached results can safely be reused. Map.has is essential: a cached result may be zero, false, or undefined. Define a cache lifetime in real applications; an unbounded cache grows with distinct inputs.$cq$, $cq$Write `memoize(fn)` returning a unary wrapper caching results by its argument using Map. Cache undefined too. If fn throws, do not cache the failure; the next call should try again.$cq$, $cq$Check cache.has(key), not the truthiness of cache.get(key). Only write the cache after fn returns successfully.$cq$, $cq$function memoize(fn) {
+  // Distinguish cached undefined from no entry.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Calls once per key including undefined results","value":"(()=>{let n=0;const f=memoize(x=>{n++;return x===0?undefined:x*2;});return f(0)===undefined&&f(0)===undefined&&f(3)===6&&f(3)===6&&n===2;})()"},{"type":"expr","name":"Retries after a thrown error","value":"(()=>{let n=0;const f=memoize(()=>{if(++n===1)throw new Error(\"x\");return 9;});try{f(\"a\");}catch{}return f(\"a\")===9&&f(\"a\")===9&&n===2;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-reusable-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-event-emitter$cq$, $cq$mastery$cq$, $cq$Build an Event Subscription API$cq$, $cq$An event emitter decouples a producer from its listeners. on returns an unsubscribe function, giving callers control over cleanup. Snapshot the listeners at the beginning of emit so subscriptions changed by one listener affect the next emit rather than unpredictably changing the current delivery. This contract is a design choice, so document it.$cq$, $cq$Write `createEmitter()` with `on(event,listener)` returning an idempotent unsubscribe function and `emit(event,value)`. Deliver once per distinct listener in registration order using a snapshot. Removing a listener during emission affects the next emission only. Listener errors may propagate.$cq$, $cq$Store a Set for each event. Iterate an array copy of that Set so removal during delivery affects the next emit.$cq$, $cq$function createEmitter() {
+  // Map event names to listener sets.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Delivers and unsubscribes","value":"(()=>{const e=createEmitter(),out=[];const off=e.on(\"x\",v=>out.push(v));e.emit(\"x\",1);off();off();e.emit(\"x\",2);e.emit(\"missing\",3);return out.join()===\"1\";})()"},{"type":"expr","name":"Uses snapshot delivery","value":"(()=>{const e=createEmitter(),out=[];let off;e.on(\"x\",()=>{out.push(\"a\");off();});off=e.on(\"x\",()=>out.push(\"b\"));e.emit(\"x\");e.emit(\"x\");return out.join()===\"a,b,a\";})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-reusable-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-promise-cache$cq$, $cq$mastery$cq$, $cq$Deduplicate In-Flight Work$cq$, $cq$Caching a Promise lets simultaneous callers share one in-flight operation. Store the Promise before waiting for it. If it rejects, evict it so later callers can retry. Be careful with async wrappers: they adopt another Promise’s result but return a different Promise identity. Return the cached Promise directly when identity is part of your API.$cq$, $cq$Write `cacheLoader(load)` returning a non-async function `get(key)`. Calls for the same key return the same Promise, including while work is pending. Cache successes. Evict rejected entries, including synchronous loader throws, so later calls retry.$cq$, $cq$Create and store a Promise before returning it. Its catch handler deletes the cache entry and rethrows.$cq$, $cq$function cacheLoader(load) {
+  // Store in-flight Promises, evict on rejection.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Shares in-flight and completed work","value":"await (async()=>{let n=0;const get=cacheLoader(async k=>{n++;return k*2;});const a=get(3),b=get(3);const value=await a;return a===b&&value===6&&get(3)===a&&n===1;})()"},{"type":"expr","name":"Evicts failures for retry","value":"await (async()=>{let n=0;const get=cacheLoader(()=>{if(++n===1)throw new Error(\"x\");return 7;});try{await get(\"a\");}catch{}return (await get(\"a\"))===7&&n===2;})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-reusable-patterns$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$js-testing-debugging$cq$, $cq$Testing, Debugging & Error Contracts$cq$, $cq$# Testing, Debugging & Error Contracts
+
+Write assertions that fail visibly. Cover ordinary, boundary, invalid and regression cases. Inject side effects to make failures deterministic. Preserve original errors when adding context. Debug the earliest wrong value, not only the final symptom. Browser DevTools breakpoints and Network panels complement automated checks.$cq$ from public.courses where slug = $cq$data-structures$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-assertions$cq$, $cq$theory_practice$cq$, $cq$Write an Assertion that Can Fail$cq$, $cq$A test must produce a visible failure when its condition is false. Logging a message while continuing to report success is not a useful assertion. Error messages should explain the violated expectation. This small assert helper is not a full testing framework; it introduces the contract used by tools such as node:test and browser test runners.$cq$, $cq$Write assert(condition,message) returning undefined for truthy conditions and throwing Error(message) for falsy conditions. Do not coerce a false condition into success.$cq$, $cq$Throw an Error when the condition is not truthy.$cq$, $cq$function assert(condition,message){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Passes true conditions","value":"assert(true,\"unused\")===undefined"},{"type":"expr","name":"Throws a diagnostic failure","value":"(()=>{try{assert(false,\"expected a total\");return false;}catch(e){return e instanceof Error&&e.message===\"expected a total\";}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-table-driven-tests$cq$, $cq$theory_practice$cq$, $cq$Exercise a Contract with a Test Table$cq$, $cq$A table-driven test applies the same assertion to many inputs. Include cases that distinguish plausible wrong implementations: empty input, exact limits, negative values, and repeated calls. Use the contract to choose cases rather than copying the implementation’s control flow. Failures should identify the case so a regression is reproducible.$cq$, $cq$Write checkCases(fn,cases), where each case is {input,expected}. Call fn(input) and compare with Object.is. Return the indices of failing cases. A thrown fn call also counts as failure, and later cases must still run.$cq$, $cq$Wrap each case in try/catch and append its index only when it fails.$cq$, $cq$function checkCases(fn,cases){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Identifies wrong values and throws","value":"checkCases(n=>{if(n===2)throw new Error(\"x\");return n*2;},[{input:1,expected:2},{input:2,expected:4},{input:3,expected:5}]).join()===\"1,2\""},{"type":"expr","name":"Uses correct numeric equality and handles empty tables","value":"checkCases(()=>NaN,[{input:0,expected:NaN}]).length===0&&checkCases(()=>0,[]).length===0"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-dependency-injection$cq$, $cq$theory_practice$cq$, $cq$Test a Side Effect through an Injected Boundary$cq$, $cq$Dependency injection means passing a collaborator rather than hard-coding it. A function that receives sendEmail can be tested without sending mail. Test doubles should implement the promised interface and record calls; they should not require network timing. Keep tests focused on observable behavior, including whether invalid input prevented side effects.$cq$, $cq$Write notifyUser(user,send). Reject with Error before calling send when user.email is absent or not a nonempty string. Otherwise await send({to:user.email,message:"Welcome"}) and return its result. Do not actually send messages; send is injected.$cq$, $cq$Validate first, then await the provided collaborator.$cq$, $cq$async function notifyUser(user,send){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Calls the boundary with an explicit payload","value":"await(async()=>{let got;const result=await notifyUser({email:\"a@example.test\"},async value=>{got=value;return \"queued\";});return result===\"queued\"&&got.to===\"a@example.test\"&&got.message===\"Welcome\";})()"},{"type":"expr","name":"Rejects before side effects","value":"await(async()=>{let calls=0;try{await notifyUser({},()=>calls++);return false;}catch{return calls===0;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-error-context$cq$, $cq$theory_practice$cq$, $cq$Preserve the Cause When Adding Context$cq$, $cq$A low-level failure can be difficult to interpret at an application boundary. Error accepts a cause option so you can add a useful message while retaining the original error for diagnostics. Avoid replacing every error with a generic string that loses its identity and details. User-facing messages should not expose credentials or raw server internals.$cq$, $cq$Write async loadConfig(load) returning the awaited result, or throwing Error("Could not load configuration",{cause:original}) when load fails synchronously or asynchronously.$cq$, $cq$Catch the original error into a cause variable and pass it in the Error options.$cq$, $cq$async function loadConfig(load){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Preserves successful values","value":"(await loadConfig(async()=>0))===0"},{"type":"expr","name":"Keeps original failure identity","value":"await(async()=>{const cause=new Error(\"disk\");try{await loadConfig(()=>{throw cause;});return false;}catch(e){return e.message===\"Could not load configuration\"&&e.cause===cause;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-debug-minimal-reproduction$cq$, $cq$theory_practice$cq$, $cq$Reduce a Bug to Its First Wrong Value$cq$, $cq$When a large program fails, isolate a small pure function that reproduces the problem. Check inputs and intermediate values before adding unrelated changes. A regression test should fail with the original bug and pass with the repair. Here the program accidentally joins strings before numeric conversion, a common issue at form boundaries.$cq$, $cq$Repair invoiceTotal(priceText,quantityText) to validate both complete numeric strings, return price*quantity as a number, and throw Error for blank, nonfinite, negative price or noninteger quantity. Quantity may be zero.$cq$, $cq$Convert each nonblank field separately before multiplication, then validate the resulting numbers.$cq$, $cq$function invoiceTotal(priceText,quantityText){return Number(priceText+quantityText);}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Calculates after conversion","value":"invoiceTotal(\"2.5\",\"4\")===10&&invoiceTotal(\"0\",\"3\")===0"},{"type":"expr","name":"Rejects incomplete and invalid inputs","value":"(()=>{let n=0;for(const pair of [[\"\",\"2\"],[\"2x\",\"3\"],[\"2\",\"1.5\"],[\"-1\",\"2\"]])try{invoiceTotal(...pair);}catch{n++;}return n===4;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-testing-debugging$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$js-advanced-project$cq$, $cq$Final Project: Bounded Task Pool$cq$, $cq$# Final Project: Bounded Task Pool
+
+Bound concurrent work with a fixed number of workers. Reserve each input index before awaiting. Keep ordered results separate from completion order, capture each failure, and wait until all workers finish.$cq$ from public.courses where slug = $cq$data-structures$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-project-task-pool$cq$, $cq$project$cq$, $cq$Final Project: Bounded Task Pool$cq$, $cq$Build a task pool that processes many independent operations while limiting simultaneous work. This Advanced final project combines promises, worker queues, ordered result storage, and error isolation. Tasks are injected functions rather than real network requests, so tests can observe concurrency deterministically. Do not use timers to guess when tasks finish.$cq$, $cq$Implement async `runPool(tasks, limit)`.
+1. Validate limit as a positive integer; otherwise reject with RangeError before starting tasks.
+2. Start at most limit tasks concurrently, in input order. Each task is a function returning a value or Promise, or throwing.
+3. Return outcomes in input order: `{ok:true,value}` or `{ok:false,error}` where error is the thrown Error message.
+4. A failure must not prevent other tasks from running. Every task runs exactly once.
+5. Await all tasks before returning. Empty input returns [].
+6. Leave the tasks array unchanged and keep separate invocations independent.$cq$, $cq$Share a cursor between at most limit async workers. Reserve an index before awaiting, catch per-task failures, and await all workers.$cq$, $cq$async function runPool(tasks, limit) {
+  // Design a shared cursor and a bounded set of workers.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Returns outcomes in input order and isolates failures","value":"JSON.stringify(await runPool([async()=>3,()=>{throw new Error(\"sync\");},async()=>{throw new Error(\"async\");},()=>0],2))==='[{\"ok\":true,\"value\":3},{\"ok\":false,\"error\":\"sync\"},{\"ok\":false,\"error\":\"async\"},{\"ok\":true,\"value\":0}]'"},{"type":"expr","name":"Enforces the bound and actually starts concurrent work","value":"await (async()=>{let active=0,peak=0;const releases=[];const started=[];const tasks=[0,1,2,3].map(i=>()=>{started.push(i);active++;peak=Math.max(peak,active);return new Promise(resolve=>releases.push(()=>{active--;resolve(i);}));});const pending=runPool(tasks,2);for(let n=0;n<12;n++){await Promise.resolve();if(releases.length)releases.shift()();}const r=await pending;return peak===2&&active===0&&started.join()===\"0,1,2,3\"&&r.map(x=>x.value).join()===\"0,1,2,3\";})()"},{"type":"expr","name":"Runs tasks exactly once without modifying inputs","value":"await (async()=>{let calls=0;const a=()=>++calls,b=()=>++calls;const tasks=[a,b];const r=await runPool(tasks,1);return calls===2&&tasks[0]===a&&tasks[1]===b&&r.length===2&&(await runPool([],5)).length===0;})()"},{"type":"expr","name":"Rejects invalid limits before side effects","value":"await (async()=>{let calls=0,errors=0;for(const n of [0,-1,1.5,Infinity])try{await runPool([()=>calls++],n);}catch(e){if(e instanceof RangeError)errors++;}return errors===4&&calls===0;})()"},{"type":"expr","name":"Supports limits larger than the task count","value":"JSON.stringify(await runPool([()=>7],10))==='[{\"ok\":true,\"value\":7}]'"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$js-advanced-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.courses (path_id, step, slug, title, description, language, level)
 select id, 6, $cq$algorithms$cq$, $cq$Algorithms$cq$, $cq$Searching, sorting and problem solving.$cq$, $cq$javascript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$software-engineer$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
 
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-search-sort$cq$, $cq$Searching, Sorting & Complexity$cq$, $cq$# Searching, Sorting & Complexity
+
+Binary search halves a sorted search interval: O(log n) comparisons. Merge sort divides and merges: O(n log n) time and O(n) auxiliary storage. Sliding windows and two-pointer scans avoid repeated work when their invariants apply. Complexity describes growth, not a wall-clock timing guarantee.$cq$ from public.courses where slug = $cq$algorithms$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-binary-search$cq$, $cq$theory_practice$cq$, $cq$Binary Search with a Precise Invariant$cq$, $cq$Binary search works on sorted input by maintaining the interval that may contain the target. Each comparison removes roughly half of that interval. To find the first duplicate, remember a match and keep searching left. This gives O(log n) comparisons and O(1) auxiliary space. Unsorted input violates the precondition.$cq$, $cq$Write `firstIndex(sorted,target)` using binary search on an ascending numeric array. Return the first matching index or -1. Do not use indexOf, findIndex, or a linear scan.$cq$, $cq$When sorted[mid] is at least the target, move high left; remember equality and continue left to find the first duplicate.$cq$, $cq$function firstIndex(sorted,target) {
+  // Shrink the interval; keep looking left after a match.
+}$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Does not delegate to a linear search","value":"/[.](indexOf|findIndex)[(]/"},{"type":"expr","name":"Finds the first duplicate and boundaries","value":"firstIndex([1,2,2,2,8],2)===1&&firstIndex([1,2,8],1)===0&&firstIndex([1,2,8],8)===2"},{"type":"expr","name":"Handles absent and empty inputs","value":"firstIndex([],4)===-1&&firstIndex([2],1)===-1"},{"type":"expr","name":"Counts actual numeric property reads","value":"(() => { let reads = 0; const data = new Proxy(Array.from({length:4096}, (_,i)=>i), {get(target,key) { if (typeof key === \"string\" && key !== \"\" && Number.isInteger(Number(key))) reads++; return target[key]; }}); return firstIndex(data,4000) === 4000 && reads > 0 && reads < 80; })()"},{"type":"expr","name":"Uses logarithmic reads on a large input","value":"(()=>{let reads=0;const a=new Proxy(Array.from({length:4096},(_,i)=>i),{get(t,k){if(/^\\d+$/.test(String(k)))reads++;return t[k];}});return firstIndex(a,3000)===3000&&reads<80;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-search-sort$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-merge-sort$cq$, $cq$theory_practice$cq$, $cq$Implement a Stable Merge Sort$cq$, $cq$Merge sort divides an array until each piece has at most one item, then merges sorted pieces. Taking the left item when comparator results tie preserves stability. The divide-and-merge structure gives O(n log n) comparisons. Return a new array; changing the caller’s input is a separate API decision.$cq$, $cq$Write `mergeSort(items,compare)` returning a stable sorted copy without using built-in sort/toSorted. compare follows the usual negative/zero/positive contract. Handle empty and singleton arrays.$cq$, $cq$Stop at arrays shorter than two. Merge two sorted halves with separate indices, taking the left item on a tie.$cq$, $cq$function mergeSort(items,compare) {
+  // Recursively sort halves, then merge them.
+}$cq$, $cq$$cq$, $cq$[{"type":"nocode","name":"Implements merging without built-in sorting","value":"/[.](sort|toSorted)[(]/"},{"type":"expr","name":"Sorts numbers without changing input","value":"(()=>{const a=[4,-1,2,2,0];const b=mergeSort(a,(x,y)=>x-y);return b.join()===\"-1,0,2,2,4\"&&a.join()===\"4,-1,2,2,0\"&&b!==a;})()"},{"type":"expr","name":"Preserves tie order","value":"mergeSort([{k:2,id:\"a\"},{k:1,id:\"b\"},{k:2,id:\"c\"}],(a,b)=>a.k-b.k).map(x=>x.id).join()===\"b,a,c\""},{"type":"expr","name":"Handles base cases","value":"mergeSort([],()=>0).length===0&&mergeSort([7],()=>0)[0]===7"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-search-sort$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-sliding-window$cq$, $cq$theory_practice$cq$, $cq$Maintain a Sliding Window$cq$, $cq$Recomputing every fixed-size window from scratch costs O(n*k). A sliding sum adds the entering value and subtracts the leaving value, so the total work is O(n). Establish the first complete window before comparing maxima. Starting the maximum at zero gives a wrong answer when all windows sum to negative numbers.$cq$, $cq$Write `maxWindowSum(numbers,k)` returning the largest sum of exactly k consecutive values. Require integer k from 1 through numbers.length; otherwise throw RangeError. Use a sliding sum with O(n) work.$cq$, $cq$Initialize the sum and best from the first k values. Each move subtracts the old left value and adds the new right one.$cq$, $cq$function maxWindowSum(numbers,k) {
+  // Build the first window, then slide it.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds a fixed-width maximum","value":"maxWindowSum([2,1,5,1,3,2],3)===9&&maxWindowSum([1,2],2)===3"},{"type":"expr","name":"Handles all-negative data","value":"maxWindowSum([-5,-2,-7],2)===-7"},{"type":"expr","name":"Rejects invalid windows","value":"(()=>{let n=0;for(const k of [0,4,1.5])try{maxWindowSum([1,2,3],k);}catch(e){if(e instanceof RangeError)n++;}return n===3;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-search-sort$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-two-pointers$cq$, $cq$theory_practice$cq$, $cq$Solve a Sorted Pair Search$cq$, $cq$For an ascending numeric array, start one pointer at each end. If their sum is too small, moving the left pointer right is the only useful direction; if too large, move the right pointer left. The pointers move at most n times, yielding O(n) time and O(1) extra space. A pair must use two distinct positions.$cq$, $cq$Write `hasPairSum(sorted,target)` using two pointers, returning whether two distinct elements sum to target. Do not sort or mutate input. Empty and singleton arrays return false.$cq$, $cq$If the current sum is too small, increment left; if too large, decrement right. Stop when the indices meet.$cq$, $cq$function hasPairSum(sorted,target) {
+  // Move the pointer justified by the current sum.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds pairs including negatives and duplicates","value":"hasPairSum([-4,-1,2,5],1)&&hasPairSum([3,3],6)"},{"type":"expr","name":"Requires distinct positions","value":"!hasPairSum([3],6)&&!hasPairSum([],0)&&!hasPairSum([1,2,4],8)"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-search-sort$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-graphs-dynamic$cq$, $cq$Graphs & Dynamic Programming$cq$, $cq$# Graphs & Dynamic Programming
+
+Use a visited set to stop graph cycles. BFS gives shortest paths in unweighted graphs. Topological sorting orders a directed acyclic graph and detects cycles. Dynamic programming reuses solved subproblems; define base cases and unreachable states before transitions.$cq$ from public.courses where slug = $cq$algorithms$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-breadth-first-path$cq$, $cq$theory_practice$cq$, $cq$Find a Shortest Unweighted Path$cq$, $cq$Breadth-first search explores vertices by distance from the start. A queue gives first-in-first-out processing; a visited set prevents cycles from repeating work. Record each newly reached vertex’s parent to reconstruct a path. With adjacency lists, traversal costs O(V+E). This shortest-path guarantee assumes every edge has equal weight.$cq$, $cq$Write `shortestPath(graph,start,goal)` where graph is an object of neighbor arrays. Return a shortest path including both endpoints, or null if unreachable. Missing keys have no outgoing edges. start===goal returns [start]. Avoid repeated queue.shift calls.$cq$, $cq$Mark vertices when enqueuing them, store parent links, and reconstruct backward from the goal when reached.$cq$, $cq$function shortestPath(graph,start,goal) {
+  // BFS with parent links, then reconstruct.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Finds the shortest path through a cycle","value":"JSON.stringify(shortestPath({a:[\"b\",\"c\"],b:[\"a\",\"d\"],c:[\"e\"],d:[\"e\"],e:[]},\"a\",\"e\"))==='[\"a\",\"c\",\"e\"]'"},{"type":"expr","name":"Handles missing and equal endpoints","value":"shortestPath({a:[]},\"a\",\"z\")===null&&shortestPath({},\"x\",\"x\").join()===\"x\""},{"type":"expr","name":"Handles object-prototype-looking vertices","value":"shortestPath({a:[\"constructor\"]},\"a\",\"constructor\").join()===\"a,constructor\""}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-graphs-dynamic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-topological-order$cq$, $cq$mastery$cq$, $cq$Order Dependencies and Detect Cycles$cq$, $cq$A topological ordering places every dependency before its dependent. Kahn’s algorithm counts unmet dependencies, queues zero-count nodes, then releases dependents as nodes are removed. If fewer than all nodes are processed, a cycle exists. Validate unknown dependencies and duplicate IDs before ordering; a cycle is not the only invalid graph.$cq$, $cq$Write `orderJobs(jobs)` for `{id,deps}` records with unique string IDs. Return IDs in dependency order. Queue initially ready jobs in input order and process each job’s dependents in input order. Duplicate dependency names count once. Throw Error for duplicate IDs, missing dependencies, or cycles. Do not mutate input.$cq$, $cq$Deduplicate each dependency list with Set. Build reverse edges, release zero-dependency nodes through a queue, then compare processed count.$cq$, $cq$function orderJobs(jobs) {
+  // Build indegrees and dependent lists.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Orders a dependency graph deterministically","value":"orderJobs([{id:\"c\",deps:[\"a\",\"b\"]},{id:\"a\",deps:[]},{id:\"b\",deps:[\"a\",\"a\"]}]).join()===\"a,b,c\""},{"type":"expr","name":"Rejects cycles and unknown dependencies","value":"(()=>{let n=0;for(const jobs of [[{id:\"a\",deps:[\"b\"]},{id:\"b\",deps:[\"a\"]}],[{id:\"a\",deps:[\"missing\"]}],[{id:\"a\",deps:[]},{id:\"a\",deps:[]}]])try{orderJobs(jobs);}catch{n++;}return n===3&&orderJobs([]).length===0;})()"},{"type":"expr","name":"Preserves input dependencies","value":"(()=>{const jobs=[{id:\"a\",deps:[]},{id:\"b\",deps:[\"a\"]}],before=JSON.stringify(jobs);orderJobs(jobs);return JSON.stringify(jobs)===before;})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-graphs-dynamic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-dynamic-programming$cq$, $cq$theory_practice$cq$, $cq$Reuse Subproblems with Dynamic Programming$cq$, $cq$Dynamic programming stores answers to overlapping subproblems. For minimum coin change, let best[t] be the smallest number of coins needed for total t. best[0]=0; unreachable totals start at Infinity. For each total, consider taking each coin and reuse best[t-coin]. This costs O(amount * numberOfCoins) time and O(amount) space.$cq$, $cq$Write `minCoins(coins,amount)` for positive integer coin values and a nonnegative integer amount. Each coin may be used any number of times. Return the minimum count or -1 when impossible. A zero amount returns 0 even with no coins. Input is already valid; do not use a greedy-only solution.$cq$, $cq$Start best[0] at zero and other totals at Infinity. For every total, consider best[total-coin]+1 for each usable coin.$cq$, $cq$function minCoins(coins,amount) {
+  // Build best answers from 0 to amount.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Handles a greedy counterexample","value":"minCoins([1,3,4],6)===2&&minCoins([1,5,10],18)===5"},{"type":"expr","name":"Distinguishes impossible and zero","value":"minCoins([2],3)===-1&&minCoins([],0)===0&&minCoins([],3)===-1"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-graphs-dynamic$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
 insert into public.courses (path_id, step, slug, title, description, language, level)
-select id, 7, $cq$capstone-projects$cq$, $cq$Capstone Projects$cq$, $cq$Build real projects for your portfolio.$cq$, $cq$javascript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$software-engineer$cq$
+select id, 7, $cq$capstone-projects$cq$, $cq$JavaScript Application Architecture$cq$, $cq$Design bounded caches, middleware, immutable state, and a dependency workflow engine.$cq$, $cq$javascript$cq$, $cq$expert$cq$ from public.paths where slug = $cq$software-engineer$cq$
 on conflict (slug) do update set path_id = excluded.path_id, step = excluded.step, title = excluded.title, description = excluded.description, language = excluded.language, level = excluded.level;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 1, $cq$js-application-architecture$cq$, $cq$Application Design & State$cq$, $cq$# Application Design & State
+
+Bound cache growth with eviction. Middleware wraps downstream operations. Reducers represent explicit state transitions. Copy state at transaction boundaries and commit only after successful completion. Validate all inputs before starting irreversible work.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-lru-cache$cq$, $cq$theory_practice$cq$, $cq$Bound Memory with an LRU Cache$cq$, $cq$A least-recently-used cache evicts the entry that has gone longest without a successful read or write. Map preserves insertion order, so delete then set can move a key to the most-recent end. Check has before reading: undefined can be a cached value. Bound capacity to keep memory proportional to the configured limit.$cq$, $cq$Write `createLRU(capacity)` with `get(key)` (undefined when missing), `set(key,value)`, and `keys()` returning least-to-most-recent keys. A successful get refreshes recency; updating a key refreshes it without increasing size. Require positive integer capacity or throw RangeError.$cq$, $cq$A successful read deletes then reinserts its key. After a write, remove the first Map key if capacity was exceeded.$cq$, $cq$function createLRU(capacity) {
+  // Map insertion order can track recency.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Evicts the least recently used key after reads","value":"(()=>{const c=createLRU(2);c.set(\"a\",1);c.set(\"b\",2);c.get(\"a\");c.set(\"c\",3);return c.get(\"b\")===undefined&&c.keys().join()===\"a,c\";})()"},{"type":"expr","name":"Refreshes updates and cached undefined","value":"(()=>{const c=createLRU(2);c.set(\"a\",undefined);c.set(\"b\",2);c.get(\"a\");c.set(\"c\",3);c.set(\"a\",4);return c.get(\"a\")===4&&c.keys().join()===\"c,a\";})()"},{"type":"expr","name":"Validates capacity","value":"(()=>{let n=0;for(const k of [0,-1,1.5])try{createLRU(k);}catch(e){if(e instanceof RangeError)n++;}return n===3;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-application-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-async-middleware$cq$, $cq$theory_practice$cq$, $cq$Compose Async Middleware$cq$, $cq$Middleware wraps the operation downstream: code before await next() runs outward-to-inward, and code after it runs inward-to-outward. Middleware can short-circuit by not calling next. Guard against multiple next calls, which otherwise repeat side effects. Each execution needs its own dispatch state so concurrent runs cannot corrupt one another.$cq$, $cq$Write `compose(middleware)` returning async `run(context)`. Each middleware receives `(context,next)`. Preserve wrapping order, support short-circuiting, propagate errors, and reject with Error when the same middleware calls next more than once. An empty chain resolves without work.$cq$, $cq$Return a run function with its own last-dispatched index. Reject dispatch indices that have already been entered.$cq$, $cq$function compose(middleware) {
+  // Each run owns its dispatch index.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Wraps in the correct order","value":"await (async()=>{const out=[];await compose([async(c,next)=>{c.push(\"a+\");await next();c.push(\"a-\");},async c=>c.push(\"b\")])(out);return out.join()===\"a+,b,a-\";})()"},{"type":"expr","name":"Allows short-circuiting","value":"await (async()=>{let called=false;await compose([async()=>{},async()=>{called=true;}])({});return !called;})()"},{"type":"expr","name":"Rejects duplicate next calls","value":"await (async()=>{try{await compose([async(c,next)=>{await next();await next();}])({});return false;}catch(e){return e instanceof Error;}})()"},{"type":"expr","name":"Runs independently","value":"await (async()=>{const run=compose([async(c,next)=>{c.push(1);await next();},async c=>c.push(2)]),a=[],b=[];await Promise.all([run(a),run(b)]);return a.join()===\"1,2\"&&b.join()===\"1,2\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-application-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-immutable-reducer$cq$, $cq$theory_practice$cq$, $cq$Model Explicit State Transitions$cq$, $cq$A reducer computes the next state from a previous state and an action. It should not mutate either input. Returning the same state for an unknown action gives callers a useful identity signal. Returning a new outer object while replacing only changed branches preserves references for unaffected records and makes changes easier to inspect.$cq$, $cq$Write `tasksReducer(state,action)`, where state is an array of `{id,title,done}`. `add` with action.task appends a copied record, ignoring duplicate IDs. `toggle` flips done for action.id, preserving other record references. Missing IDs and unknown actions return the original state. Do not mutate either input.$cq$, $cq$Detect no-ops first. Copy only the matching task on toggle; copy the incoming task when adding it.$cq$, $cq$function tasksReducer(state,action) {
+  // Explicit add and toggle transitions.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Copies added data and ignores duplicates","value":"(()=>{const task={id:1,title:\"A\",done:false},a=tasksReducer([],{type:\"add\",task});task.title=\"Changed\";return a[0].title===\"A\"&&tasksReducer(a,{type:\"add\",task})===a;})()"},{"type":"expr","name":"Changes only the matched branch","value":"(()=>{const a=[{id:1,done:false},{id:2,done:true}],b=tasksReducer(a,{type:\"toggle\",id:1});return b!==a&&b[0]!==a[0]&&b[0].done&&a[0].done===false&&b[1]===a[1];})()"},{"type":"expr","name":"Preserves identity for no-ops","value":"(()=>{const a=[];return tasksReducer(a,{type:\"unknown\"})===a&&tasksReducer(a,{type:\"toggle\",id:3})===a;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-application-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-atomic-transactions$cq$, $cq$mastery$cq$, $cq$Commit State Only after Success$cq$, $cq$A transaction can apply work to a private draft and publish it only if validation succeeds. This prevents a later failure from leaving earlier partial changes visible. For flat numeric records, a shallow copy is enough; nested structures require a deeper ownership strategy. This exercise is synchronous and does not provide database isolation or concurrent transaction semantics.$cq$, $cq$Write `transfer(balances,from,to,amount)` returning a new object after moving funds. Both accounts must be own properties with finite nonnegative balances; amount must be positive and finite, funds sufficient, and from/to different. Throw Error on failure. Never mutate the input, including after failure. Preserve unrelated accounts.$cq$, $cq$Validate account ownership, finite balances and the full transfer before constructing the new balance object.$cq$, $cq$function transfer(balances,from,to,amount) {
+  // Validate the full operation, then return the committed copy.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Conserves money and preserves input","value":"(()=>{const a={x:10,y:2,z:4},b=transfer(a,\"x\",\"y\",3);return b!==a&&b.x===7&&b.y===5&&b.z===4&&a.x===10&&a.y===2;})()"},{"type":"expr","name":"Invalid operations leave all balances unchanged","value":"(()=>{const a={x:5,y:1},before=JSON.stringify(a);let n=0;for(const [from,to,amount] of [[\"x\",\"y\",6],[\"x\",\"x\",1],[\"x\",\"missing\",1],[\"x\",\"y\",0],[\"x\",\"y\",NaN]])try{transfer(a,from,to,amount);}catch{n++;}return n===5&&JSON.stringify(a)===before;})()"},{"type":"expr","name":"Does not treat inherited properties as accounts","value":"(()=>{try{transfer({x:4},\"x\",\"constructor\",1);return false;}catch{return true;}})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-application-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-bounded-retry-policy$cq$, $cq$mastery$cq$, $cq$Separate Retry Policy from Execution$cq$, $cq$Resilience is a policy decision: retry only failures considered transient and only when repeating the operation is acceptable. Inject both the operation and the policy so tests do not depend on network timing. A retry budget bounds total attempts. Cancellation should stop new attempts even when a failure would otherwise be retryable.$cq$, $cq$Write async `runResilient(operation,{attempts,shouldRetry,signal})`. Require positive integer attempts. Before each attempt, reject with Error("Aborted") if signal is aborted. Pass the 1-based attempt to operation. On failure, propagate it if the budget is exhausted or shouldRetry(error,attempt) is false; otherwise try again. Never call shouldRetry after the final attempt. The signal is optional.$cq$, $cq$Check cancellation before every attempt. In catch, test the final-attempt boundary before invoking the retry policy.$cq$, $cq$async function runResilient(operation,options) {
+  // Keep policy decisions separate from the attempt itself.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Retries only when policy permits","value":"await (async()=>{let n=0;return (await runResilient(async()=>{if(++n<2)throw new Error(\"temporary\");return 7;},{attempts:3,shouldRetry:e=>e.message===\"temporary\"}))===7&&n===2;})()"},{"type":"expr","name":"Propagates permanent errors and respects final budget","value":"await (async()=>{let n=0,p=0;const e=new Error(\"stop\");try{await runResilient(()=>{n++;throw e;},{attempts:1,shouldRetry:()=>{p++;return true;}});return false;}catch(err){return err===e&&n===1&&p===0;}})()"},{"type":"expr","name":"Honors cancellation between attempts","value":"await (async()=>{const c=new AbortController();let n=0;try{await runResilient(()=>{n++;c.abort();throw new Error(\"retry\");},{attempts:3,shouldRetry:()=>true,signal:c.signal});return false;}catch(e){return e.message===\"Aborted\"&&n===1;}})()"}]$cq$::jsonb, 25, 5
+from public.chapters where slug = $cq$js-application-architecture$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 2, $cq$js-secure-browser-code$cq$, $cq$Security Boundaries in JavaScript$cq$, $cq$# Security Boundaries in JavaScript
+
+Treat external data as untrusted. Render text with textContent, allowlist navigation protocols, and prevent arbitrary property assignment. Frontend checks improve UX but cannot enforce server authorization. Never store secrets in browser bundles or localStorage. Security exercises test narrow contracts, not a claim of complete application security.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-safe-rendering$cq$, $cq$theory_practice$cq$, $cq$Render Untrusted Text Safely$cq$, $cq$Parsing untrusted text with innerHTML can turn data into executable markup. Prefer textContent and DOM creation when displaying names, comments, and messages. Escaping HTML is context-specific and does not automatically make a string safe in a URL, script, or CSS context. A trusted HTML sanitizer is a separate choice when rich markup is truly required.$cq$, $cq$Write renderComment(root,author,message) replacing root with one article containing strong author text and p message text. Treat all inputs as literal text.$cq$, $cq$Create nodes and set textContent rather than building markup from input.$cq$, $cq$function renderComment(root,author,message){}$cq$, $cq${"runtime":"browser","html":"<div id=\"app\"></div>"}$cq$, $cq$[{"type":"expr","name":"Does not interpret hostile markup","value":"(()=>{const r=document.querySelector(\"#app\");renderComment(r,\"<img src=x>\",\"<script>bad</script>\");return r.querySelector(\"strong\").textContent===\"<img src=x>\"&&r.querySelector(\"p\").textContent===\"<script>bad</script>\"&&!r.querySelector(\"img,script\");})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-secure-browser-code$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-safe-navigation$cq$, $cq$theory_practice$cq$, $cq$Allowlist URL Protocols$cq$, $cq$A value that looks like a URL may use javascript:, data:, or another protocol your application should not navigate to. Parse against a known base and allow only the protocols your contract requires. This is a navigation policy, not a universal sanitizer. Cross-origin navigation may still be allowed or forbidden by a separate business rule.$cq$, $cq$Write safeURL(value,base) returning a resolved URL string only for http: or https:, otherwise null. Return null for malformed input. Relative links resolve against base.$cq$, $cq$Use URL parsing and compare the protocol against a small allowlist.$cq$, $cq$function safeURL(value,base){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Resolves normal navigation","value":"safeURL(\"/help\",\"https://example.test/app\")===\"https://example.test/help\""},{"type":"expr","name":"Rejects executable and data protocols","value":"safeURL(\"javascript:alert(1)\",\"https://example.test\") === null && safeURL(\"data:text/html,x\",\"https://example.test\") === null"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-secure-browser-code$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-allowlist-updates$cq$, $cq$theory_practice$cq$, $cq$Allowlist Fields at an Update Boundary$cq$, $cq$Copying arbitrary incoming keys into a settings object can modify fields that were never intended to be editable. Prefer selecting known allowed fields and validating their values. Object-prototype keys deserve particular care, but blocking only one suspicious key is weaker than defining the exact update schema. Server-side authorization remains necessary for protected data.$cq$, $cq$Write updatePreferences(current,patch) returning a new object changing only theme (light/dark) and pageSize (integer 1..100). Ignore all other fields, including role and __proto__. Ignore invalid values; preserve current input.$cq$, $cq$Assign only allowlisted own fields after validating each one.$cq$, $cq$function updatePreferences(current,patch){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Allows only valid preference updates","value":"(()=>{const a={theme:\"dark\",pageSize:10,role:\"user\"},b=updatePreferences(a,{theme:\"light\",pageSize:20,role:\"admin\"});return b.theme===\"light\"&&b.pageSize===20&&b.role===\"user\"&&a.theme===\"dark\";})()"},{"type":"expr","name":"Rejects invalid and prototype-like keys","value":"(()=>{const b=updatePreferences({theme:\"dark\",pageSize:10},JSON.parse('{\"__proto__\":{\"admin\":true},\"pageSize\":0}'));return b.pageSize===10&&!Object.hasOwn(b,\"__proto__\")&&b.admin===undefined;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-secure-browser-code$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-secret-redaction$cq$, $cq$theory_practice$cq$, $cq$Keep Sensitive Fields out of Logs$cq$, $cq$Debug logs can accidentally become a copy of user data and credentials. An allowlist is easier to reason about than trying to recognize every possible secret key. Structured event records should contain the minimum useful context. This helper does not make arbitrary logging safe; it establishes one narrow logging contract you can review and test.$cq$, $cq$Write auditEvent(input) returning only {event,userId,success}. event must be a string, userId a string or null, success a boolean. Throw Error for invalid allowed fields. Never copy password, token, email, or other extra fields.$cq$, $cq$Construct a new record containing only the three approved fields.$cq$, $cq$function auditEvent(input){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Selects minimal audit context","value":"JSON.stringify(auditEvent({event:\"login\",userId:\"u1\",success:false,password:\"secret\",token:\"secret\"}))==='{\"event\":\"login\",\"userId\":\"u1\",\"success\":false}'"},{"type":"expr","name":"Validates field types","value":"(()=>{try{auditEvent({event:\"x\",userId:1,success:\"yes\"});return false;}catch{return true;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-secure-browser-code$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 3, $cq$js-performance-lifecycle$cq$, $cq$Performance, Scheduling & Resource Ownership$cq$, $cq$# Performance, Scheduling & Resource Ownership
+
+Measure before optimizing. Bound caches and work queues. Inject scheduling and time in tests. Cancel scheduled work and unsubscribe listeners when an owner disappears. Avoid repeated DOM reconstruction when a targeted update is sufficient. WeakMap associates metadata without requiring ownership of a key’s lifetime.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-debounce-scheduler$cq$, $cq$theory_practice$cq$, $cq$Debounce with an Injected Scheduler$cq$, $cq$Debouncing delays work until a quiet period: each new call replaces the pending scheduled call. Testing with real time makes boundary races difficult to reproduce, so inject schedule and cancel functions. Expose cancellation so a component can clean up when removed. This exercise uses last-call arguments and does not implement leading-edge execution.$cq$, $cq$Write debounce(fn,delay,schedule,cancel) returning a function plus a .cancel() method. A new call cancels the previous scheduled handle. When executed, call fn with only the latest call’s arguments. .cancel() prevents pending work. Scheduler returns a handle; cancel consumes it.$cq$, $cq$Keep a pending flag distinct from the handle, which may itself be zero.$cq$, $cq$function debounce(fn,delay,schedule,cancel){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Keeps only latest work and cancels explicitly","value":"(()=>{let id=0;const jobs=new Map(),out=[];const f=debounce(v=>out.push(v),20,fn=>{jobs.set(++id,fn);return id;},id=>jobs.delete(id));f(1);f(2);if(jobs.size!==1)return false;for(const job of [...jobs.values()])job();jobs.clear();f(3);f.cancel();return out.join()===\"2\"&&jobs.size===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-throttle-clock$cq$, $cq$theory_practice$cq$, $cq$Throttle with an Injected Clock$cq$, $cq$Throttling limits the rate of accepted operations. A leading-edge throttle runs the first call immediately and ignores calls until the interval passes. Inject a monotonic clock so tests can advance time without sleeping. State the contract: this exercise drops intermediate calls and does not schedule a trailing call.$cq$, $cq$Write throttle(fn,interval,now) returning a wrapper. First call runs; later calls run only when now()-lastRun>=interval. Return true when accepted, false when dropped. Pass accepted arguments to fn.$cq$, $cq$Initialize lastRun so the first call is accepted, including when the clock starts at zero.$cq$, $cq$function throttle(fn,interval,now){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Checks exact time boundary","value":"(()=>{let time=0;const out=[],f=throttle(v=>out.push(v),10,()=>time);const a=f(1);time=9;const b=f(2);time=10;const c=f(3);return a&&!b&&c&&out.join()===\"1,3\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-disposable-resources$cq$, $cq$theory_practice$cq$, $cq$Own and Release Resources$cq$, $cq$A resource owner should release listeners, timers, and subscriptions when it is no longer used. Cleanup must be idempotent and should attempt all registered disposers even if one fails. Reverse acquisition order is often useful when resources depend on earlier resources. Decide how cleanup errors are reported instead of silently dropping them.$cq$, $cq$Write createDisposables() with add(dispose) and close(). close runs registered functions in reverse order exactly once, collects thrown Errors, and returns them as an array. Later close returns []. Reject add after closing.$cq$, $cq$Mark the owner closed before invoking cleanup functions, then catch failures individually.$cq$, $cq$function createDisposables(){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Disposes in reverse order despite a failure","value":"(()=>{const d=createDisposables(),out=[],e=new Error(\"x\");d.add(()=>out.push(1));d.add(()=>{out.push(2);throw e;});const errors=d.close();return out.join()===\"2,1\"&&errors[0]===e&&d.close().length===0;})()"},{"type":"expr","name":"Rejects new resources after closing","value":"(()=>{const d=createDisposables();d.close();try{d.add(()=>{});return false;}catch{return true;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-weakmap-metadata$cq$, $cq$theory_practice$cq$, $cq$Associate Metadata without Mutating Keys$cq$, $cq$WeakMap uses objects as keys without making their lifetime depend on the metadata collection. It has no iteration or size API because garbage collection is nondeterministic. Do not write tests that require collection at a particular instant. WeakMap is useful for private metadata when you do not own the objects and should not add properties to them.$cq$, $cq$Write createVisits() returning visit(object) and count(object). Track per-object visit counts in WeakMap without adding properties to objects. count for an unseen object returns 0.$cq$, $cq$Use WeakMap.get/set; do not assign a count property onto the key.$cq$, $cq$function createVisits(){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Tracks identity without modifying objects","value":"(()=>{const visits=createVisits(),a=Object.freeze({}),b={};return visits.visit(a)===1&&visits.visit(a)===2&&visits.count(b)===0&&Object.keys(a).length===0;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 5, $cq$js-performance-measurement$cq$, $cq$theory_practice$cq$, $cq$Measure an Operation without Guessing Its Cost$cq$, $cq$Optimizing from intuition can make code more complex without helping users. Measure a clearly defined operation using a monotonic clock, record the workload, and compare equivalent results. Short timings vary across machines, so unit tests should check instrumentation behavior rather than demand an arbitrary millisecond threshold. A benchmark is not a substitute for profiling a real workload.$cq$, $cq$Write measure(fn,now) returning {value,duration}. Call now before and after fn, run fn exactly once, and return the difference. Propagate fn failures instead of reporting a successful measurement.$cq$, $cq$Record start, execute once, record end, and return the elapsed difference.$cq$, $cq$function measure(fn,now){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Measures one execution with the injected clock","value":"(()=>{let calls=0;const ticks=[10,17],result=measure(()=>{calls++;return 0;},()=>ticks.shift());return result.value===0&&result.duration===7&&calls===1;})()"},{"type":"expr","name":"Does not swallow operation failures","value":"(()=>{const e=new Error(\"x\");try{measure(()=>{throw e;},()=>0);return false;}catch(err){return err===e;}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-performance-lifecycle$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 4, $cq$js-delivery-tooling$cq$, $cq$Tooling, Documentation & Delivery$cq$, $cq$# Tooling, Documentation & Delivery
+
+Use a package manifest, scripts, lockfile and repeatable checks. Distinguish public build-time configuration from secrets. Read official API references and browser compatibility data. Ship from a clean checkout, exercise failure states, document setup, and test keyboard behavior. Automated configuration checks do not replace actually running builds and browser tests outside the sandbox.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-package-manifest$cq$, $cq$theory_practice$cq$, $cq$Describe Repeatable Project Commands$cq$, $cq$package.json names a project and defines commands that teammates and CI can run consistently. Runtime dependencies belong in dependencies; tooling belongs in devDependencies. A lockfile records resolved versions for repeatable installation. This lab checks the manifest contract; it does not execute npm or download packages inside the learning sandbox.$cq$, $cq$Write createManifest(name) returning a private ESM package manifest with name, private:true, type:"module", and scripts test:"node --test", start:"node src/index.js". Do not include credentials or machine-specific paths.$cq$, $cq$Return a plain JSON-compatible record with the explicit scripts.$cq$, $cq$function createManifest(name){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Defines portable ESM commands","value":"(()=>{const p=createManifest(\"task-app\");return p.name===\"task-app\"&&p.private===true&&p.type===\"module\"&&p.scripts.test===\"node --test\"&&p.scripts.start===\"node src/index.js\";})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-delivery-tooling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-public-configuration$cq$, $cq$theory_practice$cq$, $cq$Separate Public Configuration from Secrets$cq$, $cq$Code shipped to a browser can be inspected. Putting a secret in a frontend environment variable, bundle, or localStorage does not keep it secret. Select only values intentionally public, validate them, and keep privileged operations behind an authenticated server boundary. This exercise models a build-time configuration filter rather than reading your real environment.$cq$, $cq$Write publicConfig(env) returning only {apiURL,mode}. API_URL must be an absolute https URL without embedded username/password credentials; MODE must be production or development. Throw Error otherwise. Never copy PRIVATE_TOKEN or any other field.$cq$, $cq$Parse the URL, validate its protocol and mode, then construct an allowlisted output.$cq$, $cq$function publicConfig(env){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Rejects credentials embedded in public URLs","value":"(() => { try { publicConfig({API_URL:\"https://user:password@api.example.test\",MODE:\"production\"}); return false; } catch { return true; } })()"},{"type":"expr","name":"Exports only intentionally public values","value":"(()=>{const c=publicConfig({API_URL:\"https://api.example.test\",MODE:\"production\",PRIVATE_TOKEN:\"secret\"});return c.apiURL===\"https://api.example.test/\"&&c.mode===\"production\"&&Object.keys(c).length===2;})()"},{"type":"expr","name":"Rejects insecure or invalid configuration","value":"(()=>{let n=0;for(const e of [{API_URL:\"http://api.example.test\",MODE:\"production\"},{API_URL:\"https://api.example.test\",MODE:\"unknown\"}])try{publicConfig(e);}catch{n++;}return n===2;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-delivery-tooling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-feature-detection$cq$, $cq$theory_practice$cq$, $cq$Use Feature Detection with a Deliberate Fallback$cq$, $cq$A modern API may be absent in some target environments. Detect the capability you need rather than guessing from a browser name. A fallback should preserve the required semantics, not merely avoid an error. Check official documentation and compatibility tables when choosing targets. This lab injects a platform object to make both paths testable.$cq$, $cq$Write clonePlain(value,platform). If platform.structuredClone is a function, use it once. Otherwise clone JSON-compatible plain data with JSON stringify/parse. This fallback contract explicitly excludes functions, Dates, undefined and cycles.$cq$, $cq$Check typeof before calling the capability, and keep the fallback limitations explicit.$cq$, $cq$function clonePlain(value,platform){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Uses an available capability","value":"(()=>{let calls=0;const result=clonePlain({a:1},{structuredClone:v=>{calls++;return {...v};}});return calls===1&&result.a===1;})()"},{"type":"expr","name":"Falls back within the documented data contract","value":"(()=>{const a={items:[1,2]},b=clonePlain(a,{});b.items.push(3);return a.items.length===2&&b.items.length===3;})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-delivery-tooling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 4, $cq$js-release-gates$cq$, $cq$theory_practice$cq$, $cq$Turn a Release Checklist into Explicit Gates$cq$, $cq$A release needs more evidence than a passing happy-path demo. Require automated checks, a successful build, tested keyboard flows, reviewed configuration, and a rollback plan. A checklist is a coordination tool, not proof that the underlying work was done. The exercise models whether required evidence is present; the accompanying final-project rubric requires performing those checks in a real project.$cq$, $cq$Write releaseReady(report) returning true only when tests, lint, build, keyboard, secretsReviewed, and rollbackPlan are each exactly true. Missing or truthy nonboolean values do not count.$cq$, $cq$Use a list of required keys and every with an exact boolean comparison.$cq$, $cq$function releaseReady(report){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Requires every gate explicitly","value":"releaseReady({tests:true,lint:true,build:true,keyboard:true,secretsReviewed:true,rollbackPlan:true})"},{"type":"expr","name":"Rejects missing or merely truthy evidence","value":"!releaseReady({tests:true,lint:true,build:true})&&!releaseReady({tests:true,lint:true,build:true,keyboard:\"yes\",secretsReviewed:true,rollbackPlan:true})"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-delivery-tooling$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 5, $cq$js-design-contracts$cq$, $cq$Contracts, Invariants & Maintainability$cq$, $cq$# Contracts, Invariants & Maintainability
+
+Make assumptions visible. Validate before side effects. Test invariants across many representative examples. Separate adapters from domain rules and use explicit result shapes. Code review should inspect failure modes and ownership, while documentation should let another developer run and verify the project independently.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-invariant-tests$cq$, $cq$theory_practice$cq$, $cq$Test an Invariant across Many Cases$cq$, $cq$An invariant is a property that must remain true across operations. For a valid transfer, the sum of balances should be conserved and inputs should remain unchanged. Example tables can exercise many cases, but they are not a proof for all possible inputs. Use both concrete expected results and invariants to catch different kinds of mistakes.$cq$, $cq$Write conserved(before,after) for flat records of finite numeric balances. Return true when both totals are equal within 1e-9. Do not mutate either input. Empty records total zero.$cq$, $cq$Reduce each record’s values from zero, then compare the totals with an explicit tolerance.$cq$, $cq$function conserved(before,after){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Accepts rearranged totals and rejects lost value","value":"conserved({a:10,b:2},{a:5,b:7})&&!conserved({a:10},{a:9})&&conserved({},{})"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-design-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 2, $cq$js-result-contracts$cq$, $cq$theory_practice$cq$, $cq$Use Explicit Success and Failure Results$cq$, $cq$Some boundaries prefer a result object over exceptions for expected invalid input. Give success and failure distinct discriminants so callers cannot confuse an empty successful value with an error. Unexpected programming errors can still throw. Choose one documented convention per API rather than mixing null, false, strings and thrown errors arbitrarily.$cq$, $cq$Write parsePort(text) returning {ok:true,value} for decimal integer text from 1 through 65535, otherwise {ok:false,error:"Invalid port"}. Do not accept whitespace, signs, fractions, or exponents.$cq$, $cq$Validate the text syntax before checking the numeric range.$cq$, $cq$function parsePort(text){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Handles valid boundaries","value":"parsePort(\"1\").value===1&&parsePort(\"65535\").value===65535"},{"type":"expr","name":"Keeps invalid results explicit","value":"[\"0\",\"65536\",\" 80\",\"1e2\",\"2.5\"].every(v=>{const r=parsePort(v);return r.ok===false&&r.error===\"Invalid port\";})"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-design-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 3, $cq$js-adapter-boundary$cq$, $cq$theory_practice$cq$, $cq$Keep Domain Logic Independent of Transport$cq$, $cq$An adapter translates an external interface into the domain contract. The domain should not depend on a particular response object or storage API. This lets tests use in-memory collaborators and lets production switch transport without rewriting business rules. Keep validation close to the adapter so malformed external records never reach core calculations unchecked.$cq$, $cq$Write createUserRepository(request) returning async find(id). Call request("/users/"+encodeURIComponent(id)); return null for status 404, throw Error("HTTP <status>") for other !ok responses, otherwise parse JSON and require a string name before returning {id,name}. id comes from the requested key.$cq$, $cq$Keep transport status handling inside the repository adapter.$cq$, $cq$function createUserRepository(request){}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Encodes the lookup key and selects domain fields","value":"await(async()=>{let url;const repo=createUserRepository(async u=>{url=u;return {ok:true,status:200,json:async()=>({name:\"Ada\",secret:1})};});const user=await repo.find(\"a/b\");return url===\"/users/a%2Fb\"&&user.id===\"a/b\"&&user.name===\"Ada\"&&Object.keys(user).length===2;})()"},{"type":"expr","name":"Distinguishes not found from server failure","value":"await(async()=>{if(await createUserRepository(async()=>({status:404,ok:false})).find(\"x\")!==null)return false;try{await createUserRepository(async()=>({status:500,ok:false})).find(\"x\");return false;}catch(e){return e.message===\"HTTP 500\";}})()"}]$cq$::jsonb, 10, 2
+from public.chapters where slug = $cq$js-design-contracts$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
+
+insert into public.chapters (course_id, position, slug, title, cheat_sheet_md)
+select id, 6, $cq$js-expert-project$cq$, $cq$Final Project: Dependency Workflow Engine$cq$, $cq$# Final Project: Dependency Workflow Engine
+
+Validate and plan a whole graph before execution. Separate planning from side effects. Execute in deterministic dependency order, preserve successful results, record failures, and skip dependent work. A rejected dependency is a result to model, not a reason to lose unrelated successes.$cq$ from public.courses where slug = $cq$capstone-projects$cq$
+on conflict (slug) do update set position = excluded.position, title = excluded.title, cheat_sheet_md = excluded.cheat_sheet_md;
+
+insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, xp_reward, gem_reward)
+select id, 1, $cq$js-project-workflow$cq$, $cq$project$cq$, $cq$Final Project: Dependency Workflow Engine$cq$, $cq$Build a workflow engine for a release pipeline: compile assets, test them, and publish only if prerequisites succeed. This Expert final project combines graph validation, topological planning, async execution, failure propagation, and result ownership. The engine runs jobs sequentially in a deterministic plan; bounded parallel execution is an optional extension after completing this contract. All work is injected, so you can test failures without external services.$cq$, $cq$Implement `planWorkflow(jobs)` and async `runWorkflow(jobs,execute)`.
+1. Jobs are `{id,deps}` records with unique nonempty string IDs and arrays of dependency IDs. Reject duplicate IDs, unknown dependencies, invalid shapes, and cycles with Error. Duplicate dependency names count once. IDs are not trimmed.
+2. planWorkflow returns IDs in topological order using a FIFO ready queue: initially ready jobs follow input order; dependents are considered in input order. Do not mutate jobs.
+3. runWorkflow validates the entire graph before calling execute.
+4. Process the plan sequentially. Call `execute(id,inputs)` once for every runnable job, where inputs is a Map from its direct dependency IDs to their successful values.
+5. Return a Map keyed in plan order with outcomes `{status:"success",value}`, `{status:"failed",error}` (the thrown Error message), or `{status:"skipped"}`.
+6. Skip a job when any direct dependency failed or was skipped; never call execute for it. Continue unrelated branches.
+7. A synchronous throw and a rejected Promise both become failed outcomes. Each inputs Map is fresh, so mutation of that Map cannot corrupt stored outcomes.
+8. Empty workflows return an empty plan/Map. Values returned by execute are assumed immutable; deep cloning arbitrary results is outside this contract.
+
+### Independent delivery exercise
+
+The automated checks above assess the engine contract. To complete the practical course, also deliver a small application outside the lesson sandbox:
+
+1. Put the engine and its tests into separate ES modules in a repository. Add a package manifest, a lockfile when dependencies are installed, and repeatable test/start commands. Use Git commits that another developer can review.
+2. Build a browser interface that accepts a workflow, validates it, and shows loading, success, failed, and skipped job states. Use labelled forms, keyboard-operable buttons, safe text rendering, and an announced status area. Keep domain logic separate from DOM adapters.
+3. Add unit tests for graph validation and execution, an integration test for the interface, and regressions for invalid stored data, an HTTP failure, and stale responses. Real browser testing is required for keyboard and focus behavior; the sandbox checks alone do not establish accessibility.
+4. In browser DevTools, reproduce a failed request, inspect its status and payload, pause at the error boundary, and explain the original cause. Profile a representative large workflow before making a performance change.
+5. Document setup from a clean checkout, API assumptions, public versus private configuration, supported browser capabilities, known limitations, and how to deploy and roll back. Run the project's actual tests, lint and build commands and record the results.
+6. Ask a reviewer to run the app from your README and exercise one failure scenario without your help. Fix what they cannot reproduce or understand.
+
+This delivery exercise is a manual acceptance rubric. It is not automatically certified by pressing Submit. The curriculum prepares you to build and investigate independently; it does not claim exhaustive knowledge of every JavaScript API or professional experience in every framework.$cq$, $cq$Separate graph planning from execution. Reuse topological indegrees for the plan; before each job inspect dependency statuses and build a fresh inputs Map.$cq$, $cq$function planWorkflow(jobs) {
+  // Validate and build a deterministic plan.
+}
+async function runWorkflow(jobs,execute) {
+  // Run only jobs whose dependencies succeeded.
+}$cq$, $cq$$cq$, $cq$[{"type":"expr","name":"Plans deterministic dependency order without mutation","value":"(()=>{const jobs=[{id:\"release\",deps:[\"test\",\"build\"]},{id:\"test\",deps:[\"build\",\"build\"]},{id:\"build\",deps:[]},{id:\"docs\",deps:[]}],before=JSON.stringify(jobs);return planWorkflow(jobs).join()===\"build,docs,test,release\"&&JSON.stringify(jobs)===before;})()"},{"type":"expr","name":"Validates all work before any side effects","value":"await (async()=>{let called=0,rejected=0;for(const jobs of [[{id:\"a\",deps:[]},{id:\"bad\",deps:[\"missing\"]}],[{id:\"a\",deps:[\"b\"]},{id:\"b\",deps:[\"a\"]}],[{id:\"a\",deps:[]},{id:\"a\",deps:[]}],[{id:\"\",deps:[]}],[{id:\"a\",deps:\"x\"}]])try{await runWorkflow(jobs,()=>called++);}catch{rejected++;}return rejected===5&&called===0;})()"},{"type":"expr","name":"Passes successful dependency values to each execution","value":"await (async()=>{const seen=[];const out=await runWorkflow([{id:\"a\",deps:[]},{id:\"b\",deps:[\"a\"]}],async(id,inputs)=>{seen.push(id);return id===\"a\"?4:inputs.get(\"a\")*3;});return seen.join()===\"a,b\"&&out instanceof Map&&out.get(\"b\").status===\"success\"&&out.get(\"b\").value===12;})()"},{"type":"expr","name":"Skips failed branches and keeps independent successes","value":"await (async()=>{const seen=[];const out=await runWorkflow([{id:\"a\",deps:[]},{id:\"b\",deps:[\"a\"]},{id:\"c\",deps:[\"b\"]},{id:\"free\",deps:[]}],id=>{seen.push(id);if(id===\"a\")throw new Error(\"build failed\");return 9;});return seen.join()===\"a,free\"&&out.get(\"a\").error===\"build failed\"&&out.get(\"b\").status===\"skipped\"&&out.get(\"c\").status===\"skipped\"&&out.get(\"free\").value===9;})()"},{"type":"expr","name":"Captures rejected Promises and runs sequentially","value":"await (async()=>{let active=0,peak=0;const out=await runWorkflow([{id:\"a\",deps:[]},{id:\"b\",deps:[]}],async id=>{active++;peak=Math.max(peak,active);await Promise.resolve();active--;if(id===\"a\")throw new Error(\"rejected\");return 2;});return peak===1&&out.get(\"a\").status===\"failed\"&&out.get(\"a\").error===\"rejected\"&&out.get(\"b\").value===2;})()"},{"type":"expr","name":"Protects stored results from dependency Map mutation","value":"await (async()=>{const out=await runWorkflow([{id:\"a\",deps:[]},{id:\"b\",deps:[\"a\"]},{id:\"c\",deps:[\"a\"]}],(id,inputs)=>{if(id===\"a\")return 5;if(id===\"b\"){inputs.clear();return 1;}return inputs.get(\"a\");});return out.get(\"a\").value===5&&out.get(\"c\").value===5;})()"},{"type":"expr","name":"Handles empty workflows and special IDs","value":"await (async()=>{const empty=await runWorkflow([],()=>{throw new Error(\"unexpected\");});const out=await runWorkflow([{id:\"__proto__\",deps:[]},{id:\"constructor\",deps:[\"__proto__\"]}],id=>id);return planWorkflow([]).length===0&&empty.size===0&&out.get(\"constructor\").value===\"constructor\";})()"}]$cq$::jsonb, 100, 25
+from public.chapters where slug = $cq$js-expert-project$cq$
+on conflict (slug) do update set chapter_id = excluded.chapter_id, position = excluded.position, kind = excluded.kind, title = excluded.title,
+  theory_md = excluded.theory_md, task_md = excluded.task_md, hint = excluded.hint, starter_code = excluded.starter_code, setup_code = excluded.setup_code,
+  tests = excluded.tests, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.paths (slug, title, description) values ($cq$python$cq$, $cq$Python$cq$, $cq$Learn Python from your first print() to real projects, one quest at a time.$cq$)
 on conflict (slug) do update set title = excluded.title, description = excluded.description;

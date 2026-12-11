@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LearningLink } from "@/components/ui/LearningLink";
 import { SearchButton } from "@/components/journeys/SearchButton";
 import { CARD, PathCard, TopicCard } from "@/components/journeys/CatalogCards";
 import { TechLogo } from "@/components/journeys/TechLogo";
@@ -43,12 +44,12 @@ export default async function JourneysPage() {
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <Link
+              <LearningLink
                 href={continueHref}
                 className="btn-3d rounded-xl bg-primary-strong px-7 py-2.5 text-sm font-black tracking-wide text-white"
               >
                 CONTINUE
-              </Link>
+              </LearningLink>
               <Link href="/" className="text-sm font-bold text-primary hover:underline">
                 View syllabus
               </Link>

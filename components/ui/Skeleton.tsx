@@ -294,7 +294,10 @@ export function LessonSkeleton() {
             <Skeleton key={i} className="h-2 flex-1 rounded-full" />
           ))}
         </div>
-        <Skeleton className="ml-auto h-6 w-28 rounded-full" />
+        <span className="ml-auto flex shrink-0 items-center gap-2 text-sm font-extrabold text-primary" aria-hidden>
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary/30 border-t-primary motion-reduce:animate-none" />
+          Loading lesson…
+        </span>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.25fr)]">
         <div className="border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">

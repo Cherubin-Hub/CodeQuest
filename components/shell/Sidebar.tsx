@@ -2,8 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { Bit, Wordmark } from "@/components/brand/Bit";
 import { openSearch } from "./CommandPalette";
+import { newsClientSession, NEWS_SEEN_EVENT } from "@/lib/news-session";
+import { LATEST_NEWS } from "@/lib/news";
+
+function subscribeNews(listener: () => void) {
+  window.addEventListener(NEWS_SEEN_EVENT, listener);
+  return () => window.removeEventListener(NEWS_SEEN_EVENT, listener);
+}
 
 type Item = { href: string; label: string; icon: string; dot?: boolean };
 
@@ -25,6 +33,7 @@ const SECTIONS: { title: string; items: Item[] }[] = [
       { href: "/squads", label: "Squads", icon: "👥" },
     ],
   },
+  { title: "CodeQuest", items: [{ href: "/news", label: "News", icon: "📰" }] },
 ];
 
 /** "/" (Journey) also stays highlighted while browsing journeys. */
@@ -51,9 +60,10 @@ function NavLink({ item, active }: { item: Item; active: boolean }) {
   );
 }
 
-export function Sidebar({ missionsReady }: { missionsReady: boolean }) {
+export function Sidebar({ missionsReady, newsUnread = false, newsUserId = "" }: { missionsReady: boolean; newsUnread?: boolean; newsUserId?: string }) {
   const pathname = usePathname();
   const isActive = (href: string) => isActivePath(pathname, href);
+  const newsSeen = useSyncExternalStore(subscribeNews, () => newsClientSession.isSeen(newsUserId, LATEST_NEWS.id), () => false);
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[230px] shrink-0 flex-col gap-1 border-r-2 border-line bg-panel px-3.5 py-[18px] lg:flex">
@@ -69,7 +79,7 @@ export function Sidebar({ missionsReady }: { missionsReady: boolean }) {
               {s.items.map((item) => (
                 <NavLink
                   key={item.href}
-                  item={item.href === "/missions" ? { ...item, dot: missionsReady } : item}
+                  item={item.href === "/missions" ? { ...item, dot: missionsReady } : item.href === "/news" ? { ...item, dot: newsUnread && !newsSeen } : item}
                   active={isActive(item.href)}
                 />
               ))}
@@ -99,6 +109,7 @@ export function MobileNav() {
     { href: "/", label: "Journey", icon: "🗺️" },
     { href: "/missions", label: "Missions", icon: "🚩" },
     { href: "/leaderboard", label: "League", icon: "🏆" },
+    { href: "/news", label: "News", icon: "📰" },
     { href: "/profile", label: "Profile", icon: "👾" },
   ];
   return (

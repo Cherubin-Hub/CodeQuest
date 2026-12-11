@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { Search } from "lucide-react";
 import { LessonTile } from "@/components/ui/LessonTile";
+import { OpeningIndicator } from "@/components/ui/OpeningIndicator";
 import type { LessonSummary } from "@/lib/types";
 
 const OPEN_EVENT = "cq:open-search";
@@ -16,6 +17,14 @@ type Entry = LessonSummary & { chapterTitle: string; courseTitle: string };
 
 export function CommandPalette({ lessons }: { lessons: Entry[] }) {
   const [open, setOpen] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const router = useRouter();
+
+  const go = (lesson: Entry) => {
+    if (lesson.status === "locked") return;
+    setOpen(false);
+    startTransition(() => router.push(`/lesson/${lesson.slug}`));
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,11 +45,15 @@ export function CommandPalette({ lessons }: { lessons: Entry[] }) {
   }, []);
 
   // Mounting the dialog fresh each time resets its query/selection.
-  return open ? <PaletteDialog lessons={lessons} onClose={() => setOpen(false)} /> : null;
+  return (
+    <>
+      {open && <PaletteDialog lessons={lessons} onClose={() => setOpen(false)} onSelect={go} />}
+      {pending && <OpeningIndicator label="Opening lesson…" />}
+    </>
+  );
 }
 
-function PaletteDialog({ lessons, onClose }: { lessons: Entry[]; onClose: () => void }) {
-  const router = useRouter();
+function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClose: () => void; onSelect: (lesson: Entry) => void }) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
 
@@ -54,8 +67,7 @@ function PaletteDialog({ lessons, onClose }: { lessons: Entry[]; onClose: () => 
 
   const go = (l: Entry) => {
     if (l.status === "locked") return;
-    onClose();
-    router.push(`/lesson/${l.slug}`);
+    onSelect(l);
   };
 
   return (

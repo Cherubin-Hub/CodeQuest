@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LearningLink as Link } from "@/components/ui/LearningLink";
 import { useState } from "react";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { LessonTile } from "@/components/ui/LessonTile";

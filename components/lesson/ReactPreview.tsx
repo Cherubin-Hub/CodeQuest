@@ -9,6 +9,8 @@ import { vueSandboxDocument } from "@/lib/runner/vueSandbox";
 import { flutterSandboxDocument } from "@/lib/runner/flutterSandbox";
 import { swiftuiSandboxDocument } from "@/lib/runner/swiftuiSandbox";
 import { splitFiles, DEFAULT_FILE } from "@/lib/runner/files";
+import { javascriptSandboxDocument } from "@/lib/runner/javascriptSandbox";
+import { getJavaScriptLab } from "@/lib/runner/javascriptLab";
 
 export type ReactPreviewHandle = { run: (code: string, tests: LessonTest[], setup?: string) => Promise<RunResult> };
 
@@ -30,6 +32,7 @@ export function ReactPreview({
   vue = false,
   flutter = false,
   swiftui = false,
+  javascript = false,
 }: {
   ref: Ref<ReactPreviewHandle>;
   onLog: (line: string) => void;
@@ -45,13 +48,22 @@ export function ReactPreview({
   flutter?: boolean;
   /** SwiftUI lessons: iPhone-framed declarative SwiftUI View preview. */
   swiftui?: boolean;
+  javascript?: boolean;
 }) {
   const [frameKey, setFrameKey] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const pending = useRef<Pending | null>(null);
+  useEffect(() => () => {
+    const p = pending.current;
+    if (p) {
+      clearTimeout(p.timer);
+      pending.current = null;
+      p.resolve(failed(p.request.tests, "Lesson preview closed."));
+    }
+  }, []);
   const srcDoc = useMemo(
-    () => (flutter ? flutterSandboxDocument() : swiftui ? swiftuiSandboxDocument() : vue ? vueSandboxDocument() : angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
-    [native, next, angular, vue, flutter, swiftui],
+    () => (javascript ? javascriptSandboxDocument() : flutter ? flutterSandboxDocument() : swiftui ? swiftuiSandboxDocument() : vue ? vueSandboxDocument() : angular ? angularSandboxDocument() : next ? nextSandboxDocument() : sandboxDocument(native)),
+    [native, next, angular, vue, flutter, swiftui, javascript],
   );
   // Next.js, Angular, Vue, Flutter and SwiftUI runs start a fresh app for every test, so they get a little longer.
   const runTimeout = next || angular || vue || flutter || swiftui ? 2 * RUN_TIMEOUT_MS : RUN_TIMEOUT_MS;
@@ -97,7 +109,12 @@ export function ReactPreview({
     () => ({
       run: async (code, tests, setup = "") => {
         let request: RunRequest;
-        if (flutter || swiftui) {
+        if (javascript) {
+          const config = getJavaScriptLab(setup);
+          if (!config) throw new Error("Missing JavaScript lab configuration");
+          const files = config.runtime === "modules" ? (await import("@/lib/runner/compileModules")).compileModules(code, "", "node") : undefined;
+          request = { code, tests, config, files };
+        } else if (flutter || swiftui) {
           const defKey = flutter ? "flutter" : "swiftui";
           const learner = splitFiles(code, DEFAULT_FILE[defKey]);
           const fixtures = setup.trim() ? splitFiles(setup, "data.txt") : [];
@@ -121,14 +138,14 @@ export function ReactPreview({
         return new Promise<RunResult>((resolve) => {
           const timer = setTimeout(() => {
             setFrameKey((k) => k + 1);
-            settle(failed(tests, `${vue ? "Vue" : angular ? "Angular" : "React"} took too long to load. Check your connection and try again.`, true));
+            settle(failed(tests, `${javascript ? "JavaScript lab" : vue ? "Vue" : angular ? "Angular" : "React"} took too long to load. Check your connection and try again.`, true));
           }, loadTimeout);
           pending.current = { request, resolve, timer, ready: false };
           setFrameKey((k) => k + 1); // a new key mounts a fresh iframe, which posts cq-ready
         });
       },
     }),
-    [settle, next, angular, vue, flutter, swiftui, loadTimeout],
+    [settle, next, angular, vue, flutter, swiftui, javascript, loadTimeout],
   );
 
   if (frameKey === 0) {
@@ -142,7 +159,7 @@ export function ReactPreview({
     <iframe
       key={frameKey}
       ref={frameRef}
-      title="Preview of your React app"
+      title={javascript ? "JavaScript browser lab" : "Preview of your React app"}
       srcDoc={srcDoc}
       sandbox="allow-scripts allow-forms allow-modals"
       className="h-full w-full rounded-lg border border-line bg-white"

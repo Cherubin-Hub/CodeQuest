@@ -11,9 +11,9 @@ ${RUNNER_SOURCE}
     try { Object.defineProperty(self, block[i], { value: undefined, configurable: false, writable: false }); } catch (e) {}
   }
 })();
-self.onmessage = function (e) {
+self.onmessage = async function (e) {
   var result;
-  try { result = __runLesson(e.data.code, e.data.tests); }
+  try { result = await __runLesson(e.data.code, e.data.tests, true); }
   catch (err) { result = { logs: [], error: String(err), results: [] }; }
   self.postMessage(result);
 };

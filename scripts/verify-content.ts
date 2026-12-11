@@ -1,6 +1,7 @@
 // Checks every lesson: the solution must pass all tests and the starter code must not.
 // Run: npm run content:verify                       (every lesson in every journey)
 //      npm run content:verify -- a b c              (only these JavaScript lesson slugs)
+//      npm run content:verify -- --path javascript  (the whole JavaScript journey)
 //      npm run content:verify -- --path python a b  (only these lessons from content/python)
 //      npm run content:verify -- --path sql a b     (only these lessons from content/sql)
 //      npm run content:verify -- --path react a b   (only these lessons from content/react)
@@ -36,6 +37,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { RUNNER_SOURCE, type RunResult, type LessonTest } from "../lib/runner/harness.ts";
+import { getJavaScriptLab, JS_LAB_SOURCE, type JavaScriptLabRunner } from "../lib/runner/javascriptLab.ts";
 import { PY_RUNNER } from "../lib/runner/pyHarness.ts";
 import { pyModulesSetup } from "../lib/runner/pyModules.ts";
 import { SQL_RUNNER } from "../lib/runner/sqlHarness.ts";
@@ -70,11 +72,22 @@ import { splitFiles, DEFAULT_FILE } from "../lib/runner/files.ts";
 import { compileModules } from "../lib/runner/compileModules.ts";
 import { TS_ROOT_LIB, TS_RUNNER, finishTsRun, runtimeTests, type TsCheck } from "../lib/runner/tsHarness.ts";
 import { getExtraRunner } from "./runners/extra.ts";
-import { checkLevels, loadAllContent, parseLesson, type Language, type Lesson } from "./content.ts";
+import { checkLevels, loadAllContent, loadContent, parseLesson, type Language, type Lesson } from "./content.ts";
 
 type Runner = (code: string, tests: LessonTest[], setup: string) => RunResult | Promise<RunResult>;
 
 const runJs = new Function(`${RUNNER_SOURCE}; return __runLesson;`)() as Runner;
+const runAsyncJs = new Function(`${RUNNER_SOURCE}; return (code, tests) => __runLesson(code, tests, true);`)() as Runner;
+const runLab = new Function(`${RUNNER_SOURCE}\n${JS_LAB_SOURCE}; return __cq_lab_run;`)() as JavaScriptLabRunner;
+const runJavaScript: Runner = async (code, tests, setup) => {
+  const config = getJavaScriptLab(setup);
+  if (!config) return runAsyncJs(code, tests, setup);
+  const { JSDOM } = createRequire(import.meta.url)("jsdom") as typeof import("jsdom");
+  const dom = new JSDOM(`<!doctype html><main id="lab">${config.html ?? ""}</main>`);
+  try {
+    return await runLab({ code, tests, config, files: config.runtime === "modules" ? compileModules(code, "", "node") : undefined }, dom.window);
+  } finally { dom.window.close(); }
+};
 
 let sqlRunner: Runner | null = null;
 async function getSqlRunner(): Promise<Runner> {
@@ -389,8 +402,9 @@ function getSwiftuiRunner(): Runner {
 // ---- pick lessons ----
 const args = process.argv.slice(2);
 let dir = "";
-if (args[0] === "--path") {
-  dir = args[1] ?? "";
+const hasPath = args[0] === "--path";
+if (hasPath) {
+  dir = args[1] === "javascript" ? "" : (args[1] ?? "");
   args.splice(0, 2);
 }
 
@@ -402,7 +416,7 @@ if (args.length) {
   const language: Language = courseJson.language ?? "javascript";
   items = args.map((slug) => ({ lesson: parseLesson(slug, 0, dir), language }));
 } else {
-  items = loadAllContent().flatMap((c) =>
+  items = (hasPath ? [loadContent(dir)] : loadAllContent()).flatMap((c) =>
     c.courses.flatMap((course) =>
       course.chapters.flatMap((ch) => ch.lessons.map((lesson) => ({ lesson, language: course.language }))),
     ),
@@ -413,7 +427,7 @@ if (args.length) {
 let failures = 0;
 if (!args.length) {
   // Whole-catalog run: also check the level structure (four levels, each ending in a final project).
-  for (const problem of loadAllContent().flatMap(checkLevels)) {
+  for (const problem of (hasPath ? [loadContent(dir)] : loadAllContent()).flatMap(checkLevels)) {
     failures++;
     console.error(`✗ ${problem}`);
   }
@@ -421,7 +435,7 @@ if (!args.length) {
 for (const { lesson: l, language } of items) {
   const run =
     (await getExtraRunner(language)) ??
-    (language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "dart" ? getDartRunner() : language === "flutter" ? getFlutterRunner() : language === "swift" ? getSwiftRunner() : language === "swiftui" ? getSwiftuiRunner() : language === "kotlin" ? getKotlinRunner() : language === "java" ? getJavaRunner() : language === "csharp" ? getCsharpRunner() : language === "go" ? getGoRunner() : language === "ruby" ? getRubyRunner() : language === "lua" ? getLuaRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJs);
+    (language === "python" ? await getPyRunner() : language === "django" ? await getDjangoRunner() : language === "sql" ? await getSqlRunner() : language === "react" ? getReactRunner() : language === "react-native" ? getReactRunner(true) : language === "typescript" ? getTsRunner() : language === "html" ? getHtmlRunner() : language === "tailwind" ? getTailwindRunner() : language === "node" ? getNodeRunner() : language === "php" ? getPhpRunner() : language === "aspnet" ? getAspnetRunner() : language === "terminal" ? getTerminalRunner() : language === "powershell" ? getPowershellRunner() : language === "git" ? getGitRunner() : language === "docker" ? getDockerRunner() : language === "kubernetes" ? getK8sRunner() : language === "dart" ? getDartRunner() : language === "flutter" ? getFlutterRunner() : language === "swift" ? getSwiftRunner() : language === "swiftui" ? getSwiftuiRunner() : language === "kotlin" ? getKotlinRunner() : language === "java" ? getJavaRunner() : language === "csharp" ? getCsharpRunner() : language === "go" ? getGoRunner() : language === "ruby" ? getRubyRunner() : language === "lua" ? getLuaRunner() : language === "nextjs" ? getNextRunner() : language === "angular" ? getAngularRunner() : language === "vue" ? getVueRunner() : runJavaScript);
   const sol = await run(l.solution, l.tests, l.setup);
   const failed = sol.results.filter((r) => !r.passed);
   if (sol.error || failed.length) {
@@ -429,7 +443,7 @@ for (const { lesson: l, language } of items) {
     console.error(`✗ ${l.slug}: solution fails`, sol.error ?? "", failed.map((f) => f.name), "\n  output:", sol.logs);
   }
   const start = await run(l.starter, l.tests, l.setup);
-  if (start.results.every((r) => r.passed)) {
+  if (!start.error && start.results.length > 0 && start.results.every((r) => r.passed)) {
     failures++;
     console.error(`✗ ${l.slug}: starter code already passes every test`);
   }

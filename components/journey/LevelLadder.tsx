@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LearningLink as Link } from "@/components/ui/LearningLink";
 import type { LevelView } from "@/lib/data";
 
 /**

@@ -32,7 +32,7 @@ Using the given `items`, `amounts`, `categories` and `budget`, write these funct
 2. `expenseLine(name, category, amount)` returns one line like `"Coffee (food): $4.50"`.
 3. `total(amounts)` returns the sum of all amounts (`0` for an empty array).
 4. `categoryTotal(amounts, categories, category)` returns the sum of only the amounts whose category (at the same index) matches `category`, or `0` if none match.
-5. `biggestIndex(amounts)` returns the **index** of the largest amount. Use a loop, not `Math.max`.
+5. `biggestIndex(amounts)` returns the **index** of the largest amount, choosing the first index when amounts tie. Return `-1` for an empty array. Use a loop, not `Math.max`.
 6. `budgetStatus(amounts, budget)` returns:
    - `Over budget by <money>` when the total is more than the budget
    - `Under budget by <money>` when the total is less than the budget
@@ -44,7 +44,7 @@ Using the given `items`, `amounts`, `categories` and `budget`, write these funct
    - one numbered line per expense, e.g. `1. Coffee (food): $4.50`
    - `Total: <money>`
    - one line each for the `food`, `transport` and `fun` totals, e.g. `food: $70.75`
-   - `Biggest: <item> (<money>)`
+   - `Biggest: <item> (<money>)`, or `Biggest: none` when there are no expenses
    - the budget status
 8. Finally, call `printReport(items, amounts, categories, budget)`. Expected output:
 
@@ -119,6 +119,7 @@ function categoryTotal(amounts, categories, category) {
 }
 
 function biggestIndex(amounts) {
+  if (amounts.length === 0) return -1;
   let best = 0;
   for (let i = 1; i < amounts.length; i++) {
     if (amounts[i] > amounts[best]) {
@@ -148,12 +149,15 @@ function printReport(items, amounts, categories, budget) {
   console.log(`transport: ${formatMoney(categoryTotal(amounts, categories, "transport"))}`);
   console.log(`fun: ${formatMoney(categoryTotal(amounts, categories, "fun"))}`);
   const big = biggestIndex(amounts);
-  console.log(`Biggest: ${items[big]} (${formatMoney(amounts[big])})`);
+  if (big === -1) console.log("Biggest: none");
+  else console.log(`Biggest: ${items[big]} (${formatMoney(amounts[big])})`);
   console.log(budgetStatus(amounts, budget));
 }
 
 printReport(items, amounts, categories, budget);
 === tests
+expr | Handles empty and tied maximum values | biggestIndex([]) === -1 && biggestIndex([7, 7, 2]) === 0
+expr | Prints a complete empty report without crashing | (() => { const out = [], original = console.log; console.log = line => out.push(line); try { printReport([], [], [], 0); } finally { console.log = original; } return out.join('/') === 'Expense Report/Total: $0.00/food: $0.00/transport: $0.00/fun: $0.00/Biggest: none/Right on budget'; })()
 expr | formatMoney adds a $ and two decimals | formatMoney(7) === '$7.00' && formatMoney(3.5) === '$3.50'
 expr | expenseLine formats one expense | expenseLine('Pizza', 'food', 9.5) === 'Pizza (food): $9.50'
 expr | total adds up all amounts | total([5, 10, 2.5]) === 17.5 && total([]) === 0

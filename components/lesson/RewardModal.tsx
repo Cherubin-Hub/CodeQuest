@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LearningLink } from "@/components/ui/LearningLink";
 import { Flame, Gem, Sparkles, Zap } from "lucide-react";
 import { Mascot } from "@/components/brand/Mascot";
 import { levelTitle } from "@/lib/game";
@@ -70,9 +71,9 @@ export function RewardModal({
 
         <div className="mt-6 flex flex-col gap-2">
           {nextSlug && (
-            <Link href={`/lesson/${nextSlug}`} className="btn-3d rounded-xl bg-primary-strong py-3 font-extrabold text-white">
+            <LearningLink href={`/lesson/${nextSlug}`} className="btn-3d rounded-xl bg-primary-strong py-3 font-extrabold text-white">
               {finished ? "Start the next level" : "Next lesson"}
-            </Link>
+            </LearningLink>
           )}
           <Link href="/" className="rounded-xl border border-line py-3 font-bold text-ink hover:bg-card-2">
             Back to journey

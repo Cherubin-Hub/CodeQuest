@@ -10,7 +10,7 @@ gems: 10
 Write three functions:
 
 1. `totalSpent(expenses)` returns the sum of all expenses.
-2. `largestExpense(expenses)` returns the biggest expense (use a loop, not `Math.max`).
+2. `largestExpense(expenses)` returns the biggest expense (use a loop, not `Math.max`), or `null` when there are no expenses. `totalSpent([])` returns `0`.
 3. `budgetCheck(expenses, budget)` returns one of these messages:
    - `Over budget by <amount>` when the total is more than the budget
    - `Under budget by <amount>` when the total is less than the budget
@@ -45,6 +45,7 @@ function totalSpent(expenses) {
 }
 
 function largestExpense(expenses) {
+  if (expenses.length === 0) return null;
   let largest = expenses[0];
   for (const cost of expenses) {
     if (cost > largest) {
@@ -68,6 +69,7 @@ console.log(`Total: ${totalSpent(expenses)}`);
 console.log(`Largest: ${largestExpense(expenses)}`);
 console.log(budgetCheck(expenses, budget));
 === tests
+expr | Handles an empty expense list deliberately | totalSpent([]) === 0 && largestExpense([]) === null && budgetCheck([], 0) === 'Right on budget'
 nocode | Doesn't use Math.max | /Math\.max/
 expr | totalSpent and largestExpense work | totalSpent([1, 2, 3]) === 6 && largestExpense([4, 9, 2]) === 9
 expr | Reports being under budget | budgetCheck([10, 20], 50) === 'Under budget by 20'
