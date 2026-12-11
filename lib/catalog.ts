@@ -13,9 +13,7 @@ export type CatalogPath = {
   journey?: string;
   title: string;
   icon: string; // emoji
-  blurb: string;
-  /** Topic slugs whose logos are shown on the card, in learning order. */
-  stack?: string[];
+  blurb: string; // what this role does
   available?: boolean;
 };
 
@@ -87,27 +85,26 @@ export const PATHS: CatalogPath[] = [
     slug: "software-engineer",
     title: "Software Engineer",
     icon: "💻",
-    blurb: "Start with JavaScript, then data structures, Git, SQL and writing code others can read.",
-    stack: ["javascript", "git", "sql"],
+    blurb: "Designs, builds and maintains software that solves real problems, working as part of a team.",
     // Paths stay closed until every course in them is written; the topics stay open below.
     available: false,
     journey: "software-engineer",
   },
-  { slug: "frontend-developer", title: "Frontend Developer", icon: "🖥️", blurb: "HTML, CSS, JavaScript and TypeScript, then React and Next.js projects.", stack: ["html", "css", "javascript", "typescript", "react", "nextjs"] },
-  { slug: "backend-developer", title: "Backend Developer", icon: "🗄️", blurb: "Servers, APIs and databases with Python, SQL, Linux and Docker.", stack: ["python", "sql", "terminal", "docker"] },
-  { slug: "full-stack-developer", title: "Full Stack Developer", icon: "🧱", blurb: "Build the page, the server and the database end to end.", stack: ["react", "nodejs", "postgresql"] },
-  { slug: "devops", title: "DevOps", icon: "♾️", blurb: "Linux, Git, Docker, Kubernetes and automation, in the order teams use them.", stack: ["terminal", "git", "docker", "kubernetes"] },
-  { slug: "data-analyst", title: "Data Analyst", icon: "📊", blurb: "Excel, SQL and Python to clean, query and chart real data.", stack: ["excel", "sql", "python"] },
-  { slug: "data-scientist", title: "Data Scientist", icon: "🧪", blurb: "Python, statistics and machine learning from first model to evaluation.", stack: ["python", "pyspark", "machine-learning"] },
-  { slug: "data-structures-algorithms", title: "Data Structures & Algorithms", icon: "🧩", blurb: "Core structures, sorting, recursion and graphs, then interview practice.", stack: ["python", "cpp", "java"] },
-  { slug: "computer-networking", title: "Computer Networking", icon: "🌐", blurb: "How the internet works: OSI layers, IP addressing and subnetting." },
-  { slug: "mern-stack-developer", title: "MERN Stack Developer", icon: "🍃", blurb: "MongoDB, Express, React and Node.js, up to a secured API.", stack: ["react", "nodejs", "javascript"] },
-  { slug: "flutter-app-developer", title: "Flutter App Developer", icon: "📱", blurb: "Dart and Flutter, building complete cross-platform phone apps.", stack: ["dart", "flutter"] },
-  { slug: "ios-app-developer", title: "iOS App Developer", icon: "🍏", blurb: "Swift and SwiftUI, from first screen to App Store-ready apps.", stack: ["swift", "swiftui"] },
-  { slug: "unity-game-developer", title: "Unity Game Developer", icon: "🕹️", blurb: "C# and Unity scripting while building small 3D games.", stack: ["csharp", "unity"] },
-  { slug: "godot-game-developer", title: "Godot Game Developer", icon: "🤖", blurb: "GDScript and Godot, shipping a series of 2D games.", stack: ["gdscript", "godot"] },
-  { slug: "roblox-game-developer", title: "Roblox Game Developer", icon: "🎮", blurb: "Luau scripting and complete Roblox experiences.", stack: ["luau", "roblox"] },
-  { slug: "python-game-developer", title: "Python Game Developer", icon: "👾", blurb: "Python and pygame, from an empty window to a platformer.", stack: ["python", "pygame"] },
+  { slug: "frontend-developer", title: "Frontend Developer", icon: "🖥️", blurb: "Builds the part of a website or app people see and use: layouts, pages and interactions." },
+  { slug: "backend-developer", title: "Backend Developer", icon: "🗄️", blurb: "Builds the servers, APIs and databases that power apps behind the scenes." },
+  { slug: "full-stack-developer", title: "Full Stack Developer", icon: "🧱", blurb: "Builds complete web apps, from what users see to the server and data behind it." },
+  { slug: "devops", title: "DevOps", icon: "♾️", blurb: "Automates how software is built, tested, shipped and kept running reliably." },
+  { slug: "data-analyst", title: "Data Analyst", icon: "📊", blurb: "Turns raw data into clear answers, reports and charts that help teams decide." },
+  { slug: "data-scientist", title: "Data Scientist", icon: "🧪", blurb: "Finds patterns in data and builds models that make predictions." },
+  { slug: "data-structures-algorithms", title: "Data Structures & Algorithms", icon: "🧩", blurb: "Learns how to organise data and solve problems efficiently, the core of coding interviews." },
+  { slug: "computer-networking", title: "Computer Networking", icon: "🌐", blurb: "Understands how computers and the internet connect and talk to each other." },
+  { slug: "mern-stack-developer", title: "MERN Stack Developer", icon: "🍃", blurb: "Builds full web apps with one popular stack used from the database to the browser." },
+  { slug: "flutter-app-developer", title: "Flutter App Developer", icon: "📱", blurb: "Builds mobile apps that run on both Android and iPhone from one codebase." },
+  { slug: "ios-app-developer", title: "iOS App Developer", icon: "🍏", blurb: "Builds native apps for iPhone and iPad, ready for the App Store." },
+  { slug: "unity-game-developer", title: "Unity Game Developer", icon: "🕹️", blurb: "Creates 2D and 3D games with one of the most widely used game engines." },
+  { slug: "godot-game-developer", title: "Godot Game Developer", icon: "🤖", blurb: "Creates 2D and 3D games with a free, open-source game engine." },
+  { slug: "roblox-game-developer", title: "Roblox Game Developer", icon: "🎮", blurb: "Creates games and experiences that millions of players can join on Roblox." },
+  { slug: "python-game-developer", title: "Python Game Developer", icon: "👾", blurb: "Creates simple 2D games while learning to program step by step." },
 ];
 
 export const SECTIONS: CatalogSection[] = [

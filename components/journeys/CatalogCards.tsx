@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { setJourney } from "@/app/actions";
 import type { JourneySummary } from "@/lib/data";
-import { TOPICS, type CatalogPath, type CatalogTopic } from "@/lib/catalog";
+import type { CatalogPath, CatalogTopic } from "@/lib/catalog";
 import { TechLogo } from "./TechLogo";
 import { JourneySubmitButton } from "./JourneySubmitButton";
 
@@ -55,7 +55,8 @@ function JourneyForm({
 
 const brand = (color: string) => ({ "--brand": color }) as React.CSSProperties;
 
-export function PathCard({ path, summary, isCurrent }: { path: CatalogPath; summary?: JourneySummary; isCurrent: boolean }) {
+/** A learning path: a career role. Paths stay closed (no progress or course list) until finalized. */
+export function PathCard({ path, summary }: { path: CatalogPath; summary?: JourneySummary }) {
   const live = path.available && path.journey && summary;
   const body = (
     <span className="flex gap-4">
@@ -69,38 +70,9 @@ export function PathCard({ path, summary, isCurrent }: { path: CatalogPath; summ
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 font-extrabold">
           {path.title}
-          {isFinished(summary) && <DoneBadge />}
-          {isCurrent && (
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[0.65rem] font-extrabold uppercase text-primary">
-              Current
-            </span>
-          )}
           {!path.available && <SoonPill />}
         </span>
         <span className="mt-0.5 block text-sm text-ink/80">{path.blurb}</span>
-        {path.stack && path.stack.length > 0 && (
-          <span className="tech-stack mt-2.5 flex flex-wrap gap-1.5" aria-label={`Covers ${path.stack.map((t) => TOPICS[t]?.title ?? t).join(", ")}`}>
-            {path.stack
-              .map((t) => TOPICS[t])
-              .filter(Boolean)
-              .map((t, i) => (
-                <span key={t.slug} title={t.title} style={{ "--n": i } as React.CSSProperties}>
-                  <TechLogo topic={t} size={26} />
-                </span>
-              ))}
-          </span>
-        )}
-        {summary && (
-          <span className="mt-2 flex items-center gap-3 text-xs text-muted">
-            <span className="h-1.5 w-32 overflow-hidden rounded-full bg-line">
-              <span
-                className="block h-full rounded-full bg-primary"
-                style={{ width: `${summary.totalLessons ? Math.round((summary.completedLessons / summary.totalLessons) * 100) : 0}%` }}
-              />
-            </span>
-            {summary.completedLessons}/{summary.totalLessons} lessons
-          </span>
-        )}
       </span>
     </span>
   );

@@ -4,14 +4,14 @@ import { LearningLink } from "@/components/ui/LearningLink";
 import { SearchButton } from "@/components/journeys/SearchButton";
 import { CARD, PathCard, TopicCard } from "@/components/journeys/CatalogCards";
 import { TechLogo } from "@/components/journeys/TechLogo";
-import { getJourney, getJourneySummaries, getProfile } from "@/lib/data";
+import { getJourney, getJourneySummaries } from "@/lib/data";
 import { JOURNEY_ICONS, PATHS, SECTIONS, journeyTopic } from "@/lib/catalog";
 import { levelInfo } from "@/lib/levels";
 
 export const metadata: Metadata = { title: "Journeys" };
 
 export default async function JourneysPage() {
-  const [profile, journey, summaries] = await Promise.all([getProfile(), getJourney(), getJourneySummaries()]);
+  const [journey, summaries] = await Promise.all([getJourney(), getJourneySummaries()]);
   const bySlug = new Map(summaries.map((s) => [s.slug, s]));
   const current = journey ? bySlug.get(journey.path.slug) : undefined;
   const continueHref = journey?.current ? `/lesson/${journey.current.lesson.slug}` : "/";
@@ -67,7 +67,6 @@ export default async function JourneysPage() {
               key={p.slug}
               path={p}
               summary={p.journey ? bySlug.get(p.journey) : undefined}
-              isCurrent={p.journey === profile.current_path}
             />
           ))}
         </div>

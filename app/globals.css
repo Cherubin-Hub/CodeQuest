@@ -485,15 +485,13 @@ body {
 /* Learning paths: the emoji hops and the technology logos fan out. */
 .tech-card .path-emoji { display: inline-block; transition: transform 0.3s ease; }
 .tech-card:hover .path-emoji { animation: tech-hop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.tech-stack > * { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--n, 0) * 40ms); }
-.tech-card:hover .tech-stack > * { transform: translateY(-3px) translateX(calc(var(--n, 0) * 3px)); }
 
 @keyframes tech-sweep { from { left: -60%; opacity: 1 } to { left: 130%; opacity: 1 } }
 @keyframes tech-wiggle { 0%, 100% { transform: rotate(0) scale(1) } 30% { transform: rotate(8deg) scale(1.08) } 60% { transform: rotate(-5deg) scale(1.04) } }
 @keyframes tech-hop { 0% { transform: translateY(0) scale(1) } 35% { transform: translateY(-9px) scale(1.12) rotate(-6deg) } 65% { transform: translateY(0) scale(0.96) } 100% { transform: translateY(0) scale(1) } }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-card, .tech-tile, .tech-logo, .tech-stack > * { transition: border-color 0.2s ease; }
-  .tech-card:hover, .tech-card:focus-within, .tech-card:hover .tech-tile, .tech-card:focus-within .tech-tile, .tech-card:hover .tech-stack > * { transform: none; }
+  .tech-card, .tech-tile, .tech-logo { transition: border-color 0.2s ease; }
+  .tech-card:hover, .tech-card:focus-within, .tech-card:hover .tech-tile, .tech-card:focus-within .tech-tile { transform: none; }
   .tech-card:hover::after, .tech-card:hover .tech-logo, .tech-card:hover .path-emoji { animation: none; }
 }
