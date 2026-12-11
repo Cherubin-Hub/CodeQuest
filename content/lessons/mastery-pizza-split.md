@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: Pizza Bill Split
 kind: mastery
 ---
 === theory

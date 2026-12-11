@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: Dice Even or Odd
 kind: mastery
 ---
 === theory

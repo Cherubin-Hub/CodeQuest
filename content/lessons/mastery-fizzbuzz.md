@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: FizzBuzz
 kind: mastery
 xp: 30
 ---

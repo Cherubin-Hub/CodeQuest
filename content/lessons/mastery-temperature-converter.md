@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: Temperature Converter
 kind: mastery
 xp: 30
 ---

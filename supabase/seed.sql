@@ -446,7 +446,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 2, $cq$mastery-pizza-split$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🍕 **Pizza night!** Your team ordered pizzas and needs to split the bill fairly.
+select id, 2, $cq$mastery-pizza-split$cq$, $cq$mastery$cq$, $cq$Pizza Bill Split$cq$, $cq$🍕 **Pizza night!** Your team ordered pizzas and needs to split the bill fairly.
 
 Use what you know about arithmetic operators and parentheses to solve it.$cq$, $cq$Given:
 
@@ -535,7 +535,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 5, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$Time to put everything from this chapter together! 🏆
+select id, 5, $cq$mastery-profile-card$cq$, $cq$mastery$cq$, $cq$Player Profile Card$cq$, $cq$Time to put everything from this chapter together! 🏆
 
 You'll combine `const`, `let`, strings, numbers, booleans and template literals to build a small **player profile card**.
 
@@ -620,7 +620,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 8, $cq$mastery-even-odd$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🎲 **Dice game.** In this game a player rolls two dice. The total decides what happens next.
+select id, 8, $cq$mastery-even-odd$cq$, $cq$mastery$cq$, $cq$Dice Even or Odd$cq$, $cq$🎲 **Dice game.** In this game a player rolls two dice. The total decides what happens next.
 
 You'll need the modulo operator and a comparison (`===` checks whether two values are equal and gives a boolean).$cq$, $cq$Given `die1 = 4` and `die2 = 5`:
 
@@ -1038,7 +1038,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 5, $cq$mastery-grade-calculator$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$📝 **Grade calculator.** Teachers need a quick way to turn exam scores into letter grades and feedback.
+select id, 5, $cq$mastery-grade-calculator$cq$, $cq$mastery$cq$, $cq$Grade Calculator$cq$, $cq$📝 **Grade calculator.** Teachers need a quick way to turn exam scores into letter grades and feedback.
 
 Combine `if` / `else if` / `else` with logical operators.$cq$, $cq$Given `score = 78` and `submittedOnTime = true`:
 
@@ -1780,7 +1780,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 7, $cq$mastery-fizzbuzz$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🐝 **FizzBuzz** is one of the most famous coding interview warm-ups. It combines loops, conditionals and the modulo operator — everything you've learned so far!$cq$, $cq$Print the numbers from `1` to `15`, but:
+select id, 7, $cq$mastery-fizzbuzz$cq$, $cq$mastery$cq$, $cq$FizzBuzz$cq$, $cq$🐝 **FizzBuzz** is one of the most famous coding interview warm-ups. It combines loops, conditionals and the modulo operator — everything you've learned so far!$cq$, $cq$Print the numbers from `1` to `15`, but:
 
 - for multiples of **3** print `Fizz` instead of the number
 - for multiples of **5** print `Buzz`
@@ -2054,7 +2054,7 @@ on conflict (slug) do update set chapter_id = excluded.chapter_id, position = ex
   tests = excluded.tests, quiz = excluded.quiz, xp_reward = excluded.xp_reward, gem_reward = excluded.gem_reward;
 
 insert into public.lessons (chapter_id, position, slug, kind, title, theory_md, task_md, hint, starter_code, setup_code, tests, quiz, xp_reward, gem_reward)
-select id, 7, $cq$mastery-temperature-converter$cq$, $cq$mastery$cq$, $cq$Mastery Challenge$cq$, $cq$🌡️ **Weather app.** You're building the conversion logic for a weather widget used around the world.
+select id, 7, $cq$mastery-temperature-converter$cq$, $cq$mastery$cq$, $cq$Temperature Converter$cq$, $cq$🌡️ **Weather app.** You're building the conversion logic for a weather widget used around the world.
 
 This challenge combines functions, return values, conditionals and template literals.$cq$, $cq$Write three functions:
 

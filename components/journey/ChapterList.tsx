@@ -71,7 +71,7 @@ function Chapter({ chapter, expanded, onToggle }: { chapter: ChapterView; expand
                       l.kind === "mastery" ? "bg-amber/25 text-[#e0a526]" : "bg-line text-ink/75"
                     } ${locked ? "opacity-50" : ""}`}
                   >
-                    {l.kind === "mastery" ? "Mastery" : "Theory + Practice"}
+                    {l.kind === "mastery" ? "Mastery Challenge" : "Theory + Practice"}
                   </span>
                 </span>
                 {current && <ArrowRight size={16} className="text-ink/80" />}

@@ -319,7 +319,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${isProject ? "bg-amber text-[#3a2600]" : isMastery ? "bg-amber/25 text-[#e0a526]" : "bg-card-2 text-ink/80"}`}
         >
-          {isProject ? "🏆 Final Project" : isMastery ? "Mastery" : "Theory + Practice"}
+          {isProject ? "🏆 Final Project" : isMastery ? "Mastery Challenge" : "Theory + Practice"}
         </span>
       </header>
 
@@ -332,20 +332,36 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                 🏆 Level test · pass every requirement to complete the level
               </p>
             )}
+            {isMastery && (
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e0a526]">
+                <Lightbulb size={13} /> Challenge · pure coding, no new theory
+              </p>
+            )}
             <h1 className="text-2xl font-black">{lesson.title}</h1>
             {completed && (
               <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-success-soft px-2 py-1 text-xs font-bold text-success">
                 <Check size={13} /> Completed — practice as much as you like
               </p>
             )}
-            <Markdown className="mt-3">{lesson.theory_md}</Markdown>
+            {isMastery ? (
+              // A mastery lesson is coding practice on what the chapter taught: the short
+              // scenario and the task read as one challenge, with no theory section.
+              <div className="mt-4 rounded-xl border border-amber/50 bg-amber/5 p-4">
+                <Markdown>{lesson.theory_md}</Markdown>
+                <Markdown className="mt-3">{lesson.task_md}</Markdown>
+              </div>
+            ) : (
+              <>
+                <Markdown className="mt-3">{lesson.theory_md}</Markdown>
 
-            <div className={`mt-6 rounded-xl border p-4 ${isProject ? "border-amber/60 bg-amber/10" : "border-primary/40 bg-primary-soft/40"}`}>
-              <p className={`text-xs font-extrabold uppercase tracking-wider ${isProject ? "text-[#e0a526]" : "text-primary"}`}>
-                {isProject ? "Project requirements" : "Your task"}
-              </p>
-              <Markdown className="mt-1">{lesson.task_md}</Markdown>
-            </div>
+                <div className={`mt-6 rounded-xl border p-4 ${isProject ? "border-amber/60 bg-amber/10" : "border-primary/40 bg-primary-soft/40"}`}>
+                  <p className={`text-xs font-extrabold uppercase tracking-wider ${isProject ? "text-[#e0a526]" : "text-primary"}`}>
+                    {isProject ? "Project requirements" : "Your task"}
+                  </p>
+                  <Markdown className="mt-1">{lesson.task_md}</Markdown>
+                </div>
+              </>
+            )}
 
             {isProject && (
               <div className="mt-4 rounded-xl border border-line p-4">

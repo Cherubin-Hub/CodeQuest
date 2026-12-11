@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: Player Profile Card
 kind: mastery
 ---
 === theory

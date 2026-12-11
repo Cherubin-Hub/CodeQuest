@@ -1,5 +1,5 @@
 ---
-title: Mastery Challenge
+title: Grade Calculator
 kind: mastery
 ---
 === theory
