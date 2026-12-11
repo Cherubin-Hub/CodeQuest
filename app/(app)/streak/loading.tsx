@@ -1,5 +1,5 @@
-import { StreakSkeleton } from "@/components/ui/Skeleton";
+import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <StreakSkeleton />;
+  return <LoadingScreen label="Loading your streak" />;
 }

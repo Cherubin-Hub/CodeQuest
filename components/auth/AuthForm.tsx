@@ -5,7 +5,7 @@ import { useActionState, useState } from "react";
 import { AtSign, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { signIn, signUp, type FormState } from "@/app/actions";
 import { AuthBit } from "@/components/auth/AuthBit";
-import { BitLoader } from "@/components/brand/BitLoader";
+import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 type Focus = "none" | "username" | "email" | "password";
 
@@ -60,9 +60,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
     <div>
       {pending && (
         // Shown while the sign-in request runs; a short fade-in delay avoids a flash on quick errors.
-        <div className="auth-overlay fixed inset-0 z-50 grid place-items-center bg-bg/90 p-4 backdrop-blur-sm">
-          <BitLoader label={isSignup ? "Creating your account" : "Logging you in"} />
-        </div>
+        <LoadingScreen label={isSignup ? "Creating your account" : "Logging you in"} />
       )}
 
       <div className="auth-in flex items-end gap-3" style={delay(60)}>

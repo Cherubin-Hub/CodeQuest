@@ -1,5 +1,5 @@
-import { ProfileSkeleton } from "@/components/ui/Skeleton";
+import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <ProfileSkeleton />;
+  return <LoadingScreen label="Loading your profile" />;
 }

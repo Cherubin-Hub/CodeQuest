@@ -1,5 +1,5 @@
-import { JourneysSkeleton } from "@/components/ui/Skeleton";
+import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <JourneysSkeleton />;
+  return <LoadingScreen label="Loading journeys" />;
 }

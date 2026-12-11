@@ -1,5 +1,5 @@
-import { LeaderboardSkeleton } from "@/components/ui/Skeleton";
+import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <LeaderboardSkeleton />;
+  return <LoadingScreen label="Loading the leaderboard" />;
 }
