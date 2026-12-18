@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import { AtSign, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { signIn, signUp, type FormState } from "@/app/actions";
 import { AuthBit } from "@/components/auth/AuthBit";
@@ -40,6 +40,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
   const [typed, setTyped] = useState(0);
   const [showPw, setShowPw] = useState(false);
   const [pw, setPw] = useState("");
+  const pwId = useId();
 
   const error = state?.error ?? initialError;
   const isSignup = mode === "signup";
@@ -60,13 +61,13 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
     <div>
       {pending && (
         // Shown while the sign-in request runs; a short fade-in delay avoids a flash on quick errors.
-        <LoadingScreen label={isSignup ? "Creating your account" : "Logging you in"} />
+        <LoadingScreen label={isSignup ? "Creating your account…" : "Logging you in…"} />
       )}
 
       <div className="auth-in flex items-end gap-3" style={delay(60)}>
         <AuthBit look={look} cover={focus === "password"} peek={showPw} size={84} />
         <div className="pb-2">
-          <h2 className="text-2xl font-black leading-tight">{isSignup ? "Create your account" : "Welcome back!"}</h2>
+          <h1 className="text-2xl font-black leading-tight">{isSignup ? "Create your account" : "Welcome back!"}</h1>
           <p className="mt-0.5 text-sm text-muted">
             {isSignup ? "Start your coding quest. It's free." : "Log in to continue your streak."}
           </p>
@@ -74,7 +75,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
       </div>
 
       {/* Login / signup switch with a sliding pill */}
-      <div className="auth-in relative mt-5 grid grid-cols-2 rounded-full border-2 border-line bg-sunken p-1" style={delay(120)}>
+      <nav aria-label="Log in or sign up" className="auth-in relative mt-5 grid grid-cols-2 rounded-full border-2 border-line bg-sunken p-1" style={delay(120)}>
         <span
           aria-hidden
           className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full border-2 border-line bg-card transition-transform duration-300"
@@ -86,7 +87,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
         <Link href="/signup" aria-current={isSignup ? "page" : undefined} className={`relative py-2 text-center text-sm font-black ${isSignup ? "text-gem" : "text-muted hover:text-ink"}`}>
           Sign up
         </Link>
-      </div>
+      </nav>
 
       {/* Re-keyed on each new error so the shake replays. */}
       <form key={error ?? "ok"} action={action} className={`mt-5 space-y-4 ${error ? "auth-shake" : ""}`}>
@@ -96,6 +97,8 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
             name="username"
             placeholder="pixel_dev"
             autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
             pattern="[a-zA-Z0-9_]{3,20}"
             title="3 to 20 letters, numbers or underscores"
             defaultValue={state?.values?.username}
@@ -111,6 +114,8 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
           type="email"
           placeholder="you@example.com"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           defaultValue={state?.values?.email}
           icon={<Mail size={18} />}
           style={delay(isSignup ? 240 : 180)}
@@ -121,8 +126,9 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
             label="Password"
             name="password"
             type={showPw ? "text" : "password"}
-            placeholder={isSignup ? "At least 8 characters" : "••••••••"}
+            placeholder={isSignup ? "At least 8 characters…" : "••••••••"}
             autoComplete={isSignup ? "new-password" : "current-password"}
+            id={pwId}
             minLength={isSignup ? 8 : undefined}
             icon={<Lock size={18} />}
             noAnimate
@@ -134,6 +140,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
                 onClick={() => setShowPw((v) => !v)}
                 aria-label={showPw ? "Hide password" : "Show password"}
                 aria-pressed={showPw}
+                aria-controls={pwId}
                 className="rounded-lg p-1.5 text-muted hover:bg-card-2 hover:text-ink"
               >
                 {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -165,7 +172,7 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
         )}
         {state?.message && (
           <p role="status" className="animate-pop rounded-xl border-2 border-success/50 bg-success/10 p-3 text-sm font-semibold text-success">
-            ✉️ {state.message}
+            <span aria-hidden>✉️</span> {state.message}
           </p>
         )}
 
@@ -176,8 +183,9 @@ export function AuthForm({ mode, initialError }: { mode: "login" | "signup"; ini
           style={delay(isSignup ? 360 : 300)}
         >
           <span className="relative flex items-center justify-center gap-2">
-            {pending && <Loader2 size={18} className="animate-spin" />}
-            {pending ? (isSignup ? "CREATING YOUR ACCOUNT…" : "LOGGING IN…") : isSignup ? "START LEARNING ▸" : "LOG IN ▸"}
+            {pending && <Loader2 size={18} className="motion-safe:animate-spin" />}
+            {pending ? (isSignup ? "CREATING YOUR ACCOUNT…" : "LOGGING IN…") : isSignup ? "START LEARNING" : "LOG IN"}
+            {!pending && <span aria-hidden>▸</span>}
           </span>
         </button>
       </form>
@@ -210,7 +218,9 @@ function Field({
     <label className={`block ${noAnimate ? "" : "auth-in"}`} style={style}>
       <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
       <span className="auth-field group flex items-center gap-2 rounded-xl border-2 border-line bg-sunken px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-gem">
-        <span className="text-faint transition-colors group-focus-within:text-gem">{icon}</span>
+        <span className="text-faint transition-colors group-focus-within:text-gem" aria-hidden>
+          {icon}
+        </span>
         <input required {...rest} className="min-w-0 flex-1 bg-transparent py-3 text-ink outline-none placeholder:text-faint" />
         {trailing}
       </span>

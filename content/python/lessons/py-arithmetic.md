@@ -12,7 +12,7 @@ Python is a great calculator. The basic operators are:
 | `*` | multiply | `8 * 2` | `16` |
 | `/` | divide | `8 / 2` | `4.0` |
 
-Python follows the usual maths order: `*` and `/` happen before `+` and `-`. Use parentheses to change the order:
+Python follows the usual math order: `*` and `/` happen before `+` and `-`. Use parentheses to change the order:
 
 ```python
 print(2 + 3 * 4)     # 14
@@ -41,7 +41,7 @@ Cost: 13
 Change: 7
 ```
 === hint
-`total_cost = chips * 3 + sodas * 2`
+Multiply `chips` by its price and `sodas` by its price, then add the two results. `*` happens before `+`, so you don't need parentheses.
 === starter
 chips = 3
 sodas = 2
@@ -58,5 +58,31 @@ print(f"Change: {change}")
 === tests
 expr | total_cost is 13 | total_cost == 13
 expr | change is 7 | change == 7
-code | Calculates with the variables | /chips\s*\*\s*3/
+code | Calculates with the variables | /^(?=[\s\S]*(chips\s*\*\s*3|3\s*\*\s*chips))(?=[\s\S]*(sodas\s*\*\s*2|2\s*\*\s*sodas))/
 output | Prints cost and change | Cost: 13\nChange: 7
+=== quiz
+? What does this print?
+```python
+print(10 - 2 * 3)
+```
+- `24`
++ `4`
+- `4.0`
+> `*` happens before `-`, so Python works out `2 * 3` first and then does `10 - 6`.
+
+? Which of these adds 2 and 5 first, and then multiplies by 3?
++ `(2 + 5) * 3`
+- `2 + 5 * 3`
+- `2 + (5 * 3)`
+> Parentheses go first. Without them, `*` would happen before `+`.
+
+? What does this print?
+```python
+pens = 4
+total = pens * 2
+print(f"Pens: {total}")
+```
+- `Pens: {total}`
+- `Pens: total`
++ `Pens: 8`
+> In an f-string, the name inside `{}` is replaced by its value.

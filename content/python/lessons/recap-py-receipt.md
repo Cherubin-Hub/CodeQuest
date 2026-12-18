@@ -22,7 +22,7 @@ Total: 11.45
 
 All money values are shown with 2 decimals.
 === hint
-`qty1 = int(qty1_text)`, `price1 = float(price1_text)`, then e.g. `f"{item1} x{qty1} @ {price1:.2f} = {line1:.2f}"`.
+Convert first: `int()` for the quantities, `float()` for the prices. A line total is quantity times price. In your f-strings, put `:.2f` after every money value, like `{price1:.2f}`.
 === starter
 item1 = "Coffee"
 qty1_text = "3"

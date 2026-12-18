@@ -28,7 +28,8 @@ export const RoadMap = forwardRef<HTMLButtonElement, {
   delayFrom?: number;
   children?: React.ReactNode;
   className?: string;
-}>(function RoadMap({ nodes, onPick, delayFrom = 3, children, className = "" }, currentRef) {
+  id?: string;
+}>(function RoadMap({ nodes, onPick, delayFrom = 3, children, className = "", id }, currentRef) {
   const pts = roadPoints(nodes.length);
   const h = roadHeight(nodes.length);
   const cur = nodes.findIndex((n) => n.status === "current");
@@ -36,7 +37,7 @@ export const RoadMap = forwardRef<HTMLButtonElement, {
   const side = cur >= 0 && pts[cur].x > ROAD_W / 2 ? -1 : 1;
 
   return (
-    <div className={`relative mx-auto w-full max-w-[420px] ${className}`} style={{ height: h }}>
+    <div id={id} className={`relative mx-auto w-full max-w-[420px] ${className}`} style={{ height: h }}>
       <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${ROAD_W} ${h}`} preserveAspectRatio="none" aria-hidden>
         <path className="qr-road qr-draw" d={curve(pts, nodes.length)} pathLength={1} vectorEffect="non-scaling-stroke" />
         {doneUpto > 0 && <path className="qr-road-done qr-draw" d={curve(pts, doneUpto)} pathLength={1} vectorEffect="non-scaling-stroke" />}
@@ -60,8 +61,12 @@ export const RoadMap = forwardRef<HTMLButtonElement, {
               onPick?.(i);
             }}
           >
-            {icon}
-            {n.status === "current" && <span className="qr-bubble">START</span>}
+            <span aria-hidden>{icon}</span>
+            {n.status === "current" && (
+              <span className="qr-bubble" aria-hidden>
+                START
+              </span>
+            )}
           </button>
         );
       })}

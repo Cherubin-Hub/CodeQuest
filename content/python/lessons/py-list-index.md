@@ -35,7 +35,7 @@ Victory
 Credits
 ```
 === hint
-The third song is at index `2`. The last one is `playlist[-1]`.
+Counting starts at `0`, so the third song is **not** at index `3`. For the last song, count from the end with a negative number.
 === starter
 playlist = ["Intro", "Battle Theme", "Victory", "Credits"]
 
@@ -56,3 +56,25 @@ expr | first_song is the first item | first_song == "Intro"
 expr | third_song is the third item | third_song == "Victory"
 code | Uses a negative index | /playlist\s*\[\s*-1\s*\]/
 output | Prints the three songs | Intro\nVictory\nCredits
+=== quiz
+? What does this print?
+```python
+trails = ["Ridge", "Creek", "Summit"]
+print(trails[1])
+```
+- `Ridge`
++ `Creek`
+- `Summit`
+> Indexes start at `0`, so index `1` is the second item.
+
+? With `trails = ["Ridge", "Creek", "Summit"]`, what is `trails[-1]`?
++ `"Summit"`
+- `"Ridge"`
+- An `IndexError`
+> Negative indexes count from the end: `-1` is always the last item.
+
+? With the same three-item `trails` list, what happens with `trails[3]`?
+- You get `"Summit"`
+- You get `None`
++ The program stops with an `IndexError`
+> Three items have the indexes `0`, `1` and `2`. There is no index `3`.

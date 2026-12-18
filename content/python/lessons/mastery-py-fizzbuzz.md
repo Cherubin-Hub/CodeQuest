@@ -39,7 +39,7 @@ Goblin
 Dragon
 ```
 === hint
-Check `n % 4 == 0 and n % 5 == 0` first, then `n % 4 == 0`, then `n % 5 == 0`, then `else`. Add 1 to `goblins` in the Goblin branch.
+Inside the loop, use `if`/`elif`/`elif`/`else`, checking the "both 4 and 5" rule first, then 4, then 5. Add 1 to `goblins` in the Goblin branch only.
 === starter
 goblins = 0
 # Your code here

@@ -27,7 +27,7 @@ B
 86.3
 ```
 === hint
-`return round((a + b + c) / 3, 1)`
+Add the three scores inside their own parentheses, divide by `3`, then wrap it all in `round(___, 1)` and `return` the result.
 === starter
 # Grade Report - Step 1: turn a score into a letter
 def letter_grade(score):

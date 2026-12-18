@@ -29,7 +29,7 @@ Player Mia has 3 lives
 
 Give `3` as a number (no quotes) in your call.
 === hint
-`print("Player", "Mia", "has", 3, "lives")` - or group the words however you like.
+Put the words in quotes and the `3` without quotes, with commas between the values. Don't add spaces at the edges of your text: the commas add them for you.
 === starter
 # Print the player status with one print() call
 # Your code here
@@ -39,3 +39,27 @@ print("Player Mia has", 3, "lives")
 output | Prints the status line | Player Mia has 3 lives
 code | Uses commas inside print() | /print\s*\([^)]*,[^)]*\)/
 code | Passes 3 as a number | /,\s*3\s*[,)]/
+=== quiz
+? What does this print?
+```python
+print("Gems:", 12)
+```
+- `Gems:12`
++ `Gems: 12`
+- `Gems:, 12`
+> The comma between values becomes one space in the output. The comma itself isn't printed.
+
+? What does this print?
+```python
+print("Hat", "Scarf", 3)
+```
+- `HatScarf3`
+- `Hat, Scarf, 3`
++ `Hat Scarf 3`
+> Each comma puts a single space between the values, so the three values come out with one space between each.
+
+? What does `print()` do with nothing inside the parentheses?
+- It shows an error
++ It prints an empty line
+- Nothing at all: the next `print()` continues on the same line
+> An empty `print()` just writes a blank line, which is handy for spacing out your output.

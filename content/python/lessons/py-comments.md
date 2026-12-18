@@ -21,7 +21,7 @@ A comment can sit on its own line or at the end of a line of code. Python has no
 The starter prints three lines, but the boss battle isn't ready yet.
 
 1. Comment out the line that prints `Boss battle!` (put `#` in front of it).
-2. Add your own comment on a new line, anywhere in the file.
+2. Add your own comment with a few words of your choice, anywhere in the file. The `# Your code here` line is already there, so it doesn't count.
 
 The output should be exactly:
 
@@ -30,7 +30,7 @@ Enter the cave
 Find the treasure
 ```
 === hint
-Put `#` at the very start of the `print("Boss battle!")` line.
+Comment out a line by putting `#` at its very start. For your own note, start a new line with `#` and write a few words after it.
 === starter
 print("Enter the cave")
 print("Boss battle!")
@@ -44,4 +44,27 @@ print("Find the treasure")
 === tests
 output | Prints only the two ready steps | Enter the cave\nFind the treasure
 code | Boss battle line is commented out | /#\s*print\s*\(\s*["']Boss battle!["']\s*\)/
-code | Has at least two comments | /#[\s\S]*#/
+code | Adds a comment of your own | /#(?!\s*print\s*\()(?!\s*Your code here\s*$)[ \t]*\S/m
+=== quiz
+? What does this print?
+```python
+# print("Ready")
+print("Set")  # almost there
+print("Go!")
+```
+- `Ready`, `Set` and `Go!` on three lines
++ `Set` on one line, then `Go!` on the next
+- `Set  # almost there`, then `Go!`
+> Python ignores everything after a `#`, so the first line is switched off and the note after `print("Set")` is never shown.
+
+? What does Python do with a comment when the program runs?
+- It prints the comment
++ It ignores it completely
+- It runs it as code at the end
+> Comments are notes for humans. They never change what the program does.
+
+? You want a note that is three lines long. How do you write it?
+- Put one `#` at the start of the first line only
++ Start each of the three lines with `#`
+- Wrap the note in quotes
+> Python has no special multi-line comment symbol, so each line of the note needs its own `#`.

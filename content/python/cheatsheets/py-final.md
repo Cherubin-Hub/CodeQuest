@@ -27,6 +27,8 @@ for n in numbers:
 ```python
 total = sum([45.5, 12.0])
 print(f"${total:.2f}")       # $57.50
+print(0.1 + 0.2)             # 0.30000000000000004 (floats aren't exact)
+print(f"{0.1 + 0.2:.2f}")    # 0.30
 ```
 
 ## Return messages, print later

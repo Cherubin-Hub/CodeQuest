@@ -20,7 +20,7 @@ pets.sort(reverse=True)
 print(pets)      # ['Zed', 'Mochi', 'Luna', 'Biscuit']
 ```
 
-Numbers sort smallest to largest, strings alphabetically. Add `reverse=True` to either one to flip the order.
+Numbers sort smallest to largest and strings alphabetically, with one surprise: every capital letter comes before every lowercase letter. `"Zed" < "apple"` is `True`, so `"Zed"` sorts first. Add `reverse=True` to either one to flip the order.
 
 Watch out for this classic trap: `pets = pets.sort()` leaves `pets` as `None`, because `sort()` returns nothing. Call it on its own line instead.
 === task
@@ -36,7 +36,7 @@ Expected output:
 [17, 25, 42, 63, 88]
 ```
 === hint
-`ranked = sorted(scores, reverse=True)`, and later `scores.sort()` on its own line.
+Make `ranked` with `sorted()` plus the `reverse=` setting, and print `scores` before you sort it. Later, call `.sort()` on its own line, with no `scores =` in front.
 === starter
 scores = [42, 17, 88, 63, 25]
 
@@ -56,3 +56,31 @@ code | Uses sorted() | /\bsorted\s*\(/
 code | Uses reverse=True | /reverse\s*=\s*True/
 code | Uses .sort() | /\.sort\s*\(/
 expr | ranked is highest to lowest | ranked == [88, 63, 42, 25, 17]
+=== quiz
+? What does this print?
+```python
+prices = [8, 3, 5]
+cheap_first = sorted(prices)
+print(prices)
+```
++ `[8, 3, 5]`
+- `[3, 5, 8]`
+- `None`
+> `sorted()` gives back a new list and leaves `prices` untouched. The sorted version is in `cheap_first`.
+
+? What does this print?
+```python
+cards = [4, 1, 3]
+cards = cards.sort()
+print(cards)
+```
+- `[1, 3, 4]`
+- `[4, 1, 3]`
++ `None`
+> `.sort()` sorts the list in place and gives back `None`. Then `cards = ...` stores that `None` in `cards`.
+
+? What does `sorted(["banana", "Cherry", "apple"])` give?
+- `['apple', 'banana', 'Cherry']`
++ `['Cherry', 'apple', 'banana']`
+- `['Cherry', 'banana', 'apple']`
+> Capital letters come before lowercase ones, so `"Cherry"` goes first. The lowercase words then follow in alphabetical order.

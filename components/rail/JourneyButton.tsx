@@ -30,7 +30,7 @@ export function JourneyButton({ current, others }: { current: JourneySummary; ot
     >
       {(close) => (
         <>
-          <h3 className="text-lg font-black">My Journeys</h3>
+          <h2 className="text-lg font-black">My Journeys</h2>
 
           <Link
             href="/"

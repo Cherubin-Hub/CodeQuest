@@ -46,20 +46,24 @@ export function AuthScene() {
         </div>
 
         <div>
-          <h1 className="auth-in text-3xl font-black leading-tight" style={delay(120)}>
+          {/* Tagline, not a heading: the form's "Welcome back!" is the page heading (this panel is hidden on phones). */}
+          <p className="auth-in text-balance text-3xl font-black leading-tight" style={delay(120)}>
             Level up your coding skills, <span className="text-gem">one quest at a time.</span>
-          </h1>
+          </p>
           <div
             key={tick}
             className="auth-ticker mt-4 inline-flex items-center gap-2 rounded-full border-2 border-line bg-card px-3.5 py-2 text-sm font-extrabold"
           >
-            <span className="text-lg">{item.icon}</span>
+            <span className="text-lg" aria-hidden>
+              {item.icon}
+            </span>
             {item.text}
           </div>
           <div className="auth-in mt-5 overflow-hidden" style={delay(260)}>
             <div className="auth-marquee flex w-max gap-2">
+              {/* The list is doubled for a seamless loop; the copy is hidden from screen readers. */}
               {[...LANGS, ...LANGS].map((l, i) => (
-                <span key={i} className="rounded-full border-2 border-line bg-card px-3 py-1 text-xs font-extrabold text-ink/90">
+                <span key={i} aria-hidden={i >= LANGS.length || undefined} className="rounded-full border-2 border-line bg-card px-3 py-1 text-xs font-extrabold text-ink/90">
                   {l}
                 </span>
               ))}

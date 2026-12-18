@@ -24,7 +24,7 @@ print(10 / 2)    # 5.0
 print(7 / 2)     # 3.5
 ```
 
-Numbers never use quotes. `"42"` is a string that just looks like a number, while `42` is a real number you can do maths with.
+Numbers never use quotes. `"42"` is a string that just looks like a number, while `42` is a real number you can do math with.
 === task
 A pizza with `slices = 12` is shared by `friends = 4`.
 
@@ -56,3 +56,28 @@ expr | per_friend is the float 3.0 | isinstance(per_friend, float) and per_frien
 expr | price is the float 8.5 | isinstance(price, float) and price == 8.5
 code | Divides with / | /slices\s*/\s*friends/
 output | Prints both values | 3.0\n8.5
+=== quiz
+? What does this print?
+```python
+print(9 / 3)
+```
+- `3`
++ `3.0`
+- `3.3`
+> Dividing with `/` always gives a float, even when the numbers divide evenly.
+
+? Which of these is a float?
++ `4.0`
+- `4`
+- `"4.5"`
+> A float has a decimal point. `4` is an int, and `"4.5"` is a string because it's in quotes.
+
+? What does this print?
+```python
+lives = 2
+print(lives + 0.5)
+```
+- `2`
++ `2.5`
+- An error, because you can't add an int and a float
+> Mixing an int with a float works fine, and the result is a float.

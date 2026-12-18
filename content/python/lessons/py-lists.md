@@ -38,7 +38,7 @@ Then print all three, one per line. Expected output:
 []
 ```
 === hint
-`inventory = ["sword", "shield", "potion"]` and `empty_bag = []`. Then `print(inventory)` and so on.
+Put the items between square brackets, separated by commas: `inventory = [___, ___, ___]`. Strings keep their quotes, but `7` and `True` don't need any. An empty list is just the two brackets.
 === starter
 # Create your three lists, then print them
 # Your code here
@@ -56,3 +56,26 @@ expr | inventory has the three items | inventory == ["sword", "shield", "potion"
 expr | pet mixes a string, a number and a boolean | pet == ["Rex", 7, True] and pet[2] is True
 expr | empty_bag is an empty list | empty_bag == [] and isinstance(empty_bag, list)
 output | Prints all three lists | ['sword', 'shield', 'potion']\n['Rex', 7, True]\n[]
+=== quiz
+? What does this print?
+```python
+crates = ["apples", "pears"]
+print(crates)
+```
++ `['apples', 'pears']`
+- `apples pears`
+- `["apples", "pears"]`
+> Python prints a list with its square brackets and commas, and shows strings in single quotes.
+
+? Which line creates an **empty** list?
++ `bag = []`
+- `bag = [""]`
+- `bag = ""`
+- `bag = None`
+> `[]` has no items at all. `[""]` is a list holding one item, an empty string.
+
+? What is true about `["Rex", 7, True]`?
++ It is one list holding three items of different types
+- It causes an error, because a list can only hold one type
+- It holds one item, the string `"Rex"`
+> A list can mix strings, numbers and booleans. Each value between the commas is one item.

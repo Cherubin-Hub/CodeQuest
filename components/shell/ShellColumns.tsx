@@ -16,10 +16,10 @@ export function ShellColumns({ children, topbar, rail }: { children: React.React
         <header className="sticky top-0 z-20 flex items-center gap-2.5 border-b-2 border-line bg-bg/80 px-4 py-3 backdrop-blur-md sm:px-7">
           {topbar}
         </header>
-        <main className={`mx-auto w-full min-w-0 px-4 pb-24 pt-6 sm:px-6 lg:pb-10 ${wide ? "max-w-[880px]" : "max-w-[620px]"}`}>{children}</main>
+        <main id="main-content" className={`mx-auto w-full min-w-0 px-4 pb-24 pt-6 sm:px-6 lg:pb-10 ${wide ? "max-w-[880px]" : "max-w-[620px]"}`}>{children}</main>
       </div>
       {!wide && (
-        <aside className="no-scrollbar sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3.5 overflow-y-auto border-l-2 border-line bg-panel p-[18px] lg:flex">
+        <aside aria-label="Your progress" className="no-scrollbar sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3.5 overflow-y-auto border-l-2 border-line bg-panel p-[18px] lg:flex">
           {rail}
         </aside>
       )}

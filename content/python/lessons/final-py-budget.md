@@ -7,11 +7,11 @@ gems: 10
 === theory
 Your last challenge is a real-life helper: checking a weekend trip's spending against a budget. You'll add up a list, find the biggest item, compare against a limit and format money neatly with two decimals.
 
-Remember that money stored as floats can produce long decimals like `27.740000000000009`, so always format it with `:.2f` when you show it.
+Remember that floats can't store most decimals exactly, so math with money can produce long, surprising decimals. For example, `print(0.1 + 0.2)` shows `0.30000000000000004`. Always format money with `:.2f` when you show it.
 === task
-1. Write a function `budget_message(expenses, budget)` that returns:
-   - `Over budget by $X` if the total is more than the budget,
-   - `Under budget by $X` if the total is less than the budget,
+1. Write a function `budget_message(costs, limit)` that returns:
+   - `Over budget by $X` if the total of `costs` is more than `limit`,
+   - `Under budget by $X` if the total is less than `limit`,
    - `Right on budget!` if they are equal,
    where `X` is the difference formatted with 2 decimals.
 2. Using `expenses` and `budget`, print the total, the largest expense (both with 2 decimals) and the message.
@@ -24,14 +24,14 @@ Largest: $89.99
 Over budget by $27.74
 ```
 === hint
-`total = sum(expenses)`. If over, the difference is `total - budget`; if under, it's `budget - total`. Use `f"{amount:.2f}"`.
+Add up the list with `sum()` first, then compare the total with `limit` using `if` / `elif` / `else`. Subtract the smaller number from the bigger one, so the difference is never negative, and show it with `:.2f`.
 === starter
 expenses = [45.5, 12.0, 89.99, 30.25]
 budget = 150
 
 
-def budget_message(expenses, budget):
-    pass
+def budget_message(costs, limit):
+    pass  # placeholder: replace this with your code
 
 
 # Your code here
@@ -40,12 +40,12 @@ expenses = [45.5, 12.0, 89.99, 30.25]
 budget = 150
 
 
-def budget_message(expenses, budget):
-    total = sum(expenses)
-    if total > budget:
-        return f"Over budget by ${total - budget:.2f}"
-    elif total < budget:
-        return f"Under budget by ${budget - total:.2f}"
+def budget_message(costs, limit):
+    total = sum(costs)
+    if total > limit:
+        return f"Over budget by ${total - limit:.2f}"
+    elif total < limit:
+        return f"Under budget by ${limit - total:.2f}"
     else:
         return "Right on budget!"
 

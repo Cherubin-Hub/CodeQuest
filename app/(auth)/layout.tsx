@@ -4,7 +4,7 @@ import { ModeKnob } from "@/components/shell/ModeKnob";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="relative flex min-h-screen items-center justify-center px-4 py-10">
+    <main id="main-content" className="relative flex min-h-screen items-center justify-center px-4 py-10">
       <div className="absolute right-4 top-4 z-10">
         <ModeKnob />
       </div>

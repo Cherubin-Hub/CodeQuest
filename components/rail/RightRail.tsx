@@ -25,16 +25,17 @@ export function Card({ children, className = "", style }: { children: React.Reac
   );
 }
 
-function CardTitle({ children, href }: { children: React.ReactNode; href?: string }) {
+/** `linkName` completes the "View" link for screen readers ("View streak"). */
+function CardTitle({ children, href, linkName }: { children: React.ReactNode; href?: string; linkName?: string }) {
   return (
-    <h3 className="mb-2.5 flex items-center justify-between text-sm font-black">
+    <h2 className="mb-2.5 flex items-center justify-between text-sm font-black">
       <span className="flex items-center gap-1.5">{children}</span>
       {href && (
         <Link href={href} className="text-xs font-extrabold text-sky hover:underline">
-          View
+          View{linkName && <span className="sr-only"> {linkName}</span>}
         </Link>
       )}
-    </h3>
+    </h2>
   );
 }
 
@@ -68,7 +69,7 @@ export async function StatsBar({ profile: p }: { profile: Profile }) {
         />
       ) : (
         <span className="px-2 text-primary">
-          <Terminal size={20} />
+          <Terminal size={20} aria-label="Journey" />
         </span>
       )}
       <span className="flex-1" />
@@ -106,7 +107,7 @@ export function LevelCard({ xp }: { xp: number }) {
         </svg>
         <div className="min-w-0">
           <p className="text-base font-black">{lv.title}</p>
-          <p className="text-[13px] text-muted">
+          <p className="text-[13px] tabular-nums text-muted">
             Level {lv.level} · <span className="text-gem">{lv.toNext} XP to go</span>
           </p>
         </div>
@@ -118,12 +119,12 @@ export function LevelCard({ xp }: { xp: number }) {
 export function DailyMissionsCard({ missions }: { missions: DailyMission[] }) {
   return (
     <Card className="qr-rise" style={{ "--i": 4 } as React.CSSProperties}>
-      <CardTitle href="/missions">Daily quests</CardTitle>
+      <CardTitle href="/missions" linkName="daily quests">Daily quests</CardTitle>
       <div className="space-y-3">
         {missions.map((m) => (
           <MissionRow key={m.id} mission={m} compact />
         ))}
-        {missions.length === 0 && <p className="text-sm text-muted">No missions yet. Run the seed script.</p>}
+        {missions.length === 0 && <p className="text-sm text-muted">No missions yet. Check back tomorrow.</p>}
       </div>
     </Card>
   );
@@ -132,20 +133,28 @@ export function DailyMissionsCard({ missions }: { missions: DailyMission[] }) {
 export function StreakCard({ streak, week }: { streak: number; week: WeekDay[] }) {
   return (
     <Card className="qr-rise" style={{ "--i": 5 } as React.CSSProperties}>
-      <CardTitle href="/streak">
-        {streak} day streak <span className="qr-flame">🔥</span>
+      <CardTitle href="/streak" linkName="streak">
+        {streak} day streak{" "}
+        <span className="qr-flame" aria-hidden>
+          🔥
+        </span>
       </CardTitle>
       <ol className="mt-1 flex justify-between" aria-label="This week">
         {week.map((d) => (
           <li key={d.date} className="flex flex-col items-center gap-[5px] text-[11px] text-muted">
             <b
+              aria-hidden
               className={`grid h-7 w-7 place-items-center rounded-full text-[13px] ${
                 d.active ? "bg-gem text-gem-ink" : "bg-locked"
               } ${d.isToday ? "outline-3 outline-gem/40" : ""}`}
             >
               {d.active ? (d.isToday ? "🔥" : "✓") : ""}
             </b>
-            {d.letter}
+            <span aria-hidden>{d.letter}</span>
+            <span className="sr-only">
+              {d.date}
+              {d.active ? ": practiced" : ""}
+            </span>
           </li>
         ))}
       </ol>
@@ -157,7 +166,7 @@ export function LeagueCard({ level, me }: { level: number; me?: LeaderboardRow }
   const league = leagueForLevel(level);
   return (
     <Card className="qr-rise" style={{ "--i": 6 } as React.CSSProperties}>
-      <CardTitle href="/leaderboard">{league.name} league</CardTitle>
+      <CardTitle href="/leaderboard" linkName="leaderboard">{league.name} league</CardTitle>
       <div className="flex items-center gap-3">
         <svg className="qr-float h-[58px] w-[52px] shrink-0" viewBox="0 0 52 58" aria-hidden>
           <path d="M26 2 48 10v18c0 14-9 23-22 28C13 51 4 42 4 28V10z" fill={league.color} />
@@ -167,8 +176,8 @@ export function LeagueCard({ level, me }: { level: number; me?: LeaderboardRow }
           </text>
         </svg>
         <div>
-          <p className="font-black">Ranked #{me?.rank ?? "–"}</p>
-          <p className="text-[13px] text-muted">{me?.weekly_xp ?? 0} XP this week</p>
+          <p className="font-black tabular-nums">Ranked #{me?.rank ?? "–"}</p>
+          <p className="text-[13px] tabular-nums text-muted">{me?.weekly_xp ?? 0} XP this week</p>
         </div>
       </div>
     </Card>

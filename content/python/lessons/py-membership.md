@@ -21,7 +21,7 @@ title = "Dragon Slayer"
 print("dragon" in title.lower())   # True
 ```
 
-`.lower()` gives a lowercase copy of a string (and `.upper()` gives an uppercase one). Membership is great for spotting keywords, checking for a letter, or filtering out banned words.
+`.lower()` is a built-in tool that belongs to every string. You use it by writing a dot after the string, then `lower()`. It gives a lowercase copy of the string (and `.upper()` gives an uppercase one). Membership is great for spotting keywords, checking for a letter, or filtering out banned words.
 === task
 Check the given strings:
 
@@ -36,7 +36,7 @@ Expected output:
 True True True
 ```
 === hint
-`is_rare = "rare" in item.lower()`
+Lowercase `item` first by adding `.lower()` right after it. Then check whether `"rare"` is `in` that lowercase copy.
 === starter
 smoothie = "strawberry banana"
 item = "RARE Golden Egg"
@@ -52,5 +52,32 @@ print(has_berry, no_nuts, is_rare)
 code | Uses not in | /\bnot\s+in\b/
 code | Uses .lower() | /\.lower\s*\(\s*\)/
 expr | All three are True | has_berry is True and no_nuts is True and is_rare is True
-nocode | Doesn't hard-code booleans | /(has_berry|no_nuts|is_rare)\s*=\s*(True|False)\b/
+nocode | Calculates the answers instead of typing True or False | /(has_berry|no_nuts|is_rare)\s*=\s*(True|False)\b/
 output | Prints the results | True True True
+=== quiz
+? What does this print?
+```python
+print("cat" in "concatenate")
+```
++ `True`
+- `False`
+- `cat`
+> `in` looks for the letters anywhere inside the string, and "con**cat**enate" contains `cat`.
+
+? What does this print?
+```python
+print("Tea" in "green tea")
+```
+- `True`
++ `False`
+- `Tea`
+> The check is case-sensitive: `"Tea"` with a capital T doesn't appear in `"green tea"`.
+
+? What does this print?
+```python
+print("moon".upper())
+```
+- `moon`
+- `Moon`
++ `MOON`
+> `.upper()` gives a copy of the string with every letter in uppercase.

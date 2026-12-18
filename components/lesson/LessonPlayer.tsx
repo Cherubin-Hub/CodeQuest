@@ -41,11 +41,11 @@ import { HtmlPreview } from "./HtmlPreview";
 
 const CodeEditor = dynamic(() => import("./CodeEditor"), {
   ssr: false,
-  loading: () => <div className="h-full animate-pulse bg-sunken" />,
+  loading: () => <div className="h-full bg-sunken motion-safe:animate-pulse" />,
 });
 const MultiFileEditor = dynamic(() => import("./MultiFileEditor"), {
   ssr: false,
-  loading: () => <div className="h-full animate-pulse bg-sunken" />,
+  loading: () => <div className="h-full bg-sunken motion-safe:animate-pulse" />,
 });
 
 type Props = {
@@ -288,6 +288,19 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   }, [busy, run, submit, quizOpen]);
 
   const passedCount = result?.results.filter((r) => r.passed).length ?? 0;
+  // Announced to screen readers: run / submit progress and the outcome.
+  const runStatus =
+    busy === "run"
+      ? "Running your code…"
+      : busy === "submit"
+        ? "Checking your solution…"
+        : !result
+          ? ""
+          : result.error
+            ? "Your code stopped with an error. See the Console tab."
+            : result.results.length > 0
+              ? `${passedCount} of ${result.results.length} ${lesson.kind === "project" ? "requirements" : "tests"} passing.`
+              : "Run finished.";
   const isMastery = lesson.kind === "mastery";
   const isProject = lesson.kind === "project";
 
@@ -300,7 +313,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         </Link>
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="hidden truncate text-sm font-bold text-muted sm:block">{chapterTitle}</span>
-          <div className="flex max-w-md flex-1 gap-1">
+          <div className="flex max-w-md flex-1 gap-1" aria-hidden>
             {chapterLessons.map((l) => (
               <div
                 key={l.id}
@@ -323,7 +336,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         </span>
       </header>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.25fr)]">
+      <main id="main-content" className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.25fr)]">
         {/* Theory + task */}
         <section className="min-h-0 overflow-y-auto border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">
           <div className="mx-auto max-w-2xl">
@@ -402,7 +415,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                     type="button"
                     onClick={() => setShowHint(true)}
                     className={`flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted hover:text-ink ${
-                      failedSubmits >= 2 ? "animate-pulse border-gem/60 text-gem" : ""
+                      failedSubmits >= 2 ? "border-gem/60 text-gem motion-safe:animate-pulse" : ""
                     }`}
                   >
                     <Lightbulb size={15} /> {failedSubmits >= 2 ? "Stuck? Show a hint" : "Show hint"}
@@ -433,7 +446,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               )}
             </div>
           )}
-          <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
+          <div inert={quizOpen} className="flex items-center justify-between border-b border-line bg-panel px-4 py-2">
             <span className="font-mono text-xs text-muted">{extra ? extra.file : isPython ? "main.py" : isSql ? "query.sql" : isReact ? "App.jsx" : isTs ? "main.ts" : isHtml || isTailwind ? "index.html" : isNext ? "Next.js project" : isAngular ? "Angular project" : isVue ? "Vue project" : isPhp ? "PHP project" : isDjango ? "Django project" : isAspnet ? "ASP.NET Core project" : isTerminal ? "Terminal workspace" : isPowershell ? "PowerShell workspace" : isGit ? "Git repository" : isDocker ? "Docker workspace" : isK8s ? "Kubernetes cluster" : isDart ? "Dart project" : isFlutter ? "Flutter app" : isSwift ? "Swift project" : isSwiftui ? "SwiftUI app" : isKotlin ? "Kotlin project" : isJava ? "Java project" : isCsharp ? "C# project" : isGo ? "Go project" : isRuby ? "Ruby project" : isLua ? "Lua project" : isNode ? "Node.js project" : "main.js"}</span>
             <span className="flex items-center gap-1">
             {quiz.length > 0 && (
@@ -458,7 +471,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             </span>
           </div>
 
-          <div className="min-h-[240px] flex-1 overflow-hidden">
+          <div inert={quizOpen} className="min-h-[240px] flex-1 overflow-hidden">
             {isMulti ? (
               <MultiFileEditor
                 value={code}
@@ -472,20 +485,24 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             )}
           </div>
 
-          <div className={`flex ${isNative || isFlutter || isSwiftui ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
+          <div inert={quizOpen} className={`flex ${isNative || isFlutter || isSwiftui ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
             <div className="flex items-center gap-1 border-b border-line px-2">
               {tabs.map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTab(t)}
-                  className={`border-b-2 px-3 py-2 text-xs font-extrabold uppercase tracking-wide ${
+                  aria-pressed={tab === t}
+                  className={`border-b-2 px-3 py-2 text-xs font-extrabold uppercase tabular-nums tracking-wide ${
                     tab === t ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
                   {t === "tables" ? "Tables" : t === "preview" ? "Preview" : t === "console" ? "Console" : `${isProject ? "Requirements" : "Tests"}${result ? ` ${passedCount}/${result.results.length}` : ""}`}
                 </button>
               ))}
+              <p className="sr-only" role="status">
+                {runStatus}
+              </p>
               <div className="ml-auto flex gap-2 py-1.5">
                 <button
                   type="button"
@@ -494,7 +511,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                   title="Run (Ctrl+Enter)"
                   className="btn-3d flex items-center gap-1.5 rounded-lg bg-card-2 px-4 py-1.5 text-sm font-extrabold text-ink disabled:opacity-60"
                 >
-                  {busy === "run" ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />} Run
+                  {busy === "run" ? <Loader2 size={15} className="motion-safe:animate-spin" /> : <Play size={15} />} Run
                 </button>
                 <button
                   type="button"
@@ -503,7 +520,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                   title="Submit (Ctrl+Shift+Enter)"
                   className="btn-3d flex items-center gap-1.5 rounded-lg bg-success px-4 py-1.5 text-sm font-extrabold text-white disabled:opacity-60"
                 >
-                  {busy === "submit" ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Submit
+                  {busy === "submit" ? <Loader2 size={15} className="motion-safe:animate-spin" /> : <Send size={15} />} Submit
                 </button>
               </div>
             </div>
@@ -519,7 +536,11 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
               </div>
             )}
             <div className={`min-h-0 flex-1 overflow-y-auto p-3 font-mono text-[13px] ${tab === "preview" ? "hidden" : ""}`}>
-              {serverError && <p className="mb-2 text-red-300">Couldn&apos;t save your progress: {serverError}</p>}
+              {serverError && (
+                <p role="alert" className="mb-2 text-red-300">
+                  Couldn&apos;t save your progress: {serverError}
+                </p>
+              )}
               {tab === "preview" ? null : tab === "tables" ? (
                 <TablesView tables={tables} />
               ) : tab === "console" ? (
@@ -599,7 +620,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
             </div>
           </div>
         </section>
-      </div>
+      </main>
 
       {reward && <RewardModal reward={reward} nextSlug={nextSlug} onClose={() => setReward(null)} />}
     </div>
@@ -610,7 +631,7 @@ function TablesView({ tables }: { tables: TablePreview[] | { error: string } | n
   if (!tables) {
     return (
       <p className="flex items-center gap-2 text-faint">
-        <Loader2 size={14} className="animate-spin" /> Loading tables…
+        <Loader2 size={14} className="motion-safe:animate-spin" /> Loading tables…
       </p>
     );
   }

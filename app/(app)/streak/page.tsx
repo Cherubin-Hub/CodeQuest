@@ -92,7 +92,7 @@ export default async function StreakPage({ searchParams }: PageProps<"/streak">)
 
         <div className="mt-4 grid grid-cols-7 gap-y-2 text-center">
           {WEEKDAYS.map((w, i) => (
-            <span key={i} className="text-xs font-extrabold text-faint">
+            <span key={i} className="text-xs font-extrabold text-faint" aria-hidden>
               {w}
             </span>
           ))}
@@ -116,6 +116,7 @@ export default async function StreakPage({ searchParams }: PageProps<"/streak">)
                   }`}
                 >
                   {Number(d.slice(8))}
+                  {(isActive || isToday) && <span className="sr-only">{isActive ? " practiced" : " today"}</span>}
                 </span>
               </span>
             );
@@ -124,10 +125,10 @@ export default async function StreakPage({ searchParams }: PageProps<"/streak">)
 
         <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-line pt-4 text-xs text-muted">
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-streak/90" /> Practiced
+            <span className="h-3 w-3 rounded-full bg-streak/90" aria-hidden /> Practiced
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full border-2 border-dashed border-streak/70" /> Today
+            <span className="h-3 w-3 rounded-full border-2 border-dashed border-streak/70" aria-hidden /> Today
           </span>
         </div>
       </section>
@@ -145,7 +146,7 @@ export default async function StreakPage({ searchParams }: PageProps<"/streak">)
 function Stat({ icon, color, value, label }: { icon: React.ReactNode; color: string; value: number; label: string }) {
   return (
     <div className="rounded-xl border border-line bg-card p-3">
-      <div className={`flex items-center gap-1.5 text-lg font-black ${color}`}>
+      <div className={`flex items-center gap-1.5 text-lg font-black tabular-nums ${color}`}>
         {icon}
         <span className="text-ink">{value}</span>
       </div>

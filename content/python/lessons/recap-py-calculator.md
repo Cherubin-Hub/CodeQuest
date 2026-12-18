@@ -26,7 +26,7 @@ With the given values the expected output is:
 
 Your code should still work if the values change (for example `b = 0` or `op = "*"`).
 === hint
-Inside the `"/"` branch, nest `if b == 0:` before dividing. Print with `f"{a} {op} {b} = {result}"`.
+Give each operator its own `case` (or `elif`), plus a catch-all. Inside the `"/"` branch, nest a check for `b` being `0` before you divide. Every answer line has the same shape: `f"{a} {op} {b} = ___"`.
 === starter
 a = 18
 b = 4
@@ -58,8 +58,8 @@ match op:
         print("Unknown operator!")
 === tests
 code | Chooses the math with match or if | /\bmatch\b|\bif\b/
-code | Checks for division by zero | /\bb\s*[!=]=\s*0\b/
+code | Checks for division by zero | /\bb\s*[!=]=\s*0\b|\b0\s*[!=]=\s*b\b/
 code | Handles unknown operators | /Unknown operator!/
-nocode | Does not hard-code 4.5 | /4\.5/
+nocode | Calculates the answer instead of typing it | /4\.5/
 expr | result is 4.5 | result == 4.5
 output | Prints the calculation | 18 / 4 = 4.5

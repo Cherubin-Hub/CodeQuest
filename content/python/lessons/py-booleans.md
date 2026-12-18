@@ -30,7 +30,7 @@ Expected output:
 True False
 ```
 === hint
-Capital T, capital F, no quotes: `is_invisible = True`
+Booleans start with a capital letter and never have quotes around them.
 === starter
 # Your code here
 === solution
@@ -42,3 +42,26 @@ expr | is_invisible is True | is_invisible is True
 expr | has_map is False | has_map is False
 nocode | Booleans are not in quotes | /["'](True|False)["']/
 output | Prints both booleans | True False
+=== quiz
+? Which of these is a real boolean?
+- `true`
+- `"True"`
++ `True`
+> Booleans start with a capital letter and have no quotes. `"True"` is just a string, and `true` is an unknown name.
+
+? How many different values can a boolean have?
+- One
++ Two
+- As many as you like
+> A boolean is a yes/no switch: it's either `True` or `False`.
+
+? What does this print?
+```python
+lamp_on = False
+lamp_on = True
+print(lamp_on)
+```
+- `False`
++ `True`
+- `False True`
+> A boolean is a value like any other, so the second assignment replaces the first.

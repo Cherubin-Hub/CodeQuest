@@ -3,8 +3,11 @@ export function ProgressBar({
   color = "var(--color-primary)",
   height = 4,
   className = "",
+  label,
 }: {
   value: number; // 0-100
+  /** Accessible name for the progress bar (what is progressing). */
+  label?: string;
   color?: string;
   height?: number;
   className?: string;
@@ -15,6 +18,7 @@ export function ProgressBar({
       className={`w-full overflow-hidden rounded-full bg-line ${className}`}
       style={{ height }}
       role="progressbar"
+      aria-label={label}
       aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}

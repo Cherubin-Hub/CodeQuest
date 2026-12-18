@@ -16,9 +16,11 @@ export default async function MissionsPage() {
         <h1 className="text-2xl font-black">Daily Missions</h1>
         <p className="mt-1 text-sm text-muted">
           Finish missions and tap the gift to claim XP and gems. Claim <b>all {missions.length}</b> in one day to earn an{" "}
-          <span className="font-bold text-primary">XP boost ⚡</span> that doubles the XP of your next lesson.
+          <span className="font-bold text-primary">
+            XP boost <span aria-hidden>⚡</span>
+          </span> that doubles the XP of your next lesson.
         </p>
-        <p className="mt-3 flex items-center gap-2 text-sm font-bold">
+        <p className="mt-3 flex items-center gap-2 text-sm font-bold tabular-nums">
           <Zap size={16} className="text-primary" fill="currentColor" /> You have {profile.energy} boost
           {profile.energy === 1 ? "" : "s"} · {claimed}/{missions.length} claimed today
         </p>
@@ -27,6 +29,7 @@ export default async function MissionsPage() {
         {missions.map((m) => (
           <MissionRow key={m.id} mission={m} />
         ))}
+        {missions.length === 0 && <p className="text-sm text-muted">No missions today yet. Check back after midnight.</p>}
       </section>
     </div>
   );

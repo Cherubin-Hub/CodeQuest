@@ -31,7 +31,7 @@ Pizzas to order: 3
 Total cost: $41.50
 ```
 === hint
-`total_cost = pizzas * price_per_pizza + delivery_fee`, then `print(f"Total cost: ${total_cost:.2f}")`.
+Multiply `pizzas` by `price_per_pizza`, then add the fee once. In the f-string, the `$` goes just before the braces and `:.2f` goes inside them.
 === starter
 # Pizza Party Planner
 guests = 7

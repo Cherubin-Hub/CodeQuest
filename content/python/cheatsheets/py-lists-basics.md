@@ -26,6 +26,18 @@ gear.append("ring")      # add to the end
 gear.insert(0, "map")    # add at index 0
 ```
 
+## Lists inside functions
+```python
+def add_guest(names, guest):
+    names.append(guest)  # changes the list itself
+
+party = ["Ada"]
+add_guest(party, "Bo")   # party is now ['Ada', 'Bo']
+
+b = party                # a second name, not a copy
+b.append("Cy")           # party changes too
+```
+
 ## Removing
 ```python
 gear.remove("cape")      # first matching value (ValueError if missing)

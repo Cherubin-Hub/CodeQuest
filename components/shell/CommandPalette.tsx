@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { Search } from "lucide-react";
 import { LessonTile } from "@/components/ui/LessonTile";
 import { OpeningIndicator } from "@/components/ui/OpeningIndicator";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 import type { LessonSummary } from "@/lib/types";
 
 const OPEN_EVENT = "cq:open-search";
@@ -56,6 +57,8 @@ export function CommandPalette({ lessons }: { lessons: Entry[] }) {
 function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClose: () => void; onSelect: (lesson: Entry) => void }) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
+  // Escape closes, Tab stays inside, focus returns to where it was.
+  const dialog = useDialogFocus<HTMLDivElement>(onClose);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,6 +76,8 @@ function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClo
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh]" onClick={onClose}>
       <div
+        ref={dialog}
+        aria-modal="true"
         className="animate-pop w-full max-w-xl overflow-hidden rounded-2xl border border-line-2 bg-card shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -82,6 +87,9 @@ function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClo
           <Search size={18} className="text-muted" />
           <input
             autoFocus
+            aria-label="Search lessons"
+            autoComplete="off"
+            spellCheck={false}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -97,7 +105,10 @@ function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClo
           />
           <kbd className="rounded border border-line-2 px-1.5 py-0.5 text-[0.65rem] text-muted">Esc</kbd>
         </div>
-        <ul className="max-h-[50vh] overflow-y-auto p-2">
+        <p className="sr-only" role="status">
+          {results.length === 0 ? "No lessons match" : `${results.length} ${results.length === 1 ? "lesson" : "lessons"}`}
+        </p>
+        <ul className="max-h-[50vh] overflow-y-auto overscroll-contain p-2">
           {results.length === 0 && <li className="p-6 text-center text-sm text-muted">No lessons match “{query}”.</li>}
           {results.map((l, i) => (
             <li key={l.id}>
@@ -111,9 +122,9 @@ function PaletteDialog({ lessons, onClose, onSelect }: { lessons: Entry[]; onClo
                 } disabled:cursor-not-allowed disabled:opacity-50`}
               >
                 <LessonTile status={l.status} kind={l.kind} size={26} />
-                <span className="flex-1">
-                  <span className="block font-bold">{l.title}</span>
-                  <span className="block text-xs text-muted">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-bold">{l.title}</span>
+                  <span className="block truncate text-xs text-muted">
                     {l.courseTitle} · {l.chapterTitle}
                   </span>
                 </span>

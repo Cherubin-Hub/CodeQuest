@@ -3,7 +3,7 @@ title: print() with sep and end
 kind: theory_practice
 ---
 === theory
-`print()` has two handy settings you can change with keyword arguments.
+`print()` has two handy settings. You change them by naming them inside the parentheses, after the values, like `sep="-"`. (The Functions chapter explains these named settings properly.)
 
 **`sep`** is what goes *between* the values. By default it is a single space:
 
@@ -36,7 +36,7 @@ Expected output:
 Saving... saved!
 ```
 === hint
-`print(day, month, year, sep="/")` then `print("Saving", end="... ")` and `print("saved!")`.
+Line 1: pass all three variables to one `print()` and set `sep` to the slash. Line 2 needs two prints: set `end` on the first one so the second continues on the same line.
 === starter
 day = 14
 month = 3
@@ -56,3 +56,29 @@ code | Uses sep= | /sep\s*=/
 code | Uses end= | /end\s*=/
 code | Prints the date variables | /print\(\s*day\s*,\s*month\s*,\s*year/
 output | Prints the date and save message | 14/3/2026\nSaving... saved!
+=== quiz
+? What does this print?
+```python
+print("red", "green", "blue", sep="-")
+```
++ `red-green-blue`
+- `red green blue`
+- `red-green-blue-`
+- `-red-green-blue-`
+> `sep` goes only *between* the values, never before the first or after the last.
+
+? What does this print?
+```python
+print("Loading", end="")
+print("done")
+```
+- `Loading` and `done` on two lines
++ `Loadingdone`
+- `Loading done`
+> `end=""` replaces the newline with nothing, so the next print continues right after it, without even a space.
+
+? What does `print()` put at the end by default?
++ A newline, `"\n"`, so the next print starts on a new line
+- A space
+- Nothing at all
+> That's why every plain `print()` starts a fresh line. Setting `end` changes it.

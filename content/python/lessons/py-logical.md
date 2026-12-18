@@ -42,7 +42,7 @@ Expected output:
 True True True
 ```
 === hint
-`can_enter = has_key and level >= 10`
+Fill in the blank in `can_enter = has_key and ___` with a comparison on `level`. For `needs_potion`, put `not` in front of `full_health`.
 === starter
 has_key = True
 level = 12
@@ -62,7 +62,35 @@ can_party = has_friend or has_pet
 print(can_enter, needs_potion, can_party)
 === tests
 code | Uses and, or and not | /^(?=[\s\S]*\band\b)(?=[\s\S]*\bor\b)(?=[\s\S]*\bnot\b)/
-code | can_enter checks level | /can_enter\s*=.*level\s*>=\s*10/
+code | can_enter checks level | /can_enter\s*=.*(level\s*>=\s*10|10\s*<=\s*level|level\s*>\s*9|9\s*<\s*level)/
 expr | All three are True | can_enter is True and needs_potion is True and can_party is True
-nocode | Doesn't hard-code booleans | /(can_enter|needs_potion|can_party)\s*=\s*(True|False)\b/
+nocode | Calculates the answers instead of typing True or False | /(can_enter|needs_potion|can_party)\s*=\s*(True|False)\b/
 output | Prints the results | True True True
+=== quiz
+? What does this print?
+```python
+has_tent = False
+has_map = True
+print(has_tent or has_map, has_tent and has_map)
+```
+- `False True`
++ `True False`
+- `True True`
+- `False False`
+> `or` needs just one `True` side, so it gives `True`. `and` needs both, and `has_tent` is `False`, so it gives `False`.
+
+? When is `a and b` equal to `True`?
++ Only when `a` and `b` are both `True`
+- When at least one of them is `True`
+- When both of them are `False`
+> `and` is strict: every side must be `True`. "At least one" describes `or`.
+
+? What does this print?
+```python
+rested = False
+print(not rested)
+```
+- `False`
+- `not False`
++ `True`
+> `not` flips a boolean, so `not False` becomes `True`.

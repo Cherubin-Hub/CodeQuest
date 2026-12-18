@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 /**
  * A top-bar stat that opens a small popover on click.
- * Closes on Escape or a click outside. `children` gets a `close` callback.
+ * Closes on Escape (focus goes back to the button) or a click outside. `children` gets a `close` callback.
  */
 export function StatPopover({
   label,
@@ -22,6 +22,7 @@ export function StatPopover({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
   // Keep the panel inside the viewport: start right-aligned to the button and
@@ -53,7 +54,10 @@ export function StatPopover({
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -66,12 +70,14 @@ export function StatPopover({
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
+        aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={label}
-        className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-[5px] font-black transition-colors hover:border-faint ${
+        className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-[5px] font-black tabular-nums transition-colors hover:border-faint ${
           open ? "border-faint bg-card-2" : "border-line bg-card"
         } ${triggerClassName}`}
       >

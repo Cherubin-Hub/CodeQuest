@@ -27,7 +27,7 @@ export function DoneBadge({ size = 16 }: { size?: number }) {
       style={{ width: size, height: size }}
       title="Completed"
     >
-      <Check size={size - 4} strokeWidth={4} />
+      <Check size={size - 4} strokeWidth={4} aria-label="Completed" />
     </span>
   );
 }

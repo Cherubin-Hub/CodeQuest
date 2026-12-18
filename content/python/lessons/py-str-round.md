@@ -22,6 +22,8 @@ print(round(ratio, 2))  # 0.67
 print(round(7.8))       # 8 (no digits = whole number)
 ```
 
+A value exactly halfway rounds to the nearest **even** number: `round(2.5)` is `2`, but `round(3.5)` is `4`. That's on purpose, not a bug.
+
 Unlike `f"{x:.2f}"`, which only changes how the number is *shown*, `round()` gives you a new number you can keep calculating with.
 === task
 1. Create `label` by joining `"Level "` and `level` with `+` and `str()`.
@@ -32,7 +34,7 @@ Unlike `f"{x:.2f}"`, which only changes how the number is *shown*, `round()` giv
 Level 12 | Accuracy: 87.7%
 ```
 === hint
-`acc = round(accuracy * 100, 1)`, then `print(label + " | Accuracy: " + str(acc) + "%")`.
+For `acc`, multiply first, then give `round()` the result and the number of decimals. When you join text with `+`, every number needs `str()` around it.
 === starter
 level = 12
 accuracy = 0.87654
@@ -52,3 +54,25 @@ expr | acc is 87.7 | acc == 87.7
 code | Uses str() | /str\s*\(/
 code | Uses round() | /round\s*\(/
 output | Prints the stats line | Level 12 | Accuracy: 87.7%
+=== quiz
+? What happens when Python runs `"Wave " + 3`?
++ The program stops with a `TypeError`
+- You get `Wave 3`
+- You get `Wave3`
+> `+` can't join text and a number. Write `"Wave " + str(3)` instead.
+
+? What does this print?
+```python
+print(round(4.567, 1))
+```
++ `4.6`
+- `4.5`
+- `4.57`
+- `5`
+> The `1` asks for one decimal, and `4.567` is closer to `4.6` than to `4.5`.
+
+? What does `round(2.5)` give?
+- `3`
++ `2`
+- `2.5`
+> Halfway values round to the nearest even number, so `round(2.5)` is `2` and `round(3.5)` is `4`.

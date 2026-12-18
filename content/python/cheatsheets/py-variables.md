@@ -36,3 +36,15 @@ len(full)                      # 9
 ```python
 winner = None     # no value yet
 ```
+
+## Reading errors
+```
+NameError: name 'scroe' is not defined (line 3)
+```
+Error type, then the message, then the line to look at. Python stops at that line, so fix one error at a time and run again.
+
+| Error | Usual cause |
+|-------|-------------|
+| `NameError` | Typo in a name, or used before it's created |
+| `TypeError` | Wrong kinds mixed, like `"Level " + 5` |
+| `SyntaxError` | Missing closing quote or bracket |

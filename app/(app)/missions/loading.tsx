@@ -1,5 +1,5 @@
 import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <LoadingScreen label="Loading missions" />;
+  return <LoadingScreen label="Loading missions…" />;
 }

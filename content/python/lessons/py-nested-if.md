@@ -35,7 +35,7 @@ Expected output:
 Try the junior coaster!
 ```
 === hint
-Put `if age >= 12:` (with its own `else:`) indented inside `if has_ticket:`.
+Inside the `if has_ticket:` block, add a second `if`/`else` that checks `age`, indented one more level. The no-ticket `else:` lines up with `if has_ticket:`.
 === starter
 has_ticket = True
 age = 11
@@ -57,3 +57,30 @@ code | Checks has_ticket | /if\s+has_ticket/
 code | Has an indented (nested) if | /\n[ \t]+if\b/
 code | Handles the no-ticket case | /Please buy a ticket first\./
 output | Prints the junior coaster message | Try the junior coaster!
+=== quiz
+? What does this print?
+```python
+has_key = False
+coins = 50
+if has_key:
+    if coins >= 10:
+        print("Door opens")
+else:
+    print("Find the key")
+```
+- `Door opens`
++ `Find the key`
+- Nothing at all
+> `has_key` is `False`, so Python skips the whole outer block, inner check included, and runs the outer `else`.
+
+? When does Python check the inner `if`?
++ Only when the outer `if` condition is `True`
+- Always, before the outer `if`
+- Only when the outer `if` condition is `False`
+> The inner `if` lives inside the outer block, so it only runs when Python goes into that block.
+
+? How does Python know which `if` an `else` belongs to?
++ By its indentation: it pairs with the `if` at the same level
+- It always belongs to the first `if` in the program
+- It always belongs to the `if` on the line just above it
+> An `else` lines up with its own `if`. That's why careful indentation matters so much in nested code.

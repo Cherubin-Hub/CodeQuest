@@ -40,7 +40,7 @@ Update the hero's stats using shortcut operators and `**`:
 140 75 60 9
 ```
 === hint
-`xp += 40`, then `print(xp, health, coins, area)`
+Each shortcut starts with the variable it changes: `xp ___ 40`. For the power, put `**` between `side` and `2`. Print the four values with commas.
 === starter
 xp = 100
 health = 100
@@ -63,3 +63,30 @@ expr | area is 9 | area == 9
 code | Uses += -= and *= | /^(?=[\s\S]*\+=)(?=[\s\S]*-=)(?=[\s\S]*\*=)/
 code | Uses ** for the power | /side\s*\*\*\s*2/
 output | Prints the updated stats | 140 75 60 9
+=== quiz
+? What does this print?
+```python
+print(3 ** 2)
+```
+- `6`
++ `9`
+- `5`
+> `3 ** 2` means 3 multiplied by itself: `3 * 3`, which is 9. It isn't `3 * 2`.
+
+? What does this print?
+```python
+stamina = 50
+stamina -= 15
+stamina += 5
+print(stamina)
+```
+- `30`
+- `50`
++ `40`
+> 50 minus 15 is 35, and adding 5 gives 40. Each shortcut updates the value left by the line before.
+
+? `water` holds `10`. What does it hold after `water /= 2`?
+- `5`
++ `5.0`
+- `20`
+> `/=` divides with `/`, and `/` always gives a float.

@@ -26,13 +26,13 @@ Then print `stats(lap_times)`. Expected output:
 Min: 4, Max: 19, Avg: 11.4
 ```
 === hint
-`low = numbers[0]` and `high = numbers[0]`, then `for n in numbers:` update them with `if n < low:` / `if n > high:`. Format with `f"{avg:.1f}"`.
+Start both `low` and `high` at the list's first item, `numbers[0]`. In the loop, compare each number with both of them and replace whichever one it beats. Show the average with `:.1f` inside the f-string.
 === starter
 lap_times = [12, 7, 19, 4, 15]
 
 
 def stats(numbers):
-    pass
+    pass  # placeholder: replace this with your code
 
 
 print(stats(lap_times))

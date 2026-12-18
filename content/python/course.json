@@ -32,6 +32,7 @@
             "py-booleans",
             "py-naming",
             "py-none",
+            "py-reading-errors",
             "mastery-py-profile"
           ]
         },
@@ -197,7 +198,155 @@
       "title": "Python Logic & Flow",
       "description": "Dictionaries, sets, comprehensions, error handling and higher-order functions.",
       "level": "intermediate",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "py-string-methods",
+          "title": "String Methods",
+          "lessons": [
+            "py-str-case",
+            "py-str-strip-replace",
+            "py-str-split-join",
+            "py-str-find-count",
+            "py-str-checks",
+            "py-str-format-align",
+            "mastery-py-strings"
+          ]
+        },
+        {
+          "slug": "py-tuples",
+          "title": "Tuples & Unpacking",
+          "lessons": [
+            "py-tuples",
+            "py-unpacking",
+            "py-multiple-returns",
+            "py-zip",
+            "recap-py-tuples"
+          ]
+        },
+        {
+          "slug": "py-dicts",
+          "title": "Dictionaries",
+          "lessons": [
+            "py-dicts",
+            "py-dict-update",
+            "py-dict-get",
+            "py-dict-loop",
+            "py-dict-counting",
+            "py-nested-data",
+            "mastery-py-dicts"
+          ]
+        },
+        {
+          "slug": "py-sets",
+          "title": "Sets",
+          "lessons": [
+            "py-sets",
+            "py-set-ops",
+            "py-set-dedupe",
+            "recap-py-sets"
+          ]
+        },
+        {
+          "slug": "py-project-plants",
+          "title": "Project: Plant Shop Inventory",
+          "lessons": [
+            "plants-stock",
+            "plants-restock",
+            "plants-orders",
+            "plants-report"
+          ]
+        },
+        {
+          "slug": "py-comprehensions",
+          "title": "Comprehensions",
+          "lessons": [
+            "py-list-comp",
+            "py-comp-filter",
+            "py-conditional-expr",
+            "py-dict-comp",
+            "py-set-comp",
+            "py-nested-comp",
+            "mastery-py-comprehensions"
+          ]
+        },
+        {
+          "slug": "py-errors",
+          "title": "Error Handling",
+          "lessons": [
+            "py-try-except",
+            "py-except-types",
+            "py-else-finally",
+            "py-exception-info",
+            "py-raise",
+            "py-validation",
+            "recap-py-errors"
+          ]
+        },
+        {
+          "slug": "py-functions-2",
+          "title": "Higher-Order Functions",
+          "lessons": [
+            "py-args-kwargs",
+            "py-functions-as-values",
+            "py-lambda",
+            "py-sort-key",
+            "py-map-filter",
+            "py-any-all",
+            "py-closures",
+            "mastery-py-functions-2"
+          ]
+        },
+        {
+          "slug": "py-modules",
+          "title": "Modules & the Standard Library",
+          "lessons": [
+            "py-import",
+            "py-random",
+            "py-collections",
+            "py-datetime",
+            "py-json",
+            "recap-py-modules"
+          ]
+        },
+        {
+          "slug": "py-files",
+          "title": "Working with Files",
+          "lessons": [
+            "py-write-files",
+            "py-read-files",
+            "py-csv",
+            "py-json-files",
+            "py-pathlib",
+            "mastery-py-files"
+          ]
+        },
+        {
+          "slug": "py-project-recipes",
+          "title": "Project: Recipe Box",
+          "lessons": [
+            "recipes-load",
+            "recipes-search",
+            "recipes-scale",
+            "recipes-save"
+          ]
+        },
+        {
+          "slug": "py-final-2",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-py-word-stats",
+            "final-py-ledger",
+            "final-py-tournament"
+          ]
+        },
+        {
+          "slug": "py-final-project-2",
+          "title": "Final Project: Event Planner",
+          "lessons": [
+            "project-py-events"
+          ]
+        }
+      ]
     },
     {
       "step": 3,
@@ -205,7 +354,126 @@
       "title": "Object-Oriented Python",
       "description": "Classes, inheritance, special methods and design patterns.",
       "level": "advanced",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "py-classes",
+          "title": "Classes & Objects",
+          "lessons": [
+            "py-class-intro",
+            "py-attributes",
+            "py-methods",
+            "py-class-attributes",
+            "py-str-repr",
+            "mastery-py-classes"
+          ]
+        },
+        {
+          "slug": "py-encapsulation",
+          "title": "Encapsulation & Properties",
+          "lessons": [
+            "py-private-convention",
+            "py-property",
+            "py-setter",
+            "py-classmethod",
+            "py-staticmethod",
+            "recap-py-encapsulation"
+          ]
+        },
+        {
+          "slug": "py-inheritance",
+          "title": "Inheritance",
+          "lessons": [
+            "py-inheritance-intro",
+            "py-super",
+            "py-overriding",
+            "py-isinstance",
+            "py-polymorphism",
+            "py-abc",
+            "mastery-py-inheritance"
+          ]
+        },
+        {
+          "slug": "py-project-shelter",
+          "title": "Project: Pet Shelter",
+          "lessons": [
+            "shelter-animals",
+            "shelter-kinds",
+            "shelter-adopt",
+            "shelter-report"
+          ]
+        },
+        {
+          "slug": "py-dunder",
+          "title": "Special Methods",
+          "lessons": [
+            "py-eq",
+            "py-ordering",
+            "py-operator-overloading",
+            "py-container-methods",
+            "py-call",
+            "recap-py-dunder"
+          ]
+        },
+        {
+          "slug": "py-data-models",
+          "title": "Data Classes & Enums",
+          "lessons": [
+            "py-dataclass",
+            "py-dataclass-options",
+            "py-enum",
+            "py-namedtuple",
+            "mastery-py-data-models"
+          ]
+        },
+        {
+          "slug": "py-iterators",
+          "title": "Iterators & Generators",
+          "lessons": [
+            "py-iter-protocol",
+            "py-generators",
+            "py-generator-expressions",
+            "py-itertools",
+            "recap-py-generators"
+          ]
+        },
+        {
+          "slug": "py-patterns",
+          "title": "Composition & Design Patterns",
+          "lessons": [
+            "py-composition",
+            "py-decorators",
+            "py-context-managers",
+            "py-strategy",
+            "py-observer",
+            "mastery-py-patterns"
+          ]
+        },
+        {
+          "slug": "py-project-bikes",
+          "title": "Project: Bike Rental System",
+          "lessons": [
+            "bikes-models",
+            "bikes-fleet",
+            "bikes-rent",
+            "bikes-report"
+          ]
+        },
+        {
+          "slug": "py-final-3",
+          "title": "Final Challenges",
+          "lessons": [
+            "final-py-shapes",
+            "final-py-playlist"
+          ]
+        },
+        {
+          "slug": "py-final-project-3",
+          "title": "Final Project: Tournament Manager",
+          "lessons": [
+            "project-py-tournament"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
@@ -213,7 +481,103 @@
       "title": "Expert Python",
       "description": "Testing, packaging, async code and building complete applications on your own.",
       "level": "expert",
-      "chapters": []
+      "chapters": [
+        {
+          "slug": "py-typing",
+          "title": "Type Hints",
+          "lessons": [
+            "py-type-hints",
+            "py-typing-collections",
+            "py-typeddict-protocol",
+            "py-generics",
+            "recap-py-typing"
+          ]
+        },
+        {
+          "slug": "py-testing",
+          "title": "Testing",
+          "lessons": [
+            "py-assert",
+            "py-unittest",
+            "py-test-edge-cases",
+            "py-mocking",
+            "py-doctest",
+            "mastery-py-testing"
+          ]
+        },
+        {
+          "slug": "py-debugging",
+          "title": "Debugging & Logging",
+          "lessons": [
+            "py-tracebacks",
+            "py-logging",
+            "py-custom-exceptions",
+            "recap-py-debugging"
+          ]
+        },
+        {
+          "slug": "py-packaging",
+          "title": "Modules, Packages & CLIs",
+          "lessons": [
+            "py-main-guard",
+            "py-own-modules",
+            "py-packages",
+            "py-argparse",
+            "recap-py-packaging"
+          ]
+        },
+        {
+          "slug": "py-async",
+          "title": "Async Python",
+          "lessons": [
+            "py-async-intro",
+            "py-gather",
+            "py-tasks",
+            "py-timeouts",
+            "py-async-queue",
+            "py-async-errors",
+            "mastery-py-async"
+          ]
+        },
+        {
+          "slug": "py-performance",
+          "title": "Performance & Algorithms",
+          "lessons": [
+            "py-big-o",
+            "py-right-structure",
+            "py-caching",
+            "py-heapq-bisect",
+            "recap-py-performance"
+          ]
+        },
+        {
+          "slug": "py-data-tools",
+          "title": "Text & Data Tools",
+          "lessons": [
+            "py-regex",
+            "py-sqlite",
+            "py-serialization",
+            "mastery-py-data-tools"
+          ]
+        },
+        {
+          "slug": "py-project-scheduler",
+          "title": "Project: Task Scheduler",
+          "lessons": [
+            "scheduler-models",
+            "scheduler-queue",
+            "scheduler-cli",
+            "scheduler-async"
+          ]
+        },
+        {
+          "slug": "py-final-project-4",
+          "title": "Final Project: Ticketing Service",
+          "lessons": [
+            "project-py-tickets"
+          ]
+        }
+      ]
     }
   ]
 }

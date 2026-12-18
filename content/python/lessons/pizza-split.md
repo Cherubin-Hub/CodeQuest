@@ -31,7 +31,7 @@ Total cost: $41.50
 Each guest pays: $5.93
 ```
 === hint
-`if guests == 1:` ... `else:` `print(f"Each guest pays: ${cost_per_guest:.2f}")`
+Divide first. Then use `if`/`else`: check whether `guests` equals `1` (remember, comparing uses `==`), and print the share with `:.2f` in the `else` branch.
 === starter
 # Pizza Party Planner
 guests = 7
@@ -85,7 +85,7 @@ else:
     print(f"Each guest pays: ${cost_per_guest:.2f}")
 === tests
 expr | cost_per_guest is the bill divided by guests | abs(cost_per_guest - 41.5 / 7) < 1e-9
-code | Checks for a single guest | /if\s+guests\s*(==\s*1|<\s*2|<=\s*1)\b/
+code | Checks for a single guest | /if\s+(guests\s*(==|!=|<=|>)\s*1\b|guests\s*(<|>=)\s*2\b|1\s*(==|!=|>=|<)\s*guests\b|2\s*(>|<=)\s*guests\b)/
 code | Has the special message | /Party of one\? More pizza for you!/
 code | Formats with .2f | /cost_per_guest:\.2f/
 output | Prints the full plan so far | Welcome to the pizza party! Guests: 7\nTotal slices: 21\nPizzas to order: 3\nTotal cost: $41.50\nEach guest pays: $5.93

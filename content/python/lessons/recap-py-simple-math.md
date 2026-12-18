@@ -3,9 +3,9 @@ title: Recap: Simple Math
 kind: mastery
 ---
 === theory
-Quick recap of your maths toolkit:
+Quick recap of your math toolkit:
 
-- `+ - * /` for basic maths (`/` always gives a float).
+- `+ - * /` for basic math (`/` always gives a float).
 - `//` for whole groups, `%` for the leftover.
 - `**` for powers, and `+=`, `-=`, `*=`, `/=` to update a variable.
 - `== != > < >= <=` compare values and give `True` or `False`.
@@ -27,7 +27,7 @@ Bonus: 16
 Enough: True
 ```
 === hint
-`full_bags = gems // bag_size` and `loose = gems % bag_size`.
+Divide `gems` by `bag_size` twice: once with `//` for the full bags, and once with `%` for the gems left over.
 === starter
 gems = 47
 bag_size = 10
@@ -47,5 +47,5 @@ print(f"Enough: {enough}")
 === tests
 expr | full_bags and loose are right | full_bags == 4 and loose == 10
 expr | bonus and enough are right | bonus == 16 and enough is True
-code | Uses //, %, += and ** | /\/\/[\s\S]*%[\s\S]*\+=[\s\S]*\*\*/
+code | Uses //, %, += and ** | /^(?=[\s\S]*\/\/)(?=[\s\S]*%)(?=[\s\S]*\+=)(?=[\s\S]*\*\*)/
 output | Prints the summary | Bags: 4\nLoose: 10\nBonus: 16\nEnough: True

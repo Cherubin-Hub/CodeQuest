@@ -36,7 +36,7 @@ Expected output:
 Found: 42
 ```
 === hint
-Check `n % 6 == 0 and n % 7 == 0`. Set `found = n`, print, then `break`.
+Use `%` twice, joined with `and`, to test for 6 and for 7. When both are true: store `n` in `found`, print, and only then `break`.
 === starter
 found = None
 # Your code here
@@ -53,3 +53,27 @@ code | Uses break | /\bbreak\b/
 code | Uses a for loop | /\bfor\b/
 expr | found is 42 | found == 42
 output | Prints only the first match | Found: 42
+=== quiz
+? What does this print?
+```python
+for n in range(1, 6):
+    if n == 3:
+        break
+    print(n)
+```
++ `1` and `2`
+- `1`, `2` and `3`
+- `1`, `2`, `4` and `5`
+> In round 3, `break` leaves the loop before the `print()` line, and no later rounds happen.
+
+? What does `break` do?
++ It leaves the loop straight away
+- It skips to the next round of the loop
+- It stops the whole program
+> `break` only ends the loop. The code after the loop still runs.
+
+? How does a `while True:` loop stop?
+- It stops by itself after the last line inside it
++ A `break` inside it runs
+- It never runs, because `True` is not a comparison
+> `while True:` would repeat forever, so you need a `break` inside an `if` to get out.

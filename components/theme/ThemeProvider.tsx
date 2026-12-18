@@ -53,6 +53,12 @@ export function ThemeProvider({
   }, []);
 
   const light = mode === "light" || (mode === "system" && systemLight);
+
+  // Keep <meta name="theme-color"> (from generateViewport) in step when the mode changes on the client.
+  useEffect(() => {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", light ? "#fff8ee" : "#12141a"));
+  }, [light]);
+
   const value = useMemo(() => ({ mode, quest, light, setMode, setQuest }), [mode, quest, light, setMode, setQuest]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

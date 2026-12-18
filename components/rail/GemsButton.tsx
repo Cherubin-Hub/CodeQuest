@@ -24,8 +24,8 @@ export function GemsButton({ gems }: { gems: number }) {
             <Gem size={18} fill="currentColor" className="absolute right-0 top-0 opacity-80" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-lg font-black">Gems</h3>
-            <p className="text-sm text-ink/90">
+            <h2 className="text-lg font-black">Gems</h2>
+            <p className="text-sm tabular-nums text-ink/90">
               You have <span className="font-extrabold text-gem">{gems}</span> gem{gems === 1 ? "" : "s"}
             </p>
             <p className="mt-1 text-xs text-muted">Earn gems by finishing lessons and daily missions.</p>

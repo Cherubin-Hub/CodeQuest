@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { FilePlus2, Lock, X } from "lucide-react";
 import CodeEditor, { languageForFile } from "./CodeEditor";
 import { cleanName, joinFiles, splitFiles, DEFAULT_FILE } from "@/lib/runner/files";
@@ -31,6 +31,7 @@ export default function MultiFileEditor({
   const [adding, setAdding] = useState(false);
   const [draftName, setDraftName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
+  const errorId = useId();
 
   const learnerFile = files.find((f) => f.name === active);
   const fixture = learnerFile ? null : fixtures.find((f) => f.name === active);
@@ -66,14 +67,14 @@ export default function MultiFileEditor({
             key={f.name}
             className={`group flex shrink-0 items-center rounded-md ${f.name === current.name ? "bg-sunken text-ink" : "text-muted hover:bg-card hover:text-ink"}`}
           >
-            <button type="button" onClick={() => setActive(f.name)} className="px-2 py-1" title={f.name}>
+            <button type="button" onClick={() => setActive(f.name)} aria-pressed={f.name === current.name} className="px-2 py-1" title={f.name}>
               {f.name}
             </button>
             {files.length > 1 && !starterNames.has(f.name) && (
               <button
                 type="button"
                 onClick={() => remove(f.name)}
-                className="mr-1 rounded p-0.5 text-faint opacity-0 hover:text-red-400 group-hover:opacity-100"
+                className="mr-1 rounded p-0.5 text-faint opacity-0 hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100"
                 aria-label={`Delete ${f.name}`}
                 title="Delete file"
               >
@@ -87,10 +88,11 @@ export default function MultiFileEditor({
             key={"fixture:" + f.name}
             type="button"
             onClick={() => setActive(f.name)}
+            aria-pressed={f.name === current.name}
             title={`${f.name} (part of the lesson, read-only)`}
             className={`flex shrink-0 items-center gap-1 rounded-md px-2 py-1 ${f.name === current.name ? "bg-sunken text-ink" : "text-faint hover:bg-card hover:text-muted"}`}
           >
-            <Lock size={11} /> {f.name}
+            <Lock size={11} aria-label="Read-only" /> {f.name}
           </button>
         ))}
         {adding ? (
@@ -112,9 +114,18 @@ export default function MultiFileEditor({
               onBlur={() => !draftName && setAdding(false)}
               placeholder={language === "nextjs" ? "app/about/page.jsx" : language === "angular" ? "app/greeting.component.ts" : language === "vue" ? "components/Badge.vue" : language === "php" ? "src/Helper.php" : language === "django" ? "models.py" : language === "aspnet" ? "Models/Todo.cs" : language === "terminal" ? "deploy.sh" : language === "powershell" ? "Report.ps1" : language === "git" ? ".gitignore" : language === "docker" ? "compose.yaml" : language === "kubernetes" ? "service.yaml" : language === "dart" ? "lib/helper.dart" : language === "flutter" ? "lib/widgets/card.dart" : language === "swift" ? "Models.swift" : language === "swiftui" ? "DetailView.swift" : language === "kotlin" ? "Models.kt" : language === "java" ? "Models.java" : language === "csharp" ? "Models.cs" : language === "go" ? "models.go" : language === "ruby" ? "models.rb" : language === "lua" ? "models.lua" : "utils.js"}
               aria-label="New file name"
+              aria-invalid={nameError ? true : undefined}
+              aria-describedby={nameError ? errorId : undefined}
+              autoComplete="off"
+              spellCheck={false}
+              autoCapitalize="none"
               className="w-44 rounded border border-line bg-sunken px-1.5 py-0.5 text-ink outline-none focus:border-primary"
             />
-            {nameError && <span className="font-sans text-[11px] text-red-300">{nameError}</span>}
+            {nameError && (
+              <span id={errorId} role="alert" className="font-sans text-[11px] text-red-300">
+                {nameError}
+              </span>
+            )}
           </form>
         ) : (
           <button

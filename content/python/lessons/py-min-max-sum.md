@@ -21,7 +21,7 @@ print(average)  # 5675.0
 
 `/` always gives a float, so the average may have lots of decimals. Tidy it with `round(average, 1)` or an f-string like `f"{average:.1f}"`.
 
-`min()` and `max()` also work on strings (alphabetical order), but `sum()` only works on numbers.
+`min()` and `max()` also work on strings (alphabetical order), but `sum()` only works on numbers. Just like with sorting, capital letters count as "smaller" than lowercase ones, so `min(["kiwi", "Plum"])` is `"Plum"`.
 === task
 `coffee_cups` holds how many cups you drank each day this week. Create:
 
@@ -39,7 +39,7 @@ Total: 20
 Average: 2.9
 ```
 === hint
-`average = total / len(coffee_cups)` and `print(f"Average: {average:.1f}")`.
+The average is the total divided by the number of days, and `len()` gives you that number. Keep `average` unrounded, and do the rounding only when you print it, with `:.1f` inside the f-string.
 === starter
 coffee_cups = [2, 3, 1, 4, 2, 5, 3]
 
@@ -58,6 +58,29 @@ print(f"Total: {total}")
 print(f"Average: {average:.1f}")
 === tests
 output | Prints the four stats | Lowest: 1\nHighest: 5\nTotal: 20\nAverage: 2.9
-code | Uses min(), max() and sum() | /\bmin\s*\([\s\S]*\bmax\s*\([\s\S]*\bsum\s*\(/
+code | Uses min(), max() and sum() | /^(?=[\s\S]*\bmin\s*\()(?=[\s\S]*\bmax\s*\()(?=[\s\S]*\bsum\s*\()/
 expr | lowest, highest and total are right | lowest == 1 and highest == 5 and total == 20
-expr | average is total / len (unrounded) | abs(average - 20 / 7) < 1e-9
+expr | average is the total divided by the number of days (not rounded) | abs(average - 20 / 7) < 1e-9
+=== quiz
+? What does this print?
+```python
+tips = [3, 7, 5]
+print(sum(tips) / len(tips))
+```
+- `5`
++ `5.0`
+- `15`
+- `3`
+> `sum(tips)` is 15 and `len(tips)` is 3. `/` always gives a float, so the answer is `5.0`.
+
+? What does `max(["fig", "apple", "date"])` give?
++ `"fig"`
+- `"apple"`
+- `"date"`
+> For strings, `max()` picks the one that comes last in alphabetical order, not the longest one.
+
+? Which of these lines causes an error?
+- `min([4, 9, 2])`
+- `max(["cat", "dog"])`
++ `sum(["cat", "dog"])`
+> `sum()` can only add up numbers. `min()` and `max()` work with strings too.

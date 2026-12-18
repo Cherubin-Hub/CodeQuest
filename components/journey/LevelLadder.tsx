@@ -55,7 +55,7 @@ function LevelCard({ level, index }: { level: LevelView; index: number }) {
           <p className="truncate text-[15px] font-black leading-tight">{level.title}</p>
         </div>
       </div>
-      {!comingSoon && <p className="mt-2 text-[13px] font-extrabold">{level.totalLessons} lessons in this level</p>}
+      {!comingSoon && <p className="mt-2 text-[13px] font-extrabold tabular-nums">{level.totalLessons} lessons in this level</p>}
       <p className="mt-1 text-[12px] font-bold text-muted">{note}</p>
       {!comingSoon && (
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
@@ -71,7 +71,7 @@ function LevelCard({ level, index }: { level: LevelView; index: number }) {
             }`}
             title={project.title}
           >
-            🏆 {projectDone ? "Project passed" : "Start final project"}
+            <span aria-hidden>🏆</span> {projectDone ? "Project passed" : "Start final project"}
           </Link>
         ) : (
           <p className="truncate rounded-[10px] bg-sunken px-2 py-1.5 text-[12px] font-bold text-faint" title={project?.title}>

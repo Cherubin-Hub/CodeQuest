@@ -20,6 +20,8 @@ print(add_snack("Apple"))     # False
 ```
 
 The **early return** stops the function as soon as we know the answer, so the `append` only runs for brand-new items. Returning `True`/`False` lets the caller decide what message to show.
+
+Remember from Lists Basics: changing a list's items inside a function (here with `.append()`) changes the original list, so everyone sees the new habit.
 === task
 Below the `# Step 2` comment:
 
@@ -36,7 +38,7 @@ False
 Tracking 4 habits
 ```
 === hint
-Start with `if name in habits: return False`, then `habits.append(name)` and `return True`.
+Do the `in` check first and return `False` straight away if the habit is already there. Only after that check, add the name to the list and return `True`.
 === starter
 # Habit Tracker
 habits = ["Drink water", "Read 10 pages", "Stretch"]

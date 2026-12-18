@@ -35,7 +35,7 @@ Then print `coins + 30`, `bonus * 2` and `floors`, each on its own line. Expecte
 3
 ```
 === hint
-`coins = int(coins_text)`, `bonus = float(bonus_text)`, `floors = int(height)`.
+Whole-number text needs `int()`, decimal text needs `float()`. For `floors`, `int()` on `height` cuts the decimals off, which is just what you want here.
 === starter
 coins_text = "120"
 bonus_text = "2.5"
@@ -58,5 +58,30 @@ print(floors)
 expr | coins is the int 120 | coins == 120 and type(coins) is int
 expr | bonus is the float 2.5 | bonus == 2.5 and type(bonus) is float
 expr | floors is the int 3 | floors == 3 and type(floors) is int
-code | Converts with int() and float() | /int\s*\(\s*coins_text/
+code | Converts coins_text with int() | /int\s*\(\s*coins_text/
 output | Prints 150, 5.0 and 3 | 150\n5.0\n3
+=== quiz
+? What does this print?
+```python
+print(int(7.9))
+```
++ `7`
+- `8`
+- `7.9`
+> `int()` cuts off the decimals. It never rounds up.
+
+? What does this print?
+```python
+cups = "3"
+print(int(cups) + 2)
+```
++ `5`
+- `32`
+- An error, because `cups` is text
+> `int(cups)` turns the text `"3"` into the number `3` first, so the addition works.
+
+? What happens when Python runs `int("4.5")`?
+- You get `4`
+- You get `5`
++ The program stops with a `ValueError`
+> The text must look like a whole number for `int()`. Use `float("4.5")` for decimal text.

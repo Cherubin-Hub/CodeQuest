@@ -33,7 +33,7 @@ Total slices: 21
 Pizzas to order: 3
 ```
 === hint
-`pizzas = total_slices // SLICES_PER_PIZZA`, then `if total_slices % SLICES_PER_PIZZA > 0:` and `pizzas += 1`.
+`//` by `SLICES_PER_PIZZA` gives the full pizzas. Then use `%` to find the leftover slices: if there are more than 0, add 1 to `pizzas`. The example in the theory has the same shape.
 === starter
 # Pizza Party Planner
 guests = 7

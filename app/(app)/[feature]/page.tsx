@@ -22,7 +22,9 @@ export default async function ComingSoonPage({ params }: PageProps<"/[feature]">
 
   return (
     <div className="rounded-xl border border-line bg-card p-8 text-center">
-      <div className="text-5xl">{f.icon}</div>
+      <div className="text-5xl" aria-hidden>
+        {f.icon}
+      </div>
       <h1 className="mt-3 text-2xl font-black">{f.title}</h1>
       <p className="mx-auto mt-2 max-w-sm text-muted">{f.blurb}</p>
       <div className="mt-6 flex items-center justify-center gap-3">

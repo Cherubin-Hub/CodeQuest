@@ -6,12 +6,19 @@ def greet():
 greet()
 ```
 
+## pass
+```python
+def plan():
+    pass                    # do nothing: holds the spot for code
+```
+
 ## Parameters and return
 ```python
-def add(a, b):
+def add(a, b):              # a and b are parameters
     return a + b
 
-result = add(2, 3)          # 5
+result = add(2, 3)          # 2 and 3 are arguments; result is 5
+# no return  ->  the function gives back None
 ```
 
 ## Default arguments
@@ -34,6 +41,8 @@ def score(p):
     total = p + bonus       # local: only inside score()
     return total
 # Prefer returning values over the global keyword
+# Lists are special: changing a list's items in a function
+# changes the original list
 ```
 
 ## Early return
@@ -42,4 +51,13 @@ def check(age):
     if age < 0:
         return "invalid"    # stops here
     return "ok"
+```
+
+## Search a loop, return early
+```python
+def has_vowel(word):
+    for ch in word:
+        if ch in "aeiou":
+            return True     # found: stop searching
+    return False            # after the loop: nothing found
 ```

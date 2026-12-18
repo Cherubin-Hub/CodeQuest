@@ -38,12 +38,11 @@ The starter already prints `letter_grade(85)`, so the output should be:
 B
 ```
 === hint
-Start with the highest grade: `if score >= 90: return "A"`, then use `elif` for the others and `else` for `"F"`.
+Check the highest grade first: `if score >= ___:` returns `"A"`. Then use `elif` for B, C and D, and `else` for `"F"`. Each branch needs its own `return`.
 === starter
 # Grade Report - Step 1: turn a score into a letter
 def letter_grade(score):
-    # Your code here
-    pass
+    pass  # placeholder: replace this with your code
 
 
 print(letter_grade(85))

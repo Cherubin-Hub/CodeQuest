@@ -23,7 +23,7 @@ Later steps will build on these variables, so pick the names exactly as the task
 Welcome to the pizza party! Guests: 7
 ```
 === hint
-`print(f"Welcome to the pizza party! Guests: {guests}")`
+Write the two assignments first. Then copy the welcome text into an f-string and swap the `7` for `guests` in braces.
 === starter
 # Pizza Party Planner
 # Step 1: create guests and slices_per_person, then print the welcome

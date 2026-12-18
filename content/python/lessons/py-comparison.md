@@ -36,7 +36,7 @@ Expected output:
 True False
 ```
 === hint
-`can_ride = height >= min_height`
+Store a comparison in each variable, like `can_ride = height ___ min_height`. To compare `ticket` with `"gold"`, use two equals signs.
 === starter
 height = 132
 min_height = 120
@@ -52,6 +52,30 @@ print(can_ride, is_vip)
 === tests
 expr | can_ride is True | can_ride is True
 expr | is_vip is False | is_vip is False
-code | Uses >= and == | />=[\s\S]*==|==[\s\S]*>=/
-nocode | Doesn't hard-code booleans | /(can_ride|is_vip)\s*=\s*(True|False)\b/
+code | Uses >= (or <=) and == | /(>=|<=)[\s\S]*==|==[\s\S]*(>=|<=)/
+nocode | Calculates the answers instead of typing True or False | /(can_ride|is_vip)\s*=\s*(True|False)\b/
 output | Prints both results | True False
+=== quiz
+? What does this print?
+```python
+print(7 != 7)
+```
++ `False`
+- `True`
+- `7`
+> `!=` asks "are these different?". 7 and 7 are the same, so the answer is `False`.
+
+? Which line *checks* whether `lives` is equal to `0`?
+- `lives = 0`
++ `lives == 0`
+- `lives =! 0`
+> A single `=` stores a value. A double `==` compares two values and gives `True` or `False`.
+
+? What does this print?
+```python
+print("Owl" == "owl")
+```
+- `True`
++ `False`
+- An error
+> Capital letters count when comparing strings, so `"Owl"` and `"owl"` are not equal.

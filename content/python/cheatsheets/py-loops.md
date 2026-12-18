@@ -34,6 +34,20 @@ for n in range(1, 11):
         count += 1
 ```
 
+## Building text
+```python
+line = ""                   # start empty
+for i in range(3):
+    line += "*"             # line is now "***"
+print("top" + "\n" + "end")  # "\n" starts a new line
+```
+
+## pass
+```python
+for n in range(5):
+    pass                    # do nothing: holds the spot for code
+```
+
 ## Nested loops
 ```python
 for row in range(1, 4):

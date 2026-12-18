@@ -34,7 +34,7 @@ Expected output:
 <class 'NoneType'>
 ```
 === hint
-`print(type(level))` and repeat for the others.
+`type()` finds the type, and `print()` shows it, so one goes inside the other. You need five lines, in the order the task lists.
 === starter
 level = 7
 speed = 2.5
@@ -60,3 +60,28 @@ code | Uses type() | /type\s*\(/
 nocode | Does not print the class names as text | /["']<class/
 expr | Variables keep their values | level == 7 and speed == 2.5 and name == "Pixel" and alive is True and pet is None
 output | Prints all five types | <class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'NoneType'>
+=== quiz
+? What does this print?
+```python
+print(type("42"))
+```
++ `<class 'str'>`
+- `<class 'int'>`
+- `42`
+> The quotes make `"42"` text, even though it looks like a number.
+
+? What does this print?
+```python
+print(type(3.0))
+```
+- `<class 'int'>`
++ `<class 'float'>`
+- `<class 'str'>`
+> A number with a decimal point is a float, even when the decimals are zero.
+
+? Which of these values is a boolean?
+- `"True"`
++ `False`
+- `0`
+- `None`
+> `True` and `False` without quotes are booleans. `"True"` in quotes is a string, and `None` has its own type.

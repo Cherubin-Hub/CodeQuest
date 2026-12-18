@@ -1,10 +1,11 @@
 "use client";
 
 import { LearningLink as Link } from "@/components/ui/LearningLink";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { Markdown } from "@/components/ui/Markdown";
 import { RoadMap, popoverPosition } from "@/components/journey/RoadMap";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 import type { ChapterView, LessonSummary } from "@/lib/types";
 
 type Current = { chapterId: string; lesson: LessonSummary } | null;
@@ -37,7 +38,8 @@ export function QuestRoad({
   useEffect(() => {
     // Resume where the learner left off, like a game.
     const el = currentRef.current;
-    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.75) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.75) el.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" });
   }, []);
 
   const toggle = (id: string) =>
@@ -60,17 +62,17 @@ export function QuestRoad({
             <div className="h-2.5 w-full max-w-[220px] overflow-hidden rounded-full bg-[rgb(58_38_0/0.18)]">
               <i className="qr-fill block h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
             </div>
-            <span className="shrink-0 text-[13px] font-extrabold">
+            <span className="shrink-0 text-[13px] font-extrabold tabular-nums">
               {completed} of {total} lessons
             </span>
           </div>
         </div>
         {current ? (
           <Link href={`/lesson/${current.lesson.slug}`} className="btn3d white relative z-[1] shrink-0 px-5 py-[11px] text-sm">
-            CONTINUE ▸
+            CONTINUE <span aria-hidden>▸</span>
           </Link>
         ) : (
-          <span className="relative z-[1] shrink-0 rounded-[14px] bg-white/70 px-4 py-[11px] text-sm font-black">DONE ✓</span>
+          <span className="relative z-[1] shrink-0 rounded-[14px] bg-white/70 px-4 py-[11px] text-sm font-black">DONE <span aria-hidden>✓</span></span>
         )}
       </section>
 
@@ -114,6 +116,7 @@ function Chapter({
   const now = chapter.lessons.some((l) => l.status === "current");
   const locked = !done && !now && chapter.completed === 0;
   const [picked, setPicked] = useState<number | null>(null);
+  const roadId = useId();
 
   useEffect(() => {
     if (picked === null) return;
@@ -146,40 +149,59 @@ function Chapter({
   return (
     <>
       <div className={`qr-rise mt-[34px] mb-2.5 flex items-center gap-3.5 rounded-[18px] border-2 bg-card px-[18px] py-3.5 ${isProject ? "border-amber/70" : "border-line"}`} style={delay(Math.min(index + 1, 8))}>
-        <button type="button" onClick={onToggle} aria-expanded={open} className="flex min-w-0 flex-1 items-center gap-3.5 text-left">
-          <span className="qr-num grid h-11 w-11 shrink-0 place-items-center rounded-[14px] text-lg font-black" style={badge as React.CSSProperties}>
-            {isProject ? "🏆" : done ? "✓" : locked ? "🔒" : chapter.position}
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[17px] font-black">
-              {isProject ? chapter.title : `Chapter ${chapter.position} · ${chapter.title}`}
+        <h2 className="flex min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={open ? roadId : undefined}
+            className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
+          >
+            <span className="qr-num grid h-11 w-11 shrink-0 place-items-center rounded-[14px] text-lg font-black" style={badge as React.CSSProperties} aria-hidden>
+              {isProject ? "🏆" : done ? "✓" : locked ? "🔒" : chapter.position}
             </span>
-            <span className="mt-0.5 block text-[13px] text-muted">
-              {chapter.completed} of {total} lessons · {note}
+            <span className="min-w-0">
+              <span className="block truncate text-[17px] font-black">
+                {isProject ? chapter.title : `Chapter ${chapter.position} · ${chapter.title}`}
+              </span>
+              <span className="mt-0.5 block text-[13px] tabular-nums text-muted">
+                {chapter.completed} of {total} lessons · {note}
+              </span>
             </span>
-          </span>
-        </button>
+          </button>
+        </h2>
         {chapter.cheat_sheet_md && !locked ? (
           <button
             type="button"
             onClick={onSheet}
+            aria-label={`Cheat sheet: ${chapter.title}`}
+            aria-haspopup="dialog"
             className="ml-auto shrink-0 rounded-xl border-2 border-line px-3 py-2 text-[13px] text-muted hover:border-faint hover:text-ink"
           >
-            📖 <span className="hidden sm:inline">Cheat sheet</span>
+            <span aria-hidden>📖</span> <span className="hidden sm:inline">Cheat sheet</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={open ? roadId : undefined}
             className="ml-auto shrink-0 rounded-xl border-2 border-line px-3 py-2 text-[13px] text-muted hover:border-faint hover:text-ink"
           >
-            {open ? "Hide" : "👀 Preview"}
+            {open ? (
+              "Hide"
+            ) : (
+              <>
+                <span aria-hidden>👀</span> Preview
+              </>
+            )}
           </button>
         )}
       </div>
 
       {open && total > 0 && (
         <RoadMap
+          id={roadId}
           ref={now ? currentRef : undefined}
           nodes={chapter.lessons.map((l) => ({ key: l.id, title: l.title, status: l.status, chest: l.kind === "mastery", trophy: l.kind === "project" }))}
           onPick={(i) => setPicked(picked === i ? null : i)}
@@ -197,8 +219,11 @@ function Chapter({
 function LessonPopover({ lesson, style, onClose }: { lesson: LessonSummary; style: React.CSSProperties; onClose: () => void }) {
   const locked = lesson.status === "locked";
   const done = lesson.status === "completed";
+  // Non-modal: Escape closes and focus goes back to the road stop.
+  const popover = useDialogFocus<HTMLDivElement>(onClose, { trap: false });
   return (
     <div
+      ref={popover}
       role="dialog"
       aria-label={lesson.title}
       onClick={(e) => e.stopPropagation()}
@@ -211,7 +236,7 @@ function LessonPopover({ lesson, style, onClose }: { lesson: LessonSummary; styl
       <span className="inline-block rounded-full bg-gem/20 px-2.5 py-[3px] text-[11px] font-extrabold text-gem">
         {lesson.kind === "project" ? "🏆 FINAL PROJECT" : lesson.kind === "mastery" ? "MASTERY CHALLENGE" : "THEORY + PRACTICE"}
       </span>
-      <h4 className="mb-1 mt-2 pr-4 text-base font-black">{lesson.title}</h4>
+      <h2 className="mb-1 mt-2 pr-4 text-base font-black">{lesson.title}</h2>
       <p className="mb-3 text-[13px] text-muted">
         {lesson.kind === "project"
           ? locked
@@ -237,23 +262,26 @@ function LessonPopover({ lesson, style, onClose }: { lesson: LessonSummary; styl
 }
 
 function CheatSheet({ chapter, onClose }: { chapter: ChapterView; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  // Escape closes, Tab stays inside, focus returns to the Cheat sheet button.
+  const dialog = useDialogFocus<HTMLDivElement>(onClose);
+  const titleId = useId();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div
-        className="animate-pop max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-[22px] border-2 border-line bg-card p-6"
+        ref={dialog}
+        className="animate-pop max-h-[80vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[22px] border-2 border-line bg-card p-6"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="Cheat sheet"
+        aria-modal="true"
+        aria-labelledby={titleId}
       >
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Cheat sheet</p>
-            <h2 className="text-xl font-black">{chapter.title}</h2>
+            <h2 id={titleId} className="text-xl font-black">
+              <span className="sr-only">Cheat sheet: </span>
+              {chapter.title}
+            </h2>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-2 hover:bg-card-2" aria-label="Close">
             <X size={18} />

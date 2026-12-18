@@ -35,7 +35,7 @@ Expected output:
 4 8 12 16
 ```
 === hint
-Outer loop `for row in range(1, 5)`, inner loop `for col in range(1, 5)` printing `row * col` with `end=" "`, then `print()` after the inner loop.
+The outer loop walks through the rows and the inner loop through the columns, both from 1 to 4. Inside the inner loop, print the product with `end=" "`. After the inner loop (one indent less), an empty `print()` ends the row.
 === starter
 # Build the 4 x 4 multiplication grid
 # Your code here
@@ -49,3 +49,33 @@ for row in range(1, 5):
 code | Uses two for loops | /for[\s\S]*for/
 code | Multiplies row by col | /\*/
 output | Prints the grid | 1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16
+=== quiz
+? How many lines does this print?
+```python
+for a in range(2):
+    for b in range(3):
+        print(a, b)
+```
+- 2
+- 3
+- 5
++ 6
+> The inner loop runs all 3 rounds for each of the 2 outer rounds: 2 × 3 = 6 prints.
+
+? What does this print?
+```python
+for row in range(2):
+    for col in range(3):
+        print("*", end="")
+    print()
+```
++ Two lines, each `***`
+- One line: `******`
+- Three lines, each `**`
+> Each outer round prints 3 stars on one line, then the empty `print()` moves to a new line.
+
+? Why is there an empty `print()` after the inner loop in a grid?
++ To finish the current row and move to the next line
+- To print a blank line between the rows
+- To end the outer loop
+> The inner prints use `end`, so they stay on one line. The empty `print()` adds the newline that ends the row.

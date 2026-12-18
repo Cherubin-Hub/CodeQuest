@@ -41,7 +41,7 @@ Leo made the honor roll!
 Ava: average 69.0, grade D
 ```
 === hint
-Inside `report`, after the first `print`: `if avg >= 90:` then `print(f"{name} made the honor roll!")`.
+Inside `report`, below the first `print`, add an `if` that compares `avg` with `90` using `>=`. Indent the honor roll `print` under it, and add the Ava call at the very bottom.
 === starter
 # Grade Report - Step 1: turn a score into a letter
 def letter_grade(score):
@@ -106,7 +106,7 @@ report("Mia", 88, 92, 79)
 report("Leo", 95, 91, 98)
 report("Ava", 72, 65, 70)
 === tests
-code | Checks for an average of 90 or more | /avg\s*>=\s*90|90\s*<=/
+code | Checks for an average of 90 or more | /\bavg\s*>=\s*90\b|\b90\s*<=\s*avg\b/
 includes | Leo makes the honor roll | Leo made the honor roll!
 code | Calls report for Ava | /report\s*\(\s*["']Ava["']\s*,\s*72\s*,\s*65\s*,\s*70\s*\)/
 output | Prints the full grade report | Mia: average 86.3, grade B\nLeo: average 94.7, grade A\nLeo made the honor roll!\nAva: average 69.0, grade D

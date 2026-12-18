@@ -22,7 +22,7 @@ print(levels[::-1])  # the whole list backwards
 | `[::-1]` | reversed copy |
 | `[:]` | a full copy |
 
-`backup = levels[:]` makes a real copy: changing `backup` later won't touch `levels`. Writing `backup = levels` would only give the same list a second name.
+Every slice is a **copy**, a brand-new list, so `backup = levels[:]` gives you a separate list: changing `backup` later won't touch `levels`.
 === task
 Using the `playlist` list, create:
 
@@ -41,7 +41,7 @@ Then print `first_three`, `last_two`, `every_other` and `backwards`, one per lin
 ['Bonus', 'Credits', 'Victory', 'Boss', 'Battle', 'Intro']
 ```
 === hint
-`playlist[:3]`, `playlist[-2:]`, `playlist[::2]`, `playlist[::-1]` and `playlist[:]`.
+Leave a number out to use its default: no start means "from the beginning", no stop means "to the end". For the last two songs, start at a negative index. The third number is the step, `playlist[::___]`, and a negative step walks backwards.
 === starter
 playlist = ["Intro", "Battle", "Boss", "Victory", "Credits", "Bonus"]
 
@@ -61,7 +61,37 @@ print(every_other)
 print(backwards)
 === tests
 output | Prints the four slices | ['Intro', 'Battle', 'Boss']\n['Credits', 'Bonus']\n['Intro', 'Boss', 'Credits']\n['Bonus', 'Credits', 'Victory', 'Boss', 'Battle', 'Intro']
-code | Uses a negative index in a slice | /\[\s*-\s*\d+\s*:\s*\]/
+code | Uses a negative index in a slice | /\[\s*-\s*\d+\s*:/
 code | Uses a step of -1 | /::\s*-\s*1\s*\]/
 expr | backup is an equal but separate copy | backup == playlist and backup is not playlist
 expr | playlist itself is unchanged | playlist == ["Intro", "Battle", "Boss", "Victory", "Credits", "Bonus"]
+=== quiz
+? What does this print?
+```python
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+print(days[1:3])
+```
+- `['Mon', 'Tue', 'Wed']`
+- `['Tue', 'Wed', 'Thu']`
++ `['Tue', 'Wed']`
+- `['Mon', 'Tue']`
+> The slice starts at index 1 (`"Tue"`) and stops just before index 3, so `"Thu"` is not included.
+
+? Which slice gives the last 3 items of a list called `trail`?
+- `trail[3:]`
++ `trail[-3:]`
+- `trail[:-3]`
+- `trail[:3]`
+> A negative start counts from the end, and leaving out the stop goes all the way to the end. `trail[:3]` would give the first three.
+
+? What does this print?
+```python
+seeds = ["basil", "mint"]
+spare = seeds[:]
+spare.append("sage")
+print(seeds)
+```
++ `['basil', 'mint']`
+- `['basil', 'mint', 'sage']`
+- `['sage']`
+> `seeds[:]` makes a copy, a separate new list. Adding to the copy leaves the original list alone.

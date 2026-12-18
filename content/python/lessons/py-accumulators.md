@@ -22,38 +22,86 @@ for n in range(1, 31):
 print(lucky)      # 4 (7, 14, 21, 28)
 ```
 
-Common starting values: `0` for sums and counts, `1` for products.
+Text can be an accumulator too. Start with an empty string `""` and use `+=` to glue more text onto its end. Inside a string, `"\n"` is the **newline character**: when printed, it starts a new line.
+
+```python
+trail = ""
+for step in range(3):
+    trail += "#"
+print(trail)                     # ###
+print("Start" + "\n" + "Finish")  # Start, then Finish on the next line
+```
+
+Common starting values: `0` for sums and counts, `1` for products, `""` for text.
 === task
 A coffee shop sells cups priced from `1` to `12` coins (one cup of each price). Loop over `range(1, 13)` and:
 
 - add every price to `total`
 - count how many prices are **odd** in `odd_count`
+- for every odd price, add one `"*"` to the string `stars`
 
 Then print:
 
 ```
 Total: 78
 Odd prices: 6
+Stars: ******
 ```
 === hint
-Start both at 0 before the loop. Inside: `total += price`, and `if price % 2 == 1: odd_count += 1`.
+All three accumulators already start before the loop. Inside it, add `price` to `total` every round. Only when the price is odd (`price % 2 == 1`), add 1 to `odd_count` and `"*"` to `stars`.
 === starter
 total = 0
 odd_count = 0
+stars = ""
 # Your code here
 
 === solution
 total = 0
 odd_count = 0
+stars = ""
 for price in range(1, 13):
     total += price
     if price % 2 == 1:
         odd_count += 1
+        stars += "*"
 print(f"Total: {total}")
 print(f"Odd prices: {odd_count}")
+print(f"Stars: {stars}")
 === tests
 code | Uses a for loop | /\bfor\b/
-code | Uses += to accumulate | /\+=/
+code | Adds to the accumulators inside the loop | /\+=|\b(\w+)\s*=\s*\1\s*\+/
 expr | total is 78 | total == 78
 expr | odd_count is 6 | odd_count == 6
-output | Prints both results | Total: 78\nOdd prices: 6
+expr | stars is six stars | stars == "******"
+output | Prints all three results | Total: 78\nOdd prices: 6\nStars: ******
+=== quiz
+? What does this print?
+```python
+total = 0
+for n in range(1, 4):
+    total += n
+print(total)
+```
+- `3`
++ `6`
+- `10`
+- `0`
+> The loop adds 1, 2 and 3 (the stop value 4 isn't included), so `total` ends at 6.
+
+? What does this print?
+```python
+line = ""
+for i in range(3):
+    line += "*"
+print(line)
+```
+- `*`
++ `***`
+- `****`
+> The loop runs 3 times, and each round glues one more `*` onto the end of `line`.
+
+? Where should you write `total = 0` for a running total?
++ Before the loop
+- Inside the loop, as its first line
+- After the loop
+> Inside the loop, `total` would be reset to 0 every round. Create it once, before the loop starts.

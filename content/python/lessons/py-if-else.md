@@ -37,7 +37,7 @@ Expected output:
 Time to rest and recharge.
 ```
 === hint
-Start with `if energy >= 50:` and indent the `print()` lines under each branch.
+Compare `energy` with `50` using `>=`. End the `if` and `else` lines with a colon, and indent each `print()` under its branch.
 === starter
 energy = 35
 
@@ -54,3 +54,30 @@ code | Uses an if statement | /\bif\b[^\n]*:/
 code | Uses an else branch | /\belse\s*:/
 code | Indents the branch code | /:\s*\n[ \t]+print/
 output | Prints the rest message | Time to rest and recharge.
+=== quiz
+? What does this print?
+```python
+gold = 80
+if gold >= 100:
+    print("Buy the sword")
+else:
+    print("Save up")
+```
+- `Buy the sword`
++ `Save up`
+- `Buy the sword` and then `Save up`
+> 80 is not 100 or more, so the condition is `False`. Only the `else` branch runs.
+
+? How does Python know which lines belong inside the `if`?
+- There is a blank line after them
++ They are indented under the `if` line
+- They are wrapped in brackets
+- Every line after the `if` belongs to it until the program ends
+> Indented lines belong to the branch. A line back at the left edge is outside it.
+
+? Which `if` line is written correctly?
+- `if coins >= 100`
++ `if coins >= 100:`
+- `if coins = 100:`
+- `if coins => 100:`
+> The line needs a real comparison (`>=`, `==` and so on) and must end with a colon. A single `=` stores a value, it doesn't compare.

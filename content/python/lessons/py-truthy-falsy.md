@@ -24,7 +24,7 @@ Values that act like `False` are called **falsy**. The main ones are:
 
 Everything else is **truthy**: any non-zero number (even `-1`), and any non-empty string (even `" "` or `"False"`!).
 
-This lets you ask short questions like `bool(nickname)` - "did the player type a nickname at all?" You'll use this a lot with `if` soon.
+This lets you ask short questions like `bool(nickname)`: "is there a nickname at all, or is it empty?" Very soon you'll learn `if`, which runs code only when something is true. Then you'll write `if nickname:` and Python will check whether `nickname` is truthy for you.
 === task
 Use `bool()` to check each given value:
 
@@ -61,5 +61,30 @@ print(has_nickname, has_coins, has_pet, has_message)
 code | Uses bool() | /bool\s*\(/
 expr | Falsy values give False | has_nickname is False and has_pet is False
 expr | Truthy values give True | has_coins is True and has_message is True
-nocode | Doesn't hard-code booleans | /has_\w+\s*=\s*(True|False)\b/
+nocode | Calculates the answers instead of typing True or False | /has_\w+\s*=\s*(True|False)\b/
 output | Prints the four results | False True False True
+=== quiz
+? Which of these values is falsy?
+- `-1`
+- `"0"`
++ `0`
+- `" "`
+> Only zero is falsy among numbers. `"0"` and `" "` are non-empty strings, so they're truthy.
+
+? What does this print?
+```python
+print(bool("False"))
+```
++ `True`
+- `False`
+- An error
+> `"False"` is a non-empty string, and any non-empty string is truthy, whatever it says.
+
+? What does this print?
+```python
+print(bool(0.0), bool(3.5))
+```
+- `True True`
++ `False True`
+- `False False`
+> `0.0` is zero, so it's falsy. Any other number, like `3.5`, is truthy.

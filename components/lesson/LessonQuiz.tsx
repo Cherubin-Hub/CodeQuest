@@ -102,10 +102,10 @@ export function LessonQuiz({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-3 border-b border-line bg-panel px-4 py-2">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-muted">
+        <span className="text-xs font-extrabold uppercase tabular-nums tracking-wider text-muted">
           Question {step + 1} of {quiz.length}
         </span>
-        <div className="flex flex-1 gap-1">
+        <div className="flex flex-1 gap-1" aria-hidden>
           {quiz.map((_, i) => (
             <span key={i} className={`h-1.5 flex-1 rounded-full ${i < step ? "bg-success" : i === step ? "bg-primary" : "bg-line"}`} />
           ))}

@@ -39,7 +39,7 @@ Mia: average 86.3, grade B
 Leo: average 94.7, grade A
 ```
 === hint
-Inside `report`: `avg = average(a, b, c)`, `grade = letter_grade(avg)`, then `print(f"{name}: average {avg}, grade {grade}")`.
+Inside `report`, store the result of `average(a, b, c)` in a variable first, then pass that variable to `letter_grade()`. Print with an f-string shaped like `f"{name}: average {___}, grade {___}"`.
 === starter
 # Grade Report - Step 1: turn a score into a letter
 def letter_grade(score):
@@ -96,6 +96,6 @@ report("Mia", 88, 92, 79)
 report("Leo", 95, 91, 98)
 === tests
 code | Defines report(name, a, b, c) | /def\s+report\s*\(\s*name\s*,\s*a\s*,\s*b\s*,\s*c\s*\)/
-code | report() reuses average() and letter_grade() | /average\s*\(\s*a\s*,\s*b\s*,\s*c\s*\)[\s\S]*letter_grade\s*\(/
+code | report() reuses average() and letter_grade() | /def\s+report[\s\S]*(average\s*\([\s\S]*letter_grade\s*\(|letter_grade\s*\(\s*average\s*\()/
 expr | Earlier functions still work | average(60, 61, 62) == 61.0 and letter_grade(average(60, 61, 62)) == "D"
 output | Prints both report lines | Mia: average 86.3, grade B\nLeo: average 94.7, grade A

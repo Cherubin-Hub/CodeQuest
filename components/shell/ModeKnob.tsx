@@ -9,12 +9,13 @@ export function ModeKnob() {
     <button
       type="button"
       className="mode-knob"
+      // A toggle keeps one name; aria-pressed carries the state ("Light mode, pressed").
       aria-pressed={light}
-      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label="Light mode"
       title={light ? "Dark mode" : "Light mode"}
       onClick={() => setMode(light ? "dark" : "light")}
     >
-      <span />
+      <span aria-hidden />
     </button>
   );
 }

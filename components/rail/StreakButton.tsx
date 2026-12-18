@@ -42,9 +42,9 @@ export function StreakButton({
           <div className="bg-amber px-4 pb-4 pt-4 text-white">
             <div className="flex items-start gap-3">
               <div className="flex-1">
-                <h3 className="text-lg font-black">
+                <h2 className="text-lg font-black">
                   {streak} day{streak === 1 ? "" : "s"} streak
-                </h3>
+                </h2>
                 <p className="mt-0.5 text-sm text-white/90">{message}</p>
               </div>
               <Flame size={40} fill="#f97316" className="shrink-0 text-[#f97316] drop-shadow" aria-hidden />
@@ -58,7 +58,6 @@ export function StreakButton({
                   </span>
                   <span
                     title={d.date}
-                    aria-label={`${d.date}${d.active ? ": practiced" : ""}`}
                     className={`flex h-8 w-8 items-center justify-center rounded-full ${
                       d.active
                         ? "bg-streak text-white"
@@ -70,6 +69,10 @@ export function StreakButton({
                     }`}
                   >
                     {d.active && <Check size={16} strokeWidth={3.5} />}
+                    <span className="sr-only">
+                      {d.date}
+                      {d.active ? ": practiced" : d.isToday ? ": today" : ""}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -94,7 +97,7 @@ export function StreakButton({
                     style={{ width: `${Math.round((streak / nextGoal) * 100)}%` }}
                   />
                 </div>
-                <span className="text-xs font-bold text-muted">
+                <span className="text-xs font-bold tabular-nums text-muted">
                   {streak}/{nextGoal}
                 </span>
               </div>

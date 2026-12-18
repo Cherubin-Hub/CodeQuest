@@ -3,7 +3,7 @@ title: Recap: Validation
 kind: mastery
 ---
 === theory
-Recap time! You can define functions with `def`, take parameters, `return` results and return early when a check fails. Combine that with `len()`, `in`, and a `for` loop over characters, and you can check whether a value follows a set of rules — exactly what sign-up forms do.
+Recap time! You can define functions with `def`, take parameters, `return` results and return early when a check fails. You can also search a loop: return `True` as soon as you find a match, and `return False` after the loop. Combine that with `len()` and `in`, and you can check whether a value follows a set of rules — exactly what sign-up forms do.
 === task
 Write `valid_username(name)` that returns `True` only if **all** these rules hold, otherwise `False`:
 
@@ -24,17 +24,17 @@ False
 False
 ```
 === hint
-`if not 4 <= len(name) <= 12: return False`, then `if " " in name: return False`. Loop `for ch in name:` and `return True` as soon as `ch in "0123456789"`. After the loop, `return False`.
+Handle the failing rules first, each with its own `return False`. A name is too short **or** too long when `len(name)` is below `4` or above `12`. Then search the characters for a digit, the same way `has_vowel` searched for vowels in Returning Early.
 === starter
 def valid_username(name):
-    pass
+    pass  # placeholder: replace this with your code
 
 
 # Your code here
 
 === solution
 def valid_username(name):
-    if not 4 <= len(name) <= 12:
+    if len(name) < 4 or len(name) > 12:
         return False
     if " " in name:
         return False

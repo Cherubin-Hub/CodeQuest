@@ -24,7 +24,7 @@ export function EnergyButton({ boosts }: { boosts: number }) {
     >
       {(close) => (
         <>
-          <h3 className="text-lg font-black">Energy</h3>
+          <h2 className="text-lg font-black">Energy</h2>
           <div className="mt-2 flex justify-center gap-1.5 text-primary" aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => (
               <Zap key={i} size={16} fill="currentColor" />

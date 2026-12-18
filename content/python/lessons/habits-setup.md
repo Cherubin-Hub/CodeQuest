@@ -4,7 +4,7 @@ kind: theory_practice
 xp: 15
 ---
 === theory
-Welcome to your next project: a **Habit Tracker**! Over five steps you'll build a little app that stores daily habits, checks them off, tracks a weekly streak and prints a tidy report, all with plain lists and functions.
+Welcome to your next project: a **Habit Tracker**! Over five steps you'll build a little app that stores daily habits, checks them off, finds your best day of the week and prints a tidy report, all with plain lists and functions.
 
 Every tracker starts with something to track. A list of strings is perfect:
 
@@ -27,7 +27,7 @@ The function reads the global list, so if the list grows later, the function aut
 Tracking 3 habits
 ```
 === hint
-`return len(habits)` inside the function, then `print(f"Tracking {count_habits()} habits")`.
+Inside the function, return the length of the list with `len()`. To put the function's answer in the message, call it inside the f-string's braces: `f"Tracking {___} habits"`.
 === starter
 # Habit Tracker
 # Step 1: create the habits list and count_habits()

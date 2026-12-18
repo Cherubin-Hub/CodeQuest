@@ -34,17 +34,20 @@ export default async function LeaderboardPage() {
               key={r.user_id}
               className={`flex items-center gap-3 border-b border-line px-4 py-3 last:border-b-0 ${r.is_me ? "bg-primary-soft/50" : ""}`}
             >
-              <span className="w-7 text-center font-black text-muted">{MEDALS[r.rank - 1] ?? r.rank}</span>
+              <span className="w-7 text-center font-black tabular-nums text-muted">
+                {MEDALS[r.rank - 1] ? <span aria-hidden>{MEDALS[r.rank - 1]}</span> : r.rank}
+                {MEDALS[r.rank - 1] && <span className="sr-only">{r.rank}</span>}
+              </span>
               <Avatar name={name} seed={r.avatar_seed} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-bold">
                   {name} {r.is_me && <span className="text-xs text-primary">(you)</span>}
                 </span>
-                <span className="block text-xs text-muted">
+                <span className="block truncate text-xs text-muted">
                   @{r.username} · Level {r.level}
                 </span>
               </span>
-              <span className="font-extrabold">{r.weekly_xp} XP</span>
+              <span className="shrink-0 font-extrabold tabular-nums">{r.weekly_xp} XP</span>
             </li>
           );
         })}

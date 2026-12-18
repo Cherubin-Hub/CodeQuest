@@ -1,18 +1,18 @@
 ---
-title: Step 4: Weekly Streak
+title: Step 4: Week Total and Best Day
 kind: theory_practice
 xp: 15
 ---
 === theory
-One day is nice, but streaks are what keep you going. Let's store how many habits you completed on each day of the week in a list of numbers, one per day:
+One day is nice, but looking back over a whole week shows how you're really doing. Let's store how many habits you completed on each day of the week in a list of numbers, one per day:
 
 ```python
 laps = [5, 8, 6, 8]  # laps swum on days 1 to 4
 
-print(sum(laps))     # 27 laps in total
-fastest = max(laps)  # 8
+print(sum(laps))         # 27 laps in total
+most_laps = max(laps)    # 8
 for i in range(len(laps)):
-    if laps[i] == fastest:
+    if laps[i] == most_laps:
         print(f"First best day: Day {i + 1}")  # Day 2
         break
 ```
@@ -39,7 +39,7 @@ Week total: 19
 Best day: Day 3
 ```
 === hint
-`best = max(counts)`, then loop `for i in range(len(counts)):` and `return i + 1` when `counts[i] == best`.
+In `best_day`, find the highest count with `max()` first. Then loop over the indexes with `range(len(counts))` and return the day number as soon as an item matches it. Returning inside the loop is what makes a tie pick the earliest day.
 === starter
 # Habit Tracker
 habits = ["Drink water", "Read 10 pages", "Stretch"]

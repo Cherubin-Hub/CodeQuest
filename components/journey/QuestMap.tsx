@@ -46,7 +46,8 @@ function MapChapters({
   useEffect(() => {
     // Bring the chapter the learner is on into view, like a game resuming where you left off.
     const el = currentRef.current;
-    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start", behavior: "smooth" });
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
   }, []);
   const toggle = (id: string) =>
     setOpen((prev) => {

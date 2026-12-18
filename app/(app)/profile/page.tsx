@@ -34,9 +34,9 @@ export default async function ProfilePage() {
             <span>
               Level {lv.level} · {lv.title}
             </span>
-            <span className="text-muted">{lv.toNext} XP to go</span>
+            <span className="tabular-nums text-muted">{lv.toNext} XP to go</span>
           </div>
-          <ProgressBar value={lv.percent} height={8} className="mt-1.5" />
+          <ProgressBar value={lv.percent} height={8} className="mt-1.5" label={`Progress to level ${lv.level + 1}`} />
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Stat icon={<Sparkles size={18} />} color="text-primary" value={p.xp} label="Total XP" />
@@ -68,8 +68,8 @@ export default async function ProfilePage() {
               <li key={r.lessons.slug}>
                 <LearningLink href={`/lesson/${r.lessons.slug}`} className="flex items-center gap-3 rounded-lg p-1.5 hover:bg-card-2">
                   <LessonTile status="completed" kind={r.lessons.kind} size={26} />
-                  <span className="flex-1 font-semibold">{r.lessons.title}</span>
-                  <span className="text-xs font-bold text-primary">+{r.xp_earned} XP</span>
+                  <span className="min-w-0 flex-1 font-semibold">{r.lessons.title}</span>
+                  <span className="shrink-0 text-xs font-bold tabular-nums text-primary">+{r.xp_earned} XP</span>
                 </LearningLink>
               </li>
             ) : null,
@@ -104,7 +104,7 @@ export default async function ProfilePage() {
 function Stat({ icon, color, value, label }: { icon: React.ReactNode; color: string; value: number; label: string }) {
   return (
     <div className="rounded-xl border border-line bg-sunken p-3">
-      <p className={`flex items-center gap-1.5 text-lg font-black ${color}`}>
+      <p className={`flex items-center gap-1.5 text-lg font-black tabular-nums ${color}`}>
         {icon}
         {value}
       </p>

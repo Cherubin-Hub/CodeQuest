@@ -3,7 +3,7 @@ title: Parameters and return
 kind: theory_practice
 ---
 === theory
-**Parameters** are names in the parentheses that receive values when the function is called. The values you pass in are called **arguments**.
+A **parameter** is a name in the `def` line's parentheses. It receives a value when the function is called. An **argument** is the actual value you put in the parentheses of the call. In the example below, `xp` is the parameter and `40` is the argument.
 
 `return` sends a value back to whoever called the function, so you can store it or use it in an expression:
 
@@ -33,10 +33,10 @@ Then store `smoothie_price(3, 4)` in `order` and print:
 Smoothie costs 10 coins
 ```
 === hint
-`return fruits * 2 + size` inside the function. Call it outside: `order = smoothie_price(3, 4)`.
+Inside the function, `return` the price formula from the task instead of printing it. Outside the function, store the result of the call: `order = smoothie_price(___, ___)`.
 === starter
 def smoothie_price(fruits, size):
-    pass
+    pass  # placeholder: replace this with your code
 
 
 # Your code here
@@ -54,3 +54,41 @@ expr | smoothie_price(3, 4) returns 10 | smoothie_price(3, 4) == 10
 expr | Works for other orders | smoothie_price(0, 5) == 5 and smoothie_price(6, 1) == 13
 expr | order is 10 | order == 10
 output | Prints the price | Smoothie costs 10 coins
+=== quiz
+? In this code, which one is the **argument**?
+```python
+def add_tip(bill):
+    return bill + 5
+
+add_tip(20)
+```
++ `20`
+- `bill`
+- `add_tip`
+> `bill` is the parameter, the name in the `def` line. `20` is the argument, the value passed in when calling.
+
+? What does this print?
+```python
+def add_bonus(points):
+    total = points + 10
+
+print(add_bonus(5))
+```
+- `15`
++ `None`
+- `points + 10`
+> The function calculates `total` but never returns it. A function with no `return` gives back `None`.
+
+? What does this print?
+```python
+def triple(n):
+    return n * 3
+    print("done")
+
+print(triple(4))
+```
++ `12`
+- `12`, then `done`
+- `done`, then `12`
+- `None`
+> `return` stops the function right away, so the `print("done")` line below it never runs.

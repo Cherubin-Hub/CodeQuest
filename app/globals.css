@@ -11,7 +11,8 @@
   --color-line-2: #3a4150;
   --color-ink: #f1f3f7;
   --color-muted: #9aa3b2;
-  --color-faint: #687183;
+  /* #808a9d (was #687183): 4.5:1+ on bg/card so hints and labels pass WCAG AA. */
+  --color-faint: #808a9d;
 
   --color-primary: #38bdf8;
   --color-primary-strong: #1f8fc2;
@@ -56,8 +57,8 @@ html[data-mode="light"] {
   --color-line: #f0e2cf;
   --color-line-2: #e2d0b8;
   --color-ink: #2a211b;
-  --color-muted: #7d6f63;
-  --color-faint: #ab9d90;
+  --color-muted: #6f6257;
+  --color-faint: #7b6e62;
   --color-primary: #1688c0;
   --color-primary-strong: #1688c0;
   --color-primary-soft: #d9f0fb;
@@ -74,6 +75,11 @@ html[data-mode="light"] {
   --color-strong: #1c1a17;
   --dot: rgb(120 80 20 / 0.06);
   --shadow-soft: 0 10px 30px rgb(120 80 20 / 0.12);
+  /* Error / success text: the dark-mode pastels are unreadable on paper. */
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-green-300: #15803d;
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
@@ -86,8 +92,8 @@ html[data-mode="light"] {
   --color-line: #f0e2cf;
   --color-line-2: #e2d0b8;
   --color-ink: #2a211b;
-  --color-muted: #7d6f63;
-  --color-faint: #ab9d90;
+  --color-muted: #6f6257;
+  --color-faint: #7b6e62;
   --color-primary: #1688c0;
   --color-primary-strong: #1688c0;
   --color-primary-soft: #d9f0fb;
@@ -104,6 +110,11 @@ html[data-mode="light"] {
   --color-strong: #1c1a17;
   --dot: rgb(120 80 20 / 0.06);
   --shadow-soft: 0 10px 30px rgb(120 80 20 / 0.12);
+  /* Error / success text: the dark-mode pastels are unreadable on paper. */
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-green-300: #15803d;
   color-scheme: light;
   }
 }
@@ -130,6 +141,46 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Interface baseline (Web Interface Guidelines). In the base layer so component utilities still win. */
+@layer base {
+  /* A visible keyboard focus ring everywhere; mouse clicks don't show it. */
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+  /* No double-tap zoom delay on touch screens. */
+  :where(a, button, input, select, textarea, label, summary, [role="button"]) {
+    touch-action: manipulation;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  /* Native selects follow the theme (Windows dark mode draws them white otherwise). */
+  select {
+    background-color: var(--color-sunken);
+    color: var(--color-ink);
+  }
+}
+
+/* Screen-reader-only text that becomes visible on keyboard focus (skip link). */
+.skip-link {
+  position: fixed; left: 12px; top: 12px; z-index: 200; padding: 8px 16px; border-radius: 12px;
+  background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-line); font-weight: 800;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Reduced motion: stop every loop and shorten every transition, including Tailwind's animate-* and inline styles. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Chunky "3D" buttons */
@@ -303,6 +354,7 @@ body {
 .auth-glyph { animation: auth-drift var(--t, 16s) ease-in-out infinite; animation-delay: var(--d, 0s) }
 .auth-pan { animation: auth-pan 18s ease-in-out infinite }
 .auth-marquee { animation: auth-marquee 22s linear infinite }
+.auth-marquee:hover { animation-play-state: paused }
 .auth-hover { animation: auth-hover 2.4s ease-in-out infinite }
 .auth-shadow { transform-box: fill-box; transform-origin: center; animation: auth-shadow 2.4s ease-in-out infinite }
 .auth-eyes { transform-box: fill-box; transform-origin: center; animation: auth-blink 4.5s infinite }
@@ -486,7 +538,8 @@ body {
 .tech-card .path-emoji { display: inline-block; transition: transform 0.3s ease; }
 .tech-card:hover .path-emoji { animation: tech-hop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-@keyframes tech-sweep { from { left: -60%; opacity: 1 } to { left: 130%; opacity: 1 } }
+/* Moves by transform (190% of the card = 422% of the 45%-wide sweep), not `left`, so it stays on the compositor. */
+@keyframes tech-sweep { from { transform: translateX(0) skewX(-18deg); opacity: 1 } to { transform: translateX(422%) skewX(-18deg); opacity: 1 } }
 @keyframes tech-wiggle { 0%, 100% { transform: rotate(0) scale(1) } 30% { transform: rotate(8deg) scale(1.08) } 60% { transform: rotate(-5deg) scale(1.04) } }
 @keyframes tech-hop { 0% { transform: translateY(0) scale(1) } 35% { transform: translateY(-9px) scale(1.12) rotate(-6deg) } 65% { transform: translateY(0) scale(0.96) } 100% { transform: translateY(0) scale(1) } }
 

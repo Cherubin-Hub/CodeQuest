@@ -49,3 +49,22 @@ expr | coffee_cups is 2 | coffee_cups == 2
 expr | favorite_drink is "latte" | favorite_drink == "latte"
 expr | MAX_CUPS constant is 4 | MAX_CUPS == 4
 output | Prints the three values | 2 latte 4
+=== quiz
+? Which of these is a valid variable name?
+- `2nd_level`
+- `level-2`
+- `level 2`
++ `level_2`
+> Names can use letters, digits and `_`, but can't start with a digit or contain dashes or spaces.
+
+? Which name follows Python's snake_case style?
+- `BikeCount`
+- `bikeCount`
++ `bike_count`
+> snake_case is all lowercase, with words joined by underscores.
+
+? What does writing a name in UPPER_CASE, like `MAX_SPEED`, tell other programmers?
++ It's a constant: its value shouldn't change
+- Python will refuse to let anyone change it
+- It holds text instead of a number
+> UPPER_CASE is a promise between programmers. Python doesn't actually stop you changing the value.

@@ -5,6 +5,7 @@ f"Price: {cost:.2f}"      # 2 decimals → 9.50
 f"{n:.0f}"                # rounded, no decimals
 f"[{name:>8}]"            # right-align in 8 spaces
 ```
+An expression is anything that produces a value, like `price * 2`.
 
 ## print() sep and end
 ```python
@@ -36,5 +37,7 @@ int("3.5")     # ValueError! use float()
 ```python
 round(2 / 3, 2)   # 0.67
 round(7.8)        # 8
+round(2.5)        # 2  (halfway goes to the even number)
+round(3.5)        # 4
 ```
-`round()` gives a new number; `:.2f` only changes how it is shown.
+`round()` gives a new number; `:.2f` only changes how it is shown. `:.0f` rounds halfway values to the even number too.

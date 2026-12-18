@@ -27,14 +27,14 @@ export function MissionRow({ mission, compact = false }: { mission: DailyMission
       <p className={`font-semibold ${compact ? "text-sm" : ""} ${done ? "text-ink" : "text-muted"}`}>{mission.title}</p>
       <div className="mt-1.5 flex items-center gap-2">
         <div className="flex-1">
-          <ProgressBar value={(progress / mission.target) * 100} color="var(--color-success)" height={compact ? 8 : 10} />
-          <p className="mt-0.5 text-right text-xs text-muted">
+          <ProgressBar value={(progress / mission.target) * 100} color="var(--color-success)" height={compact ? 8 : 10} label={mission.title} />
+          <p className="mt-0.5 text-right text-xs tabular-nums text-muted">
             {progress}/{mission.target}
           </p>
         </div>
         {mission.claimed ? (
           <span className="grid h-8 w-8 place-items-center rounded-full bg-success-soft text-success" title="Claimed">
-            <Check size={16} />
+            <Check size={16} aria-label="Claimed" />
           </span>
         ) : (
           <button
@@ -42,6 +42,8 @@ export function MissionRow({ mission, compact = false }: { mission: DailyMission
             onClick={claim}
             disabled={!done || pending}
             title={done ? `Claim ${mission.xp_reward} XP + ${mission.gem_reward} gems` : `Reward: ${mission.xp_reward} XP`}
+            aria-label={done ? `Claim ${mission.xp_reward} XP and ${mission.gem_reward} gems` : `Not finished yet. Reward: ${mission.xp_reward} XP`}
+            aria-busy={pending}
             className={`grid h-8 w-8 place-items-center rounded-full border ${
               done ? "btn-3d border-gem bg-gem text-black" : "border-line-2 bg-card-2 text-faint"
             } disabled:cursor-default`}
@@ -51,11 +53,15 @@ export function MissionRow({ mission, compact = false }: { mission: DailyMission
         )}
       </div>
       {!compact && (
-        <p className="mt-1 text-xs text-muted">
+        <p className="mt-1 text-xs tabular-nums text-muted">
           Reward: {mission.xp_reward} XP · {mission.gem_reward} gems
         </p>
       )}
-      {error && <p className="mt-1 text-xs text-red-300">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-1 text-xs text-red-300">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

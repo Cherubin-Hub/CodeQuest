@@ -51,11 +51,12 @@ function NavLink({ item, active }: { item: Item; active: boolean }) {
         active ? "border-line bg-card text-gem" : "border-transparent text-muted hover:text-ink"
       }`}
     >
-      <span className="relative w-[22px] text-center text-lg leading-none">
+      <span className="relative w-[22px] text-center text-lg leading-none" aria-hidden>
         {item.icon}
         {item.dot && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-gem ring-2 ring-panel" />}
       </span>
       {item.label}
+      {item.dot && <span className="sr-only"> (new)</span>}
     </Link>
   );
 }
@@ -71,7 +72,7 @@ export function Sidebar({ missionsReady, newsUnread = false, newsUserId = "" }: 
         <Bit size={34} />
         <Wordmark />
       </Link>
-      <nav className="no-scrollbar flex-1 overflow-y-auto">
+      <nav aria-label="Main" className="no-scrollbar flex-1 overflow-y-auto">
         {SECTIONS.map((s) => (
           <div key={s.title}>
             <p className="mx-3 mb-1 mt-3.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-faint">{s.title}</p>
@@ -93,7 +94,7 @@ export function Sidebar({ missionsReady, newsUnread = false, newsUserId = "" }: 
           onClick={openSearch}
           className="flex items-center justify-center gap-1.5 rounded-full border-2 border-line bg-card px-3 py-[7px] font-black text-muted hover:text-ink"
         >
-          🔍 Search
+          <span aria-hidden>🔍</span> Search
           <kbd className="rounded-md border-2 border-line px-[5px] text-[11px] font-extrabold">Ctrl K</kbd>
         </button>
         <NavLink item={{ href: "/profile", label: "Profile", icon: "👾" }} active={isActive("/profile")} />
@@ -113,16 +114,19 @@ export function MobileNav() {
     { href: "/profile", label: "Profile", icon: "👾" },
   ];
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-line bg-panel lg:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-line bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden">
       {items.map((i) => {
         const active = isActivePath(pathname, i.href);
         return (
           <Link
             key={i.href}
             href={i.href}
+            aria-current={active ? "page" : undefined}
             className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[0.7rem] font-bold ${active ? "text-gem" : "text-muted"}`}
           >
-            <span className="text-xl leading-none">{i.icon}</span>
+            <span className="text-xl leading-none" aria-hidden>
+              {i.icon}
+            </span>
             {i.label}
           </Link>
         );

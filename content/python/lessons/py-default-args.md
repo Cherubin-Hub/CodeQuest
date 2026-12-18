@@ -37,10 +37,10 @@ Expected output:
 100
 ```
 === hint
-Compute `total = hp + potion`, then `if total > 100: return 100`, otherwise `return total`.
+Put the default right in the `def` line: `potion=___`. Inside, add the two values first, then use an `if` to return `100` when the total is too big.
 === starter
 def heal(hp, potion):
-    pass
+    pass  # placeholder: replace this with your code
 
 
 # Your code here
@@ -62,3 +62,33 @@ expr | heal(50) uses the default | heal(50) == 70 and heal(10) == 30
 expr | heal(50, 35) uses the given value | heal(50, 35) == 85 and heal(0, 5) == 5
 expr | Caps at 100 | heal(90) == 100 and heal(70, 60) == 100
 output | Prints the three results | 70\n85\n100
+=== quiz
+? What does this print?
+```python
+def bake(item, trays=2):
+    return f"{trays} trays of {item}"
+
+print(bake("muffins", 5))
+```
+- `2 trays of muffins`
++ `5 trays of muffins`
+- `7 trays of muffins`
+> When you pass a value, it replaces the default. The default `2` is only used when the second value is left out.
+
+? Which `def` line is correct?
+- `def ship(express=False, address):`
++ `def ship(address, express=False):`
+- `def ship(address, express==False):`
+> Parameters with defaults go after the ones without. A default uses one `=`, because it gives a value; `==` compares.
+
+? What does this print?
+```python
+def water(plant, cups=1):
+    print(plant, cups)
+
+water("fern")
+```
++ `fern 1`
+- `fern`
+- An error, because `cups` is missing
+> `cups` was left out, so it uses its default value `1`.

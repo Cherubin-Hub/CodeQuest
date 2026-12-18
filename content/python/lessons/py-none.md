@@ -28,7 +28,7 @@ None
 Ollie
 ```
 === hint
-`boss_defeated_by = None` (capital N, no quotes).
+`None` has a capital N and no quotes. Print right after each assignment, so you see both values.
 === starter
 # Your code here
 === solution
@@ -41,3 +41,25 @@ code | Starts as None | /boss_defeated_by\s*=\s*None\b/
 nocode | None is not in quotes | /["']None["']/
 expr | Ends as "Ollie" | boss_defeated_by == "Ollie"
 output | Prints None then Ollie | None\nOllie
+=== quiz
+? What does this print?
+```python
+seat = None
+print(seat)
+```
+- An empty line
+- `0`
++ `None`
+> Printing a variable that holds `None` shows the word `None`.
+
+? Is `None` the same as `0`?
+- Yes, they both mean "nothing"
++ No: `None` means "no value", while `0` is a number
+- Only when you print them
+> `None` is its own special value. It isn't `0`, an empty string `""` or `False`.
+
+? Which line gives `winner` the special value `None`?
++ `winner = None`
+- `winner = "None"`
+- `winner = none`
+> `None` has a capital N and no quotes. `"None"` is just a four-letter string.

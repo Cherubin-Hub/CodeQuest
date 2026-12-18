@@ -21,6 +21,7 @@ nums = [7, 2, 9]
 top = sorted(nums, reverse=True)  # [9, 7, 2], nums unchanged
 nums.sort()                       # nums is now [2, 7, 9]
 nums = nums.sort()                # ❌ nums becomes None
+sorted(["kiwi", "Plum", "apple"]) # ['Plum', 'apple', 'kiwi'] (capitals first)
 ```
 
 ## min / max / sum

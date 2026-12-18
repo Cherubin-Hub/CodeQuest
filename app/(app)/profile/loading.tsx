@@ -1,5 +1,5 @@
 import { LoadingScreen } from "@/components/brand/LoadingScreen";
 
 export default function Loading() {
-  return <LoadingScreen label="Loading your profile" />;
+  return <LoadingScreen label="Loading your profile…" />;
 }

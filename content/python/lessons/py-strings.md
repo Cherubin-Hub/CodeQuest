@@ -37,7 +37,7 @@ Kai Storm
 9
 ```
 === hint
-`full_name = first + " " + last`
+Join three pieces with `+`: `first`, a string that holds just one space, and `last`. Then pass `full_name` to `len()`.
 === starter
 first = "Kai"
 last = "Storm"
@@ -55,3 +55,28 @@ expr | name_length is 9 | name_length == 9
 code | Uses + to join | /first\s*\+/
 code | Uses len() | /len\s*\(/
 output | Prints name and length | Kai Storm\n9
+=== quiz
+? What does this print?
+```python
+city = "Rome"
+print(city + "trip")
+```
++ `Rometrip`
+- `Rome trip`
+- `city trip`
+> `+` glues strings together exactly as they are. It never adds a space, so you have to add one yourself.
+
+? What does this print?
+```python
+print(len("ice cream"))
+```
+- `8`
++ `9`
+- `2`
+> `len()` counts every character, and the space in the middle counts too.
+
+? Which of these causes an error?
+- `"Level " + "5"`
++ `"Level " + 5`
+- `print("Level", 5)`
+> `+` only joins a string with another string. To mix text and a number, use commas in `print()`.

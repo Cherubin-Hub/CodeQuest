@@ -10,7 +10,7 @@ week = [3, 2, 4, 1]      # one count per day
 def add_habit(name):
     if name in habits:
         return False     # early return
-    habits.append(name)
+    habits.append(name)  # changes the original list
     return True
 ```
 
@@ -35,11 +35,14 @@ for i in range(len(week)):
 
 ## Numbered report
 ```python
+DONE = "✓"       # constants for symbols that are hard to type
+NOT_DONE = "✗"
+
 for number, habit in enumerate(habits, start=1):
     if habit in done_today:
-        mark = "✓"
+        mark = DONE
     else:
-        mark = "✗"
+        mark = NOT_DONE
     print(f"{number}. {mark} {habit}")
 print(f"Done: {len(done_today)} of {len(habits)}")
 ```

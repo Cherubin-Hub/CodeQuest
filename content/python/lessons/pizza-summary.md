@@ -7,7 +7,9 @@ xp: 15
 Last step: a neat summary card to send to your friends! `print()` with `sep=` is great for putting several labelled values on one line:
 
 ```python
-print(f"Snacks: {5}", f"Drinks: {9}", sep=" | ")
+snacks = 5
+drinks = 9
+print(f"Snacks: {snacks}", f"Drinks: {drinks}", sep=" | ")
 # Snacks: 5 | Drinks: 9
 ```
 
@@ -36,7 +38,7 @@ Total: $41.50 | Per guest: $5.93
 Enjoy the party!
 ```
 === hint
-`print(f"Guests: {guests}", f"Slices: {total_slices}", f"Pizzas: {pizzas}", sep=" | ")`
+Each labelled value is its own f-string. Separate them with commas inside one `print()`, then add `sep=" | "` at the end. Reuse `:.2f` for the money values. The heading and the last line are plain prints.
 === starter
 # Pizza Party Planner
 guests = 7
@@ -101,7 +103,7 @@ print(f"Total: ${total_cost:.2f}", f"Per guest: ${cost_per_guest:.2f}", sep=" | 
 print("Enjoy the party!")
 === tests
 code | Uses sep= | /sep\s*=/
-nocode | Does not hard-code the numbers | /Slices: 21|Total: \$41/
+nocode | Uses the variables instead of typing the numbers | /Slices: 21|Total: \$41/
 includes | Prints the summary heading | --- Pizza Party Summary ---
 includes | Prints the counts line | Guests: 7 | Slices: 21 | Pizzas: 3
 output | Prints the complete plan | Welcome to the pizza party! Guests: 7\nTotal slices: 21\nPizzas to order: 3\nTotal cost: $41.50\nEach guest pays: $5.93\n--- Pizza Party Summary ---\nGuests: 7 | Slices: 21 | Pizzas: 3\nTotal: $41.50 | Per guest: $5.93\nEnjoy the party!

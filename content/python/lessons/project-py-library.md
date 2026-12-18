@@ -171,4 +171,4 @@ expr | available_books() doesn't change the lists it's given | (lambda a, o: ava
 expr | late_fee() charges 0.25 per day late | late_fee(3) == 0.75 and late_fee(10) == 2.5
 expr | late_fee() is capped at 5.0 and free when not late | late_fee(40) == 5.0 and late_fee(20) == 5.0 and late_fee(0) == 0 and late_fee(-2) == 0
 code | Defines print_report() | /def\s+print_report\s*\(\s*\)/
-nocode | Builds the report with code instead of hard-coding it | /["']\s*\d+\.\s*\[(In|Out)\]|["']Available:\s*\d/
+nocode | Builds the report with a loop instead of typing each line | /["']\s*\d+\.\s*\[(In|Out)\]|["']Available:\s*\d/

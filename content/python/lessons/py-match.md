@@ -37,7 +37,7 @@ Use `|` for the two-word cases and `case _:` for the default. Expected output:
 Heading north!
 ```
 === hint
-`case "north" | "up":` handles both words in one case.
+Give each output its own `case`. When two words lead to the same output, list both in one case, joined by `|`. Put `case _:` last.
 === starter
 command = "up"
 
@@ -56,6 +56,35 @@ match command:
         print("Unknown command.")
 === tests
 code | Uses match | /\bmatch\s+command\s*:/
-code | Combines options with the or-bar | /case[^\n]*\|/
+code | Uses `|` to match either value | /case[^\n]*\|/
 code | Has a case _: default | /case\s+_\s*:/
 output | Prints Heading north! | Heading north!
+=== quiz
+? What does this print?
+```python
+snack = "chips"
+match snack:
+    case "apple" | "pear":
+        print("Fruit")
+    case "chips":
+        print("Salty")
+    case _:
+        print("Mystery")
+```
+- `Fruit`
++ `Salty`
+- `Salty` and then `Mystery`
+- `Mystery`
+> Only the first matching case runs. `case _:` is used only when nothing above it matched.
+
+? What does `case _:` do?
++ It matches any value, so it catches everything the cases above missed
+- It matches only empty text
+- It matches only the underscore character
+> The underscore is the catch-all, just like `else`. Put it last.
+
+? What does `|` mean in `case "tea" | "coffee":`?
++ "or": the case matches either word
+- "and": the value must be both words
+- It divides `"tea"` by `"coffee"`
+> `|` lists several options for one case. The value only has to equal one of them.

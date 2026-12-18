@@ -17,6 +17,8 @@ export function ProfileForm({ displayName, avatarSeed, dailyGoal }: { displayNam
           defaultValue={displayName}
           maxLength={40}
           required
+          autoComplete="nickname"
+          spellCheck={false}
           className="w-full rounded-xl border border-line bg-sunken px-4 py-2.5 outline-none focus:border-primary"
         />
       </label>
@@ -31,7 +33,7 @@ export function ProfileForm({ displayName, avatarSeed, dailyGoal }: { displayNam
               onClick={() => setSeed(key)}
               aria-label={key}
               aria-pressed={seed === key}
-              className={`h-8 w-8 rounded-full ring-offset-2 ring-offset-card ${seed === key ? "ring-2 ring-white" : ""}`}
+              className={`h-8 w-8 rounded-full ring-offset-2 ring-offset-card ${seed === key ? "ring-2 ring-ink" : ""}`}
               style={{ background: color }}
             />
           ))}
@@ -54,8 +56,16 @@ export function ProfileForm({ displayName, avatarSeed, dailyGoal }: { displayNam
         </select>
       </label>
 
-      {state?.error && <p className="text-sm text-red-300">{state.error}</p>}
-      {state?.message && <p className="text-sm text-green-300">{state.message}</p>}
+      {state?.error && (
+        <p role="alert" className="text-sm text-red-300">
+          {state.error}
+        </p>
+      )}
+      {state?.message && (
+        <p role="status" className="text-sm text-green-300">
+          {state.message}
+        </p>
+      )}
 
       <button type="submit" disabled={pending} className="btn-3d rounded-xl bg-primary-strong px-6 py-2.5 font-extrabold text-white disabled:opacity-60">
         {pending ? "Saving…" : "Save"}

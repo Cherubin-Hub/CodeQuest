@@ -22,7 +22,7 @@ print(complete("Slay a dragon"))  # False
 print(finished)                   # ['Find the key']
 ```
 
-Two guard checks keep the data clean: one rejects names that aren't real habits, the other stops the same habit being counted twice.
+Two guard checks keep the data clean: one rejects names that aren't real habits, the other stops the same habit being counted twice. And as in step 2, appending inside the function changes the real `done_today` list.
 === task
 Below the `# Step 3` comment:
 
@@ -42,7 +42,7 @@ False
 Done today: ['Drink water', 'Stretch']
 ```
 === hint
-Use `if name not in habits: return False`, then `if name not in done_today: done_today.append(name)`, then `return True`.
+Two guard checks, in this order: first `if name not in ___:` returns `False` for unknown habits; then append only if the name isn't in `done_today` yet. Return `True` at the very end.
 === starter
 # Habit Tracker
 habits = ["Drink water", "Read 10 pages", "Stretch"]

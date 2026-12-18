@@ -10,6 +10,7 @@ Quick recap of your list toolkit:
 - Add with `.append(x)` or `.insert(i, x)`.
 - Remove with `.remove(x)` or `.pop(i)`; `pop` gives the item back.
 - `len(bag)` counts items and `x in bag` checks membership.
+- A function that changes a list it receives changes the original list.
 
 Time to combine them into a small backpack manager!
 === task
@@ -30,11 +31,10 @@ Dropped map
 ['water', 'rope', 'snack']
 ```
 === hint
-Use `if item in bag:` first, then `if len(bag) >= 4:`. For the drop: `dropped = backpack.pop(0)`.
+Check the rules in the task's order, each with its own `return`: first membership with `in`, then the size with `len()`. Only append when both checks pass. For the drop, `pop` the item at index `0` instead of setting `None`.
 === starter
 def pack(bag, item):
-    # Your code here
-    pass
+    pass  # placeholder: replace this with your code
 
 
 backpack = ["map", "water"]
