@@ -133,6 +133,9 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
     setQuizForced(false);
     setQuizDismissed(true);
   };
+  // Below lg there's no room for both columns: the learner switches between the lesson and the code.
+  const [pane, setPane] = useState<"lesson" | "code">("lesson");
+  const codeTab = useRef<HTMLButtonElement>(null);
   const execute = useCallback(
     (src: string, tests: LessonTest[]) =>
       (isJsLab || isReact || isNext || isAngular || isVue || isFlutter || isSwiftui) && preview.current
@@ -219,6 +222,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
   const run = useCallback(async () => {
     setBusy("run");
+    setPane("code");
     try {
       const r = await execute(code, lesson.tests);
       setResult(r);
@@ -243,6 +247,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
 
   const submit = useCallback(async () => {
     setBusy("submit");
+    setPane("code");
     setServerError(null);
     let r: RunResult;
     try {
@@ -305,7 +310,7 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
   const isProject = lesson.kind === "project";
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-dvh flex-col">
       {/* Top bar */}
       <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-panel px-4">
         <Link href="/" className="rounded-lg p-1.5 text-muted hover:bg-card hover:text-ink" aria-label="Back to journey">
@@ -336,9 +341,33 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
         </span>
       </header>
 
-      <main id="main-content" className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.25fr)]">
+      {/* Lesson / code switch (small screens only) */}
+      <div role="group" aria-label="Lesson view" className="flex shrink-0 border-b border-line bg-panel lg:hidden">
+        {(["lesson", "code"] as const).map((p) => (
+          <button
+            key={p}
+            ref={p === "code" ? codeTab : undefined}
+            type="button"
+            onClick={() => setPane(p)}
+            aria-pressed={pane === p}
+            className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 border-b-2 text-sm font-extrabold ${
+              pane === p ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
+            }`}
+          >
+            {p === "lesson" ? "Lesson" : quizOpen ? "Quiz" : "Code"}
+            {p === "lesson" && lesson.hint && failedSubmits >= 2 && !showHint && (
+              <span className="flex items-center gap-1 text-xs text-gem">
+                <Lightbulb size={13} aria-hidden /> Hint
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Small screens stack both panes in one cell and hide one with `invisible`, so the editor and live previews keep their size. */}
+      <main id="main-content" className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.25fr)]">
         {/* Theory + task */}
-        <section className="min-h-0 overflow-y-auto border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">
+        <section className={`min-h-0 overflow-y-auto border-line p-5 max-lg:col-start-1 max-lg:row-start-1 sm:p-8 lg:border-r ${pane === "lesson" ? "" : "max-lg:invisible"}`}>
           <div className="mx-auto max-w-2xl">
             {isProject && (
               <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e0a526]">
@@ -423,11 +452,22 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
                 )}
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setPane("code");
+                codeTab.current?.focus();
+              }}
+              className="btn-3d mt-6 w-full rounded-xl bg-primary-strong py-3 text-sm font-black tracking-wide text-white lg:hidden"
+            >
+              {quizOpen ? "GO TO THE QUIZ" : "GO TO THE CODE"}
+            </button>
           </div>
         </section>
 
         {/* Editor + output */}
-        <section className="relative flex min-h-[560px] flex-col lg:min-h-0">
+        <section className={`relative flex min-h-0 min-w-0 flex-col max-lg:col-start-1 max-lg:row-start-1 ${quizOpen ? "overflow-hidden" : "max-lg:overflow-y-auto"} ${pane === "code" ? "" : "max-lg:invisible"}`}>
           {quizOpen && (
             <div className="absolute inset-0 z-20 bg-bg">
               {quizGate === "pending" && !quizForced ? null : (
@@ -486,14 +526,14 @@ export function LessonPlayer({ lesson, completed, chapterTitle, chapterLessons, 
           </div>
 
           <div inert={quizOpen} className={`flex ${isNative || isFlutter || isSwiftui ? "h-[56%]" : isHtml || isTailwind || isNext || isAngular || isVue ? "h-[52%]" : isReact ? "h-[46%]" : "h-[38%]"} min-h-[190px] flex-col border-t border-line bg-panel`}>
-            <div className="flex items-center gap-1 border-b border-line px-2">
+            <div className="flex flex-wrap items-center gap-x-1 border-b border-line px-2">
               {tabs.map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTab(t)}
                   aria-pressed={tab === t}
-                  className={`border-b-2 px-3 py-2 text-xs font-extrabold uppercase tabular-nums tracking-wide ${
+                  className={`whitespace-nowrap border-b-2 px-3 py-2 text-xs font-extrabold uppercase tabular-nums tracking-wide ${
                     tab === t ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
